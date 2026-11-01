@@ -4,13 +4,16 @@
 
 ## 本地开发
 
+需要 Node.js 22.22.1+。完整配置见[本地运行与工程指南](docs/engineering/local-guide.md)。
+
 ```bash
 # 1. 安装依赖
-npm install
+npm ci
 
 # 2. 配置环境变量
 cp .env.example .env
-# 编辑 .env，填入真实的 AMAP_JSCODE（必需）和 DEEPSEEK_API_KEY（可选）
+# 编辑 .env，填写 AMAP_JS_KEY、AMAP_JSCODE、AMAP_WEB_SERVICE_KEY
+# AI 功能另需 DEEPSEEK_API_KEY（可选）
 
 # 3. 启动开发服务器（含文件变化自动重启）
 npm run dev

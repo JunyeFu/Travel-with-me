@@ -35,3 +35,10 @@ Improve stability, verification quality, and risk control for multi-step project
 - `work/codex-blackboard.md` tracks the active task goal, constraints, evidence, risks, and next queue.
 - `work/codex-verification-log.md` records expected observations, actual results, surprises, verification commands, and residual risks.
 - `work/codex-evaluation-harness.md` records lightweight metrics for the next 30 real tasks.
+
+## Local Storage
+
+- Reuse existing scratch/output directories; inspect only newly generated artifacts at batch or milestone closeout, not on every tool call.
+- Keep source/user edits, lockfiles, final deliveries, required recovery points and conclusion/reproduction/failure evidence. Archive cold text records losslessly with their internal paths; reuse readable archives and stop accumulating duplicate full logs, screenshots, ZIPs and clones. Do not mechanically recompress images/videos.
+- After verifying an archive is readable, or confirming an artifact is obsolete, reproducible and project-exclusive, move replaced originals to `D:/_Codex待人工删除/travel-with-me/<batch>/<original-path-relative-to-D>` without overwriting; keep one short inventory. Never permanently delete or run clean/prune/purge; same-volume quarantine releases zero disk space.
+- Leave `.git`, credentials, source changes, active dependencies, links/targets, shared caches and application/session databases in place. Preserve uncertain/locked objects; do not kill processes or elevate for cleanup. Check new outputs when a batch exceeds 2 GiB or one item exceeds 1 GiB; this does not authorize deletion or new experiments/downloads.

@@ -31,3 +31,8 @@ test-tmp-integration/
 
 # Candidate-bound release evidence and browser review artifacts
 work/release/
+
+# Local research probes, runtime evidence and cold-storage archives
+work/storage-archives/
+work/time-assessment/
+work/upgrade-spike/

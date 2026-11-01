@@ -1,6 +1,8 @@
-# 公网口令演示部署
+# 公网口令演示部署（暂停）
 
-本轮目标为受邀面试演示，不是商业化服务。按 [Zeabur Dockerfile 文档](https://zeabur.com/docs/en-US/deploy/methods/dockerfile)使用项目根目录 Dockerfile，单实例 HTTPS；先完成现有七层发布门禁，再开放域名。不上传 .env，不复用历史 manifest 放行。认证复用 [Hono Basic Auth](https://hono.dev/docs/middleware/builtin/basic-auth)，不是账号系统。
+> 状态更新 2026-11-01：公网演示计划已于 2026-10-13 取消。当前不提供公开试用站；下文保留为部署参考，不是正在执行的发布计划。GitHub main 更新不恢复部署授权。
+
+原计划目标为受邀面试演示，不是商业化服务。按 [Zeabur Dockerfile 文档](https://zeabur.com/docs/en-US/deploy/methods/dockerfile)使用项目根目录 Dockerfile，单实例 HTTPS；先完成现有七层发布门禁，再开放域名。不上传 .env，不复用历史 manifest 放行。认证复用 [Hono Basic Auth](https://hono.dev/docs/middleware/builtin/basic-auth)，不是账号系统。
 
 ## 平台环境变量（这里只列名称，不列值）
 

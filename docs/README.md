@@ -25,6 +25,8 @@ Files under `architecture/3d/` and `engineering/qa/` describe the frozen 3D impl
 
 ## Engineering
 
+[Local setup and engineering guide](engineering/local-guide.md) preserves the detailed runtime, configuration, data model and deployment notes formerly in the repository homepage.
+
 | Document                                                         | Owner scope                                                       |
 | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
 | [API reference](engineering/api.md)                              | BFF endpoint contracts, response shapes and environment variables |

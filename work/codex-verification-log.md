@@ -1,5 +1,79 @@
 # Codex Verification Log
 
+## 2026-10-13 — Step 1 scope and evidence reconciliation
+
+- Isolated browser smoke:manager home renders new links;actual click opens baseline containing Step1/AC21,plan href correct,page exceptions0. Context closed;not user progress or product E2E.
+
+- Delivery verification:94 unique original IDs,5 statuses,v1/storage key unchanged;all21 AC rows,referenced task IDs,relative links and named source files resolve. Manager scripts syntax/primary delivery formatting and git diff whitespace checks PASS. Port5188 was stopped;restored registered same-origin read-only manager PID92312,4 GET content/status checks200,HEAD200 empty,POST405. Registry updated;no product runtime/test claim. Step1 complete;next step2 review remains unexecuted.
+
+- Read current source/contract/tests and actual historical JSON, branch8d6aa1a+35 tracked/14 untracked entries, ledger58/60 and two old manifests. Mapped FR01—06/NFR01—04, AC01—21, v0.2 and G01—G05/compact legend with explicit evidence limits; deduplicated repeated LIVE record rows when describing14 unique nodes. No product rerun or new provider call.
+- User explicitly confirmed no manual records. No v1 import or browser progress mutation; QA fixtures not counted as manual work. External baseline records current/historical/human/deferred categories, gaps, owners and next steps; old technical pack marked historical, manager gets only two GET/HEAD document links. AC02 and narrowly unproved semantic/composite examples routed to steps2/4, not quietly implemented or declared passed.
+
+## 2026-10-13 — Closeout planning only
+
+- Read current Git branch/HEAD/diff and current source/evidence,release contract,manager task metadata;49 status entries,94 unique task IDs. Historical manifests describe54fbafc/RELEASE and8d6aa1a/HOLD,neither covers current uncommitted increment. No new readiness or runtime claim.
+- Ledger58/60;cloud LIVE workflow lacks current cumulative-ledger transfer/return,so local/cloud paid tests must not each start a separate budget. Latest AI summary/docs/source ZIP/video contain old candidate/scope/counts and need refresh. Real research/UAT,personal contribution/independent exercise,human four-size signoff and release authority remain human work.
+- External closeout-plan-2026-10-13.md maps12 ordered actions to existingA–E and valid original task IDs with dependencies/owners/acceptance/10.20 goal. Updated external README/learning pointer only,not94statuses. No product fix/test/API/Git write/deployment in this planning request. Next action:scope/evidence reconciliation;public release HOLD.
+
+## 2026-10-12 — Compact time legend
+
+- Removed only legend heading/footer, unused small CSS and 7px top margin. Color gradient, five hour ticks, route styles and computation unchanged.
+- npm run check PASS. Real AMap SDK atlocalhost8080,isolated cached-real workspace:1536x1024/390x844 both show228x48 legend,00/06/12/18/24,zero extra explanation nodes and0px scale top margin. Day selection/mobile map switch PASS,no overflow/JS exceptions;known favicon404/Canvas hint only. Screenshots and readback retained externally under.local/legend-2026-10-12/output/playwright. No AI/new route request,default browser/data untouched.
+
+## 2026-10-12 — G05 exact-clock repair and rerun
+
+- Source-first fix uses planned lower-bound departures keyed by event ID and user first-leg start, then confirmed/source clock and existing time slot. Unknown stays gray; original clock is not a hard constraint. Refresh each segment color before drawing after prior new route durations; palette/native white arrows/shader/style unchanged.
+- Existing E2E obsolete folding click replaced with open assertion, keeping compare/adopt/undo/restore/share. check PASS;21 files/226 units PASS;12 offline fixtures PASS;full E2E43 PASS/15 existing skips/0 FAIL,32.4s. No new test files or defensive runtime logic.
+- Real SDK localhost8080,1536x1024/390x844:without categorical labels,09:00/10:00:44/11:45 map to53879B/53879B/6196A8;keyboard native9px/1/z220 versus5px/0.32/z100,showDir true,desktop/mobile screenshot inspected. Actual UI refresh at06:30 got three new real AMap walking44s results;middle changed from source09:20 color53879B to computed07:30:44 color3B657B.7 controlled time-source/midnight/unknown/repeat-place cases PASS,refresh restoration/mobile view switch PASS,JS exceptions0,no overflow. Known favicon404/Canvas hint explained.
+- CLI-only fixture/readiness/selector mistakes corrected and not called product passes. AI58/60 unchanged;no AI request/new server/.env/user-profile change,owned CLI scripts cleaned;result/screenshots retained externally under.local/business-color-2026-10-12.94IDs/manual statuses kept. Ordinary8080 remains running;candidate CI/Docker/human/release HOLD,no commit/push.
+
+## 2026-10-12 — Connected LIVE verification after repairs
+
+- Actual UI request through budget-wrapped Hono server and real DeepSeek:1 new call,58/60 cumulative,model deepseek-flash,HTTP200,1515ms upstream/1548ms frontend,4516tokens(4188/328). First-leg subway versus outgoing walking,arrival560,durations60–90/30–45,fixedCandidate675 correctly extracted. No mock AI/map.
+- Actual two Hangzhou POIs at approved coordinates, walking55m/44sec each direction. Actual generic transit empty and one CUQPS failure retained; no false full calculation, one manual recalculation recovered. Three44sec legs yield11:45:44–12:00:44 around confirmed11:15 appointment; shorter museum visit yields11:45:44,14m16s slack. Real riding before appointment saves0/0 because of waiting; compare/adopt/undo/mobile/refresh/schema6 import/actual PNG UI download read back.
+- Final14 LIVE workflow nodes pass; native real cached geometry async redraw selected before overlay existed,then9px/1/z220/showDir versus5px/0.32/z100. Initial async waitForFunction Promise truthiness invalidated two early native assertions; awaited state polling and primitive native-option readback corrected the proof, early records superseded not erased. Real white arrows/stone-blue screenshot inspected. G05 P2 remains: sidebar colors use timeSlot only; known plan/source clocks still gray without labels. Morning explicitly assigned gives#53879B; no product fix in this test-only request.
+- check/226 unit newly pass. Prior41E2E/15skip/2obsolete interaction failures retained; not rerun or relabeled. Browser plugin absent,existing CLI/Edge atlocalhost8080,1536x1024 and390x844; JS exceptions0,provider no-route/QPS logs explained, Canvas warning. No default-browser/clipboard/.env/source/test edits. Budget fixture had closed stdin; owned process stopped after completed call and zero-byte lock removed; ledger preserved. Normal preview restoredPID82868,RAG/save disabled,healthz200. External business-repair-2026-10-12.md and.local/business-live-2026-10-12/final-live-result.json are current evidence; no release claim/commit/push.
+
+## 2026-10-12 — Source-first four-issue repair
+
+- Read causal source paths and stated four concrete fixes before edits; no tests before implementation and no test-source edits. Persist keepUnmatched/skip background, city-bound automatic matching with explicit manual cross-city search, startTransport extraction/reconciliation, redraw current selection, reveal comparison preview.
+- Post-fix check passed;226 existing unit and12 existing offline guide evaluations passed. Existing E2E41passed/15skipped/2failed: identical old interaction at smoke.spec.js35 collapses the now-automatic-open preview, making the next adopt button hidden. Actual CLI desktop/mobile preview/adopt/undo/restore passes; do not count those suite failures as PASS.
+- 8 targeted controlled browser nodes pass; actual current normalizer separates initial subway from outgoing riding and leaves absent modes null. Delayed route selection restores9px/1 and other5px/0.32 while showDir/outline/colors unchanged. Valid generic transit fixture computes11:20–12:05 only after explicit acceptance. Workspace durable readback keeps unmatched choice and manual values. No JS exceptions; initial favicon404/Canvas warning and intended unmatched/initial incomplete transit-fixture warnings explained externally.
+- No paid requests, AI57/60 unchanged; new extraction Prompt not LIVE-validated.8080 restarted with new server code PID67556, RAG/save disabled and healthz200. External evidence: deliverables/travel-with-me/business-repair-2026-10-12.md and.local/business-repair-2026-10-12/repair-results.json. Old32-check record retained; no commit/push/release, full acceptance/CI/Docker/human gates HOLD.
+
+## 2026-10-12 — Connected business execution
+
+- Executed BIZ-E2E-01 through actual isolated Playwright CLI/Edge UI, repository mock provider and fixed AI/roads:30 PASS/1 PARTIAL/1 FAIL across20 main and12 fault checkpoints. Genuine persistent-profile browser close/reopen, schema5->6/import rejection/roundtrip, actual full/partial PNG downloads, saved values and original trip/source readback completed. Clipboard simulated; default user data untouched.
+- C04 durable unresolved/foreign-city stress return fails; C14 first-hop subway preference lacks separate contract/confirmation. Additionally recorded async selected-road redraw losing highlight and comparison result hidden in collapsed suggestions. No product fixes authorized in this testing request; source code preserved.
+- LIVE spot checks: one complex extraction, HTTP200,5117tokens/3597ms,9 semantic assertions; two existing fixed walking candidates55m/44s each. Budget56->57 of60; no additional attempts, no region-wide/frozen-candidate LIVE_E2E claim.
+- Raw failures retained and classified: Windows command length/filechooser tracking and selector/text/count issues are harness corrections, not product fixes.12 fault outcomes passed after corrected harness, while business defects remain open. Evidence: external deliverables/travel-with-me/business-result-2026-10-12.md and .local/business-run-2026-10-12/. Full CI/Docker/unit suite not rerun; release HOLD.
+
+## 2026-10-12 — Stone blue review and connected business test design
+
+- Scope: verify rendered palette and design a complex business test; no product implementation change or full paid execution. Same branch/head8d6aa1a with existing dirty work preserved.
+- Real AMap SDK via cached Playwright CLI/Edge: correct title/URL, nonblank/overlay-free, native white arrows and five stone-blue levels, keyboard route activation with9/1 highlight and5/.32 dim, desktop1536×1024/mobile390×844 without overflow. Cold-load font connection/favicon failures recorded; controlled reload has0 errors and an SDK Canvas performance warning.
+- External BIZ-E2E-01 defines20 main checkpoints,12 exception branches andS0—S7 numerical expectations. Current pure time module checked all8 examples, missing-leg prefix and44+44 second precision. This does not claim the full business chain has passed. Budget56/60 unchanged; no AI/direction calls.
+- Local npm start preview8080/PID78252 resumed with RAG disabled. Owned CLI browser context and temporary capture/oracle scripts cleaned; images/design records remain outside product source. Human release signing, new candidate CI/LIVE/Docker and full business execution remain open.
+
+## 2026-10-09 — Stone blue palette (user option 1)
+
+- Expected: change only five daylight colors and legend, retaining the 24-hour mapping, unknown gray, native white arrows, outline, default/highlight/dim behavior and existing layout.
+- Actual: check and 226 unit tests passed; real AMap SDK Playwright at localhost:8080, 1536×1024 and 390×844 passed five-color/outline/opacity/z-index assertions, keyboard route selection, place reset and mobile map switch; no overflow or page/console errors. No new direction or AI requests.
+- Capture corrections: use the actual trip tab rather than a nonexistent heading; use card keyboard activation rather than the embedded details control; wait for focus/resize camera animation and assert zoom=20 before final screenshots. Product renderer source was not changed in this palette task.
+- Evidence: external .local/route-palette-2026-10-09/review.md, visual-qa.json and final screenshots. Temporary capture script removed; screenshots and records retained. Artificial five-hour comparisons reuse an existing 55m road, not future traffic prediction. Human visual approval and release gates remain open.
+
+## 2026-10-09 — Approved time assessment prototypes implemented
+
+- Implemented inline day/place/leg controls, partial calculable prefix and independent appointments, condition-matched estimate history, cancellation, actual durable-save feedback/JSON recovery, partial visit persistence, local preview/adoption/undo, neutral source-time comparison, and per-stop arrival/departure in sharing. Existing schema6, sealed3D, white native arrows and discrete colors retained.
+- Current check passed; unit21 files/226 tests; offline12 controlled guides; full Chromium/Pixel5 E2E43 passed/15 existing platform skips. Known correction: date selection's resetRouteCards removed inline mode editors; preserve the editor node across status resets. Fixtures' Storage global corrected to window.Storage; not a production change.
+- Fresh DeepSeek1 call passed (56/60 cumulative;1928ms,4420 tokens); fresh AMap2 fixed-candidate walking calls passed (55m/44s each). npm production dependency audit0 vulnerabilities. Docker build failed at anonymous token EOF for node:22-slim; no current image or health result.
+- Real SDK desktop/mobile rendering, five viewport bounds and3 native-direction polylines checked; no page/console errors. UI screenshot capture uses explicit polling and known fit-animation settling, not early async truthiness. External evidence: D:/Agent/project-navigation/sites/travel-with-me/.local/time-assessment-2026-10-09/. Browser plugin not available; existing Playwright used, no dependency installation.
+- Local implementation is separate from release: no commit/push, no frozen-candidate CI, no human visual signature or public release. See work/time-assessment/implementation.md; management records preserve94 IDs/manual states.
+
+## 2026-10-08 — 时间评估首个增量
+
+见 `work/time-assessment/implementation.md`：check、220 单元、12 离线样例、33 E2E（15 skip）通过；新增 LIVE AI 1 次、地图 2 次通过。重复到访去重与路段失效已回归；复测字体网络加载失败记录保留。Docker Hub EOF 与 npm 审计 TLS 失败保留为 HOLD，未发布。
+
 ## 2026-10-02 — R1–R6 route truth and keyboard closure
 
 - Plan and sources: `docs/engineering/route-trust-repair-2026-10-02.md`; official AMap, W3C Tabs and Node child-process contracts.
@@ -1002,3 +1076,19 @@ git status --short
 **Residual Risk**
 
 - The workflow only helps if future tasks actively keep the blackboard and verification log current.
+
+## 2026-10-13 current candidate evidence
+
+Candidate 7577b4b: check PASS; 231 unit checks /21 files; 51 E2E PASS /15 device-scope skips /0 failures; 12 offline samples; official-registry audit 0; CI run38336778227 SUCCESS; AMap LIVE3 PASS; final DeepSeek call60 HTTP200,2153ms,usage4698. Budget60/60 exhausted. Docker candidate plus guarded rollback health/readiness/data precheck PASS; rollback1e164c4 refuses future schema and preserves raw storage, not lossless schema6 downgrade. Source ZIP independently extracted, npm ci/check/unit/offline PASS. Root causes repaired before regression tests: route ordering/Day10/junction, cancellation sessions, waiting range, early Day selection, map-null/native GL readiness. Four loaded-map viewport captures and stone-blue native-white-arrow detail observed; no human signature. Controlled business replay completed with no page exceptions or new AI calls. User canceled public demo. Latest manifest verifies artifact contents and derives HOLD; historical release pointer retained externally. Evidence, remaining tasks, installation/junction/network/package/replay harness failures and recovered state are recorded in D:/Agent/project-navigation/sites/travel-with-me/deliverables/travel-with-me/closeout-execution-2026-10-13.md and its .local evidence directory. No public deployment or merge performed.
+
+## 2026-11-01 GitHub visual showcase
+
+Expected: a product-focused README with real current screenshots and intact local setup links. Actual: custom SVG cover + 3 screenshots captured from localhost:8080 in isolated Playwright session (built-in Beijing sample); five Day 3 real routes and generated share preview observed. AI input only, no extraction request. Migrated technical details to docs/engineering/local-guide.md; corrected schema 6 and configured model description from source. Local references checked: README 23, guide 13, no missing paths; Prettier and git diff --check passed. Desktop 1440 and mobile 390 local GitHub-style preview: all four images loaded, no horizontal overflow. Source app reported only a favicon 404 and Canvas performance warning during capture. Snapshot references changed after asynchronous map loading; re-snapshot/find recovered before clicking. No runtime edits, publish, commit or deployment; GitHub-hosted rendering remains unverified. Preview: output/playwright/github-showcase-preview.html. Public assets total approximately 1.1 MiB; no storage quarantine needed.
+
+## 2026-11-01 main synchronization
+
+- Authorization: user requested current local progress on GitHub main and repository normalization. Merged origin/main (0f5f232) without conflicts; preserve eleven existing local product commits.
+- Updated README assets, engineering guide, changelog, roadmap, contribution setup, suspended-demo notice and repository description/topics. Include synthetic city inputs/materials; exclude local probes, runtime evidence and cold-storage archives with .gitignore.
+- Verification: npm run check PASS; 231 unit tests PASS on updated Vitest 4.1.12; 12 offline guide cases PASS; 51 browser tests PASS / 15 existing device-scope skips. Updated-lock browser run starts a fresh test server. README and five related documentation files have no missing local Markdown/HTML link targets.
+- Observed audit failure: one high + eight moderate. Compatible npm audit fix updates lockfile; npm audit --audit-level=high now exits 0, leaving five moderate ESLint/minimatch-chain entries. No force downgrade. Follow-up recorded in TODO.md.
+- Source publication only; no new paid AI calls, online demo deployment, commercial release or human acceptance. GitHub CI will verify the pushed commit on Node 22.22.1; local runtime is Node 24.15.0.
