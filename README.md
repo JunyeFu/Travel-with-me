@@ -16,6 +16,12 @@
 
 ---
 
+## 队友从这里开始
+
+- **安装或看演示**：[Android 开发版 APK、原生实录和中文字幕](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-dev-20261103)。
+- **在自己电脑上跑通**：[克隆仓库 → 申请高德 Key → 启动 Web 后端 → 连接手机](docs/operations/高德配置与本地部署.md)。网页与手机共用本地后端，开发版手机通过 ADB 转发 8193 端口。
+- **继续 Android 开发**：[Kotlin / Jetpack Compose 工程及构建说明](android/README.md)。
+
 ## 把旅行安排，放回同一张地图
 
 收藏夹里是攻略，备忘录里是地点，地图里是路线。**Travel With Me** 把这些准备工作放在一个中文旅行工作台里：左侧安排每天的节奏，右侧看清地点与路程，出发前再把计划整理成一张长图。
