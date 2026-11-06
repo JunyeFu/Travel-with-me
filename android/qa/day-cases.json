@@ -1,0 +1,577 @@
+[
+  {
+    "id": "late-600",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 10
+          },
+          "fixedStart": 550
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "within-window",
+      "completion": [34200, 34200],
+      "conflicts": [
+        {
+          "eventId": "e",
+          "late": [600, 600]
+        }
+      ]
+    }
+  },
+  {
+    "id": "wait-1200",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 20
+          },
+          "fixedStart": 570
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 600
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "within-window",
+      "completion": [34800, 35400],
+      "conflicts": []
+    }
+  },
+  {
+    "id": "possible-late",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e1",
+          "title": "e1",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 30
+          }
+        },
+        {
+          "id": "e2",
+          "title": "e2",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 10
+          },
+          "fixedStart": 570
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 600
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 600
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "within-window",
+      "completion": [34800, 36000],
+      "conflicts": [
+        {
+          "eventId": "e2",
+          "late": [0, 1200]
+        }
+      ]
+    }
+  },
+  {
+    "id": "on-time",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 10
+          },
+          "fixedStart": 560
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "within-window",
+      "completion": [34200, 34200],
+      "conflicts": []
+    }
+  },
+  {
+    "id": "midnight",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 20
+          },
+          "fixedStart": 1450
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 1430
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 1500
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "within-window",
+      "completion": [87600, 88200],
+      "conflicts": []
+    }
+  },
+  {
+    "id": "fractional-visit",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10.5,
+            "max": 20.5
+          }
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "within-window",
+      "completion": [33030, 33630],
+      "conflicts": []
+    }
+  },
+  {
+    "id": "missing-max",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": null
+          }
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    }
+  },
+  {
+    "id": "missing-leg",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 20
+          }
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          }
+        ]
+      }
+    },
+    "accepted": true,
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    }
+  },
+  {
+    "id": "negative-visit",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": -30,
+            "max": null
+          }
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": false,
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    }
+  },
+  {
+    "id": "reversed-visit",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 20,
+            "max": 10
+          }
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": false,
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    }
+  },
+  {
+    "id": "invalid-fixed",
+    "day": {
+      "id": "d",
+      "title": "评估测试",
+      "events": [
+        {
+          "id": "e",
+          "title": "e",
+          "locationId": "m",
+          "visit": {
+            "min": 10,
+            "max": 10
+          },
+          "fixedStart": 2880
+        }
+      ],
+      "plan": {
+        "start": {
+          "locationId": "s",
+          "minute": 540
+        },
+        "end": {
+          "locationId": "m",
+          "minute": 720
+        },
+        "legs": [
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 1200
+            }
+          },
+          {
+            "mode": "walking",
+            "estimate": {
+              "status": "real",
+              "seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    "accepted": false,
+    "expected": {
+      "status": "overrun",
+      "completion": [173400, 173400],
+      "conflicts": []
+    }
+  }
+]

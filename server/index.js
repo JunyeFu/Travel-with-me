@@ -778,6 +778,14 @@ function rejectLargeBodyByHeader(c, maxBytes) {
 }
 
 function enforceRateLimit(c, name, limit, windowMs, asJson = true, client = getClientIP(c)) {
+  if (!client) {
+    return asJson
+      ? c.json(
+          { error: 'CLIENT_IDENTITY_UNAVAILABLE', message: '无法确认请求来源，服务暂不可用。' },
+          503
+        )
+      : c.text('Client identity unavailable', 503);
+  }
   const now = Date.now();
   if (rateBuckets.size > 10000) pruneRateBuckets(now);
 
@@ -805,9 +813,8 @@ function pruneRateBuckets(now = Date.now()) {
 }
 
 function getClientIP(c) {
-  const forwarded = c.req.header('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return c.req.header('cf-connecting-ip') || c.req.header('x-real-ip') || 'local';
+  const bindings = c.env?.server || c.env;
+  return bindings?.incoming?.socket?.remoteAddress || null;
 }
 
 function isValidTileCoord(x, y, z) {

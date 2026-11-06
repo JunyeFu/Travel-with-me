@@ -1,0 +1,866 @@
+[
+  {
+    "id": "late-600",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "within-window",
+      "missing": [],
+      "completion": [34200, 34200],
+      "conflicts": [
+        {
+          "eventId": "e",
+          "late": [600, 600]
+        }
+      ],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": 34200,
+              "wait": 0,
+              "late": 600
+            }
+          ],
+          "completion": 34200
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": 34200,
+              "wait": 0,
+              "late": 600
+            }
+          ],
+          "completion": 34200
+        }
+      ]
+    },
+    "expected": {
+      "status": "within-window",
+      "completion": [34200, 34200],
+      "conflicts": [
+        {
+          "eventId": "e",
+          "late": [600, 600]
+        }
+      ]
+    },
+    "summary": "预计完成 09:30–09:30 · 终点可按时抵达 · e：预约迟到10分钟"
+  },
+  {
+    "id": "wait-1200",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "within-window",
+      "missing": [],
+      "completion": [34800, 35400],
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33000,
+              "start": 34200,
+              "departure": 34800,
+              "wait": 1200,
+              "late": 0
+            }
+          ],
+          "completion": 34800
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33000,
+              "start": 34200,
+              "departure": 35400,
+              "wait": 1200,
+              "late": 0
+            }
+          ],
+          "completion": 35400
+        }
+      ]
+    },
+    "expected": {
+      "status": "within-window",
+      "completion": [34800, 35400],
+      "conflicts": []
+    },
+    "summary": "预计完成 09:40–09:50 · 时间充足"
+  },
+  {
+    "id": "possible-late",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "within-window",
+      "missing": [],
+      "completion": [34800, 36000],
+      "conflicts": [
+        {
+          "eventId": "e2",
+          "late": [0, 1200]
+        }
+      ],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e1",
+              "arrival": 33000,
+              "start": 33000,
+              "departure": 33600,
+              "wait": 0,
+              "late": 0
+            },
+            {
+              "eventId": "e2",
+              "arrival": 34200,
+              "start": 34200,
+              "departure": 34800,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": 34800
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e1",
+              "arrival": 33000,
+              "start": 33000,
+              "departure": 34800,
+              "wait": 0,
+              "late": 0
+            },
+            {
+              "eventId": "e2",
+              "arrival": 35400,
+              "start": 35400,
+              "departure": 36000,
+              "wait": 0,
+              "late": 1200
+            }
+          ],
+          "completion": 36000
+        }
+      ]
+    },
+    "expected": {
+      "status": "within-window",
+      "completion": [34800, 36000],
+      "conflicts": [
+        {
+          "eventId": "e2",
+          "late": [0, 1200]
+        }
+      ]
+    },
+    "summary": "预计完成 09:40–10:00 · 终点可按时抵达 · e2：预约可能迟到20分钟"
+  },
+  {
+    "id": "on-time",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "within-window",
+      "missing": [],
+      "completion": [34200, 34200],
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": 34200,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": 34200
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": 34200,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": 34200
+        }
+      ]
+    },
+    "expected": {
+      "status": "within-window",
+      "completion": [34200, 34200],
+      "conflicts": []
+    },
+    "summary": "预计完成 09:30–09:30 · 时间充足"
+  },
+  {
+    "id": "midnight",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "within-window",
+      "missing": [],
+      "completion": [87600, 88200],
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 87000,
+              "start": 87000,
+              "departure": 87600,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": 87600
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 87000,
+              "start": 87000,
+              "departure": 88200,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": 88200
+        }
+      ]
+    },
+    "expected": {
+      "status": "within-window",
+      "completion": [87600, 88200],
+      "conflicts": []
+    },
+    "summary": "预计完成 次日 00:20–次日 00:30 · 时间充足"
+  },
+  {
+    "id": "fractional-visit",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "within-window",
+      "missing": [],
+      "completion": [33030, 33630],
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 32400,
+              "start": 32400,
+              "departure": 33030,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": 33030
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 32400,
+              "start": 32400,
+              "departure": 33630,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": 33630
+        }
+      ]
+    },
+    "expected": {
+      "status": "within-window",
+      "completion": [33030, 33630],
+      "conflicts": []
+    },
+    "summary": "预计完成 09:11–09:21 · 时间充足"
+  },
+  {
+    "id": "missing-max",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "incomplete",
+      "missing": ["e：补充有效停留区间"],
+      "completion": null,
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": null,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": null,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    },
+    "summary": "资料待补：e：补充有效停留区间"
+  },
+  {
+    "id": "missing-leg",
+    "passed": true,
+    "accepted": true,
+    "actual": {
+      "status": "incomplete",
+      "missing": ["补齐首尾及站间交通"],
+      "completion": null,
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": 34200,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": 34800,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    },
+    "summary": "资料待补：补齐首尾及站间交通"
+  },
+  {
+    "id": "negative-visit",
+    "passed": true,
+    "accepted": false,
+    "actual": {
+      "status": "incomplete",
+      "missing": ["e：补充有效停留区间"],
+      "completion": null,
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": null,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": null,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    },
+    "summary": "资料待补：e：补充有效停留区间"
+  },
+  {
+    "id": "reversed-visit",
+    "passed": true,
+    "accepted": false,
+    "actual": {
+      "status": "incomplete",
+      "missing": ["e：补充有效停留区间"],
+      "completion": null,
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": null,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 33600,
+              "departure": null,
+              "wait": 0,
+              "late": 0
+            }
+          ],
+          "completion": null
+        }
+      ]
+    },
+    "expected": {
+      "status": "incomplete",
+      "completion": null,
+      "conflicts": []
+    },
+    "summary": "资料待补：e：补充有效停留区间"
+  },
+  {
+    "id": "invalid-fixed",
+    "passed": true,
+    "accepted": false,
+    "actual": {
+      "status": "overrun",
+      "missing": [],
+      "completion": [173400, 173400],
+      "conflicts": [],
+      "scenarios": [
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 172800,
+              "departure": 173400,
+              "wait": 139200,
+              "late": 0
+            }
+          ],
+          "completion": 173400
+        },
+        {
+          "stops": [
+            {
+              "eventId": "e",
+              "arrival": 33600,
+              "start": 172800,
+              "departure": 173400,
+              "wait": 139200,
+              "late": 0
+            }
+          ],
+          "completion": 173400
+        }
+      ]
+    },
+    "expected": {
+      "status": "overrun",
+      "completion": [173400, 173400],
+      "conflicts": []
+    },
+    "summary": "预计完成 次日 00:10–次日 00:10 · 超时"
+  },
+  {
+    "id": "F9-empty-roundtrip",
+    "passed": true,
+    "observed": {
+      "trips": [],
+      "activeTripId": null
+    }
+  },
+  {
+    "id": "F9-capacity",
+    "passed": true,
+    "observed": 4
+  },
+  {
+    "id": "F1-guide-facts-and-confirmation",
+    "passed": true,
+    "observed": {
+      "id": "b71d16dd-bb9c-4a63-aefa-84f7de145243",
+      "title": "攻略行程",
+      "city": "北京",
+      "locations": {
+        "d32b1628-1936-49c3-9b36-c4b0fd392907": {
+          "name": "Museum",
+          "query": "Museum",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "2e01be07-6960-4e76-a487-76da50126ffb",
+          "title": "第 1 天",
+          "events": [
+            {
+              "id": "3b980b69-0ee3-443d-89e0-1a170fcbd919",
+              "title": "Museum",
+              "locationId": "d32b1628-1936-49c3-9b36-c4b0fd392907",
+              "timeSlot": "",
+              "note": "",
+              "sourceQuote": "",
+              "sourceFacts": {
+                "arrival": 540,
+                "duration": {
+                  "min": 60,
+                  "max": 90
+                },
+                "fixedCandidate": 550,
+                "transport": {
+                  "mode": "walking"
+                },
+                "startTransport": {
+                  "mode": "driving"
+                },
+                "quote": "原文"
+              },
+              "visit": {
+                "min": 60,
+                "max": 90,
+                "source": "guide"
+              }
+            }
+          ]
+        }
+      ],
+      "unscheduled": []
+    }
+  },
+  {
+    "id": "F1-facts-export-import",
+    "passed": true,
+    "observed": {
+      "id": "3b980b69-0ee3-443d-89e0-1a170fcbd919",
+      "title": "Museum",
+      "locationId": "d32b1628-1936-49c3-9b36-c4b0fd392907",
+      "timeSlot": "",
+      "note": "",
+      "sourceQuote": "",
+      "sourceFacts": {
+        "arrival": 540,
+        "duration": {
+          "min": 60,
+          "max": 90
+        },
+        "fixedCandidate": 550,
+        "transport": {
+          "mode": "walking"
+        },
+        "startTransport": {
+          "mode": "driving"
+        },
+        "quote": "原文"
+      },
+      "visit": {
+        "min": 60,
+        "max": 90,
+        "source": "guide"
+      }
+    }
+  },
+  {
+    "id": "F1-manual-mode-priority",
+    "passed": true,
+    "observed": {
+      "sourceFacts": {
+        "transport": {
+          "mode": "driving"
+        }
+      },
+      "routeToNext": {
+        "manual": true,
+        "mode": "riding"
+      }
+    }
+  },
+  {
+    "id": "F2-day-bounds",
+    "passed": true,
+    "observed": {
+      "id": "49aac84f-862d-46fd-b93f-a0457d31d489",
+      "title": "攻略行程",
+      "city": "北京",
+      "locations": {
+        "cc9b7871-2ecd-4e93-9d60-cd89ced292d6": {
+          "name": "Place1",
+          "query": "Place1",
+          "resolved": false
+        },
+        "4deb8b7c-bafb-4d02-8652-be4fe72c9b8f": {
+          "name": "Place2",
+          "query": "Place2",
+          "resolved": false
+        },
+        "5f4f0669-d113-4142-b676-f695a5110451": {
+          "name": "Place3",
+          "query": "Place3",
+          "resolved": false
+        },
+        "3b46079c-d375-4f48-b1ca-db3412c0d56b": {
+          "name": "Place4",
+          "query": "Place4",
+          "resolved": false
+        },
+        "a024d712-b347-4db6-8b18-c61ab08d2ba8": {
+          "name": "Place5",
+          "query": "Place5",
+          "resolved": false
+        },
+        "b05b1c85-3078-4945-ab03-69bf1ffb25a4": {
+          "name": "Place0",
+          "query": "Place0",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "4c3c240d-91d4-4e29-9e22-c30d6dae9188",
+          "title": "第 2 天",
+          "events": [
+            {
+              "id": "2cacee79-085e-4559-be84-b7674cb5787b",
+              "title": "Place5",
+              "locationId": "a024d712-b347-4db6-8b18-c61ab08d2ba8",
+              "timeSlot": "",
+              "note": "",
+              "sourceQuote": "quote5"
+            }
+          ]
+        },
+        {
+          "id": "9722e9c8-65ae-4b95-a077-112c3340019a",
+          "title": "第 30 天",
+          "events": [
+            {
+              "id": "5c9e350d-9442-470a-a692-054f1516aea7",
+              "title": "Place0",
+              "locationId": "b05b1c85-3078-4945-ab03-69bf1ffb25a4",
+              "timeSlot": "",
+              "note": "",
+              "sourceQuote": "quote0"
+            }
+          ]
+        }
+      ],
+      "unscheduled": [
+        {
+          "id": "7792d659-11ac-426c-a777-f67ae3a0dcb7",
+          "title": "Place1",
+          "locationId": "cc9b7871-2ecd-4e93-9d60-cd89ced292d6",
+          "timeSlot": "",
+          "note": "",
+          "sourceQuote": "quote1"
+        },
+        {
+          "id": "4dbcc735-5694-4d0b-8cd3-422cfb930ad8",
+          "title": "Place2",
+          "locationId": "4deb8b7c-bafb-4d02-8652-be4fe72c9b8f",
+          "timeSlot": "",
+          "note": "",
+          "sourceQuote": "quote2"
+        },
+        {
+          "id": "6685a085-65b8-4b5c-90ca-46f062ba8c6c",
+          "title": "Place3",
+          "locationId": "5f4f0669-d113-4142-b676-f695a5110451",
+          "timeSlot": "",
+          "note": "",
+          "sourceQuote": "quote3"
+        },
+        {
+          "id": "d9696fd4-1580-4790-80a0-c408b70c98b0",
+          "title": "Place4",
+          "locationId": "3b46079c-d375-4f48-b1ca-db3412c0d56b",
+          "timeSlot": "",
+          "note": "",
+          "sourceQuote": "quote4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "F3-coordinate-range",
+    "passed": true,
+    "observed": "999 rejected, zero and geographic bounds accepted"
+  },
+  {
+    "id": "F3-invalid-import",
+    "passed": true,
+    "observed": {
+      "id": "440f506e-3dcf-45ec-9838-f3409301aeef",
+      "title": "Coordinates",
+      "city": "北京",
+      "locations": {
+        "bad": {
+          "name": "bad",
+          "lnglat": [999, 999]
+        }
+      },
+      "days": [
+        {
+          "id": "b421f1e4-4094-469b-bc29-e79ad7a55575",
+          "title": "第一天",
+          "events": []
+        }
+      ],
+      "unscheduled": []
+    }
+  },
+  {
+    "id": "F3-invalid-poi",
+    "passed": true,
+    "observed": {}
+  },
+  {
+    "id": "F4-missing-rail",
+    "passed": true,
+    "observed": "no false real route"
+  },
+  {
+    "id": "F4-complete-rail",
+    "passed": true,
+    "observed": 1
+  },
+  {
+    "id": "F4-empty-rail-placeholder",
+    "passed": true,
+    "observed": 1
+  },
+  {
+    "id": "F4-partial-geometry",
+    "passed": true,
+    "observed": "complete bus cannot hide missing railway"
+  },
+  {
+    "id": "F4-missing-walk",
+    "passed": true,
+    "observed": "no false real route"
+  },
+  {
+    "id": "F4-same-point",
+    "passed": true,
+    "observed": 0
+  },
+  {
+    "id": "Q10-dangling-reference",
+    "passed": true,
+    "observed": "rejected"
+  },
+  {
+    "id": "Q10-duplicate-id",
+    "passed": true,
+    "observed": "rejected"
+  },
+  {
+    "id": "F14-image-4096",
+    "passed": true,
+    "observed": {
+      "noteChars": 4096,
+      "accepted": true,
+      "elapsedMs": 103.003
+    }
+  },
+  {
+    "id": "F14-image-16384",
+    "passed": true,
+    "observed": {
+      "noteChars": 16384,
+      "accepted": false,
+      "elapsedMs": 7.0501
+    }
+  },
+  {
+    "id": "F14-image-65536",
+    "passed": true,
+    "observed": {
+      "noteChars": 65536,
+      "accepted": false,
+      "elapsedMs": 6.3602
+    }
+  },
+  {
+    "id": "F14-option-notes",
+    "passed": true,
+    "observed": 504
+  },
+  {
+    "id": "F14-option-traffic",
+    "passed": true,
+    "observed": 504
+  },
+  {
+    "id": "F14-option-unscheduled",
+    "passed": true,
+    "observed": 612
+  }
+]

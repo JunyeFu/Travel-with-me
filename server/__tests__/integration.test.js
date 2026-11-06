@@ -3,6 +3,8 @@ import { Buffer } from 'node:buffer';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { request as httpRequest } from 'node:http';
+import { serve } from '@hono/node-server';
 
 let testDirectory = '';
 let testDatabase = '';
@@ -32,6 +34,9 @@ async function getApp(overrides = {}) {
   setTestEnv(overrides);
   const mod = await import('../index.js');
   closeCurrentDatabase = (await import('../rag/db.js')).closeDB;
+  const request = mod.app.request.bind(mod.app);
+  mod.app.request = (input, init, env = { incoming: { socket: { remoteAddress: '127.0.0.1' } } }) =>
+    request(input, init, env);
   return mod.app;
 }
 
@@ -60,6 +65,124 @@ describe('server integration', () => {
     cleanupTmp();
     process.env = { ...originalEnv };
     vi.restoreAllMocks();
+  });
+
+  describe('trusted connection quota', () => {
+    const body = JSON.stringify({
+      text: '杭州旅游攻略，第一天游览西湖，第二天参观灵隐寺，下午到河坊街散步，晚上返回住处休息。'.repeat(
+        2
+      )
+    });
+    function supplier() {
+      return vi.spyOn(globalThis, 'fetch').mockImplementation(
+        async () =>
+          new Response(
+            JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    content: JSON.stringify({ guide_type: 'daily_itinerary', events: [] })
+                  }
+                }
+              ]
+            }),
+            { headers: { 'content-type': 'application/json' } }
+          )
+      );
+    }
+    it('ignores forwarding headers and remote ports while counting separate trusted addresses', async () => {
+      const app = await getApp({
+        DEEPSEEK_API_KEY: 'test-only',
+        RAG_ENABLED: 'false',
+        AI_RATE_LIMIT: '2'
+      });
+      const upstream = supplier();
+      const ask = (headers = {}, address = '127.0.0.1', port = 1000) =>
+        app.request(
+          '/_ai/extract-guide',
+          {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', ...headers },
+            body
+          },
+          { incoming: { socket: { remoteAddress: address, remotePort: port } } }
+        );
+      expect((await ask()).status).toBe(200);
+      expect((await ask()).status).toBe(200);
+      expect((await ask()).status).toBe(429);
+      for (const header of ['x-forwarded-for', 'x-real-ip', 'cf-connecting-ip']) {
+        expect((await ask({ [header]: '203.0.113.2' }, '127.0.0.1', 2000)).status).toBe(429);
+      }
+      expect(upstream).toHaveBeenCalledTimes(2);
+      expect((await ask({}, '127.0.0.2')).status).toBe(200);
+      expect(upstream).toHaveBeenCalledTimes(3);
+    });
+    it('rejects missing connection identity before a supplier call', async () => {
+      const app = await getApp({ DEEPSEEK_API_KEY: 'test-only', RAG_ENABLED: 'false' });
+      const upstream = supplier();
+      const response = await app.request(
+        '/_ai/extract-guide',
+        {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-forwarded-for': '203.0.113.1'
+          },
+          body
+        },
+        {}
+      );
+      expect(response.status).toBe(503);
+      expect((await response.json()).error).toBe('CLIENT_IDENTITY_UNAVAILABLE');
+      expect(upstream).not.toHaveBeenCalled();
+    });
+    it('enforces the quota over real Node HTTP connections', async () => {
+      const app = await getApp({
+        DEEPSEEK_API_KEY: 'test-only',
+        RAG_ENABLED: 'false',
+        AI_RATE_LIMIT: '2'
+      });
+      const upstream = supplier();
+      let server;
+      const port = await new Promise(resolve => {
+        server = serve({ fetch: app.fetch, hostname: '127.0.0.1', port: 0 }, info =>
+          resolve(info.port)
+        );
+      });
+      const ask = ip =>
+        new Promise((resolve, reject) => {
+          const request = httpRequest(
+            {
+              hostname: '127.0.0.1',
+              port,
+              path: '/_ai/extract-guide',
+              method: 'POST',
+              agent: false,
+              headers: {
+                'content-type': 'application/json',
+                'content-length': Buffer.byteLength(body),
+                'x-forwarded-for': ip
+              }
+            },
+            response => {
+              response.resume();
+              response.on('end', () => resolve(response.statusCode));
+            }
+          );
+          request.on('error', reject);
+          request.end(body);
+        });
+      try {
+        expect(await ask('203.0.113.1')).toBe(200);
+        expect(await ask('203.0.113.2')).toBe(200);
+        expect(await ask('203.0.113.3')).toBe(429);
+        expect(upstream).toHaveBeenCalledTimes(2);
+      } finally {
+        await new Promise((resolve, reject) =>
+          server.close(error => (error ? reject(error) : resolve()))
+        );
+      }
+    });
   });
 
   describe('public demo boundary', () => {
@@ -117,19 +240,27 @@ describe('server integration', () => {
           .status
       ).toBe(503);
     });
-    it('limits globally even when forwarded IP changes', async () => {
+    it('limits globally even across distinct trusted clients', async () => {
       const app = await getApp(demo);
       for (let i = 0; i < 12; i++) {
-        const res = await app.request('/_ai/extract-guide', {
-          method: 'POST',
-          headers: { authorization, 'x-forwarded-for': `198.51.100.${i}` }
-        });
+        const res = await app.request(
+          '/_ai/extract-guide',
+          {
+            method: 'POST',
+            headers: { authorization, 'x-forwarded-for': `198.51.100.${i}` }
+          },
+          { incoming: { socket: { remoteAddress: `198.51.100.${i}` } } }
+        );
         expect(res.status).toBe(503);
       }
-      const res = await app.request('/_ai/extract-guide', {
-        method: 'POST',
-        headers: { authorization, 'x-forwarded-for': '203.0.113.1' }
-      });
+      const res = await app.request(
+        '/_ai/extract-guide',
+        {
+          method: 'POST',
+          headers: { authorization, 'x-forwarded-for': '203.0.113.1' }
+        },
+        { incoming: { socket: { remoteAddress: '203.0.113.1' } } }
+      );
       expect(res.status).toBe(429);
       expect(res.headers.get('retry-after')).toBeTruthy();
     });

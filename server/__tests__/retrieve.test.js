@@ -117,3 +117,33 @@ describe('formatRetrievedContext', () => {
     expect(formatted).toContain('---');
   });
 });
+
+describe('retrieval evidence preservation', () => {
+  beforeEach(() => initDB(':memory:'));
+  afterEach(() => closeDB());
+  it('keeps a relevant tail occurrence in the snippet and final context', () => {
+    const source = '出发前准备衣物和日用品。'.repeat(65) + '最后一天参观灵隐寺，入口在法云弄。';
+    const id = saveGuide({ source_text: source, extracted: '{}', city: '杭州' });
+    const index = new BM25Index();
+    index.rebuildFromDB();
+    const results = retrieveGuides(index, '灵隐寺', { topK: 1, maxSnippetLength: 500 });
+    expect(results[0].id).toBe(id);
+    expect(results[0].snippet).toContain('灵隐寺');
+    expect(results[0].snippet.length).toBeLessThanOrEqual(500);
+    expect(source).toContain(results[0].snippet);
+    expect(formatRetrievedContext(results)).toContain('灵隐寺');
+  });
+  it('recalls Chinese compound place names and case variants after rebuilding', () => {
+    saveGuide({ source_text: '杭州灵隐寺旅游攻略', extracted: '{}', city: '杭州' });
+    const english = saveGuide({
+      source_text: 'Universal Studios Hollywood is a theme park.',
+      extracted: '{}',
+      city: 'Hollywood'
+    });
+    const index = new BM25Index();
+    index.rebuildFromDB();
+    expect(retrieveGuides(index, '灵隐寺')).toHaveLength(1);
+    expect(retrieveGuides(index, 'universal studios hollywood')[0].id).toBe(english);
+    expect(retrieveGuides(index, 'Universal Studios Hollywood')[0].id).toBe(english);
+  });
+});

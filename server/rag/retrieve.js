@@ -22,12 +22,31 @@ export function retrieveGuides(bm25Index, queryText, { topK = 3, maxSnippetLengt
       score: results[i].score,
       city: guide.city,
       guideType: guide.guide_type,
-      snippet: guide.source_text.substring(0, maxSnippetLength)
+      snippet: matchedSnippet(
+        guide.source_text,
+        tokens,
+        bm25Index,
+        results[i].docId,
+        maxSnippetLength
+      )
     });
     if (formatted.length >= topK) break;
   }
 
   return formatted;
+}
+
+function matchedSnippet(source, tokens, index, docId, length) {
+  const normalized = source.toLowerCase();
+  const matches = tokens
+    .filter(token => index.invertedIndex.get(token)?.has(docId))
+    .sort((a, b) => index.invertedIndex.get(a).size - index.invertedIndex.get(b).size);
+  const anchor = matches.map(token => normalized.indexOf(token)).find(offset => offset >= 0);
+  const start =
+    anchor === undefined
+      ? 0
+      : Math.max(0, Math.min(anchor - Math.floor(length / 3), source.length - length));
+  return source.substring(start, start + length);
 }
 
 export function formatRetrievedContext(results) {
