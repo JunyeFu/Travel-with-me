@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">Travel With Me · 随行手账</title>
+  <desc id="desc">让每次出发，都有章可循。暖纸色与墨绿的旅行规划品牌封面；右侧为路线示意插画，不代表真实地图数据。</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#b8c9bb" stroke-opacity=".1"/></pattern>
+    <clipPath id="panel"><rect x="930" y="36" width="634" height="688" rx="18"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="1598" height="758" rx="24" fill="#f6f2eb" stroke="#e4ddd1"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+    <rect x="68" y="64" width="46" height="46" rx="12" fill="#b95e46"/>
+    <path d="m81 87 11 10 10-24-21 14Z" fill="none" stroke="#fffdf8" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="130" y="84" fill="#243c34" font-size="21" font-weight="700" letter-spacing="2.4">TRAVEL WITH ME</text>
+    <text x="131" y="109" fill="#81796d" font-size="15" letter-spacing="3">随行手账</text>
+    <path d="M68 151H862" stroke="#dcd4c7"/>
+    <text x="68" y="211" fill="#a85a44" font-size="16" letter-spacing="3.4">A LITTLE PLANNING. A BETTER JOURNEY.</text>
+    <text x="62" y="327" fill="#243c34" font-size="84" font-weight="700" letter-spacing="2">让每次出发，</text>
+    <text x="62" y="438" fill="#243c34" font-size="84" font-weight="700" letter-spacing="2">都有章可循。</text>
+    <text x="70" y="507" fill="#797265" font-size="25">从攻略到路线，从行前准备到随身手账。</text>
+    <path d="M68 590H862" stroke="#dcd4c7"/>
+    <g fill="#243c34" font-size="23" font-weight="600"><text x="68" y="638">整理行程</text><text x="335" y="638">看清路程</text><text x="601" y="638">带走计划</text></g>
+    <g fill="#8b8275" font-size="14" letter-spacing="1.6"><text x="69" y="668">ITINERARY</text><text x="336" y="668">ROUTE</text><text x="602" y="668">JOURNAL</text></g>
+    <path d="M295 615V671M560 615V671" stroke="#dcd4c7"/>
+    <g clip-path="url(#panel)">
+      <rect x="930" y="36" width="634" height="688" fill="#243e35"/>
+      <rect x="930" y="36" width="634" height="688" fill="url(#grid)"/>
+      <path d="M895 263 1187 78l331 81M960 622l260-192 381 15M1071 756l153-217-61-174 201-208" fill="none" stroke="#52675a" stroke-width="26" stroke-opacity=".36"/>
+      <path d="M1019 554c-6-119 59-216 168-215s122 129 216 98 105-128 61-225" fill="none" stroke="#627e6b" stroke-width="37" stroke-linecap="round"/>
+      <path d="M1019 554c-6-119 59-216 168-215s122 129 216 98 105-128 61-225" fill="none" stroke="#e5c5a5" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="1019" cy="554" r="15" fill="#d48b66" stroke="#243e35" stroke-width="6"/>
+      <circle cx="1187" cy="339" r="13" fill="#f6f2eb" stroke="#243e35" stroke-width="6"/>
+      <circle cx="1403" cy="437" r="13" fill="#f6f2eb" stroke="#243e35" stroke-width="6"/>
+      <circle cx="1464" cy="212" r="15" fill="#d48b66" stroke="#243e35" stroke-width="6"/>
+      <g fill="#f0e9dc" font-size="18"><text x="1043" y="561">出发</text><text x="1148" y="304">城市漫游</text><text x="1344" y="486">慢一点，看看风景</text></g>
+      <g fill="#bfd0bf"><text x="976" y="103" font-size="14" letter-spacing="3">YOUR JOURNEY, CONNECTED.</text><text x="976" y="670" font-size="17" letter-spacing="2">WEB × ANDROID</text><text x="1515" y="670" text-anchor="end" font-size="14">01 — 03</text></g>
+      <path d="M976 628H1518" stroke="#607265" stroke-opacity=".6"/>
+      <g transform="translate(1425 115)" stroke="#a7bbab" fill="none" stroke-width="1.5"><circle r="22"/><path d="M0-33V33M-33 0H33"/><path d="m0-17-5 23 5-5 5 5Z" fill="#e5c5a5" stroke="none"/></g>
+    </g>
+  </g>
+</svg>

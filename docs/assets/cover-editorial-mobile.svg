@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="700" viewBox="0 0 640 700" role="img" aria-labelledby="title desc">
+  <title id="title">Travel With Me · 随行手账</title>
+  <desc id="desc">让每次出发，都有章可循。移动端品牌封面，下方为抽象路线插画。</desc>
+  <defs><clipPath id="map"><rect x="24" y="362" width="592" height="314" rx="14"/></clipPath></defs>
+  <rect x="1" y="1" width="638" height="698" rx="20" fill="#f6f2eb" stroke="#e4ddd1"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+    <rect x="36" y="37" width="36" height="36" rx="10" fill="#b95e46"/>
+    <path d="m46 55 9 8 8-20-17 12Z" fill="none" stroke="#fffdf8" stroke-width="2" stroke-linejoin="round"/>
+    <text x="88" y="53" fill="#243c34" font-size="17" font-weight="700" letter-spacing="2">TRAVEL WITH ME</text>
+    <text x="88" y="76" fill="#81796d" font-size="14" letter-spacing="2">随行手账</text>
+    <path d="M36 107H604" stroke="#dcd4c7"/>
+    <text x="34" y="193" fill="#243c34" font-size="59" font-weight="700">让每次出发，</text>
+    <text x="34" y="272" fill="#243c34" font-size="59" font-weight="700">都有章可循。</text>
+    <text x="38" y="322" fill="#797265" font-size="22">从攻略到路线，从准备到出发。</text>
+    <g clip-path="url(#map)">
+    <rect x="24" y="362" width="592" height="314" rx="14" fill="#243e35"/>
+    <path d="m24 490 197-105 161 45 234-49M105 676l163-133 208 54 140-69" stroke="#597160" stroke-opacity=".45" stroke-width="23" fill="none"/>
+    <path d="M80 585c70-174 169-156 216-83s179 92 245-63" stroke="#718c76" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <path d="M80 585c70-174 169-156 216-83s179 92 245-63" stroke="#e5c5a5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g stroke="#243e35" stroke-width="5"><circle cx="80" cy="585" r="13" fill="#d48b66"/><circle cx="296" cy="502" r="11" fill="#f6f2eb"/><circle cx="541" cy="439" r="13" fill="#d48b66"/></g>
+    <text x="57" y="413" fill="#bfd0bf" font-size="14" letter-spacing="2">YOUR JOURNEY, CONNECTED.</text>
+    <text x="57" y="645" fill="#f0e9dc" font-size="18" letter-spacing="2">整理行程 · 看清路程 · 带走计划</text>
+    </g>
+  </g>
+</svg>
