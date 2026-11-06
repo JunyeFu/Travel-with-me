@@ -1,6 +1,8 @@
 package me.travel.journal
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -89,7 +91,7 @@ fun parseRoad(body: JSONObject, mode: String): Road {
 }
 
 @Composable
-fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSONObject) -> Unit) {
+fun ColumnScope.RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSONObject) -> Unit) {
     val locations = t.getJSONObject("locations")
     fun loc(e: JSONObject) = locations.optJSONObject(e.optString("locationId"))
     val pts = events.mapNotNull { xy(loc(it)) }
@@ -165,7 +167,7 @@ fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSO
             } else map.zoomToBoundingBox(BoundingBox.fromGeoPoints(pts), false, 75)
         }
     }
-    AndroidView({ map }, Modifier.fillMaxWidth().height(360.dp).clipToBounds()) { view ->
+    AndroidView({ map }, Modifier.fillMaxWidth().weight(1f).clipToBounds()) { view ->
         view.overlays.clear()
         roads
             .filterNotNull()
@@ -197,7 +199,9 @@ fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSO
         view.invalidate()
     }
     Text("地图数据 © 高德地图", style = MaterialTheme.typography.labelSmall)
-    roads.forEachIndexed { i, r ->
+    Column(Modifier.fillMaxWidth().weight(0.3f, fill = false).heightIn(max = 144.dp)
+        .verticalScroll(rememberScrollState())) {
+      roads.forEachIndexed { i, r ->
         Text(
             "${i+1}. " +
                 events[i].title() +
@@ -208,5 +212,6 @@ fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSO
                     ?: "未取得路线"),
             style = MaterialTheme.typography.bodySmall,
         )
+      }
     }
 }

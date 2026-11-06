@@ -269,12 +269,12 @@ fun renderImage(t: JSONObject, notes: Boolean, transport: Boolean, unscheduled: 
     }
     val bitmap = Bitmap.createBitmap(900, 180 + wrapped.size * 54, Bitmap.Config.RGB_565)
     val c = Canvas(bitmap)
-    c.drawColor(Color.rgb(248, 244, 233))
+    c.drawColor(Color.rgb(252, 252, 251))
     p.color = Color.rgb(173, 76, 49)
     p.textSize = 24f
     c.drawText("TRAVEL WITH ME   /   随行手账", 42f, 54f, p)
     wrapped.forEachIndexed { i, line ->
-        p.color = if (line.startsWith("DAY")) Color.rgb(173, 76, 49) else Color.rgb(35, 59, 48)
+        p.color = if (line.startsWith("DAY")) Color.rgb(173, 76, 49) else Color.rgb(36, 36, 35)
         p.textSize = if (i == 0) 42f else 31f
         c.drawText(line, 42f, 126f + i * 54, p)
     }

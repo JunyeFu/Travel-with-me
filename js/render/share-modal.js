@@ -18,6 +18,7 @@ export const openShareModal = modalSingleton(
     currentFilename = filename;
     isRegenerating = false;
     generationId += 1;
+    let copyResetTimer = null;
     currentOptions = normalizeShareOptions(shareOptions || {});
 
     const root = document.createElement('div');
@@ -25,12 +26,14 @@ export const openShareModal = modalSingleton(
     root.innerHTML = `
     <div class="modal workspace-workbench share-modal" role="dialog" aria-modal="true" aria-label="分享长图">
       <aside class="workbench-rail share-workbench-rail">
-        <button type="button" class="modal-close workbench-back-btn" aria-label="返回行程">← 返回行程</button>
+        <header>
         <div class="workbench-heading-row">
-          <div><p class="workbench-eyebrow">行程工具</p><h2>分享长图</h2></div>
+          <h2>分享长图</h2>
+          <button type="button" class="modal-close" aria-label="返回行程">×</button>
         </div>
         ${tripSummary ? `<p class="workbench-trip-summary">${escapeHTML(tripSummary.title || '')} · ${tripSummary.dayCount} 天 · ${tripSummary.locationCount} 个地点</p>` : ''}
-        <p class="workbench-copy">修改内容后会实时生成新预览；完成前保留上一张可用长图。</p>
+        </header>
+        <div class="share-settings">
         <div class="share-options-panel" aria-label="分享内容">
           <label class="share-options-row"><input type="checkbox" class="share-option-input share-include-notes" data-share-option="includeNotes" ${
             currentOptions.includeNotes ? 'checked' : ''
@@ -42,7 +45,8 @@ export const openShareModal = modalSingleton(
             currentOptions.includeUnscheduled ? 'checked' : ''
           } /><span>包含未排期地点</span></label>
         </div>
-        <div class="share-generation-status success" aria-live="off">预览已更新 · 刚刚</div>
+        <div class="share-generation-status success" aria-live="off" hidden></div>
+        </div>
         <div class="share-workbench-actions">
           <button type="button" class="secondary-btn share-copy-image-btn">复制图片</button>
           <button type="button" class="modal-submit share-download-btn">下载长图</button>
@@ -63,9 +67,22 @@ export const openShareModal = modalSingleton(
       if (isRegenerating) return;
       handlers.onDownload?.(currentImageUrl, currentFilename);
     });
-    root.querySelector('.share-copy-image-btn').addEventListener('click', () => {
+    root.querySelector('.share-copy-image-btn').addEventListener('click', async () => {
       if (isRegenerating) return;
-      handlers.onCopyImage?.(currentImageUrl);
+      const copied = await h.onCopyImage?.(currentImageUrl);
+      if (!copied || !root.isConnected) return;
+      const button = root.querySelector('.share-copy-image-btn');
+      clearTimeout(copyResetTimer);
+      button.classList.remove('copy-feedback-fading');
+      button.innerHTML = '<span class="copy-feedback-mark" aria-hidden="true">✓</span> 已复制';
+      copyResetTimer = setTimeout(() => {
+        if (!root.isConnected) return;
+        button.classList.add('copy-feedback-fading');
+        copyResetTimer = setTimeout(() => {
+          button.textContent = '复制图片';
+          button.classList.remove('copy-feedback-fading');
+        }, 180);
+      }, 2500);
     });
     root.querySelectorAll('.share-option-input').forEach(input => {
       input.addEventListener('change', e => {
@@ -78,6 +95,7 @@ export const openShareModal = modalSingleton(
     });
 
     document.body.appendChild(root);
+    return () => clearTimeout(copyResetTimer);
   }
 );
 
@@ -90,7 +108,7 @@ export function updateShareImage(imageUrl, filename, ownerId = generationId) {
   const img = modal.querySelector('.share-image-preview img');
   if (img) img.src = imageUrl;
   setLoading(false, modal);
-  setGenerationStatus('预览已更新 · 刚刚', 'success', modal);
+  setGenerationStatus('预览已更新', 'success', modal);
   return true;
 }
 
@@ -127,6 +145,7 @@ function setGenerationStatus(text, state, root) {
   if (!status) return;
   status.className = `share-generation-status ${state}`;
   status.textContent = text;
+  status.hidden = state === 'success';
 }
 
 function normalizeShareOptions(options = {}) {

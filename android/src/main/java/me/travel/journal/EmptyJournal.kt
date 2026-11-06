@@ -5,9 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import java.io.File
 import java.io.IOException
@@ -46,9 +48,9 @@ fun EmptyJournal(ctx: ComponentActivity, workspace: JSONObject, raw: String, bac
         next.put("activeTripId", candidate.getString("id"))
         if (commit(next)) modal = ""
     }
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().background(paper).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
         Heading("随行手账")
-        Text("还没有旅行路线，创建一条或导入已有工作区。")
+        Text("还没有旅行路线")
         if (saveError.isNotEmpty()) Text(saveError, color = clay)
         if (message.isNotEmpty()) Text(message, color = clay)
         Action("新建路线") { modal = "新建路线" }

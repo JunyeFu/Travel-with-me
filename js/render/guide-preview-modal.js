@@ -1,5 +1,5 @@
 import { TIME_SLOT_OPTIONS, normalizeTimeSlot } from '../time-slots.js';
-import { escapeHTML } from '../utils.js';
+import { escapeHTML, getTransportLabel } from '../utils.js';
 import { modalSingleton } from './modal-base.js';
 import { MAX_GUIDE_DAYS } from '../guide-import-cleanup.js';
 
@@ -42,18 +42,13 @@ function renderBody(body) {
   const activeEvents = draft.events.filter(event => !event.deleted);
   const unresolvedEvents = activeEvents.filter(event => !event.matched && !event.keepUnmatched);
   body.innerHTML = `
-    ${renderProgressRail()}
-    <div class="guide-preview-summary ${draft.guideType}">
-      <div class="guide-preview-type">${escapeHTML(getGuideTypeText(draft.guideType))}</div>
-      ${draft.warnings.length ? `<div class="guide-preview-warnings">${draft.warnings.map(escapeHTML).join(' / ')}</div>` : ''}
-      <div class="guide-preview-source">原文摘要：${escapeHTML(String(draft.sourceText || '').slice(0, 120) || '未保留原文')}</div>
-    </div>
+    ${draft.warnings.length ? `<div class="guide-preview-summary guide-preview-warnings">${draft.warnings.map(escapeHTML).join(' / ')}</div>` : ''}
     <div class="guide-preview-title-row">
       <label>行程标题</label>
       <input type="text" class="guide-preview-title" value="${escapeHTML(draft.title || '')}" placeholder="给新行程起个名字" />
     </div>
     <div class="guide-preview-meta">
-      <span>${escapeHTML(draft.city || '未识别城市')}</span>
+      ${draft.city ? `<span>${escapeHTML(draft.city)}</span>` : ''}
       <span>${activeEvents.length} 个地点</span>
       <span>${activeEvents.filter(event => event.matched).length} 个已匹配</span>
     </div>
@@ -64,7 +59,7 @@ function renderBody(body) {
       </div>
       ${renderRepairPanel(activeEvents)}
     </div>
-    ${unresolvedEvents.length ? `<p class="guide-preview-decision-hint">还有 ${unresolvedEvents.length} 个未匹配地点，请绑定候选或明确保留未匹配。</p>` : ''}
+    ${unresolvedEvents.length ? `<p class="guide-preview-decision-hint">${unresolvedEvents.length} 个地点待确认</p>` : ''}
     <div class="modal-actions guide-preview-actions">
       <button type="button" class="modal-cancel guide-preview-back">返回输入</button>
       <button type="button" class="modal-submit guide-preview-confirm" ${activeEvents.length && !unresolvedEvents.length ? '' : 'disabled'}>导入为新行程</button>
@@ -78,10 +73,11 @@ function renderDayGroups(events) {
   let html = '';
   for (let day = 1; day <= maxDay; day += 1) {
     const dayEvents = events.filter(event => event.day === day);
+    if (!dayEvents.length) continue;
     html += `
       <section class="guide-preview-group">
         <h3>Day ${day}</h3>
-        ${dayEvents.length ? dayEvents.map(renderEventCard).join('') : '<p class="guide-preview-empty">这一天还没有地点</p>'}
+        ${dayEvents.map(renderEventCard).join('')}
       </section>
     `;
   }
@@ -90,10 +86,11 @@ function renderDayGroups(events) {
 
 function renderUnscheduledGroup(events) {
   const unscheduled = events.filter(event => event.day == null);
+  if (!unscheduled.length) return '';
   return `
     <section class="guide-preview-group guide-preview-unscheduled">
       <h3>未排期</h3>
-      ${unscheduled.length ? unscheduled.map(renderEventCard).join('') : '<p class="guide-preview-empty">没有未排期地点</p>'}
+      ${unscheduled.map(renderEventCard).join('')}
     </section>
   `;
 }
@@ -101,9 +98,19 @@ function renderUnscheduledGroup(events) {
 function renderEventCard(event) {
   const status = event.matched ? '✓ 已匹配' : '× 未匹配';
   const menuOpen = openActionEventId === event.id;
-  const addr = event.matched
-    ? event.poi?.addr || event.poi?.district || '已选择地图地点'
-    : '未匹配到地图地点，导入后可手动搜索绑定';
+  const addr = event.matched ? event.poi?.addr || event.poi?.district || '已选择地图地点' : '';
+  const facts = event.sourceFacts;
+  const timing = [
+    facts?.timeText,
+    facts?.duration ? `${facts.duration.min}—${facts.duration.max} 分钟` : '',
+    facts?.transport?.preference === 'subway'
+      ? '地铁'
+      : facts?.transport?.mode
+        ? getTransportLabel(facts.transport.mode)
+        : ''
+  ]
+    .filter(Boolean)
+    .join(' · ');
   return `
     <article class="guide-preview-event ${event.matched ? '' : 'unmatched'} ${selectedRepairEventId === event.id ? 'selected' : ''}" data-event-id="${escapeHTML(event.id)}">
       <div class="guide-preview-event-main">
@@ -111,8 +118,8 @@ function renderEventCard(event) {
           <span>标题</span>
           <input type="text" class="guide-preview-event-title-input" value="${escapeHTML(getEventTitle(event))}" aria-label="编辑日程标题" />
         </label>
-        <div class="guide-preview-event-addr">${escapeHTML(addr)}</div>
-          ${event.sourceFacts ? `<p class="plan-source">原文时间：${escapeHTML(event.sourceFacts.timeText || '未明确')} · 停留 ${event.sourceFacts.duration ? `${event.sourceFacts.duration.min}—${event.sourceFacts.duration.max} 分钟` : '待填写'} · 交通 ${escapeHTML(event.sourceFacts.transport?.preference === 'subway' ? '地铁' : event.sourceFacts.transport?.mode || '待确认')}</p>` : ''}
+        ${addr ? `<div class="guide-preview-event-addr">${escapeHTML(addr)}</div>` : ''}
+        ${timing ? `<p class="guide-preview-event-facts">${escapeHTML(timing)}</p>` : ''}
         <label class="guide-preview-edit-field guide-preview-note-field">
           <span>备注</span>
           <textarea class="guide-preview-event-note-input" aria-label="编辑日程备注" rows="2">${escapeHTML(event.note || '')}</textarea>
@@ -127,24 +134,11 @@ function renderEventCard(event) {
   `;
 }
 
-function renderProgressRail() {
-  return `<div class="guide-import-progress guide-preview-progress" data-step="previewing">
-    <div class="guide-import-progress-track">
-      ${['AI 解析', '匹配地点', '确认预览', '完成']
-        .map(
-          (label, index) =>
-            `<div class="guide-import-step ${index < 2 ? 'done' : index === 2 ? 'active' : ''}"><span class="guide-import-step-dot"></span><span class="guide-import-step-label">${label}</span></div>`
-        )
-        .join('')}
-    </div>
-  </div>`;
-}
-
 function renderRepairPanel(events) {
   const unmatched = events.filter(event => !event.matched);
   const event = events.find(item => item.id === selectedRepairEventId) || unmatched[0];
   if (!event) {
-    return '<aside class="guide-repair-panel complete"><strong>地点匹配已完成</strong><p>可以检查标题和备注后导入。</p></aside>';
+    return '';
   }
   selectedRepairEventId = event.id;
   const results = Array.isArray(event.searchResults) ? event.searchResults : [];
@@ -184,8 +178,7 @@ function renderFallbackSearchResults(event, results) {
   if (event.searching) return '<div class="guide-preview-search-hint">正在搜索...</div>';
   if (event.searchError)
     return `<div class="guide-preview-search-hint">${escapeHTML(event.searchError)}</div>`;
-  if (!results.length)
-    return '<div class="guide-preview-search-hint">搜索后从结果中选择一个地点</div>';
+  if (!results.length) return '<div class="guide-preview-search-hint">暂无候选地点</div>';
   return results
     .map(
       (place, index) => `
@@ -298,6 +291,7 @@ function bindBodyEvents(body) {
     });
     card.querySelector('.guide-preview-time-slot-select')?.addEventListener('change', e => {
       event.timeSlot = normalizeTimeSlot(e.target.value || '');
+      openActionEventId = null;
       renderBody(body);
     });
     card.querySelector('.guide-preview-delete')?.addEventListener('click', () => {
@@ -378,11 +372,4 @@ function getMaxDay() {
 
 function getEventTitle(event) {
   return String(event.title || event.placeName || '').trim();
-}
-
-function getGuideTypeText(type) {
-  if (type === 'recommendation_list') return '已识别为推荐合集，地点已放入未排期';
-  if (type === 'mixed') return '已识别为按日攻略 + 推荐合集';
-  if (type === 'daily_itinerary') return '已识别为按日攻略';
-  return '识别结果';
 }

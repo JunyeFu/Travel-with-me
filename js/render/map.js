@@ -343,10 +343,11 @@ export function openInfoWindow(locationId) {
   const marker = state.markers.get(locationId);
   if (!loc || !marker) return;
 
+  const address = loc.addr || loc.query;
   state.infoWindow.setContent(`
     <div class="info-window-content">
       <h3 class="info-window-title">${escapeHTML(loc.name)}</h3>
-      <p class="info-window-addr">${escapeHTML(loc.addr || loc.query || loc.name)}</p>
+      ${address && address !== loc.name ? `<p class="info-window-addr">${escapeHTML(address)}</p>` : ''}
     </div>
   `);
   state.infoWindow.open(state.map, marker.getPosition());

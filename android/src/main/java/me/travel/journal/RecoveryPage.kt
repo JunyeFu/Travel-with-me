@@ -6,9 +6,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import java.io.File
 import java.io.IOException
@@ -16,7 +18,7 @@ import org.json.JSONException
 
 @Composable
 fun RecoveryPage(ctx: ComponentActivity, store: File, backup: File, raw: String, saved: (String) -> Unit) {
-    var message by remember { mutableStateOf("工作区无法读取，原文件已保留。请选择恢复或导入。") }
+    var message by remember { mutableStateOf("工作区无法读取，原文件已保留。") }
     var incoming by remember { mutableStateOf<String?>(null) }
     fun fileAction(action: () -> Unit) {
         try { action() } catch (error: Exception) {
@@ -37,7 +39,7 @@ fun RecoveryPage(ctx: ComponentActivity, store: File, backup: File, raw: String,
             message = "文件可用，确认后替换；原文件将保留为恢复点。"
         }
     }
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().background(paper).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
         Heading("工作区恢复")
         Text(message)
         if (raw.isNotEmpty()) Action("导出原文件") { exportRaw.launch("随行手账-原文件.json") }
