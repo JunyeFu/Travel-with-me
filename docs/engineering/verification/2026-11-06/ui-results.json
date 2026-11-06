@@ -1,0 +1,1187 @@
+[
+  {
+    "id": "F5-fixed-late-ui",
+    "expected": "F5-fixed-late-ui",
+    "passed": true,
+    "observed": [
+      "当天时间评估",
+      "出发地点 · Hotel",
+      "09:00",
+      "出发时间",
+      "结束地点 · Museum",
+      "12:00",
+      "希望抵达时间",
+      "当日抵达",
+      "查询并评估",
+      "预计完成 09:30–09:30 · 终点可按时抵达 · e：预约迟到10分钟",
+      "日期与分段交通",
+      "保存评估",
+      "关闭"
+    ]
+  },
+  {
+    "id": "F6-partial-real-import-ui",
+    "expected": "F6-partial-real-import-ui",
+    "passed": true,
+    "observed": [
+      "当天时间评估",
+      "出发地点 · Hotel",
+      "09:00",
+      "出发时间",
+      "结束地点 · Museum",
+      "12:00",
+      "希望抵达时间",
+      "当日抵达",
+      "查询并评估",
+      "资料待补：e：补充有效停留区间",
+      "日期与分段交通",
+      "保存评估",
+      "关闭"
+    ]
+  },
+  {
+    "id": "F6-invalid-real-import-ui",
+    "expected": "F6-invalid-real-import-ui",
+    "passed": true,
+    "observed": [
+      "TRAVEL  WITH  ME     /     随行手账",
+      "TimeTest",
+      "北京   ·   1 天",
+      "行程",
+      "地图",
+      "工具",
+      "导入失败：e：停留区间无效",
+      "行程工具",
+      "路线",
+      "TimeTest",
+      "新建路线",
+      "修改路线",
+      "AI 攻略",
+      "备份与分享",
+      "导入工作区 JSON",
+      "导出工作区 JSON",
+      "系统分享 JSON",
+      "恢复上次导入前的工作区",
+      "分享行程长图"
+    ]
+  },
+  {
+    "id": "F7-stale-poi-ui",
+    "expected": "F7-stale-poi-ui",
+    "passed": true,
+    "observed": [
+      "编辑地点",
+      "SameTitle",
+      "行程标题",
+      "备注",
+      "时段 · 上午",
+      "安排到 · Day 1 · First",
+      "下一段交通 · 步行",
+      "请核对候选地址",
+      "保存地点",
+      "fast",
+      "地点名称或地址",
+      "搜索候选地址",
+      "fast-result · 测试地址"
+    ]
+  },
+  {
+    "id": "F8-stale-summary-ui",
+    "expected": "F8-stale-summary-ui",
+    "passed": true,
+    "observed": [
+      "当天时间评估",
+      "出发地点 · Hotel",
+      "10:00",
+      "出发时间",
+      "结束地点 · Museum",
+      "12:00",
+      "希望抵达时间",
+      "当日抵达",
+      "查询并评估",
+      "日期与分段交通",
+      "关闭"
+    ]
+  },
+  {
+    "id": "F6-edit-preserves-missing-max",
+    "expected": "F6-edit-preserves-missing-max",
+    "passed": true,
+    "observed": {
+      "min": 10,
+      "source": "user"
+    }
+  },
+  {
+    "id": "F6-edit-preserves-missing-min",
+    "expected": "F6-edit-preserves-missing-min",
+    "passed": true,
+    "observed": {
+      "max": 20,
+      "source": "user"
+    }
+  },
+  {
+    "id": "F3-invalid-poi-ui",
+    "expected": "F3-invalid-poi-ui",
+    "passed": true,
+    "observed": [
+      "编辑地点",
+      "SameTitle",
+      "行程标题",
+      "备注",
+      "时段 · 上午",
+      "安排到 · Day 1 · First",
+      "下一段交通 · 步行",
+      "候选地点坐标无效",
+      "保存地点",
+      "badcoord",
+      "地点名称或地址",
+      "搜索候选地址",
+      "最短停留（分钟）"
+    ]
+  },
+  {
+    "id": "F4-map-rejects-incomplete-rail",
+    "expected": "F4-map-rejects-incomplete-rail",
+    "passed": true,
+    "observed": [
+      "TRAVEL  WITH  ME     /     随行手账",
+      "Round2Audit",
+      "北京   ·   2 天",
+      "行程",
+      "地图",
+      "工具",
+      "Day 1",
+      "Day 2",
+      "未排期",
+      "已取得 0 段路线 · 1 段未取得",
+      "地图数据 © 高德地图",
+      "1. SameTitle → SameTitle   未取得路线"
+    ]
+  },
+  {
+    "id": "F4-assessment-keeps-failed-leg",
+    "expected": "F4-assessment-keeps-failed-leg",
+    "passed": true,
+    "observed": {
+      "from": "e1",
+      "to": "e2",
+      "fromLocationId": "shared",
+      "toLocationId": "other",
+      "mode": "transit",
+      "modeSource": "user",
+      "queryState": "failed"
+    }
+  },
+  {
+    "id": "Q9-rotation-draft",
+    "expected": "Q9-rotation-draft",
+    "passed": true,
+    "observed": [
+      "编辑地点",
+      "RotationDraft",
+      "行程标题",
+      "NoteDraft",
+      "备注",
+      "时段 · 下午",
+      "安排到 · Day 1 · First",
+      "下一段交通 · 驾车"
+    ]
+  },
+  {
+    "id": "F16-fields-retained",
+    "expected": "F16-fields-retained",
+    "passed": true,
+    "observed": [
+      "编辑地点",
+      "RotationDraft",
+      "行程标题",
+      "NoteDraft",
+      "备注",
+      "时段 · 下午",
+      "安排到 · Day 1 · First",
+      "下一段交通 · 驾车",
+      "保存地点",
+      "SharedPlace",
+      "地点名称或地址",
+      "搜索候选地址",
+      "最短停留（分钟）"
+    ]
+  },
+  {
+    "id": "Q9-rotation-day-selection",
+    "expected": "Q9-rotation-day-selection",
+    "passed": true,
+    "observed": [
+      "TRAVEL  WITH  ME     /     随行手账",
+      "Round2Audit",
+      "北京   ·   2 天",
+      "行程",
+      "地图",
+      "工具",
+      "Day 1",
+      "Day 2",
+      "未排期",
+      "已保存到本机",
+      "Second",
+      "添加地点",
+      "评估当天",
+      "管理日期"
+    ]
+  },
+  {
+    "id": "F16-save-restored-draft",
+    "expected": "F16-save-restored-draft",
+    "passed": true,
+    "observed": {
+      "id": "e2",
+      "title": "RotationDraft",
+      "locationId": "shared",
+      "note": "NoteDraft",
+      "timeSlot": "afternoon",
+      "routeToNext": {
+        "mode": "driving",
+        "manual": true
+      }
+    }
+  },
+  {
+    "id": "F9-empty-real-import-ui",
+    "expected": "F9-empty-real-import-ui",
+    "passed": true,
+    "observed": [
+      "随行手账",
+      "还没有旅行路线，创建一条或导入已有工作区。",
+      "已保存到本机",
+      "新建路线",
+      "AI 攻略",
+      "导入工作区 JSON",
+      "导出工作区 JSON",
+      "恢复上次导入前的工作区"
+    ]
+  },
+  {
+    "id": "F9-empty-cancel-import",
+    "expected": "F9-empty-cancel-import",
+    "passed": true,
+    "observed": [
+      "随行手账",
+      "还没有旅行路线，创建一条或导入已有工作区。",
+      "已保存到本机",
+      "新建路线",
+      "AI 攻略",
+      "导入工作区 JSON",
+      "导出工作区 JSON",
+      "恢复上次导入前的工作区"
+    ]
+  },
+  {
+    "id": "F9-empty-export",
+    "expected": "F9-empty-export",
+    "passed": true,
+    "observed": {
+      "format": "travel-with-me.workspace",
+      "formatVersion": 1,
+      "schemaVersion": 6,
+      "exportedAt": "2026-11-05T17:03:28.912488Z",
+      "workspace": {
+        "trips": [],
+        "activeTripId": null
+      }
+    }
+  },
+  {
+    "id": "F9-empty-restart",
+    "expected": "F9-empty-restart",
+    "passed": true,
+    "observed": [
+      "随行手账",
+      "还没有旅行路线，创建一条或导入已有工作区。",
+      "新建路线",
+      "AI 攻略",
+      "导入工作区 JSON",
+      "导出工作区 JSON",
+      "恢复上次导入前的工作区"
+    ]
+  },
+  {
+    "id": "F9-create-first-trip",
+    "expected": "F9-create-first-trip",
+    "passed": true,
+    "observed": {
+      "trips": [
+        {
+          "id": "19f5f081-bc6e-4047-a2db-c0886583eeb8",
+          "title": "FirstTrip",
+          "city": "Beijing",
+          "locations": {},
+          "days": [
+            {
+              "id": "553786fb-4a2b-4333-b900-6a23a92a0904",
+              "title": "第一天",
+              "events": []
+            }
+          ],
+          "unscheduled": []
+        }
+      ],
+      "activeTripId": "19f5f081-bc6e-4047-a2db-c0886583eeb8"
+    }
+  },
+  {
+    "id": "F1-guide-preview-ui",
+    "expected": "F1-guide-preview-ui",
+    "passed": true,
+    "observed": [
+      "AI 攻略",
+      "请核对以下地点，保存后可逐项匹配地址",
+      "GuideFixture",
+      "第 1 天",
+      "· Museum",
+      "原文时间：09:00 · 停留 60–90 分钟 · 交通 驾车",
+      "未排期",
+      "未注明有效日期（第 1–30 天）的地点已移入未排期",
+      "· LatePlace",
+      "确认创建行程",
+      "逐点核对候选地址",
+      "关闭"
+    ]
+  },
+  {
+    "id": "F2-guide-unscheduled-ui",
+    "expected": "F2-guide-unscheduled-ui",
+    "passed": true,
+    "observed": [
+      "AI 攻略",
+      "请核对以下地点，保存后可逐项匹配地址",
+      "GuideFixture",
+      "第 1 天",
+      "· Museum",
+      "原文时间：09:00 · 停留 60–90 分钟 · 交通 驾车",
+      "未排期",
+      "未注明有效日期（第 1–30 天）的地点已移入未排期",
+      "· LatePlace",
+      "确认创建行程",
+      "逐点核对候选地址",
+      "关闭"
+    ]
+  },
+  {
+    "id": "F1-confirmed-facts-ui",
+    "expected": "F1-confirmed-facts-ui",
+    "passed": true,
+    "observed": {
+      "id": "b6c57509-5f60-4e07-a438-8a0fcd943480",
+      "title": "GuideFixture",
+      "city": "北京",
+      "locations": {
+        "299bc35d-e0fd-473b-a64d-1474fe29989d": {
+          "name": "LatePlace",
+          "query": "LatePlace",
+          "resolved": false
+        },
+        "45f80ad4-ab19-4577-a2a5-c6b419a0d3e2": {
+          "name": "Museum",
+          "query": "Museum",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "83924332-5da9-4549-820a-53ee92fa3358",
+          "title": "第 1 天",
+          "events": [
+            {
+              "id": "b4fcd051-ae17-426f-8cfd-1e6129830db9",
+              "title": "Museum",
+              "locationId": "45f80ad4-ab19-4577-a2a5-c6b419a0d3e2",
+              "timeSlot": "morning",
+              "note": "",
+              "sourceQuote": "09:00 原文",
+              "sourceFacts": {
+                "arrival": 540,
+                "duration": {
+                  "min": 60,
+                  "max": 90
+                },
+                "fixedCandidate": 550,
+                "transport": {
+                  "mode": "driving"
+                },
+                "startTransport": {
+                  "mode": "walking"
+                },
+                "quote": "09:00 原文"
+              },
+              "visit": {
+                "min": 60,
+                "max": 90,
+                "source": "guide"
+              }
+            }
+          ]
+        }
+      ],
+      "unscheduled": [
+        {
+          "id": "9896d0f6-9aa1-4a94-b4ce-96b4d5888db2",
+          "title": "LatePlace",
+          "locationId": "299bc35d-e0fd-473b-a64d-1474fe29989d",
+          "timeSlot": "",
+          "note": "",
+          "sourceQuote": "超范围原文",
+          "sourceFacts": {
+            "duration": {
+              "min": 20,
+              "max": 30
+            }
+          },
+          "visit": {
+            "min": 20,
+            "max": 30,
+            "source": "guide"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "F1-guide-mode-default-ui",
+    "expected": "F1-guide-mode-default-ui",
+    "passed": true,
+    "observed": [
+      "编辑地点",
+      "Museum",
+      "行程标题",
+      "备注",
+      "时段 · 上午",
+      "安排到 · Day 1 · 第 1 天",
+      "下一段交通 · 驾车",
+      "保存地点",
+      "Museum",
+      "地点名称或地址",
+      "搜索候选地址",
+      "60",
+      "最短停留（分钟）"
+    ]
+  },
+  {
+    "id": "F1-facts-survive-edit",
+    "expected": "F1-facts-survive-edit",
+    "passed": true,
+    "observed": {
+      "id": "b4fcd051-ae17-426f-8cfd-1e6129830db9",
+      "title": "Museum",
+      "locationId": "45f80ad4-ab19-4577-a2a5-c6b419a0d3e2",
+      "timeSlot": "morning",
+      "note": "",
+      "sourceQuote": "09:00 原文",
+      "sourceFacts": {
+        "arrival": 540,
+        "duration": {
+          "min": 60,
+          "max": 90
+        },
+        "fixedCandidate": 550,
+        "transport": {
+          "mode": "driving"
+        },
+        "startTransport": {
+          "mode": "walking"
+        },
+        "quote": "09:00 原文"
+      },
+      "visit": {
+        "min": 60,
+        "max": 90,
+        "source": "guide"
+      }
+    }
+  },
+  {
+    "id": "F14-large-image-ui",
+    "expected": "F14-large-image-ui",
+    "passed": true,
+    "observed": {
+      "labels": ["分享长图", "备注", "交通", "未排期", "行程过长，请分次导出", "关闭"],
+      "automationMs": 10561.629100004211
+    }
+  },
+  {
+    "id": "F14-close-responsive",
+    "expected": "F14-close-responsive",
+    "passed": true,
+    "observed": [
+      "TRAVEL  WITH  ME     /     随行手账",
+      "Round2Audit",
+      "北京   ·   2 天",
+      "行程",
+      "地图",
+      "工具",
+      "行程工具",
+      "路线",
+      "Round2Audit",
+      "新建路线",
+      "修改路线",
+      "AI 攻略",
+      "备份与分享",
+      "导入工作区 JSON",
+      "导出工作区 JSON",
+      "系统分享 JSON",
+      "恢复上次导入前的工作区",
+      "分享行程长图"
+    ]
+  },
+  {
+    "id": "F14-normal-preview-ui",
+    "expected": "F14-normal-preview-ui",
+    "passed": true,
+    "observed": [
+      "分享长图",
+      "备注",
+      "交通",
+      "未排期",
+      "保存 PNG",
+      "系统分享",
+      "行程手账长图预览",
+      "关闭"
+    ]
+  },
+  {
+    "id": "F14-actual-png-export",
+    "expected": "F14-actual-png-export",
+    "passed": true,
+    "observed": {
+      "bytes": 31267
+    }
+  },
+  {
+    "id": "save-failure-retains-draft",
+    "expected": "save-failure-retains-draft",
+    "passed": true,
+    "observed": [
+      "编辑地点",
+      "RetryTitle",
+      "行程标题",
+      "备注",
+      "时段 · 上午",
+      "安排到 · Day 1 · First",
+      "下一段交通 · 步行",
+      "保存失败，草稿已保留，请重试",
+      "保存地点",
+      "SharedPlace",
+      "地点名称或地址",
+      "搜索候选地址",
+      "最短停留（分钟）"
+    ]
+  },
+  {
+    "id": "save-failure-does-not-publish",
+    "expected": "save-failure-does-not-publish",
+    "passed": true,
+    "observed": [
+      "TRAVEL  WITH  ME     /     随行手账",
+      "Round2Audit",
+      "北京   ·   2 天",
+      "行程",
+      "地图",
+      "工具",
+      "Day 1",
+      "Day 2",
+      "未排期",
+      "保存失败，草稿已保留，请重试",
+      "First",
+      "添加地点",
+      "评估当天",
+      "管理日期",
+      "01   /   上午",
+      "SameTitle",
+      "SharedPlace"
+    ]
+  },
+  {
+    "id": "repeated-failure-keeps-file",
+    "expected": "repeated-failure-keeps-file",
+    "passed": true,
+    "observed": [
+      "编辑地点",
+      "RetryTitle",
+      "行程标题",
+      "备注",
+      "时段 · 上午",
+      "安排到 · Day 1 · First",
+      "下一段交通 · 步行",
+      "保存失败，草稿已保留，请重试",
+      "保存地点",
+      "SharedPlace",
+      "地点名称或地址",
+      "搜索候选地址",
+      "最短停留（分钟）"
+    ]
+  },
+  {
+    "id": "retry-save-once",
+    "expected": "retry-save-once",
+    "passed": true,
+    "observed": {
+      "id": "audit2",
+      "title": "Round2Audit",
+      "city": "北京",
+      "locations": {
+        "shared": {
+          "name": "SharedPlace",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "d1",
+          "title": "First",
+          "events": [
+            {
+              "id": "e1",
+              "title": "RetryTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Second",
+          "events": [
+            {
+              "id": "e2",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        }
+      ],
+      "unscheduled": [],
+      "annotations": {
+        "keep": "opaque-user-data"
+      }
+    }
+  },
+  {
+    "id": "retry-survives-restart",
+    "expected": "retry-survives-restart",
+    "passed": true,
+    "observed": [
+      "TRAVEL  WITH  ME     /     随行手账",
+      "Round2Audit",
+      "北京   ·   2 天",
+      "行程",
+      "地图",
+      "工具",
+      "Day 1",
+      "Day 2",
+      "未排期",
+      "First",
+      "添加地点",
+      "评估当天",
+      "管理日期",
+      "01   /   上午",
+      "RetryTitle",
+      "SharedPlace"
+    ]
+  },
+  {
+    "id": "failed-recovery-point-cancels-import",
+    "expected": "failed-recovery-point-cancels-import",
+    "passed": true,
+    "observed": [
+      "替换当前工作区？",
+      "保存失败：无法创建恢复点，原工作区未替换",
+      "IncomingTrip  ·  2 天",
+      "保存恢复点并导入",
+      "关闭"
+    ]
+  },
+  {
+    "id": "import-retry-preserves-original",
+    "expected": "import-retry-preserves-original",
+    "passed": true,
+    "observed": {
+      "id": "audit2",
+      "title": "IncomingTrip",
+      "city": "北京",
+      "locations": {
+        "shared": {
+          "name": "SharedPlace",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "d1",
+          "title": "First",
+          "events": [
+            {
+              "id": "e1",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Second",
+          "events": [
+            {
+              "id": "e2",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        }
+      ],
+      "unscheduled": [],
+      "annotations": {
+        "keep": "opaque-user-data"
+      }
+    }
+  },
+  {
+    "id": "invalid-startup-preserves-source",
+    "expected": "invalid-startup-preserves-source",
+    "passed": true,
+    "observed": [
+      "工作区恢复",
+      "工作区无法读取，原文件已保留。请选择恢复或导入。",
+      "导出原文件",
+      "恢复上次导入前的工作区",
+      "导入工作区 JSON"
+    ]
+  },
+  {
+    "id": "validated-backup-restores",
+    "expected": "validated-backup-restores",
+    "passed": true,
+    "observed": [
+      "TRAVEL  WITH  ME     /     随行手账",
+      "Round2Audit",
+      "北京   ·   2 天",
+      "行程",
+      "地图",
+      "工具",
+      "Day 1",
+      "Day 2",
+      "未排期",
+      "First",
+      "添加地点",
+      "评估当天",
+      "管理日期",
+      "01   /   上午",
+      "SameTitle",
+      "SharedPlace"
+    ]
+  },
+  {
+    "id": "failed-add-day-no-mutation",
+    "expected": "failed-add-day-no-mutation",
+    "passed": true,
+    "observed": [
+      {
+        "id": "d1",
+        "title": "First",
+        "events": [
+          {
+            "id": "e1",
+            "title": "SameTitle",
+            "locationId": "shared",
+            "note": "",
+            "timeSlot": "morning"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "Second",
+        "events": [
+          {
+            "id": "e2",
+            "title": "SameTitle",
+            "locationId": "shared",
+            "note": "",
+            "timeSlot": "morning"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "add-day-retry-once",
+    "expected": "add-day-retry-once",
+    "passed": true,
+    "observed": [
+      {
+        "id": "d1",
+        "title": "First",
+        "events": [
+          {
+            "id": "e1",
+            "title": "SameTitle",
+            "locationId": "shared",
+            "note": "",
+            "timeSlot": "morning"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "Second",
+        "events": [
+          {
+            "id": "e2",
+            "title": "SameTitle",
+            "locationId": "shared",
+            "note": "",
+            "timeSlot": "morning"
+          }
+        ]
+      },
+      {
+        "id": "1721913c-deeb-4074-ac59-593523ab9867",
+        "title": "Third",
+        "events": []
+      }
+    ]
+  },
+  {
+    "id": "rename-day",
+    "expected": "rename-day",
+    "passed": true,
+    "observed": [
+      {
+        "id": "d1",
+        "title": "First",
+        "events": [
+          {
+            "id": "e1",
+            "title": "SameTitle",
+            "locationId": "shared",
+            "note": "",
+            "timeSlot": "morning"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "Second",
+        "events": [
+          {
+            "id": "e2",
+            "title": "SameTitle",
+            "locationId": "shared",
+            "note": "",
+            "timeSlot": "morning"
+          }
+        ]
+      },
+      {
+        "id": "1721913c-deeb-4074-ac59-593523ab9867",
+        "title": "Renamed",
+        "events": []
+      }
+    ]
+  },
+  {
+    "id": "rename-trip",
+    "expected": "rename-trip",
+    "passed": true,
+    "observed": {
+      "id": "audit2",
+      "title": "RenamedTrip",
+      "city": "北京",
+      "locations": {
+        "shared": {
+          "name": "SharedPlace",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "d1",
+          "title": "First",
+          "events": [
+            {
+              "id": "e1",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Second",
+          "events": [
+            {
+              "id": "e2",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        }
+      ],
+      "unscheduled": [],
+      "annotations": {
+        "keep": "opaque-user-data"
+      }
+    }
+  },
+  {
+    "id": "create-delete-trip",
+    "expected": "create-delete-trip",
+    "passed": true,
+    "observed": {
+      "id": "audit2",
+      "title": "RenamedTrip",
+      "city": "北京",
+      "locations": {
+        "shared": {
+          "name": "SharedPlace",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "d1",
+          "title": "First",
+          "events": [
+            {
+              "id": "e1",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Second",
+          "events": [
+            {
+              "id": "e2",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        }
+      ],
+      "unscheduled": [],
+      "annotations": {
+        "keep": "opaque-user-data"
+      }
+    }
+  },
+  {
+    "id": "Q10-shared-location-edit",
+    "expected": "修改一个访问的地点名称应分离引用，保留另一访问及事件 ID",
+    "passed": true,
+    "observed": {
+      "firstEvent": {
+        "id": "e1",
+        "title": "SameTitle",
+        "locationId": "a51a9e94-8ba2-4048-b4cc-737cc5daa415",
+        "note": "",
+        "timeSlot": "morning"
+      },
+      "secondEvent": {
+        "id": "e2",
+        "title": "SameTitle",
+        "locationId": "shared",
+        "note": "",
+        "timeSlot": "morning"
+      },
+      "locations": {
+        "shared": {
+          "name": "SharedPlace",
+          "resolved": false
+        },
+        "a51a9e94-8ba2-4048-b4cc-737cc5daa415": {
+          "name": "BranchPlace",
+          "query": "BranchPlace",
+          "resolved": false,
+          "city": "北京"
+        }
+      }
+    }
+  },
+  {
+    "id": "Q8-saved-edit-restart",
+    "expected": "正常保存的地点修改应在重启后保留",
+    "passed": true,
+    "observed": {
+      "firstLocation": "a51a9e94-8ba2-4048-b4cc-737cc5daa415",
+      "labels": [
+        "TRAVEL  WITH  ME     /     随行手账",
+        "Round2Audit",
+        "北京   ·   2 天",
+        "行程",
+        "地图",
+        "工具",
+        "Day 1",
+        "Day 2",
+        "未排期",
+        "First",
+        "添加地点",
+        "评估当天",
+        "管理日期",
+        "01   /   上午",
+        "SameTitle",
+        "BranchPlace"
+      ]
+    }
+  },
+  {
+    "id": "Q10-move-same-title-events",
+    "expected": "同名事件跨天移动只移动目标 ID，保留顺序与地点引用",
+    "passed": true,
+    "observed": {
+      "days": [
+        {
+          "id": "d1",
+          "title": "First",
+          "events": []
+        },
+        {
+          "id": "d2",
+          "title": "Second",
+          "events": [
+            {
+              "id": "e2",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            },
+            {
+              "id": "e1",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q10-remove-shared-event",
+    "expected": "移除一次访问应保留另一访问及其仍引用的地点",
+    "passed": true,
+    "observed": {
+      "days": [
+        {
+          "id": "d1",
+          "title": "First",
+          "events": []
+        },
+        {
+          "id": "d2",
+          "title": "Second",
+          "events": [
+            {
+              "id": "e2",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        }
+      ],
+      "locations": {
+        "shared": {
+          "name": "SharedPlace",
+          "resolved": false
+        }
+      }
+    }
+  },
+  {
+    "id": "recovery-export-raw",
+    "expected": "recovery-export-raw",
+    "passed": true,
+    "observed": "{broken-workspace"
+  },
+  {
+    "id": "recovery-import-awaits-confirmation",
+    "expected": "recovery-import-awaits-confirmation",
+    "passed": true,
+    "observed": [
+      "工作区恢复",
+      "文件可用，确认后替换；原文件将保留为恢复点。",
+      "导出原文件",
+      "恢复上次导入前的工作区",
+      "导入工作区 JSON",
+      "保存恢复点并导入"
+    ]
+  },
+  {
+    "id": "recovery-import-retains-corrupt-source",
+    "expected": "recovery-import-retains-corrupt-source",
+    "passed": true,
+    "observed": {
+      "id": "audit2",
+      "title": "IncomingTrip",
+      "city": "北京",
+      "locations": {
+        "shared": {
+          "name": "SharedPlace",
+          "resolved": false
+        }
+      },
+      "days": [
+        {
+          "id": "d1",
+          "title": "First",
+          "events": [
+            {
+              "id": "e1",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "title": "Second",
+          "events": [
+            {
+              "id": "e2",
+              "title": "SameTitle",
+              "locationId": "shared",
+              "note": "",
+              "timeSlot": "morning"
+            }
+          ]
+        }
+      ],
+      "unscheduled": [],
+      "annotations": {
+        "keep": "opaque-user-data"
+      }
+    }
+  }
+]

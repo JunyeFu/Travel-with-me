@@ -1,0 +1,6 @@
+gradle.beforeProject { p ->
+    p.plugins.withId('com.android.application') {
+        p.android.defaultConfig.testInstrumentationRunner = 'me.travel.journal.repairs.ProbeInstrumentation'
+        p.android.sourceSets.androidTest.java.srcDirs = [new File(p.rootDir, 'qa/native')]
+    }
+}
