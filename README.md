@@ -1,55 +1,60 @@
 <p align="center">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/assets/cover-editorial-mobile.svg">
-    <img src="docs/assets/cover-editorial.svg" alt="Travel With Me · 随行手账 — 让每次出发，都有章可循。" width="100%">
+    <img src="docs/assets/cover-editorial.svg" alt="Travel With Me · 随行手账 — 把想去的地方，排进每一天。" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <strong>攻略、地点与每天的安排，终于在同一处。</strong><br>
-  用地图看清路程，用时间排好节奏，再把计划带在身边。
+  <strong>从收藏攻略，到排好每一天。</strong><br>
+  把地点放上地图，把停留和路程放进计划，带上一份清楚的行程再出发。
 </p>
 
 <p align="center">
-  <a href="#开始体验"><strong>开始本地体验 ↗</strong></a> &nbsp; · &nbsp;
-  <a href="#产品画面">查看产品画面</a> &nbsp; · &nbsp;
-  <a href="android/README.md">Android 原生版</a> &nbsp; · &nbsp;
-  <a href="docs/README.md">开发文档</a>
+  <a href="#开始体验"><strong>本地体验 ↗</strong></a> &nbsp; · &nbsp;
+  <a href="#产品画面">产品画面</a> &nbsp; · &nbsp;
+  <a href="android/README.md">Android</a> &nbsp; · &nbsp;
+  <a href="docs/README.md">文档</a>
 </p>
 
 ## 产品画面
 
-### 一张地图，安排好一天
+### 看清地点，也看清一天的安排
 
-左侧整理地点、时段和备注，右侧看清路线与相邻地点的交通。点击行程卡片即可定位地图；结合停留、预约与路程，检查一天是否排得下。
+按天整理地点、时段和备注，在地图上查看位置与交通。补充停留与预约时间，用时间评估检查当天安排。
 
-[![随行手账 Web 工作台：北京示例行程、按天排列的地点与高德路线](docs/assets/workspace.png)](docs/assets/workspace.png)
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/assets/mobile-workspace.png">
+    <img src="docs/assets/workspace.png" alt="新版 Web 工作台：按天排列的北京示例行程与地图路线；手机端显示行程列表" width="100%">
+  </picture>
+</p>
 
-<sub>Web 实际界面 · 内置北京示例。距离和用时为截图采集时的规划结果。</sub>
+<sub>北京示例行程 · 路线距离与用时为地图查询估计。</sub>
 
-| 行程有序                                                    | 路线可见                                               | 计划可带走                                                   |
-| ----------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
-| 最多 3 条本地行程，按天切换。没确定的地点先放入「未排期」。 | 步行、公交、驾车、骑行；在地点和路程之间建立清晰联系。 | 自动保存本地行程，导出旅行长图，也用 JSON 留住可编辑的计划。 |
+| 按天整理                                                                  | 地图与时间一起看                                             | 留住自己的计划                                                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| 最多 3 条本地行程。没确定的地点先放入「未排期」，需要时再调整日期与顺序。 | 查看步行、公交、驾车或骑行路段，结合停留和预约评估当天安排。 | 本地保存，导出 PNG 分享；通过 JSON 备份、恢复和转移可编辑的行程。 |
 
 ### 从一篇攻略，开始自己的行程
 
-粘贴中文攻略，提取地点、时间与交通线索。先预览、核对候选地址，再确认创建；每一处安排都可以继续编辑。
+粘贴中文攻略，提取地点、时间与交通线索。先预览、核对候选地址，再确认创建。标题、备注、日期与地点都可以继续调整。
 
 [![AI 攻略导入：填写城市、粘贴攻略并进入提取预览](docs/assets/guide-import.png)](docs/assets/guide-import.png)
 
-<sub>实际导入界面 · 图中为人工编写的示例文本，截图未提交提取请求。AI 导入需配置 DeepSeek API。</sub>
-
 ### 给同行的人，一份看得懂的计划
 
-选择要保留的备注、交通和未排期内容，预览后保存为 PNG。出发前发给同行的人，路上也能随时翻看。
+选择要保留的备注、交通和未排期内容，预览后复制或下载 PNG。内容只留下行程本身，出发前发给同行的人，路上也能随时翻看。
 
 [![分享工作台：内容选项与实际生成的旅行手账长图](docs/assets/share-workbench.png)](docs/assets/share-workbench.png)
 
-<sub>实际生成的分享预览。点击截图可查看原图。</sub>
+## 电脑上规划，手机上随行
 
-## 桌面规划，原生随行
+桌面端并排查看行程与地图，手机端查看和调整每天的安排。**Web** 与 **Android** 各自保存本地数据，通过 JSON 手动转移行程。
 
-**Web** 提供行程与地图并排的桌面工作台；**Android** 使用 Kotlin / Jetpack Compose，提供原生行程编辑、地图、时间评估、攻略导入及分享。两端各自保存本地数据，通过 JSON 手动导入导出衔接。
+<p align="center">
+  <a href="docs/assets/android-workspace.png"><img src="docs/assets/android-workspace.png" alt="新版 Android 原生行程页：浅色分层、日期选择与地点卡片" width="280"></a>
+</p>
 
 | 你想做什么                  | 从这里开始                                                                                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -90,9 +95,9 @@ npm run test:guide-import   # 攻略导入离线评测
 npm run test:e2e            # 浏览器回归
 ```
 
-2026-11-06 已完成十六项缺陷的本地修复验证：238 项单元、34 项原生、49 项界面断言通过。详见 [修复与验证记录](docs/engineering/interview-repair-2026-11-06.md)和 [Android 原生回归入口](android/qa/README.md)。这些结果来自本地受控环境。
+2026-11-06 已完成前端整理与视觉规范更新：238 项单元、51 项浏览器回归通过，Android 34 项原生回归在本地通过。[前端更新 PR](https://github.com/JunyeFu/Travel-with-me/pull/14) 的合并前后 CI 均通过。此前十六项缺陷的验证见 [修复与验证记录](docs/engineering/interview-repair-2026-11-06.md)；原生检查入口见 [Android QA](android/qa/README.md)。
 
-更多内容见 [本地工程指南](docs/engineering/local-guide.md)、[BFF API](docs/engineering/api.md)和 [文档索引](docs/README.md)。
+更多内容见 [本地工程指南](docs/engineering/local-guide.md)、[BFF API](docs/engineering/api.md) 和 [文档索引](docs/README.md)。
 
 </details>
 
@@ -100,10 +105,10 @@ npm run test:e2e            # 浏览器回归
 
 当前提供 **2D 本地开发版**，尚未开放在线演示站。数据保存在当前浏览器或 Android 应用内；跨设备使用 JSON 手动转移，暂不提供账号与自动同步。AI 提取和地图匹配由使用者核对确认。
 
-本轮修复已完成本地验证；实体手机验收、第三方完整 LIVE 验收与正式发行仍需分别完成。历史 3D 实现已[独立封存](archive/3d/README.md)。
+Web 与 Android 本地回归已通过；实体手机验收与正式发行待完成。历史 3D 实现已[独立封存](archive/3d/README.md)。
 
 [后续计划](TODO.md) · [产品架构](docs/product/architecture-blueprint.md) · [商业化阶段](docs/product/commercialization.md) · [反馈与建议](https://github.com/JunyeFu/Travel-with-me/issues)
 
 ---
 
-<p align="center"><strong>TRAVEL WITH ME · 随行手账</strong><br><sub>把准备留在出发前，把从容带在路上。</sub></p>
+<p align="center"><strong>TRAVEL WITH ME · 随行手账</strong></p>
