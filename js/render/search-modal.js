@@ -35,8 +35,8 @@ function createModal(handlers) {
   const radiusKm = Math.round(Number(handlers?.nearbyAnchor?.radius || 5000) / 1000);
   const maxResults = Number(handlers?.nearbyAnchor?.maxResults || 4);
   const nearbyHintHTML = anchorName
-    ? `以「<span class="search-nearby-anchor"></span>」为中心搜索 ${radiusKm}km 内附近最多 ${maxResults} 个地点`
-    : '当天还没有地点，将基于关键词全城搜索';
+    ? `「<span class="search-nearby-anchor"></span>」附近 ${radiusKm}km · 最多 ${maxResults} 个结果`
+    : '当前没有已定位地点，使用全城搜索';
 
   const root = document.createElement('div');
   root.className = 'modal-overlay';
@@ -52,7 +52,6 @@ function createModal(handlers) {
             <button type="button" class="editor-search-tab active" data-search-mode="keyword" role="tab" aria-selected="true">关键词搜索</button>
             <button type="button" class="editor-search-tab" data-search-mode="nearby" role="tab" aria-selected="false">搜附近</button>
           </div>
-          <div class="place-search-title" data-mode-text="keyword">先搜索地点</div>
           <div class="place-search-title search-nearby-hint" data-mode-text="nearby" hidden>${nearbyHintHTML}</div>
           <div class="modal-search-row">
             <input type="text" class="modal-search-input" placeholder="例如：颐和园、王府井小吃街" />
@@ -60,7 +59,7 @@ function createModal(handlers) {
           </div>
         </div>
         <div class="modal-results" data-state="idle">
-          <div class="modal-hint">输入关键词后点击"搜索"，从下方结果中选一个地点</div>
+          <div class="modal-hint">搜索地点</div>
         </div>
         <form class="modal-event-form map-confirmation-sheet" hidden>
           <div class="map-confirmation-context">
@@ -81,7 +80,7 @@ function createModal(handlers) {
           </div>
           <div class="modal-form-row note-form-row">
             <label>备注</label>
-            <textarea class="modal-event-note" placeholder="请输入备注信息，例如预约时间、注意事项、同行人安排"></textarea>
+            <textarea class="modal-event-note" placeholder="添加备注"></textarea>
           </div>
           <div class="modal-actions">
             <button type="button" class="modal-cancel">取消</button>
@@ -191,11 +190,7 @@ function bindEvents(root, handlers) {
     root.querySelector('.modal-header h2').textContent = '搜索并添加地点';
     handlers?.onPreview?.(null);
     form.hidden = true;
-    setResultsState(
-      resultsEl,
-      'idle',
-      '<div class="modal-hint">输入关键词后点击"搜索"，从下方结果中选一个地点</div>'
-    );
+    setResultsState(resultsEl, 'idle', '<div class="modal-hint">搜索地点</div>');
     input.focus();
   };
   tabs.forEach(tab => {

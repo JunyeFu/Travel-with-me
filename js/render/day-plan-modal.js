@@ -68,6 +68,14 @@ export function mountDayPlan(group, day, locations, handlers, ownerKey) {
   const form = group.querySelector('.plan-form');
   const view = session.draft ? mergeDraft(day, session.draft) : day;
   const plan = reconcilePlan(view, view.plan);
+  const hasTerminals =
+    plan.start.locationId &&
+    plan.end.locationId &&
+    plan.start.minute != null &&
+    plan.end.minute != null;
+  const terminalSummary = hasTerminals
+    ? `${locations[plan.start.locationId]?.name} ${clock(plan.start.minute)} 出发 → ${locations[plan.end.locationId]?.name} ${plan.end.minute >= 1440 ? '次日 ' : ''}${clock(plan.end.minute)} 前抵达`
+    : '设置起终点与时间';
   const options = selected =>
     '<option value="">请选择</option>' +
     Object.entries(locations)
@@ -77,13 +85,13 @@ export function mountDayPlan(group, day, locations, handlers, ownerKey) {
       )
       .join('');
   form.querySelector('.plan-settings-slot').innerHTML =
-    `<details class="plan-settings" ${!plan.start.locationId || !plan.end.locationId ? 'open' : ''}>
-    <summary><span>${escapeHTML(locations[plan.start.locationId]?.name || '待选出发地')} ${clock(plan.start.minute) || '待填时间'} 出发 → ${escapeHTML(locations[plan.end.locationId]?.name || '待选结束地')} ${plan.end.minute >= 1440 ? '次日 ' : ''}${clock(plan.end.minute) || '待填时间'} 前抵达</span><span>编辑起讫与日期</span></summary>
-    <div class="plan-grid">
+    `<details class="plan-settings" ${!hasTerminals ? 'open' : ''}>
+    <summary><span>${escapeHTML(terminalSummary)}</span><span>起终点与日期</span></summary>
+    <div class="collapse-grid"><div class="collapse-content"><div class="plan-grid">
       <label>出发地点<select name="startLocation">${options(plan.start.locationId)}</select></label><label>出发时间<input name="startTime" type="time" value="${clock(plan.start.minute)}"></label>
       <label>结束地点<select name="endLocation">${options(plan.end.locationId)}</select></label><label>希望抵达时间<input name="endTime" type="time" value="${clock(plan.end.minute)}"></label>
       <label>旅行日期（可选）<input name="date" type="date" value="${escapeHTML(plan.travelDate || '')}"></label><label class="plan-checkbox"><input name="nextDay" type="checkbox" ${plan.end.minute >= 1440 ? 'checked' : ''}>次日结束</label>
-    </div><button type="button" class="text-button plan-search-endpoint">搜索新的起讫地点</button></details>
+    </div><button type="button" class="text-button plan-search-endpoint">搜索新的起讫地点</button></div></div></details>
     <label class="plan-batch-label">批量补充缺失交通<select class="plan-batch"><option value="">不修改</option>${ROUTE_MODE_OPTIONS.map(o => `<option value="${o.id}">${o.label}</option>`).join('')}</select></label>`;
   for (const event of view.events) {
     const card = [...group.querySelectorAll('.card')].find(el => el.dataset.eventId === event.id);
@@ -92,11 +100,12 @@ export function mountDayPlan(group, day, locations, handlers, ownerKey) {
     container.className = 'plan-event';
     container.dataset.event = event.id;
     container.open = event.visit?.min == null || event.visit?.max == null;
-    container.innerHTML = `<summary>停留 ${event.visit?.min == null || event.visit?.max == null ? '时间待补充' : event.visit.min === event.visit.max ? event.visit.min + ' 分钟' : event.visit.min + '—' + event.visit.max + ' 分钟'} · 查看依据与编辑</summary>
-      <p class="plan-source">原文：${escapeHTML(event.sourceFacts?.quote || event.sourceQuote || '未提供时间依据')}${event.sourceFacts?.timeText ? ' · ' + escapeHTML(event.sourceFacts.timeText) : ''}${event.sourceFacts?.duration ? ' · 停留 ' + event.sourceFacts.duration.min + '—' + event.sourceFacts.duration.max + ' 分钟' : ''}</p>
+    container.innerHTML = `<summary>停留 ${event.visit?.min == null || event.visit?.max == null ? '时间待补充' : event.visit.min === event.visit.max ? event.visit.min + ' 分钟' : event.visit.min + '—' + event.visit.max + ' 分钟'}</summary>
+      <div class="collapse-grid"><div class="collapse-content">
+      ${event.sourceFacts?.quote || event.sourceQuote ? `<details class="plan-source"><summary>查看原文</summary><div class="collapse-grid"><div class="collapse-content"><p>${escapeHTML(event.sourceFacts?.quote || event.sourceQuote)}</p></div></div></details>` : ''}
       <div class="plan-grid"><label>最短（分钟）<input name="min" type="number" min="0" step="1" value="${event.visit?.min ?? ''}"></label><label>最长（分钟）<input name="max" type="number" min="0" step="1" value="${event.visit?.max ?? ''}"></label>
       <label>固定开始时间<input name="fixed" type="time" value="${clock(event.fixedStart ?? event.sourceFacts?.fixedCandidate)}"></label><label class="plan-checkbox"><input name="fixedNext" type="checkbox" ${event.fixedStart >= 1440 ? 'checked' : ''}>固定时间在次日</label></div>
-      <label class="plan-checkbox"><input name="fixedConfirmed" type="checkbox" ${event.fixedStart != null ? 'checked' : ''}>确认为固定预约（普通叙述只作对照）</label>`;
+      <label class="plan-checkbox"><input name="fixedConfirmed" type="checkbox" ${event.fixedStart != null ? 'checked' : ''}>确认预约时间</label></div></div>`;
     card.querySelector('.card-content').appendChild(container);
     container.addEventListener('click', e => e.stopPropagation());
   }
@@ -113,7 +122,7 @@ export function mountDayPlan(group, day, locations, handlers, ownerKey) {
     editor.innerHTML = `<label><select name="mode" aria-label="路段${i + 1}交通方式">${modeOptions(leg.mode)}</select></label>
       ${leg.transitPreference === 'subway' ? '<label class="plan-checkbox"><input name="acceptTransit" type="checkbox">原文指定地铁；接受公共交通替代</label>' : ''}
       <small class="plan-route-source"></small>
-      <details class="plan-compare-options"><summary>查看依据与比较方式</summary><small class="plan-route-history"></small><select name="compareMode" aria-label="路段${i + 1}比较方式">${modeOptions(leg.mode)}</select><button type="button" class="text-button plan-compare" data-index="${i}">预览所选方式</button></details>`;
+      <details class="plan-compare-options"><summary>查看依据与比较方式</summary><div class="collapse-grid"><div class="collapse-content"><small class="plan-route-history"></small><select name="compareMode" aria-label="路段${i + 1}比较方式">${modeOptions(leg.mode)}</select><button type="button" class="text-button plan-compare" data-index="${i}">预览所选方式</button></div></div></details>`;
     editor.addEventListener('click', e => e.stopPropagation());
     card.appendChild(editor);
   });
@@ -125,7 +134,7 @@ export function mountDayPlan(group, day, locations, handlers, ownerKey) {
   endNode.className = 'plan-terminal plan-end';
   form.querySelector('.event-container').appendChild(endNode);
   form.querySelector('.plan-actions-slot').innerHTML =
-    `<details class="plan-suggestions"><summary>查看调整建议</summary>${day.events
+    `<details class="plan-suggestions"><summary>查看调整建议</summary><div class="collapse-grid"><div class="collapse-content">${day.events
       .filter(e => e.visit?.max > e.visit?.min)
       .map(
         event =>
@@ -133,7 +142,7 @@ export function mountDayPlan(group, day, locations, handlers, ownerKey) {
       )
       .join(
         ''
-      )}<p class="plan-preview"></p><button type="button" class="text-button plan-apply">采用建议</button></details>
+      )}<p class="plan-preview"></p><button type="button" class="text-button plan-apply">采用建议</button></div></div></details>
     <button type="button" class="text-button plan-undo">撤销最近采用</button>
     <p class="plan-message" role="status"></p><div class="plan-actions"><button type="submit" class="text-button plan-save">保存设置</button><button type="button" class="modal-submit plan-calculate">更新评估</button><button type="button" class="text-button plan-cancel">取消查询</button></div>
     <div class="plan-save-recovery" hidden><button type="button" class="text-button plan-retry">重试保存</button><button type="button" class="text-button plan-export">导出JSON备份</button></div>`;
@@ -419,7 +428,7 @@ export function refreshDayPlan(day) {
     <div class="plan-totals"><span>交通${result.completion ? '' : '已知小计'}<strong>${Math.ceil(result.travelSeconds / 60)} 分钟</strong></span><span>活动${result.completion ? '' : '已知小计'}<strong>${minRange(result.activity)} 分钟</strong></span><span>等待${result.completion ? '' : '已知小计'}<strong>${minRange(result.waiting)} 分钟</strong></span></div>
     ${result.slack ? `<p>余量 ${result.slack.map(x => Math.floor(x / 60)).join('—')} 分钟</p>` : '<button type="button" class="text-button plan-find-missing">定位缺项</button>'}
     ${result.conflicts.length ? '<p class="plan-conflicts">固定时间冲突：' + result.conflicts.map(c => escapeHTML(day.events.find(e => e.id === c.eventId)?.title || '地点') + ' 可能迟到 ' + Math.ceil(Math.max(...c.late) / 60) + ' 分钟').join('；') + '</p>' : ''}
-    <details class="plan-timeline"><summary>展开时间轴</summary><ol>${result.stops.map(stop => `<li>${escapeHTML(day.events.find(e => e.id === stop.eventId)?.title || '地点')}：到达 ${formatPlanRange(stop.arrival)}；开始 ${formatPlanRange(stop.start)}；离开 ${formatPlanRange(stop.departure)}；等待 ${stop.waiting.includes(null) ? '待计算' : minRange(stop.waiting) + '分'}</li>`).join('')}</ol></details></section>`;
+    <details class="plan-timeline"><summary>展开时间轴</summary><div class="collapse-grid"><div class="collapse-content"><ol>${result.stops.map(stop => `<li>${escapeHTML(day.events.find(e => e.id === stop.eventId)?.title || '地点')}：到达 ${formatPlanRange(stop.arrival)}；开始 ${formatPlanRange(stop.start)}；离开 ${formatPlanRange(stop.departure)}；等待 ${stop.waiting.includes(null) ? '待计算' : minRange(stop.waiting) + '分'}</li>`).join('')}</ol></div></div></details></section>`;
   group.querySelector('.plan-find-missing')?.addEventListener('click', () => {
     const field = [
       ...group.querySelectorAll(
@@ -444,13 +453,12 @@ export function refreshDayPlan(day) {
     if (history)
       history.textContent =
         leg.estimate?.status === 'real'
-          ? stamp(leg.estimate) + ' · 查询时估计，非未来路况预测'
+          ? stamp(leg.estimate)
           : stamp(leg.previousEstimate) + (leg.previousEstimate ? ' · 不计入本次评估' : '');
   }
   group.querySelector('.plan-end').textContent =
     `结束 · ${session.locations[day.plan.end.locationId]?.name || '待选地点'} · 预计抵达：${result.completion ? formatPlanRange(result.completion) : '待计算'}`;
-  group.querySelector('.plan-preview').textContent =
-    session.preview?.text || '每次预览一项，采用后才修改计划。';
+  group.querySelector('.plan-preview').textContent = session.preview?.text || '';
   if (session.preview) {
     group.querySelector('.plan-suggestions').open = true;
     group.querySelector('.plan-preview').scrollIntoView({ block: 'nearest' });
@@ -460,8 +468,10 @@ export function refreshDayPlan(day) {
     : session.notice;
   group.querySelector('.plan-apply').disabled =
     !session.preview || Boolean(session.draft) || session.busy;
+  group.querySelector('.plan-apply').hidden = !session.preview;
   group.querySelector('.plan-undo').disabled =
     !session.undo || Boolean(session.draft) || session.busy;
+  group.querySelector('.plan-undo').hidden = !session.undo;
   group.querySelector('.plan-calculate').disabled = session.busy;
   group.querySelector('.plan-cancel').hidden = !session.busy;
   group.querySelector('.plan-save-recovery').hidden = !session.storageFailed;

@@ -199,6 +199,10 @@
   }
 }
 
+.status-panel:empty {
+  display: none;
+}
+
 .status-panel strong {
   color: var(--accent);
 }

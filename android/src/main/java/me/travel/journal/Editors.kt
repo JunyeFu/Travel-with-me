@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import java.util.Locale
 import kotlin.math.*
 import kotlinx.coroutines.*
@@ -83,9 +84,71 @@ fun EventEditor(
         change(list)
         saveCandidate(candidate)
     }
-    DialogPage(if (e == null) "添加地点" else "编辑地点", close) {
-        Field(title, "行程标题") { title = it; if (place.isBlank()) invalidateSearch() }
-        Field(note, "备注") { note = it }
+    fun persist() {
+        if (title.isBlank()) {
+            status = "请填写标题"
+            return
+        }
+        val lo = visit.toDoubleOrNull()?.takeIf { it.isFinite() }
+        val hi = maxVisit.toDoubleOrNull()?.takeIf { it.isFinite() }
+        val originalFixed = jsonNumber(e?.opt("fixedStart"))
+        val originalText = originalFixed?.let { dayClock(it * 60) }.orEmpty()
+        val minute = if (fixed == originalText) originalFixed else minute(fixed.removePrefix("次日 "))?.let { it.toDouble() + if (fixed.startsWith("次日 ")) 1440 else 0 }
+        if (
+            (visit.isNotBlank() && (lo == null || lo < 0)) ||
+                (maxVisit.isNotBlank() && (hi == null || hi < 0)) ||
+                (lo != null && hi != null && hi < lo)
+        ) {
+            status = "停留区间无效"
+            return
+        }
+        if (fixed.isNotBlank() && minute == null) {
+            status = "固定开始时间请填 HH:mm"
+            return
+        }
+        val dest = days.indexOfFirst { it.getString("id") == form.destinationDayId }.let { if (it < 0) days.size else it }
+        val candidate = JSONObject(t.toString())
+        val nextDays = objects(candidate.getJSONArray("days"))
+        val nextItems = nextDays.getOrNull(di)?.getJSONArray("events")
+            ?: candidate.getJSONArray("unscheduled")
+        val nextLocations = candidate.getJSONObject("locations")
+        val event = if (index >= 0) nextItems.getJSONObject(index) else obj("id" to uid(), "icon" to "place")
+        event.put("title", title).put("note", note).put("timeSlot", slot)
+        if (e == null || form.modeEdited)
+            event.put("routeToNext", obj("mode" to mode, "manual" to true))
+        if (lo != null || hi != null) {
+            val original = e?.optJSONObject("visit")
+            val nextVisit = JSONObject(original?.toString() ?: "{}").put("min", lo).put("max", hi)
+            if (jsonNumber(original?.opt("min")) != lo || jsonNumber(original?.opt("max")) != hi) nextVisit.put("source", "user")
+            event.put("visit", nextVisit)
+        }
+        else event.remove("visit")
+        if (minute != null) event.put("fixedStart", minute) else event.remove("fixedStart")
+        if (oldLoc == null || selected != null || oldLoc.optString("name") != place) {
+            val id = uid()
+            val name = place.ifBlank { title }
+            val l =
+                obj(
+                    "name" to name,
+                    "query" to name,
+                    "resolved" to false,
+                    "city" to t.optString("city"),
+                )
+            selected?.let { applyPlace(l, it) }
+            nextLocations.put(id, l)
+            event.put("locationId", id)
+        }
+        if (dest != di || e == null) {
+            if (index >= 0) nextItems.remove(index)
+            (nextDays.getOrNull(dest)?.getJSONArray("events") ?: candidate.getJSONArray("unscheduled")).put(
+                event
+            )
+        }
+        saveCandidate(candidate)
+    }
+    DialogPage(if (e == null) "添加地点" else "编辑地点", close, actions = { Button(onClick = { persist() }, modifier = Modifier.fillMaxWidth()) { Text("保存地点") } }) {
+        Field(title, "标题") { title = it; if (place.isBlank()) invalidateSearch() }
+        Field(note, "备注", minLines = 2, maxLines = 5) { note = it }
         Choice("时段", slots.toList(), slot) { slot = it }
         Choice(
             "安排到",
@@ -97,69 +160,6 @@ fun EventEditor(
         }
         Choice("下一段交通", modes.toList(), mode) { mode = it; form.modeEdited = true }
         if (status.isNotBlank()) Text(status, color = clay)
-        fun persist() {
-            if (title.isBlank()) {
-                status = "请填写行程标题"
-                return
-            }
-            val lo = visit.toDoubleOrNull()?.takeIf { it.isFinite() }
-            val hi = maxVisit.toDoubleOrNull()?.takeIf { it.isFinite() }
-            val originalFixed = jsonNumber(e?.opt("fixedStart"))
-            val originalText = originalFixed?.let { dayClock(it * 60) }.orEmpty()
-            val minute = if (fixed == originalText) originalFixed else minute(fixed.removePrefix("次日 "))?.let { it.toDouble() + if (fixed.startsWith("次日 ")) 1440 else 0 }
-            if (
-                (visit.isNotBlank() && (lo == null || lo < 0)) ||
-                    (maxVisit.isNotBlank() && (hi == null || hi < 0)) ||
-                    (lo != null && hi != null && hi < lo)
-            ) {
-                status = "停留区间无效"
-                return
-            }
-            if (fixed.isNotBlank() && minute == null) {
-                status = "固定开始时间请填 HH:mm"
-                return
-            }
-            val dest = days.indexOfFirst { it.getString("id") == form.destinationDayId }.let { if (it < 0) days.size else it }
-            val candidate = JSONObject(t.toString())
-            val nextDays = objects(candidate.getJSONArray("days"))
-            val nextItems = nextDays.getOrNull(di)?.getJSONArray("events")
-                ?: candidate.getJSONArray("unscheduled")
-            val nextLocations = candidate.getJSONObject("locations")
-            val event = if (index >= 0) nextItems.getJSONObject(index) else obj("id" to uid(), "icon" to "place")
-            event.put("title", title).put("note", note).put("timeSlot", slot)
-            if (e == null || form.modeEdited)
-                event.put("routeToNext", obj("mode" to mode, "manual" to true))
-            if (lo != null || hi != null) {
-                val original = e?.optJSONObject("visit")
-                val nextVisit = JSONObject(original?.toString() ?: "{}").put("min", lo).put("max", hi)
-                if (jsonNumber(original?.opt("min")) != lo || jsonNumber(original?.opt("max")) != hi) nextVisit.put("source", "user")
-                event.put("visit", nextVisit)
-            }
-            else event.remove("visit")
-            if (minute != null) event.put("fixedStart", minute) else event.remove("fixedStart")
-            if (oldLoc == null || selected != null || oldLoc.optString("name") != place) {
-                val id = uid()
-                val name = place.ifBlank { title }
-                val l =
-                    obj(
-                        "name" to name,
-                        "query" to name,
-                        "resolved" to false,
-                        "city" to t.optString("city"),
-                    )
-                selected?.let { applyPlace(l, it) }
-                nextLocations.put(id, l)
-                event.put("locationId", id)
-            }
-            if (dest != di || e == null) {
-                if (index >= 0) nextItems.remove(index)
-                (nextDays.getOrNull(dest)?.getJSONArray("events") ?: candidate.getJSONArray("unscheduled")).put(
-                    event
-                )
-            }
-            saveCandidate(candidate)
-        }
-        Button(onClick = { persist() }) { Text("保存地点") }
         Field(place, "地点名称或地址") {
             place = it
             selected = null
@@ -328,7 +328,16 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: (JSONObjec
     var queryJob by remember(inputKey) { mutableStateOf<Job?>(null) }
     DisposableEffect(inputKey) { onDispose { queryJob?.cancel() } }
     val scope = rememberCoroutineScope()
-    DialogPage("当天时间评估", close) {
+    DialogPage("当天时间评估", close, actions = if (result.isNotBlank() && !busy && pending != null) {
+        {
+            Action("保存评估") {
+                val candidate = JSONObject(t.toString())
+                objects(candidate.getJSONArray("days")).first { it.getString("id") == d.getString("id") }
+                    .put("plan", pending)
+                if (!save(candidate)) result = "保存失败，评估已保留，请重试"
+            }
+        }
+    } else null) {
         Choice("出发地点", choices, from) { from = it }
         Field(depart, "出发时间") { depart = it }
         Choice("结束地点", choices, to) { to = it }
@@ -449,7 +458,7 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: (JSONObjec
         ) {
             Text("查询并评估")
         }
-        Text(result, color = clay)
+        if (result.isNotBlank()) Text(result, color = clay)
         Action("日期与分段交通") { options = !options }
         if (options) {
             Field(travelDate, "旅行日期（可选）") { travelDate = it }
@@ -468,12 +477,6 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: (JSONObjec
                 }
             }
         }
-        if (result.isNotBlank() && !busy && pending != null)
-            Action("保存评估") {
-                val candidate = JSONObject(t.toString())
-                objects(candidate.getJSONArray("days")).first { it.getString("id") == d.getString("id") }
-                    .put("plan", pending)
-                if (!save(candidate)) result = "保存失败，评估已保留，请重试"
-            }
+
     }
 }

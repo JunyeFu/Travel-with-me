@@ -394,6 +394,9 @@ export function getIconRule(iconId) {
 export function renderIconPickerHTML(selectedId = 'place') {
   const selected = normalizeIconId(selectedId) || 'place';
   return `
+    <details class="icon-picker-disclosure">
+    <summary><span class="icon-picker-current">${renderIconSVG(selected)}<span>${EVENT_ICON_OPTIONS.find(option => option.id === selected).label}</span></span></summary>
+    <div class="collapse-grid"><div class="collapse-content">
     <div class="icon-picker" role="radiogroup" aria-label="选择图标">
       ${EVENT_ICON_OPTIONS.map(
         option => `
@@ -404,6 +407,8 @@ export function renderIconPickerHTML(selectedId = 'place') {
       `
       ).join('')}
     </div>
+    </div></div>
+    </details>
   `;
 }
 
@@ -411,6 +416,11 @@ export function bindIconPicker(root, initialId = 'place') {
   let selectedId = normalizeIconId(initialId) || 'place';
   const update = nextId => {
     selectedId = normalizeIconId(nextId) || 'place';
+    const current = root.querySelector('.icon-picker-current');
+    if (current)
+      current.innerHTML =
+        renderIconSVG(selectedId) +
+        `<span>${EVENT_ICON_OPTIONS.find(option => option.id === selectedId).label}</span>`;
     root.querySelectorAll('.icon-picker-btn').forEach(button => {
       const active = button.dataset.iconId === selectedId;
       button.classList.toggle('active', active);
@@ -419,7 +429,12 @@ export function bindIconPicker(root, initialId = 'place') {
   };
 
   root.querySelectorAll('.icon-picker-btn').forEach(button => {
-    button.addEventListener('click', () => update(button.dataset.iconId));
+    button.addEventListener('click', () => {
+      update(button.dataset.iconId);
+      const disclosure = button.closest('.icon-picker-disclosure');
+      disclosure.open = false;
+      disclosure.querySelector('summary').focus();
+    });
   });
 
   return {

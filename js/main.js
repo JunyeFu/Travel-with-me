@@ -707,7 +707,7 @@ async function openGuideImportFlow(initial = {}) {
     return;
   }
   if (!status.available) {
-    setStatus('AI 攻略导入暂不可用，请检查 DEEPSEEK_API_KEY。');
+    setStatus('攻略导入暂不可用，请稍后重试。');
     return;
   }
 
@@ -1133,7 +1133,7 @@ function selectDay(dayId, { fitView = false, planRoutes = false, preserveSelecti
   if (!hasActiveTrip()) {
     resetRouteCards();
     showEmptyMapView();
-    setStatus('还没有行程。点击添加第一个行程。');
+    setStatus('');
     syncEmptyWorkspaceUI();
     return;
   }
@@ -1142,13 +1142,16 @@ function selectDay(dayId, { fitView = false, planRoutes = false, preserveSelecti
   if (!hasTripEventLocations()) {
     resetRouteCards();
     showEmptyMapView();
-    setStatus('还没有地点。添加地点后，地图会自动定位到行程范围。');
+    setStatus('');
     return;
   }
 
   if (dayId === 'all') {
     resetRouteCards();
-    setStatus(protectedWorkspaceNotice || '全部地点已显示。选择某一天后，会展示当天路线。');
+    setStatus(
+      protectedWorkspaceNotice ||
+        (getAppState().AMap?.__fallback ? '底图暂不可用，已启用本地 2D 路线视图。' : '')
+    );
   } else if (planRoutes) {
     const day = getDay(dayId);
     if (day) scheduleRoutePlanning(day);
@@ -1176,7 +1179,7 @@ function updateMapDebug() {
 
 async function resolveAllLocations() {
   if (!hasActiveTrip()) {
-    setStatus('还没有行程。点击添加第一个行程。');
+    setStatus('');
     return;
   }
   const state = getAppState();
@@ -1189,14 +1192,12 @@ async function resolveAllLocations() {
   const services = createGeocodeServices(state.AMap, trip.city || undefined);
   const entries = Object.entries(trip.locations);
   let success = 0;
-  let skipped = 0;
 
   let completedByOwner = false;
   try {
     for (const [locationId, loc] of entries) {
       if (locationResolutionRuns.get(tripId) !== runToken) return;
       if (loc?.keepUnmatched || loc?.resolved === true || hasValidLngLat(loc?.lnglat)) {
-        skipped += 1;
         continue;
       }
       const locationVersion = getLocationResolutionVersion(loc);
@@ -1238,7 +1239,14 @@ async function resolveAllLocations() {
   }
 
   if (completedByOwner && getTrip().id === tripId) {
-    setStatus(`地点加载完成：${skipped} 个已保留，${success} 个由高德校准。选择某一天可查看路线。`);
+    setStatus(
+      protectedWorkspaceNotice ||
+        (success
+          ? `已更新 ${success} 个地点坐标。`
+          : state.AMap?.__fallback
+            ? '底图暂不可用，已启用本地 2D 路线视图。'
+            : '')
+    );
   }
 }
 
