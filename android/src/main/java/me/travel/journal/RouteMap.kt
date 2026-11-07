@@ -1,6 +1,8 @@
 package me.travel.journal
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -9,7 +11,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.ensureActive
 import org.json.JSONObject
+import org.json.JSONArray
 import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase
 import org.osmdroid.util.*
 import org.osmdroid.views.MapView
@@ -19,10 +23,14 @@ data class Road(val seconds: Int, val meters: Int, val geometry: List<List<GeoPo
 
 fun xy(l: JSONObject?) =
     l?.optJSONArray("lnglat")?.let {
-        if (it.length() == 2 && it.optDouble(0).isFinite() && it.optDouble(1).isFinite())
+        if (validCoordinates(it))
             GeoPoint(it.getDouble(1), it.getDouble(0))
         else null
     }
+
+fun validCoordinates(value: JSONArray): Boolean = value.length() == 2 &&
+    jsonNumber(value.opt(0))?.let { it >= -180 && it <= 180 } == true &&
+    jsonNumber(value.opt(1))?.let { it >= -90 && it <= 90 } == true
 
 fun road(a: GeoPoint, b: GeoPoint, mode: String, city: String, toCity: String): Road {
     if (a == b) return Road(0, 0, emptyList())
@@ -47,28 +55,43 @@ fun road(a: GeoPoint, b: GeoPoint, mode: String, city: String, toCity: String): 
     val body =
         (out.optJSONObject("route") ?: out.optJSONObject("data"))
             ?: error(out.optString("info", "没有路线"))
+    return parseRoad(body, mode)
+}
+
+fun parseRoad(body: JSONObject, mode: String): Road {
     val r = body.getJSONArray(if (mode == "transit") "transits" else "paths").getJSONObject(0)
     val paths = mutableListOf<List<GeoPoint>>()
     fun line(s: JSONObject) {
-        val pts =
-            s.optString("polyline").split(';').mapNotNull {
-                val v = it.split(',')
-                if (v.size == 2) GeoPoint(v[1].toDouble(), v[0].toDouble()) else null
-            }
-        if (pts.size > 1) paths.add(pts)
+        val pts = s.optString("polyline").split(';').map {
+            val parts = it.split(',')
+            require(parts.size == 2) { "路线轨迹不完整" }
+            val values = JSONArray(parts.map(String::toDouble))
+            require(validCoordinates(values)) { "路线坐标无效" }
+            GeoPoint(values.getDouble(1), values.getDouble(0))
+        }
+        require(pts.size >= 2) { "路线轨迹不完整" }
+        paths.add(pts)
     }
     r.optJSONArray("steps")?.let { objects(it).forEach(::line) }
     r.optJSONArray("segments")?.let { segments ->
         objects(segments).forEach { s ->
             s.optJSONObject("walking")?.optJSONArray("steps")?.let { objects(it).forEach(::line) }
+            val walking = s.optJSONObject("walking")
+            require(walking == null || walking.optDouble("distance", 0.0) <= 0 || walking.optJSONArray("steps")?.length()?.let { it > 0 } == true) { "步行轨迹不完整" }
             s.optJSONObject("bus")?.optJSONArray("buslines")?.optJSONObject(0)?.let(::line)
+            s.optJSONObject("railway")?.takeIf { (it.opt("name") as? String)?.isNotBlank() == true || it.optDouble("distance", 0.0) > 0 }?.let(::line)
+            s.optJSONObject("taxi")?.takeIf { it.optDouble("distance", 0.0) > 0 }?.let(::line)
         }
     }
-    return Road(r.getInt("duration"), r.getInt("distance"), paths)
+    require(paths.isNotEmpty()) { "路线轨迹不完整" }
+    val seconds = r.getInt("duration")
+    val meters = r.getInt("distance")
+    require(seconds >= 0 && meters >= 0) { "路线耗时或距离无效" }
+    return Road(seconds, meters, paths)
 }
 
 @Composable
-fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSONObject) -> Unit) {
+fun ColumnScope.RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSONObject) -> Unit) {
     val locations = t.getJSONObject("locations")
     fun loc(e: JSONObject) = locations.optJSONObject(e.optString("locationId"))
     val pts = events.mapNotNull { xy(loc(it)) }
@@ -83,13 +106,14 @@ fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSO
                     val m = loc(b)
                     val p = xy(l)
                     val q = xy(m)
-                    if (p == null || q == null) null
+                    ensureActive()
+                    if (l == null || m == null || p == null || q == null) null
                     else
                         runCatching {
                                 road(
                                     p,
                                     q,
-                                    a.optJSONObject("routeToNext")?.optString("mode") ?: "walking",
+                                    eventMode(a),
                                     l.optString("city", t.optString("city")),
                                     m.optString("city", t.optString("city")),
                                 )
@@ -143,7 +167,7 @@ fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSO
             } else map.zoomToBoundingBox(BoundingBox.fromGeoPoints(pts), false, 75)
         }
     }
-    AndroidView({ map }, Modifier.fillMaxWidth().height(360.dp).clipToBounds()) { view ->
+    AndroidView({ map }, Modifier.fillMaxWidth().weight(1f).clipToBounds()) { view ->
         view.overlays.clear()
         roads
             .filterNotNull()
@@ -175,7 +199,9 @@ fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSO
         view.invalidate()
     }
     Text("地图数据 © 高德地图", style = MaterialTheme.typography.labelSmall)
-    roads.forEachIndexed { i, r ->
+    Column(Modifier.fillMaxWidth().weight(0.3f, fill = false).heightIn(max = 144.dp)
+        .verticalScroll(rememberScrollState())) {
+      roads.forEachIndexed { i, r ->
         Text(
             "${i+1}. " +
                 events[i].title() +
@@ -186,5 +212,6 @@ fun RouteMap(t: JSONObject, events: List<JSONObject>, focus: String?, pick: (JSO
                     ?: "未取得路线"),
             style = MaterialTheme.typography.bodySmall,
         )
+      }
     }
 }

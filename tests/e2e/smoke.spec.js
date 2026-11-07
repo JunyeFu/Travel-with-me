@@ -11,6 +11,19 @@ test('day assessment enables, computes terminal legs, adopts and undoes, restore
   page.on('pageerror', error => errors.push(error.message));
   await installMockAMap(page);
   await seedWorkspace(page, SEEDED_WORKSPACE, true);
+  await page.route('**/_AMapService/v3/direction/**', route => {
+    const url = new URL(route.request().url());
+    const from = url.searchParams.get('origin');
+    const to = url.searchParams.get('destination');
+    return route.fulfill({
+      json: {
+        status: '1',
+        route: {
+          paths: [{ duration: 900, distance: 1000, steps: [{ polyline: from + ';' + to }] }]
+        }
+      }
+    });
+  });
   await page.goto('/');
   await expect(page.locator('.day-plan-btn')).toBeVisible();
   await page.locator('.day-plan-btn').click();
@@ -64,7 +77,7 @@ test('day assessment enables, computes terminal legs, adopts and undoes, restore
       await page.locator('#itinerary-container').evaluate(el => (el.scrollTop = 0));
       expect(await modal.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(false);
       await page.screenshot({
-        path: `D:/Agent/project-navigation/sites/travel-with-me/.local/time-assessment-2026-10-09/preview-${width}.png`
+        path: test.info().outputPath(`preview-${width}.png`)
       });
     }
   }
@@ -177,7 +190,7 @@ test('day assessment preserves partial prefix, incomplete edits and mobile view 
     await expect(form.locator('[name=min]').nth(1)).toHaveValue('44');
   }
   await page.screenshot({
-    path: `D:/Agent/project-navigation/sites/travel-with-me/.local/time-assessment-2026-10-09/partial-${test.info().project.name}.png`
+    path: test.info().outputPath(`partial-${test.info().project.name}.png`)
   });
 });
 
@@ -1105,7 +1118,7 @@ test('responsive workbenches contain cards and preserve the shared rail', async 
       };
     });
     expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth + 1);
-    expect(geometry.background).toBe('rgb(246, 242, 235)');
+    expect(geometry.background).toBe('rgb(245, 245, 243)');
     for (const card of geometry.cards) {
       expect(Math.abs(card.left - geometry.left)).toBeLessThan(1);
       expect(Math.abs(card.right - geometry.right)).toBeLessThan(1);
@@ -1250,7 +1263,8 @@ for (const slug of ['hangzhou', 'chengdu', 'suzhou']) {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sample))
     });
-    await expect(page.locator('.validation-step.passed')).toHaveCount(3);
+    await expect(page.locator('.import-validation-result')).toHaveText('文件可导入');
+    await expect(page.getByRole('button', { name: '保存恢复点并替换' })).toBeEnabled();
     await expect(page.locator('.import-trip-card')).toHaveCount(3);
     await page.getByRole('button', { name: '保存恢复点并替换' }).click();
     await page.getByRole('tab', { name: trip.title, exact: true }).click();
@@ -1328,7 +1342,7 @@ test('loads the trip planner shell', async ({ page, isMobile }) => {
 
   await expect(page).toHaveTitle(/Trip App|Travel With Me/i);
   if (isMobile) await expect(page.getByRole('tab', { name: '地图' })).toBeVisible();
-  else await expect(page.locator('#status-panel')).toBeVisible();
+  else await expect(page.locator('#map-panel')).toBeVisible();
   await expect(page.locator('body')).toContainText(/行程|旅行|地点/);
 });
 
@@ -1415,7 +1429,7 @@ test('mobile can switch between itinerary and map views', async ({ page, isMobil
 
   await expect(page.locator('.sidebar')).toBeVisible();
   await expect(page.locator('.map-container')).toBeHidden();
-  await expect(page.locator('#status-panel')).toBeVisible();
+  await expect(page.locator('#status-panel')).toBeAttached();
   await expect(page.locator('#status-panel')).toHaveAttribute('aria-live', 'polite');
 
   await page.getByRole('button', { name: 'Day 2' }).click();
@@ -1703,7 +1717,8 @@ test('desktop can export and import workspace JSON', async ({ page, isMobile }) 
   });
 
   await expect(page.getByRole('dialog', { name: '导入工作区 JSON' })).toBeVisible();
-  await expect(page.locator('.validation-step.passed')).toHaveCount(3);
+  await expect(page.locator('.import-validation-result')).toHaveText('文件可导入');
+  await expect(page.getByRole('button', { name: '保存恢复点并替换' })).toBeEnabled();
   await expect(page.locator('.import-trip-card')).toHaveCount(1);
   await expect(page.locator('#trip-title-text')).not.toHaveText('S1 导入路线');
   await page.getByRole('button', { name: '保存恢复点并替换' }).click();
@@ -1761,8 +1776,8 @@ test('desktop can import an AI guide through the preview flow', async ({ page, i
       '第一天上午去颐和园，从东宫门进入，沿着昆明湖和长廊慢慢逛。下午可以回到老城休息，傍晚去鼓楼附近看看街区和小店，晚上找一家附近餐厅吃饭。'
     );
   await expect(page.locator('.guide-import-error')).toBeHidden();
-  await expect(page.getByLabel('攻略文字', { exact: true })).toBeVisible();
-  await expect(page.getByText(/暂不支持直接上传图片/)).toBeVisible();
+  await expect(page.getByLabel('攻略文字（50–5000 字）', { exact: true })).toBeVisible();
+  await expect(page.locator('.guide-import-submit')).toBeEnabled();
   await page.locator('.guide-import-submit').click();
 
   await expect(page.getByRole('dialog', { name: '导入预览' })).toBeVisible({ timeout: 20_000 });

@@ -8,11 +8,11 @@
 }
 
 :root {
-  --bg: #f6f2eb;
-  --surface: #fffdf8;
-  --surface-strong: #ffffff;
-  --line: #e8e1d8;
-  --line-strong: #d8cec3;
+  --bg: #f5f5f3;
+  --surface: #f8f8f6;
+  --surface-strong: #fcfcfb;
+  --line: transparent;
+  --line-strong: transparent;
   --text: #24201c;
   --muted: #776f66;
   --muted-2: #9b9288;
@@ -20,9 +20,98 @@
   --accent-dark: #a94938;
   --accent-soft: #fbede7;
   --accent-ring: rgba(201, 95, 74, 0.12);
-  --route-line: #d8cec3;
-  --workspace-rail-width: max(360px, 35%);
-  --shadow: 0 1px 2px rgba(38, 31, 24, 0.06), 0 12px 30px rgba(38, 31, 24, 0.06);
+  --route-line: #dcddda;
+  --workspace-rail-width: clamp(340px, 35vw, 520px);
+  --shadow: none;
+  --focus-shadow: 0 0 0 2px rgb(36 36 35 / 0.16), 0 0 0 5px rgb(36 36 35 / 0.08);
+  --motion-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  /* Unit mass: drag stiffness/damping 1200/80; check 380/18. */
+  --spring-drag: linear(
+    0,
+    0.04631,
+    0.14512,
+    0.25943,
+    0.37137,
+    0.47307,
+    0.56187,
+    0.6376,
+    0.70127,
+    0.75431,
+    0.79824,
+    0.83448,
+    0.8643,
+    0.88879,
+    0.9089,
+    0.92538,
+    0.93889,
+    0.94996,
+    0.95902,
+    0.96645,
+    0.97253,
+    0.97751,
+    0.98158,
+    0.98492,
+    0.98766,
+    0.98989,
+    0.99173,
+    0.99323,
+    0.99445,
+    0.99546,
+    0.99628,
+    0.99696,
+    0.99751,
+    0.99796,
+    0.99833,
+    0.99863,
+    0.99888,
+    0.99908,
+    0.99925,
+    0.99939,
+    1
+  );
+  --spring-check: linear(
+    0,
+    0.02538,
+    0.09357,
+    0.19292,
+    0.31251,
+    0.44255,
+    0.57464,
+    0.7019,
+    0.81905,
+    0.9223,
+    1.0093,
+    1.07895,
+    1.13119,
+    1.16686,
+    1.18743,
+    1.19482,
+    1.19123,
+    1.17897,
+    1.16032,
+    1.13744,
+    1.11227,
+    1.08649,
+    1.06149,
+    1.03832,
+    1.01779,
+    1.00036,
+    0.98631,
+    0.97566,
+    0.96826,
+    0.96386,
+    0.96209,
+    0.96251,
+    0.9647,
+    0.96818,
+    0.97255,
+    0.97741,
+    0.98244,
+    0.98735,
+    0.99192,
+    0.99601,
+    1
+  );
 }
 
 body {
@@ -41,4 +130,10 @@ body {
   width: 100vw;
   overflow: hidden;
   color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+
+svg {
+  vertical-align: -0.125em;
 }

@@ -17,8 +17,8 @@ export const openTripModal = modalSingleton(({ mode = 'edit', title = '', handle
         <button type="button" class="modal-close" aria-label="关闭">&times;</button>
       </div>
       <form class="modal-body trip-modal-body">
-        <p class="trip-modal-copy">${isCreate ? '给新行程起个名字吧~' : '给这趟旅行换个名字吧~'}</p>
-        <input type="text" class="trip-title-input" placeholder="例如：五一北京行程" required value="${escapeHTML(title)}" />
+        <label for="trip-title-input">行程名称</label>
+        <input id="trip-title-input" type="text" class="trip-title-input" placeholder="例如：五一北京行程" required value="${escapeHTML(title)}" />
         <div class="modal-actions">
           <button type="button" class="modal-cancel">取消</button>
           <button type="submit" class="modal-submit">${isCreate ? '确定' : '保存'}</button>

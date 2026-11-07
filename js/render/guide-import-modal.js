@@ -16,20 +16,18 @@ export const openGuideImportModal = modalSingleton(
         <button type="button" class="modal-close" aria-label="关闭">&times;</button>
       </div>
       <form class="modal-body guide-import-body">
-        <p class="guide-import-help" id="guide-import-instructions">粘贴攻略文字，提取后进入可编辑预览。暂不支持直接上传图片，可先从图片复制文字。</p>
         <div class="guide-import-field">
           <label for="guide-import-city">城市</label>
-          <input id="guide-import-city" type="text" class="guide-import-city" placeholder="AI 自动识别，也可以手动填写城市" value="${escapeHTML(
+          <input id="guide-import-city" type="text" class="guide-import-city" placeholder="自动识别，可选填" value="${escapeHTML(
             initialCity
           )}" />
         </div>
         <div class="guide-import-field">
-          <label for="guide-import-text">攻略文字</label>
-          <textarea id="guide-import-text" aria-describedby="guide-import-instructions guide-import-length" class="guide-import-textarea" placeholder="粘贴小红书 / 公众号 / 马蜂窝等中文旅行攻略文字">${escapeHTML(
+          <label for="guide-import-text">攻略文字（50–5000 字）</label>
+          <textarea id="guide-import-text" class="guide-import-textarea" placeholder="粘贴中文旅行攻略">${escapeHTML(
             initialText
           )}</textarea>
           <div class="guide-import-meta">
-            <span class="guide-import-help" id="guide-import-length">至少 50 字，最多 5000 字</span>
             <span class="guide-import-count">0 / ${MAX_TEXT_LENGTH}</span>
           </div>
         </div>

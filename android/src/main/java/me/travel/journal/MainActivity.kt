@@ -1,6 +1,7 @@
 package me.travel.journal
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.util.AtomicFile
 import androidx.activity.ComponentActivity
@@ -12,30 +13,57 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.ViewModelProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.*
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.*
 import org.json.*
 
-val ink = Color(0xff253e35)
+val ink = Color(0xff242423)
 val clay = Color(0xffad503b)
-val paper = Color(0xfff6f2eb)
+val paper = Color(0xfff5f5f3)
+val surface = Color(0xfffcfcfb)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
+            val type = remember { Typography() }
             MaterialTheme(
+                typography = type.copy(
+                    bodyLarge = type.bodyLarge.copy(fontFeatureSettings = "tnum", lineBreak = LineBreak.Paragraph),
+                    bodyMedium = type.bodyMedium.copy(fontFeatureSettings = "tnum", lineBreak = LineBreak.Paragraph),
+                    bodySmall = type.bodySmall.copy(fontFeatureSettings = "tnum", lineBreak = LineBreak.Paragraph),
+                    labelLarge = type.labelLarge.copy(fontFeatureSettings = "tnum"),
+                    labelMedium = type.labelMedium.copy(fontFeatureSettings = "tnum"),
+                    labelSmall = type.labelSmall.copy(fontFeatureSettings = "tnum"),
+                ),
                 colorScheme =
                     lightColorScheme(
                         primary = clay,
                         secondary = ink,
                         background = paper,
-                        surface = Color(0xfffffcf5),
+                        surface = surface,
+                        surfaceVariant = paper,
+                        secondaryContainer = paper,
+                        onSecondaryContainer = ink,
+                        outline = Color.Transparent,
+                        outlineVariant = Color.Transparent,
                     )
             ) {
                 Journal(this)
@@ -45,9 +73,9 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Strip(content: @Composable RowScope.() -> Unit) {
+fun Strip(modifier: Modifier = Modifier.fillMaxWidth(), content: @Composable RowScope.() -> Unit) {
     Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        modifier.horizontalScroll(rememberScrollState()).background(surface, RoundedCornerShape(10.dp)).padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         content = content,
     )
@@ -55,11 +83,11 @@ fun Strip(content: @Composable RowScope.() -> Unit) {
 
 @Composable
 fun Action(text: String, click: () -> Unit) {
-    OutlinedButton(
+    FilledTonalButton(
         onClick = click,
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 5.dp),
     ) {
-        Text(text)
+        Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -69,27 +97,55 @@ fun Heading(text: String) {
 }
 
 @Composable
-fun DialogPage(title: String, close: () -> Unit, body: @Composable ColumnScope.() -> Unit) {
-    androidx.compose.ui.window.Dialog(onDismissRequest = close) {
-        Surface(shape = RoundedCornerShape(18.dp)) {
+fun DialogPage(title: String, close: () -> Unit, actions: (@Composable () -> Unit)? = null, body: @Composable ColumnScope.() -> Unit) {
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = close,
+        properties = androidx.compose.ui.window.DialogProperties(decorFitsSystemWindows = false),
+    ) {
+        Surface(Modifier.systemBarsPadding().imePadding(), shape = RoundedCornerShape(18.dp)) {
             Column(
                 Modifier.fillMaxWidth()
                     .heightIn(max = 620.dp)
-                    .verticalScroll(rememberScrollState())
                     .padding(18.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Heading(title)
-                body()
-                TextButton(onClick = close) { Text("关闭") }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, Modifier.weight(1f), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = ink)
+                    TextButton(onClick = close) { Text("关闭") }
+                }
+                HorizontalDivider()
+                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) { body() }
+                if (actions != null) {
+                    HorizontalDivider()
+                    actions()
+                }
             }
         }
     }
 }
 
 @Composable
-fun Field(value: String, label: String, set: (String) -> Unit) {
-    OutlinedTextField(value, set, Modifier.fillMaxWidth(), label = { Text(label) })
+fun Field(value: String, label: String, minLines: Int = 1, maxLines: Int = 1, set: (String) -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    TextField(
+        value, set,
+        Modifier.fillMaxWidth().padding(5.dp).onFocusChanged { focused = it.isFocused }.drawBehind {
+            if (focused) {
+                for ((spread, alpha) in listOf(5.dp to 0.08f, 2.dp to 0.16f)) {
+                    val radius = spread.toPx()
+                    drawRoundRect(ink.copy(alpha = alpha), Offset(-radius, -radius),
+                        Size(size.width + radius * 2, size.height + radius * 2),
+                        CornerRadius(8.dp.toPx() + radius))
+                }
+            }
+        },
+        label = { Text(label) }, singleLine = maxLines == 1, minLines = minLines, maxLines = maxLines,
+        shape = RoundedCornerShape(8.dp),
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = paper, unfocusedContainerColor = paper,
+            focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+        ),
+    )
 }
 
 @Composable
@@ -100,30 +156,66 @@ fun Journal(ctx: ComponentActivity) {
         if (store.exists() || File(store.path + ".bak").exists())
             AtomicFile(store).openRead().bufferedReader().use { it.readText() }
         else ctx.assets.open("beijing.json").bufferedReader().use { it.readText() }
-    var raw by remember { mutableStateOf(load()) }
-    val w = remember(raw) { parse(raw) }
+    var raw by remember { mutableStateOf(try { load() } catch (_: IOException) { "" }) }
+    val w = remember(raw) {
+        try { parse(raw) } catch (_: JSONException) { null } catch (_: IllegalArgumentException) { null }
+    }
+    if (w == null) {
+        RecoveryPage(ctx, store, backup, raw) { raw = it }
+        return
+    }
+    var msg by rememberSaveable { mutableStateOf("") }
+    fun commit(target: JSONObject): Boolean {
+        val json = export(target)
+        try {
+            writeAtomic(store, json)
+        } catch (_: IOException) {
+            msg = "保存失败，草稿已保留，请重试"
+            return false
+        }
+        raw = json
+        msg = "已保存到本机"
+        return true
+    }
+    val drafts = remember { ViewModelProvider(ctx)[JournalDrafts::class.java] }
     val trips = objects(w.getJSONArray("trips"))
+    if (trips.isEmpty()) {
+        EmptyJournal(ctx, w, raw, backup, msg, ::commit)
+        return
+    }
     val t = trips.first { it.getString("id") == w.getString("activeTripId") }
     val days = objects(t.getJSONArray("days"))
-    var di by remember(t.getString("id")) { mutableIntStateOf(0) }
+    var selectedDayId by rememberSaveable(t.getString("id")) { mutableStateOf(days.firstOrNull()?.optString("id").orEmpty()) }
+    val di = if (selectedDayId.isEmpty()) days.size else days.indexOfFirst { it.getString("id") == selectedDayId }.coerceAtLeast(0)
     val d = days.getOrNull(di)
     val events = d?.getJSONArray("events") ?: t.getJSONArray("unscheduled")
     val locs = t.getJSONObject("locations")
-    var focus by remember { mutableStateOf<String?>(null) }
-    var page by remember { mutableStateOf("行程") }
-    var modal by remember { mutableStateOf("") }
-    var msg by remember { mutableStateOf("") }
-    var editing by remember { mutableStateOf<JSONObject?>(null) }
+    var focus by rememberSaveable { mutableStateOf<String?>(null) }
+    var page by rememberSaveable { mutableStateOf("行程") }
+    var modal by rememberSaveable { mutableStateOf("") }
+    var editingId by rememberSaveable { mutableStateOf<String?>(null) }
+    val editing = (days.flatMap { objects(it.getJSONArray("events")) } + objects(t.getJSONArray("unscheduled")))
+        .find { it.optString("id") == editingId }
+    LaunchedEffect(t.getString("id"), selectedDayId, days.map { it.getString("id") }, modal, editingId) {
+        if (selectedDayId.isNotEmpty() && days.none { it.getString("id") == selectedDayId }) {
+            selectedDayId = days.firstOrNull()?.optString("id").orEmpty()
+            msg = "原日期已移除，已返回有效日期"
+        }
+        if (modal == "编辑地点" && editingId != null && editing == null) {
+            drafts.clear(); modal = ""; editingId = null
+            msg = "编辑的地点已移除，已返回行程"
+        }
+    }
     var incoming by remember { mutableStateOf<JSONObject?>(null) }
     val scope = rememberCoroutineScope()
-    fun commit(target: JSONObject = w) {
-        val json = export(target)
-        writeAtomic(store, json)
-        raw = json
-        msg = "已保存到本机"
+    fun saveTrip(candidate: JSONObject): Boolean {
+        val next = JSONObject(w.toString())
+        next.getJSONArray("trips").put(trips.indexOf(t), candidate)
+        return commit(next)
     }
     fun edit(e: JSONObject?) {
-        editing = e
+        msg = ""
+        editingId = e?.getString("id")
         modal = "编辑地点"
     }
     val sendFile =
@@ -153,48 +245,49 @@ fun Journal(ctx: ComponentActivity) {
                     }
                     .onFailure { msg = "导入失败：" + it.localizedMessage }
         }
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val pageTabs: @Composable RowScope.() -> Unit = {
+        listOf("行程", "地图", "工具").forEach {
+            FilterChip(selected = page == it, onClick = { page = it; msg = "" }, label = { Text(it) })
+        }
+    }
+    val dayTabs: @Composable RowScope.() -> Unit = {
+        (days.mapIndexed { i, _ -> "Day ${i+1}" } + "未排期").forEachIndexed { i, s ->
+            FilterChip(
+                selected = di == i,
+                onClick = { selectedDayId = days.getOrNull(i)?.optString("id").orEmpty(); msg = "" },
+                label = { Text(s) },
+            )
+        }
+    }
     Column(
         Modifier.fillMaxSize().background(paper).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        Text(
-            "TRAVEL  WITH  ME     /     随行手账",
-            color = clay,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Heading(t.title())
-        Text(t.optString("city") + "   ·   ${days.size} 天", color = ink)
-        Strip {
-            listOf("行程", "地图", "工具").forEach {
-                FilterChip(
-                    selected = page == it,
-                    onClick = {
-                        page = it
-                        msg = ""
-                    },
-                    label = { Text(it) },
-                )
+        if (landscape) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(t.title(), Modifier.weight(1f), fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                    color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(t.optString("city") + " · ${days.size} 天", color = ink, fontSize = 14.sp)
             }
+        } else {
+            Heading(t.title())
+            Text(t.optString("city") + "   ·   ${days.size} 天", color = ink)
         }
-        if (page != "工具")
-            Strip {
-                (days.mapIndexed { i, _ -> "Day ${i+1}" } + "未排期").forEachIndexed { i, s ->
-                    FilterChip(
-                        selected = di == i,
-                        onClick = {
-                            di = i
-                            msg = ""
-                        },
-                        label = { Text(s) },
-                    )
-                }
+        if (landscape && page != "工具") {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Strip(Modifier, content = pageTabs)
+                Strip(Modifier.weight(1f), content = dayTabs)
             }
+        } else {
+            Strip(content = pageTabs)
+            if (page != "工具") Strip(content = dayTabs)
+        }
         if (msg.isNotEmpty()) Text(msg, color = clay, fontSize = 13.sp)
         key(t.getString("id"), di, page) {
             Column(
-                Modifier.fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
+                Modifier.fillMaxWidth().weight(1f)
+                    .then(if (page == "地图") Modifier else Modifier.verticalScroll(rememberScrollState()))
                     .padding(bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -215,7 +308,7 @@ fun Journal(ctx: ComponentActivity) {
                         objects(events).forEachIndexed { i, e ->
                             Card(
                                 onClick = { edit(e) },
-                                colors = CardDefaults.cardColors(containerColor = Color(0xfffffcf5)),
+                                colors = CardDefaults.cardColors(containerColor = surface),
                             ) {
                                 Column(
                                     Modifier.fillMaxWidth().padding(15.dp),
@@ -235,9 +328,10 @@ fun Journal(ctx: ComponentActivity) {
                                         fontSize = 19.sp,
                                     )
                                     val l = locs.optJSONObject(e.optString("locationId"))
-                                    Text(l?.optString("name") ?: "未定位", fontSize = 14.sp)
+                                    val placeName = l?.optString("name").orEmpty()
+                                    if (placeName.isNotBlank() && placeName != e.title()) Text(placeName, fontSize = 14.sp)
                                     if (e.optString("note").isNotBlank())
-                                        Text(e.optString("note"), fontSize = 14.sp)
+                                        Text(e.optString("note"), fontSize = 14.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                         }
@@ -248,10 +342,11 @@ fun Journal(ctx: ComponentActivity) {
                         Strip {
                             trips.forEach { r ->
                                 Action(r.title()) {
-                                    w.put("activeTripId", r.getString("id"))
-                                    di = 0
-                                    commit()
-                                    page = "行程"
+                                    val next = JSONObject(w.toString()).put("activeTripId", r.getString("id"))
+                                    if (commit(next)) {
+                                        selectedDayId = firstDayId(next)
+                                        page = "行程"
+                                    }
                                 }
                             }
                         }
@@ -275,7 +370,12 @@ fun Journal(ctx: ComponentActivity) {
                         Action("系统分享 JSON") {
                             val dir = File(ctx.cacheDir, "shared").apply { mkdirs() }
                             val file = File(dir, "随行手账.json")
-                            writeAtomic(file, export(w))
+                            try {
+                                writeAtomic(file, export(w))
+                            } catch (_: IOException) {
+                                msg = "分享失败，请重试"
+                                return@Action
+                            }
                             val uri =
                                 androidx.core.content.FileProvider.getUriForFile(
                                     ctx,
@@ -294,8 +394,12 @@ fun Journal(ctx: ComponentActivity) {
                         }
                         if (backup.exists())
                             Action("恢复上次导入前的工作区") {
-                                incoming = parse(backup.readText())
-                                modal = "导入确认"
+                                runCatching { parse(AtomicFile(backup).openRead().bufferedReader().use { it.readText() }) }
+                                    .onSuccess { incoming = it; modal = "导入确认" }
+                                    .onFailure {
+                                        if (it !is IOException && it !is JSONException && it !is IllegalArgumentException) throw it
+                                        msg = "恢复点无法读取，请重新导入"
+                                    }
                             }
                         Action("分享行程长图") { modal = "分享长图" }
                     }
@@ -303,7 +407,10 @@ fun Journal(ctx: ComponentActivity) {
             }
         }
     }
-    val close = { modal = "" }
+    val close = {
+        if (modal == "编辑地点") { drafts.clear(); editingId = null }
+        modal = ""
+    }
     when (modal) {
         "编辑地点" ->
             EventEditor(
@@ -313,21 +420,24 @@ fun Journal(ctx: ComponentActivity) {
                 di,
                 events,
                 editing,
+                drafts.edit(t, editing, days.getOrNull(di)?.optString("id").orEmpty()),
                 close,
                 {
                     focus = editing?.optString("id")
                     page = "地图"
                     close()
                 },
-            ) {
-                commit()
-                close()
+            ) { next ->
+                val saved = saveTrip(next)
+                if (saved) close()
+                saved
             }
         "时间评估" ->
             if (d != null)
-                PlanEditor(t, d, close) {
-                    commit()
-                    close()
+                PlanEditor(t, d, close) { next ->
+                    val saved = saveTrip(next)
+                    if (saved) close()
+                    saved
                 }
         "管理日期",
         "新建路线",
@@ -336,52 +446,54 @@ fun Journal(ctx: ComponentActivity) {
                 var name by remember { mutableStateOf(if (modal == "修改路线") t.title() else "") }
                 var city by remember { mutableStateOf(t.optString("city")) }
                 DialogPage(modal, close) {
+                    if (msg.startsWith("保存失败")) Text(msg, color = clay)
                     Field(name, if (modal == "管理日期") "日期名称" else "路线名称") { name = it }
                     if (modal != "管理日期") Field(city, "城市") { city = it }
-                    fun done() {
-                        commit()
-                        close()
+                    fun done(dayIndex: Int = di, change: (JSONObject) -> Unit) {
+                        val candidate = JSONObject(t.toString())
+                        change(candidate)
+                        if (saveTrip(candidate)) {
+                            selectedDayId = candidate.getJSONArray("days").optJSONObject(dayIndex)?.optString("id").orEmpty()
+                            close()
+                        }
                     }
                     if (modal == "管理日期") {
                         Action("添加一天") {
                             if (name.isNotBlank()) {
-                                t.getJSONArray("days").put(day(name))
-                                di = days.size
-                                done()
+                                done(days.size) { it.getJSONArray("days").put(day(name)) }
                             }
                         }
                         if (d != null) {
                             Action("重命名当天") {
                                 if (name.isNotBlank()) {
-                                    d.put("title", name)
-                                    done()
+                                    done { it.getJSONArray("days").getJSONObject(di).put("title", name) }
                                 }
                             }
                             if (days.size > 1)
                                 Action("移除当天，地点转入未排期") {
-                                    objects(events).forEach {
-                                        t.getJSONArray("unscheduled").put(it)
+                                    done(0) { candidate ->
+                                        objects(candidate.getJSONArray("days").getJSONObject(di).getJSONArray("events")).forEach {
+                                            candidate.getJSONArray("unscheduled").put(it)
+                                        }
+                                        candidate.getJSONArray("days").remove(di)
                                     }
-                                    t.getJSONArray("days").remove(di)
-                                    di = 0
-                                    done()
                                 }
                         }
                     } else {
                         Action("保存路线") {
                             if (name.isNotBlank()) {
-                                if (modal == "修改路线") t.put("title", name).put("city", city)
+                                if (modal == "修改路线") done { it.put("title", name).put("city", city) }
                                 else if (trips.size < 3) {
                                     val r = trip(name, city)
-                                    w.getJSONArray("trips").put(r)
-                                    w.put("activeTripId", r.getString("id"))
-                                    di = 0
+                                    val next = JSONObject(w.toString())
+                                    next.getJSONArray("trips").put(r)
+                                    next.put("activeTripId", r.getString("id"))
+                                    if (commit(next)) { selectedDayId = firstDayId(next); close() }
                                 } else {
                                     msg = "最多三条路线"
                                     close()
                                     return@Action
                                 }
-                                done()
                             }
                         }
                         if (modal == "修改路线" && trips.size > 1) Action("删除这条路线") { modal = "确认删除路线" }
@@ -390,38 +502,42 @@ fun Journal(ctx: ComponentActivity) {
             }
         "确认删除路线" ->
             DialogPage("删除「" + t.title() + "」？", close) {
+                if (msg.startsWith("保存失败")) Text(msg, color = clay)
                 Action("确认删除") {
-                    w.getJSONArray("trips").remove(trips.indexOf(t))
-                    w.put("activeTripId", w.getJSONArray("trips").getJSONObject(0).getString("id"))
-                    di = 0
-                    commit()
-                    close()
+                    val next = JSONObject(w.toString())
+                    next.getJSONArray("trips").remove(trips.indexOf(t))
+                    next.put("activeTripId", next.getJSONArray("trips").getJSONObject(0).getString("id"))
+                    if (commit(next)) { selectedDayId = firstDayId(next); close() }
                 }
             }
         "导入确认" ->
             incoming?.let { next ->
                 DialogPage("替换当前工作区？", close) {
+                    if (msg.startsWith("保存失败")) Text(msg, color = clay)
                     objects(next.getJSONArray("trips")).forEach {
                         Text(it.title() + "  ·  " + it.getJSONArray("days").length() + " 天")
                     }
                     Action("保存恢复点并导入") {
-                        writeAtomic(backup, raw)
-                        di = 0
-                        commit(next)
-                        page = "行程"
-                        close()
+                        try {
+                            writeAtomic(backup, raw)
+                        } catch (_: IOException) {
+                            msg = "保存失败：无法创建恢复点，原工作区未替换"
+                            return@Action
+                        }
+                        if (commit(next)) { selectedDayId = firstDayId(next); page = "行程"; close() }
                     }
                 }
             }
         "分享长图" -> ShareDialog(ctx, t, close)
         "AI 攻略" ->
-            GuideDialog(t.optString("city"), close) { draft ->
+            GuideDialog(t.optString("city"), close, msg) { draft ->
                 if (trips.size >= 3) msg = "最多三条路线，请先导出并整理现有路线"
                 else {
-                    w.getJSONArray("trips").put(draft)
-                    w.put("activeTripId", draft.getString("id"))
-                    di = 0
-                    commit()
+                    val next = JSONObject(w.toString())
+                    next.getJSONArray("trips").put(draft)
+                    next.put("activeTripId", draft.getString("id"))
+                    if (!commit(next)) return@GuideDialog
+                    selectedDayId = firstDayId(next)
                     page = "行程"
                 }
                 close()
@@ -430,17 +546,20 @@ fun Journal(ctx: ComponentActivity) {
 }
 
 @Composable
-fun GuideDialog(currentCity: String, close: () -> Unit, save: (JSONObject) -> Unit) {
+fun GuideDialog(currentCity: String, close: () -> Unit, saveError: String = "", save: (JSONObject) -> Unit) {
     var text by remember { mutableStateOf("") }
     var city by remember { mutableStateOf(currentCity) }
     var draft by remember { mutableStateOf<JSONObject?>(null) }
     var status by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    DialogPage("AI 攻略", close) {
+    DialogPage("AI 攻略", close, actions = if (draft != null) {
+        { draft?.let { r -> Action("确认创建行程") { save(confirmGuideDraft(r)) } } }
+    } else null) {
+        if (saveError.startsWith("保存失败")) Text(saveError, color = clay)
         if (draft == null) {
             Field(city, "目标城市") { city = it }
-            Field(text, "粘贴攻略（50–5000 字）") { text = it }
+            Field(text, "攻略文字（50–5000 字）", minLines = 4, maxLines = 7) { text = it }
             Button(
                 enabled = !busy && text.trim().length in 50..5000,
                 onClick = {
@@ -460,7 +579,7 @@ fun GuideDialog(currentCity: String, close: () -> Unit, save: (JSONObject) -> Un
                             }
                             .onSuccess {
                                 draft = it
-                                status = "请核对以下地点，保存后可逐项匹配地址"
+                                status = ""
                             }
                             .onFailure { status = it.localizedMessage ?: "提取失败" }
                         busy = false
@@ -470,19 +589,29 @@ fun GuideDialog(currentCity: String, close: () -> Unit, save: (JSONObject) -> Un
                 Text("提取并预览")
             }
         }
-        Text(status)
+        if (status.isNotBlank()) Text(status)
         draft?.let { r ->
             Heading(r.title())
             objects(r.getJSONArray("days")).forEach { d ->
                 Text(d.title(), color = clay)
-                objects(d.getJSONArray("events")).forEach { Text("· " + it.title()) }
+                objects(d.getJSONArray("events")).forEach { event ->
+                    Text("· " + event.title())
+                    event.optJSONObject("sourceFacts")?.let { facts ->
+                        val duration = facts.optJSONObject("duration")
+                        val details = listOfNotNull(
+                            jsonNumber(facts.opt("arrival"))?.let { dayClock(it * 60) },
+                            duration?.let { numberText(it.opt("min")) + "–" + numberText(it.opt("max")) + " 分钟" },
+                            facts.optJSONObject("transport")?.optString("mode")?.let { modes[it] }
+                        )
+                        if (details.isNotEmpty()) Text(details.joinToString(" · "), fontSize = 14.sp)
+                    }
+                }
             }
             val unplanned = objects(r.getJSONArray("unscheduled"))
             if (unplanned.isNotEmpty()) {
                 Text("未排期", color = clay)
                 unplanned.forEach { Text("· " + it.title()) }
             }
-            Action("确认创建行程") { save(r) }
             var matching by remember { mutableStateOf(false) }
             Action("逐点核对候选地址") { matching = !matching }
             if (matching) {
@@ -530,11 +659,15 @@ fun ShareDialog(ctx: ComponentActivity, t: JSONObject, close: () -> Unit) {
     var notes by remember { mutableStateOf(true) }
     var traffic by remember { mutableStateOf(false) }
     var unplanned by remember { mutableStateOf(false) }
-    val result =
-        remember(t, notes, traffic, unplanned) {
-            runCatching { renderImage(t, notes, traffic, unplanned) }
-        }
-    val image = result.getOrNull()
+    val snapshot = t.toString()
+    var result by remember(snapshot, notes, traffic, unplanned) { mutableStateOf<Result<android.graphics.Bitmap>?>(null) }
+    LaunchedEffect(snapshot, notes, traffic, unplanned) {
+        val includeNotes = notes
+        val includeTraffic = traffic
+        val includeUnplanned = unplanned
+        result = withContext(Dispatchers.Default) { runCatching { renderImage(JSONObject(snapshot), includeNotes, includeTraffic, includeUnplanned) } }
+    }
+    val image = result?.getOrNull()
     var message by remember { mutableStateOf("") }
     val download =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri
@@ -550,27 +683,21 @@ fun ShareDialog(ctx: ComponentActivity, t: JSONObject, close: () -> Unit) {
                     .onSuccess { message = "已保存 PNG" }
                     .onFailure { message = "保存失败" }
         }
-    DialogPage("分享长图", close) {
+    DialogPage("分享长图", close, actions = {
         Strip {
             FilterChip(selected = notes, onClick = { notes = !notes }, label = { Text("备注") })
             FilterChip(selected = traffic, onClick = { traffic = !traffic }, label = { Text("交通") })
-            FilterChip(
-                selected = unplanned,
-                onClick = { unplanned = !unplanned },
-                label = { Text("未排期") },
-            )
+            FilterChip(selected = unplanned, onClick = { unplanned = !unplanned }, label = { Text("未排期") })
         }
-        if (image != null) {
-            Strip {
-                Action("保存 PNG") { download.launch(t.title() + ".png") }
-                Action("系统分享") { ctx.startActivity(shareImage(ctx, image)) }
-            }
-            Text(message)
-            Image(
-                image.asImageBitmap(),
-                "行程手账长图预览",
-                Modifier.fillMaxWidth().aspectRatio(image.width.toFloat() / image.height),
-            )
-        } else Text(result.exceptionOrNull()?.localizedMessage ?: "无法生成长图")
+        if (image != null) Strip {
+            Action("保存 PNG") { download.launch(t.title() + ".png") }
+            Action("系统分享") { ctx.startActivity(shareImage(ctx, image)) }
+        }
+        if (message.isNotBlank()) Text(message)
+    }) {
+        if (image != null) Image(
+            image.asImageBitmap(), "行程手账长图预览",
+            Modifier.fillMaxWidth().aspectRatio(image.width.toFloat() / image.height),
+        ) else Text(if (result == null) "正在生成长图…" else result?.exceptionOrNull()?.localizedMessage ?: "无法生成长图")
     }
 }

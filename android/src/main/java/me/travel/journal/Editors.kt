@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import java.util.Locale
 import kotlin.math.*
 import kotlinx.coroutines.*
@@ -45,120 +46,154 @@ fun EventEditor(
     di: Int,
     items: JSONArray,
     e: JSONObject?,
+    form: EventDraft,
     close: () -> Unit,
     showMap: () -> Unit,
-    save: () -> Unit,
+    save: (JSONObject) -> Boolean,
 ) {
     val locs = t.getJSONObject("locations")
     val oldLoc = locs.optJSONObject(e?.optString("locationId").orEmpty())
-    var title by remember { mutableStateOf(e?.title().orEmpty()) }
-    var note by remember { mutableStateOf(e?.optString("note").orEmpty()) }
-    var slot by remember { mutableStateOf(e?.optString("timeSlot").orEmpty()) }
-    var dest by remember { mutableIntStateOf(di) }
-    var mode by remember {
-        mutableStateOf(e?.optJSONObject("routeToNext")?.optString("mode") ?: "walking")
-    }
-    var place by remember { mutableStateOf(oldLoc?.optString("name").orEmpty()) }
-    var selected by remember { mutableStateOf<JSONObject?>(null) }
+    var title by form::title
+    var note by form::note
+    var slot by form::slot
+    var mode by form::mode
+    var place by form::place
+    var selected by form::selected
+    var visit by form::visit
+    var maxVisit by form::maxVisit
+    var fixed by form::fixed
     var pois by remember { mutableStateOf(emptyList<JSONObject>()) }
     var status by remember { mutableStateOf("") }
-    var visit by remember { mutableStateOf(e?.optJSONObject("visit")?.optString("min").orEmpty()) }
-    var maxVisit by remember {
-        mutableStateOf(e?.optJSONObject("visit")?.optString("max").orEmpty())
-    }
-    var fixed by remember {
-        mutableStateOf(
-            e?.takeIf { !it.isNull("fixedStart") }?.getInt("fixedStart")?.let(::clockText).orEmpty()
-        )
+    var generation by remember { mutableIntStateOf(0) }
+    var searchJob by remember { mutableStateOf<Job?>(null) }
+    fun invalidateSearch() {
+        generation++
+        searchJob?.cancel()
+        pois = emptyList()
+        status = ""
     }
     val index = objects(items).indexOf(e)
     val scope = rememberCoroutineScope()
-    DialogPage(if (e == null) "添加地点" else "编辑地点", close) {
-        Field(title, "行程标题") { title = it }
-        Field(note, "备注") { note = it }
+    fun saveCandidate(candidate: JSONObject) {
+        if (!save(candidate)) status = "保存失败，草稿已保留，请重试"
+    }
+    fun changeItems(change: (JSONArray) -> Unit) {
+        val candidate = JSONObject(t.toString())
+        val list = candidate.getJSONArray("days").optJSONObject(di)?.getJSONArray("events")
+            ?: candidate.getJSONArray("unscheduled")
+        change(list)
+        saveCandidate(candidate)
+    }
+    fun persist() {
+        if (title.isBlank()) {
+            status = "请填写标题"
+            return
+        }
+        val lo = visit.toDoubleOrNull()?.takeIf { it.isFinite() }
+        val hi = maxVisit.toDoubleOrNull()?.takeIf { it.isFinite() }
+        val originalFixed = jsonNumber(e?.opt("fixedStart"))
+        val originalText = originalFixed?.let { dayClock(it * 60) }.orEmpty()
+        val minute = if (fixed == originalText) originalFixed else minute(fixed.removePrefix("次日 "))?.let { it.toDouble() + if (fixed.startsWith("次日 ")) 1440 else 0 }
+        if (
+            (visit.isNotBlank() && (lo == null || lo < 0)) ||
+                (maxVisit.isNotBlank() && (hi == null || hi < 0)) ||
+                (lo != null && hi != null && hi < lo)
+        ) {
+            status = "停留区间无效"
+            return
+        }
+        if (fixed.isNotBlank() && minute == null) {
+            status = "固定开始时间请填 HH:mm"
+            return
+        }
+        val dest = days.indexOfFirst { it.getString("id") == form.destinationDayId }.let { if (it < 0) days.size else it }
+        val candidate = JSONObject(t.toString())
+        val nextDays = objects(candidate.getJSONArray("days"))
+        val nextItems = nextDays.getOrNull(di)?.getJSONArray("events")
+            ?: candidate.getJSONArray("unscheduled")
+        val nextLocations = candidate.getJSONObject("locations")
+        val event = if (index >= 0) nextItems.getJSONObject(index) else obj("id" to uid(), "icon" to "place")
+        event.put("title", title).put("note", note).put("timeSlot", slot)
+        if (e == null || form.modeEdited)
+            event.put("routeToNext", obj("mode" to mode, "manual" to true))
+        if (lo != null || hi != null) {
+            val original = e?.optJSONObject("visit")
+            val nextVisit = JSONObject(original?.toString() ?: "{}").put("min", lo).put("max", hi)
+            if (jsonNumber(original?.opt("min")) != lo || jsonNumber(original?.opt("max")) != hi) nextVisit.put("source", "user")
+            event.put("visit", nextVisit)
+        }
+        else event.remove("visit")
+        if (minute != null) event.put("fixedStart", minute) else event.remove("fixedStart")
+        if (oldLoc == null || selected != null || oldLoc.optString("name") != place) {
+            val id = uid()
+            val name = place.ifBlank { title }
+            val l =
+                obj(
+                    "name" to name,
+                    "query" to name,
+                    "resolved" to false,
+                    "city" to t.optString("city"),
+                )
+            selected?.let { applyPlace(l, it) }
+            nextLocations.put(id, l)
+            event.put("locationId", id)
+        }
+        if (dest != di || e == null) {
+            if (index >= 0) nextItems.remove(index)
+            (nextDays.getOrNull(dest)?.getJSONArray("events") ?: candidate.getJSONArray("unscheduled")).put(
+                event
+            )
+        }
+        saveCandidate(candidate)
+    }
+    DialogPage(if (e == null) "添加地点" else "编辑地点", close, actions = { Button(onClick = { persist() }, modifier = Modifier.fillMaxWidth()) { Text("保存地点") } }) {
+        Field(title, "标题") { title = it; if (place.isBlank()) invalidateSearch() }
+        Field(note, "备注", minLines = 2, maxLines = 5) { note = it }
         Choice("时段", slots.toList(), slot) { slot = it }
         Choice(
             "安排到",
-            days.mapIndexed { i, d -> i.toString() to "Day ${i+1} · " + d.title() } +
-                (days.size.toString() to "未排期"),
-            dest.toString(),
+            days.mapIndexed { i, d -> d.getString("id") to "Day ${i+1} · " + d.title() } +
+                ("" to "未排期"),
+            form.destinationDayId,
         ) {
-            dest = it.toInt()
+            form.destinationDayId = it
         }
-        Choice("下一段交通", modes.toList(), mode) { mode = it }
+        Choice("下一段交通", modes.toList(), mode) { mode = it; form.modeEdited = true }
         if (status.isNotBlank()) Text(status, color = clay)
-        fun persist() {
-            if (title.isBlank()) {
-                status = "请填写行程标题"
-                return
-            }
-            val lo = visit.toIntOrNull()
-            val hi = maxVisit.toIntOrNull() ?: lo
-            val minute = minute(fixed)
-            if (
-                (visit.isNotBlank() || maxVisit.isNotBlank()) &&
-                    (lo == null || hi == null || lo < 0 || hi < lo)
-            ) {
-                status = "停留区间无效"
-                return
-            }
-            if (fixed.isNotBlank() && minute == null) {
-                status = "固定开始时间请填 HH:mm"
-                return
-            }
-            val event = e ?: obj("id" to uid(), "icon" to "place")
-            event.put("title", title).put("note", note).put("timeSlot", slot)
-            if (e == null || e.optJSONObject("routeToNext")?.optString("mode") != mode)
-                event.put("routeToNext", obj("mode" to mode, "manual" to true))
-            if (lo != null) event.put("visit", obj("min" to lo, "max" to hi))
-            else event.remove("visit")
-            if (minute != null) event.put("fixedStart", minute) else event.remove("fixedStart")
-            if (oldLoc == null || selected != null || oldLoc.optString("name") != place) {
-                val id = uid()
-                val name = place.ifBlank { title }
-                val l =
-                    obj(
-                        "name" to name,
-                        "query" to name,
-                        "resolved" to false,
-                        "city" to t.optString("city"),
-                    )
-                selected?.let { applyPlace(l, it) }
-                locs.put(id, l)
-                event.put("locationId", id)
-            }
-            if (dest != di || e == null) {
-                if (index >= 0) items.remove(index)
-                (days.getOrNull(dest)?.getJSONArray("events") ?: t.getJSONArray("unscheduled")).put(
-                    event
-                )
-            }
-            save()
-        }
-        Button(onClick = { persist() }) { Text("保存地点") }
         Field(place, "地点名称或地址") {
             place = it
             selected = null
-            pois = emptyList()
+            invalidateSearch()
         }
         Action("搜索候选地址") {
             val q = place.ifBlank { title }
             if (q.isNotBlank()) {
+                invalidateSearch()
+                val requestGeneration = generation
+                val requestedPlace = place
+                val city = t.optString("city")
                 status = "正在搜索"
-                scope.launch {
-                    runCatching { withContext(Dispatchers.IO) { places(q, t.optString("city")) } }
-                        .onSuccess {
-                            pois = it
-                            status = if (it.isEmpty()) "没有匹配的地点" else "请核对候选地址"
+                searchJob = scope.launch {
+                    try {
+                        val found = withContext(Dispatchers.IO) { places(q, city) }
+                        if (generation == requestGeneration && requestedPlace == place && q == place.ifBlank { title }) {
+                            pois = found
+                            status = if (found.isEmpty()) "没有匹配的地点" else "请核对候选地址"
                         }
-                        .onFailure { status = it.localizedMessage.orEmpty() }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        if (error !is java.io.IOException && error !is JSONException && error !is IllegalArgumentException) throw error
+                        if (generation == requestGeneration) status = error.localizedMessage.orEmpty()
+                    }
                 }
             }
         }
         pois.forEach { p ->
             TextButton(
                 onClick = {
-                    selected = p
+                    invalidateSearch()
+                    selected = JSONObject(p.toString())
                     place = p.getString("name")
                     pois = emptyList()
                     status = "已选地址，保存后生效"
@@ -185,29 +220,30 @@ fun EventEditor(
             }
         Field(visit, "最短停留（分钟）") { visit = it }
         Field(maxVisit, "最长停留（分钟）") { maxVisit = it }
-        Field(fixed, "固定开始时间（可选）") { fixed = it }
+        Field(fixed, "固定开始时间（可选，次日 HH:mm）") { fixed = it }
         if (index >= 0) {
             Strip {
                 if (index > 0)
                     Action("上移") {
-                        val other = items.get(index - 1)
-                        items.put(index - 1, e)
-                        items.put(index, other)
-                        save()
+                        changeItems { list ->
+                            val other = list.get(index - 1)
+                            list.put(index - 1, list.get(index))
+                            list.put(index, other)
+                        }
                     }
                 if (index < items.length() - 1)
                     Action("下移") {
-                        val other = items.get(index + 1)
-                        items.put(index + 1, e)
-                        items.put(index, other)
-                        save()
+                        changeItems { list ->
+                            val other = list.get(index + 1)
+                            list.put(index + 1, list.get(index))
+                            list.put(index, other)
+                        }
                     }
             }
             var confirm by remember { mutableStateOf(false) }
             Action(if (confirm) "确认移除" else "移除地点") {
                 if (confirm) {
-                    items.remove(index)
-                    save()
+                    changeItems { it.remove(index) }
                 } else confirm = true
             }
         }
@@ -224,7 +260,7 @@ fun minute(s: String): Int? {
 fun clockText(n: Int) = String.format(Locale.ROOT, "%02d:%02d", n / 60 % 24, n % 60)
 
 @Composable
-fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: () -> Unit) {
+fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: (JSONObject) -> Boolean) {
     val e = objects(d.getJSONArray("events"))
     val locations = t.getJSONObject("locations")
     val choices =
@@ -266,34 +302,42 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: () -> Unit
             e.map { it.getString("id") to it.optString("locationId") } +
             ("end" to to)
     val prior = old?.optJSONArray("legs")?.let(::objects).orEmpty()
-    val selected =
-        remember(nodes) {
-            mutableStateListOf<String>().apply {
-                nodes.zipWithNext().forEachIndexed { i, (a, b) ->
-                    add(
-                        prior
-                            .find {
-                                it.optString("from") == a.first && it.optString("to") == b.first
-                            }
-                            ?.optString("mode")
-                            ?.takeIf { it in modes }
-                            ?: e.getOrNull(i - 1)
-                                ?.optJSONObject("routeToNext")
-                                ?.optString("mode")
-                                ?.takeIf { it in modes }
-                            ?: "walking"
-                    )
-                }
+    val initialModes = remember(nodes) {
+        nodes.zipWithNext().mapIndexed { i, (a, b) ->
+            val previous = prior.find { it.optString("from") == a.first && it.optString("to") == b.first }
+            val legacy = e.getOrNull(i - 1)?.optJSONObject("routeToNext")
+            val facts = if (i == 0) e.firstOrNull()?.optJSONObject("sourceFacts")?.optJSONObject("startTransport")
+                else e.getOrNull(i - 1)?.optJSONObject("sourceFacts")?.optJSONObject("transport")
+            val previousMode = previous?.optString("mode")?.takeIf { it in modes }
+            val manualMode = legacy?.takeIf { it.optBoolean("manual") }?.optString("mode")?.takeIf { it in modes }
+            val guideMode = facts?.optString("mode")?.takeIf { it in modes }
+            obj("mode" to (previousMode ?: manualMode ?: guideMode ?: "walking"),
+                "source" to (if (previousMode != null) previous?.optString("modeSource", "user") else if (manualMode != null) "user" else if (guideMode != null) "guide" else "missing"),
+                "preference" to (if (previousMode != null) previous?.optString("transitPreference") else if (manualMode != null) null else facts?.optString("preference")))
+        }
+    }
+    val selected = remember(initialModes) { mutableStateListOf<String>().apply { addAll(initialModes.map { it.getString("mode") }) } }
+    val preferences = remember(initialModes) { mutableStateListOf<String?>().apply { addAll(initialModes.map { it.optString("preference").takeIf { it == "subway" } }) } }
+    val modeSources = remember(initialModes) { mutableStateListOf<String>().apply { addAll(initialModes.map { it.getString("source") }) } }
+    val inputKey = listOf(t.getString("id"), d.getString("id"), from, to, depart, arrive, tomorrow, travelDate,
+        selected.toList(), preferences.toList(), modeSources.toList(), e.map { listOf(it.optString("id"), it.optJSONObject("visit")?.toString(), it.opt("fixedStart")?.toString()) },
+        nodes.map { locations.optJSONObject(it.second)?.toString() })
+    var pending by remember(inputKey) { mutableStateOf<JSONObject?>(null) }
+    var result by remember(inputKey) { mutableStateOf("") }
+    var busy by remember(inputKey) { mutableStateOf(false) }
+    var queryJob by remember(inputKey) { mutableStateOf<Job?>(null) }
+    DisposableEffect(inputKey) { onDispose { queryJob?.cancel() } }
+    val scope = rememberCoroutineScope()
+    DialogPage("当天时间评估", close, actions = if (result.isNotBlank() && !busy && pending != null) {
+        {
+            Action("保存评估") {
+                val candidate = JSONObject(t.toString())
+                objects(candidate.getJSONArray("days")).first { it.getString("id") == d.getString("id") }
+                    .put("plan", pending)
+                if (!save(candidate)) result = "保存失败，评估已保留，请重试"
             }
         }
-    var pending by
-        remember(from, to, depart, arrive, tomorrow, travelDate, selected.toList()) {
-            mutableStateOf<JSONObject?>(null)
-        }
-    var result by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-    DialogPage("当天时间评估", close) {
+    } else null) {
         Choice("出发地点", choices, from) { from = it }
         Field(depart, "出发时间") { depart = it }
         Choice("结束地点", choices, to) { to = it }
@@ -316,14 +360,21 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: () -> Unit
                     return@Button
                 }
                 val chosen = selected.toList()
+                val chosenPreferences = preferences.toList()
+                val chosenSources = modeSources.toList()
                 busy = true
                 result = "查询首尾和站间交通…"
-                scope.launch {
+                val requestedFrom = from
+                val requestedTo = to
+                val requestedDate = travelDate
+                val queryLocations = JSONObject(locations.toString())
+                queryJob = scope.launch {
                     val legs =
                         withContext(Dispatchers.IO) {
                             nodes.zipWithNext().mapIndexed { i, (s, f) ->
-                                val la = locations.optJSONObject(s.second)
-                                val lb = locations.optJSONObject(f.second)
+                                ensureActive()
+                                val la = queryLocations.optJSONObject(s.second)
+                                val lb = queryLocations.optJSONObject(f.second)
                                 val p = xy(la)
                                 val q = xy(lb)
                                 val mode = chosen[i]
@@ -334,19 +385,19 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: () -> Unit
                                         "fromLocationId" to s.second,
                                         "toLocationId" to f.second,
                                         "mode" to mode,
-                                        "modeSource" to "user",
+                                        "modeSource" to chosenSources[i],
+                                        "transitPreference" to chosenPreferences[i],
                                     )
-                                if (p != null && q != null)
-                                    runCatching {
-                                            road(
+                                if (la != null && lb != null && p != null && q != null && chosenPreferences[i] != "subway")
+                                    try {
+                                        val r = road(
                                                 p,
                                                 q,
                                                 mode,
                                                 la.optString("city", t.optString("city")),
                                                 lb.optString("city", t.optString("city")),
                                             )
-                                        }
-                                        .onSuccess { r ->
+
                                             l.put(
                                                 "estimate",
                                                 obj(
@@ -382,55 +433,32 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: () -> Unit
                                                         ),
                                                 ),
                                             )
-                                        }
+                                    } catch (cancelled: CancellationException) { throw cancelled }
+                                    catch (error: Exception) {
+                                        if (error !is java.io.IOException && error !is JSONException && error !is IllegalArgumentException && error !is IllegalStateException) throw error
+                                        l.put("queryState", "failed")
+                                    }
                                 l
                             }
                         }
                     pending =
                         JSONObject(old?.toString() ?: "{}")
-                            .put("start", obj("locationId" to from, "minute" to a))
-                            .put("end", obj("locationId" to to, "minute" to b))
+                            .put("start", obj("locationId" to requestedFrom, "minute" to a))
+                            .put("end", obj("locationId" to requestedTo, "minute" to b))
                             .put("legs", JSONArray(legs))
                             .apply {
-                                if (travelDate.isBlank()) remove("travelDate")
-                                else put("travelDate", travelDate)
+                                if (requestedDate.isBlank()) remove("travelDate")
+                                else put("travelDate", requestedDate)
                             }
-                    val ready =
-                        legs.all { it.has("estimate") } &&
-                            e.all { it.optJSONObject("visit") != null }
-                    result =
-                        if (!ready)
-                            "资料待补：${legs.count{!it.has("estimate")}} 段交通、${e.count{it.optJSONObject("visit")==null}} 个停留区间"
-                        else {
-                            fun finish(bound: String): Int {
-                                var seconds = a * 60
-                                for ((i, event) in e.withIndex()) {
-                                    seconds += legs[i].getJSONObject("estimate").getInt("seconds")
-                                    if (!event.isNull("fixedStart"))
-                                        seconds = max(seconds, event.getInt("fixedStart") * 60)
-                                    seconds += event.getJSONObject("visit").getInt(bound) * 60
-                                }
-                                return ceil(
-                                        (seconds +
-                                            legs
-                                                .last()
-                                                .getJSONObject("estimate")
-                                                .getInt("seconds")) / 60.0
-                                    )
-                                    .toInt()
-                            }
-                            val lo = finish("min")
-                            val hi = finish("max")
-                            "预计完成 ${clockText(lo)}–${clockText(hi)} · " +
-                                if (lo > b) "超时" else if (hi > b) "可能超时" else "时间充足"
-                        }
+                    val evaluatedDay = JSONObject(d.toString()).put("plan", pending)
+                    result = describeDayPlan(evaluatedDay)
                     busy = false
                 }
             },
         ) {
             Text("查询并评估")
         }
-        Text(result, color = clay)
+        if (result.isNotBlank()) Text(result, color = clay)
         Action("日期与分段交通") { options = !options }
         if (options) {
             Field(travelDate, "旅行日期（可选）") { travelDate = it }
@@ -438,18 +466,17 @@ fun PlanEditor(t: JSONObject, d: JSONObject, close: () -> Unit, save: () -> Unit
                 Choice(
                     (locations.optJSONObject(a.second)?.optString("name") ?: "起点") +
                         " → " +
-                        (locations.optJSONObject(b.second)?.optString("name") ?: "终点"),
+                        (locations.optJSONObject(b.second)?.optString("name") ?: "终点") +
+                        if (preferences[i] == "subway") "（原文地铁偏好待确认）" else "",
                     modes.toList(),
                     selected[i],
                 ) {
                     selected[i] = it
+                    preferences[i] = null
+                    modeSources[i] = "user"
                 }
             }
         }
-        if (result.isNotBlank() && !busy && pending != null)
-            Action("保存评估") {
-                d.put("plan", pending)
-                save()
-            }
+
     }
 }

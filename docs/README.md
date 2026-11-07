@@ -27,12 +27,13 @@ Files under `architecture/3d/` and `engineering/qa/` describe the frozen 3D impl
 
 [Local setup and engineering guide](engineering/local-guide.md) preserves the detailed runtime, configuration, data model and deployment notes formerly in the repository homepage.
 
-| Document                                                         | Owner scope                                                       |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------- |
-| [API reference](engineering/api.md)                              | BFF endpoint contracts, response shapes and environment variables |
-| [Development workflow](engineering/development-workflow.md)      | local tools, environment preparation and engineering workflow     |
-| [Live provider testing](engineering/testing/live-provider.md)    | opt-in live-provider smoke policy and commands                    |
-| [AI guide extraction prompt](../server/prompts/guide-extract.md) | server-side extraction prompt contract                            |
+| Document                                                                     | Owner scope                                                       |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [API reference](engineering/api.md)                                          | BFF endpoint contracts, response shapes and environment variables |
+| [2026-11-06 repair verification](engineering/interview-repair-2026-11-06.md) | sixteen fixes, local evidence and native regression entry         |
+| [Development workflow](engineering/development-workflow.md)                  | local tools, environment preparation and engineering workflow     |
+| [Live provider testing](engineering/testing/live-provider.md)                | opt-in live-provider smoke policy and commands                    |
+| [AI guide extraction prompt](../server/prompts/guide-extract.md)             | server-side extraction prompt contract                            |
 
 ## Operations
 

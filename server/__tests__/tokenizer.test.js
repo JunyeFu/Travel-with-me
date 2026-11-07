@@ -33,7 +33,7 @@ describe('tokenizer', () => {
 
   it('handles English text', () => {
     const tokens = tokenize('Beijing travel guide for tourists');
-    expect(tokens).toContain('Beijing');
+    expect(tokens).toContain('beijing');
     expect(tokens).toContain('travel');
     expect(tokens).toContain('tourists');
   });
@@ -41,6 +41,17 @@ describe('tokenizer', () => {
   it('tokenizeQuery produces same result as tokenize', () => {
     const text = '上海美食推荐';
     expect(tokenizeQuery(text)).toEqual(tokenize(text));
+  });
+
+  it('uses the dictionary for compound Chinese place names', () => {
+    expect(tokenize('杭州灵隐寺旅游攻略')).toContain('灵隐寺');
+    expect(tokenize('去澄星路拍照')).toContain('澄星路');
+  });
+
+  it('normalizes Latin case on both document and query paths', () => {
+    expect(tokenize('Universal Studios Hollywood')).toEqual(
+      tokenizeQuery('universal studios hollywood')
+    );
   });
 
   it('returns empty array for empty or whitespace input', () => {

@@ -59,11 +59,17 @@ fun parse(raw: String): JSONObject {
     require(root.optInt("schemaVersion", root.optInt("version", 0)) <= 6) { "文件版本过高" }
     val w = root.optJSONObject("workspace") ?: root
     val trips = objects(w.getJSONArray("trips"))
-    require(trips.size in 1..3 && trips.map { it.getString("id") }.distinct().size == trips.size) {
-        "需要 1 至 3 条独立路线"
+    require(trips.size in 0..3 && trips.map { it.getString("id") }.distinct().size == trips.size) {
+        "最多 3 条独立路线"
     }
     for (t in trips) {
         val loc = t.getJSONObject("locations")
+        loc.keys().forEach { id ->
+            val place = loc.getJSONObject(id)
+            if (!place.isNull("lnglat")) require(place.optJSONArray("lnglat")?.let(::validCoordinates) == true) {
+                "${place.optString("name", id)}：坐标无效"
+            }
+        }
         val days = objects(t.getJSONArray("days"))
         require(days.isNotEmpty() && days.map { it.getString("id") }.distinct().size == days.size) {
             "日期无效"
@@ -71,6 +77,7 @@ fun parse(raw: String): JSONObject {
         val events =
             days.flatMap { objects(it.getJSONArray("events")) } +
                 objects(t.getJSONArray("unscheduled"))
+        events.forEach(::validateEventTime)
         require(
             events.map { it.getString("id") }.distinct().size == events.size &&
                 events.all {
@@ -81,10 +88,15 @@ fun parse(raw: String): JSONObject {
             "地点或事件引用无效"
         }
     }
-    if (trips.none { it.getString("id") == w.optString("activeTripId") })
+    if (trips.isEmpty()) w.put("activeTripId", JSONObject.NULL)
+    else if (trips.none { it.getString("id") == w.optString("activeTripId") })
         w.put("activeTripId", trips.first().getString("id"))
     return w
 }
+
+fun firstDayId(w: JSONObject): String = objects(w.getJSONArray("trips"))
+    .firstOrNull { it.optString("id") == w.optString("activeTripId") }
+    ?.getJSONArray("days")?.optJSONObject(0)?.optString("id").orEmpty()
 
 fun writeAtomic(f: File, text: String) {
     val file = AtomicFile(f)
@@ -142,14 +154,19 @@ fun places(q: String, city: String): List<JSONObject> {
             mapOf("keywords" to q, "city" to city, "citylimit" to "true", "offset" to "6"),
         )
     require(r.optString("status") == "1") { r.optString("info") }
-    return objects(r.getJSONArray("pois"))
+    return objects(r.getJSONArray("pois")).also { candidates -> candidates.forEach { placeCoordinates(it) } }
+}
+
+fun placeCoordinates(p: JSONObject): JSONArray {
+    val xy = p.getString("location").split(",").map(String::toDouble)
+    return JSONArray(xy).also { require(validCoordinates(it)) { "候选地点坐标无效" } }
 }
 
 fun applyPlace(loc: JSONObject, p: JSONObject) {
-    val xy = p.getString("location").split(",").map(String::toDouble)
+    val xy = placeCoordinates(p)
     loc.put("name", p.getString("name"))
         .put("addr", p.optString("address"))
-        .put("lnglat", JSONArray(xy))
+        .put("lnglat", xy)
         .put("resolved", true)
         .put("city", p.optString("cityname"))
 }
@@ -165,7 +182,11 @@ fun guideDraft(result: JSONObject, city: String): JSONObject {
     val groups =
         objects(result.getJSONArray("events"))
             .filter { it.optString("place_name").isNotBlank() }
-            .groupBy { it.optInt("day", 0).coerceAtLeast(0) }
+            .groupBy {
+                val rawDay = it.opt("day")
+                val n = if (rawDay is String) rawDay.toDoubleOrNull() else jsonNumber(rawDay)
+                if (n != null && n.isFinite() && n % 1.0 == 0.0 && n >= 1 && n <= 30) n.toInt() else 0
+            }
             .toSortedMap()
     require(groups.isNotEmpty()) { "没有提取到地点" }
     groups.forEach { (n, events) ->
@@ -184,6 +205,7 @@ fun guideDraft(result: JSONObject, city: String): JSONObject {
                     "timeSlot" to e.optString("time_slot"),
                     "note" to e.optString("note"),
                     "sourceQuote" to e.optString("source_quote"),
+                    "sourceFacts" to e.optJSONObject("time_facts")?.let { JSONObject(it.toString()) },
                 )
             )
         }
@@ -192,49 +214,67 @@ fun guideDraft(result: JSONObject, city: String): JSONObject {
     return t.put("days", days)
 }
 
+fun confirmGuideDraft(draft: JSONObject): JSONObject {
+    val next = JSONObject(draft.toString())
+    val events = objects(next.getJSONArray("days")).flatMap { objects(it.getJSONArray("events")) } + objects(next.getJSONArray("unscheduled"))
+    events.forEach { event ->
+        val duration = event.optJSONObject("sourceFacts")?.optJSONObject("duration")
+        val lo = jsonNumber(duration?.opt("min"))
+        val hi = jsonNumber(duration?.opt("max"))
+        if (event.isNull("visit") && lo != null && hi != null && lo >= 0 && hi >= lo)
+            event.put("visit", obj("min" to lo, "max" to hi, "source" to "guide"))
+    }
+    return next
+}
+
+fun eventMode(event: JSONObject): String {
+    val legacy = event.optJSONObject("routeToNext")
+    val manual = legacy?.takeIf { it.optBoolean("manual") }?.optString("mode")?.takeIf { it in modes }
+    val guide = event.optJSONObject("sourceFacts")?.optJSONObject("transport")?.optString("mode")?.takeIf { it in modes }
+    return manual ?: guide ?: legacy?.optString("mode")?.takeIf { it in modes } ?: "walking"
+}
+
 fun renderImage(t: JSONObject, notes: Boolean, transport: Boolean, unscheduled: Boolean): Bitmap {
-    val lines = mutableListOf(t.title(), t.optString("city") + "  ·  随行手账")
+    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 31f }
+    val wrapped = mutableListOf<String>()
+    fun line(text: String) {
+        val chars = text.toCharArray()
+        var offset = 0
+        do {
+            var window = minOf(chars.size - offset, kotlin.math.ceil(810f / p.textSize).toInt().coerceAtLeast(1))
+            var count = if (window == 0) 0 else p.breakText(chars, offset, window, 810f, null)
+            while (count == window && window < chars.size - offset) {
+                window = minOf(chars.size - offset, window * 2)
+                count = p.breakText(chars, offset, window, 810f, null)
+            }
+            if (chars.isNotEmpty()) count = count.coerceAtLeast(1)
+            wrapped.add(text.substring(offset, offset + count))
+            require(wrapped.size < 620) { "行程过长，请分次导出" }
+            offset += count
+        } while (offset < chars.size)
+    }
+    line(t.title())
+    line(t.optString("city") + "  ·  随行手账")
     val days = objects(t.getJSONArray("days"))
-    val sections =
-        days +
-            if (unscheduled && t.getJSONArray("unscheduled").length() > 0)
-                listOf(obj("title" to "未排期", "events" to t.getJSONArray("unscheduled")))
-            else emptyList()
+    val sections = days + if (unscheduled && t.getJSONArray("unscheduled").length() > 0)
+        listOf(obj("title" to "未排期", "events" to t.getJSONArray("unscheduled"))) else emptyList()
     for ((i, d) in sections.withIndex()) {
-        lines.add("")
-        lines.add(if (i < days.size) "DAY ${i+1}   " + d.title() else "未排期")
+        line("")
+        line(if (i < days.size) "DAY ${i + 1}   " + d.title() else "未排期")
         for (e in objects(d.getJSONArray("events"))) {
-            lines.add((slots[e.optString("timeSlot")] ?: "") + "   " + e.title())
-            if (transport)
-                e.optJSONObject("routeToNext")
-                    ?.optString("mode")
-                    ?.let { modes[it] }
-                    ?.let { lines.add("下一段 · " + it) }
-            if (notes && e.optString("note").isNotBlank()) lines.add(e.optString("note"))
+            line((slots[e.optString("timeSlot")] ?: "") + "   " + e.title())
+            if (transport) e.optJSONObject("routeToNext")?.optString("mode")?.let { modes[it] }?.let { line("下一段 · " + it) }
+            if (notes && e.optString("note").isNotBlank()) line(e.optString("note"))
         }
     }
-    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 31f }
-    val wrapped =
-        lines.flatMap { line ->
-            buildList<String> {
-                var s = line
-                if (s.isEmpty()) add("")
-                while (s.isNotEmpty()) {
-                    val n = p.breakText(s, true, 810f, null).coerceAtLeast(1)
-                    add(s.take(n))
-                    s = s.drop(n)
-                }
-            }
-        }
-    require(wrapped.size < 620) { "行程过长，请分次导出" }
     val bitmap = Bitmap.createBitmap(900, 180 + wrapped.size * 54, Bitmap.Config.RGB_565)
     val c = Canvas(bitmap)
-    c.drawColor(Color.rgb(248, 244, 233))
+    c.drawColor(Color.rgb(252, 252, 251))
     p.color = Color.rgb(173, 76, 49)
     p.textSize = 24f
     c.drawText("TRAVEL WITH ME   /   随行手账", 42f, 54f, p)
     wrapped.forEachIndexed { i, line ->
-        p.color = if (line.startsWith("DAY")) Color.rgb(173, 76, 49) else Color.rgb(35, 59, 48)
+        p.color = if (line.startsWith("DAY")) Color.rgb(173, 76, 49) else Color.rgb(36, 36, 35)
         p.textSize = if (i == 0) 42f else 31f
         c.drawText(line, 42f, 126f + i * 54, p)
     }

@@ -3,7 +3,7 @@
 //
 // 整体思路：
 //   1) 测量阶段：根据每个 event 的标题/地点文本换行，算出每段高度，得到画布总高
-//   2) 绘制阶段：按 y 游标自顶向下分块绘制（品牌条 → 标题 → 统计 → 地图 → 各日 → 结尾 → 页脚）
+//   2) 绘制阶段：按 y 游标自顶向下分块绘制（品牌条 → 标题 → 统计 → 地图 → 各日）
 //   3) 图标走 icons.js：把 SVG 路径包成 svg 数据 URL → Image → drawImage 进 canvas
 //   4) 地图走真实瓦片（/_AMapTile 同源代理避免 canvas 跨域污染），叠暖色滤镜与降饱和
 
@@ -40,17 +40,17 @@ const CONTENT_W = CARD_W - CARD_PAD_X * 2;
 const MAP_H = L(200);
 
 const COLORS = {
-  pageBg: '#E8E2D5',
-  cardBg: '#F2EDE4',
-  bg2: '#EFE9DE',
-  paper: '#FFFFFF',
-  paperWarm: '#FBF7EF',
-  paperWarm2: '#F6EFE0',
+  pageBg: '#f5f5f3',
+  cardBg: '#fcfcfb',
+  bg2: '#f8f8f6',
+  paper: '#fcfcfb',
+  paperWarm: '#f8f8f6',
+  paperWarm2: '#f5f5f3',
   ink: '#1B1B1B',
   ink2: '#3A3A3A',
   ink3: '#6E6A63',
   ink4: '#9A958C',
-  line: '#E6E0D3',
+  line: 'transparent',
   dash: '#D9D2C2',
   accent: '#E25C3D'
 };
@@ -129,9 +129,7 @@ export async function buildTripShareImage(trip, options = {}) {
   y = drawStats(ctx, locations.length, orderedDays.length, totalStops, y);
   y = await drawMap(ctx, locations, viewport, y);
   y = drawMapStrip(ctx, locations.length, y);
-  y = await drawDays(ctx, trip, orderedDays, y, layout, { includeNotes });
-  y = drawSummary(ctx, y);
-  drawFooter(ctx, y);
+  await drawDays(ctx, trip, orderedDays, y, layout, { includeNotes });
 
   return {
     dataURL: canvas.toDataURL('image/png'),
@@ -194,10 +192,7 @@ function measureLayout(ctx, trip, days, opts = {}) {
     return { headH, itemHeights, elements, total: dayH };
   });
 
-  const summary = L(26) + L(110); // mt 26 + 高度
-  const footer = L(14) + L(14); // mt 14 + 行高
-
-  const inner = brand + title + stats + map + mapStrip + daysHeight + summary + footer;
+  const inner = brand + title + stats + map + mapStrip + daysHeight;
   const cardHeight = CARD_PAD_TOP + inner + CARD_PAD_BOTTOM;
 
   return { cardHeight, dayHeights };
@@ -912,66 +907,6 @@ function drawEmptyDay(ctx, y) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   return y + h;
-}
-
-// ─── 结尾小结 ─────────────────────────────────────────
-
-function drawSummary(ctx, startY) {
-  const y = startY + L(26);
-  const h = L(110);
-  const r = L(14);
-
-  // 渐变底色（米黄过渡），不再叠装饰光斑
-  const grad = ctx.createLinearGradient(0, y, 0, y + h);
-  grad.addColorStop(0, COLORS.paperWarm);
-  grad.addColorStop(1, COLORS.paperWarm2);
-
-  ctx.save();
-  roundRect(ctx, CONTENT_X, y, CONTENT_W, h, r);
-  ctx.clip();
-  ctx.fillStyle = grad;
-  ctx.fillRect(CONTENT_X, y, CONTENT_W, h);
-  ctx.restore();
-
-  // 描边
-  roundRect(ctx, CONTENT_X, y, CONTENT_W, h, r);
-  ctx.strokeStyle = COLORS.line;
-  ctx.lineWidth = L(1);
-  ctx.stroke();
-
-  // 文案
-  const cx = CONTENT_X + CONTENT_W / 2;
-  ctx.textAlign = 'center';
-
-  ctx.fillStyle = COLORS.accent;
-  ctx.font = `600 ${L(10)}px ${FONT_LATIN}`;
-  ctx.textBaseline = 'top';
-  ctx.fillText('END  OF  TRIP', cx, y + L(22));
-
-  ctx.fillStyle = COLORS.ink;
-  ctx.font = `600 ${L(22)}px ${FONT_LATIN}`;
-  ctx.fillText('Have a nice trip!', cx, y + L(38));
-
-  ctx.fillStyle = COLORS.ink3;
-  ctx.font = `400 ${L(12)}px ${FONT_SC}`;
-  ctx.fillText('愿下一次再聚，又有新城市可以一起逛 ✦', cx, y + L(74));
-
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
-  return y + h;
-}
-
-// ─── 页脚 ─────────────────────────────────────────────
-
-function drawFooter(ctx, startY) {
-  const y = startY + L(14);
-  ctx.fillStyle = COLORS.ink4;
-  ctx.font = `400 ${L(10)}px ${FONT_SC}`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  ctx.fillText('由 Travel with me 生成', CONTENT_X + CONTENT_W / 2, y);
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
 }
 
 // ─── 数据处理工具 ─────────────────────────────────────

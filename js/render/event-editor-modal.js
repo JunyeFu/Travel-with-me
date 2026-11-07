@@ -28,8 +28,8 @@ function createModal(event, location, handlers) {
   const radiusKm = Math.round(Number(handlers?.nearbyAnchor?.radius || 5000) / 1000);
   const maxResults = Number(handlers?.nearbyAnchor?.maxResults || 4);
   const nearbyHintHTML = anchorName
-    ? `以「<span class="search-nearby-anchor"></span>」为中心搜索 ${radiusKm}km 内附近最多 ${maxResults} 个地点`
-    : '当前地点还没有坐标，将基于关键词全城搜索';
+    ? `「<span class="search-nearby-anchor"></span>」附近 ${radiusKm}km · 最多 ${maxResults} 个结果`
+    : '当前地点未定位，使用全城搜索';
   const root = document.createElement('div');
   root.className = 'modal-overlay';
   root.innerHTML = `
@@ -56,12 +56,12 @@ function createModal(event, location, handlers) {
           ${renderTimeSlotPickerHTML(event.timeSlot)}
         </div>
 
-        <div class="editor-section-title">更新地点信息</div>
-        <div class="modal-form-row plan-grid">
+        <div class="editor-section-title">停留与预约</div>
+        <div class="editor-time-grid plan-grid">
           <label>最短停留（分钟）<input class="editor-visit-min" type="number" min="0" step="1" value="${event.visit?.min ?? ''}" /></label>
           <label>最长停留（分钟）<input class="editor-visit-max" type="number" min="0" step="1" value="${event.visit?.max ?? ''}" /></label>
-          <label>已确认固定开始时间<input class="editor-fixed-start" type="time" value="${event.fixedStart == null ? '' : `${String(Math.floor((event.fixedStart % 1440) / 60)).padStart(2, '0')}:${String(event.fixedStart % 60).padStart(2, '0')}`}" /></label>
-          <label><input class="editor-fixed-next" type="checkbox" ${event.fixedStart >= 1440 ? 'checked' : ''} />次日固定时间</label>
+          <label>预约时间<input class="editor-fixed-start" type="time" value="${event.fixedStart == null ? '' : `${String(Math.floor((event.fixedStart % 1440) / 60)).padStart(2, '0')}:${String(event.fixedStart % 60).padStart(2, '0')}`}" /></label>
+          <label class="plan-checkbox"><input class="editor-fixed-next" type="checkbox" ${event.fixedStart >= 1440 ? 'checked' : ''} />次日预约</label>
         </div>
         <div class="editor-location-card">
           ${renderLocationCardHTML(location, '当前地点', 'static', getIconIdForEvent(event, location))}
@@ -72,7 +72,6 @@ function createModal(event, location, handlers) {
             <button type="button" class="editor-search-tab active" data-search-mode="keyword" role="tab" aria-selected="true">关键词搜索</button>
             <button type="button" class="editor-search-tab" data-search-mode="nearby" role="tab" aria-selected="false">搜附近</button>
           </div>
-          <div class="editor-search-copy" data-mode-text="keyword">请输入新的地点</div>
           <div class="editor-search-copy search-nearby-hint" data-mode-text="nearby" hidden>${nearbyHintHTML}</div>
           <div class="editor-search-box">
             <svg class="editor-search-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -86,7 +85,7 @@ function createModal(event, location, handlers) {
 
         <div class="modal-form-row note-form-row">
           <label>备注</label>
-          <textarea class="editor-note-input" placeholder="请输入备注信息，例如预约时间、注意事项、同行人安排">${escapeHTML(event.note || '')}</textarea>
+          <textarea class="editor-note-input" placeholder="添加备注">${escapeHTML(event.note || '')}</textarea>
         </div>
 
         <div class="modal-actions">

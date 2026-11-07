@@ -1,6 +1,7 @@
 import { Jieba } from '@node-rs/jieba';
+import { dict } from '@node-rs/jieba/dict.js';
 
-const jieba = new Jieba();
+const jieba = Jieba.withDict(dict);
 
 const STOP_WORDS = new Set([
   '的',
@@ -124,7 +125,17 @@ const STOP_WORDS = new Set([
 ]);
 
 export function tokenize(text) {
-  const tokens = jieba.cutForSearch(text, true);
+  const tokens = jieba.cutForSearch(text, true).map(token => token.trim().toLowerCase());
+  // Keep out-of-dictionary place names searchable (for example 武康路).
+  const words = new Set(tokens);
+  for (const [run] of text.matchAll(/[\u4e00-\u9fa5]+/gu)) {
+    for (const length of [2, 3]) {
+      for (let i = 0; i + length <= run.length; i++) {
+        const term = run.slice(i, i + length);
+        if (!words.has(term)) tokens.push(term);
+      }
+    }
+  }
   return tokens.filter(token => {
     const trimmed = token.trim();
     if (!trimmed) return false;

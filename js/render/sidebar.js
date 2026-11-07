@@ -23,11 +23,20 @@ export function renderHeader() {
   const subtitleEl = document.getElementById('trip-subtitle');
   if (!hasActiveTrip()) {
     if (titleEl) titleEl.textContent = '还没有行程';
-    if (subtitleEl) subtitleEl.textContent = '点击添加第一个行程';
+    if (subtitleEl) subtitleEl.hidden = true;
     return;
   }
   if (titleEl) titleEl.textContent = cleanHeaderText(trip.title);
-  if (subtitleEl) subtitleEl.textContent = cleanHeaderText(trip.subtitle);
+  if (subtitleEl) {
+    subtitleEl.hidden = false;
+    const count = trip.days.reduce(
+      (total, day) => total + day.events.length,
+      trip.unscheduled.length
+    );
+    subtitleEl.textContent = [trip.city, `${trip.days.length} 天`, `${count} 个地点`]
+      .filter(Boolean)
+      .join(' · ');
+  }
 }
 
 function cleanHeaderText(value) {
@@ -138,7 +147,7 @@ export function renderItinerary(handlers) {
     container.innerHTML = `
       <div class="trip-empty-days-state">
         <button type="button" class="empty-day-create-btn" aria-label="新建一天">+</button>
-        <p>还没有日期，点击上方 + 新建一天</p>
+        <p>还没有日期</p>
       </div>
     `;
     container.querySelector('.empty-day-create-btn')?.addEventListener('click', () => {
@@ -169,7 +178,7 @@ export function renderItinerary(handlers) {
     const planButton = document.createElement('button');
     planButton.type = 'button';
     planButton.className = 'day-plan-btn';
-    planButton.textContent = day.plan ? '编辑时间评估' : '评估当天行程';
+    planButton.textContent = '时间评估';
     planButton.hidden = Boolean(day.plan);
     planButton.addEventListener('click', () => handlers.onAssessDay?.(day.id));
     dayGroup.querySelector('.day-title').appendChild(planButton);
@@ -192,7 +201,7 @@ export function renderItinerary(handlers) {
       eventsContainer.innerHTML = `
         <div class="empty-day-state">
           <button type="button" class="empty-day-create-btn" aria-label="添加第一个地点">+</button>
-          <p>这一天还没有地点，点击添加第一个地点</p>
+          <p>这一天还没有地点</p>
         </div>
       `;
       eventsContainer.querySelector('.empty-day-create-btn').addEventListener('click', () => {
@@ -314,13 +323,17 @@ function createEventCard(day, event, eventIndex, handlers) {
         ${addTimeHTML}
       </div>
       ${timingHTML}
-      <div class="location-info">
+      ${
+        loc.name && loc.name !== event.title
+          ? `<div class="location-info">
         <svg class="location-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
         </svg>
         <span>${escapeHTML(loc.name)}</span>
-      </div>
+      </div>`
+          : ''
+      }
       ${noteHTML}
       <div class="card-actions">
         ${actionHTML}
@@ -410,12 +423,14 @@ function bindDragEvents(card, day, event, handlers) {
       position === 'after' ? event.id : getPreviousEventId(day.events || [], targetIndex);
     const explicitIndex = position === 'before' && targetIndex === 0 ? 0 : undefined;
     clearDragInsertState();
-    handlers.onDropEvent?.(payload, {
-      dayId: day.id,
-      timeSlot: normalizeTimeSlot(event.timeSlot),
-      afterEventId,
-      index: explicitIndex
-    });
+    animateDrop(() =>
+      handlers.onDropEvent?.(payload, {
+        dayId: day.id,
+        timeSlot: normalizeTimeSlot(event.timeSlot),
+        afterEventId,
+        index: explicitIndex
+      })
+    );
   });
 }
 
@@ -439,12 +454,41 @@ function bindContainerDropEvents(container, day, handlers) {
     e.preventDefault();
     container.classList.remove('drag-container-over');
     const events = day.events || [];
-    handlers.onDropEvent?.(payload, {
-      dayId: day.id,
-      timeSlot: normalizeTimeSlot(payload.timeSlot),
-      afterEventId: events.length ? events[events.length - 1].id : null,
-      index: events.length
-    });
+    animateDrop(() =>
+      handlers.onDropEvent?.(payload, {
+        dayId: day.id,
+        timeSlot: normalizeTimeSlot(payload.timeSlot),
+        afterEventId: events.length ? events[events.length - 1].id : null,
+        index: events.length
+      })
+    );
+  });
+}
+
+function animateDrop(change) {
+  const previous = new Map(
+    [...document.querySelectorAll('.card')].map(card => [
+      card.dataset.eventId,
+      card.getBoundingClientRect()
+    ])
+  );
+  change();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const easing = window
+    .getComputedStyle(document.documentElement)
+    .getPropertyValue('--spring-drag')
+    .trim();
+  document.querySelectorAll('.card').forEach(card => {
+    const before = previous.get(card.dataset.eventId);
+    if (!before) return;
+    const after = card.getBoundingClientRect();
+    const x = before.x - after.x,
+      y = before.y - after.y;
+    if (x || y)
+      card.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], {
+        duration: 400,
+        easing
+      });
   });
 }
 

@@ -1,118 +1,114 @@
 <p align="center">
-  <img src="docs/assets/cover.svg" alt="Travel With Me — 把想去的地方，连成一段好时光。中文旅行路线规划工作台" width="100%">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/assets/cover-editorial-mobile.svg">
+    <img src="docs/assets/cover-editorial.svg" alt="Travel With Me · 随行手账 — 把想去的地方，排进每一天。" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <strong>从一篇攻略，到一张属于你的旅行地图。</strong><br>
-  整理多日行程 · 在地图上规划路线 · 导出旅行手账长图
+  <strong>从收藏攻略，到排好每一天。</strong><br>
+  把地点放上地图，把停留和路程放进计划，带上一份清楚的行程再出发。
 </p>
 
 <p align="center">
-  <a href="#产品画面">查看产品画面</a> ·
-  <a href="#开始体验">本地体验</a> ·
-  <a href="docs/README.md">开发文档</a> ·
-  <a href="https://github.com/JunyeFu/Travel-with-me/issues">反馈与建议</a>
+  <a href="#开始体验"><strong>本地体验 ↗</strong></a> &nbsp; · &nbsp;
+  <a href="#产品画面">产品画面</a> &nbsp; · &nbsp;
+  <a href="android/README.md">Android</a> &nbsp; · &nbsp;
+  <a href="docs/README.md">文档</a>
 </p>
-
----
-
-## 队友从这里开始
-
-- **安装或看演示**：[Android 开发版 APK、原生实录和中文字幕](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-dev-20261103)。
-- **在自己电脑上跑通**：[克隆仓库 → 申请高德 Key → 启动 Web 后端 → 连接手机](docs/operations/高德配置与本地部署.md)。网页与手机共用本地后端，开发版手机通过 ADB 转发 8193 端口。
-- **继续 Android 开发**：[Kotlin / Jetpack Compose 工程及构建说明](android/README.md)。
-
-## 把旅行安排，放回同一张地图
-
-收藏夹里是攻略，备忘录里是地点，地图里是路线。**Travel With Me** 把这些准备工作放在一个中文旅行工作台里：左侧安排每天的节奏，右侧看清地点与路程，出发前再把计划整理成一张长图。
-
-适合周末城市漫游、多日自由行，以及想把自己的计划讲清楚的旅行搭子。
 
 ## 产品画面
 
-### 01 / 一边排日程，一边看路线
+### 看清地点，也看清一天的安排
 
-按天组织地点、时间块和备注；点击行程卡片定位地图，调整地点顺序，查看相邻地点的交通方式、距离和预计用时。还可以评估当天安排，结合停留、预约和交通事实检查时间是否合适。
+按天整理地点、时段和备注，在地图上查看位置与交通。补充停留与预约时间，用时间评估检查当天安排。
 
-[![多日行程与高德地图联动：北京示例行程 Day 3，左侧地点卡片与右侧真实路线](docs/assets/workspace.png)](docs/assets/workspace.png)
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/assets/mobile-workspace.png">
+    <img src="docs/assets/workspace.png" alt="新版 Web 工作台：按天排列的北京示例行程与地图路线；手机端显示行程列表" width="100%">
+  </picture>
+</p>
 
-<sub>当前版本实际截图 · 内置北京示例 · 高德地图与路线规划。截图中的距离和用时为采集时的规划结果。</sub>
+<sub>北京示例行程 · 路线距离与用时为地图查询估计。</sub>
 
-| 让安排更有条理                                                        | 让路程更直观                                     | 让计划留得住                                       |
-| --------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------- |
-| 最多 3 条本地行程，多日标签快速切换；尚未确定的地点先放入「未排期」。 | 步行、公交、驾车与骑行；行程卡片与地图联动查看。 | 本地自动保存；支持 JSON 导出、导入与旅行长图分享。 |
+| 按天整理                                                                  | 地图与时间一起看                                             | 留住自己的计划                                                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| 最多 3 条本地行程。没确定的地点先放入「未排期」，需要时再调整日期与顺序。 | 查看步行、公交、驾车或骑行路段，结合停留和预约评估当天安排。 | 本地保存，导出 PNG 分享；通过 JSON 备份、恢复和转移可编辑的行程。 |
 
-### 02 / 把攻略文字，变成可编辑的起点
+### 从一篇攻略，开始自己的行程
 
-粘贴中文攻略，AI 提取行程结构，再匹配地图地点。进入预览后可以调整安排、删除地点、手动修正匹配，确认后创建新行程。
+粘贴中文攻略，提取地点、时间与交通线索。先预览、核对候选地址，再确认创建。标题、备注、日期与地点都可以继续调整。
 
-[![AI 攻略导入：填写城市并粘贴中文旅行攻略](docs/assets/guide-import.png)](docs/assets/guide-import.png)
+[![AI 攻略导入：填写城市、粘贴攻略并进入提取预览](docs/assets/guide-import.png)](docs/assets/guide-import.png)
 
-<sub>当前版本导入界面 · 人工编写的演示文本；本次截图未提交 AI 提取。AI 功能需配置 DeepSeek API。</sub>
+### 给同行的人，一份看得懂的计划
 
-### 03 / 把计划，变成可以带走的一张图
+选择要保留的备注、交通和未排期内容，预览后复制或下载 PNG。内容只留下行程本身，出发前发给同行的人，路上也能随时翻看。
 
-在分享工作台选择备注、交通等内容，预览旅行手账长图，再保存为 PNG。发给同行的人，也给自己留一份出发前的安排。
+[![分享工作台：内容选项与实际生成的旅行手账长图](docs/assets/share-workbench.png)](docs/assets/share-workbench.png)
 
-[![分享工作台：左侧选择长图内容，右侧预览北京旅行手账](docs/assets/share-workbench.png)](docs/assets/share-workbench.png)
+## 电脑上规划，手机上随行
 
-<sub>当前版本实际生成的分享预览。点击任一截图可查看原图。</sub>
+桌面端并排查看行程与地图，手机端查看和调整每天的安排。**Web** 与 **Android** 各自保存本地数据，通过 JSON 手动转移行程。
 
-## 从想去，到出发
+<p align="center">
+  <a href="docs/assets/android-workspace.png"><img src="docs/assets/android-workspace.png" alt="新版 Android 原生行程页：浅色分层、日期选择与地点卡片" width="280"></a>
+</p>
 
-| ① 收集灵感                             | ② 排好一天                                     | ③ 带上计划                                   |
-| -------------------------------------- | ---------------------------------------------- | -------------------------------------------- |
-| 新建行程，搜索地点；或从中文攻略导入。 | 按天整理地点，添加备注，在地图上查看交通路线。 | 导出分享长图；用 JSON 备份可继续编辑的行程。 |
+| 你想做什么                  | 从这里开始                                                                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 在电脑上规划第一条路线      | [高德配置与本地部署](docs/operations/高德配置与本地部署.md)                                                                                  |
+| 在 Android 上使用或继续开发 | [原生工程与构建说明](android/README.md)                                                                                                      |
+| 查看已有安装包与演示        | [2026-11-03 Android 开发快照](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-dev-20261103)（历史版本；本轮修复请从源码构建） |
+| 了解实现与参与开发          | [系统架构](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md)                                                                                    |
 
 ## 开始体验
 
-当前提供**本地运行的 2D Web 版本**，以桌面规划体验为主；没有开放的在线演示站。
-
-需要 **Node.js 22.22.1+**，以及用于地图功能的高德 JS API Key、安全密钥和 Web 服务 Key。
+准备 **Node.js 22.22.1+**，以及高德 JS API Key、安全密钥和 Web 服务 Key。
 
 ```bash
 git clone https://github.com/JunyeFu/Travel-with-me.git
 cd Travel-with-me
 npm ci
+cp .env.example .env
 ```
 
-将 [`.env.example`](.env.example) 复制为 `.env`，填写 `AMAP_JS_KEY`、`AMAP_JSCODE`、`AMAP_WEB_SERVICE_KEY`；如需 AI 导入，再填写 `DEEPSEEK_API_KEY`。不要提交 `.env`。
+在 `.env` 填写 `AMAP_JS_KEY`、`AMAP_JSCODE`、`AMAP_WEB_SERVICE_KEY`；使用 AI 导入时再填写 `DEEPSEEK_API_KEY`。配置示例见 [`.env.example`](.env.example)。
 
 ```bash
 npm start
 ```
 
-打开 [localhost:8080](http://localhost:8080)，从内置的「五一北京行程」开始探索。高德与 AI 功能通过 Node/Hono 服务访问，不能直接双击 HTML 运行。
+打开 [localhost:8080](http://localhost:8080)，从内置的「五一北京行程」开始。Android 开发版通过 ADB 转发连接同一本地后端，详见 [连接手机](docs/operations/高德配置与本地部署.md)。
 
 <details>
 <summary><strong>开发、检查与技术结构</strong></summary>
 
-前端采用原生 ES Modules 与 DOM，地图使用高德 JS API 2.0，分享长图由 Canvas 生成；Node.js / Hono 提供服务端代理，SQLite / BM25 支持本地攻略检索。无需前端构建步骤。
+Web 使用原生 ES Modules、DOM、高德 JS API 2.0 与 Canvas；Node.js / Hono 提供服务端代理，SQLite / BM25 支持本地攻略检索。Android 为 Kotlin / Jetpack Compose 原生工程。地图和 AI 密钥留在服务端。
 
 ```bash
 npm run dev                 # 开发模式
 npm run check               # 格式、Lint、架构边界与文本编码
 npm test                    # 单元测试
-npm run test:guide-import   # AI 攻略导入离线评测
+npm run test:guide-import   # 攻略导入离线评测
 npm run test:e2e            # 浏览器回归
 ```
 
-更多内容见 [本地运行与工程指南](docs/engineering/local-guide.md)、[系统架构](ARCHITECTURE.md) 和 [BFF API](docs/engineering/api.md)。
+2026-11-06 已完成前端整理与视觉规范更新：238 项单元、51 项浏览器回归通过，Android 34 项原生回归在本地通过。[前端更新 PR](https://github.com/JunyeFu/Travel-with-me/pull/14) 的合并前后 CI 均通过。此前十六项缺陷的验证见 [修复与验证记录](docs/engineering/interview-repair-2026-11-06.md)；原生检查入口见 [Android QA](android/qa/README.md)。
+
+更多内容见 [本地工程指南](docs/engineering/local-guide.md)、[BFF API](docs/engineering/api.md) 和 [文档索引](docs/README.md)。
 
 </details>
 
 ## 当前进展
 
-产品处于本地功能验证与体验完善阶段。行程保存在当前浏览器，尚不支持账号和跨设备自动同步；小屏提供行程 / 地图切换，桌面是当前主体验。分享以 PNG 为主，AI 提取结果需要自行核对。
+当前提供 **2D 本地开发版**，尚未开放在线演示站。数据保存在当前浏览器或 Android 应用内；跨设备使用 JSON 手动转移，暂不提供账号与自动同步。AI 提取和地图匹配由使用者核对确认。
 
-当前运行时仅包含 **2D**；历史 3D 实现已[独立封存](archive/3d/README.md)。商业上线与正式人工验收尚未完成。
+Web 与 Android 本地回归已通过；实体手机验收与正式发行待完成。历史 3D 实现已[独立封存](archive/3d/README.md)。
 
-| 了解产品                                                     | 参与开发                                                           |
-| ------------------------------------------------------------ | ------------------------------------------------------------------ |
-| [产品定位与架构总纲](docs/product/architecture-blueprint.md) | [贡献指南](CONTRIBUTING.md)                                        |
-| [后续计划](TODO.md)                                          | [文档索引](docs/README.md)                                         |
-| [商业化阶段与缺口](docs/product/commercialization.md)        | [提交问题或建议](https://github.com/JunyeFu/Travel-with-me/issues) |
+[后续计划](TODO.md) · [产品架构](docs/product/architecture-blueprint.md) · [商业化阶段](docs/product/commercialization.md) · [反馈与建议](https://github.com/JunyeFu/Travel-with-me/issues)
 
 ---
 
-<p align="center"><strong>Travel With Me</strong><br><sub>少一点来回切换，多一点对出发的期待。</sub></p>
+<p align="center"><strong>TRAVEL WITH ME · 随行手账</strong></p>

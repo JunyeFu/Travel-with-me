@@ -41,14 +41,15 @@ function downloadShareImage(imageUrl, filename) {
 async function copyShareImage(imageUrl) {
   if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
     setStatus('当前浏览器不支持直接复制图片，请使用"下载长图"。');
-    return;
+    return false;
   }
   try {
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': dataURLToBlob(imageUrl) })]);
-    setStatus('分享长图已复制。');
+    return true;
   } catch (error) {
     log.warn('复制图片失败：', error);
     setStatus('复制图片失败，请使用"下载长图"。');
+    return false;
   }
 }
 
