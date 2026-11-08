@@ -6,6 +6,9 @@ export const AppConfig = {
   // 高德 JS API Key 由服务端 /_config 从环境变量注入；源码不得写真实 key。
   amapKey: '',
 
+  // Published custom basemap style created for the Travel With Me visual treatment.
+  amapMapStyleId: 'cc75c47c5c4ebff0c403aea768255858',
+
   // 当前默认城市
   cityName: '北京市',
   cityCode: '010',

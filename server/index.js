@@ -172,7 +172,8 @@ app.use(
         'https://cdn.jsdelivr.net',
         'https://webapi.amap.com',
         'https://mapplugin.amap.com',
-        'https://jsapi.amap.com'
+        'https://jsapi.amap.com',
+        'https://jsapi-service.amap.com'
       ],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
@@ -180,6 +181,8 @@ app.use(
       connectSrc: [
         "'self'",
         'https://webapi.amap.com',
+        'https://custyle.amap.com',
+        'https://c.style.amap.com',
         'https://restapi.amap.com',
         'https://jsapi.amap.com',
         'https://jsapi-data1.amap.com',
@@ -194,6 +197,7 @@ app.use(
         'https://wprd02.is.autonavi.com',
         'https://wprd03.is.autonavi.com',
         'https://wprd04.is.autonavi.com',
+        'https://jsapi-service.amap.com',
         'https://api.deepseek.com'
       ],
       workerSrc: ["'self'", 'blob:'],
