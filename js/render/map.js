@@ -30,8 +30,18 @@ export function initMap(AMap) {
     zoom: AppConfig.defaultZoom,
     center: AppConfig.defaultCenter,
     resizeEnable: true,
-    viewMode: '2D'
+    viewMode: '3D',
+    pitch: 0,
+    mapStyle: `amap://styles/${AppConfig.amapMapStyleId}`
   });
+  if (typeof map.on === 'function' && typeof map.setPitch === 'function') {
+    const updateBuildingPitch = () => {
+      const zoom = Number(map.getZoom?.() || AppConfig.defaultZoom);
+      map.setPitch(zoom >= 17 ? 45 : 0);
+    };
+    map.on('zoomchange', updateBuildingPitch);
+    updateBuildingPitch();
+  }
   map.addControl(new AMap.ToolBar({ position: 'RT' }));
 
   // autoMove: false 禁掉 AMap 的"自动把 InfoWindow 拉进可视区"。
