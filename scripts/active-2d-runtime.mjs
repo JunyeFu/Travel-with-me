@@ -7,12 +7,16 @@ const DYNAMIC_IMPORT_PATTERN = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
 
 export const ACTIVE_2D_JAVASCRIPT_MANIFEST = Object.freeze([
   'js/api/amap-loader.js',
+  'js/api/map-screenshot.js',
+  'js/api/shadow-tile-cache.js',
   'js/api/amap-web-service.js',
   'js/api/fallback-amap.js',
   'js/api/geocode.js',
   'js/api/guide-import.js',
   'js/api/routing.js',
   'js/config.js',
+  'js/shadow-projection.js',
+  'js/radial-scene.js',
   'js/day-plan.js',
   'js/data/trip.js',
   'js/error-boundary.js',
@@ -21,6 +25,10 @@ export const ACTIVE_2D_JAVASCRIPT_MANIFEST = Object.freeze([
   'js/logger.js',
   'js/main.js',
   'js/render/day-editor-modal.js',
+  'js/render/building-shadows.js',
+  'js/render/building-scene.js',
+  'js/render/native-radial.js',
+  'js/render/radial-shadows.js',
   'js/render/day-plan-modal.js',
   'js/render/event-editor-modal.js',
   'js/render/guide-import-modal.js',
@@ -47,6 +55,8 @@ export const ACTIVE_2D_JAVASCRIPT_MANIFEST = Object.freeze([
   'js/time-slots.js',
   'js/utils.js'
 ]);
+
+export const ACTIVE_MAP_ASSET_PATHS = Object.freeze([]);
 
 const ACTIVE_2D_HTML_ENTRYPOINTS = Object.freeze(['js/main.js']);
 const ACTIVE_2D_STYLESHEET_MANIFEST = Object.freeze([

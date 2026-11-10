@@ -3,6 +3,419 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { build2DRuntimeManifest } from '../../scripts/active-2d-runtime.mjs';
 import { buildReviewHtml, RELEASE_LAYER_IDS } from '../../scripts/release-evidence.mjs';
+import { reconcilePlan } from '../../js/day-plan.js';
+
+test('top-right settings switches and remembers map styles without changing the trip', async ({
+  page
+}) => {
+  await installMockAMap(page);
+  await seedWorkspace(page, SEEDED_WORKSPACE, true);
+  await page.goto('/');
+  await page.waitForFunction(() => Boolean(window.__mockMap));
+  const button = page.locator('#settings-btn');
+  const box = await button.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box.x + box.width).toBeGreaterThan(viewport.width - 25);
+  expect(box.y).toBeLessThan(20);
+  const before = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('trip-app:workspace')).workspace
+  );
+  await button.click();
+  const dialog = page.getByRole('dialog', { name: '设置', exact: true });
+  const styles = dialog.getByLabel('地图样式');
+  await styles.selectOption('whitesmoke');
+  expect(await page.evaluate(() => window.__mockMap.mapStyle)).toBe('amap://styles/whitesmoke');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(button).toBeFocused();
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__mockMap));
+  expect(await page.evaluate(() => window.__mockMap.mapStyle)).toBe('amap://styles/whitesmoke');
+  await button.click();
+  await expect(styles).toHaveValue('whitesmoke');
+  await expect(dialog.getByRole('switch', { name: '建筑投影' })).toBeDisabled();
+  await styles.selectOption('normal');
+  expect(await page.evaluate(() => window.__mockMap.mapStyle)).toBe('amap://styles/normal');
+  await styles.selectOption('custom');
+  expect(await page.evaluate(() => window.__mockMap.mapStyle)).toMatch(
+    /^amap:\/\/styles\/[a-f0-9]{32}$/
+  );
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('trip-app:workspace')).workspace)
+  ).toEqual(before);
+  const css = await button.evaluate(el => {
+    const s = window.getComputedStyle(el),
+      a = window.getComputedStyle(document.querySelector('#assess-trip-btn'));
+    return {
+      background: s.backgroundColor,
+      otherBackground: a.backgroundColor,
+      font: s.fontSize,
+      otherFont: a.fontSize,
+      radius: s.borderRadius,
+      otherRadius: a.borderRadius
+    };
+  });
+  expect(css.background).toBe('rgb(252, 252, 251)');
+  expect(css.font).toBe(css.otherFont);
+  expect(css.radius).toBe(css.otherRadius);
+  await expect(dialog).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('settings.png'), animations: 'disabled' });
+  if (viewport.width >= 768) {
+    await page.setViewportSize({ width: 320, height: 844 });
+    const bounds = await dialog.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(320);
+    await page.screenshot({
+      path: test.info().outputPath('settings-320.png'),
+      animations: 'disabled'
+    });
+    const clearance = await page.evaluate(() => ({
+      tabsRight: document.querySelector('.workspace-tabs-track').getBoundingClientRect().right,
+      settingsLeft: document.querySelector('#settings-btn').getBoundingClientRect().left
+    }));
+    expect(clearance.tabsRight).toBeLessThan(clearance.settingsLeft);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(
+    false
+  );
+});
+
+test('settings explains unavailable styling on the local fallback map', async ({ page }) => {
+  await page.route('**/webapi.amap.com/**', route => route.abort());
+  await page.goto('/');
+  await page.locator('#map[data-map-provider="local-fallback"]').waitFor({ state: 'attached' });
+  await page.locator('#settings-btn').click();
+  const dialog = page.getByRole('dialog', { name: '设置', exact: true });
+  await expect(dialog.getByLabel('地图样式')).toBeDisabled();
+  await expect(dialog.locator('.settings-message').first()).toContainText('暂不支持');
+  await expect(dialog.getByRole('switch', { name: '建筑投影' })).toBeDisabled();
+});
+
+test('settings remembers building projection without changing the trip or inventing buildings', async ({
+  page
+}) => {
+  await installMockAMap(page, false, true);
+  let queries = 0;
+  page.on('request', request => {
+    if (request.url().includes('/_buildings')) queries += 1;
+  });
+  await seedWorkspace(page, SEEDED_WORKSPACE, true);
+  await page.goto('/');
+  await page.waitForFunction(() => Boolean(window.__mockMap));
+  const before = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('trip-app:workspace')).workspace
+  );
+  await page.locator('#settings-btn').click();
+  const toggle = page.getByRole('switch', { name: '建筑投影' });
+  await expect(toggle).toBeEnabled();
+  await expect(toggle).toBeChecked();
+  await expect(page.locator('#building-shadows-message')).toBeHidden();
+  await page.waitForFunction(() =>
+    window.__mockMap.layers.some(layer => layer.url?.startsWith('blob:'))
+  );
+  await page.waitForFunction(async () => {
+    const module = await import(document.querySelector('script[type="module"]').src);
+    const stats = module.getBuildingShadowState()?.stats;
+    return (
+      stats?.targetTiles > 0 &&
+      stats.readyTiles === stats.targetTiles &&
+      stats.pendingBatches === 0 &&
+      !module.getBuildingSceneState().animating &&
+      !document.querySelector('.building-shadow-source')
+    );
+  });
+  await expect(page.locator('.building-shadow-source')).toHaveCount(0);
+  expect(await page.evaluate(() => window.__mockDestroyedMaps)).toBeGreaterThan(0);
+  expect(queries).toBe(0);
+  expect(
+    await page.evaluate(() => window.__mockMap.layers.find(layer => layer.native).heightFactor)
+  ).toBe(1);
+  await toggle.uncheck();
+  await expect(toggle).not.toBeChecked();
+  expect(await page.evaluate(() => localStorage.getItem('trip-app:building-shadows'))).toBe(
+    'false'
+  );
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__mockMap));
+  await page.locator('#settings-btn').click();
+  await expect(toggle).toBeEnabled();
+  await expect(toggle).not.toBeChecked();
+  await page.waitForFunction(() => window.__mockMap.getZoom() === 17);
+  await toggle.check();
+  await expect(page.locator('#building-shadows-message')).toBeHidden();
+  await page.waitForFunction(() =>
+    window.__mockMap.layers.some(layer => layer.url?.startsWith('blob:'))
+  );
+  await page.waitForFunction(async () => {
+    const module = await import(document.querySelector('script[type="module"]').src);
+    const stats = module.getBuildingShadowState()?.stats;
+    return (
+      stats?.targetTiles > 0 &&
+      stats.readyTiles === stats.targetTiles &&
+      stats.pendingBatches === 0 &&
+      !module.getBuildingSceneState().animating &&
+      !document.querySelector('.building-shadow-source')
+    );
+  });
+  const cachedState = await page.evaluate(async () => {
+    const module = await import(document.querySelector('script[type="module"]').src);
+    return module.getBuildingShadowState();
+  });
+  expect(cachedState.stats.diskHits).toBeGreaterThan(0);
+  expect(cachedState.stats.generatedTiles).toBe(0);
+  const sceneState = await page.evaluate(async () => {
+    const module = await import(document.querySelector('script[type="module"]').src);
+    return module.getBuildingSceneState();
+  });
+  expect(sceneState).toMatchObject({ active: true, animating: false, growingTiles: 0 });
+  expect(sceneState.displayTiles).toBeLessThanOrEqual(sceneState.limits.displayTiles);
+  expect(sceneState.generateTiles).toBeLessThanOrEqual(sceneState.limits.generateTiles);
+  await page.evaluate(() => window.__mockMap.setZoomAndCenter(12, window.__mockMap.center));
+  await page.waitForFunction(async () => {
+    const module = await import(document.querySelector('script[type="module"]').src);
+    return (
+      !module.getBuildingSceneState().active &&
+      window.__mockMap.layers.filter(l => l.native).every(l => l.hidden)
+    );
+  });
+  await expect(page.locator('.building-shadow-source')).toHaveCount(0);
+  expect(queries).toBe(0);
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('trip-app:workspace')).workspace)
+  ).toEqual(before);
+  expect(await page.evaluate(() => window.__mockMap.getFeatures())).toContain('building');
+});
+
+test('building shadow cache keeps persistent Blobs within its 256-cell budget', async ({
+  page
+}) => {
+  await installMockAMap(page);
+  await seedWorkspace(page, SEEDED_WORKSPACE, true);
+  await page.goto('/');
+  const result = await page.evaluate(async () => {
+    const cache = await import('/js/api/shadow-tile-cache.js');
+    const entries = Array.from({ length: 260 }, (_, x) => ({
+      key: `budget-test/${x}`,
+      x,
+      y: 0,
+      bounds: [x, 0, x + 1, 0.01],
+      blob: new Blob(['shadow'], { type: 'image/png' }),
+      frames: [new Blob(['base']), new Blob(['spread'])],
+      layer: () => {}
+    }));
+    await cache.writeShadowTiles(entries);
+    const stored = await cache.readShadowTiles(entries.map(t => t.key));
+    return {
+      count: stored.length,
+      blobs: stored.every(t => t.blob instanceof Blob),
+      frames: stored.every(t => t.frames.length === 2 && t.frames.every(b => b instanceof Blob)),
+      cleanRecords: stored.every(t => !('layer' in t))
+    };
+  });
+  expect(result).toEqual({ count: 256, blobs: true, frames: true, cleanRecords: true });
+});
+
+test('assessment wizard retains drafts and saves a single stay without inventing an appointment', async ({
+  page,
+  isMobile
+}) => {
+  await installMockAMap(page);
+  await seedWorkspace(page, SEEDED_WORKSPACE, true);
+  await page.goto('/');
+  await page.locator('#assess-trip-btn').click();
+  const form = page.locator('.plan-form');
+  await form.locator('[name=startTime]').fill('08:35');
+  await form.locator('.plan-next').click();
+  await expect(form.locator('[data-panel="2"]')).toBeVisible();
+  await form.locator('.plan-stop').first().locator('[name=duration]').fill('42');
+  await openBooking(form, 0);
+  await form.locator('[name=fixed]').first().fill('09:00');
+  if (isMobile) {
+    await form.locator('.plan-next').click();
+    await expect(form.locator('.plan-stop:visible')).toHaveCount(1);
+    await expect(page.locator('.plan-count')).toHaveText('活动2/2');
+    await form.locator('.plan-back').click();
+    await expect(form.locator('[name=duration]').first()).toHaveValue('42');
+  }
+  await step(form, 1);
+  await expect(form.locator('[name=startTime]')).toHaveValue('08:35');
+  await saveAssessment(form);
+  const saved = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('trip-app:workspace')).workspace.trips[0].days[0]
+  );
+  expect(saved.events[0].visit).toMatchObject({ min: 42, max: 42 });
+  expect(saved.events[0].fixedStart).toBeNull();
+  await expect(form.locator('.plan-panel:visible')).toHaveCount(1);
+});
+
+test('assessment groups only confirmed zero-duration same-place connections', async ({ page }) => {
+  const workspace = structuredClone(SEEDED_WORKSPACE);
+  const day = workspace.trips[0].days[0];
+  day.events.forEach(event => {
+    event.visit = { min: 20, max: 20, source: 'user' };
+  });
+  day.plan = reconcilePlan(day, {
+    start: { locationId: day.events[0].locationId, minute: 540 },
+    end: { locationId: day.events.at(-1).locationId, minute: 720 }
+  });
+  day.plan.legs.forEach(leg => {
+    leg.mode = 'walking';
+  });
+  await installMockAMap(page);
+  await seedWorkspace(page, workspace, true);
+  await page.route('**/_AMapService/v3/direction/**', route =>
+    route.fulfill({
+      json: { status: '1', route: { paths: [{ duration: 600, distance: 1000, steps: [] }] } }
+    })
+  );
+  await page.goto('/');
+  await page.locator('#assess-trip-btn').click();
+  const form = page.locator('.plan-form');
+  await step(form, 3);
+  await expect(form.locator('.plan-local-legs')).toBeHidden();
+  await form.locator('.plan-calculate').click();
+  await expect(form.locator('[data-panel="4"]')).toBeVisible();
+  await step(form, 3);
+  await expect(form.locator('.plan-local-legs > summary')).toHaveText('同地点连接2段 · 共0分钟');
+  await expect(form.locator('.plan-leg')).toHaveCount(3);
+});
+
+test('assessment skips activity entry for an empty day and retains its terminal connection', async ({
+  page
+}) => {
+  const workspace = structuredClone(SEEDED_WORKSPACE);
+  workspace.trips[0].days[0].events = [];
+  await installMockAMap(page);
+  await seedWorkspace(page, workspace, true);
+  await page.goto('/');
+  await page.locator('#assess-trip-btn').click();
+  const form = page.locator('.plan-form');
+  await expect(page.locator('.plan-count')).toHaveText('0个活动 · 1段连接');
+  await form.locator('.plan-next').click();
+  await expect(form.locator('[data-panel="3"]')).toBeVisible();
+  await expect(form.locator('.plan-stop')).toHaveCount(0);
+  await expect(form.locator('.plan-leg')).toHaveCount(1);
+});
+
+test('header assessment aligns its actions and confirms exit beside the visible card', async ({
+  page
+}) => {
+  const workspace = structuredClone(SEEDED_WORKSPACE);
+  const day = workspace.trips[0].days[0];
+  for (let i = 0; i < 6; i++)
+    day.events.push({ ...structuredClone(day.events[0]), id: `extra-${i}` });
+  await installMockAMap(page);
+  await seedWorkspace(page, workspace, true);
+  await page.goto('/');
+  const assess = page.locator('#assess-trip-btn');
+  const bounds = await page.evaluate(() => {
+    const rect = selector => {
+      const r = document.querySelector(selector).getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, width: r.width };
+    };
+    return {
+      title: rect('#trip-title-text'),
+      subtitle: rect('#trip-subtitle'),
+      share: rect('#share-trip-btn'),
+      assess: rect('#assess-trip-btn')
+    };
+  });
+  expect(Math.abs(bounds.share.top - bounds.title.top)).toBeLessThanOrEqual(1.1);
+  expect(Math.abs(bounds.assess.bottom - bounds.subtitle.bottom)).toBeLessThanOrEqual(1.1);
+  expect(bounds.share.width).toBe(bounds.assess.width);
+  expect(bounds.share.bottom).toBeLessThan(bounds.assess.top);
+  await expect(page.locator('.day-title .day-plan-btn')).toHaveCount(0);
+  await assess.click();
+  await expect(assess).toHaveText('返回预览');
+  const form = page.locator('.plan-form');
+  await editStay(form, 0);
+  await form.locator('[name=min]').first().fill('22');
+  await form.locator('[name=max]').first().fill('33');
+  await editStay(form, 3);
+  const target = form.locator('.plan-stop').nth(3);
+  await target.scrollIntoViewIfNeeded();
+  const beforeScroll = await form.locator('.plan-scroll').evaluate(el => el.scrollTop);
+  if (await page.evaluate(() => window.innerWidth >= 768)) expect(beforeScroll).toBeGreaterThan(0);
+  await assess.click();
+  const prompt = page.getByRole('dialog', { name: '保存时间评估', exact: true });
+  await expect(prompt).toBeVisible();
+  const position = await prompt.evaluate(el => {
+    const r = el.getBoundingClientRect(),
+      list = el.closest('.plan-scroll').getBoundingClientRect();
+    const header = el.closest('.day-group').querySelector('.day-title').getBoundingClientRect();
+    return {
+      top: r.top,
+      bottom: r.bottom,
+      visibleTop: Math.max(list.top, header.bottom),
+      visibleBottom: list.bottom,
+      animation: window.getComputedStyle(el).animationName,
+      next: el.nextElementSibling.className
+    };
+  });
+  expect(position.top).toBeGreaterThanOrEqual(position.visibleTop - 1);
+  expect(position.bottom).toBeLessThanOrEqual(position.visibleBottom);
+  expect(position.next).toContain('card');
+  expect(position.animation).toBe('plan-exit-enter');
+  await expect(prompt.locator('.plan-exit-save')).toHaveCSS('background-color', 'rgb(201, 95, 74)');
+  await page.screenshot({
+    path: test.info().outputPath('exit-prompt.png'),
+    animations: 'disabled'
+  });
+  await prompt.getByRole('button', { name: '继续编辑', exact: true }).click();
+  await expect(prompt).toHaveCount(0);
+  await expect(form.locator('[name=min]').first()).toHaveValue('22');
+  await assess.click();
+  await prompt.getByRole('button', { name: '不保存', exact: true }).click();
+  await expect(assess).toHaveText('时间评估');
+  await expect(form).toHaveCount(0);
+  const stored = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('trip-app:workspace')).workspace.trips[0].days[0]
+  );
+  expect(stored.plan).toBeFalsy();
+  expect(stored.events[0].visit).toBeFalsy();
+  await assess.click();
+  await expect(form.locator('[name=min]').first()).toHaveValue('');
+});
+
+test('assessment exit preserves edits on save failure and returns after successful retry', async ({
+  page
+}) => {
+  await installMockAMap(page);
+  await seedWorkspace(page, SEEDED_WORKSPACE, true);
+  await page.goto('/');
+  const assess = page.locator('#assess-trip-btn');
+  await assess.click();
+  const form = page.locator('.plan-form');
+  await form.locator('[name=startTime]').fill('09:10');
+  await editStay(form, 0);
+  await form.locator('[name=min]').first().fill('20');
+  await form.locator('[name=max]').first().fill('30');
+  await page.evaluate(() => {
+    window.__originalStorageSet = window.Storage.prototype.setItem;
+    window.Storage.prototype.setItem = function (key, value) {
+      if (key === 'trip-app:workspace')
+        throw new DOMException('Controlled save failure', 'QuotaExceededError');
+      return window.__originalStorageSet.call(this, key, value);
+    };
+  });
+  await assess.click();
+  const prompt = page.getByRole('dialog', { name: '保存时间评估', exact: true });
+  await prompt.getByRole('button', { name: '保存并返回', exact: true }).click();
+  await expect(prompt.getByRole('alert')).toContainText('保存失败');
+  await expect(assess).toHaveText('返回预览');
+  await expect(form.locator('[name=startTime]')).toHaveValue('09:10');
+  await page.evaluate(() => {
+    window.Storage.prototype.setItem = window.__originalStorageSet;
+  });
+  await prompt.getByRole('button', { name: '保存并返回', exact: true }).click();
+  await expect(assess).toHaveText('时间评估');
+  await expect(form).toHaveCount(0);
+  await page.reload();
+  await expect(form).toHaveCount(0);
+  await assess.click();
+  await expect(form.locator('[name=startTime]')).toHaveValue('09:10');
+  await expect(form.locator('[name=min]').first()).toHaveValue('20');
+});
 
 test('day assessment enables, computes terminal legs, adopts and undoes, restores and shares', async ({
   page
@@ -25,22 +438,29 @@ test('day assessment enables, computes terminal legs, adopts and undoes, restore
     });
   });
   await page.goto('/');
-  await expect(page.locator('.day-plan-btn')).toBeVisible();
-  await page.locator('.day-plan-btn').click();
+  await expect(page.locator('#assess-trip-btn')).toBeVisible();
+  await page.locator('#assess-trip-btn').click();
   const modal = page.locator('.day-group .plan-form');
   await modal.locator('[name=startLocation]').selectOption('loc_unscheduled');
   await modal.locator('[name=endLocation]').selectOption('loc_unscheduled');
   await modal.locator('[name=startTime]').fill('09:00');
   await modal.locator('[name=endTime]').fill('12:00');
+  await modal.locator('.plan-date > summary').click();
   await modal.locator('[name=date]').fill('2026-10-08');
+  await editStay(modal, 0);
   await modal.locator('[name=min]').nth(0).fill('60');
   await modal.locator('[name=max]').nth(0).fill('90');
+  await editStay(modal, 1);
   await modal.locator('[name=min]').nth(1).fill('30');
   await modal.locator('[name=max]').nth(1).fill('45');
+  await step(modal, 3);
+  await modal.locator('.plan-batch-options > summary').click();
   await modal.locator('.plan-batch').selectOption('walking');
+  await step(modal, 3);
   await modal.locator('.plan-calculate').click();
   await expect(modal.locator('.plan-results')).toContainText('预计结束 11:15—12:00');
   await expect(modal.locator('.plan-leg')).toHaveCount(3);
+  await step(modal, 3);
   await modal.locator('[data-leg="1"] .plan-compare-options summary').click();
   await modal.locator('[data-leg="1"] [name=compareMode]').selectOption('driving');
   await modal.locator('.plan-compare').nth(1).click();
@@ -48,6 +468,7 @@ test('day assessment enables, computes terminal legs, adopts and undoes, restore
   await expect(modal.locator('.plan-suggestions')).toHaveAttribute('open', '');
   await modal.locator('.plan-apply').click();
   await expect(modal.locator('[data-leg="1"] [name=mode]')).toHaveValue('driving');
+  await step(modal, 4);
   await modal.locator('.plan-undo').click();
   await expect(modal.locator('[data-leg="1"] [name=mode]')).toHaveValue('walking');
   await modal.locator('.plan-suggestions summary').click();
@@ -55,14 +476,18 @@ test('day assessment enables, computes terminal legs, adopts and undoes, restore
   await expect(modal.locator('.plan-preview')).toContainText('分别节省 0/30 分钟');
   await modal.locator('.plan-apply').click();
   await expect(modal.locator('[name=max]').first()).toHaveValue('60');
+  await step(modal, 4);
   await modal.locator('.plan-undo').click();
   await expect(modal.locator('[name=max]').first()).toHaveValue('90');
   await page.reload();
+  await page.locator('#assess-trip-btn').click();
+  await step(modal, 4);
   await expect(page.locator('.day-plan-summary')).toContainText('12:00');
-  await modal.locator('.plan-settings summary').click();
+  await step(modal, 1);
   await expect(modal.locator('[name=date]')).toHaveValue('2026-10-08');
-  await expect(modal.locator('.plan-results')).toContainText('较长耗时情景没有额外缓冲');
-  await modal.locator('.plan-settings summary').click();
+  await step(modal, 4);
+  await expect(modal.locator('.plan-results')).toContainText('没有额外缓冲');
+  await step(modal, 1);
   const overflow = await modal.evaluate(el => el.scrollWidth > el.clientWidth);
   expect(overflow).toBe(false);
   if (test.info().project.name === 'chromium') {
@@ -107,7 +532,7 @@ test('day assessment leaves missing data incomplete and restores keyboard focus'
   await installMockAMap(page);
   await seedWorkspace(page);
   await page.goto('/');
-  await page.locator('.day-plan-btn').click();
+  await page.locator('#assess-trip-btn').click();
   const modal = page.locator('.day-group .plan-form');
   await expect(modal.locator('.plan-results')).toContainText('未完整计算');
   await expect(modal.locator('[data-leg] select').first()).toHaveValue('');
@@ -123,24 +548,27 @@ test('day assessment cancels late route responses without saving stale estimates
   await installMockAMap(page);
   await seedWorkspace(page);
   await page.goto('/');
-  await page.locator('.day-plan-btn').click();
+  await page.locator('#assess-trip-btn').click();
   const modal = page.locator('.day-group .plan-form');
   await modal.locator('[name=startLocation]').selectOption('loc_unscheduled');
   await modal.locator('[name=endLocation]').selectOption('loc_unscheduled');
   await modal.locator('[name=startTime]').fill('09:00');
   await modal.locator('[name=endTime]').fill('12:00');
+  await step(modal, 3);
+  await modal.locator('.plan-batch-options > summary').click();
   await modal.locator('.plan-batch').selectOption('walking');
   let pending;
   await page.route('**/_AMapService/v3/direction/walking**', route => {
     pending = route;
   });
+  await step(modal, 3);
   await modal.locator('.plan-calculate').click();
   await expect.poll(() => Boolean(pending)).toBe(true);
   await expect(modal.locator('[name=startTime]')).toBeEnabled();
   await modal.locator('.plan-cancel').click();
-  await modal.locator('.plan-settings summary').click();
+  await step(modal, 1);
   await modal.locator('[name=startTime]').fill('09:30');
-  await modal.locator('.plan-save').click();
+  await saveAssessment(modal);
   await pending.fulfill({
     status: 200,
     contentType: 'application/json',
@@ -169,20 +597,21 @@ test('day assessment preserves partial prefix, incomplete edits and mobile view 
 }) => {
   const form = await openComputedAssessment(page);
   await expect(form.locator('.plan-results')).toContainText('预计结束 11:45—12:30');
-  await form.locator('.plan-event summary').nth(1).click();
+  await editStay(form, 1);
   await form.locator('[name=max]').nth(1).fill('');
-  await form.locator('.plan-save').click();
+  await saveAssessment(form);
   await expect(form.locator('.plan-results')).toContainText('未完整计算');
-  await expect(page.locator('.event-plan-time').nth(0)).toContainText('到达 09:20');
-  await expect(page.locator('.event-plan-time').nth(1)).toContainText(
-    '到达 10:50—11:20 · 离开 待计算'
-  );
+  await expect(form.locator('.plan-arrival').nth(0)).toContainText('09:20');
+  await expect(form.locator('.plan-arrival').nth(1)).toContainText('10:50—11:20');
+  await expect(form.locator('.plan-timeline')).toContainText(['交通已知小计', '离开 待计算']);
   await expect(form.locator('[name=min]').nth(1)).toHaveValue('30');
   await page.reload();
+  await page.locator('#assess-trip-btn').click();
   await expect(form.locator('[name=max]').nth(1)).toHaveValue('');
   await expect(form.locator('[name=min]').nth(1)).toHaveValue('30');
   await expect(form.locator('.plan-leg')).toHaveCount(3);
   if (isMobile) {
+    await editStay(form, 1);
     await form.locator('[name=min]').nth(1).fill('44');
     await page.locator('#mobile-map-tab').click();
     await expect(page.locator('#map-panel')).toBeVisible();
@@ -212,9 +641,12 @@ test('day assessment failed refresh retains original timestamps without using hi
       body: JSON.stringify({ status: '0', info: 'CONTROLLED_REFRESH_FAILURE' })
     })
   );
+  await step(form, 3);
   await form.locator('.plan-calculate').click();
+  await expect(form.locator('.plan-route-status')).toContainText('未取得耗时');
+  await step(form, 4);
   await expect(form.locator('.plan-results')).toContainText('未完整计算');
-  await expect(form.locator('.plan-route-source').first()).toContainText('更新失败');
+  await expect(form.locator('.plan-route-source').first()).toContainText('获取失败');
   const leg = await page.evaluate(
     () =>
       JSON.parse(localStorage.getItem('trip-app:workspace')).workspace.trips[0].days[0].plan.legs[0]
@@ -222,7 +654,8 @@ test('day assessment failed refresh retains original timestamps without using hi
   expect(leg.estimate).toBeNull();
   expect(leg.previousEstimate.fetchedAt).toBe(stampBefore);
   await page.reload();
-  await expect(form.locator('.plan-route-source').first()).toContainText('更新失败');
+  await page.locator('#assess-trip-btn').click();
+  await expect(form.locator('.plan-route-source').first()).toContainText('获取失败');
   await expect(form.locator('.plan-results')).toContainText('未完整计算');
 });
 
@@ -238,9 +671,11 @@ test('day assessment save failure offers retry and a JSON backup of adopted valu
       return window.__originalStorageSet.call(this, key, value);
     };
   });
-  await form.locator('.plan-settings summary').click();
+  await step(form, 1);
   await form.locator('[name=endTime]').fill('13:00');
-  await form.locator('.plan-save').click();
+  await page.locator('#assess-trip-btn').click();
+  await page.locator('.plan-exit-save').click();
+  await page.locator('.plan-exit-edit').click();
   await expect(form.locator('.plan-message')).toContainText('保存失败');
   const downloadPromise = page.waitForEvent('download');
   await form.locator('.plan-export').click();
@@ -253,6 +688,7 @@ test('day assessment save failure offers retry and a JSON backup of adopted valu
   await form.locator('.plan-retry').click();
   await expect(form.locator('.plan-message')).toContainText('已保存到浏览器本地');
   await page.reload();
+  await page.locator('#assess-trip-btn').click();
   await expect(form.locator('[name=endTime]')).toHaveValue('13:00');
 });
 
@@ -260,18 +696,20 @@ test('day assessment keeps ordinary source time neutral and confirmed appointmen
   page
 }) => {
   const form = await openComputedAssessment(page);
-  await form.locator('.plan-event summary').first().click();
+  await editStay(form, 0);
+  await openBooking(form, 0);
   await form.locator('[name=fixed]').first().fill('09:10');
-  await form.locator('.plan-save').click();
+  await saveAssessment(form);
   await expect(form.locator('.plan-conflicts')).toHaveCount(0);
-  await form.locator('.plan-event summary').first().click();
+  await editStay(form, 0);
+  await openBooking(form, 0);
   await form.locator('[name=fixed]').first().fill('09:10');
   await form.locator('[name=fixedConfirmed]').first().check();
-  await form.locator('.plan-save').click();
+  await saveAssessment(form);
   await expect(form.locator('.plan-conflicts')).toContainText('迟到 10 分钟');
-  await form.locator('.plan-event summary').nth(1).click();
+  await editStay(form, 1);
   await form.locator('[name=max]').nth(1).fill('');
-  await form.locator('.plan-save').click();
+  await saveAssessment(form);
   await expect(form.locator('.plan-results')).toContainText('未完整计算');
   await expect(form.locator('.plan-conflicts')).toContainText('迟到 10 分钟');
 });
@@ -283,9 +721,10 @@ test('day assessment local undo preserves unrelated edits and stale comparisons 
   await form.locator('.plan-suggestions summary').click();
   await form.locator('.plan-short').first().click();
   await form.locator('.plan-apply').click();
-  await form.locator('.plan-settings summary').click();
+  await step(form, 1);
   await form.locator('[name=endTime]').fill('13:00');
-  await form.locator('.plan-save').click();
+  await saveAssessment(form);
+  await step(form, 4);
   await form.locator('.plan-undo').click();
   await expect(form.locator('[name=max]').first()).toHaveValue('90');
   await expect(form.locator('[name=endTime]')).toHaveValue('13:00');
@@ -293,6 +732,7 @@ test('day assessment local undo preserves unrelated edits and stale comparisons 
   const original = await page.evaluate(
     () => JSON.parse(localStorage.getItem('trip-app:workspace')).workspace.trips[0].guideSource
   );
+  await step(form, 3);
   await form.locator('[data-leg="1"] .plan-compare-options summary').click();
   await form.locator('[data-leg="1"] [name=compareMode]').selectOption('driving');
   let pending;
@@ -301,9 +741,9 @@ test('day assessment local undo preserves unrelated edits and stale comparisons 
   });
   await form.locator('.plan-compare').nth(1).click();
   await expect.poll(() => Boolean(pending)).toBe(true);
-  await form.locator('.plan-event summary').first().click();
+  await editStay(form, 0);
   await form.locator('[name=min]').first().fill('61');
-  await form.locator('.plan-save').click();
+  await saveAssessment(form);
   await pending.fulfill({
     contentType: 'application/json',
     body: JSON.stringify({
@@ -331,6 +771,7 @@ test('changing comparison mode cancels the pending preview without accepting its
   page
 }) => {
   const form = await openComputedAssessment(page);
+  await step(form, 3);
   await form.locator('[data-leg="1"] .plan-compare-options summary').click();
   await form.locator('[data-leg="1"] [name=compareMode]').selectOption('driving');
   let pending;
@@ -367,6 +808,7 @@ test('switching trips cancels the old assessment preview without a late callback
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const form = await openComputedAssessment(page);
+  await step(form, 3);
   await form.locator('[data-leg="1"] .plan-compare-options summary').click();
   await form.locator('[data-leg="1"] [name=compareMode]').selectOption('driving');
   let pending;
@@ -397,10 +839,12 @@ test('appointment waiting is displayed as an ascending interval across stay scen
   page
 }) => {
   const form = await openComputedAssessment(page);
-  await form.locator('.plan-event summary').nth(1).click();
+  await editStay(form, 1);
+  await openBooking(form, 1);
   await form.locator('[name=fixed]').nth(1).fill('12:00');
   await form.locator('[name=fixedConfirmed]').nth(1).check();
-  await form.locator('.plan-save').click();
+  await saveAssessment(form);
+  await form.locator('.plan-timeline > summary').first().click();
   await expect(form.locator('.plan-totals span').filter({ hasText: '等待' })).toContainText(
     '40—70 分钟'
   );
@@ -433,6 +877,34 @@ test('a day selected before the map loads remains selected after SDK readiness',
   expect(errors).toEqual([]);
 });
 
+async function step(form, number) {
+  await form.locator(`.plan-step[data-step="${number}"]`).click();
+}
+async function editStay(form, index) {
+  await step(form, 2);
+  // The mobile picker and desktop card summaries select the same real activity.
+  const picker = form.locator('.plan-mobile-picker');
+  const card = form.locator('.plan-stop').nth(index);
+  if (await picker.isVisible()) {
+    if (!(await picker.evaluate(el => el.open))) await picker.locator(':scope > summary').click();
+    await picker.locator(`[data-pick-event="${index}"]`).click();
+  } else if (!(await card.evaluate(el => el.open))) await card.locator(':scope > summary').click();
+  const range = card.locator('.plan-range');
+  if (!(await range.evaluate(el => el.open))) await range.locator(':scope > summary').click();
+}
+async function openBooking(form, index) {
+  const booking = form.locator('.plan-stop').nth(index).locator('.plan-booking');
+  if (!(await booking.evaluate(el => el.open))) await booking.locator(':scope > summary').click();
+}
+async function saveAssessment(form) {
+  const page = form.page();
+  await page.locator('#assess-trip-btn').click();
+  await page.locator('.plan-exit-save').click();
+  await expect(page.locator('#assess-trip-btn')).toHaveText('时间评估');
+  await page.locator('#assess-trip-btn').click();
+  await step(form, 4);
+}
+
 async function openComputedAssessment(page) {
   await installMockAMap(page);
   await seedWorkspace(page, SEEDED_WORKSPACE, true);
@@ -453,17 +925,22 @@ async function openComputedAssessment(page) {
   });
   await page.goto('/');
   await expect(page).toHaveTitle('Travel With Me');
-  await page.locator('.day-plan-btn').click();
+  await page.locator('#assess-trip-btn').click();
   const form = page.locator('.day-group .plan-form');
   await form.locator('[name=startLocation]').selectOption('loc_unscheduled');
   await form.locator('[name=endLocation]').selectOption('loc_unscheduled');
   await form.locator('[name=startTime]').fill('09:00');
   await form.locator('[name=endTime]').fill('12:00');
+  await editStay(form, 0);
   await form.locator('[name=min]').nth(0).fill('60');
   await form.locator('[name=max]').nth(0).fill('90');
+  await editStay(form, 1);
   await form.locator('[name=min]').nth(1).fill('30');
   await form.locator('[name=max]').nth(1).fill('45');
+  await step(form, 3);
+  await form.locator('.plan-batch-options > summary').click();
   await form.locator('.plan-batch').selectOption('walking');
+  await step(form, 3);
   await form.locator('.plan-calculate').click();
   await expect(form.locator('.plan-results')).toContainText('预计结束 11:45—12:30');
   return form;
@@ -653,7 +1130,7 @@ function createGeoAssetWorkspace() {
   return workspace;
 }
 
-async function installMockAMap(page, unresolvedLocations = false) {
+async function installMockAMap(page, unresolvedLocations = false, buildingShadows = false) {
   // Offline interaction fixtures use system fonts; a blocked external stylesheet
   // must not prevent DOMContentLoaded. Real visual/provider checks remain separate.
   await page.route('https://fonts.googleapis.com/**', route =>
@@ -673,231 +1150,343 @@ async function installMockAMap(page, unresolvedLocations = false) {
       body: JSON.stringify({ amapJsKey: 'e2e-test-key' })
     })
   );
-  await page.addInitScript(unresolvedLocations => {
-    const toPair = value => {
-      if (Array.isArray(value)) return [Number(value[0]), Number(value[1])];
-      if (value && typeof value.getLng === 'function') return [value.getLng(), value.getLat()];
-      return [Number(value?.lng ?? 116.397), Number(value?.lat ?? 39.908)];
-    };
+  await page.addInitScript(
+    ({ unresolvedLocations, buildingShadows }) => {
+      const toPair = value => {
+        if (Array.isArray(value)) return [Number(value[0]), Number(value[1])];
+        if (value && typeof value.getLng === 'function') return [value.getLng(), value.getLat()];
+        return [Number(value?.lng ?? 116.397), Number(value?.lat ?? 39.908)];
+      };
 
-    class MockLngLat {
-      constructor(lng, lat) {
-        this.lng = Number(lng);
-        this.lat = Number(lat);
-      }
-      getLng() {
-        return this.lng;
-      }
-      getLat() {
-        return this.lat;
-      }
-    }
-
-    class MockMap {
-      constructor(id, options = {}) {
-        this.id = id;
-        this.zoom = 16;
-        this.center = options.center || [116.397, 39.908];
-        this.handlers = new Map();
-        window.__mockMap = this;
-        this.context = { gl: { shaderSource() {} } };
-      }
-      getContext() {
-        return this.context;
-      }
-      addControl() {}
-      add() {}
-      remove() {}
-      resize() {}
-      on(event, handler) {
-        const handlers = this.handlers.get(event) || [];
-        handlers.push(handler);
-        this.handlers.set(event, handlers);
-      }
-      emit(event) {
-        (this.handlers.get(event) || []).forEach(handler => handler());
-      }
-      getZoom() {
-        return this.zoom;
-      }
-      getCenter() {
-        return new MockLngLat(this.center[0], this.center[1]);
-      }
-      setZoomAndCenter(zoom, center) {
-        this.zoom = Number(zoom);
-        this.center = toPair(center);
-        this.emit('zoomchange');
-        this.emit('zoomend');
-      }
-      setFitView(markers, immediately, padding, maxZoom) {
-        const positions = (markers || [])
-          .map(marker => marker?.getPosition?.())
-          .filter(Boolean)
-          .map(toPair);
-        if (positions.length) {
-          this.center = positions
-            .reduce((sum, position) => [sum[0] + position[0], sum[1] + position[1]], [0, 0])
-            .map(value => Number((value / positions.length).toFixed(6)));
+      class MockLngLat {
+        constructor(lng, lat) {
+          this.lng = Number(lng);
+          this.lat = Number(lat);
         }
-        this.zoom = Math.min(maxZoom || 17, 17);
-        this.emit('zoomchange');
-        this.emit('zoomend');
-      }
-    }
-
-    class MockMarker {
-      constructor(options = {}) {
-        this.position = options.position || [116.397, 39.908];
-        this.handlers = new Map();
-      }
-      setPosition(position) {
-        this.position = position;
-      }
-      getPosition() {
-        const [lng, lat] = toPair(this.position);
-        return new MockLngLat(lng, lat);
-      }
-      on(event, handler) {
-        this.handlers.set(event, handler);
-      }
-      show() {}
-      hide() {}
-    }
-
-    class MockPolyline {
-      constructor(options = {}) {
-        this.options = options;
-      }
-      getPath() {
-        return this.options.path;
-      }
-      setOptions(options = {}) {
-        this.options = { ...this.options, ...options };
-      }
-      show() {}
-      hide() {}
-    }
-
-    class MockInfoWindow {
-      setContent() {}
-      open() {}
-      close() {}
-    }
-
-    const buildPoi = (keyword, index = 0) => ({
-      id: `mock-poi-${index}`,
-      name: index === 0 ? `S1 测试${keyword}` : `备选${keyword}`,
-      address: index === 0 ? '北京市东城区 S1 测试路 8 号' : '北京市东城区备选路 2 号',
-      pname: '北京市',
-      cityname: '北京市',
-      adname: '东城区',
-      type: '餐饮服务;咖啡厅',
-      location: { lng: 116.409 + index * 0.001, lat: 39.914 + index * 0.001 },
-      rating: '4.8',
-      biz_ext: { cost: '42' },
-      photos: []
-    });
-
-    class MockPlaceSearch {
-      search(keyword, callback) {
-        if (unresolvedLocations) {
-          callback('no_data', {});
-          return;
+        getLng() {
+          return this.lng;
         }
-        callback('complete', { info: 'OK', poiList: { pois: [buildPoi(keyword, 0)] } });
-      }
-      searchNearBy(keyword, center, radius, callback) {
-        callback('complete', { info: 'OK', poiList: { pois: [buildPoi(keyword, 0)] } });
-      }
-    }
-
-    class MockGeocoder {
-      getLocation(keyword, callback) {
-        if (unresolvedLocations) {
-          callback('no_data', {});
-          return;
+        getLat() {
+          return this.lat;
         }
-        callback('complete', {
-          info: 'OK',
-          geocodes: [
-            {
-              location: new MockLngLat(116.407, 39.913),
-              formattedAddress: `北京市东城区${keyword}`,
+      }
+
+      class MockMap {
+        constructor(id, options = {}) {
+          this.id = id;
+          this.mapStyle = options.mapStyle;
+          this.zoom = 16;
+          this.center = options.center || [116.397, 39.908];
+          this.handlers = new Map();
+          this.layers = [];
+          if (id === 'map') window.__mockMap = this;
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 128;
+          const context = canvas.getContext('2d');
+          context.fillStyle = '#151515';
+          context.fillRect(0, 0, 128, 128);
+          this.context = { gl: { shaderSource() {}, canvas } };
+          if (buildingShadows) this.customCoords = {};
+        }
+        getContext() {
+          return this.context;
+        }
+        setMapStyle(style) {
+          this.mapStyle = style;
+        }
+        getFeatures() {
+          return this.features || ['bg', 'road', 'point', 'building'];
+        }
+        setFeatures(features) {
+          this.features = features;
+        }
+        setPitch(pitch) {
+          this.pitch = pitch;
+        }
+        getPitch() {
+          return this.pitch || 0;
+        }
+        render() {}
+        addControl() {}
+        add(layer) {
+          this.layers.push(layer);
+        }
+        remove(layer) {
+          const removed = Array.isArray(layer) ? layer : [layer];
+          this.layers = this.layers.filter(l => !removed.includes(l));
+        }
+        resize() {}
+        on(event, handler) {
+          const handlers = this.handlers.get(event) || [];
+          handlers.push(handler);
+          this.handlers.set(event, handlers);
+          if (event === 'complete') Promise.resolve().then(handler);
+        }
+        off(event, handler) {
+          this.handlers.set(
+            event,
+            (this.handlers.get(event) || []).filter(fn => fn !== handler)
+          );
+        }
+        destroy() {
+          window.__mockDestroyedMaps = (window.__mockDestroyedMaps || 0) + 1;
+          this.handlers.clear();
+        }
+        emit(event) {
+          (this.handlers.get(event) || []).forEach(handler => handler());
+        }
+        getZoom() {
+          return this.zoom;
+        }
+        getCenter() {
+          return new MockLngLat(this.center[0], this.center[1]);
+        }
+        getBounds() {
+          return {
+            getSouthWest: () => new MockLngLat(this.center[0] - 0.0001, this.center[1] - 0.0001),
+            getNorthEast: () => new MockLngLat(this.center[0] + 0.0001, this.center[1] + 0.0001)
+          };
+        }
+        getSize() {
+          return { width: 2048, height: 2048 };
+        }
+        lngLatToContainer([lng, lat]) {
+          return {
+            x: 1024 + (lng - this.center[0]) * 50000,
+            y: 1024 - (lat - this.center[1]) * 50000
+          };
+        }
+        setZoomAndCenter(zoom, center) {
+          this.zoom = Number(zoom);
+          this.center = toPair(center);
+          this.emit('zoomchange');
+          this.emit('zoomend');
+        }
+        setFitView(markers, immediately, padding, maxZoom) {
+          const positions = (markers || [])
+            .map(marker => marker?.getPosition?.())
+            .filter(Boolean)
+            .map(toPair);
+          if (positions.length) {
+            this.center = positions
+              .reduce((sum, position) => [sum[0] + position[0], sum[1] + position[1]], [0, 0])
+              .map(value => Number((value / positions.length).toFixed(6)));
+          }
+          this.zoom = Math.min(maxZoom || 17, 17);
+          this.emit('zoomchange');
+          this.emit('zoomend');
+        }
+      }
+
+      class MockMarker {
+        constructor(options = {}) {
+          this.position = options.position || [116.397, 39.908];
+          this.handlers = new Map();
+        }
+        setPosition(position) {
+          this.position = position;
+        }
+        getPosition() {
+          const [lng, lat] = toPair(this.position);
+          return new MockLngLat(lng, lat);
+        }
+        on(event, handler) {
+          this.handlers.set(event, handler);
+        }
+        show() {}
+        hide() {}
+      }
+
+      class MockPolyline {
+        constructor(options = {}) {
+          this.options = options;
+        }
+        getPath() {
+          return this.options.path;
+        }
+        setOptions(options = {}) {
+          this.options = { ...this.options, ...options };
+        }
+        show() {}
+        hide() {}
+      }
+
+      class MockInfoWindow {
+        setContent() {}
+        open() {}
+        close() {}
+      }
+
+      const buildPoi = (keyword, index = 0) => ({
+        id: `mock-poi-${index}`,
+        name: index === 0 ? `S1 测试${keyword}` : `备选${keyword}`,
+        address: index === 0 ? '北京市东城区 S1 测试路 8 号' : '北京市东城区备选路 2 号',
+        pname: '北京市',
+        cityname: '北京市',
+        adname: '东城区',
+        type: '餐饮服务;咖啡厅',
+        location: { lng: 116.409 + index * 0.001, lat: 39.914 + index * 0.001 },
+        rating: '4.8',
+        biz_ext: { cost: '42' },
+        photos: []
+      });
+
+      class MockPlaceSearch {
+        search(keyword, callback) {
+          if (unresolvedLocations) {
+            callback('no_data', {});
+            return;
+          }
+          callback('complete', { info: 'OK', poiList: { pois: [buildPoi(keyword, 0)] } });
+        }
+        searchNearBy(keyword, center, radius, callback) {
+          callback('complete', { info: 'OK', poiList: { pois: [buildPoi(keyword, 0)] } });
+        }
+      }
+
+      class MockGeocoder {
+        getLocation(keyword, callback) {
+          if (unresolvedLocations) {
+            callback('no_data', {});
+            return;
+          }
+          callback('complete', {
+            info: 'OK',
+            geocodes: [
+              {
+                location: new MockLngLat(116.407, 39.913),
+                formattedAddress: `北京市东城区${keyword}`,
+                addressComponent: {
+                  province: '北京市',
+                  city: '北京市',
+                  district: '东城区'
+                }
+              }
+            ]
+          });
+        }
+        getAddress(lnglat, callback) {
+          callback('complete', {
+            info: 'OK',
+            regeocode: {
+              formattedAddress: '北京市东城区测试地址',
               addressComponent: {
                 province: '北京市',
                 city: '北京市',
                 district: '东城区'
               }
             }
-          ]
-        });
-      }
-      getAddress(lnglat, callback) {
-        callback('complete', {
-          info: 'OK',
-          regeocode: {
-            formattedAddress: '北京市东城区测试地址',
-            addressComponent: {
-              province: '北京市',
-              city: '北京市',
-              district: '东城区'
-            }
-          }
-        });
-      }
-    }
-
-    class MockRouteService {
-      search(origin, destination, optionsOrCallback, maybeCallback) {
-        const callback =
-          typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback;
-        const [fromLng, fromLat] = toPair(origin);
-        const [toLng, toLat] = toPair(destination);
-        callback('complete', {
-          info: 'OK',
-          routes: [
-            {
-              distance: 1200,
-              time: 900,
-              path: [
-                [fromLng, fromLat],
-                [toLng, toLat]
-              ],
-              steps: []
-            }
-          ]
-        });
-      }
-      clear() {}
-    }
-
-    const AMap = {
-      Map: MockMap,
-      ToolBar: class {},
-      InfoWindow: MockInfoWindow,
-      Pixel: class {
-        constructor(x, y) {
-          this.x = x;
-          this.y = y;
+          });
         }
-      },
-      Marker: MockMarker,
-      Polyline: MockPolyline,
-      LngLat: MockLngLat,
-      PlaceSearch: MockPlaceSearch,
-      Geocoder: MockGeocoder,
-      Driving: MockRouteService,
-      Walking: MockRouteService,
-      Riding: MockRouteService,
-      Transfer: MockRouteService,
-      DrivingPolicy: { LEAST_TIME: 0 },
-      TransferPolicy: { LEAST_TIME: 0 }
-    };
+      }
 
-    window.AMapLoader = {
-      load: () => Promise.resolve(AMap)
-    };
-  }, unresolvedLocations);
+      class MockRouteService {
+        search(origin, destination, optionsOrCallback, maybeCallback) {
+          const callback =
+            typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback;
+          const [fromLng, fromLat] = toPair(origin);
+          const [toLng, toLat] = toPair(destination);
+          callback('complete', {
+            info: 'OK',
+            routes: [
+              {
+                distance: 1200,
+                time: 900,
+                path: [
+                  [fromLng, fromLat],
+                  [toLng, toLat]
+                ],
+                steps: []
+              }
+            ]
+          });
+        }
+        clear() {}
+      }
+
+      const AMap = {
+        ...(buildingShadows
+          ? {
+              Buildings: class {
+                constructor(options) {
+                  Object.assign(this, options);
+                  this.native = true;
+                }
+                setStyle(style) {
+                  this.style = style;
+                }
+                hide() {
+                  this.hidden = true;
+                }
+                show() {
+                  this.hidden = false;
+                }
+                setOpacity(value) {
+                  this.opacity = value;
+                }
+              },
+              ImageLayer: class {
+                constructor(options) {
+                  Object.assign(this, options);
+                }
+                show() {
+                  this.hidden = false;
+                }
+                hide() {
+                  this.hidden = true;
+                }
+                setImageUrl(url) {
+                  this.url = url;
+                }
+                setBounds(bounds) {
+                  this.bounds = bounds;
+                }
+                setCanvas(canvas) {
+                  this.canvas = canvas;
+                }
+                reFresh() {}
+              },
+              Bounds: class {},
+              Screenshot: class {
+                toCanvas() {
+                  const canvas = document.createElement('canvas');
+                  canvas.width = canvas.height = 128;
+                  const c = canvas.getContext('2d');
+                  c.fillStyle = '#151515';
+                  c.fillRect(0, 0, 128, 128);
+                  return Promise.resolve(canvas);
+                }
+              }
+            }
+          : {}),
+        Map: MockMap,
+        ToolBar: class {},
+        InfoWindow: MockInfoWindow,
+        Pixel: class {
+          constructor(x, y) {
+            this.x = x;
+            this.y = y;
+          }
+        },
+        Marker: MockMarker,
+        Polyline: MockPolyline,
+        LngLat: MockLngLat,
+        PlaceSearch: MockPlaceSearch,
+        Geocoder: MockGeocoder,
+        Driving: MockRouteService,
+        Walking: MockRouteService,
+        Riding: MockRouteService,
+        Transfer: MockRouteService,
+        DrivingPolicy: { LEAST_TIME: 0 },
+        TransferPolicy: { LEAST_TIME: 0 }
+      };
+
+      window.AMapLoader = {
+        load: () => Promise.resolve(AMap)
+      };
+    },
+    { unresolvedLocations, buildingShadows }
+  );
 }
 
 async function installMockAmapPlaceText(page) {

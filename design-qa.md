@@ -1,84 +1,62 @@
-# S1-S6 Design QA
-
-## Comparison Target
-
-- Source visual truth:
-  - `output/design-preview/q8-option-1-ordered-auto-reveal.png`
-  - `output/design-preview/q11-option-3-paper-confirmation-sheet.png`
-  - `output/design-preview/q12-option-1-continuous-paper-steps.png`
-  - `output/design-preview/q13-option-2-split-candidate-compare.png`
-  - `output/design-preview/q14-option-1-live-regeneration-rail.png`
-  - `output/design-preview/q15-option-1-linear-validation-confirmation.png`
-  - `output/design-preview/q16-option-1-persistent-top-tabs.png`
-  - `output/design-preview/q17-option-2-unified-top-status-band.png`
-  - `output/design-preview/q18-option-2-layered-loose-leaf-review.png`
-  - `output/design-preview/q19-option-2-blocker-closure-desk.png`
-- Browser-rendered implementation:
-  - `output/design-preview/implementation-s1-tabs.png`
-  - `output/design-preview/implementation-s2-confirmation.png`
-  - `output/design-preview/implementation-s3-guide-compare.png`
-  - `work/release/review-browser-viewport.png`
-  - `work/release/review-closure-viewport.png`
-- Local implementation URL: `http://localhost:5173`
-- Viewport: `1488 x 1058` CSS pixels, desktop, default browser density.
-- Pixel normalization: source visuals are `1487/1488 x 1058`; implementation captures are `1488 x 1058`. The one-pixel source-width difference was treated as non-material.
-- States: three-trip capacity navigation; Day 2 candidate insertion confirmation; guide preview with one matched and one unmatched item.
-
-## Findings
-
-- No actionable P0, P1, or P2 mismatch remains.
-- [P3] Live map geography and provider labels differ from the illustrative generated maps. This is expected provider content and does not change the confirmed interaction hierarchy.
-- [P3] The implementation keeps editable notes visible in the guide draft, making the left column slightly denser than the concept. This preserves an existing editing capability and remains within the selected paper-workbench direction.
-- [P3] The mobile implementation is denser than the generated S5 concepts because it deliberately retains the current homepage's compact card system; the selected persistent tabs, top status band and focus/selection hierarchy are preserved.
-- [P3] The JSON preview omits the concepts' decorative route illustrations because no matching product asset exists; validated route data is shown directly instead of introducing generated or placeholder imagery.
-
-## Required Fidelity Surfaces
-
-- Fonts and typography: existing homepage font stack, weight hierarchy, compact labels, and truncation are retained. No new display font was introduced.
-- Spacing and layout rhythm: trip tabs remain ordered and compact; the candidate confirmation is now a small map-area paper sheet; guide review uses a stable two-column grid with a visible sticky action footer.
-- Colors and visual tokens: the existing warm paper, muted green, terracotta accent, borders, radii, and shadows are reused.
-- Image quality and asset fidelity: no source image asset was replaced. The live AMap surface remains the product map rather than a raster or generated substitute.
-- Copy and content: insertion position, source summary, four stages, unmatched state, explicit keep-unmatched decision, return-to-input, and final import boundary are visible in the implementation.
-
-## Full-view Comparison Evidence
-
-- S1: source and implementation both show creation-order loose-leaf tabs, active-tab visibility, hidden create button at three trips, and persistent `AI 导入`.
-- S2: source and implementation both show a temporary map candidate, dashed anchor relationship, compact paper confirmation, title/time review, insertion position, cancel, and final add action.
-- S3: source and implementation both show continuous four-step progress, source summary, day-grouped draft, right-side unmatched-place repair, explicit unresolved retention, return-to-input, and final import action.
-- S4 share: source and implementation both show a 35/65 map-area workbench, three live options, retained long-image preview, generation status, copy, and download actions.
-- S4 JSON: source and implementation both show three linear validations, file metadata, imported workspace totals, route/place summaries, explicit recovery-point replacement, and cancellation before mutation.
-- S5: source and implementation both show persistent full-width itinerary/map tabs and one visible status band directly below them; the implementation retains the current homepage card language.
-- S6 binder: source and implementation both show a 2D-only warm-paper evidence book, exact candidate identity, seven independent evidence layers, separate AMap/DeepSeek rows, explicit statuses and fail-closed HOLD.
-- S6 closure: source and implementation both prioritize unresolved items, expose reason, owner, required action, rollback point and closure condition, keep one item expanded, summarize rollback state, and disable release.
-
-## Focused Region Comparison Evidence
-
-- Navigation strip: verified active semantic tab and `AI 导入` at the three-trip capacity boundary.
-- Candidate sheet: verified candidate marker, dashed relation, address, exact insertion text, title, time, and cancel-without-write behavior.
-- Guide repair panel: verified preserved unmatched note, disabled final import before a decision, and enabled final import after `保留未匹配并继续`.
-
-## Comparison History
-
-1. Initial S2 comparison found a P2 mismatch: the full search dialog remained visible after choosing a candidate, so the confirmation did not read as a small map paper sheet. Fixed by switching to a compact confirmation-only state, hiding search results and nonessential icon/note fields, and positioning the sheet over the map. Revised evidence: `implementation-s2-confirmation.png`.
-2. Initial S3 comparison found a P2 mismatch: the review action footer was below the scroll fold. Fixed by widening the preview to the selected desktop proportion and making the decision/action footer sticky. Revised evidence: `implementation-s3-guide-compare.png`.
-
-## Primary Interactions Tested
-
-- Created trips to the three-trip cap and confirmed `AI 导入` remains available.
-- Switched Day 2 -> another trip -> original trip and confirmed silent Day 2 restoration.
-- Selected a place then a route and confirmed one mutually exclusive primary target.
-- Selected a place candidate and confirmed temporary marker/sheet; cancel left the itinerary unchanged and removed the preview.
-- Ran a deterministic local guide-extraction response, confirmed continuous preview, source-text restoration, note preservation, and the explicit unmatched decision gate.
-- Checked both browser tabs for console errors; none were recorded.
-- Verified 1487x1058 share and JSON workbenches with zero horizontal overflow and the original trip still present before import confirmation.
-- Verified 390x844 itinerary/map round-trip preserved Day 2, the selected place, and list scroll position `296`; ArrowRight switched and focused the map tab.
-- Verified `1280x800`, `1440x900`, `1920x1080`, and `390x844` with zero global horizontal overflow and exactly one polite live region.
-- Verified the generated S6 review at `1487x1058`; release-closure navigation opened `#closure`, exactly one of eight blocker rows was expanded, the release button stayed disabled, and browser logs contained no warnings or errors.
-- Verified the S6 review at `390x844` with no horizontal overflow (`scrollWidth 375 <= innerWidth 390`).
-
-## Residual Test Gaps
-
-- The fixed-port Playwright runner was updated for the new import confirmation and mobile context assertions but was not executed in this pass; equivalent core paths were exercised in the in-app browser.
-- Node 22.22.1 CI, clean-candidate reruns, named human review, rollback verification, and release authorization remain unresolved. Release remains `HOLD`.
+# 时间评估四步侧栏设计验收
 
 final result: passed
+
+本轮实现用户已选定的真实 Web 侧栏方案，覆盖设置当天、安排停留、确认交通和查看评估。运行地址为 http://localhost:8080/。
+
+## 设计与浏览器证据
+
+- 视觉源：`output/assessment-series-20261109/web-context/` 的01—10图，重点对照02停留、06结果、08确认和10手机。桌面源1672×941，按1280×720 CSS视口理解，约1.306倍像素；手机源852×1846，按390×844理解，约2.185倍像素。
+- 实现：`output/assessment-implementation-20261109/final-1280-step1.png` 至 `final-1280-step4.png`、`final-390-step2.png`、`final-320-exit.png`。截图使用1倍设备像素，比较时按相同CSS视口理解，不把生成图像素密度差异列为缺陷。
+- 完整页面：`live-preview.png` 为IAB真实页面与地图，1280×720、侧栏448px、地图832px；`live-preview-check.json`记录无横溢出、单项展开、无控制台警告/错误。该预览未填写或保存用户业务值。
+- 对照方式：同一次视觉检查中同时打开参考与实现，比较全页区域分配，并重点核看左侧停留卡、字段、步骤、底部动作与手机版。真实地图取现有视野，不复刻概念图地图位置。
+- 受控页面按设计示例填写0/45/60/180—210/60/0分钟与12:45预约，验证19:00—19:30结果；地图SDK使用既有夹具，因此这些截图的右侧空底是测试环境差异，真实地图另外用IAB核验。首版截图夹具遗漏estimate.paths导致输入被导入校验拒绝，修正夹具并断言45分钟实际读回后重新截图。
+
+## 发现与修正
+
+1. P2，旧样式级联使活动标题退回12px，折叠卡残留内边距。提高评估区域选择器优先级，标题恢复14px，收起状态取消内容底部padding；最终截图重新核看，底部操作始终可见。
+2. P2，旧全部展开结构与新步骤导航不兼容。拆成独立面板和内部滚动，桌面仅一项活动展开，手机显示当前一站与选择入口；无活动跳过停留，连接数始终N+1。
+3. P2，重绘后旧details的排队toggle事件可能改变当前活动。采用原生互斥details并忽略已脱离DOM的旧事件；最终32项专项和6项位置/保存复核通过。
+4. 返回确认改在当前面板内第一张可见内容卡附近出现，220ms动画与原保存失败恢复保留；320/390与桌面检查均通过。
+
+## 五项视觉检查
+
+| 项目       | 结果                                                                                                                        |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 字体与层级 | 复用Noto Sans SC及系统无衬线字体，正文/输入13—16px、标题沿用现有21px，数字等宽；保留产品原标题尺寸以免顶部跳变。            |
+| 间距与布局 | 使用原clamp(340px,35vw,520px)，1280/1440侧栏448/504px；独立滚动、单列、侧栏底部固定操作；320/390无横溢出。                  |
+| 颜色与令牌 | 复用#f5f5f3/#f8f8f6/#fcfcfb及#c95f4a，输入双环焦点、无卡片描边，不引入暗色或流式功能。                                      |
+| 图像与资产 | 使用现有真实地图和控件，不把地图截图作为功能界面，不生成或安装新图片/字体/图标依赖。                                        |
+| 文案与内容 | 无大段指导、AI说明或重复简介；保留字段、步骤、值、真实失败和保存确认。活动数量和同点段汇总由实际数据决定，未知耗时不记作0。 |
+
+## 验证与边界
+
+- `npm run check`通过；238单元通过。
+- 完整现行浏览器回归61通过、15条件跳过；最终评估专项32通过，最后收紧折叠间距后6项定位/保存复核通过。
+- 320/390/1280/1440共20状态截图，核验单面板、底部动作可见、无横溢出或页面/控制台错误。
+- 主流程覆盖草稿跨步、单值与区间、预约独立确认、空行程、同点0耗时汇总、部分失败、取消迟到响应、保存失败/重试/导出、局部撤销和分享。
+- 浏览器插件未提供，自动化使用既有Playwright；最终通过CUA的IAB另开页面核验地图与实际侧栏。仅检测到一块主显示器，未移动其他窗口。
+- 本轮为Web落地，无Android改动、Git提交/推送或付费模型调用；受控路线测试不作为供应商LIVE计算验收。
+
+无待修复P0/P1/P2项。P3：原生表单折叠指示和系统字体细节随浏览器/系统略有差异，保留现有控件语义。
+
+## 2026-11-10 — 原生建筑投影与三级边界阴影
+
+- 采用已确认原生小样：主图Buildings(heightFactor1)，固定辅助视角生成轮廓并校正至地理CanvasLayer；开关仅在右上设置，无小样工具条或说明面板。原生轮廓按街区更新，保留高低差异；不再使用OSM/估高运行链路。
+- 精确应用用户给定暖灰shadow-card/rail/float；保留全局--shadow、双环焦点、圆角、字号和留白。卡片悬停仅增强影子不位移，桌面侧栏向右扩散，手机侧栏取消，缩放控件整体一层影子。
+- 1440/1280同CBD相机实拍，390/320同一行程首屏实拍均无横溢出；卡片外侧浅影未见硬裁切，地图/设置控件不重叠。手机滚动900px、地图切换、390设置边界、键盘双环及悬停几何一致通过。
+- 证据：output/native-shadow-integration-20261110/{1440,1280,390,320,settings-focus,projection-off,rotated-zoomed,mobile-map}.png 与 verification.json。Windows缩放下初次截图裁切，改用CDP captureBeyondViewport完整实拍；没有修改图像或页面布局来处理截图。
+- 固定透视近似及辅助截图边缘截断沿用已选小样边界；未改行程数据或推送GitHub。
+
+## 2026-11-10 — 卡死反馈后的性能修复
+
+- 先前静态截图和功能回归不足以证明性能。用户反馈后确认：CanvasLayer生成结束后仍持续刷新；4倍CPU节流的一秒采样仅5帧，隐藏后133帧。只减少截图和销毁辅助图的中间版本仍未解决，不能作为最终修复。
+- 最终改为直读建筑WebGL画布、1024²轮廓/影纹理、每16行让出主线程、异步PNG编码及静态ImageLayer；辅助地图生成完成/关闭/拖动开始即销毁。主地图取消为截图添加的preserveDrawingBuffer，页面三级软阴影不改。
+- 同CPU节流下静态阴影开启119帧/1001.5ms、关闭107帧/1001.4ms；新街区生成期间实点设置打开/关闭成功，最大实际点击处理延迟13.1ms。慢速生成约7.94秒，SDK仍有短暂长任务（最大358ms），不能据此声称全程无掉帧。
+- 248单元、7浏览器通过/1设备跳过；资源释放/拖动取消/分批可中断及禁用Live CanvasLayer已列入回归。output/shadow-freeze-fix-20261110/performance.json保存原始摘要，最终截图另存；此前截图只保留视觉证据角色。
+
+## 2026-11-10 — 视野外阴影缓存
+
+- 使用约470米的固定区块，视野优先＋外围一圈预计算，两圈内已生成块保留；每块256²静态ImageLayer，最多128层，远处保留压缩结果；会话与IndexedDB各最多256块。页面布局/字号/留白未变，不新增说明面板。
+- 真实缓存内平移3.73秒526采样帧无缺块/无重新计算；旋转68°、zoom17.5可见9/9与目标25/25就绪，原生楼体和阴影贴地。刷新48块复用370ms挂载，源地图结束0。桌面/手机设置专项与缓存预算9通过/1设备跳过，252单元通过。
+- 正常CPU新街区可见4.36秒/外围6.53秒；CPU4背景补16块14.4秒，视野保持但仍有352ms长任务。56层纹理基数14MiB、64块PNG2.49MiB；稳定开关交替短样本无明确持续开销差异。记录见output/shadow-tiles-20261110/性能测试.md；rAF采样不等同屏幕FPS，未缓存远跳仍需生成。

@@ -57,6 +57,23 @@ function safeRemove(key) {
 const WORKSPACE_KEY = 'workspace';
 const RECOVERY_PREFIX = 'workspace-recovery:';
 
+export function loadMapStylePreference() {
+  const style = safeGet('map-style');
+  return ['normal', 'whitesmoke', 'custom'].includes(style) ? style : 'custom';
+}
+
+export function saveMapStylePreference(style) {
+  return safeSet('map-style', style);
+}
+
+export function loadBuildingShadowsPreference() {
+  return safeGet('building-shadows') !== 'false';
+}
+
+export function saveBuildingShadowsPreference(enabled) {
+  return safeSet('building-shadows', String(enabled));
+}
+
 export const SCHEMA_VERSION = 6;
 export const EXPORT_FORMAT = 'travel-with-me.workspace';
 export const EXPORT_FORMAT_VERSION = 1;

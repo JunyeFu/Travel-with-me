@@ -47,6 +47,16 @@ function cleanupTmp() {
 }
 
 describe('server integration', () => {
+  it('serves native canvas capture without the DOM screenshot plugin or external buildings', async () => {
+    const app = await getApp({ RAG_ENABLED: 'false' });
+    expect((await app.request('/js/api/map-screenshot.js')).status).toBe(200);
+    expect((await app.request('/assets/vendor/amap-screenshot-0.0.3.js')).status).toBe(404);
+    expect((await app.request('/assets/vendor/other.js')).status).toBe(404);
+    expect((await app.request('/assets/vendor/three-r142.min.js')).status).toBe(404);
+    expect((await app.request('/_buildings?bbox=116.455,39.905,116.475,39.925')).status).toBe(404);
+    expect((await app.request('/assets/map/buildings-cbd.json')).status).toBe(404);
+    expect((await app.request('/js/api/building-footprints.js')).status).toBe(404);
+  });
   it('requires revalidation of unversioned browser modules and styles', async () => {
     const app = await getApp({ RAG_ENABLED: 'false' });
     for (const path of ['/', '/js/render/guide-preview-modal.js', '/css/layout.css']) {
