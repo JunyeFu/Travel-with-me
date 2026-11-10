@@ -1,7 +1,11 @@
 import { copyFile, mkdir } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assertExplicit2DRuntimeManifest, build2DRuntimeManifest } from './active-2d-runtime.mjs';
+import {
+  assertExplicit2DRuntimeManifest,
+  build2DRuntimeManifest,
+  ACTIVE_MAP_ASSET_PATHS
+} from './active-2d-runtime.mjs';
 
 const sourceRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const targetArgument = process.argv[2];
@@ -32,6 +36,7 @@ const runtimePaths = new Set([
   'server/rag/store.js',
   'server/rag/tokenizer.js',
   'scripts/active-2d-runtime.mjs',
+  ...ACTIVE_MAP_ASSET_PATHS,
   ...runtimeManifest.htmlStylesheets,
   ...runtimeManifest.activeJavaScriptPaths
 ]);

@@ -12,7 +12,7 @@ import { getIconIdForEvent, renderIconSVG } from './icons.js';
 import { getTimeSlotLabel, getTimeSlotHour, normalizeTimeSlot } from '../time-slots.js';
 import { getRouteDaylightColor } from '../route-guidance.js';
 import { getRouteDisplayLabel, normalizeRouteToNext } from '../route-config.js';
-import { formatPlanRange, evaluateDayPlan, describeGuideTime } from '../day-plan.js';
+import { formatPlanRange, evaluateDayPlan, describeGuideTime, reconcilePlan } from '../day-plan.js';
 import { mountDayPlan, refreshDayPlan } from './day-plan-modal.js';
 
 // ─── 静态部分（标题副标题） ─────────────────────────────
@@ -117,6 +117,7 @@ export function renderItinerary(handlers) {
   const state = getAppState();
   const trip = getTrip();
   container.innerHTML = '';
+  container.classList.toggle('is-assessing', Boolean(handlers.assessmentDayId));
   state.routeCards.clear();
 
   if (!hasActiveTrip()) {
@@ -156,7 +157,10 @@ export function renderItinerary(handlers) {
     return;
   }
 
-  trip.days.forEach((day, dayIndex) => {
+  trip.days.forEach((savedDay, dayIndex) => {
+    const assessing = handlers.assessmentDayId === savedDay.id;
+    const day =
+      assessing && !savedDay.plan ? { ...savedDay, plan: reconcilePlan(savedDay) } : savedDay;
     // V5：标签变成 "Day N · 标题"，title 留空时显示"新的一天"
     const dayLabel = day.title?.trim() || '新的一天';
     const dayGroup = document.createElement('section');
@@ -170,18 +174,10 @@ export function renderItinerary(handlers) {
         </div>
         <button type="button" class="day-add-btn">+ 添加地点</button>
       </div>
-      ${day.plan ? '<form class="plan-form"><div class="plan-settings-slot"></div><div class="plan-results-slot"></div>' : ''}
+      ${assessing ? '<form class="plan-form"><div class="plan-settings-slot"></div><div class="plan-results-slot"></div>' : ''}
       <div class="event-container"></div>
-      ${day.plan ? '<div class="plan-actions-slot"></div></form>' : ''}
+      ${assessing ? '<div class="plan-actions-slot"></div></form>' : ''}
     `;
-
-    const planButton = document.createElement('button');
-    planButton.type = 'button';
-    planButton.className = 'day-plan-btn';
-    planButton.textContent = '时间评估';
-    planButton.hidden = Boolean(day.plan);
-    planButton.addEventListener('click', () => handlers.onAssessDay?.(day.id));
-    dayGroup.querySelector('.day-title').appendChild(planButton);
 
     dayGroup.querySelector('.day-edit-btn').addEventListener('click', () => {
       handlers.onEditDay?.(day.id);
@@ -190,6 +186,13 @@ export function renderItinerary(handlers) {
     dayGroup.querySelector('.day-add-btn').addEventListener('click', () => {
       handlers.onAddLocation?.(day.id);
     });
+
+    if (assessing) {
+      dayGroup.classList.add('day-assessment');
+      container.appendChild(dayGroup);
+      mountDayPlan(dayGroup, day, trip.locations, handlers.planHandlers(day.id), trip.id);
+      return;
+    }
 
     const eventsContainer = dayGroup.querySelector('.event-container');
     bindContainerDropEvents(eventsContainer, day, handlers);
@@ -224,7 +227,7 @@ export function renderItinerary(handlers) {
     });
 
     container.appendChild(dayGroup);
-    if (day.plan)
+    if (assessing)
       mountDayPlan(dayGroup, day, trip.locations, handlers.planHandlers(day.id), trip.id);
   });
 

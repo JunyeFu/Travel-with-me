@@ -23,6 +23,9 @@
   --route-line: #dcddda;
   --workspace-rail-width: clamp(340px, 35vw, 520px);
   --shadow: none;
+  --shadow-card: 0 1px 2px rgb(98 94 87 / 2%), 0 6px 18px rgb(98 94 87 / 3%);
+  --shadow-rail: 8px 0 22px -8px rgb(98 94 87 / 6%);
+  --shadow-float: 0 2px 5px rgb(98 94 87 / 3%), 0 12px 28px rgb(98 94 87 / 4%);
   --focus-shadow: 0 0 0 2px rgb(36 36 35 / 0.16), 0 0 0 5px rgb(36 36 35 / 0.08);
   --motion-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
   /* Unit mass: drag stiffness/damping 1200/80; check 380/18. */

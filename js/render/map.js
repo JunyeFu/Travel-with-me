@@ -9,6 +9,9 @@ import { AppConfig } from '../config.js';
 import { getAppState, getTrip, getLocation, getMarker, setMap, setInfoWindow } from '../state.js';
 import { ROUTE_GUIDANCE } from '../route-guidance.js';
 import { escapeHTML, unique } from '../utils.js';
+import { modalSingleton, createModalShell, setupModalCloseEvents } from './modal-base.js';
+import { attachBuildingScene } from './building-scene.js';
+import { BUILDING_MIN_ZOOM } from '../radial-scene.js';
 
 const log = createLogger('map');
 let markerSelectHandler = null;
@@ -20,7 +23,7 @@ export function setMarkerSelectHandler(handler) {
 
 // ─── 初始化 ─────────────────────────────────────────────
 
-export function initMap(AMap) {
+export function initMap(AMap, styleId = AppConfig.amapMapStyleId) {
   const mapElement = document.getElementById('map');
   if (mapElement) {
     mapElement.dataset.mapProvider = AMap?.__fallback ? 'local-fallback' : 'amap';
@@ -31,17 +34,22 @@ export function initMap(AMap) {
     center: AppConfig.defaultCenter,
     resizeEnable: true,
     viewMode: '3D',
+    showBuildingBlock: false,
     pitch: 0,
-    mapStyle: `amap://styles/${AppConfig.amapMapStyleId}`
+    skyColor: '#f5f5f3',
+    mapStyle: `amap://styles/${styleId}`
   });
+  const updateBuildingPitch = () => {
+    if (typeof map.setPitch !== 'function') return;
+    const zoom = Number(map.getZoom?.() || AppConfig.defaultZoom);
+    const pitch = zoom >= BUILDING_MIN_ZOOM ? 48 : 0;
+    if (map.getPitch?.() !== pitch) map.setPitch(pitch, true);
+  };
   if (typeof map.on === 'function' && typeof map.setPitch === 'function') {
-    const updateBuildingPitch = () => {
-      const zoom = Number(map.getZoom?.() || AppConfig.defaultZoom);
-      map.setPitch(zoom >= 17 ? 45 : 0);
-    };
     map.on('zoomchange', updateBuildingPitch);
     updateBuildingPitch();
   }
+  const buildingScene = attachBuildingScene(map, AMap);
   map.addControl(new AMap.ToolBar({ position: 'RT' }));
 
   // autoMove: false 禁掉 AMap 的"自动把 InfoWindow 拉进可视区"。
@@ -53,8 +61,57 @@ export function initMap(AMap) {
   setMap(map);
   setInfoWindow(infoWindow);
 
-  return { map, infoWindow };
+  return { map, infoWindow, buildingScene };
 }
+
+export function updateMapShadowSettings(state, root = document) {
+  const input = root.querySelector('#building-shadows-toggle');
+  if (!input) return;
+  input.checked = state.enabled;
+  input.disabled = !state.available;
+  const message = root.querySelector('#building-shadows-message');
+  message.textContent = state.message;
+  message.hidden = !state.message;
+}
+
+export const openMapSettings = modalSingleton(
+  ({ style, available, onChange, shadows, onShadowsChange }) => {
+    const { root, body } = createModalShell({ className: 'settings-modal', title: '设置' });
+    body.innerHTML = `<label class="settings-field">地图样式
+    <select id="map-style-select" ${available ? '' : 'disabled'}>
+      ${[
+        ['normal', '标准'],
+        ['whitesmoke', '浅灰'],
+        ['custom', '自定义']
+      ]
+        .map(
+          ([value, label]) =>
+            `<option value="${value}" ${value === style ? 'selected' : ''}>${label}</option>`
+        )
+        .join('')}
+    </select></label><p class="settings-message" role="status" ${available ? 'hidden' : ''}>${available ? '' : '当前地图暂不支持样式切换。'}</p>
+    <label class="settings-toggle" for="building-shadows-toggle">建筑投影<input type="checkbox" role="switch" id="building-shadows-toggle"></label>
+    <p class="settings-message" id="building-shadows-message" role="status" hidden></p>`;
+    updateMapShadowSettings(shadows, root);
+    setupModalCloseEvents(root, openMapSettings.close);
+    root.querySelector('select').addEventListener('change', event => {
+      const message = onChange(event.target.value);
+      const status = root.querySelector('.settings-message');
+      status.textContent = message;
+      status.hidden = !message;
+    });
+    root.querySelector('#building-shadows-toggle').addEventListener('change', event => {
+      const message = onShadowsChange(event.target.checked);
+      if (message) {
+        const status = root.querySelector('#building-shadows-message');
+        status.textContent = message;
+        status.hidden = false;
+      }
+    });
+    document.body.appendChild(root);
+    requestAnimationFrame(() => root.querySelector('select:not([disabled])')?.focus());
+  }
+);
 
 function fixAMapArrowShader(gl) {
   // 高德 2.0 原生箭头 GLSL 的 clamp 参数颠倒，在 SwiftShader 上采样为空。

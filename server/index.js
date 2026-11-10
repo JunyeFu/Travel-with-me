@@ -22,6 +22,7 @@ import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import {
   assertExplicit2DRuntimeManifest,
+  ACTIVE_MAP_ASSET_PATHS,
   build2DRuntimeManifest,
   projectPathFromRequestURL
 } from '../scripts/active-2d-runtime.mjs';
@@ -605,6 +606,9 @@ const revalidateStaticFile = (c, next) => {
 };
 app.get('/', revalidateStaticFile, serveStatic({ path: './index.html' }));
 app.get('/index.html', revalidateStaticFile, serveStatic({ path: './index.html' }));
+for (const assetPath of ACTIVE_MAP_ASSET_PATHS) {
+  app.get(`/${assetPath}`, revalidateStaticFile, serveStatic({ path: `./${assetPath}` }));
+}
 const serveActive2DStylesheet = serveStatic({ root: './' });
 app.use('/css/*', (c, next) => {
   c.header('cache-control', 'no-cache');

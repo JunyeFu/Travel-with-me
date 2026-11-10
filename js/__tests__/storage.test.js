@@ -23,6 +23,15 @@ afterEach(() => {
 });
 
 describe('workspace storage reliability', () => {
+  it('remembers building projection independently of itinerary data', () => {
+    store.set(PREFIX + 'workspace', 'unchanged');
+    expect(storage.loadBuildingShadowsPreference()).toBe(true);
+    expect(storage.saveBuildingShadowsPreference(false)).toBe(true);
+    expect(storage.loadBuildingShadowsPreference()).toBe(false);
+    expect(store.get(PREFIX + 'workspace')).toBe('unchanged');
+    storage.saveBuildingShadowsPreference(true);
+    expect(storage.loadBuildingShadowsPreference()).toBe(true);
+  });
   it('round trips incomplete visits and failed refresh history but omits pending queries', async () => {
     const workspace = {
       activeTripId: 't',

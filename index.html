@@ -18,6 +18,14 @@
     <a href="#map" class="skip-link">跳转到地图内容</a>
     <div class="workspace-shell">
       <div class="workspace-tabs" id="workspace-tabs"></div>
+      <button
+        type="button"
+        class="day-plan-btn app-settings-btn"
+        id="settings-btn"
+        aria-haspopup="dialog"
+      >
+        设置
+      </button>
       <div class="mobile-view-switch" role="tablist" aria-label="移动端视图切换">
         <button
           id="mobile-list-tab"
@@ -62,6 +70,15 @@
               </div>
               <div class="header-actions">
                 <button type="button" class="share-trip-btn" id="share-trip-btn">分享长图</button>
+                <button
+                  type="button"
+                  class="day-plan-btn"
+                  id="assess-trip-btn"
+                  aria-controls="itinerary-container"
+                  aria-expanded="false"
+                >
+                  时间评估
+                </button>
               </div>
             </div>
             <p id="trip-subtitle"></p>

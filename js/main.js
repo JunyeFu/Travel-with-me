@@ -8,8 +8,12 @@
 //   3) planRoutes：编排"规划路线 → 画线 → 更新卡片"
 
 import './error-boundary.js';
+import { AppConfig } from './config.js';
 import { loadAMap } from './api/amap-loader.js?v=20260622-map-base-v2';
 import { createFallbackAMap } from './api/fallback-amap.js?v=20260622-map-base-v2';
+import { captureMapCanvas } from './api/map-screenshot.js';
+import { readShadowTiles, writeShadowTiles } from './api/shadow-tile-cache.js';
+import { attachBuildingShadows } from './render/building-shadows.js';
 import {
   createGeocodeServices,
   resolveLocation,
@@ -61,6 +65,8 @@ import {
 } from './state.js';
 import {
   initMap,
+  openMapSettings,
+  updateMapShadowSettings,
   createAllMarkers,
   createOrUpdateMarker,
   removeMarker,
@@ -106,10 +112,14 @@ import {
 } from './route-planner.js?v=20260622-map-base-v2';
 import { refreshPlanSummary } from './render/sidebar.js?v=20260901-s5b';
 import { reconcilePlan } from './day-plan.js';
-import { cancelDayPlanSessions } from './render/day-plan-modal.js';
+import { cancelDayPlanSessions, requestDayPlanExit } from './render/day-plan-modal.js';
 import { readSharedTripFromURL } from './share.js';
 import {
   getLastWorkspaceLoadInfo,
+  loadMapStylePreference,
+  saveMapStylePreference,
+  loadBuildingShadowsPreference,
+  saveBuildingShadowsPreference,
   importWorkspace,
   loadWorkspace,
   parseWorkspaceImport,
@@ -123,6 +133,12 @@ import { buildGuideDraft } from './guide-import-flow.js';
 import { MAX_GUIDE_DAYS } from './guide-import-cleanup.js';
 
 const log = createLogger('main');
+let buildingShadows = null;
+let buildingScene = null;
+// 性能验收读取数值状态，不暴露行程或地图凭据。
+export const getBuildingShadowState = () => buildingShadows?.getState();
+export const getBuildingSceneState = () => buildingScene?.getState();
+export const setBuildingSceneRadii = (near, models) => buildingScene?.setRadii(near, models);
 
 // ─── boot ──────────────────────────────────────────────
 
@@ -135,6 +151,7 @@ let persistenceUnavailable = false;
 let protectedWorkspaceNotice = '';
 let workspaceSavePromise = Promise.resolve({ ok: true });
 let persistenceSuspended = false;
+let assessmentDayId = null;
 const locationResolutionRuns = new Map();
 
 if (document.readyState === 'loading') {
@@ -177,6 +194,40 @@ async function boot() {
     setStatus('本地数据异常，已保存恢复快照并启动默认行程。');
   }
   bindShareButton();
+  document.getElementById('settings-btn').addEventListener('click', () => {
+    const map = getAppState().map;
+    openMapSettings({
+      style: loadMapStylePreference(),
+      available: typeof map?.setMapStyle === 'function',
+      shadows: buildingShadows?.getState() || {
+        available: false,
+        enabled: false,
+        message: '当前地图暂不支持建筑投影。'
+      },
+      onShadowsChange: enabled => {
+        buildingShadows.setEnabled(enabled);
+        return saveBuildingShadowsPreference(enabled) ? '' : '投影已切换，本地保存失败。';
+      },
+      onChange: style => {
+        const styleId = style === 'custom' ? AppConfig.amapMapStyleId : style;
+        map.setMapStyle(`amap://styles/${styleId}`);
+        return saveMapStylePreference(style) ? '' : '样式已切换，本地保存失败。';
+      }
+    });
+  });
+  document.getElementById('assess-trip-btn').addEventListener('click', () => {
+    if (assessmentDayId) {
+      requestDayPlanExit(assessmentDayId, closeDayPlanFlow);
+      return;
+    }
+    const active = getDay(getAppState().activeDayId);
+    const listTop = document.getElementById('itinerary-container').getBoundingClientRect().top;
+    const visible = [...document.querySelectorAll('.day-group:not(.day-group-unscheduled)')].find(
+      group => group.getBoundingClientRect().bottom > listTop
+    );
+    const day = active || getDay(visible?.dataset.dayId) || getTrip().days[0];
+    if (day) openDayPlanFlow(day.id);
+  });
 
   // 订阅 trip 变更：编辑模式下任何 mutator 都会触发，UI 自动重渲
   on('trip:changed', handleTripChanged);
@@ -192,7 +243,17 @@ async function boot() {
     lastMapError = null;
     setAMap(AMap);
 
-    initMap(AMap);
+    const style = loadMapStylePreference();
+    const initialized = initMap(AMap, style === 'custom' ? AppConfig.amapMapStyleId : style);
+    const { map } = initialized;
+    buildingScene = initialized.buildingScene;
+    buildingShadows = attachBuildingShadows(map, AMap, {
+      enabled: loadBuildingShadowsPreference(),
+      captureMap: captureMapCanvas,
+      tileCache: { read: readShadowTiles, write: writeShadowTiles },
+      modelScene: buildingScene,
+      onStateChange: updateMapShadowSettings
+    });
     createAllMarkers();
     selectDay(getAppState().activeDayId, { fitView: true, planRoutes: false });
     syncEmptyWorkspaceUI();
@@ -277,6 +338,7 @@ function renderAll() {
 
 function getItineraryHandlers() {
   return {
+    assessmentDayId,
     onEventClick: (dayId, event) => {
       selectPlaceTarget(dayId, event, false);
       clearSegmentHighlight();
@@ -289,7 +351,6 @@ function getItineraryHandlers() {
       highlightSegment(segment.id);
     },
     onEditRoute: openRouteEditorFlow,
-    onAssessDay: openDayPlanFlow,
     planHandlers: getDayPlanHandlers,
     onEditDay: openEditDayFlow,
     onEditEvent: openEditEventFlow,
@@ -309,18 +370,31 @@ function getItineraryHandlers() {
 function openDayPlanFlow(dayId) {
   const day = getDay(dayId);
   if (!day) return;
-  if (!day.plan) updateDayPlan(dayId, reconcilePlan(day));
-  selectDay(dayId, { planRoutes: true });
+  assessmentDayId = dayId;
+  renderItinerary(getItineraryHandlers());
+  selectDay(dayId, { planRoutes: Boolean(day.plan) });
+  syncEmptyWorkspaceUI();
   const settings = document.querySelector(
     `.day-group[data-day-id="${CSS.escape(dayId)}"] .plan-settings`
   );
-  settings.open = true;
-  settings.querySelector('[name=startLocation]').focus();
+  settings.querySelector('[name=startLocation]').focus({ preventScroll: true });
+}
+
+function closeDayPlanFlow() {
+  const dayId = assessmentDayId;
+  assessmentDayId = null;
+  renderItinerary(getItineraryHandlers());
+  selectDay(dayId, { planRoutes: true });
+  syncEmptyWorkspaceUI();
+  document.getElementById('assess-trip-btn').focus({ preventScroll: true });
 }
 
 function getDayPlanHandlers(dayId) {
   return {
-    getDay: () => getDay(dayId),
+    getDay: () => {
+      const day = getDay(dayId);
+      return day.plan ? day : { ...day, plan: reconcilePlan(day) };
+    },
     onSave: async next => {
       updateDayPlan(dayId, next.plan, next.events);
       return await workspaceSavePromise;
@@ -1029,9 +1103,12 @@ function handleWorkspaceChanged() {
 
 function handleTripChanged(payload) {
   if (!payload) return;
-  if (payload.kind === 'day:removed') cancelDayPlanSessions();
+  if (payload.kind === 'day:removed') {
+    cancelDayPlanSessions();
+    if (!getDay(assessmentDayId)) assessmentDayId = null;
+  }
   const preservedScrollTop =
-    payload.kind === 'location:updated'
+    payload.kind === 'location:updated' || (assessmentDayId && payload.kind === 'day:plan-updated')
       ? document.getElementById('itinerary-container')?.scrollTop
       : null;
   if (payload.phase !== 'pending') workspaceSavePromise = persistWorkspace();
@@ -1085,6 +1162,7 @@ function handleTripChanged(payload) {
 }
 
 function handleTripReplaced() {
+  assessmentDayId = null;
   cancelDayPlanSessions();
   closeWorkspaceMenu();
   clearSelectedTarget();
@@ -1120,6 +1198,13 @@ function getNextActiveDayId(payload) {
 // ─── selectDay：切换日期 ────────────────────────────────
 
 function selectDay(dayId, { fitView = false, planRoutes = false, preserveSelection = false } = {}) {
+  if (assessmentDayId && dayId !== assessmentDayId) {
+    requestDayPlanExit(assessmentDayId, () => {
+      closeDayPlanFlow();
+      selectDay(dayId, { fitView, planRoutes, preserveSelection });
+    });
+    return;
+  }
   if (!preserveSelection) {
     clearSelectedTarget();
     updateSelectedTargetUI(null);
@@ -1276,6 +1361,11 @@ function syncEmptyWorkspaceUI() {
     shareBtn.disabled = empty;
     shareBtn.hidden = empty;
   }
+  const assessBtn = document.getElementById('assess-trip-btn');
+  assessBtn.hidden = empty;
+  assessBtn.disabled = empty || !getTrip().days.length;
+  assessBtn.textContent = assessmentDayId ? '返回预览' : '时间评估';
+  assessBtn.setAttribute('aria-expanded', String(Boolean(assessmentDayId)));
   if (empty) showEmptyMapView();
 }
 
