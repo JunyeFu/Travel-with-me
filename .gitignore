@@ -26,7 +26,7 @@ Travel_with_Me_AI攻略导入_PRD_v2.md
 travel_with_me_merged_context.md
 
 # RAG database (runtime artifacts)
-data/
+/data/
 test-tmp-integration/
 
 # Candidate-bound release evidence and browser review artifacts

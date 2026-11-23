@@ -1,0 +1,1848 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "fileUrl": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr",
+  "sessionId": "f7e377e3-2af2-4a64-9cd5-eeb78127047d",
+  "demoRoots": {
+    "A_PHOTO_DEMO": "248:2801"
+  },
+  "roots": {
+    "H01": "6:3271",
+    "M02": "6:3499",
+    "D_EDIT": "6:3628",
+    "D_SHOW": "7:235",
+    "E04": "7:319",
+    "S05": "7:402",
+    "T05": "7:502",
+    "L06": "7:681",
+    "C07": "7:809",
+    "R08": "7:956",
+    "P09": "7:1130",
+    "K10": "7:1205",
+    "X11": "7:1295",
+    "Y12": "7:1339",
+    "A_SETTINGS": "7:1381",
+    "A_PHOTO": "7:1424",
+    "A_ICONS": "7:1451",
+    "A_CUSTOM": "7:1488",
+    "A_TEXT": "7:1543",
+    "A_SEARCH": "7:1582",
+    "A_TIME": "7:1611",
+    "A_APPOINTMENT": "7:1652",
+    "A_DAY": "7:1681",
+    "A_TRANSPORT": "7:1716",
+    "A_RESULT": "7:1751",
+    "A_NAV": "7:1786",
+    "A_HANDOFF": "7:1817",
+    "A_DAYNAV": "7:1842",
+    "A_MENU": "7:1877",
+    "A_ADD": "7:1908",
+    "A_TRIPMENU": "7:1939",
+    "A_NEW": "7:1976",
+    "A_IMPORT": "7:2011",
+    "A_HISTORY": "7:2036",
+    "A_ADJUST": "7:2067",
+    "A_ATTACH": "7:2108",
+    "A_COMPOSE": "7:2133",
+    "A_EXPORT": "7:2168",
+    "A_SAVED": "7:2199",
+    "A_SHARE": "7:2224",
+    "A_AVATAR": "7:2253",
+    "A_NAME": "7:2280",
+    "A_DEFAULTNAV": "7:2325",
+    "A_KEY": "7:2360",
+    "A_MODEL": "7:2399",
+    "A_TEST": "7:2418",
+    "A_SDK": "7:2443",
+    "A_ROTATED": "7:2462",
+    "A_ADJUSTED": "7:2506",
+    "A_HISTORY_SEARCH": "44:2084",
+    "A_HISTORY_MENU": "45:2327",
+    "A_HISTORY_DELETE": "45:2633",
+    "A_DAYPLACE": "110:3047",
+    "A_DISPLAY": "170:3049"
+  },
+  "variables": {
+    "selectedDay": "VariableID:5:14",
+    "tripName": "VariableID:5:15",
+    "selectedPlace": "VariableID:5:16",
+    "stay": "VariableID:5:17",
+    "activity": "VariableID:5:18",
+    "customName": "VariableID:5:19",
+    "customValue": "VariableID:5:20",
+    "fieldText": "VariableID:5:21",
+    "searchQuery": "VariableID:5:22",
+    "startTime": "VariableID:5:23",
+    "endTime": "VariableID:5:24",
+    "appointment": "VariableID:5:25",
+    "dayStart": "VariableID:5:26",
+    "dayEnd": "VariableID:5:27",
+    "transport": "VariableID:5:28",
+    "navStop": "VariableID:5:29",
+    "tripDays": "VariableID:5:30",
+    "draftChange": "VariableID:5:31",
+    "shareStatus": "VariableID:5:32",
+    "agentName": "VariableID:5:33",
+    "userName": "VariableID:5:34",
+    "defaultNav": "VariableID:5:35",
+    "keyStatus": "VariableID:5:36",
+    "keyVisible": "VariableID:5:37",
+    "coverApplied": "VariableID:5:38",
+    "agentAvatar": "VariableID:5:39",
+    "userAvatar": "VariableID:5:40",
+    "detailOrigin": "VariableID:8:1776",
+    "chatOrigin": "VariableID:8:1777",
+    "coverCaller": "VariableID:8:1778",
+    "cropState": "VariableID:8:1779",
+    "keyTarget": "VariableID:8:1780",
+    "testedService": "VariableID:8:1781",
+    "detailLocation": "VariableID:8:1782",
+    "detailTime": "VariableID:8:1783",
+    "detailDuration": "VariableID:8:1784",
+    "detailAddress": "VariableID:8:1785",
+    "ticketName": "VariableID:8:1786",
+    "ticketValue": "VariableID:8:1787",
+    "deepseekDisplay": "VariableID:8:1788",
+    "amapDisplay": "VariableID:8:1789",
+    "sdkDisplay": "VariableID:8:1790",
+    "deepseekShown": "VariableID:8:1791",
+    "amapShown": "VariableID:8:1792",
+    "agentPhoto": "VariableID:8:1793",
+    "userPhoto": "VariableID:8:1794",
+    "avatarTarget": "VariableID:8:1795",
+    "iconCaller": "VariableID:8:1796",
+    "daySelected0": "VariableID:8:2096",
+    "daySelected1": "VariableID:8:2097",
+    "daySelected2": "VariableID:8:2098",
+    "daySelected3": "VariableID:8:2099",
+    "daySelected4": "VariableID:8:2100",
+    "preview_normal": "VariableID:10:1378",
+    "preview_rotated": "VariableID:10:1379",
+    "preview_adjusted": "VariableID:10:1380",
+    "applied_normal": "VariableID:10:1381",
+    "applied_rotated": "VariableID:10:1382",
+    "applied_adjusted": "VariableID:10:1383",
+    "tripMeta": "VariableID:14:1367",
+    "dayTheme": "VariableID:14:1368",
+    "dayStats": "VariableID:14:1369",
+    "assessmentTitle": "VariableID:14:1370",
+    "fourDayTrip": "VariableID:14:1371",
+    "isHangzhou": "VariableID:14:1372",
+    "itemName1": "VariableID:14:1373",
+    "itemName2": "VariableID:14:1374",
+    "itemName3": "VariableID:14:1375",
+    "itemLocation1": "VariableID:14:1376",
+    "itemLocation2": "VariableID:14:1377",
+    "itemLocation3": "VariableID:14:1378",
+    "itemTime1": "VariableID:14:1379",
+    "itemTime2": "VariableID:14:1380",
+    "itemTime3": "VariableID:14:1381",
+    "itemDuration1": "VariableID:14:1382",
+    "itemDuration2": "VariableID:14:1383",
+    "itemDuration3": "VariableID:14:1384",
+    "iconTarget": "VariableID:20:1363",
+    "customTarget": "VariableID:20:1364",
+    "customDraftName": "VariableID:20:1365",
+    "customDraftValue": "VariableID:20:1366",
+    "activityWaves": "VariableID:20:1367",
+    "activity_ticket": "VariableID:20:1368",
+    "activity_calendar": "VariableID:20:1369",
+    "activity_food": "VariableID:20:1370",
+    "activity_file": "VariableID:20:1371",
+    "first_ticket": "VariableID:20:1372",
+    "first_calendar": "VariableID:20:1373",
+    "first_food": "VariableID:20:1374",
+    "first_file": "VariableID:20:1375",
+    "second_ticket": "VariableID:20:1376",
+    "second_calendar": "VariableID:20:1377",
+    "second_food": "VariableID:20:1378",
+    "second_file": "VariableID:20:1379",
+    "historyTitle1": "VariableID:32:1363",
+    "historyTitle2": "VariableID:32:1364",
+    "historyTitle3": "VariableID:32:1365",
+    "historyTitle4": "VariableID:32:1366",
+    "historyTitle5": "VariableID:32:1367",
+    "historySelected": "VariableID:32:1368",
+    "historySelectedTitle": "VariableID:32:1369",
+    "historyQuery": "VariableID:32:1370",
+    "historyPinned": "VariableID:32:1371",
+    "historyEditingTarget": "VariableID:32:1372",
+    "historyOther": "VariableID:32:1373",
+    "historyTopic": "VariableID:32:1374",
+    "historyUserMessage": "VariableID:32:1375",
+    "historyAgentMessage": "VariableID:32:1376",
+    "copyFeedback": "VariableID:32:1377",
+    "serviceDisplay": "VariableID:32:1378",
+    "keyDraft": "VariableID:32:1379",
+    "newTripName": "VariableID:32:1380",
+    "firstUseCar": "VariableID:32:1381",
+    "secondUseWalk": "VariableID:32:1382",
+    "pickedNewPhoto": "VariableID:32:1383",
+    "pickedRiver": "VariableID:32:1384",
+    "pickedTemple": "VariableID:32:1385",
+    "appliedNewPhoto": "VariableID:32:1386",
+    "appliedRiver": "VariableID:32:1387",
+    "appliedTemple": "VariableID:32:1388",
+    "historyRow1": "VariableID:32:1389",
+    "historyPin1": "VariableID:32:1390",
+    "historyNormal1": "VariableID:32:1391",
+    "historyRow2": "VariableID:32:1392",
+    "historyPin2": "VariableID:32:1393",
+    "historyNormal2": "VariableID:32:1394",
+    "historyRow3": "VariableID:32:1395",
+    "historyPin3": "VariableID:32:1396",
+    "historyNormal3": "VariableID:32:1397",
+    "historyRow4": "VariableID:32:1398",
+    "historyPin4": "VariableID:32:1399",
+    "historyNormal4": "VariableID:32:1400",
+    "historyRow5": "VariableID:32:1401",
+    "historyPin5": "VariableID:32:1402",
+    "historyNormal5": "VariableID:32:1403",
+    "assessmentEnd": "VariableID:39:1487",
+    "assessmentStatus": "VariableID:39:1488",
+    "assessmentMargin": "VariableID:39:1489",
+    "assessmentLate": "VariableID:39:1490",
+    "assessmentOK": "VariableID:39:1491",
+    "firstUseWalk": "VariableID:39:1492",
+    "secondUseTaxi": "VariableID:39:1493",
+    "navProgress": "VariableID:39:1494",
+    "navCurrent1": "VariableID:39:1495",
+    "navCurrent2": "VariableID:39:1496",
+    "navCurrent3": "VariableID:39:1497",
+    "navFirstStop": "VariableID:39:1498",
+    "navThirdStop": "VariableID:39:1499",
+    "navMode": "VariableID:39:1500",
+    "navModeCar": "VariableID:39:1501",
+    "navModeWalk": "VariableID:39:1502",
+    "navModeRide": "VariableID:39:1503",
+    "placeHasResults": "VariableID:39:1504",
+    "historyHasResults": "VariableID:39:1505",
+    "appointmentOn": "VariableID:39:1506",
+    "appointmentOff": "VariableID:39:1507",
+    "relaxed": "VariableID:39:1508",
+    "fieldLabel": "VariableID:47:2476",
+    "historyPinLabel": "VariableID:47:2477",
+    "timeTarget": "VariableID:47:2478",
+    "historyBeijing": "VariableID:50:2555",
+    "staySelected30": "VariableID:77:2487",
+    "staySelected60": "VariableID:77:2488",
+    "staySelected90": "VariableID:77:2489",
+    "staySelectedcustom": "VariableID:77:2490",
+    "dayStartPoint": "VariableID:110:2477",
+    "dayEndPoint": "VariableID:110:2478",
+    "draftStartPoint": "VariableID:110:2479",
+    "draftEndPoint": "VariableID:110:2480",
+    "draftDayStart": "VariableID:110:2481",
+    "draftDayEnd": "VariableID:110:2482",
+    "daySettingsCaller": "VariableID:110:2483",
+    "arrangementTab": "VariableID:110:2484",
+    "dayPointTarget": "VariableID:110:2485",
+    "dayPointTitle": "VariableID:110:2486",
+    "dayPointQuery": "VariableID:110:2487",
+    "dayPointQueryActive": "VariableID:110:2488",
+    "settingsCaller": "VariableID:110:2489",
+    "dayPointHotelVisible": "VariableID:110:2490",
+    "dayRouteDirty": "VariableID:110:2491",
+    "dayRouteReady": "VariableID:110:2492",
+    "firstTaxiText": "VariableID:110:2493",
+    "firstWalkText": "VariableID:110:2494",
+    "lastWalkText": "VariableID:110:2495",
+    "lastTaxiText": "VariableID:110:2496",
+    "dayNavReady": "VariableID:121:2535",
+    "dayNavPending": "VariableID:121:2536",
+    "display_fontBody": "VariableID:156:2527",
+    "display_fontAux": "VariableID:156:2529",
+    "display_fontCard": "VariableID:156:2531",
+    "display_fontPage": "VariableID:156:2533",
+    "display_fontValue": "VariableID:156:2535",
+    "display_lineBody": "VariableID:156:2537",
+    "display_lineAux": "VariableID:156:2539",
+    "display_lineCard": "VariableID:156:2541",
+    "display_linePage": "VariableID:156:2543",
+    "display_lineValue": "VariableID:156:2545",
+    "display_fontMultiplier": "VariableID:156:2547",
+    "display_cardWidthPct": "VariableID:156:2549",
+    "display_cardMinHeight": "VariableID:156:2551",
+    "display_cardPadV": "VariableID:156:2553",
+    "display_gapH": "VariableID:156:2555",
+    "display_gapV": "VariableID:156:2557",
+    "display_homeCardWidth": "VariableID:156:2559",
+    "display_contentCardWidth": "VariableID:156:2561",
+    "display_libraryCardWidth": "VariableID:156:2563",
+    "display_trafficHeight": "VariableID:156:2565",
+    "display_rawFontBody": "VariableID:162:2526",
+    "display_rawFontAux": "VariableID:162:2528",
+    "display_rawFontCard": "VariableID:162:2530",
+    "display_rawFontPage": "VariableID:162:2532",
+    "display_rawFontValue": "VariableID:162:2534",
+    "display_rawLineBody": "VariableID:162:2536",
+    "display_rawLineAux": "VariableID:162:2538",
+    "display_rawLineCard": "VariableID:162:2540",
+    "display_rawLinePage": "VariableID:162:2542",
+    "display_rawLineValue": "VariableID:162:2544",
+    "draftDisplay_fontBody": "VariableID:156:2528",
+    "draftDisplay_fontAux": "VariableID:156:2530",
+    "draftDisplay_fontCard": "VariableID:156:2532",
+    "draftDisplay_fontPage": "VariableID:156:2534",
+    "draftDisplay_fontValue": "VariableID:156:2536",
+    "draftDisplay_lineBody": "VariableID:156:2538",
+    "draftDisplay_lineAux": "VariableID:156:2540",
+    "draftDisplay_lineCard": "VariableID:156:2542",
+    "draftDisplay_linePage": "VariableID:156:2544",
+    "draftDisplay_lineValue": "VariableID:156:2546",
+    "draftDisplay_fontMultiplier": "VariableID:156:2548",
+    "draftDisplay_cardWidthPct": "VariableID:156:2550",
+    "draftDisplay_cardMinHeight": "VariableID:156:2552",
+    "draftDisplay_cardPadV": "VariableID:156:2554",
+    "draftDisplay_gapH": "VariableID:156:2556",
+    "draftDisplay_gapV": "VariableID:156:2558",
+    "draftDisplay_homeCardWidth": "VariableID:156:2560",
+    "draftDisplay_contentCardWidth": "VariableID:156:2562",
+    "draftDisplay_libraryCardWidth": "VariableID:156:2564",
+    "draftDisplay_trafficHeight": "VariableID:156:2566",
+    "draftDisplay_rawFontBody": "VariableID:162:2527",
+    "draftDisplay_rawFontAux": "VariableID:162:2529",
+    "draftDisplay_rawFontCard": "VariableID:162:2531",
+    "draftDisplay_rawFontPage": "VariableID:162:2533",
+    "draftDisplay_rawFontValue": "VariableID:162:2535",
+    "draftDisplay_rawLineBody": "VariableID:162:2537",
+    "draftDisplay_rawLineAux": "VariableID:162:2539",
+    "draftDisplay_rawLineCard": "VariableID:162:2541",
+    "draftDisplay_rawLinePage": "VariableID:162:2543",
+    "draftDisplay_rawLineValue": "VariableID:162:2545",
+    "selected_font100": "VariableID:156:2567",
+    "selected_font115": "VariableID:156:2568",
+    "selected_font130": "VariableID:156:2569",
+    "selected_width88": "VariableID:156:2570",
+    "selected_width94": "VariableID:156:2571",
+    "selected_width100": "VariableID:156:2572",
+    "selected_height64": "VariableID:156:2573",
+    "selected_height76": "VariableID:156:2574",
+    "selected_height88": "VariableID:156:2575",
+    "selected_hgap8": "VariableID:156:2576",
+    "selected_hgap12": "VariableID:156:2577",
+    "selected_hgap16": "VariableID:156:2578",
+    "selected_vgap8": "VariableID:156:2579",
+    "selected_vgap12": "VariableID:156:2580",
+    "selected_vgap16": "VariableID:156:2581",
+    "displayCaller": "VariableID:156:2582",
+    "selectedColor_font100": "VariableID:170:3562",
+    "selectedColor_font115": "VariableID:170:3569",
+    "selectedColor_font130": "VariableID:170:3576",
+    "selectedColor_width88": "VariableID:170:3595",
+    "selectedColor_width94": "VariableID:170:3601",
+    "selectedColor_width100": "VariableID:170:3607",
+    "selectedColor_height64": "VariableID:170:3626",
+    "selectedColor_height76": "VariableID:170:3632",
+    "selectedColor_height88": "VariableID:170:3638",
+    "selectedColor_hgap8": "VariableID:170:3657",
+    "selectedColor_hgap12": "VariableID:170:3663",
+    "selectedColor_hgap16": "VariableID:170:3669",
+    "selectedColor_vgap8": "VariableID:170:3688",
+    "selectedColor_vgap12": "VariableID:170:3694",
+    "selectedColor_vgap16": "VariableID:170:3700"
+  },
+  "bindings": [
+    {
+      "key": "H01.map",
+      "nodeId": "6:3274"
+    },
+    {
+      "key": "H01.settings",
+      "nodeId": "6:3283"
+    },
+    {
+      "key": "H01.assessment",
+      "nodeId": "14:1416",
+      "visualNodeId": "6:3297"
+    },
+    {
+      "key": "H01.day0",
+      "nodeId": "6:3313"
+    },
+    {
+      "key": "H01.day1",
+      "nodeId": "6:3316"
+    },
+    {
+      "key": "H01.day2",
+      "nodeId": "6:3319"
+    },
+    {
+      "key": "H01.day3",
+      "nodeId": "6:3322"
+    },
+    {
+      "key": "H01.day4",
+      "nodeId": "6:3325"
+    },
+    {
+      "key": "H01.more1",
+      "nodeId": "6:3344"
+    },
+    {
+      "key": "H01.activity1",
+      "nodeId": "6:3336"
+    },
+    {
+      "key": "H01.transport1",
+      "nodeId": "14:1420",
+      "visualNodeId": "6:3354"
+    },
+    {
+      "key": "H01.more2",
+      "nodeId": "6:3369"
+    },
+    {
+      "key": "H01.activity2",
+      "nodeId": "6:3361"
+    },
+    {
+      "key": "H01.transport2",
+      "nodeId": "14:1422",
+      "visualNodeId": "6:3379"
+    },
+    {
+      "key": "H01.more3",
+      "nodeId": "6:3395"
+    },
+    {
+      "key": "H01.activity3",
+      "nodeId": "6:3387"
+    },
+    {
+      "key": "H01.add",
+      "nodeId": "6:3405"
+    },
+    {
+      "key": "H01.nav.trip",
+      "nodeId": "I6:3412;58016:37265"
+    },
+    {
+      "key": "H01.nav.map",
+      "nodeId": "I6:3412;58016:37266"
+    },
+    {
+      "key": "H01.nav.explore",
+      "nodeId": "I6:3412;58016:37267"
+    },
+    {
+      "key": "H01.nav.library",
+      "nodeId": "I6:3412;58016:37268"
+    },
+    {
+      "key": "M02.settings",
+      "nodeId": "6:3502"
+    },
+    {
+      "key": "M02.day0",
+      "nodeId": "6:3511"
+    },
+    {
+      "key": "M02.day1",
+      "nodeId": "6:3514"
+    },
+    {
+      "key": "M02.day2",
+      "nodeId": "6:3517"
+    },
+    {
+      "key": "M02.day3",
+      "nodeId": "6:3520"
+    },
+    {
+      "key": "M02.day4",
+      "nodeId": "6:3523"
+    },
+    {
+      "key": "M02.marker",
+      "nodeId": "6:3526"
+    },
+    {
+      "key": "M02.next",
+      "nodeId": "6:3538"
+    },
+    {
+      "key": "M02.nav",
+      "nodeId": "6:3546"
+    },
+    {
+      "key": "M02.detail",
+      "nodeId": "6:3553"
+    },
+    {
+      "key": "M02.nav.trip",
+      "nodeId": "I6:3559;58016:37265"
+    },
+    {
+      "key": "M02.nav.map",
+      "nodeId": "I6:3559;58016:37266"
+    },
+    {
+      "key": "M02.nav.explore",
+      "nodeId": "I6:3559;58016:37267"
+    },
+    {
+      "key": "M02.nav.library",
+      "nodeId": "I6:3559;58016:37268"
+    },
+    {
+      "key": "D_EDIT.back",
+      "nodeId": "6:3630"
+    },
+    {
+      "key": "D_EDIT.edit",
+      "nodeId": "6:3638"
+    },
+    {
+      "key": "D_EDIT.location",
+      "nodeId": "6:3653"
+    },
+    {
+      "key": "D_EDIT.icon",
+      "nodeId": "14:1424",
+      "visualNodeId": "6:3689"
+    },
+    {
+      "key": "D_EDIT.name",
+      "nodeId": "73:2470"
+    },
+    {
+      "key": "D_EDIT.value",
+      "nodeId": "73:2475"
+    },
+    {
+      "key": "D_EDIT.blank",
+      "nodeId": "6:3628",
+      "visualNodeId": "6:3713"
+    },
+    {
+      "key": "D_EDIT.add",
+      "nodeId": "6:3714"
+    },
+    {
+      "key": "D_SHOW.back",
+      "nodeId": "7:237"
+    },
+    {
+      "key": "D_SHOW.edit",
+      "nodeId": "7:246"
+    },
+    {
+      "key": "D_SHOW.location",
+      "nodeId": "7:262"
+    },
+    {
+      "key": "D_SHOW.custom1",
+      "nodeId": "7:297"
+    },
+    {
+      "key": "D_SHOW.custom2",
+      "nodeId": "7:304"
+    },
+    {
+      "key": "D_SHOW.add",
+      "nodeId": "7:312"
+    },
+    {
+      "key": "E04.back",
+      "nodeId": "7:321"
+    },
+    {
+      "key": "E04.icon",
+      "nodeId": "7:331"
+    },
+    {
+      "key": "E04.name",
+      "nodeId": "74:2469"
+    },
+    {
+      "key": "E04.location",
+      "nodeId": "7:345"
+    },
+    {
+      "key": "E04.date",
+      "nodeId": "74:2474"
+    },
+    {
+      "key": "E04.stay30",
+      "nodeId": "7:365"
+    },
+    {
+      "key": "E04.stay60",
+      "nodeId": "7:368"
+    },
+    {
+      "key": "E04.stay90",
+      "nodeId": "7:371"
+    },
+    {
+      "key": "E04.stayCustom",
+      "nodeId": "7:374"
+    },
+    {
+      "key": "E04.appointment",
+      "nodeId": "7:378"
+    },
+    {
+      "key": "E04.note",
+      "nodeId": "74:2479"
+    },
+    {
+      "key": "E04.save",
+      "nodeId": "7:396"
+    },
+    {
+      "key": "S05.back",
+      "nodeId": "7:404"
+    },
+    {
+      "key": "S05.day0",
+      "nodeId": "7:413"
+    },
+    {
+      "key": "S05.day1",
+      "nodeId": "7:416"
+    },
+    {
+      "key": "S05.day2",
+      "nodeId": "7:419"
+    },
+    {
+      "key": "S05.day3",
+      "nodeId": "7:422"
+    },
+    {
+      "key": "S05.day4",
+      "nodeId": "7:425"
+    },
+    {
+      "key": "S05.prev",
+      "nodeId": "7:433"
+    },
+    {
+      "key": "S05.next",
+      "nodeId": "7:441"
+    },
+    {
+      "key": "S05.duration",
+      "nodeId": "74:2485"
+    },
+    {
+      "key": "S05.stay30",
+      "nodeId": "7:461"
+    },
+    {
+      "key": "S05.stay60",
+      "nodeId": "7:464"
+    },
+    {
+      "key": "S05.stay90",
+      "nodeId": "7:467"
+    },
+    {
+      "key": "S05.stay120",
+      "nodeId": "7:470"
+    },
+    {
+      "key": "S05.interval",
+      "nodeId": "7:473"
+    },
+    {
+      "key": "S05.appointment",
+      "nodeId": "7:481"
+    },
+    {
+      "key": "S05.nextPlace",
+      "nodeId": "7:489"
+    },
+    {
+      "key": "S05.confirm",
+      "nodeId": "7:496"
+    },
+    {
+      "key": "T05.back",
+      "nodeId": "7:504"
+    },
+    {
+      "key": "T05.map",
+      "nodeId": "7:512"
+    },
+    {
+      "key": "T05.settings",
+      "nodeId": "7:520"
+    },
+    {
+      "key": "T05.schedule",
+      "nodeId": "14:1426",
+      "visualNodeId": "7:534"
+    },
+    {
+      "key": "T05.day0",
+      "nodeId": "7:550"
+    },
+    {
+      "key": "T05.day1",
+      "nodeId": "7:553"
+    },
+    {
+      "key": "T05.day2",
+      "nodeId": "7:556"
+    },
+    {
+      "key": "T05.day3",
+      "nodeId": "7:559"
+    },
+    {
+      "key": "T05.day4",
+      "nodeId": "7:562"
+    },
+    {
+      "key": "T05.step1",
+      "nodeId": "7:567"
+    },
+    {
+      "key": "T05.step2",
+      "nodeId": "7:577"
+    },
+    {
+      "key": "T05.step4",
+      "nodeId": "7:597"
+    },
+    {
+      "key": "T05.confirm",
+      "nodeId": "7:608"
+    },
+    {
+      "key": "T05.nav.trip",
+      "nodeId": "I7:614;58016:37265"
+    },
+    {
+      "key": "T05.nav.map",
+      "nodeId": "I7:614;58016:37266"
+    },
+    {
+      "key": "T05.nav.explore",
+      "nodeId": "I7:614;58016:37267"
+    },
+    {
+      "key": "T05.nav.library",
+      "nodeId": "I7:614;58016:37268"
+    },
+    {
+      "key": "L06.settings",
+      "nodeId": "7:684"
+    },
+    {
+      "key": "L06.more1",
+      "nodeId": "7:697"
+    },
+    {
+      "key": "L06.beijing",
+      "nodeId": "7:693"
+    },
+    {
+      "key": "L06.more2",
+      "nodeId": "7:715"
+    },
+    {
+      "key": "L06.hangzhou",
+      "nodeId": "7:711"
+    },
+    {
+      "key": "L06.new",
+      "nodeId": "7:728"
+    },
+    {
+      "key": "L06.import",
+      "nodeId": "7:734"
+    },
+    {
+      "key": "L06.nav.trip",
+      "nodeId": "I7:740;58016:37265"
+    },
+    {
+      "key": "L06.nav.map",
+      "nodeId": "I7:740;58016:37266"
+    },
+    {
+      "key": "L06.nav.explore",
+      "nodeId": "I7:740;58016:37267"
+    },
+    {
+      "key": "L06.nav.library",
+      "nodeId": "I7:740;58016:37268"
+    },
+    {
+      "key": "C07.history",
+      "nodeId": "7:812"
+    },
+    {
+      "key": "C07.settings",
+      "nodeId": "7:819"
+    },
+    {
+      "key": "C07.context",
+      "nodeId": "14:1430",
+      "visualNodeId": "7:827"
+    },
+    {
+      "key": "C07.photo",
+      "nodeId": "7:852"
+    },
+    {
+      "key": "C07.create",
+      "nodeId": "7:858"
+    },
+    {
+      "key": "C07.adjust",
+      "nodeId": "7:864"
+    },
+    {
+      "key": "C07.attach",
+      "nodeId": "7:871"
+    },
+    {
+      "key": "C07.input",
+      "nodeId": "7:878"
+    },
+    {
+      "key": "C07.send",
+      "nodeId": "7:880"
+    },
+    {
+      "key": "C07.nav.trip",
+      "nodeId": "I7:887;58016:37265"
+    },
+    {
+      "key": "C07.nav.map",
+      "nodeId": "I7:887;58016:37266"
+    },
+    {
+      "key": "C07.nav.explore",
+      "nodeId": "I7:887;58016:37267"
+    },
+    {
+      "key": "C07.nav.library",
+      "nodeId": "I7:887;58016:37268"
+    },
+    {
+      "key": "R08.history",
+      "nodeId": "7:959"
+    },
+    {
+      "key": "R08.settings",
+      "nodeId": "7:966"
+    },
+    {
+      "key": "R08.context",
+      "nodeId": "14:1432",
+      "visualNodeId": "7:974"
+    },
+    {
+      "key": "R08.viewDay",
+      "nodeId": "7:1008"
+    },
+    {
+      "key": "R08.preview",
+      "nodeId": "7:1026"
+    },
+    {
+      "key": "R08.save",
+      "nodeId": "7:1032"
+    },
+    {
+      "key": "R08.share",
+      "nodeId": "7:1038"
+    },
+    {
+      "key": "R08.attach",
+      "nodeId": "7:1045"
+    },
+    {
+      "key": "R08.input",
+      "nodeId": "7:1052"
+    },
+    {
+      "key": "R08.send",
+      "nodeId": "7:1054"
+    },
+    {
+      "key": "R08.nav.trip",
+      "nodeId": "I7:1061;58016:37265"
+    },
+    {
+      "key": "R08.nav.map",
+      "nodeId": "I7:1061;58016:37266"
+    },
+    {
+      "key": "R08.nav.explore",
+      "nodeId": "I7:1061;58016:37267"
+    },
+    {
+      "key": "R08.nav.library",
+      "nodeId": "I7:1061;58016:37268"
+    },
+    {
+      "key": "P09.back",
+      "nodeId": "7:1132"
+    },
+    {
+      "key": "P09.agentAvatar",
+      "nodeId": "7:1144"
+    },
+    {
+      "key": "P09.agentAvatar",
+      "nodeId": "14:1434",
+      "visualNodeId": "7:1151"
+    },
+    {
+      "key": "P09.agentName",
+      "nodeId": "75:2499"
+    },
+    {
+      "key": "P09.userAvatar",
+      "nodeId": "7:1165"
+    },
+    {
+      "key": "P09.userAvatar",
+      "nodeId": "14:1436",
+      "visualNodeId": "7:1172"
+    },
+    {
+      "key": "P09.userName",
+      "nodeId": "75:2504"
+    },
+    {
+      "key": "P09.services",
+      "nodeId": "7:1183"
+    },
+    {
+      "key": "P09.navigation",
+      "nodeId": "7:1191"
+    },
+    {
+      "key": "P09.save",
+      "nodeId": "7:1199"
+    },
+    {
+      "key": "K10.back",
+      "nodeId": "7:1207"
+    },
+    {
+      "key": "K10.deepseek",
+      "nodeId": "75:2510"
+    },
+    {
+      "key": "K10.deepseekEye",
+      "nodeId": "7:1230"
+    },
+    {
+      "key": "K10.model",
+      "nodeId": "7:1239"
+    },
+    {
+      "key": "K10.testModel",
+      "nodeId": "7:1245"
+    },
+    {
+      "key": "K10.amap",
+      "nodeId": "75:2515"
+    },
+    {
+      "key": "K10.amapEye",
+      "nodeId": "7:1263"
+    },
+    {
+      "key": "K10.testMap",
+      "nodeId": "7:1271"
+    },
+    {
+      "key": "K10.sdk",
+      "nodeId": "75:2520"
+    },
+    {
+      "key": "K10.sdkInfo",
+      "nodeId": "75:2525",
+      "visualNodeId": "7:1288"
+    },
+    {
+      "key": "K10.save",
+      "nodeId": "7:1289"
+    },
+    {
+      "key": "X11.back",
+      "nodeId": "248:2826"
+    },
+    {
+      "key": "X11.reset",
+      "nodeId": "248:2828"
+    },
+    {
+      "key": "X11.pan",
+      "nodeId": "7:1311"
+    },
+    {
+      "key": "X11.angle",
+      "nodeId": "76:2469"
+    },
+    {
+      "key": "X11.rotate",
+      "nodeId": "76:2501"
+    },
+    {
+      "key": "X11.zoom",
+      "nodeId": "76:2502"
+    },
+    {
+      "key": "X11.preview",
+      "nodeId": "7:1333"
+    },
+    {
+      "key": "Y12.back",
+      "nodeId": "7:1341"
+    },
+    {
+      "key": "Y12.adjust",
+      "nodeId": "7:1369"
+    },
+    {
+      "key": "Y12.apply",
+      "nodeId": "7:1375"
+    },
+    {
+      "key": "A_SETTINGS.back",
+      "nodeId": "34:2718"
+    },
+    {
+      "key": "A_SETTINGS.cover",
+      "nodeId": "34:2733"
+    },
+    {
+      "key": "A_SETTINGS.name",
+      "nodeId": "34:2768"
+    },
+    {
+      "key": "A_SETTINGS.day",
+      "nodeId": "34:2791"
+    },
+    {
+      "key": "A_SETTINGS.share",
+      "nodeId": "34:2815"
+    },
+    {
+      "key": "A_SETTINGS.agent",
+      "nodeId": "34:2839"
+    },
+    {
+      "key": "A_HISTORY.back",
+      "nodeId": "34:2863"
+    },
+    {
+      "key": "A_HISTORY.new",
+      "nodeId": "34:2872"
+    },
+    {
+      "key": "A_HISTORY.search",
+      "nodeId": "34:2881"
+    },
+    {
+      "key": "A_HISTORY.create",
+      "nodeId": "34:2922"
+    },
+    {
+      "key": "A_HISTORY.more1",
+      "nodeId": "34:2949"
+    },
+    {
+      "key": "A_HISTORY.result",
+      "nodeId": "34:2961"
+    },
+    {
+      "key": "A_HISTORY.more2",
+      "nodeId": "34:2988"
+    },
+    {
+      "key": "A_HISTORY.hangzhou",
+      "nodeId": "34:3000"
+    },
+    {
+      "key": "A_HISTORY.more3",
+      "nodeId": "34:3023"
+    },
+    {
+      "key": "A_HISTORY.weekend",
+      "nodeId": "34:3035"
+    },
+    {
+      "key": "A_HISTORY.more4",
+      "nodeId": "34:3058"
+    },
+    {
+      "key": "A_HISTORY.packing",
+      "nodeId": "34:3070"
+    },
+    {
+      "key": "A_HISTORY.more5",
+      "nodeId": "34:3093"
+    },
+    {
+      "key": "A_HISTORY.create",
+      "nodeId": "34:3107"
+    },
+    {
+      "key": "A_HISTORY.more1",
+      "nodeId": "34:3134"
+    },
+    {
+      "key": "A_HISTORY.result",
+      "nodeId": "34:3146"
+    },
+    {
+      "key": "A_HISTORY.more2",
+      "nodeId": "34:3173"
+    },
+    {
+      "key": "A_HISTORY.hangzhou",
+      "nodeId": "34:3187"
+    },
+    {
+      "key": "A_HISTORY.more3",
+      "nodeId": "34:3210"
+    },
+    {
+      "key": "A_HISTORY.weekend",
+      "nodeId": "34:3224"
+    },
+    {
+      "key": "A_HISTORY.more4",
+      "nodeId": "34:3247"
+    },
+    {
+      "key": "A_HISTORY.packing",
+      "nodeId": "34:3259"
+    },
+    {
+      "key": "A_HISTORY.more5",
+      "nodeId": "34:3282"
+    },
+    {
+      "key": "A_TEXT.back",
+      "nodeId": "34:3293"
+    },
+    {
+      "key": "A_TEXT.done",
+      "nodeId": "34:3302"
+    },
+    {
+      "key": "A_TEXT.sample",
+      "nodeId": "64:2469"
+    },
+    {
+      "key": "A_PHOTO.back",
+      "nodeId": "38:1494"
+    },
+    {
+      "key": "A_PHOTO.pick",
+      "nodeId": "248:2820"
+    },
+    {
+      "key": "A_PHOTO_DEMO.back",
+      "nodeId": "248:2803"
+    },
+    {
+      "key": "A_PHOTO_DEMO.temple",
+      "nodeId": "248:2808"
+    },
+    {
+      "key": "A_PHOTO_DEMO.river",
+      "nodeId": "248:2814"
+    },
+    {
+      "key": "A_ICONS.back",
+      "nodeId": "38:1518"
+    },
+    {
+      "key": "A_ICONS.ticket",
+      "nodeId": "38:1528"
+    },
+    {
+      "key": "A_ICONS.calendar",
+      "nodeId": "38:1533"
+    },
+    {
+      "key": "A_ICONS.food",
+      "nodeId": "38:1543"
+    },
+    {
+      "key": "A_ICONS.note",
+      "nodeId": "38:1548"
+    },
+    {
+      "key": "A_CUSTOM.back",
+      "nodeId": "38:1554"
+    },
+    {
+      "key": "A_CUSTOM.done",
+      "nodeId": "38:1562"
+    },
+    {
+      "key": "A_CUSTOM.icon",
+      "nodeId": "38:1570"
+    },
+    {
+      "key": "A_CUSTOM.name",
+      "nodeId": "64:2474"
+    },
+    {
+      "key": "A_CUSTOM.value",
+      "nodeId": "64:2479"
+    },
+    {
+      "key": "A_CUSTOM.done",
+      "nodeId": "7:1488",
+      "gesture": "background"
+    },
+    {
+      "key": "A_SEARCH.back",
+      "nodeId": "38:1668"
+    },
+    {
+      "key": "A_SEARCH.query",
+      "nodeId": "62:2468"
+    },
+    {
+      "key": "A_SEARCH.clear",
+      "nodeId": "38:1710"
+    },
+    {
+      "key": "A_SEARCH.result",
+      "nodeId": "38:1717"
+    },
+    {
+      "key": "A_TIME.back",
+      "nodeId": "40:1488"
+    },
+    {
+      "key": "A_TIME.day",
+      "nodeId": "40:1498"
+    },
+    {
+      "key": "A_TIME.start",
+      "nodeId": "40:1504"
+    },
+    {
+      "key": "A_TIME.end",
+      "nodeId": "40:1511"
+    },
+    {
+      "key": "A_TIME.done",
+      "nodeId": "40:1517"
+    },
+    {
+      "key": "A_APPOINTMENT.back",
+      "nodeId": "40:1525"
+    },
+    {
+      "key": "A_APPOINTMENT.switch",
+      "nodeId": "40:1534"
+    },
+    {
+      "key": "A_APPOINTMENT.time",
+      "nodeId": "40:1539"
+    },
+    {
+      "key": "A_APPOINTMENT.done",
+      "nodeId": "40:1546"
+    },
+    {
+      "key": "A_DAY.back",
+      "nodeId": "40:1553"
+    },
+    {
+      "key": "A_DAY.start",
+      "nodeId": "40:1563"
+    },
+    {
+      "key": "A_DAY.end",
+      "nodeId": "40:1566"
+    },
+    {
+      "key": "A_DAY.done",
+      "nodeId": "40:1570"
+    },
+    {
+      "key": "A_TRANSPORT.back",
+      "nodeId": "40:1577"
+    },
+    {
+      "key": "A_TRANSPORT.taxi",
+      "nodeId": "40:1589"
+    },
+    {
+      "key": "A_TRANSPORT.firstWalk",
+      "nodeId": "40:1625"
+    },
+    {
+      "key": "A_TRANSPORT.walk",
+      "nodeId": "40:1654"
+    },
+    {
+      "key": "A_TRANSPORT.secondTaxi",
+      "nodeId": "40:1681"
+    },
+    {
+      "key": "A_TRANSPORT.done",
+      "nodeId": "40:1709"
+    },
+    {
+      "key": "A_RESULT.back",
+      "nodeId": "41:1510"
+    },
+    {
+      "key": "A_RESULT.schedule",
+      "nodeId": "41:1554"
+    },
+    {
+      "key": "A_RESULT.agent",
+      "nodeId": "41:1561"
+    },
+    {
+      "key": "A_RESULT.done",
+      "nodeId": "41:1567"
+    },
+    {
+      "key": "A_MENU.detail",
+      "nodeId": "41:1776"
+    },
+    {
+      "key": "A_MENU.edit",
+      "nodeId": "41:1805"
+    },
+    {
+      "key": "A_MENU.add",
+      "nodeId": "41:1825"
+    },
+    {
+      "key": "A_MENU.back",
+      "nodeId": "41:1845"
+    },
+    {
+      "key": "A_ADD.search",
+      "nodeId": "41:2054"
+    },
+    {
+      "key": "A_ADD.manual",
+      "nodeId": "41:2074"
+    },
+    {
+      "key": "A_ADD.agent",
+      "nodeId": "41:2094"
+    },
+    {
+      "key": "A_ADD.back",
+      "nodeId": "41:2114"
+    },
+    {
+      "key": "A_NEW.back",
+      "nodeId": "41:2117"
+    },
+    {
+      "key": "A_NEW.name",
+      "nodeId": "64:2484"
+    },
+    {
+      "key": "A_NEW.days",
+      "nodeId": "41:2136"
+    },
+    {
+      "key": "A_NEW.create",
+      "nodeId": "41:2146"
+    },
+    {
+      "key": "A_DAYNAV.back",
+      "nodeId": "42:1746"
+    },
+    {
+      "key": "A_DAYNAV.first",
+      "nodeId": "42:1772"
+    },
+    {
+      "key": "A_DAYNAV.next",
+      "nodeId": "42:1779"
+    },
+    {
+      "key": "A_DAYNAV.exit",
+      "nodeId": "42:1785"
+    },
+    {
+      "key": "A_TRIPMENU.open",
+      "nodeId": "42:1892"
+    },
+    {
+      "key": "A_TRIPMENU.name",
+      "nodeId": "42:1921"
+    },
+    {
+      "key": "A_TRIPMENU.cover",
+      "nodeId": "42:1941"
+    },
+    {
+      "key": "A_TRIPMENU.share",
+      "nodeId": "42:1961"
+    },
+    {
+      "key": "A_TRIPMENU.back",
+      "nodeId": "42:1981"
+    },
+    {
+      "key": "A_IMPORT.back",
+      "nodeId": "42:1984"
+    },
+    {
+      "key": "A_IMPORT.chat",
+      "nodeId": "42:1993"
+    },
+    {
+      "key": "A_IMPORT.paste",
+      "nodeId": "42:2012"
+    },
+    {
+      "key": "A_ADJUST.back",
+      "nodeId": "42:2032"
+    },
+    {
+      "key": "A_ADJUST.cover",
+      "nodeId": "42:2041"
+    },
+    {
+      "key": "A_ADJUST.relax",
+      "nodeId": "42:2055"
+    },
+    {
+      "key": "A_ADJUST.apply",
+      "nodeId": "42:2060"
+    },
+    {
+      "key": "A_ADJUST.chat",
+      "nodeId": "42:2066"
+    },
+    {
+      "key": "A_ATTACH.photo",
+      "nodeId": "43:1964"
+    },
+    {
+      "key": "A_ATTACH.text",
+      "nodeId": "43:1971"
+    },
+    {
+      "key": "A_ATTACH.back",
+      "nodeId": "43:1977"
+    },
+    {
+      "key": "A_COMPOSE.back",
+      "nodeId": "43:1980"
+    },
+    {
+      "key": "A_COMPOSE.trip",
+      "nodeId": "43:1999"
+    },
+    {
+      "key": "A_COMPOSE.assess",
+      "nodeId": "43:2006"
+    },
+    {
+      "key": "A_COMPOSE.trip",
+      "nodeId": "43:2012"
+    },
+    {
+      "key": "A_EXPORT.back",
+      "nodeId": "43:2090"
+    },
+    {
+      "key": "A_EXPORT.save",
+      "nodeId": "43:2123"
+    },
+    {
+      "key": "A_EXPORT.share",
+      "nodeId": "43:2129"
+    },
+    {
+      "key": "A_NAME.back",
+      "nodeId": "43:2136"
+    },
+    {
+      "key": "A_NAME.done",
+      "nodeId": "43:2144"
+    },
+    {
+      "key": "A_NAME.agent",
+      "nodeId": "64:2489"
+    },
+    {
+      "key": "A_NAME.user",
+      "nodeId": "64:2494"
+    },
+    {
+      "key": "A_AVATAR.back",
+      "nodeId": "44:1922"
+    },
+    {
+      "key": "A_AVATAR.agent",
+      "nodeId": "44:1935"
+    },
+    {
+      "key": "A_AVATAR.user",
+      "nodeId": "44:1942"
+    },
+    {
+      "key": "A_KEY.back",
+      "nodeId": "44:1949"
+    },
+    {
+      "key": "A_KEY.done",
+      "nodeId": "44:1957"
+    },
+    {
+      "key": "A_KEY.example",
+      "nodeId": "64:2499"
+    },
+    {
+      "key": "A_KEY.example",
+      "nodeId": "44:1971"
+    },
+    {
+      "key": "A_MODEL.back",
+      "nodeId": "44:2046"
+    },
+    {
+      "key": "A_MODEL.select",
+      "nodeId": "44:2055"
+    },
+    {
+      "key": "A_HISTORY_SEARCH.back",
+      "nodeId": "44:2086"
+    },
+    {
+      "key": "A_HISTORY_SEARCH.query",
+      "nodeId": "62:2471"
+    },
+    {
+      "key": "A_HISTORY_SEARCH.clear",
+      "nodeId": "44:2128"
+    },
+    {
+      "key": "A_HISTORY_SEARCH.result",
+      "nodeId": "44:2136"
+    },
+    {
+      "key": "A_SAVED.return",
+      "nodeId": "45:2119"
+    },
+    {
+      "key": "A_SAVED.back",
+      "nodeId": "45:2126"
+    },
+    {
+      "key": "A_SHARE.copy",
+      "nodeId": "45:2286"
+    },
+    {
+      "key": "A_SHARE.done",
+      "nodeId": "45:2315"
+    },
+    {
+      "key": "A_SHARE.back",
+      "nodeId": "45:2319"
+    },
+    {
+      "key": "A_HISTORY_MENU.pin",
+      "nodeId": "45:2571"
+    },
+    {
+      "key": "A_HISTORY_MENU.rename",
+      "nodeId": "45:2591"
+    },
+    {
+      "key": "A_HISTORY_MENU.delete",
+      "nodeId": "45:2611"
+    },
+    {
+      "key": "A_HISTORY_MENU.back",
+      "nodeId": "45:2631"
+    },
+    {
+      "key": "A_HISTORY_DELETE.back",
+      "nodeId": "45:2879"
+    },
+    {
+      "key": "A_HISTORY_DELETE.confirm",
+      "nodeId": "45:2885"
+    },
+    {
+      "key": "A_NAV.amap",
+      "nodeId": "46:2542"
+    },
+    {
+      "key": "A_NAV.day",
+      "nodeId": "46:2549"
+    },
+    {
+      "key": "A_NAV.back",
+      "nodeId": "46:2577"
+    },
+    {
+      "key": "A_HANDOFF.back",
+      "nodeId": "46:2580"
+    },
+    {
+      "key": "A_HANDOFF.return",
+      "nodeId": "46:2598"
+    },
+    {
+      "key": "A_HANDOFF.install",
+      "nodeId": "46:2604"
+    },
+    {
+      "key": "A_DEFAULTNAV.back",
+      "nodeId": "46:2611"
+    },
+    {
+      "key": "A_DEFAULTNAV.car",
+      "nodeId": "46:2624"
+    },
+    {
+      "key": "A_DEFAULTNAV.walk",
+      "nodeId": "46:2634"
+    },
+    {
+      "key": "A_DEFAULTNAV.ride",
+      "nodeId": "46:2644"
+    },
+    {
+      "key": "A_TEST.back",
+      "nodeId": "46:2655"
+    },
+    {
+      "key": "A_TEST.done",
+      "nodeId": "46:2671"
+    },
+    {
+      "key": "A_SDK.back",
+      "nodeId": "46:2681"
+    },
+    {
+      "key": "A_SDK.done",
+      "nodeId": "46:2697"
+    },
+    {
+      "key": "A_ROTATED.back",
+      "nodeId": "46:2704"
+    },
+    {
+      "key": "A_ROTATED.reset",
+      "nodeId": "46:2712"
+    },
+    {
+      "key": "A_ROTATED.pan",
+      "nodeId": "46:2714",
+      "gesture": "drag"
+    },
+    {
+      "key": "A_ROTATED.angle",
+      "nodeId": "46:2727"
+    },
+    {
+      "key": "A_ROTATED.rotate",
+      "nodeId": "46:2759"
+    },
+    {
+      "key": "A_ROTATED.zoom",
+      "nodeId": "46:2765"
+    },
+    {
+      "key": "A_ROTATED.preview",
+      "nodeId": "46:2769"
+    },
+    {
+      "key": "A_ADJUSTED.back",
+      "nodeId": "46:2776"
+    },
+    {
+      "key": "A_ADJUSTED.reset",
+      "nodeId": "46:2784"
+    },
+    {
+      "key": "A_ADJUSTED.pan",
+      "nodeId": "46:2786",
+      "gesture": "drag"
+    },
+    {
+      "key": "A_ADJUSTED.angle",
+      "nodeId": "46:2799"
+    },
+    {
+      "key": "A_ADJUSTED.rotate",
+      "nodeId": "46:2831"
+    },
+    {
+      "key": "A_ADJUSTED.zoom",
+      "nodeId": "46:2837"
+    },
+    {
+      "key": "A_ADJUSTED.preview",
+      "nodeId": "46:2841"
+    },
+    {
+      "key": "M02.routes",
+      "nodeId": "47:2479"
+    },
+    {
+      "key": "S05.tabStay",
+      "nodeId": "I110:2944;54563:40048;110:2986"
+    },
+    {
+      "key": "S05.tabTransport",
+      "nodeId": "I110:2944;54563:40048;110:2993"
+    },
+    {
+      "key": "A_TRANSPORT.tabStay",
+      "nodeId": "I110:2998;54563:40048;110:3026"
+    },
+    {
+      "key": "A_TRANSPORT.tabTransport",
+      "nodeId": "I110:2998;54563:40048;110:3031"
+    },
+    {
+      "key": "A_DAYPLACE.back",
+      "nodeId": "110:3049"
+    },
+    {
+      "key": "A_DAYPLACE.query",
+      "nodeId": "110:3059"
+    },
+    {
+      "key": "A_DAYPLACE.clear",
+      "nodeId": "110:3094"
+    },
+    {
+      "key": "A_DAYPLACE.hotel",
+      "nodeId": "110:3102"
+    },
+    {
+      "key": "A_DAYPLACE.park",
+      "nodeId": "110:3134"
+    },
+    {
+      "key": "A_DAY.startPoint",
+      "nodeId": "110:3239"
+    },
+    {
+      "key": "A_DAY.endPoint",
+      "nodeId": "110:3256"
+    },
+    {
+      "key": "A_RESULT.updateRoute",
+      "nodeId": "110:3284"
+    },
+    {
+      "key": "A_NAV.updateRoute",
+      "nodeId": "110:3302"
+    },
+    {
+      "key": "A_NAV.back",
+      "nodeId": "110:3309"
+    },
+    {
+      "key": "A_NAV.day",
+      "nodeId": "121:2541"
+    },
+    {
+      "key": "A_DISPLAY.font100",
+      "nodeId": "I170:3535;53923:36682"
+    },
+    {
+      "key": "A_DISPLAY.font115",
+      "nodeId": "I170:3535;53923:36683"
+    },
+    {
+      "key": "A_DISPLAY.font130",
+      "nodeId": "I170:3535;53923:36684"
+    },
+    {
+      "key": "A_DISPLAY.width88",
+      "nodeId": "I170:3580;53923:36682"
+    },
+    {
+      "key": "A_DISPLAY.width94",
+      "nodeId": "I170:3580;53923:36683"
+    },
+    {
+      "key": "A_DISPLAY.width100",
+      "nodeId": "I170:3580;53923:36684"
+    },
+    {
+      "key": "A_DISPLAY.height64",
+      "nodeId": "I170:3611;53923:36682"
+    },
+    {
+      "key": "A_DISPLAY.height76",
+      "nodeId": "I170:3611;53923:36683"
+    },
+    {
+      "key": "A_DISPLAY.height88",
+      "nodeId": "I170:3611;53923:36684"
+    },
+    {
+      "key": "A_DISPLAY.hgap8",
+      "nodeId": "I170:3642;53923:36682"
+    },
+    {
+      "key": "A_DISPLAY.hgap12",
+      "nodeId": "I170:3642;53923:36683"
+    },
+    {
+      "key": "A_DISPLAY.hgap16",
+      "nodeId": "I170:3642;53923:36684"
+    },
+    {
+      "key": "A_DISPLAY.vgap8",
+      "nodeId": "I170:3673;53923:36682"
+    },
+    {
+      "key": "A_DISPLAY.vgap12",
+      "nodeId": "I170:3673;53923:36683"
+    },
+    {
+      "key": "A_DISPLAY.vgap16",
+      "nodeId": "I170:3673;53923:36684"
+    },
+    {
+      "key": "A_DISPLAY.reset",
+      "nodeId": "170:3058"
+    },
+    {
+      "key": "A_DISPLAY.back",
+      "nodeId": "170:3051"
+    },
+    {
+      "key": "A_DISPLAY.apply",
+      "nodeId": "170:3701"
+    },
+    {
+      "key": "A_SETTINGS.display",
+      "nodeId": "172:2628"
+    },
+    {
+      "key": "P09.display",
+      "nodeId": "172:2642"
+    }
+  ],
+  "mainCount": 14,
+  "auxCount": 40,
+  "controlCount": 353,
+  "bindingCount": 370,
+  "scenarioCount": 60,
+  "verification": "output/assessment-flow-revision-20261116/verification.json",
+  "scope": "Three-card assessment flow; independent start/end input; editable Figma prototype, native/API pending",
+  "displayConfig": "display-config.json"
+}

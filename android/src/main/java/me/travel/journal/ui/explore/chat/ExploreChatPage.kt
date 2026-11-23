@@ -1,0 +1,234 @@
+package me.travel.journal.ui.explore.chat
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.view.ViewTreeObserver
+import android.view.ViewGroup
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import me.travel.journal.agent.*
+import me.travel.journal.application.*
+import me.travel.journal.data.*
+import me.travel.journal.ui.components.*
+import me.travel.journal.ui.explore.history.ConversationContextPanel
+import me.travel.journal.ui.theme.LocalDisplayPreferences
+import me.travel.journal.ui.theme.LocalReduceMotion
+import me.travel.journal.ui.itinerary.ItineraryIcons
+
+/** Root owns the sole bottom bar and the finite native routes; this page never launches them on restore. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions, runner: AgentRunner,
+    registry: ToolRegistry, profiles: ProfileStore, preferences: PreferencesStore, media: MediaActions,
+    assets: AssetStore, workspace: WorkspaceStore, assessment: DayPlanService,
+    onHistory: () -> Unit, onSettings: () -> Unit,
+    onCardTarget: (AgentCardTarget) -> Unit, onNativeRequest: (AgentSystemRequest) -> Unit,
+    onImeVisible: (Boolean) -> Unit, workspaceBusy: Boolean, modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null) {
+    LaunchedEffect(conversations, runner, registry, media) { model.bind(conversations, runner, registry, media) }
+    DisposableEffect(model) { onDispose { model.leavePresentation() } }
+    val archive by conversations.store.state.collectAsState()
+    val progress by runner.state.collectAsState()
+    val pending by runner.systemRequests.collectAsState()
+    val profileRaw by profiles.raw.collectAsState()
+    val core by workspace.raw.collectAsState()
+    val modelId by preferences.deepSeekModelId.collectAsState(initial = "")
+    val s = model.state
+    val conversation = archive?.conversations?.firstOrNull { it.id == s.conversationId }
+    val currentProgress = progress[s.conversationId]
+    val running = conversation?.runs?.any { it.state in setOf(ConversationRunState.receiving, ConversationRunState.executing_tool, ConversationRunState.waiting_user) } == true
+    val controlsLocked = workspaceBusy || s.busy || !s.ready
+    val gaps = LocalDisplayPreferences.current
+    val reduced = LocalReduceMotion.current
+    val view = LocalView.current
+    val latestImeCallback by rememberUpdatedState(onImeVisible)
+    val latestGate by rememberUpdatedState(workspaceBusy)
+    val latestDispatch by rememberUpdatedState(onNativeRequest)
+    val latestCardDispatch by rememberUpdatedState(onCardTarget)
+    LaunchedEffect(workspaceBusy) { if (workspaceBusy) model.leavePresentation() }
+    DisposableEffect(view) {
+        val observer = view.viewTreeObserver
+        val listener = ViewTreeObserver.OnGlobalLayoutListener {
+            latestImeCallback(ViewCompat.getRootWindowInsets(view.rootView)?.isVisible(WindowInsetsCompat.Type.ime()) == true)
+        }
+        observer.addOnGlobalLayoutListener(listener)
+        listener.onGlobalLayout()
+        onDispose {
+            if (observer.isAlive) observer.removeOnGlobalLayoutListener(listener)
+            latestImeCallback(false)
+        }
+    }
+    val scope = rememberCoroutineScope()
+    val entries = remember(conversation) { conversation?.let(::exploreEntries).orEmpty() }
+    val stream = conversation?.let { visibleStream(it, currentProgress) }.orEmpty()
+    val list = key(conversation?.id) { rememberLazyListState() }
+    var follow by key(conversation?.id) { rememberSaveable { mutableStateOf(true) } }
+    val scrollIntent = remember(list) { object : NestedScrollConnection {
+        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+            if (source == NestedScrollSource.UserInput && available.y > 0) follow = false
+            return Offset.Zero
+        }
+        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+            if (source == NestedScrollSource.UserInput && !list.canScrollForward) follow = true
+            return Offset.Zero
+        }
+    } }
+    LaunchedEffect(list) {
+        snapshotFlow { list.layoutInfo.totalItemsCount > 0 && !list.canScrollForward }
+            .collect { atBottom -> if (atBottom) follow = true }
+    }
+    LaunchedEffect(entries.size, stream.length, currentProgress?.phase, conversation?.id) {
+        withFrameNanos { }
+        if (follow && list.layoutInfo.totalItemsCount > 0) {
+            val last = list.layoutInfo.totalItemsCount - 1
+            if (reduced) list.scrollToItem(last) else list.animateScrollToItem(last)
+        }
+    }
+    val user = remember(profileRaw) { profiles.profile(ProfileRole.user) }
+    val assistant = remember(profileRaw) { profiles.profile(ProfileRole.assistant) }
+    fun open(request: AgentSystemRequest) {
+        if (!latestGate) scope.launch {
+            if (model.beginHost(request, modelId)) {
+                if (!latestGate) latestDispatch(request)
+                else model.completeHost(request, modelId, AgentNativeResult.Failed("工作区替换期间未启动此操作"))
+            }
+        }
+    }
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding().testTag("explore-chat")) {
+        WarmTopBar("探索", onBack = onBack?.let { back -> { model.leavePresentation(); back() } }) {
+            WarmIconButton(ChatIcons.history, "会话历史", { model.leavePresentation(); onHistory() })
+            WarmIconButton(ItineraryIcons.settings, "助手设置", { model.leavePresentation(); onSettings() })
+        }
+        if (conversation != null) ConversationContextPanel(conversation.id, conversations,
+            remember(core) { workspace.snapshot() }, Modifier.padding(horizontal = 16.dp))
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().nestedScroll(scrollIntent).testTag("explore-messages"), state = list,
+            contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
+            if (archive == null) item { Text("会话文件无法读取，原文件已保留", style = MaterialTheme.typography.bodyLarge) }
+            else if (conversation == null) item {
+                WarmActionButton("新建会话", model::newConversation, Modifier.fillMaxWidth(), enabled = !controlsLocked)
+            }
+            items(entries, key = { it.id }) { entry ->
+                when (entry) {
+                    is ExploreEntry.Message -> {
+                        val identity = if (entry.value.role == ConversationRole.user) user else assistant
+                        ExploreIdentity(identity?.optString("name")?.takeIf(String::isNotBlank)
+                            ?: if (entry.value.role == ConversationRole.user) "用户" else "助手",
+                            exploreAvatar(identity), assets)
+                        WarmCard { Text(entry.value.text, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph)) }
+                    }
+                    is ExploreEntry.Card -> ExploreCard(conversation!!, entry.value, model, assets, assessment, workspace,
+                        pending.filter { request -> runner.isPending(request) && conversations.tool(request.conversationId, request.runId, request.toolCallId)?.state == ConversationToolState.waiting_user },
+                        enabled = !controlsLocked, onTarget = { target ->
+                            if (!latestGate) { model.leavePresentation(); latestCardDispatch(target) }
+                        }, onRequest = ::open)
+                }
+            }
+            if (stream.isNotEmpty()) item(key = "stream") {
+                ExploreIdentity(assistant?.optString("name")?.takeIf(String::isNotBlank) ?: "助手",
+                    exploreAvatar(assistant), assets)
+                WarmCard { Text(stream, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph)) }
+            }
+            currentProgress?.let { p -> item(key = "progress") {
+                val label = when (p.phase) {
+                    AgentPhase.receiving -> "正在回复"
+                    AgentPhase.executing_tool -> "正在处理"
+                    AgentPhase.waiting_user -> "等待你的操作"
+                    AgentPhase.cancelled -> "已停止"
+                    AgentPhase.failed -> "本次未完成"
+                    AgentPhase.interrupted -> "回复已中断"
+                    AgentPhase.needs_verification -> "结果待核实"
+                    AgentPhase.completed -> ""
+                }
+                if (label.isNotEmpty()) Text(label, style = MaterialTheme.typography.bodyLarge)
+                if (p.message.isNotBlank()) Text(p.message, style = MaterialTheme.typography.bodyLarge)
+                if (p.canContinueSavedResult) WarmActionButton("继续已保存结果", { model.continueSaved(modelId, p.runId) },
+                    enabled = !controlsLocked, style = WarmActionStyle.tonal)
+            } }
+            if (s.message.isNotBlank()) item(key = "message") { Text(s.message, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error) }
+            item(key = "tail") { Spacer(Modifier.height(1.dp)) }
+        }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
+            WarmIconButton(ItineraryIcons.plus, "添加内容", { model.sheet(ExploreSheet.attachments) })
+            OutlinedTextField(s.input, model::input, Modifier.weight(1f).heightIn(min = 56.dp).testTag("explore-input"),
+                enabled = conversation != null && !workspaceBusy, maxLines = 5, label = { Text("输入消息") })
+            if (running) WarmActionButton("停止", model::stop, enabled = !controlsLocked)
+            else WarmActionButton("发送", { model.send(modelId) }, enabled = !controlsLocked && s.input.isNotBlank() && conversation != null)
+        }
+    }
+    if (s.sheet == ExploreSheet.attachments) ModalBottomSheet(onDismissRequest = { model.sheet(ExploreSheet.none) }) {
+        Text("添加内容", Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge)
+        WarmActionButton("照片", model::photoAttachment, Modifier.fillMaxWidth().padding(horizontal = 16.dp), enabled = !controlsLocked && !running && conversation != null)
+        WarmActionButton("行程文本", { model.sheet(ExploreSheet.compose) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            enabled = conversation != null, style = WarmActionStyle.tonal)
+        WarmActionButton("取消", { model.sheet(ExploreSheet.none) }, Modifier.fillMaxWidth().padding(16.dp), style = WarmActionStyle.text)
+    }
+    if (s.sheet == ExploreSheet.compose) androidx.compose.ui.window.Dialog(onDismissRequest = { model.sheet(ExploreSheet.none) },
+        properties = androidx.compose.ui.window.DialogProperties(decorFitsSystemWindows = false)) {
+        val dialogView = LocalView.current
+        DisposableEffect(dialogView) {
+            val window = (dialogView.parent as DialogWindowProvider).window
+            // Compose 1.7's non-platform measure uses screenHeightDp rather than this window's frame.
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            onDispose { }
+        }
+        WarmFormPage("行程文本", onBack = { model.sheet(ExploreSheet.none) }, actions = {
+            WarmActionButton("放入消息", model::useComposedText, Modifier.fillMaxWidth(), enabled = s.compose.isNotBlank())
+        }) { OutlinedTextField(s.compose, model::compose, Modifier.fillMaxWidth().heightIn(min = 240.dp), label = { Text("输入或粘贴行程文本") }) }
+    }
+}
+
+@Composable
+private fun ExploreIdentity(name: String, avatar: String?, assets: AssetStore) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        ExploreAsset(avatar, assets, Modifier.size(32.dp).clip(CircleShape))
+        Text(name, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+internal fun ExploreAsset(assetId: String?, assets: AssetStore, modifier: Modifier) {
+    val bitmap by produceState<Bitmap?>(null, assetId) {
+        value = if (assetId == null) null else withContext(Dispatchers.IO) { BitmapFactory.decodeFile(assets.file(assetId).path) }
+    }
+    val image = bitmap
+    if (image == null) Icon(WarmIcons.explore, null, modifier, tint = MaterialTheme.colorScheme.primary)
+    else Image(image.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
+}
+
+private object ChatIcons {
+    private fun icon(name: String, draw: androidx.compose.ui.graphics.vector.PathBuilder.() -> Unit): ImageVector =
+        ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply { path(fill = null, stroke = androidx.compose.ui.graphics.SolidColor(Color.Black), strokeLineWidth = 1.8f, pathBuilder = draw) }.build()
+    val history = icon("history") { moveTo(3f, 11f); curveTo(3f, 6f, 7f, 3f, 12f, 3f); curveTo(17f, 3f, 21f, 7f, 21f, 12f); curveTo(21f, 17f, 17f, 21f, 12f, 21f); curveTo(8f, 21f, 5f, 19f, 4f, 16f); moveTo(3f, 5f); lineTo(3f, 11f); lineTo(8f, 11f); moveTo(12f, 7f); lineTo(12f, 12f); lineTo(16f, 14f) }
+}

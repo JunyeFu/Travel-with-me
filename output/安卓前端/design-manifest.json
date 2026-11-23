@@ -1,0 +1,567 @@
+{
+  "files": [
+    {
+      "file": "01-行程首页.png",
+      "pageId": "H01",
+      "figmaNodeId": "6:3271",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/H01.md"
+    },
+    {
+      "file": "02-地图半屏.png",
+      "pageId": "M02",
+      "figmaNodeId": "6:3499",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/M02.md"
+    },
+    {
+      "file": "03-地点详情-编辑态.png",
+      "pageId": "D_EDIT",
+      "figmaNodeId": "6:3628",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/D_EDIT.md"
+    },
+    {
+      "file": "03-地点详情-展示态.png",
+      "pageId": "D_SHOW",
+      "figmaNodeId": "7:235",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/D_SHOW.md"
+    },
+    {
+      "file": "04-编辑地点.png",
+      "pageId": "E04",
+      "figmaNodeId": "7:319",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/E04.md"
+    },
+    {
+      "file": "05-安排停留内页.png",
+      "pageId": "S05",
+      "figmaNodeId": "7:402",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/S05.md"
+    },
+    {
+      "file": "05-时间评估总览.png",
+      "pageId": "T05",
+      "figmaNodeId": "7:502",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/T05.md"
+    },
+    {
+      "file": "06-行程库.png",
+      "pageId": "L06",
+      "figmaNodeId": "7:681",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/L06.md"
+    },
+    {
+      "file": "07-探索-创建行程.png",
+      "pageId": "C07",
+      "figmaNodeId": "7:809",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/C07.md"
+    },
+    {
+      "file": "08-探索-评估与导出.png",
+      "pageId": "R08",
+      "figmaNodeId": "7:956",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/R08.md"
+    },
+    {
+      "file": "09-探索-助手设置.png",
+      "pageId": "P09",
+      "figmaNodeId": "7:1130",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/P09.md"
+    },
+    {
+      "file": "10-探索-服务配置.png",
+      "pageId": "K10",
+      "figmaNodeId": "7:1205",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/K10.md"
+    },
+    {
+      "file": "11-封面-旋转裁剪.png",
+      "pageId": "X11",
+      "figmaNodeId": "7:1295",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/X11.md"
+    },
+    {
+      "file": "12-封面-效果预览.png",
+      "pageId": "Y12",
+      "figmaNodeId": "7:1339",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-pages/Y12.md"
+    },
+    {
+      "file": "配套页面/A_SETTINGS-行程设置.png",
+      "pageId": "A_SETTINGS",
+      "figmaNodeId": "7:1381",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_SETTINGS.md"
+    },
+    {
+      "file": "配套页面/A_PHOTO-选择封面.png",
+      "pageId": "A_PHOTO",
+      "figmaNodeId": "7:1424",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_PHOTO.md"
+    },
+    {
+      "file": "配套页面/A_ICONS-选择图标.png",
+      "pageId": "A_ICONS",
+      "figmaNodeId": "7:1451",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_ICONS.md"
+    },
+    {
+      "file": "配套页面/A_CUSTOM-自定义信息.png",
+      "pageId": "A_CUSTOM",
+      "figmaNodeId": "7:1488",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_CUSTOM.md"
+    },
+    {
+      "file": "配套页面/A_TEXT-编辑名称.png",
+      "pageId": "A_TEXT",
+      "figmaNodeId": "7:1543",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_TEXT.md"
+    },
+    {
+      "file": "配套页面/A_SEARCH-搜索地点.png",
+      "pageId": "A_SEARCH",
+      "figmaNodeId": "7:1582",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_SEARCH.md"
+    },
+    {
+      "file": "配套页面/A_TIME-日期与时间.png",
+      "pageId": "A_TIME",
+      "figmaNodeId": "7:1611",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_TIME.md"
+    },
+    {
+      "file": "配套页面/A_APPOINTMENT-预约与固定时间.png",
+      "pageId": "A_APPOINTMENT",
+      "figmaNodeId": "7:1652",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_APPOINTMENT.md"
+    },
+    {
+      "file": "配套页面/A_DAY-当天安排.png",
+      "pageId": "A_DAY",
+      "figmaNodeId": "7:1681",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_DAY.md"
+    },
+    {
+      "file": "配套页面/A_DAYPLACE-选择起终点.png",
+      "pageId": "A_DAYPLACE",
+      "figmaNodeId": "110:3047",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_DAYPLACE.md"
+    },
+    {
+      "file": "配套页面/A_TRANSPORT-确认交通.png",
+      "pageId": "A_TRANSPORT",
+      "figmaNodeId": "7:1716",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_TRANSPORT.md"
+    },
+    {
+      "file": "配套页面/A_RESULT-时间评估.png",
+      "pageId": "A_RESULT",
+      "figmaNodeId": "7:1751",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_RESULT.md"
+    },
+    {
+      "file": "配套页面/A_NAV-高德路线.png",
+      "pageId": "A_NAV",
+      "figmaNodeId": "7:1786",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_NAV.md"
+    },
+    {
+      "file": "配套页面/A_HANDOFF-打开高德地图.png",
+      "pageId": "A_HANDOFF",
+      "figmaNodeId": "7:1817",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_HANDOFF.md"
+    },
+    {
+      "file": "配套页面/A_DAYNAV-当天导航.png",
+      "pageId": "A_DAYNAV",
+      "figmaNodeId": "7:1842",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_DAYNAV.md"
+    },
+    {
+      "file": "配套页面/A_MENU-亮马河漫步.png",
+      "pageId": "A_MENU",
+      "figmaNodeId": "7:1877",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_MENU.md"
+    },
+    {
+      "file": "配套页面/A_ADD-添加活动.png",
+      "pageId": "A_ADD",
+      "figmaNodeId": "7:1908",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_ADD.md"
+    },
+    {
+      "file": "配套页面/A_TRIPMENU-五一北京行程.png",
+      "pageId": "A_TRIPMENU",
+      "figmaNodeId": "7:1939",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_TRIPMENU.md"
+    },
+    {
+      "file": "配套页面/A_NEW-新建行程.png",
+      "pageId": "A_NEW",
+      "figmaNodeId": "7:1976",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_NEW.md"
+    },
+    {
+      "file": "配套页面/A_IMPORT-导入行程.png",
+      "pageId": "A_IMPORT",
+      "figmaNodeId": "7:2011",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_IMPORT.md"
+    },
+    {
+      "file": "配套页面/A_HISTORY-会话历史.png",
+      "pageId": "A_HISTORY",
+      "figmaNodeId": "7:2036",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_HISTORY.md"
+    },
+    {
+      "file": "配套页面/A_ADJUST-调整草稿.png",
+      "pageId": "A_ADJUST",
+      "figmaNodeId": "7:2067",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_ADJUST.md"
+    },
+    {
+      "file": "配套页面/A_ATTACH-添加内容.png",
+      "pageId": "A_ATTACH",
+      "figmaNodeId": "7:2108",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_ATTACH.md"
+    },
+    {
+      "file": "配套页面/A_COMPOSE-探索.png",
+      "pageId": "A_COMPOSE",
+      "figmaNodeId": "7:2133",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_COMPOSE.md"
+    },
+    {
+      "file": "配套页面/A_EXPORT-长图预览.png",
+      "pageId": "A_EXPORT",
+      "figmaNodeId": "7:2168",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_EXPORT.md"
+    },
+    {
+      "file": "配套页面/A_SAVED-已保存到相册.png",
+      "pageId": "A_SAVED",
+      "figmaNodeId": "7:2199",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_SAVED.md"
+    },
+    {
+      "file": "配套页面/A_SHARE-分享行程.png",
+      "pageId": "A_SHARE",
+      "figmaNodeId": "7:2224",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_SHARE.md"
+    },
+    {
+      "file": "配套页面/A_AVATAR-更换头像.png",
+      "pageId": "A_AVATAR",
+      "figmaNodeId": "7:2253",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_AVATAR.md"
+    },
+    {
+      "file": "配套页面/A_NAME-名字.png",
+      "pageId": "A_NAME",
+      "figmaNodeId": "7:2280",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_NAME.md"
+    },
+    {
+      "file": "配套页面/A_DEFAULTNAV-高德导航设置.png",
+      "pageId": "A_DEFAULTNAV",
+      "figmaNodeId": "7:2325",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_DEFAULTNAV.md"
+    },
+    {
+      "file": "配套页面/A_KEY-API Key.png",
+      "pageId": "A_KEY",
+      "figmaNodeId": "7:2360",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_KEY.md"
+    },
+    {
+      "file": "配套页面/A_MODEL-模型.png",
+      "pageId": "A_MODEL",
+      "figmaNodeId": "7:2399",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_MODEL.md"
+    },
+    {
+      "file": "配套页面/A_TEST-连接测试.png",
+      "pageId": "A_TEST",
+      "figmaNodeId": "7:2418",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_TEST.md"
+    },
+    {
+      "file": "配套页面/A_SDK-应用绑定信息.png",
+      "pageId": "A_SDK",
+      "figmaNodeId": "7:2443",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_SDK.md"
+    },
+    {
+      "file": "配套页面/A_ROTATED-裁剪封面.png",
+      "pageId": "A_ROTATED",
+      "figmaNodeId": "7:2462",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_ROTATED.md"
+    },
+    {
+      "file": "配套页面/A_ADJUSTED-裁剪封面.png",
+      "pageId": "A_ADJUSTED",
+      "figmaNodeId": "7:2506",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_ADJUSTED.md"
+    },
+    {
+      "file": "配套页面/A_HISTORY_SEARCH-搜索会话.png",
+      "pageId": "A_HISTORY_SEARCH",
+      "figmaNodeId": "44:2084",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_HISTORY_SEARCH.md"
+    },
+    {
+      "file": "配套页面/A_HISTORY_MENU-北京四日慢旅行.png",
+      "pageId": "A_HISTORY_MENU",
+      "figmaNodeId": "45:2327",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_HISTORY_MENU.md"
+    },
+    {
+      "file": "配套页面/A_HISTORY_DELETE-删除会话？.png",
+      "pageId": "A_HISTORY_DELETE",
+      "figmaNodeId": "45:2633",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_HISTORY_DELETE.md"
+    },
+    {
+      "file": "配套页面/A_DISPLAY-显示与排版.png",
+      "pageId": "A_DISPLAY",
+      "figmaNodeId": "170:3049",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_DISPLAY.md"
+    }
+  ],
+  "conditionalStates": [
+    {
+      "file": "条件状态/T05-评估过期.png",
+      "pageId": "T05",
+      "figmaNodeId": "7:502",
+      "width": 841,
+      "height": 1870
+    },
+    {
+      "file": "条件状态/A_RESULT-评估过期.png",
+      "pageId": "A_RESULT",
+      "figmaNodeId": "7:1751",
+      "width": 841,
+      "height": 1870
+    },
+    {
+      "file": "条件状态/A_NAV-路线待更新.png",
+      "pageId": "A_NAV",
+      "figmaNodeId": "7:1786",
+      "width": 841,
+      "height": 1870
+    }
+  ],
+  "supplementalStates": [
+    {
+      "file": "补充状态-行程库/A_SETTINGS_LIBRARY.png",
+      "pageId": "A_SETTINGS_LIBRARY",
+      "figmaNodeId": "231:2648",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_IMPORT_SOURCE.png",
+      "pageId": "A_IMPORT_SOURCE",
+      "figmaNodeId": "231:2705",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_TRIP_MANAGE.png",
+      "pageId": "A_TRIP_MANAGE",
+      "figmaNodeId": "231:2753",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_TRIP_DELETE.png",
+      "pageId": "A_TRIP_DELETE",
+      "figmaNodeId": "231:2767",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_TRIP_DELETE_OTHER.png",
+      "pageId": "A_TRIP_DELETE_OTHER",
+      "figmaNodeId": "231:2790",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_DRAFT_EDIT.png",
+      "pageId": "A_DRAFT_EDIT",
+      "figmaNodeId": "231:2813",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_DRAFT_EDIT_NEXT.png",
+      "pageId": "A_DRAFT_EDIT_NEXT",
+      "figmaNodeId": "233:2773",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_DRAFT_PICK_PLACE.png",
+      "pageId": "A_DRAFT_PICK_PLACE",
+      "figmaNodeId": "233:2794",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_IMPORT_OPTIONS.png",
+      "pageId": "A_IMPORT_OPTIONS",
+      "figmaNodeId": "237:2793",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    },
+    {
+      "file": "补充状态-行程库/A_DRAFT_OPTIONS.png",
+      "pageId": "A_DRAFT_OPTIONS",
+      "figmaNodeId": "237:2805",
+      "width": 841,
+      "height": 1870,
+      "designPlan": "../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md"
+    }
+  ],
+  "figma": {
+    "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+    "url": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr",
+    "prototypeUrl": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3271&starting-point-node-id=6%3A3271&scaling=scale-down",
+    "screens": 54,
+    "mainPages": 14,
+    "auxStates": 40,
+    "controls": 353,
+    "nativeSpecs": [
+      "11:1363",
+      "11:1528"
+    ],
+    "verification": "../frontend-density-settings-20261116/verification.json",
+    "bindings": 370,
+    "scenarios": 60,
+    "review": "../frontend-density-settings-20261116/library-review.md",
+    "visualReviews": {
+      "main": "../frontend-density-settings-20261116/library-review.md",
+      "aux": "../frontend-density-settings-20261116/aux-visual-review.md",
+      "display": "../frontend-density-settings-20261116/actual-display-review.md"
+    },
+    "bindingsRecord": "../frontend-density-settings-20261116/current-state.json",
+    "previousSpecReadback": "../frontend-audit-20261116/spec-readback.json",
+    "specSections": "../assessment-flow-revision-20261116/spec-sections.json",
+    "specReadback": "../frontend-density-settings-20261116/spec-readback.json"
+  }
+}

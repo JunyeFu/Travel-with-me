@@ -46,11 +46,17 @@
     "accepted": true,
     "expected": {
       "status": "within-window",
-      "completion": [34200, 34200],
+      "completion": [
+        34200,
+        34200
+      ],
       "conflicts": [
         {
           "eventId": "e",
-          "late": [600, 600]
+          "late": [
+            600,
+            600
+          ]
         }
       ]
     }
@@ -102,7 +108,10 @@
     "accepted": true,
     "expected": {
       "status": "within-window",
-      "completion": [34800, 35400],
+      "completion": [
+        34800,
+        35400
+      ],
       "conflicts": []
     }
   },
@@ -169,11 +178,17 @@
     "accepted": true,
     "expected": {
       "status": "within-window",
-      "completion": [34800, 36000],
+      "completion": [
+        34800,
+        36000
+      ],
       "conflicts": [
         {
           "eventId": "e2",
-          "late": [0, 1200]
+          "late": [
+            0,
+            1200
+          ]
         }
       ]
     }
@@ -225,7 +240,10 @@
     "accepted": true,
     "expected": {
       "status": "within-window",
-      "completion": [34200, 34200],
+      "completion": [
+        34200,
+        34200
+      ],
       "conflicts": []
     }
   },
@@ -276,7 +294,10 @@
     "accepted": true,
     "expected": {
       "status": "within-window",
-      "completion": [87600, 88200],
+      "completion": [
+        87600,
+        88200
+      ],
       "conflicts": []
     }
   },
@@ -326,7 +347,10 @@
     "accepted": true,
     "expected": {
       "status": "within-window",
-      "completion": [33030, 33630],
+      "completion": [
+        33030,
+        33630
+      ],
       "conflicts": []
     }
   },
@@ -570,7 +594,10 @@
     "accepted": false,
     "expected": {
       "status": "overrun",
-      "completion": [173400, 173400],
+      "completion": [
+        173400,
+        173400
+      ],
       "conflicts": []
     }
   }
