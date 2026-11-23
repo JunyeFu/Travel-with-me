@@ -64,10 +64,13 @@ import java.time.LocalTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.travel.journal.*
+import me.travel.journal.application.verifiedMapCoordinate
 import me.travel.journal.data.MutationResult
 import me.travel.journal.services.AmapCoordinate
 import me.travel.journal.services.AmapResult
 import me.travel.journal.ui.components.*
+import me.travel.journal.ui.map.AmapMapContent
+import me.travel.journal.ui.map.AmapMarker
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
 import kotlin.math.ceil
@@ -87,7 +90,7 @@ fun ItineraryHost(
     onAssistant: (String, String?, String?) -> Unit,
     modifier: Modifier = Modifier, assistantName: String = "随行",
     bottomBar: @Composable () -> Unit = {},
-    mapContent: (@Composable (ActivityRef, Modifier) -> Unit)? = null,
+    mapContent: (@Composable (AmapMapContent, Modifier) -> Unit)? = null,
 ) {
     val core by model.workspace.collectAsStateWithLifecycle()
     val extensions by model.extensions.collectAsStateWithLifecycle()
@@ -141,14 +144,17 @@ fun ItineraryHost(
                     Text(listOf(if (dayIndex >= 0) "Day ${dayIndex + 1}" else "未排期", period).filter(String::isNotBlank).joinToString(" · "),
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                 }
-                val coordinate = AmapCoordinate.fromLocation(location)
+                val coordinate = verifiedMapCoordinate(location)
                 Box(Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(14.dp))
                     .background(MaterialTheme.colorScheme.primaryContainer)) {
-                    if (mapContent != null && coordinate != null) mapContent(actualRef, Modifier.fillMaxSize())
-                    else if (ref.tripId == BeijingExample && coordinate == RiverExamplePoint) RiverExampleMap(Modifier.fillMaxSize())
+                    if (ref.tripId == BeijingExample && coordinate == RiverExamplePoint) RiverExampleMap(Modifier.fillMaxSize())
                     else Column(Modifier.padding(12.dp).align(Alignment.CenterStart)) {
                         Text(place, style = MaterialTheme.typography.bodyLarge)
                         Text(if (coordinate != null) "在地图查看" else "尚无核实坐标", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (mapContent != null && coordinate != null) {
+                        val marker = AmapMarker(actualRef.eventId, actual.event.title(), coordinate)
+                        mapContent(AmapMapContent(listOf(marker), emptyList(), coordinate, marker.eventId), Modifier.fillMaxSize())
                     }
                     Box(Modifier.matchParentSize().semantics { contentDescription = "在地图查看" }.clickable(role = Role.Button) {
                         if (model.custom == null || model.commitCustom().accepted) onMap(ref.tripId, actual.dayId, ref.eventId)

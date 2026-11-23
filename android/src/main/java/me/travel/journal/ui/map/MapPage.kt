@@ -55,6 +55,7 @@ fun MapPage(
     onBack: (() -> Unit)? = null,
     bottomBar: @Composable () -> Unit = {},
     onSdkState: ((AmapSdkState) -> Unit)? = null,
+    privacyAgreed: MutableState<Boolean> = rememberSaveable { mutableStateOf(false) },
 ) = key(selection.tripId) {
     val core by actions.workspace.collectAsStateWithLifecycle()
     val snapshot = remember(core, selection) { actions.map(selection) }
@@ -70,9 +71,9 @@ fun MapPage(
     var unavailableName by rememberSaveable { mutableStateOf("") }
     var unavailableMode by rememberSaveable { mutableStateOf("") }
     var privacyShown by rememberSaveable { mutableStateOf(false) }
-    var privacyAgreed by rememberSaveable { mutableStateOf(false) }
     var sdkState by remember { mutableStateOf<AmapSdkState?>(null) }
-    val privacy = AmapPrivacyConsent(privacyShown, privacyShown, privacyAgreed)
+    val shown = privacyShown || privacyAgreed.value
+    val privacy = AmapPrivacyConsent(shown, shown, privacyAgreed.value)
     DisposableEffect(selection) { onDispose { navigationJob?.cancel() } }
     fun leave(action: () -> Unit) { navigationJob?.cancel(); action() }
     val back: (() -> Unit)? = onBack?.let { callback -> { leave(callback) } }
@@ -181,7 +182,7 @@ fun MapPage(
                                         }
                                     }, style = WarmActionStyle.text)
                                     SideEffect { privacyShown = true }
-                                    WarmActionButton("同意并显示地图", { privacyAgreed = true }, enabled = privacyShown)
+                                    WarmActionButton("同意并显示地图", { privacyAgreed.value = true }, enabled = privacyShown)
                                 }
                                 AmapSdkState.RestartRequired -> Text("地图配置已变更，请重新启动应用后查看地图。", style = MaterialTheme.typography.bodyLarge)
                                 AmapSdkState.InitializationFailed -> {
