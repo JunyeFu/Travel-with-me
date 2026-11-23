@@ -1,0 +1,223 @@
+{
+  "card": "W-B04",
+  "app": {
+    "applicationId": "me.travel.journal",
+    "versionName": "0.1",
+    "variant": "debug",
+    "androidApi": 35
+  },
+  "reference": {
+    "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1751",
+    "exports": [
+      "output/安卓前端/配套页面/A_RESULT-时间评估.png",
+      "output/安卓前端/条件状态/A_RESULT-评估过期.png"
+    ]
+  },
+  "viewports": {
+    "standard": {
+      "widthDp": 360,
+      "systemFontScale": 1.0
+    },
+    "large": {
+      "widthDp": 320,
+      "systemFontScale": 2.0
+    }
+  },
+  "images": {
+    "default": "default.png",
+    "updated": "updated.png",
+    "late": "late.png",
+    "possible": "possible.png",
+    "conflict": "conflict.png",
+    "missing": "missing.png",
+    "overnight": "overnight.png",
+    "expired": "expired.png",
+    "large": "large.png"
+  },
+  "normalApp": {
+    "route-checks": {
+      "passed": [
+        "default-complete",
+        "overview-same-day",
+        "s05-formal-save-recalculates",
+        "schedule-same-day",
+        "real-boundary-save-hides-old-result",
+        "expired-repair-opens-same-day",
+        "optimize-disabled-without-host"
+      ],
+      "initialBounds": {
+        "预计结束": [
+          74,
+          374,
+          413,
+          427
+        ],
+        "19:20": [
+          413,
+          363,
+          881,
+          437
+        ],
+        "目标结束": [
+          69,
+          536,
+          213,
+          589
+        ],
+        "可用余量": [
+          520,
+          536,
+          664,
+          589
+        ],
+        "40分钟": [
+          520,
+          605,
+          702,
+          679
+        ]
+      }
+    },
+    "ui-results": {
+      "passed": [
+        "complete",
+        "updated",
+        "overrun",
+        "possible-overrun",
+        "exact-deadline",
+        "appointment-conflict",
+        "missing-stay",
+        "cross-midnight",
+        "expired-original-endpoints",
+        "expired-back-to-overview",
+        "stable-metric-columns"
+      ],
+      "defaultBounds": {
+        "预计结束": [
+          74,
+          374,
+          413,
+          427
+        ],
+        "19:20": [
+          413,
+          363,
+          881,
+          437
+        ],
+        "目标结束": [
+          69,
+          536,
+          213,
+          589
+        ],
+        "可用余量": [
+          520,
+          536,
+          664,
+          589
+        ],
+        "40分钟": [
+          520,
+          605,
+          702,
+          679
+        ]
+      },
+      "updatedBounds": {
+        "预计结束": [
+          74,
+          374,
+          413,
+          427
+        ],
+        "19:13": [
+          413,
+          363,
+          881,
+          437
+        ],
+        "目标结束": [
+          69,
+          536,
+          213,
+          589
+        ],
+        "可用余量": [
+          520,
+          536,
+          664,
+          589
+        ],
+        "47分钟": [
+          520,
+          605,
+          702,
+          679
+        ]
+      }
+    },
+    "large-results": {
+      "passed": [
+        "metric-stack",
+        "scroll-to-return"
+      ],
+      "layout": [
+        [
+          69,
+          710,
+          341,
+          808
+        ],
+        [
+          69,
+          1026,
+          341,
+          1124
+        ]
+      ]
+    }
+  },
+  "native": {
+    "assessment": 23,
+    "fixedWebNativeCases": 11,
+    "capabilityParity": 36,
+    "theme": 20,
+    "equalTabularWidthsPx": [
+      [
+        90,
+        90,
+        90
+      ],
+      [
+        117,
+        117,
+        117
+      ]
+    ],
+    "manualVsRegisteredF10": [
+      {
+        "status": "incomplete",
+        "latest": false,
+        "completionSeconds": null,
+        "deadlineSeconds": 64800,
+        "marginSeconds": null
+      },
+      {
+        "status": "within-window",
+        "latest": true,
+        "completionSeconds": [
+          34200,
+          34800
+        ],
+        "deadlineSeconds": 39600,
+        "marginSeconds": [
+          4800,
+          5400
+        ]
+      }
+    ]
+  },
+  "designRules": "原型指标采用无投影填色；完成与余量来自独立合成档案的正式计划。机动时间显示是否有计算余量。无优化宿主时按钮禁用，系统栏由 Android 呈现。",
+  "providerNetworkRequests": 0
+}

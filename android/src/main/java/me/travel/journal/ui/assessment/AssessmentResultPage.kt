@@ -4,12 +4,22 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -28,51 +38,167 @@ fun AssessmentResultPage(
     val current by service.changes.collectAsState()
     val assessment = remember(current, tripId, dayId) { service.evaluateDay(tripId, dayId) }
     val preferences = LocalDisplayPreferences.current
+    val id = assessment.dayId
     BackHandler(onBack = onBack)
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("assessment-result")) {
-        WarmTopBar("时间评估", onBack = onBack)
-        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
+        WarmCenteredTopBar("时间评估", onBack)
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())
+            .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp)) {
-            if (assessment.availability == AssessmentAvailability.available) {
-                Text("${assessment.tripTitle} · ${assessment.dayTitle}", style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (assessment.complete) {
-                AssessmentSummary(assessment)
-                WarmCard {
-                    WarmInfoRow("地点停留", "已设置有效区间")
-                    WarmInfoRow("交通", "首尾和站间耗时齐全")
-                    WarmInfoRow("预约", if (assessment.conflicts.isEmpty()) "无迟到冲突" else "存在迟到风险")
+            val action = Modifier.fillMaxWidth().minimumInteractiveComponentSize().heightIn(min = 44.dp)
+            when {
+                assessment.complete && id != null -> {
+                    CurrentAssessment(assessment)
+                    WarmActionButton("查看日程", { onViewSchedule(tripId, id) }, action)
+                    WarmActionButton("优化安排", { onOptimize?.invoke(tripId, id) }, action,
+                        enabled = onOptimize != null, style = WarmActionStyle.tonal)
+                    WarmActionButton("返回评估总览", { onOverview(tripId, dayId) }, action, style = WarmActionStyle.text)
                 }
-                if (assessment.conflicts.isNotEmpty()) WarmCard {
-                    assessment.conflicts.forEach { conflict ->
-                        Text("${conflict.title}：${if (conflict.lateSeconds.min > 0) "预约迟到" else "预约可能迟到"} ${durationRange(conflict.lateSeconds)}",
-                            style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
+                assessment.availability == AssessmentAvailability.available && !assessment.latest && id != null -> {
+                    Text("路线需要更新", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                    Text("更新相关路段的耗时后再评估。", style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (assessment.startPlace.isNotBlank()) AssessmentEndpoint("起点", assessment.startPlace)
+                    if (assessment.endPlace.isNotBlank()) AssessmentEndpoint("终点", assessment.endPlace)
+                    assessment.missing.filterNot { it == "取得真实路段耗时并确认交通方式" }.forEach {
+                        Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading))
+                    }
+                    if (assessment.needsDaySettings) {
+                        WarmActionButton("补齐当天设置", { onEditDay(tripId, id) }, action, style = WarmActionStyle.tonal)
+                    }
+                    WarmActionButton("返回停留与交通", { onArrange(tripId, id) }, action)
+                }
+                else -> {
+                    val available = assessment.availability == AssessmentAvailability.available
+                    WarmCard {
+                        Text(if (available) "资料待补" else "请选择有效目标", style = MaterialTheme.typography.titleSmall)
+                        assessment.missing.forEach {
+                            Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading))
+                        }
+                    }
+                    if (available && id != null) {
+                        if (assessment.needsDaySettings) WarmActionButton("补齐当天设置", { onEditDay(tripId, id) }, action)
+                        WarmActionButton("返回停留与交通", { onArrange(tripId, id) }, action,
+                            style = if (assessment.needsDaySettings) WarmActionStyle.tonal else WarmActionStyle.primary)
+                    }
+                    WarmActionButton("返回评估总览", { onOverview(tripId, dayId) }, action, style = WarmActionStyle.text)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CurrentAssessment(assessment: DayAssessment) {
+    val preferences = LocalDisplayPreferences.current
+    val colors = MaterialTheme.colorScheme
+    val typography = MaterialTheme.typography
+    val success = assessment.status == "within-window" && assessment.conflicts.isEmpty()
+    val statusColor = if (success) colors.tertiary else colors.error
+    val margin = assessment.marginSeconds!!
+    val mixedMargin = margin.min < 0 && margin.max >= 0
+    val marginText = marginValue(margin, separator = "\n", compact = true)
+    val marginStyle = if (mixedMargin) typography.titleSmall.copy(fontWeight = FontWeight.Bold, lineBreak = LineBreak.Heading)
+        else resultValueStyle()
+    val label = when {
+        !success -> assessmentLabel(assessment)
+        margin.min > 0 -> "时间充裕"
+        else -> "预计按时"
+    }
+    val completion = clockRange(assessment.completionSeconds!!, compact = true)
+    val gap = preferences.verticalGapDp.dp
+    val padding = preferences.cardDensity.paddingDp.dp
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        val width = maxWidth * preferences.cardWidthRatio
+        val stack = width < 280.dp || LocalDensity.current.fontScale * preferences.fontScale > 1.3f
+        Column(Modifier.width(width), verticalArrangement = Arrangement.spacedBy(gap)) {
+            Surface(Modifier.fillMaxWidth().heightIn(min = maxOf(96.dp, preferences.cardDensity.minHeightDp.dp)),
+                shape = RoundedCornerShape(16.dp), color = colors.primaryContainer, contentColor = colors.onSurface) {
+                Column(Modifier.padding(start = 16.dp, end = 12.dp, top = padding + 4.dp, bottom = padding + 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Icon(if (success) WarmIcons.check else WarmIcons.clock, null, Modifier.size(32.dp), tint = statusColor)
+                        Text(label, style = typography.titleSmall.copy(fontWeight = FontWeight.Bold, lineBreak = LineBreak.Heading),
+                            color = statusColor)
+                    }
+                    if (stack) Column {
+                        Text("预计结束", style = typography.bodySmall, color = colors.onSurfaceVariant)
+                        Text(completion, style = resultValueStyle())
+                    } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text("预计结束", Modifier.weight(.42f), style = typography.bodySmall, color = colors.onSurfaceVariant)
+                        Text(completion, Modifier.weight(.58f), style = resultValueStyle())
                     }
                 }
-            } else {
-                WarmCard {
-                    Text(if (assessment.availability != AssessmentAvailability.available) "请选择有效目标"
-                        else if (!assessment.latest) "评估待更新" else "资料待补", style = MaterialTheme.typography.titleSmall)
-                    assessment.missing.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
-                    if (assessment.availability == AssessmentAvailability.available) {
-                        if (assessment.startPlace.isNotBlank()) WarmInfoRow("起点", assessment.startPlace)
-                        if (assessment.endPlace.isNotBlank()) WarmInfoRow("终点", assessment.endPlace)
-                    }
-                }
-                val id = assessment.dayId
-                if (assessment.availability == AssessmentAvailability.available && id != null) {
-                    if (assessment.needsDaySettings) WarmActionButton("补齐当天设置", { onEditDay(tripId, id) }, Modifier.fillMaxWidth())
-                    WarmActionButton("返回停留与交通", { onArrange(tripId, id) }, Modifier.fillMaxWidth(), style = WarmActionStyle.tonal)
-                }
             }
-            val id = assessment.dayId
-            if (assessment.complete && id != null) {
-                WarmActionButton("查看日程", { onViewSchedule(tripId, id) }, Modifier.fillMaxWidth())
-                WarmActionButton("优化安排", { onOptimize?.invoke(tripId, id) }, Modifier.fillMaxWidth(),
-                    enabled = onOptimize != null, style = WarmActionStyle.tonal)
+            if (stack) Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                AssessmentMetric("目标结束", dayClock(assessment.deadlineSeconds!!), Modifier.fillMaxWidth())
+                AssessmentMetric(marginLabel(margin), marginText, Modifier.fillMaxWidth(), marginStyle)
+            } else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(preferences.horizontalGapDp.dp)) {
+                AssessmentMetric("目标结束", dayClock(assessment.deadlineSeconds!!), Modifier.weight(1f).fillMaxHeight())
+                AssessmentMetric(marginLabel(margin), marginText, Modifier.weight(1f).fillMaxHeight(), marginStyle)
             }
-            WarmActionButton("返回评估总览", { onOverview(tripId, dayId) }, Modifier.fillMaxWidth(), style = WarmActionStyle.text)
+        }
+    }
+    AssessmentFact(WarmIcons.place, "地点停留", "已安排")
+    AssessmentFact(WarmIcons.transport, "交通", "已确认")
+    AssessmentFact(WarmIcons.clock, "机动时间", when {
+        margin.min > 0 -> "有余量"
+        margin.max <= 0 -> "无余量"
+        else -> "不确定"
+    })
+    if (assessment.conflicts.isNotEmpty()) WarmCard {
+        assessment.conflicts.forEach { conflict ->
+            val lateness = if (conflict.lateSeconds.min > 0) "预约迟到" else "预约可能迟到"
+            Text("${conflict.title}：$lateness ${durationRange(conflict.lateSeconds)}",
+                style = typography.bodyLarge.copy(lineBreak = LineBreak.Heading), color = colors.error)
+        }
+    }
+}
+
+@Composable
+private fun resultValueStyle() = MaterialTheme.typography.headlineSmall.copy(
+    fontWeight = FontWeight.Bold, lineBreak = LineBreak.Heading)
+
+@Composable
+private fun AssessmentMetric(label: String, value: String, modifier: Modifier, style: TextStyle = resultValueStyle()) {
+    val preferences = LocalDisplayPreferences.current
+    val colors = MaterialTheme.colorScheme
+    Surface(modifier.heightIn(min = maxOf(88.dp, preferences.cardDensity.minHeightDp.dp)),
+        shape = RoundedCornerShape(14.dp), color = colors.primaryContainer, contentColor = colors.onSurface) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = preferences.cardDensity.paddingDp.dp + 4.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(label, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(value, style = style)
+        }
+    }
+}
+
+@Composable
+private fun AssessmentFact(icon: ImageVector, label: String, value: String) {
+    val typography = MaterialTheme.typography
+    val colors = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(LocalDisplayPreferences.current.horizontalGapDp.dp)) {
+        Icon(icon, null, Modifier.size(24.dp), tint = colors.onSurfaceVariant)
+        Text(label, Modifier.weight(.61f), style = typography.titleSmall)
+        Text(value, Modifier.weight(.39f), style = typography.bodySmall, color = colors.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun AssessmentEndpoint(label: String, place: String) {
+    val preferences = LocalDisplayPreferences.current
+    val colors = MaterialTheme.colorScheme
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Surface(Modifier.width(maxWidth * preferences.cardWidthRatio).heightIn(min = preferences.cardDensity.minHeightDp.dp),
+            shape = RoundedCornerShape(16.dp), color = colors.surface) {
+            Row(Modifier.padding(horizontal = 12.dp, vertical = preferences.cardDensity.paddingDp.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(preferences.horizontalGapDp.dp)) {
+                Text(label, Modifier.weight(.26f), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
+                Text(place, Modifier.weight(.74f), style = MaterialTheme.typography.titleSmall.copy(lineBreak = LineBreak.Heading))
+            }
         }
     }
 }
@@ -85,30 +211,47 @@ fun AssessmentSummary(assessment: DayAssessment, modifier: Modifier = Modifier) 
             Text(if (!assessment.latest) "评估待更新" else "资料待补", style = MaterialTheme.typography.titleSmall)
             Text(assessment.missing.joinToString("；"), style = MaterialTheme.typography.bodyLarge)
         } else {
-            val label = when (assessment.status) {
-                "overrun" -> "超时"
-                "possible-overrun" -> "可能超时"
-                else -> if (assessment.conflicts.isEmpty()) "时间充足" else "终点可按时抵达"
-            }
-            Text(label, style = MaterialTheme.typography.titleSmall,
+            Text(assessmentLabel(assessment), style = MaterialTheme.typography.titleSmall,
                 color = if (assessment.status != "within-window" || assessment.conflicts.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
             Text("预计结束", style = MaterialTheme.typography.bodySmall)
-            val completion = assessment.completionSeconds!!
-            Text(if (completion.min == completion.max) dayClock(completion.min) else "${dayClock(completion.min)}–${dayClock(completion.max)}",
-                style = MaterialTheme.typography.headlineSmall)
+            Text(clockRange(assessment.completionSeconds!!), style = MaterialTheme.typography.headlineSmall)
             WarmInfoRow("目标结束", dayClock(assessment.deadlineSeconds!!))
             val margin = assessment.marginSeconds!!
-            WarmInfoRow(if (margin.min >= 0) "可用余量" else if (margin.max < 0) "超时区间" else "余量／超时", when {
-                margin.min >= 0 -> durationRange(margin)
-                margin.max < 0 -> durationRange(AssessmentRange(abs(margin.max), abs(margin.min)))
-                else -> "最多超时${duration(abs(margin.min))}，最多余量${duration(margin.max)}"
-            })
+            WarmInfoRow(marginLabel(margin), marginValue(margin))
         }
     }
 }
 
-private fun durationRange(range: AssessmentRange): String = if (range.min == range.max) duration(range.min)
-    else "${duration(range.min)}–${duration(range.max)}"
+private fun assessmentLabel(assessment: DayAssessment) = when (assessment.status) {
+    "overrun" -> "超时"
+    "possible-overrun" -> "可能超时"
+    else -> if (assessment.conflicts.isEmpty()) "时间充足" else "终点可按时抵达"
+}
+
+private fun clockRange(range: AssessmentRange, compact: Boolean = false): String {
+    val start = dayClock(range.min)
+    if (range.min == range.max) return start
+    val end = dayClock(range.max)
+    return "$start–${if (compact && start.startsWith("次日 ")) end.removePrefix("次日 ") else end}"
+}
+
+private fun marginLabel(margin: AssessmentRange) = when {
+    margin.min >= 0 -> "可用余量"
+    margin.max < 0 -> "超时区间"
+    else -> "余量／超时"
+}
+
+private fun marginValue(margin: AssessmentRange, separator: String = "，", compact: Boolean = false) = when {
+    margin.min >= 0 -> durationRange(margin, compact)
+    margin.max < 0 -> durationRange(AssessmentRange(abs(margin.max), abs(margin.min)), compact)
+    else -> "最多超时${duration(abs(margin.min))}${separator}最多余量${duration(margin.max)}"
+}
+
+private fun durationRange(range: AssessmentRange, compact: Boolean = false): String = when {
+    range.min == range.max -> duration(range.min)
+    compact && range.min % 60 == 0.0 && range.max % 60 == 0.0 -> "${(range.min / 60).toLong()}–${(range.max / 60).toLong()}分钟"
+    else -> "${duration(range.min)}–${duration(range.max)}"
+}
 private fun duration(seconds: Double): String {
     val value = ceil(abs(seconds)).toLong()
     return if (value % 60 == 0L) "${value / 60}分钟" else "${value / 60}分${value % 60}秒"
