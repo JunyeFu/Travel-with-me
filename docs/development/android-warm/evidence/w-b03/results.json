@@ -1,0 +1,28 @@
+{
+  "environment": "Pixel 9a emulator, Android API 35, 420 dpi",
+  "narrowOverview": {
+    "viewportDp": 320,
+    "systemFontScale": 2.0,
+    "fixture": "Beijing sample with an empty fifth day",
+    "selectedFromItinerary": "Day 5",
+    "visibleOnEntryBefore": ["全部", "Day 1", "Day 2"],
+    "day5TabWidthPxOnEntryAfter": 315,
+    "day5SelectedOnEntryAfter": true,
+    "earlierDatesReachableBySwipe": true,
+    "day5SelectedAfterSwipeBack": true,
+    "selectedAfterTappingDay4": "Day 4"
+  },
+  "defaultOverview": {
+    "viewportDp": 360,
+    "systemFontScale": 1.0,
+    "selectedFromItinerary": "Day 3",
+    "dateStripPixelsAndBoundsUnchanged": true,
+    "day3SelectedAfterStayTransportRoundTrip": true
+  },
+  "instrumentation": [
+    { "phase": "dayplan-draft", "passed": 34, "total": 34 },
+    { "phase": "dayplan-closure", "passed": 7, "total": 7 },
+    { "phase": "assessment", "passed": 23, "total": 23 },
+    { "phase": "root-navigation", "passed": 32, "total": 32 }
+  ]
+}

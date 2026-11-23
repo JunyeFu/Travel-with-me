@@ -253,8 +253,9 @@ object WarmDayPlanDraftChecks {
                 assessmentBefore.marginSeconds != assessmentAfter.marginSeconds && cuts.legs(snapshot(cuts)).all(::realRoad) &&
                 oldTickets.all { cuts.accepts(snapshot(cuts), it) } && preparedBefore.input == preparedAfter.input &&
                 preparedBefore.input.orderedStops.all { it.coordinate != null } &&
-                preparedBefore.prepared is PreparedNavigation.Unsupported &&
-                preparedAfter.prepared is PreparedNavigation.Unsupported && preparedAfter.prepared == preparedBefore.prepared,
+                // This fixture is a supported walking route with two waypoints.
+                preparedBefore.prepared is PreparedNavigation.Ready &&
+                preparedAfter.prepared == preparedBefore.prepared,
             obj("beforeAssessment" to assessmentBefore.toJson(), "afterAssessment" to assessmentAfter.toJson(),
                 "roadsStillCurrent" to cuts.legs(snapshot(cuts)).all(::realRoad), "navigationInputSame" to (preparedBefore.input == preparedAfter.input),
                 "navigationBefore" to preparedBefore.prepared.toString(), "navigationAfter" to preparedAfter.prepared.toString()))

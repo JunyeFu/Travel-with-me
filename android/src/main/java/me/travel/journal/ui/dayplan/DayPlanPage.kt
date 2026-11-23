@@ -120,7 +120,10 @@ fun DayPlanPage(
                             DayPlanPageKind.overview -> {
                                 if (trip != null) {
                                     DayPlanCover(trip, overviewHost?.cover, overviewHost?.let { { overviewAction(it.onSchedule) } })
-                                    DayPlanDates(trip, dayId, Modifier.padding(bottom = 4.dp)) { model.stopQueries(); onSelectDay(it) }
+                                    DayPlanDates(trip, dayId, Modifier.padding(bottom = 4.dp), revealSelection = true) {
+                                        model.stopQueries()
+                                        onSelectDay(it)
+                                    }
                                 }
                                 val service = remember(actions) { DayPlanService(actions.workspace) }
                                 val assessment = remember(raw, key) { key?.let { service.evaluateDay(it.tripId, it.dayId) } }
