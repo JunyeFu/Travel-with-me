@@ -15,12 +15,12 @@ Android当前入口：[暖色版软件架构](architecture/android-warm-architec
 
 ## Architecture
 
-| Document                                                 | Owner scope                                                                  |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [Architecture overview](../ARCHITECTURE.md)              | implemented architecture, ADRs and module boundaries                         |
-| [暖色版 Android 软件架构](architecture/android-warm-architecture.md) | 手机目标分层、页面职责、Agent同权操作、数据存储与现有源码接入 |
-| [2D data foundation](architecture/2d-data-foundation.md) | active 2D geographic fact contract                                           |
-| [RAG upgrade plan](architecture/rag-upgrade-plan.md)     | RAG architecture, phased implementation, embedding/vector store tech choices |
+| Document                                                             | Owner scope                                                                  |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Architecture overview](../ARCHITECTURE.md)                          | implemented architecture, ADRs and module boundaries                         |
+| [暖色版 Android 软件架构](architecture/android-warm-architecture.md) | 手机目标分层、页面职责、Agent同权操作、数据存储与现有源码接入                |
+| [2D data foundation](architecture/2d-data-foundation.md)             | active 2D geographic fact contract                                           |
+| [RAG upgrade plan](architecture/rag-upgrade-plan.md)                 | RAG architecture, phased implementation, embedding/vector store tech choices |
 
 ### Archived 3D references
 
