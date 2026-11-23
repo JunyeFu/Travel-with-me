@@ -62,7 +62,7 @@
 | [W-C02 高德地图、地点与道路生产接入](cards/W-C02.md) | P1 | [W-V03](cards/W-V03.md)、[W-C01](cards/W-C01.md) | Web 查询与内嵌地图直连已验，待同名 POI 绑定、道路异常及旧 Web BFF 复核 |
 | [W-C03 DeepSeek生产客户端与结构化请求](cards/W-C03.md) | P1 | [W-V02](cards/W-V02.md)、[W-C01](cards/W-C01.md) | 完成（原验收 3/3，原生协议 23/23，真实工具往返及同一结构化攻略候选已验） |
 | [W-U01 暖色主题与自适应基础组件](cards/W-U01.md) | P1 | [W-V01](cards/W-V01.md)、[W-D04](cards/W-D04.md) | 完成。320dp／200% 的四个底栏标签及选中态通过，360dp 默认底栏逐像素一致 |
-| [W-U02 四根导航、返回上下文与状态宿主](cards/W-U02.md) | P1 | [W-D01](cards/W-D01.md)、[W-U01](cards/W-U01.md) | 详情小地图已接高德 SDK；四根底栏、大字、详情两入口与 L06 往返模拟器已验。待 vivo 验真实小地图和触摸回程 |
+| [W-U02 四根导航、返回上下文与状态宿主](cards/W-U02.md) | P1 | [W-D01](cards/W-D01.md)、[W-U01](cards/W-U01.md) | 详情小地图及双入口回程通过 vivo 验收；四根底栏、大字及 L06 往返通过模拟器验收。待整页 Figma 对照 |
 | [W-U03 资料、服务配置与显示设置页面](cards/W-U03.md) | P1 | [W-U02](cards/W-U02.md)、[W-D03](cards/W-D03.md)、[W-D04](cards/W-D04.md)、[W-C01](cards/W-C01.md)、[W-C02](cards/W-C02.md)、[W-C03](cards/W-C03.md)、[W-M01](cards/W-M01.md) | Figma 返工待验。原验收 2/3，已取得三项服务真机结果，待复核设置页 SDK 测试状态 |
 | [W-B01 行程时间线、详情与活动编辑](cards/W-B01.md) | P1 | [W-U02](cards/W-U02.md)、[W-D02](cards/W-D02.md)、[W-C02](cards/W-C02.md)、[W-D03](cards/W-D03.md) | 完成（十一页 Figma 对照、标准 20/20、真实双入口 10/10） |
 | [W-B02 行程库、工作区与真实攻略导入](cards/W-B02.md) | P1 | [W-U02](cards/W-U02.md)、[W-D02](cards/W-D02.md)、[W-C03](cards/W-C03.md)、[W-C02](cards/W-C02.md) | Figma 返工完成（原六页、所属补充状态、相关操作及窄屏复验通过）。原三项验收沿用已有候选。 |
