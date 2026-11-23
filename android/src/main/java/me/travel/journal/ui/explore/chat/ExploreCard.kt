@@ -1,0 +1,201 @@
+package me.travel.journal.ui.explore.chat
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import me.travel.journal.DialogPage
+import me.travel.journal.agent.*
+import me.travel.journal.application.ArtifactRef
+import me.travel.journal.application.DayPlanService
+import me.travel.journal.data.*
+import me.travel.journal.objects
+import me.travel.journal.ui.components.*
+import org.json.JSONObject
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ExploreCard(conversation: Conversation, card: ConversationCard, model: ExploreViewModel, assets: AssetStore, assessment: DayPlanService,
+    workspace: WorkspaceStore, requests: List<AgentSystemRequest>, enabled: Boolean,
+    onTarget: (AgentCardTarget) -> Unit, onRequest: (AgentSystemRequest) -> Unit) {
+    val receipt = remember(card.dataJson) { JSONObject(card.dataJson).optJSONObject("data") }
+    val adoptedTripId = receipt?.takeIf { it.has("adoptedDraftId") }?.getString("tripId")
+    val adoptedTrip = if (adoptedTripId == null) null else {
+        val core by workspace.raw.collectAsState()
+        remember(core, adoptedTripId) {
+            workspace.snapshot()?.getJSONArray("trips")?.let(::objects)?.firstOrNull { it.getString("id") == adoptedTripId }
+        }
+    }
+    val draft = if (receipt?.has("draft") == true) model.cardTarget(card, "preview-trip-draft") else null
+    val stored = exploreCardContent(conversation, card, draft, adoptedTrip)
+    val content = if (stored.kind == ExploreCardKind.assessment) {
+        val core by assessment.changes.collectAsState()
+        val current = remember(core, card.dataJson) { currentAssessmentCard(card, assessment) }
+        exploreCardContent(conversation, current)
+    } else stored
+    var editing by rememberSaveable(card.id) { mutableStateOf<String?>(null) }
+    val editTarget = editing?.let { model.cardTarget(card, it) }
+    WarmCard {
+        Text(content.title, style = MaterialTheme.typography.titleSmall)
+        content.assetId?.let { ExploreAsset(it, assets, Modifier.width(112.dp).aspectRatio(18f / 7f)) }
+        if (receipt?.optString("fileType") == "PNG") {
+            model.cardTarget(card, "preview-artifact")?.artifact?.let { ExplorePngThumbnail(it) }
+        }
+        content.fields.forEach { field ->
+            if (content.kind == ExploreCardKind.assessment && field.label == "预计结束") {
+                Text(field.label, style = MaterialTheme.typography.bodySmall)
+                Text(field.value, style = MaterialTheme.typography.titleLarge)
+            } else WarmInfoRow(field.label, field.value)
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            card.knownActions.forEach { action ->
+                val label = when (action) {
+                    "open-trip" -> "查看行程"
+                    "open-day" -> "查看当天安排"
+                    "open-map" -> "查看地图"
+                    "preview-artifact" -> "预览"
+                    "save-artifact" -> "保存"
+                    "share-artifact" -> "分享"
+                    "preview-trip-draft" -> "预览草稿"
+                    "adopt-trip-draft" -> "采用草稿"
+                    "resize-trip-draft" -> "调整天数"
+                    "move-trip-draft-event" -> "移动活动"
+                    "choose-draft-cover" -> "选草稿封面"
+                    else -> null
+                }
+                if (label != null) {
+                    val target = model.cardTarget(card, action)
+                    WarmActionButton(label, {
+                        when (action) {
+                            "adopt-trip-draft" -> model.adoptDraft(card)
+                            "resize-trip-draft", "move-trip-draft-event" -> editing = action
+                            "choose-draft-cover" -> model.chooseDraftCover(card)
+                            "save-artifact", "share-artifact" -> model.artifactAction(card, action)
+                            else -> model.cardTarget(card, action)?.let(onTarget) ?: model.message("原目标已失效")
+                        }
+                    }, enabled = enabled && target != null, style = WarmActionStyle.tonal)
+                }
+            }
+        }
+        requests.filter { it.conversationId == conversation.id && "${it.runId}:${it.toolCallId}" == card.id }.forEach { request ->
+            WarmActionButton(nativeRequestLabel(request.kind), { onRequest(request) }, enabled = enabled, style = WarmActionStyle.tonal)
+        }
+    }
+    if (enabled && editTarget?.draftJson != null) {
+        val latest = remember(editTarget.draftJson) { JSONObject(editTarget.draftJson) }
+        if (editing == "resize-trip-draft") ResizeDraftDialog(latest, { editing = null }) { days ->
+            editing = null; model.resizeDraft(card, days)
+        } else MoveDraftEventDialog(latest, { editing = null }) { eventId, dayId ->
+            editing = null; model.moveDraftEvent(card, eventId, dayId)
+        }
+    }
+}
+
+@Composable
+private fun ResizeDraftDialog(draft: JSONObject, close: () -> Unit, apply: (Int) -> Unit) {
+    val length = draft.getJSONArray("days").length()
+    var value by rememberSaveable(draft.getString("id")) { mutableStateOf(length.toString()) }
+    val days = value.toIntOrNull()?.takeIf { it in 1..30 }
+    DialogPage("调整天数", close, actions = {
+        WarmActionButton("应用天数", { days?.let(apply) }, Modifier.fillMaxWidth(), enabled = days != null && days != length)
+    }) {
+        WarmInput(value, { value = it }, "行程天数（1–30）", singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+        if (days != null && days < length) Text("移除日期中的活动会移到未排期。", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun MoveDraftEventDialog(draft: JSONObject, close: () -> Unit, move: (String, String) -> Unit) {
+    val days = objects(draft.getJSONArray("days"))
+    val groups = days.map { it.getString("id") to it.getJSONArray("events") } + ("" to draft.getJSONArray("unscheduled"))
+    val dayNames = days.associate { it.getString("id") to it.getString("title") } + ("" to "未排期")
+    var eventId by rememberSaveable(draft.getString("id")) { mutableStateOf<String?>(null) }
+    var targetDay by rememberSaveable(draft.getString("id")) { mutableStateOf<String?>(null) }
+    val sourceDay = groups.firstOrNull { (_, events) -> objects(events).any { it.getString("id") == eventId } }?.first
+    DialogPage("移动活动", close, actions = {
+        WarmActionButton("确认移动", {
+            val event = eventId
+            val target = targetDay
+            if (event != null && target != null) move(event, target)
+        }, Modifier.fillMaxWidth(), enabled = sourceDay != null && targetDay != null && targetDay != sourceDay)
+    }) {
+        if (eventId == null || sourceDay == null) {
+            groups.forEach { (day, events) ->
+                objects(events).forEach { event ->
+                    WarmInfoRow(dayNames.getValue(day), event.getString("title"), onClick = {
+                        eventId = event.getString("id"); targetDay = null
+                    })
+                }
+            }
+            if (groups.all { it.second.length() == 0 }) Text("草稿还没有活动")
+        } else {
+            Text("移动到", style = MaterialTheme.typography.titleSmall)
+            dayNames.forEach { (id, name) ->
+                if (id != sourceDay) Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .selectable(targetDay == id, role = Role.RadioButton, onClick = { targetDay = id })) {
+                    RadioButton(targetDay == id, null, Modifier.padding(12.dp))
+                    Text(name, Modifier.padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+            WarmActionButton("重选活动", { eventId = null; targetDay = null }, style = WarmActionStyle.text)
+        }
+    }
+}
+
+@Composable
+internal fun ExplorePngThumbnail(artifact: ArtifactRef) {
+    val resolver = LocalContext.current.contentResolver
+    var loaded by remember(artifact.contentUri) { mutableStateOf(false) }
+    val bitmap by produceState<Bitmap?>(null, artifact.contentUri) {
+        value = withContext(Dispatchers.IO) {
+            val uri = Uri.parse(artifact.contentUri)
+            try {
+                val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+                var sample = 1
+                while (maxOf(options.outWidth, options.outHeight) / sample > 640) sample *= 2
+                if (options.outWidth > 0) {
+                    options.inJustDecodeBounds = false
+                    options.inSampleSize = sample
+                    resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+                } else null
+            } catch (_: IOException) { null } catch (_: SecurityException) { null }
+        }
+        loaded = true
+    }
+    val image = bitmap
+    if (image != null) Image(image.asImageBitmap(), "长图缩略图", Modifier.fillMaxWidth().heightIn(max = 180.dp), contentScale = ContentScale.Fit)
+    else if (loaded) Text("无法读取缩略图", style = MaterialTheme.typography.bodySmall)
+}
+
+fun nativeRequestLabel(kind: AgentSystemKind): String = when (kind) {
+    AgentSystemKind.photo -> "选择照片"
+    AgentSystemKind.configuration -> "配置服务"
+    AgentSystemKind.confirmation -> "查看并确认"
+    AgentSystemKind.page -> "打开页面"
+    AgentSystemKind.place -> "选择地点"
+    AgentSystemKind.road -> "查询当前路段"
+    AgentSystemKind.guide -> "打开行程文本"
+    AgentSystemKind.workspace -> "打开工作区管理"
+    AgentSystemKind.artifact -> "继续文件操作"
+    AgentSystemKind.backupExport -> "选择备份位置"
+    AgentSystemKind.icon -> "选择图标"
+    AgentSystemKind.connectionTest -> "打开连接测试"
+    AgentSystemKind.navigation -> "打开高德路线"
+}

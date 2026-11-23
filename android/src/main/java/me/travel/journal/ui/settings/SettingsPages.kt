@@ -1,0 +1,319 @@
+package me.travel.journal.ui.settings
+
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.security.MessageDigest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import me.travel.journal.application.ImportActions
+import me.travel.journal.application.MediaApplyResult
+import me.travel.journal.application.MediaTarget
+import me.travel.journal.data.*
+import me.travel.journal.objects
+import me.travel.journal.title
+import me.travel.journal.ui.components.*
+import me.travel.journal.ui.library.LibraryIcons
+import me.travel.journal.ui.map.AmapSdkState
+import me.travel.journal.ui.media.AssetPhoto
+import me.travel.journal.ui.media.MediaPage
+import me.travel.journal.ui.media.MediaPreviewLabels
+import me.travel.journal.ui.theme.WarmTheme
+import me.travel.journal.ui.theme.LocalDisplayPreferences
+import me.travel.journal.ui.theme.LocalReduceMotion
+
+data class InstalledBinding(val packageName: String, val sha1: List<String>, val failure: String = "") {
+    companion object {
+        @Suppress("DEPRECATION")
+        fun read(context: Context): InstalledBinding = try {
+            val manager = context.packageManager
+            val signatures = if (Build.VERSION.SDK_INT >= 28)
+                manager.getPackageInfo(context.packageName, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo?.apkContentsSigners.orEmpty()
+            else manager.getPackageInfo(context.packageName, PackageManager.GET_SIGNATURES).signatures.orEmpty()
+            InstalledBinding(context.packageName, signatures.map { signature ->
+                MessageDigest.getInstance("SHA-1").digest(signature.toByteArray()).joinToString(":") { "%02X".format(it.toInt() and 255) }
+            })
+        } catch (_: PackageManager.NameNotFoundException) { InstalledBinding(context.packageName, emptyList(), "当前安装签名无法读取") }
+    }
+}
+
+/** The root owns external routes; settings owns drafts and the fixed media session ID. */
+@Composable
+fun SettingsHost(
+    ctx: ComponentActivity, model: SettingsViewModel, assets: AssetStore,
+    onReturn: (SettingsSource) -> Unit,
+    onRenameTrip: (SettingsSource) -> Unit, onDaySettings: (SettingsSource) -> Unit,
+    onShare: (SettingsSource) -> Unit, onNavigationSettings: (SettingsSource) -> Unit,
+    onOpenMap: (SettingsSource) -> Unit,
+    modifier: Modifier = Modifier,
+    sdkState: AmapSdkState? = null, sdkCredentialRevision: Int? = null,
+    onLeaveTest: ((ServiceTest) -> Unit)? = null,
+    onLibraryImport: (() -> Unit)? = null,
+    onLibraryManage: (() -> Unit)? = null,
+) {
+    val profiles by model.profileState.collectAsStateWithLifecycle()
+    val workspace by model.workspace.store.raw.collectAsStateWithLifecycle()
+    val states by model.credentials.states.collectAsStateWithLifecycle()
+    val revisions by model.credentials.revisions.collectAsStateWithLifecycle()
+    val selectedModel by model.modelId.collectAsStateWithLifecycle()
+    val mode by model.navigationMode.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    fun back() {
+        if (model.page == SettingsPage.A_TEST && !model.busy) onLeaveTest?.invoke(model.test)
+        model.back()?.let(onReturn)
+    }
+    val mediaId = model.mediaId
+    if (mediaId != null) {
+        val previewTrips = remember(workspace) { model.workspace.store.snapshot()?.getJSONArray("trips")?.let(::objects).orEmpty() }
+        MediaPage(ctx, model.media, mediaId, labels = { request ->
+            when (val target = request.target) {
+                is MediaTarget.TripCover -> {
+                    val trip = previewTrips.find { it.getString("id") == target.tripId }
+                    if (trip == null) MediaPreviewLabels("") else {
+                        val dayCount = trip.getJSONArray("days").length()
+                        val placeCount = ImportActions.allEvents(trip).size
+                        val subtitle = listOf(trip.optString("city"), "${dayCount}天", "${placeCount}个地点")
+                            .filter(String::isNotBlank).joinToString(" · ")
+                        MediaPreviewLabels(trip.title(), subtitle, assessmentLabel = "时间评估")
+                    }
+                }
+                is MediaTarget.Avatar -> MediaPreviewLabels("${roleLabel(target.role)}的头像", model.names[target.role]?.value.orEmpty())
+                else -> MediaPreviewLabels("")
+            }
+        }, onCancelled = { model.mediaFinished(mediaId) }, onFinished = { result ->
+            if (result is MediaApplyResult.Applied) model.mediaFinished(result.request.id)
+        })
+        return
+    }
+    BackHandler { back() }
+    if (model.source.route.isEmpty()) {
+        WarmFormPage("设置无法打开", modifier, onBack = ::back) { Text("设置来源已失效，请从原页面重新进入") }
+        return
+    }
+    val trip = remember(workspace, model.source.tripId) { model.trip() }
+    val profileValues = remember(profiles) { ProfileRole.entries.associateWith { model.profiles.store.profile(it) } }
+    fun avatar(role: ProfileRole) = profileValues[role]?.optString("avatarAssetId")?.takeIf(String::isNotBlank)
+    when (model.page) {
+        SettingsPage.P09 -> WarmFormPage("助手设置", modifier, onBack = ::back, actions = {
+            WarmActionButton("保存设置", modifier = Modifier.fillMaxWidth(), enabled = !model.busy, onClick = {
+                scope.launch { if (model.saveNames().accepted) back() }
+            })
+        }) {
+            if (profiles == null) SettingsFeedback("资料暂时无法读取，原内容已保留")
+            ProfileRole.entries.reversed().forEach { role ->
+                WarmCard {
+                    Text(if (role == ProfileRole.assistant) "助手资料" else "我的资料", style = MaterialTheme.typography.titleSmall)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        ProfileAvatar(assets, avatar(role), role, Modifier.size(72.dp))
+                        WarmActionButton("更换${roleLabel(role)}的头像", { model.openAvatar(role) }, enabled = !model.busy, style = WarmActionStyle.text)
+                    }
+                    WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字", enabled = !model.busy)
+                }
+            }
+            WarmInfoRow("名字设置", "分别编辑两个身份", onClick = if (model.busy) null else model::openNames)
+            WarmInfoRow("模型与地图服务", "DeepSeek · 高德Web · Android地图", onClick = if (model.busy) null else model::openServices)
+            WarmInfoRow("高德导航", when (mode) { "walking" -> "步行"; "riding" -> "骑行"; else -> "驾车" }, onClick = if (model.busy) null else ({ onNavigationSettings(model.source) }))
+            WarmInfoRow("显示与排版", "文字、卡片与间距", onClick = if (model.busy) null else ({ scope.launch { model.openDisplay() }; Unit }))
+            SettingsFeedback(model.message)
+        }
+        SettingsPage.A_SETTINGS -> WarmFormPage("行程设置", modifier, onBack = ::back) {
+            val librarySettings = onLibraryImport != null || onLibraryManage != null
+            val enabled = !model.busy
+            if (trip != null) {
+                WarmCard { Text(trip.title(), style = MaterialTheme.typography.titleSmall)
+                    Text("${trip.optString("city")} · ${trip.getJSONArray("days").length()}天", style = MaterialTheme.typography.bodySmall) }
+                val cover: () -> Unit = { scope.launch { model.beginCover() } }
+                val rename = { onRenameTrip(model.source) }
+                val day = { onDaySettings(model.source) }
+                val share = { onShare(model.source) }
+                if (librarySettings) {
+                    WarmCard {
+                        Column {
+                            LibrarySettingsRow("更换封面", LibraryIcons.photo, enabled, cover)
+                            HorizontalDivider()
+                            LibrarySettingsRow("行程名称", LibraryIcons.edit, enabled, rename)
+                            HorizontalDivider()
+                            LibrarySettingsRow("当天安排", WarmIcons.trip, enabled, day)
+                            HorizontalDivider()
+                            LibrarySettingsRow("分享行程", LibraryIcons.share, enabled, share)
+                        }
+                    }
+                } else {
+                    WarmInfoRow("更换封面", "", onClick = cover.takeIf { enabled })
+                    WarmInfoRow("行程名称", trip.title(), onClick = rename.takeIf { enabled })
+                    WarmInfoRow("当天安排", "", onClick = day.takeIf { enabled })
+                    WarmInfoRow("分享行程", "", onClick = share.takeIf { enabled })
+                }
+            } else if (!librarySettings) {
+                Text("原行程已不存在，请返回来源页面")
+            }
+            val assistant = model::openAssistant
+            val display: () -> Unit = { scope.launch { model.openDisplay() } }
+            if (librarySettings) {
+                Text("探索", style = MaterialTheme.typography.titleSmall)
+                WarmCard { LibrarySettingsRow("助手设置", WarmIcons.settings, enabled, assistant) }
+                WarmCard { LibrarySettingsRow("显示与排版", WarmIcons.settings, enabled, display) }
+                Text("行程库", style = MaterialTheme.typography.titleSmall)
+                onLibraryImport?.let { action ->
+                    WarmCard { LibrarySettingsRow("导入文本或文件", LibraryIcons.file, enabled, action, showChevron = true) }
+                }
+                onLibraryManage?.let { action ->
+                    WarmCard { LibrarySettingsRow("管理行程", WarmIcons.library, enabled, action, showChevron = true) }
+                }
+            } else if (trip != null) {
+                WarmInfoRow("显示与排版", "文字、卡片与间距", onClick = display.takeIf { enabled })
+                WarmInfoRow("助手设置", "", onClick = assistant.takeIf { enabled })
+            }
+            SettingsFeedback(model.message)
+        }
+        SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, actions = {
+            WarmActionButton("保存名字", { scope.launch { model.saveNames() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
+        }) {
+            ProfileRole.entries.reversed().forEach { role -> WarmInput(model.names.getValue(role).value,
+                { model.updateName(role, it) }, "${roleLabel(role)}的名字", enabled = !model.busy) }
+            SettingsFeedback(model.message)
+        }
+        SettingsPage.A_AVATAR -> WarmFormPage("更换头像", modifier, onBack = ::back) {
+            // A media session's role is fixed before selection; each explicit button starts that role's session.
+            val role = model.avatarRole
+            ProfileAvatar(assets, avatar(role), role, Modifier.fillMaxWidth().aspectRatio(1f))
+            ProfileRole.entries.reversed().forEach { target ->
+                WarmActionButton("选择照片设为${if (target == ProfileRole.user) "我的" else "助手"}头像", { scope.launch { model.beginAvatar(target) } },
+                    Modifier.fillMaxWidth(), enabled = !model.busy, style = if (target == role) WarmActionStyle.primary else WarmActionStyle.tonal)
+            }
+            SettingsFeedback(model.message)
+        }
+        SettingsPage.K10 -> WarmFormPage("服务配置", modifier, onBack = ::back, actions = {
+            WarmActionButton("完成配置", ::back, Modifier.fillMaxWidth())
+        }) {
+            Text("使用你自己的服务Key，凭据保存在本机安全存储中。", style = MaterialTheme.typography.bodySmall)
+            Provider.entries.forEach { provider ->
+                WarmCard {
+                    Text(providerLabel(provider), style = MaterialTheme.typography.titleSmall)
+                    Text(credentialText(states[provider]), style = MaterialTheme.typography.bodySmall)
+                    WarmActionButton("配置${providerLabel(provider)} Key", { model.openKey(provider) }, style = WarmActionStyle.tonal)
+                    if (provider == Provider.DeepSeek) WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" }, onClick = { scope.launch { model.openModel() } })
+                    if (provider == Provider.AMapSdk) {
+                        Text(sdkText(states[provider], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)), style = MaterialTheme.typography.bodySmall)
+                        WarmActionButton("绑定信息与地图验证", model::openSdk, style = WarmActionStyle.text)
+                    } else WarmActionButton("测试${providerLabel(provider)}", { model.openTest(provider) }, style = WarmActionStyle.text)
+                }
+            }
+            WarmActionButton("管理或重置服务凭据", model::openCredentialOverview, style = WarmActionStyle.text)
+        }
+        SettingsPage.A_KEY -> key(model.keyProvider) { ServiceSettings(ctx, model.credentials, ::back, model.keyProvider) }
+        SettingsPage.A_MODEL -> WarmFormPage("模型", modifier, onBack = ::back, actions = {
+            WarmActionButton("保存模型ID", { scope.launch { model.saveModel() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
+        }) {
+            WarmInput(model.modelDraft, model::updateModel, "DeepSeek模型ID", enabled = !model.busy, singleLine = true)
+            WarmActionButton("清除模型选择", { model.updateModel("") }, enabled = !model.busy, style = WarmActionStyle.text)
+            SettingsFeedback(model.message)
+        }
+        SettingsPage.A_DISPLAY -> model.displayDraft?.let { draft -> WarmTheme(draft, reduceMotion = LocalReduceMotion.current) {
+            WarmFormPage("显示与排版", modifier, onBack = ::back,
+                topActions = { WarmActionButton("重置", model::resetDisplay, enabled = !model.busy, style = WarmActionStyle.text) }, actions = {
+                    WarmActionButton("应用设置", { scope.launch { model.applyDisplay() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
+                }) {
+                WarmActivityCard("未定", null, "排版预览", "长内容按当前宽度自然换行", {}, {})
+                DisplayChoices("文字大小", listOf(1f to "标准", 1.15f to "较大", 1.3f to "更大"), draft.fontScale, !model.busy) { value -> model.updateDisplay { it.copy(fontScale = value) } }
+                DisplayChoices("卡片宽度", listOf(.88f to "88%", .94f to "94%", 1f to "100%"), draft.cardWidthRatio, !model.busy) { value -> model.updateDisplay { it.copy(cardWidthRatio = value) } }
+                DisplayChoices("卡片高度", listOf(CardDensity.compact to "紧凑", CardDensity.comfortable to "舒适", CardDensity.roomy to "宽松"), draft.cardDensity, !model.busy) { value -> model.updateDisplay { it.copy(cardDensity = value) } }
+                DisplayChoices("横向间距", listOf(8 to "紧凑", 12 to "标准", 16 to "宽松"), draft.horizontalGapDp, !model.busy) { value -> model.updateDisplay { it.copy(horizontalGapDp = value) } }
+                DisplayChoices("纵向间距", listOf(8 to "紧凑", 12 to "标准", 16 to "宽松"), draft.verticalGapDp, !model.busy) { value -> model.updateDisplay { it.copy(verticalGapDp = value) } }
+                SettingsFeedback(model.message)
+            }
+        } }
+        SettingsPage.A_TEST -> WarmFormPage("连接测试", modifier, onBack = ::back, actions = {
+            if (model.test.phase == TestPhase.Running) WarmActionButton("取消测试", { model.cancelTest() }, Modifier.fillMaxWidth(), style = WarmActionStyle.tonal)
+            else WarmActionButton("开始测试", model::runTest, Modifier.fillMaxWidth())
+        }) {
+            Text(providerLabel(model.test.provider), style = MaterialTheme.typography.titleSmall)
+            if (model.test.provider == Provider.AMapWeb) WarmInput(model.webQuery, model::updateWebQuery, "地点查询词", enabled = model.test.phase != TestPhase.Running)
+            else WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" })
+            Text(model.test.message, style = MaterialTheme.typography.bodyLarge,
+                color = if (model.test.phase == TestPhase.Failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+            model.test.modelId?.let { WarmInfoRow("本次模型", it) }
+            if (model.test.phase == TestPhase.NotConfigured) WarmActionButton("配置当前服务", { model.openKey(model.test.provider) }, style = WarmActionStyle.tonal)
+            if (model.test.phase == TestPhase.NeedsInput && model.test.provider == Provider.DeepSeek)
+                WarmActionButton("选择模型", { scope.launch { model.openModel() } }, style = WarmActionStyle.tonal)
+        }
+        SettingsPage.A_SDK -> {
+            val binding by produceState<InstalledBinding?>(null, ctx.packageName) { value = withContext(Dispatchers.IO) { InstalledBinding.read(ctx) } }
+            WarmFormPage("应用绑定信息", modifier, onBack = ::back) {
+                WarmInfoRow("当前安装包名", binding?.packageName ?: ctx.packageName)
+                Text("SHA-1", style = MaterialTheme.typography.bodySmall)
+                binding?.sha1?.forEach { Text(it, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace)) }
+                if (binding?.sha1?.isEmpty() == true) Text(binding?.failure?.ifBlank { "当前安装没有可读签名证书" }.orEmpty())
+                Text(sdkText(states[Provider.AMapSdk], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)))
+                WarmActionButton("配置Android SDK Key", { model.openKey(Provider.AMapSdk) }, style = WarmActionStyle.tonal)
+                WarmActionButton("打开地图验证", { onOpenMap(model.source) })
+                WarmActionButton("返回服务配置", ::back, style = WarmActionStyle.text)
+            }
+        }
+    }
+}
+
+@Composable
+private fun LibrarySettingsRow(label: String, icon: ImageVector, enabled: Boolean, onClick: () -> Unit, showChevron: Boolean = false) {
+    val preferences = LocalDisplayPreferences.current
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(enabled = enabled, onClick = onClick)
+        .padding(vertical = preferences.cardDensity.paddingDp.dp),
+        horizontalArrangement = Arrangement.spacedBy(preferences.horizontalGapDp.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, Modifier.size(24.dp))
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        if (showChevron) Icon(WarmIcons.chevron, null, Modifier.size(24.dp))
+    }
+}
+
+@Composable private fun <T> DisplayChoices(title: String, choices: List<Pair<T, String>>, selected: T, enabled: Boolean, choose: (T) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title, style = MaterialTheme.typography.bodyLarge)
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            choices.forEach { (value, label) -> FilterChip(selected == value, { choose(value) }, enabled = enabled,
+                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "$title：$label" }, label = { Text(label) }) }
+        }
+    }
+}
+@Composable private fun ProfileAvatar(assets: AssetStore, assetId: String?, role: ProfileRole, modifier: Modifier) {
+    Box(modifier.clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+        if (assetId == null) Text(if (role == ProfileRole.assistant) "助" else "我", style = MaterialTheme.typography.titleLarge)
+        else AssetPhoto(assets, assetId, "${roleLabel(role)}的头像", Modifier.fillMaxSize())
+    }
+}
+private fun credentialText(state: CredentialState?) = when (state) {
+    CredentialState.Configured -> "已配置，尚需实际测试"; CredentialState.RequiresConfiguration -> "配置无法读取，请重新填写或重置"; else -> "未配置"
+}
+private fun sdkText(credential: CredentialState?, state: AmapSdkState?, reportedRevision: Int?, currentRevision: Int): String {
+    if (credential != CredentialState.Configured) return credentialText(credential)
+    if (reportedRevision != currentRevision) return "当前SDK配置尚未验证，请打开地图"
+    return when (state) {
+        AmapSdkState.NotConfigured -> "Android SDK未配置"
+        AmapSdkState.RequiresConfiguration -> "Android SDK凭据无法读取"
+        AmapSdkState.PrivacyRequired -> "地图隐私条款尚未确认"
+        AmapSdkState.Initialized -> "SDK已初始化；鉴权与地图显示尚未验证"
+        AmapSdkState.InitializationFailed -> "地图SDK初始化失败"
+        AmapSdkState.RestartRequired -> "SDK凭据已更换，需要重启应用后验证"
+        null -> "地图尚未验证"
+    }
+}
+@Composable private fun SettingsFeedback(message: String) { if (message.isNotBlank()) Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }

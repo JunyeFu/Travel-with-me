@@ -13,6 +13,7 @@ Travel With Me 是一个中文旅行路线规划 Web App。本文档记录当前
 局部原生高度动画通过识别当前SDK楼体GLSL签名，注入高度倍率与圆形裁切实现，保持原生渲染及高低差，读取现有上传坐标快照计算包围盒，不重建替代网格；不是高德公开的区域生长接口，SDK着色器更新后需复核此适配。楼体、阴影和自动俯角统一在zoom≥16.8启用，避免楼体尚不支持的级别出现孤立阴影。阴影仍为固定透视近似，未缓存街区保留首次生成等待；尊重减少动态效果偏好。
 
 - 产品方向、交付阶段和文档职责见 `docs/product/architecture-blueprint.md`。
+- 暖色版手机目标架构与现有 Android 源码接入见 [Android 软件架构](docs/architecture/android-warm-architecture.md)；该方案不代表新版 APK 已实现。
 - 商业化缺口、方案取舍和阶段路线见 `docs/product/commercialization.md`。
 - 近期执行 backlog 见 `TODO.md`。
 - BFF 接口契约见 `docs/engineering/api.md`。

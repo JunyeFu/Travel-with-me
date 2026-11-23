@@ -1,0 +1,9 @@
+// Separate emulator installation for full-backup UI acceptance; reuse the current toolchain/cache.
+gradle.beforeProject { p ->
+    p.plugins.withId('com.android.application') {
+        p.layout.buildDirectory.set(new File(p.rootDir, 'build/backupqa'))
+        p.androidComponents.finalizeDsl { dsl ->
+            dsl.defaultConfig.applicationId = 'me.travel.journal.backupqa'
+        }
+    }
+}

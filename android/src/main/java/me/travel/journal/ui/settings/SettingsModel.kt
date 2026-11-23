@@ -1,0 +1,326 @@
+package me.travel.journal.ui.settings
+
+import android.os.Bundle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import me.travel.journal.application.*
+import me.travel.journal.data.*
+import me.travel.journal.obj
+import me.travel.journal.objects
+import me.travel.journal.services.*
+import me.travel.journal.services.deepseek.*
+import org.json.JSONArray
+
+enum class SettingsPage { P09, K10, A_SETTINGS, A_DISPLAY, A_AVATAR, A_NAME, A_KEY, A_MODEL, A_TEST, A_SDK }
+enum class SettingsEntry { Assistant, Trip, Services }
+data class SettingsSource(val route: String, val tripId: String? = null, val dayId: String? = null,
+    val conversationId: String? = null, val runId: String? = null)
+data class NameDraft(val original: String?, val value: String)
+enum class TestPhase { Idle, Running, NotConfigured, NeedsInput, Ready, Cancelled, Failed }
+data class ServiceTest(val provider: Provider, val phase: TestPhase, val message: String, val modelId: String? = null)
+
+fun providerLabel(provider: Provider) = when (provider) {
+    Provider.DeepSeek -> "DeepSeek"; Provider.AMapWeb -> "高德 Web 服务"; Provider.AMapSdk -> "高德 Android 地图"
+}
+fun roleLabel(role: ProfileRole) = if (role == ProfileRole.assistant) "助手" else "我"
+
+/** IDs and non-secret drafts only. Credential input stays inside the secure form's composition. */
+class SettingsViewModel(
+    private val saved: SavedStateHandle,
+    val profiles: ProfileActions,
+    val preferences: PreferencesStore,
+    val credentials: CredentialStore,
+    private val deepSeek: DeepSeekClient,
+    private val amap: AmapClient,
+    val media: MediaActions,
+    val workspace: WorkspaceActions,
+) : ViewModel() {
+    val profileState = profiles.store.raw
+    val display = preferences.display.stateIn(viewModelScope, SharingStarted.Eagerly, DisplayPreferences())
+    val modelId = preferences.deepSeekModelId.stateIn(viewModelScope, SharingStarted.Eagerly, "")
+    val navigationMode = preferences.navigationMode.stateIn(viewModelScope, SharingStarted.Eagerly, "driving")
+    var source by mutableStateOf(SettingsSource("")); private set
+    var page by mutableStateOf(SettingsPage.P09); private set
+    var names by mutableStateOf(emptyMap<ProfileRole, NameDraft>()); private set
+    var displayDraft by mutableStateOf<DisplayPreferences?>(null); private set
+    var modelDraft by mutableStateOf(""); private set
+    var keyProvider by mutableStateOf<Provider?>(Provider.DeepSeek); private set
+    var avatarRole by mutableStateOf(ProfileRole.assistant); private set
+    var mediaId by mutableStateOf<String?>(null); private set
+    var test by mutableStateOf(ServiceTest(Provider.DeepSeek, TestPhase.Idle, "尚未测试")); private set
+    var webQuery by mutableStateOf(""); private set
+    var message by mutableStateOf(""); private set
+    var busy by mutableStateOf(false); private set
+    private var profileReturn: SettingsPage? = null
+    private var serviceReturn: SettingsPage? = SettingsPage.P09
+    private var displayReturn = SettingsPage.P09
+    private var keyReturn = SettingsPage.K10
+    private var modelReturn = SettingsPage.K10
+    private var sdkReturn = SettingsPage.K10
+    private var nameSnapshot = emptyMap<ProfileRole, NameDraft>()
+    private var testJob: Job? = null
+    private var testedRevision: Int? = null
+    private var entryToken: String? = null
+
+    init {
+        saved.get<Bundle>("settings")?.let(::restore)
+        syncNames()
+        viewModelScope.launch { profileState.collect { syncNames(); rememberState() } }
+        viewModelScope.launch {
+            credentials.revisions.collect { revisions ->
+                if (testedRevision != null && revisions.getValue(test.provider) != testedRevision)
+                    cancelTest("服务凭据已变更，请重新测试")
+            }
+        }
+        viewModelScope.launch {
+            preferences.deepSeekModelId.distinctUntilChanged().collect { id ->
+                if (testedRevision != null && test.provider == Provider.DeepSeek && test.modelId != id)
+                    cancelTest("模型ID已变更，请重新测试")
+            }
+        }
+    }
+    fun trip() = source.tripId?.let { id -> workspace.store.snapshot()?.getJSONArray("trips")?.let(::objects)
+        ?.find { it.getString("id") == id } }
+    private fun freshNames() = ProfileRole.entries.associateWith { role ->
+        val name = profiles.store.profile(role)?.getString("name")
+        NameDraft(name, name.orEmpty())
+    }
+    private fun syncNames() {
+        val latest = freshNames()
+        names = latest.mapValues { (role, current) -> names[role]?.takeIf {
+            it.value != it.original.orEmpty() && it.value != current.value
+        } ?: current }
+    }
+    fun open(context: SettingsSource, entry: SettingsEntry, entryKey: String? = null) {
+        if (busy) return
+        if (entryKey != null && entryKey == entryToken) return
+        entryToken = entryKey
+        cancelTest(); source = context; names = freshNames(); displayDraft = null; mediaId = null
+        profileReturn = null; serviceReturn = if (entry == SettingsEntry.Services) null else SettingsPage.P09
+        page = when (entry) { SettingsEntry.Assistant -> SettingsPage.P09; SettingsEntry.Trip -> SettingsPage.A_SETTINGS; SettingsEntry.Services -> SettingsPage.K10 }
+        message = ""; rememberState()
+    }
+    fun openAssistant() { if (busy) return; profileReturn = page; page = SettingsPage.P09; names = freshNames(); message = ""; rememberState() }
+    fun updateName(role: ProfileRole, value: String) {
+        names = names + (role to names.getValue(role).copy(value = value)); message = ""; rememberState()
+    }
+    fun openNames() { if (busy) return; nameSnapshot = names.toMap(); page = SettingsPage.A_NAME; message = ""; rememberState() }
+    suspend fun saveNames(): MutationResult {
+        if (busy) return MutationResult(MutationStatus.unchanged)
+        val changes = names.filterValues { it.value != it.original.orEmpty() }
+        busy = true
+        try {
+            for ((role, draft) in changes) {
+                val result = withContext(Dispatchers.IO) {
+                    if (role == ProfileRole.assistant) profiles.updateAgentProfile(draft.value) else profiles.updateUserProfile(draft.value)
+                }
+                if (!result.accepted) { message = "${roleLabel(role)}：${result.message}"; rememberState(); return result }
+                val committed = NameDraft(draft.value, draft.value)
+                names = names + (role to committed)
+                nameSnapshot = nameSnapshot + (role to committed)
+            }
+            message = ""; if (page == SettingsPage.A_NAME) page = SettingsPage.P09
+            rememberState(); return MutationResult(if (changes.isEmpty()) MutationStatus.unchanged else MutationStatus.applied)
+        } finally { busy = false }
+    }
+    fun openAvatar(role: ProfileRole) { if (busy) return; avatarRole = role; page = SettingsPage.A_AVATAR; message = ""; rememberState() }
+    suspend fun beginAvatar(role: ProfileRole): String? {
+        val draftName = names.getValue(role).value
+        if (profiles.store.profile(role) == null && draftName.isBlank()) { message = "请先填写${roleLabel(role)}的名字"; return null }
+        return beginMedia(MediaTarget.Avatar(role, draftName.takeIf(String::isNotBlank)))
+    }
+    suspend fun beginCover(): String? {
+        val trip = trip() ?: run { message = "原行程已不存在"; return null }
+        return beginMedia(MediaTarget.TripCover(trip.getString("id")))
+    }
+    private suspend fun beginMedia(target: MediaTarget): String? {
+        if (busy) return null
+        busy = true
+        return try {
+            val owner = source.conversationId?.let { conversation -> source.runId?.let { MediaOwner(conversation, it) } }
+            val session = withContext(Dispatchers.IO) { media.beginPhotoSelection(target, source.route, owner) }
+            mediaId = session.request.id; rememberState(); session.request.id
+        } catch (_: IOException) { message = "照片流程无法保存，原图片未更改"; null }
+        finally { busy = false }
+    }
+    fun mediaFinished(requestId: String) {
+        if (requestId != mediaId) return
+        mediaId = null; message = ""; syncNames(); rememberState()
+    }
+    fun openServices() { if (busy) return; serviceReturn = page; page = SettingsPage.K10; message = ""; rememberState() }
+    fun openKey(provider: Provider) { if (busy) return; keyReturn = page; keyProvider = provider; page = SettingsPage.A_KEY; message = ""; rememberState() }
+    fun openCredentialOverview() { if (busy) return; keyReturn = page; keyProvider = null; page = SettingsPage.A_KEY; message = ""; rememberState() }
+    fun openSdk() { if (busy) return; sdkReturn = page; page = SettingsPage.A_SDK; message = ""; rememberState() }
+    suspend fun openModel() {
+        if (busy) return
+        busy = true
+        try { modelReturn = page; modelDraft = preferences.deepSeekModelId.first(); page = SettingsPage.A_MODEL; message = ""; rememberState() }
+        finally { busy = false }
+    }
+    fun updateModel(value: String) { modelDraft = value; message = ""; rememberState() }
+    suspend fun saveModel(): MutationResult {
+        if (busy) return MutationResult(MutationStatus.unchanged)
+        busy = true; cancelTest("模型设置已更改，请重新测试")
+        try {
+            val result = preferences.setDeepSeekModelId(modelDraft)
+            message = result.message; if (result.accepted) page = modelReturn
+            rememberState(); return result
+        } finally { busy = false }
+    }
+    suspend fun openDisplay() {
+        if (busy) return
+        busy = true
+        try {
+            displayReturn = page; displayDraft = preferences.display.first().copy()
+            page = SettingsPage.A_DISPLAY; message = ""; rememberState()
+        } finally { busy = false }
+    }
+    fun updateDisplay(change: (DisplayPreferences) -> DisplayPreferences) { displayDraft = displayDraft?.let(change); message = ""; rememberState() }
+    fun resetDisplay() { displayDraft = DisplayPreferences(); message = ""; rememberState() }
+    suspend fun applyDisplay(): MutationResult {
+        val draft = displayDraft ?: return MutationResult(MutationStatus.unchanged)
+        if (busy) return MutationResult(MutationStatus.unchanged)
+        busy = true
+        try {
+            val result = preferences.applyDisplayPreferences(draft)
+            message = result.message
+            if (result.accepted) { displayDraft = null; page = displayReturn }
+            rememberState(); return result
+        } finally { busy = false }
+    }
+    fun openTest(provider: Provider) {
+        if (busy) return
+        cancelTest(); test = ServiceTest(provider, TestPhase.Idle, "尚未测试")
+        page = SettingsPage.A_TEST; message = ""; rememberState()
+    }
+    fun updateWebQuery(value: String) { webQuery = value; rememberState() }
+    fun runTest() {
+        cancelTest()
+        val provider = test.provider
+        if (provider == Provider.AMapSdk) { openSdk(); return }
+        if (credentials.states.value[provider] != CredentialState.Configured) {
+            test = ServiceTest(provider, TestPhase.NotConfigured, "${providerLabel(provider)}未配置或无法读取，请先填写凭据"); return
+        }
+        val selectedModel = modelId.value
+        if (provider == Provider.DeepSeek && selectedModel.isBlank()) {
+            test = ServiceTest(provider, TestPhase.NeedsInput, "请先输入模型ID"); return
+        }
+        val query = webQuery
+        if (provider == Provider.AMapWeb && query.isBlank()) {
+            test = ServiceTest(provider, TestPhase.NeedsInput, "请输入用于实际地点联想的查询词"); return
+        }
+        val revision = credentials.revisions.value.getValue(provider)
+        testedRevision = revision
+        test = ServiceTest(provider, TestPhase.Running, "正在测试${providerLabel(provider)}", selectedModel.takeIf { provider == Provider.DeepSeek })
+        testJob = viewModelScope.launch {
+            fun current() = page == SettingsPage.A_TEST && test.provider == provider && credentials.revisions.value.getValue(provider) == revision
+            if (provider == Provider.DeepSeek) {
+                deepSeek.stream(DeepSeekRequest(selectedModel, JSONArray().put(obj("role" to "user", "content" to "请只回复 OK"))))
+                    .collect { event ->
+                        ensureActive()
+                        if (current() && test.modelId == selectedModel) when (event) {
+                            DeepSeekEvent.NotConfigured -> test = ServiceTest(provider, TestPhase.NotConfigured, "DeepSeek未配置", selectedModel)
+                            is DeepSeekEvent.Failed -> test = ServiceTest(provider, TestPhase.Failed, "DeepSeek ${event.kind}：${event.reason}", selectedModel)
+                            is DeepSeekEvent.Completed -> test = ServiceTest(provider, TestPhase.Ready, "DeepSeek连接成功，完整响应已接收" +
+                                if (event.model.isNotBlank()) "，返回型号：${event.model}" else "", selectedModel)
+                            else -> Unit
+                        }
+                    }
+            } else {
+                val result = amap.suggestPlaces(AmapPlaceInput(query))
+                ensureActive()
+                if (current()) test = when (result) {
+                    is AmapResult.Ready -> ServiceTest(provider, TestPhase.Ready, "高德Web连接成功，返回${result.value.size}个候选")
+                    AmapResult.NotConfigured -> ServiceTest(provider, TestPhase.NotConfigured, "高德Web未配置")
+                    AmapResult.Cancelled -> ServiceTest(provider, TestPhase.Cancelled, "高德Web查询已取消")
+                    is AmapResult.Failed -> ServiceTest(provider, TestPhase.Failed, "高德Web ${result.code.orEmpty()}：${result.reason}")
+                    is AmapResult.NeedsInput -> ServiceTest(provider, TestPhase.NeedsInput, result.fields.joinToString("、"))
+                    is AmapResult.Unsupported -> ServiceTest(provider, TestPhase.Failed, "高德Web：${result.reason}")
+                    AmapResult.Pending -> ServiceTest(provider, TestPhase.Running, "高德Web查询中")
+                }
+            }
+        }
+    }
+    fun cancelTest(reason: String = "测试已取消") {
+        testJob?.cancel(); testJob = null; testedRevision = null
+        if (test.phase != TestPhase.Idle) test = test.copy(phase = TestPhase.Cancelled, message = reason)
+    }
+    fun back(): SettingsSource? {
+        if (busy) return null
+        when (page) {
+            SettingsPage.A_DISPLAY -> { displayDraft = null; page = displayReturn }
+            SettingsPage.A_NAME -> { names = nameSnapshot; syncNames(); page = SettingsPage.P09 }
+            SettingsPage.A_AVATAR -> page = SettingsPage.P09
+            SettingsPage.A_KEY -> page = keyReturn
+            SettingsPage.A_MODEL -> page = modelReturn
+            SettingsPage.A_SDK -> page = sdkReturn
+            SettingsPage.A_TEST -> { cancelTest(); page = SettingsPage.K10 }
+            SettingsPage.K10 -> { val parent = serviceReturn; if (parent == null) return source else page = parent }
+            SettingsPage.P09 -> {
+                names = freshNames()
+                val parent = profileReturn; if (parent == null) return source else page = parent
+            }
+            SettingsPage.A_SETTINGS -> return source
+        }
+        message = ""; rememberState(); return null
+    }
+    private fun rememberState() {
+        saved["settings"] = Bundle().apply {
+            putString("page", page.name); putString("route", source.route); putString("trip", source.tripId); putString("day", source.dayId)
+            putString("entryToken", entryToken)
+            putString("conversation", source.conversationId); putString("run", source.runId)
+            putString("profileReturn", profileReturn?.name); putString("serviceReturn", serviceReturn?.name); putString("displayReturn", displayReturn.name)
+            putString("keyReturn", keyReturn.name); putString("modelReturn", modelReturn.name); putString("sdkReturn", sdkReturn.name)
+            putString("provider", keyProvider?.name); putString("avatarRole", avatarRole.name); putString("media", mediaId)
+            putString("model", modelDraft); putString("query", webQuery); putString("testProvider", test.provider.name)
+            fun putNames(key: String, values: Map<ProfileRole, NameDraft>) { putBundle(key, Bundle().apply {
+                values.forEach { (role, draft) -> putBundle(role.name, Bundle().apply { putString("original", draft.original); putString("value", draft.value) }) }
+            }) }
+            putNames("names", names); putNames("nameSnapshot", nameSnapshot)
+            displayDraft?.let { draft -> putBundle("display", Bundle().apply {
+                putFloat("font", draft.fontScale); putFloat("width", draft.cardWidthRatio); putString("density", draft.cardDensity.name)
+                putInt("horizontal", draft.horizontalGapDp); putInt("vertical", draft.verticalGapDp)
+            }) }
+        }
+    }
+    private fun restore(state: Bundle) {
+        page = SettingsPage.valueOf(state.getString("page")!!)
+        entryToken = state.getString("entryToken")
+        source = SettingsSource(state.getString("route")!!, state.getString("trip"), state.getString("day"), state.getString("conversation"), state.getString("run"))
+        profileReturn = state.getString("profileReturn")?.let(SettingsPage::valueOf); serviceReturn = state.getString("serviceReturn")?.let(SettingsPage::valueOf)
+        displayReturn = SettingsPage.valueOf(state.getString("displayReturn")!!)
+        keyReturn = SettingsPage.valueOf(state.getString("keyReturn")!!); modelReturn = SettingsPage.valueOf(state.getString("modelReturn")!!); sdkReturn = SettingsPage.valueOf(state.getString("sdkReturn")!!)
+        keyProvider = state.getString("provider")?.let(Provider::valueOf); avatarRole = ProfileRole.valueOf(state.getString("avatarRole")!!); mediaId = state.getString("media")
+        modelDraft = state.getString("model")!!; webQuery = state.getString("query")!!
+        test = ServiceTest(Provider.valueOf(state.getString("testProvider")!!), TestPhase.Idle, "请明确开始测试")
+        fun readNames(key: String): Map<ProfileRole, NameDraft> = state.getBundle(key)!!.let { bundle ->
+            ProfileRole.entries.mapNotNull { role -> bundle.getBundle(role.name)?.let { role to NameDraft(it.getString("original"), it.getString("value")!!) } }.toMap()
+        }
+        names = readNames("names"); nameSnapshot = readNames("nameSnapshot")
+        displayDraft = state.getBundle("display")?.let { DisplayPreferences(it.getFloat("font"), it.getFloat("width"), CardDensity.valueOf(it.getString("density")!!),
+            it.getInt("horizontal"), it.getInt("vertical")) }
+    }
+    companion object {
+        fun factory(profiles: ProfileActions, preferences: PreferencesStore, credentials: CredentialStore,
+            deepSeek: DeepSeekClient, amap: AmapClient, media: MediaActions, workspace: WorkspaceActions) = viewModelFactory {
+            initializer { SettingsViewModel(createSavedStateHandle(), profiles, preferences, credentials, deepSeek, amap, media, workspace) }
+        }
+    }
+}

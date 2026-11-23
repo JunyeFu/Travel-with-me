@@ -20,5 +20,9 @@ android {
 dependencies {
     implementation 'androidx.activity:activity-compose:1.9.3'
     implementation 'androidx.compose.material3:material3-android:1.3.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.8.7'
+    implementation 'androidx.datastore:datastore-preferences:1.1.4'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.amap.api:3dmap:10.0.600'
 }
 dependencies { implementation 'org.osmdroid:osmdroid-android:6.1.20' }

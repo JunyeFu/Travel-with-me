@@ -3,6 +3,9 @@ package me.travel.journal
 import android.content.Context
 import android.content.Intent
 import android.graphics.*
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.util.AtomicFile
 import androidx.core.content.FileProvider
 import java.io.File
@@ -234,62 +237,201 @@ fun eventMode(event: JSONObject): String {
     return manual ?: guide ?: legacy?.optString("mode")?.takeIf { it in modes } ?: "walking"
 }
 
-fun renderImage(t: JSONObject, notes: Boolean, transport: Boolean, unscheduled: Boolean): Bitmap {
-    val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 31f }
-    val wrapped = mutableListOf<String>()
-    fun line(text: String) {
-        val chars = text.toCharArray()
-        var offset = 0
-        do {
-            var window = minOf(chars.size - offset, kotlin.math.ceil(810f / p.textSize).toInt().coerceAtLeast(1))
-            var count = if (window == 0) 0 else p.breakText(chars, offset, window, 810f, null)
-            while (count == window && window < chars.size - offset) {
-                window = minOf(chars.size - offset, window * 2)
-                count = p.breakText(chars, offset, window, 810f, null)
-            }
-            if (chars.isNotEmpty()) count = count.coerceAtLeast(1)
-            wrapped.add(text.substring(offset, offset + count))
-            require(wrapped.size < 620) { "行程过长，请分次导出" }
-            offset += count
-        } while (offset < chars.size)
-    }
-    line(t.title())
-    line(t.optString("city") + "  ·  随行手账")
-    val days = objects(t.getJSONArray("days"))
-    val sections = days + if (unscheduled && t.getJSONArray("unscheduled").length() > 0)
-        listOf(obj("title" to "未排期", "events" to t.getJSONArray("unscheduled"))) else emptyList()
-    for ((i, d) in sections.withIndex()) {
-        line("")
-        line(if (i < days.size) "DAY ${i + 1}   " + d.title() else "未排期")
-        for (e in objects(d.getJSONArray("events"))) {
-            line((slots[e.optString("timeSlot")] ?: "") + "   " + e.title())
-            if (transport) e.optJSONObject("routeToNext")?.optString("mode")?.let { modes[it] }?.let { line("下一段 · " + it) }
-            if (notes && e.optString("note").isNotBlank()) line(e.optString("note"))
+data class LongImageOptions(val dayId: String? = null, val notes: Boolean = true,
+    val transport: Boolean = false, val unscheduled: Boolean = false)
+
+fun renderImage(t: JSONObject, notes: Boolean, transport: Boolean, unscheduled: Boolean): Bitmap =
+    renderLongImage(t, LongImageOptions(notes = notes, transport = transport, unscheduled = unscheduled))
+
+/** Actual layout uses each block's drawing font. The existing 620-line export bound is retained. */
+fun renderLongImage(t: JSONObject, options: LongImageOptions, extension: JSONObject? = null, cover: Bitmap? = null): Bitmap {
+    val blocks = mutableListOf<Pair<Int, (Canvas, Float) -> Unit>>()
+    var lines = 0
+    val width = 900
+    val margin = 32
+    val documentWidth = width - 2 * margin
+    val ink = Color.rgb(48, 39, 31)
+    val muted = Color.rgb(111, 98, 86)
+    val rule = Paint().apply { color = Color.rgb(230, 222, 214) }
+    fun text(value: String, size: Float = 43f, lineHeight: Int = 64, color: Int = ink, weight: Int = Typeface.NORMAL) {
+        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = size
+            this.color = color
+            typeface = Typeface.create("sans-serif", weight)
+            fontFeatureSettings = "tnum"
         }
+        val layout = StaticLayout.Builder.obtain(value, 0, value.length, paint, documentWidth)
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false)
+            .setBreakStrategy(Layout.BREAK_STRATEGY_SIMPLE).setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE)
+            .setLineSpacing((lineHeight - (paint.fontMetrics.descent - paint.fontMetrics.ascent)).coerceAtLeast(0f), 1f)
+            .setMaxLines(620).build()
+        lines += layout.lineCount
+        require(lines < 620 && layout.getLineEnd(layout.lineCount - 1) == value.length) { "行程过长，请分次导出" }
+        val height = maxOf(layout.height, lineHeight)
+        blocks.add(height to { canvas, y ->
+            canvas.save()
+            canvas.translate(margin.toFloat(), y + (height - layout.height) / 2f)
+            layout.draw(canvas)
+            canvas.restore()
+        })
     }
-    val bitmap = Bitmap.createBitmap(900, 180 + wrapped.size * 54, Bitmap.Config.RGB_565)
-    val c = Canvas(bitmap)
-    c.drawColor(Color.rgb(252, 252, 251))
-    p.color = Color.rgb(173, 76, 49)
-    p.textSize = 24f
-    c.drawText("TRAVEL WITH ME   /   随行手账", 42f, 54f, p)
-    wrapped.forEachIndexed { i, line ->
-        p.color = if (line.startsWith("DAY")) Color.rgb(173, 76, 49) else Color.rgb(36, 36, 35)
-        p.textSize = if (i == 0) 42f else 31f
-        c.drawText(line, 42f, 126f + i * 54, p)
+    fun secondary(value: String) = text(value, size = 37f, lineHeight = 54, color = muted)
+    fun gap() { blocks.add(21 to { _, _ -> }) }
+    val days = objects(t.getJSONArray("days"))
+    require(options.dayId.isNullOrEmpty() || days.any { it.getString("id") == options.dayId }) { "所选日期已不存在" }
+    val selected = days.filter { options.dayId == null || it.getString("id") == options.dayId }
+    val singleDay = selected.singleOrNull()?.takeIf { !options.dayId.isNullOrEmpty() }
+    val tripTitle = if (singleDay == null) t.title() else "${t.title()} · Day ${days.indexOf(singleDay) + 1}"
+    text(tripTitle, weight = Typeface.BOLD)
+    val subtitle = when {
+        singleDay != null -> singleDay.title()
+        options.dayId == "" -> "未排期"
+        else -> t.optString("city")
     }
+    if (subtitle.isNotBlank()) {
+        gap()
+        text(subtitle, color = muted)
+    }
+    if (cover != null) {
+        gap()
+        val scale = minOf(documentWidth.toFloat() / cover.width, 540f / cover.height)
+        val coverWidth = cover.width * scale
+        val height = cover.height * scale
+        blocks.add(height.toInt() to { canvas, y ->
+            canvas.drawBitmap(cover, null, RectF((width - coverWidth) / 2, y, (width + coverWidth) / 2, y + height),
+                Paint(Paint.FILTER_BITMAP_FLAG))
+        })
+    }
+    val sections = selected + if ((options.unscheduled || options.dayId == "") && t.getJSONArray("unscheduled").length() > 0)
+        listOf(obj("title" to "未排期", "events" to t.getJSONArray("unscheduled"))) else emptyList()
+    val locations = t.getJSONObject("locations")
+    val points = sections.flatMap { objects(it.getJSONArray("events")) }.mapNotNull { event ->
+        locations.optJSONObject(event.optString("locationId"))?.optJSONArray("lnglat")?.takeIf(::validCoordinates)
+    }
+    if (points.size >= 2) {
+        gap()
+        blocks.add(424 to { canvas, y ->
+            drawLongImageLocations(canvas, RectF(margin.toFloat(), y, (width - margin).toFloat(), y + 424f), points)
+        })
+    }
+    for (section in sections) {
+        val dayIndex = days.indexOf(section)
+        if (section !== singleDay && !(dayIndex < 0 && options.dayId == "")) {
+            gap()
+            text(if (dayIndex >= 0) "Day ${dayIndex + 1} · ${section.title()}" else "未排期", weight = Typeface.BOLD)
+        }
+        val events = objects(section.getJSONArray("events"))
+        val legs = section.optJSONObject("plan")?.optJSONArray("legs")?.let(::objects).orEmpty()
+        fun traffic(leg: JSONObject?, label: String) {
+            if (leg == null) return
+            val mode = modes[leg.optString("mode")] ?: return
+            val estimate = leg.optJSONObject("estimate")
+            val seconds = jsonNumber(estimate?.opt("seconds"))
+            val real = estimate?.optString("status") == "real" && seconds != null && seconds >= 0 &&
+                leg.optString("queryState") !in listOf("pending", "failed", "cancelled", "changed") && leg.optString("transitPreference") != "subway"
+            secondary("$label · $mode" + if (real) " · ${kotlin.math.ceil(seconds!! / 60).toInt()}分钟" else " · 耗时待查询")
+        }
+        events.forEachIndexed { index, event ->
+            gap()
+            if (options.transport && legs.isNotEmpty()) traffic(legs.getOrNull(index), "前往此站")
+            val fixed = jsonNumber(event.opt("fixedStart"))
+            val visit = event.optJSONObject("visit")
+            val exactStay = jsonNumber(visit?.opt("min"))?.takeIf { it > 0 && it == jsonNumber(visit?.opt("max")) }
+            val time = if (fixed == null) slots[event.optString("timeSlot")]
+            else dayClock(fixed * 60) + if (exactStay == null) "" else "—${dayClock((fixed + exactStay) * 60)}"
+            if (!time.isNullOrBlank()) {
+                secondary(time)
+                gap()
+            }
+            text(event.title(), weight = Typeface.BOLD)
+            val location = locations.optJSONObject(event.optString("locationId"))
+            location?.optString("addr")?.takeIf(String::isNotBlank)?.let(::secondary)
+            extension?.optJSONObject("events")?.optJSONObject(event.getString("id"))?.optJSONArray("customInfo")?.let { details ->
+                objects(details).forEach { secondary("${it.getString("name")}：${it.getString("value")}") }
+            }
+            if (options.notes) event.optString("note").takeIf(String::isNotBlank)?.let(::secondary)
+            if (options.transport && legs.isEmpty()) traffic(event.optJSONObject("routeToNext"), "下一段")
+            gap()
+            blocks.add(2 to { canvas, y ->
+                canvas.drawRect(margin.toFloat(), y, (width - margin).toFloat(), y + 2, rule)
+            })
+        }
+        if (options.transport && legs.size == events.size + 1) traffic(legs.last(), "前往终点")
+    }
+    val bitmap = Bitmap.createBitmap(width, 2 * margin + blocks.sumOf { it.first }, Bitmap.Config.RGB_565)
+    val canvas = Canvas(bitmap)
+    canvas.drawColor(Color.WHITE)
+    var y = margin.toFloat()
+    blocks.forEach { (height, draw) -> draw(canvas, y); y += height }
     return bitmap
+}
+
+private fun drawLongImageLocations(canvas: Canvas, frame: RectF, points: List<JSONArray>) {
+    val marker = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(169, 77, 50) }
+    val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(111, 98, 86); textSize = 32f }
+    val paper = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(245, 247, 246) }
+    canvas.drawRoundRect(frame, 27f, 27f, paper)
+    canvas.drawText("地点示意", frame.left + 27f, frame.top + 52f, label)
+
+    val visits = points.withIndex().groupBy { it.value.getDouble(0) to it.value.getDouble(1) }
+    val minLng = visits.keys.minOf { it.first }
+    val maxLat = visits.keys.maxOf { it.second }
+    val lngSpan = (visits.keys.maxOf { it.first } - minLng).takeIf { it > 0 } ?: 1.0
+    val latSpan = (maxLat - visits.keys.minOf { it.second }).takeIf { it > 0 } ?: 1.0
+    val labels = visits.map { (coordinate, group) ->
+        val x = frame.left + 48f + ((coordinate.first - minLng) / lngSpan * (frame.width() - 96f)).toFloat()
+        val y = frame.top + 105f + ((maxLat - coordinate.second) / latSpan * (frame.height() - 178f)).toFloat()
+        PointF(x, y) to group.joinToString("、") { "${it.index + 1}" }
+    }
+    val used = labels.mapTo(mutableListOf()) { (point, _) ->
+        RectF(point.x - 12f, point.y - 12f, point.x + 12f, point.y + 12f)
+    }
+    val offsets = listOf(0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5)
+    label.textSize = 27f
+    val placed = labels.map { (point, numbers) ->
+        label.textScaleX = 1f
+        val scale = minOf(1f, (frame.width() - 32f) / label.measureText(numbers))
+        label.textScaleX = scale
+        val textWidth = minOf(frame.width() - 32f, label.measureText(numbers))
+        fun bounds(x: Float, baseline: Float): RectF {
+            val left = x.coerceIn(frame.left + 16f, frame.right - 16f - textWidth)
+            return RectF(left - 3f, baseline + label.ascent() - 3f, left + textWidth + 3f, baseline + label.descent() + 3f)
+        }
+        val position = offsets.asSequence().flatMap { offset ->
+            val baseline = point.y + 9f + offset * 33f
+            sequenceOf(bounds(point.x + 16f, baseline), bounds(point.x - 16f - textWidth, baseline))
+        }.firstOrNull { rect ->
+            rect.top >= frame.top + 59f && rect.bottom <= frame.bottom - 8f && used.none { RectF.intersects(it, rect) }
+        } ?: bounds(point.x + 16f, point.y + 9f)
+        used.add(position)
+        Triple(position, numbers, scale)
+    }
+    labels.zip(placed).forEach { (entry, placement) ->
+        val (point, _) = entry
+        val (position, _, _) = placement
+        if (point.y !in position.top..position.bottom) {
+            val endX = point.x.coerceIn(position.left, position.right)
+            val endY = point.y.coerceIn(position.top, position.bottom)
+            canvas.drawLine(point.x, point.y, endX, endY, label)
+        }
+        canvas.drawCircle(point.x, point.y, 8f, marker)
+    }
+    for ((position, numbers, scale) in placed) {
+        label.textScaleX = scale
+        canvas.drawText(numbers, position.left + 3f, position.top - label.ascent() + 3f, label)
+    }
 }
 
 fun shareImage(ctx: Context, bitmap: Bitmap): Intent {
     val dir = File(ctx.cacheDir, "shared").apply { mkdirs() }
-    val file = File(dir, "行程长图.png")
-    file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    val file = File(dir, "行程长图-${uid()}.png")
+    file.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
     val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", file)
     return Intent.createChooser(
         Intent(Intent.ACTION_SEND)
             .setType("image/png")
             .putExtra(Intent.EXTRA_STREAM, uri)
+            .apply { clipData = android.content.ClipData.newRawUri("行程长图", uri) }
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
         "分享行程长图",
     )
