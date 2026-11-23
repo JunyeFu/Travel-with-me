@@ -32,6 +32,7 @@ import java.io.File
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import me.travel.journal.application.AssessmentRange
 import me.travel.journal.application.DayAssessment
@@ -58,13 +59,40 @@ internal fun PlanTopBar(title: String, centered: Boolean, enabled: Boolean, back
 }
 
 @Composable
-internal fun DayPlanDates(trip: JSONObject, selected: String?, modifier: Modifier = Modifier, select: (String?) -> Unit) {
-    val dates = objects(trip.getJSONArray("days"))
-    val scale = LocalDisplayPreferences.current.fontScale * LocalDensity.current.fontScale
+internal fun DayPlanDates(
+    trip: JSONObject,
+    selected: String?,
+    modifier: Modifier = Modifier,
+    revealSelection: Boolean = false,
+    select: (String?) -> Unit,
+) {
+    val dateIds = listOf(null) + objects(trip.getJSONArray("days")).map { it.getString("id") }
+    val density = LocalDensity.current
+    val scale = LocalDisplayPreferences.current.fontScale * density.fontScale
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val tabWidth = maxOf(maxWidth / (dates.size + 1), 60.dp * maxOf(1f, scale))
-        Row(Modifier.horizontalScroll(rememberScrollState()).selectableGroup()) {
-            (listOf(null) + dates.map { it.getString("id") }).forEachIndexed { index, id ->
+        val tabWidth = maxOf(maxWidth / dateIds.size, 60.dp * maxOf(1f, scale))
+        val tabWidthPx = with(density) { tabWidth.roundToPx() }
+        val viewportPx = with(density) { maxWidth.roundToPx() }
+        val selectedIndex = dateIds.indexOf(selected)
+        val selectedStart = selectedIndex * tabWidthPx
+        val selectedEnd = selectedStart + tabWidthPx
+        val rightAligned = minOf(selectedStart, selectedEnd - viewportPx).coerceAtLeast(0)
+        val scroll = rememberScrollState(initial = if (revealSelection) rightAligned else 0)
+
+        if (revealSelection && selectedIndex >= 0 && dateIds.size * tabWidthPx > viewportPx) {
+            LaunchedEffect(selectedIndex, tabWidthPx, viewportPx) {
+                snapshotFlow { scroll.viewportSize }.first { it == viewportPx }
+                val target = when {
+                    selectedStart < scroll.value -> selectedStart
+                    selectedEnd > scroll.value + viewportPx -> rightAligned
+                    else -> scroll.value
+                }
+                if (target != scroll.value) scroll.scrollTo(target)
+            }
+        }
+
+        Row(Modifier.horizontalScroll(scroll).selectableGroup()) {
+            dateIds.forEachIndexed { index, id ->
                 val active = selected == id
                 Box(Modifier.width(tabWidth).heightIn(min = 48.dp)
                     .selectable(active, role = Role.Tab, onClick = { if (!active) select(id) }), contentAlignment = Alignment.Center) {
