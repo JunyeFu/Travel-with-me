@@ -10,6 +10,8 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -34,6 +36,7 @@ fun AmapSdkView(
     onState: (AmapSdkState) -> Unit,
     onPickEvent: (String) -> Unit,
     interactive: Boolean = true,
+    logoBottomInset: Dp? = null,
 ) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
@@ -61,7 +64,6 @@ fun AmapSdkView(
         if (!interactive) {
             view.map.uiSettings.apply {
                 setAllGesturesEnabled(false)
-                isZoomControlsEnabled = false
                 isCompassEnabled = false
                 isScaleControlsEnabled = false
             }
@@ -76,6 +78,7 @@ fun AmapSdkView(
             }
         }
         owner.lifecycle.addObserver(observer)
+        view.map.uiSettings.isZoomControlsEnabled = false
         view.map.setOnMapLoadedListener { mapLoaded = true }
         view.map.setOnMarkerClickListener { marker ->
             (marker.`object` as? String)?.let { currentPick(it) }
@@ -93,6 +96,10 @@ fun AmapSdkView(
             if (resumed) view.onPause()
             view.onDestroy()
         }
+    }
+    val logoBottomPx = with(LocalDensity.current) { logoBottomInset?.roundToPx() }
+    LaunchedEffect(view, logoBottomPx) {
+        logoBottomPx?.let { view.map.uiSettings.setLogoBottomMargin(it) }
     }
     fun me.travel.journal.services.AmapCoordinate.sdk() = LatLng(lat, lng)
     AndroidView(factory = { view }, modifier = modifier)
