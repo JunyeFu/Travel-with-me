@@ -332,21 +332,47 @@ enum class WarmRootDestination(val label: String, val icon: ImageVector) {
 
 @Composable
 fun WarmRootBar(selected: WarmRootDestination, onSelect: (WarmRootDestination) -> Unit, modifier: Modifier = Modifier) {
+    val destinations = WarmRootDestination.entries
+    val labelStyle = MaterialTheme.typography.labelMedium
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val tabPadding = 4.dp
+    val iconWidth = 56.dp
     Surface(color = MaterialTheme.colorScheme.background) {
-        Row(modifier.fillMaxWidth().padding(horizontal = 12.dp).selectableGroup()) {
-            WarmRootDestination.entries.forEach { destination ->
-                val active = destination == selected
-                Column(Modifier.weight(1f).heightIn(min = 72.dp)
-                    .selectable(active, onClick = { onSelect(destination) }, role = Role.Tab)
-                    .padding(horizontal = 4.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
-                    Box(Modifier.width(56.dp).height(32.dp)
-                        .background(if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
-                            RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-                        Icon(destination.icon, null, Modifier.size(24.dp), tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+        BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+            val minimumWidths = destinations.map { destination ->
+                val labelWidth = with(density) {
+                    textMeasurer.measure(destination.label, labelStyle, softWrap = false).size.width.toDp()
+                }
+                maxOf(iconWidth, labelWidth) + tabPadding * 2
+            }
+            val equalWidth = maxWidth / destinations.size
+            val fitsEqualTabs = minimumWidths.all { it <= equalWidth }
+            val totalMinimumWidth = minimumWidths.fold(0.dp) { total, width -> total + width }
+            val extraPerTab = (maxWidth - totalMinimumWidth).coerceAtLeast(0.dp) / destinations.size
+
+            Row(Modifier.fillMaxWidth().selectableGroup()) {
+                destinations.forEachIndexed { index, destination ->
+                    val active = destination == selected
+                    val weight = if (fitsEqualTabs) 1f else (minimumWidths[index] + extraPerTab).value
+                    val color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    Column(
+                        Modifier.weight(weight).heightIn(min = 72.dp)
+                            .selectable(active, onClick = { onSelect(destination) }, role = Role.Tab)
+                            .padding(horizontal = tabPadding, vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                    ) {
+                        Box(
+                            Modifier.width(iconWidth).height(32.dp)
+                                .background(if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                                    RoundedCornerShape(16.dp)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(destination.icon, null, Modifier.size(24.dp), tint = color)
+                        }
+                        Text(destination.label, style = labelStyle, textAlign = TextAlign.Center, color = color)
                     }
-                    Text(destination.label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
-                        color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
