@@ -12,13 +12,14 @@ import me.travel.journal.ui.components.WarmIcons
 data class ItineraryIcon(val id: String, val label: String, val vector: ImageVector)
 
 object ItineraryIcons {
-    private fun vector(name: String, data: String) = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f)
+    private fun vector(name: String, data: String, viewport: Float = 24f, stroke: Float = 1.8f) =
+        ImageVector.Builder(name, 24.dp, 24.dp, viewport, viewport)
         .addPath(PathParser().parsePathString(data).toNodes(), fill = null, stroke = SolidColor(Color.Black),
-            strokeLineWidth = 1.8f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round).build()
+            strokeLineWidth = stroke, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round).build()
     private val ticket = vector("ticket", "M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Z M15 6v3 M15 11v2 M15 15v3")
     private val calendar = vector("calendar", "M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z M7 2v4 M17 2v4 M3 10h18 M8 14h2 M14 14h2")
     private val food = vector("food", "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2 M7 2v20 M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z M21 15v7")
-    private val note = vector("note", "M5 3h14v18H5V3Z M9 8h6 M9 12h6 M9 16h4")
+    private val note = vector("note", "M73.9769 31.1481V27.2546L54.5093 7.78704H19.4676V85.6574H73.9769V31.1481ZM54.5093 7.78704V31.1481H73.9769M31.1481 50.6157H62.2963M31.1481 66.1898H62.2963", 93.4444f, 6.61898f)
     private val river = vector("river", "M2 8c2.5-4 5-4 7.5 0s5 4 7.5 0 5-4 5 0 M2 15c2.5-4 5-4 7.5 0s5 4 7.5 0 5-4 5 0")
     private val drive = vector("drive", "M3 17v-6l2-6h14l2 6v6H3Z M3 11h18 M5 17v3 M19 17v3 M6 14h2 M16 14h2")
     val edit = vector("edit", "M3 17 16 4l4 4L7 21H3v-4Z M13 7l4 4")

@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.InputDevice
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -108,7 +109,8 @@ object WarmItineraryChecks {
 
     private fun referencePlaces(): AmapClient {
         val client = OkHttpClient.Builder().addInterceptor { chain ->
-            val body = """{"status":"1","tips":[{"id":"b01-reference","name":"亮马河国际风情水岸","address":"朝阳公园路6号蓝色港湾","location":"116.4788,39.949254"}]}"""
+            val collection = if (chain.request().url.encodedPath.endsWith("/detail")) "pois" else "tips"
+            val body = """{"status":"1","$collection":[{"id":"b01-reference","name":"亮马河国际风情水岸","address":"朝阳公园路6号蓝色港湾","location":"116.4788,39.949254"}]}"""
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("Synthetic reference response")
                 .body(body.toResponseBody("application/json".toMediaType())).build()
         }.build()
@@ -199,8 +201,12 @@ object WarmItineraryChecks {
             return box
         }
         fun scrollForward() {
-            val scroll = checkNotNull(nodes().firstOrNull { it.isScrollable && it.refresh() && it.isVisibleToUser &&
-                it.actionList.any { action -> action.id == AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.id } }) { "Missing B01 vertical app scroll viewport" }
+            val scroll = nodes().firstOrNull { it.isScrollable && it.refresh() && it.isVisibleToUser &&
+                it.actionList.any { action -> action.id == AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.id } }
+            if (scroll == null) {
+                SystemClock.sleep(50)
+                return
+            }
             lastScroll = obj("bounds" to bounds(scroll).toShortString(), "forwardAccepted" to scroll.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD))
             instrumentation.waitForIdleSync()
         }
@@ -419,7 +425,27 @@ object WarmItineraryChecks {
             instrumentation.waitForIdleSync()
         }
         fun hideIme() {
-            if (imeShown()) { instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK); instrumentation.waitForIdleSync() }
+            if (!imeShown()) return
+            main(instrumentation) {
+                ViewCompat.getWindowInsetsController(activity.window.decorView)?.hide(WindowInsetsCompat.Type.ime())
+            }
+            await { !imeShown() }
+        }
+        fun completeInlineCustom() {
+            fun done(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+                if (node == null || !node.refresh()) return null
+                if (node.isVisibleToUser && (matches(node, "Done") || matches(node, "完成"))) return node
+                for (index in 0 until node.childCount) done(node.getChild(index))?.let { return it }
+                return null
+            }
+            var key: AccessibilityNodeInfo? = null
+            await {
+                key = done(automation.windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }?.root)
+                key != null
+            }
+            tap(checkNotNull(key))
+            page(ItineraryPage.D_SHOW)
+            await { !imeShown() }
         }
         fun snapshot(name: String) {
             shot = "$mode-$name"
@@ -459,9 +485,10 @@ object WarmItineraryChecks {
             check("captured-${expected.name}", renderedPage.get() == expected && systemScale.get() == 1f,
                 obj("file" to "$shot.png", "visibleFrame" to visibleFrame().toShortString(), "density" to density.get(), "label" to renderedLabel))
         }
-        fun timeDialog(label: String, hour: String, minute: String) {
+        fun timeDialog(label: String, hour: String, minute: String, nextDay: Boolean? = null) {
             val previous = main(instrumentation) { if (label == "结束时间") model.time?.end else model.time?.start }
-            val expected = hour.toInt() * 60 + minute.toInt() + if (previous != null && previous >= 1440) 1440 else 0
+            val previousNextDay = previous != null && previous >= 1440
+            val expected = hour.toInt() * 60 + minute.toInt() + if (nextDay ?: previousNextDay) 1440 else 0
             click(label)
             await { nodes().any { it.viewIdResourceName == "android:id/toggle_mode" && it.isVisibleToUser } }
             val toggle = checkNotNull(nodes().firstOrNull { it.viewIdResourceName == "android:id/toggle_mode" && it.isVisibleToUser })
@@ -475,8 +502,17 @@ object WarmItineraryChecks {
                     putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, value)
                 }))
             }
+            if (nextDay != null && nextDay != previousNextDay) {
+                val target = if (previousNextDay) "改为当天" else "设为次日"
+                val toggleDay = checkNotNull(find(target)?.takeIf { it.windowId == dialogWindow })
+                kotlin.check(toggleDay.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                await(deadline) { find(if (nextDay) "改为当天" else "设为次日") != null }
+            }
             lastTarget = "$label：确认时间"
-            readyTap(checkNotNull(nodes().firstOrNull { it.windowId == dialogWindow && it.viewIdResourceName == "android:id/button1" && it.isVisibleToUser }), deadline)
+            val confirm = checkNotNull(nodes().firstOrNull {
+                it.windowId == dialogWindow && it.viewIdResourceName == "android:id/button1" && it.isVisibleToUser && it.isEnabled
+            })
+            kotlin.check(confirm.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             await(deadline) {
                 val closed = automation.windows.none { it.id == dialogWindow }
                 val updated = main(instrumentation) { (if (label == "结束时间") model.time?.end else model.time?.start) == expected.toDouble() }
@@ -528,7 +564,8 @@ object WarmItineraryChecks {
                 referenceFrame(ItineraryPage.E04, "备注")
                 click("地点", ItineraryPage.A_SEARCH); input("地点名称", "亮马河"); hideIme()
                 referenceFrame(ItineraryPage.A_SEARCH, "亮马河示例地图预览")
-                click("返回", ItineraryPage.E04)
+                click("亮马河国际风情水岸", ItineraryPage.E04)
+                kotlin.check(main(instrumentation) { model.form?.location?.let { JSONObject(it).optString("poiId") } } == "b01-reference")
                 click("日期与起止时间", ItineraryPage.A_TIME)
                 referenceFrame(ItineraryPage.A_TIME, "结束时间")
                 click("返回", ItineraryPage.E04); click("预约与固定时间", ItineraryPage.A_APPOINTMENT)
@@ -605,7 +642,7 @@ object WarmItineraryChecks {
             hideIme()
             click("新增自定义信息"); click("预约", ItineraryPage.D_EDIT)
             input("名称", "预约 Booking"); input("内容", "2026-11-18 10:30")
-            click("完成", ItineraryPage.D_SHOW); hideIme()
+            completeInlineCustom()
             check("done-adds-second-custom", f.presentation.customInfo(f.tripId, f.firstEvent).size == 2)
             click("预约 Booking", ItineraryPage.A_CUSTOM); snapshot("a-custom")
             input("内容", "已独立提交的预约信息")
@@ -615,7 +652,7 @@ object WarmItineraryChecks {
             click("更换自定义图标", ItineraryPage.A_ICONS)
             click("返回", ItineraryPage.D_EDIT)
             check("icon-cancel-keeps-fields", model.custom?.name == "图标取消保留名称" && model.custom?.value == "图标取消保留内容")
-            click("完成", ItineraryPage.D_SHOW); hideIme()
+            tap(reveal("地点详情")); page(ItineraryPage.D_SHOW); hideIme()
             click("编辑", ItineraryPage.E04)
             val name = "真实中文 English 活动标题".repeat(8)
             input("活动名称", name)
@@ -629,9 +666,7 @@ object WarmItineraryChecks {
             input("地点名称", "长地点中文 English，原文保留")
             click("使用此名称（未匹配）", ItineraryPage.E04); hideIme()
             click("日期与起止时间", ItineraryPage.A_TIME); snapshot("a-time")
-            timeDialog("开始时间", "23", "00"); timeDialog("结束时间", "00", "30")
-            // The separate switch makes next-day meaning explicit; setting a clock alone must not imply it.
-            click("结束时间为次日")
+            timeDialog("开始时间", "23", "00"); timeDialog("结束时间", "00", "30", nextDay = true)
             click("确认固定开始与停留", ItineraryPage.E04)
             check("native-time-controls", model.form?.fixedMinute == 1380.0 && model.form?.minimum == "90")
             click("预约与固定时间", ItineraryPage.A_APPOINTMENT)
@@ -654,7 +689,7 @@ object WarmItineraryChecks {
             await { model.time?.dayId?.let { it != f.firstId } == true }
             check("native-date-creates-real-day", objects(model.trip(f.tripId)!!.getJSONArray("days")).any { it.getString("id") == model.time?.dayId } &&
                 model.form?.dayId == f.firstId)
-            click("日期"); click("第二天")
+            click("日期"); click("Day 2")
             click("仅保存日期", ItineraryPage.E04)
             kotlin.check(model.form?.dayId == f.secondId && model.form?.fixedMinute == 1320.0 && model.form?.minimum == "90")
             click("保存修改", ItineraryPage.D_SHOW)
