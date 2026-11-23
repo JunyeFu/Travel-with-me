@@ -1,0 +1,31 @@
+{
+  "environment": "Pixel 9a emulator, Android API 35, 420 dpi",
+  "appFontScaleForRootScreens": 1.0,
+  "rootScreens": [
+    {
+      "viewportDp": 320,
+      "systemFontScale": 2.0,
+      "labelHeightsPxBefore": [98, 98, 98, 196],
+      "labelHeightsPxAfter": [98, 98, 98, 98],
+      "selectedAfterTap": ["地图", "探索", "行程库", "行程"],
+      "minimumTabWidthDp": 68.2,
+      "minimumTapTargetDp": 48
+    },
+    {
+      "viewportDp": 360,
+      "systemFontScale": 1.0,
+      "labelHeightsPxBefore": [53, 53, 53, 53],
+      "labelHeightsPxAfter": [53, 53, 53, 53],
+      "selectedAfterTap": ["地图", "探索", "行程库", "行程"],
+      "minimumTabWidthDp": 83.8,
+      "minimumTapTargetDp": 48,
+      "bottomBarPixelsUnchanged": true
+    }
+  ],
+  "instrumentation": [
+    { "phase": "theme", "systemFontScale": 1.0, "passed": 20, "total": 20 },
+    { "phase": "theme", "systemFontScale": 2.0, "passed": 20, "total": 20 },
+    { "phase": "theme-figma", "systemFontScale": 1.0, "passed": 7, "total": 7 },
+    { "phase": "root-navigation", "systemFontScale": 1.0, "passed": 32, "total": 32 }
+  ]
+}
