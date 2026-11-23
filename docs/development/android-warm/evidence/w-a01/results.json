@@ -1,0 +1,80 @@
+{
+  "card": "W-A01",
+  "apk": {
+    "applicationId": "me.travel.journal",
+    "versionName": "0.1",
+    "buildType": "debug",
+    "androidApi": 35
+  },
+  "default": {
+    "widthDp": 360,
+    "systemFontScale": 1.0,
+    "appFontScale": 1.0,
+    "screenshots": [
+      {
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2036",
+        "reference": "../../../../../output/安卓前端/配套页面/A_HISTORY-会话历史.png",
+        "screenshot": "history.png"
+      },
+      {
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=44-2084",
+        "reference": "../../../../../output/安卓前端/配套页面/A_HISTORY_SEARCH-搜索会话.png",
+        "screenshot": "search.png"
+      },
+      {
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2327",
+        "reference": "../../../../../output/安卓前端/配套页面/A_HISTORY_MENU-北京四日慢旅行.png",
+        "screenshot": "menu.png"
+      },
+      {
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2633",
+        "reference": "../../../../../output/安卓前端/配套页面/A_HISTORY_DELETE-删除会话？.png",
+        "screenshot": "delete.png"
+      }
+    ]
+  },
+  "largeText": {
+    "widthDp": 320,
+    "systemFontScale": 2.0,
+    "screenshots": [
+      "large-history.png",
+      "large-delete.png"
+    ]
+  },
+  "ui": {
+    "main": [
+      "history_groups_search_clear_back",
+      "menu_cancel_rename_pin",
+      "confirmed_delete_single_target",
+      "day_target_cancel_and_historical_context",
+      "new_select_by_id"
+    ],
+    "reopen": [
+      "cold_restart_history_and_target"
+    ],
+    "large": [
+      "narrow_large_text_history_delete"
+    ]
+  },
+  "native": {
+    "conversation": {
+      "passed": 54,
+      "total": 54
+    },
+    "conversation-reopen": {
+      "passed": 2,
+      "total": 2
+    },
+    "root-navigation": {
+      "passed": 32,
+      "total": 32
+    },
+    "explore": {
+      "passed": 33,
+      "total": 33
+    }
+  },
+  "fixture": "五条合成会话，日期按设备本地时区生成。行程和 Day 来自 App 内置北京示例。",
+  "systemUi": "使用设备原生输入法及系统导航安全区。默认搜索聚焦时以 WindowInsets 核对键盘已显示。",
+  "providerRequests": 0
+}
