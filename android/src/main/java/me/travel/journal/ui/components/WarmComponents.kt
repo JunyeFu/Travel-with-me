@@ -124,6 +124,7 @@ fun WarmActivityCard(
     modifier: Modifier = Modifier,
     icon: ImageVector = WarmIcons.place,
     note: String? = null,
+    timeRail: Dp = 0.dp,
 ) {
     val preferences = LocalDisplayPreferences.current
     val density = LocalDensity.current
@@ -136,6 +137,7 @@ fun WarmActivityCard(
     }.plus(4.dp).coerceAtLeast(56.dp)
     val fourCharacters = with(density) { measurer.measure("活动地点", bodyStyle, softWrap = false).size.width.toDp() }
     val gap = preferences.horizontalGapDp.dp
+    val timeGap = gap + timeRail
     val reduceMotion = LocalReduceMotion.current
     @Composable fun time() {
         Column(Modifier.width(timeWidth), horizontalAlignment = Alignment.End) {
@@ -179,9 +181,9 @@ fun WarmActivityCard(
     }
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val availableWidth = maxWidth
-        val besideWidth = ((availableWidth - timeWidth - gap) * preferences.cardWidthRatio).coerceAtMost(260.dp)
+        val besideWidth = ((availableWidth - timeWidth - timeGap) * preferences.cardWidthRatio).coerceAtMost(260.dp)
         if (besideWidth >= (fourCharacters + 24.dp).coerceAtLeast(160.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(timeGap), verticalAlignment = Alignment.CenterVertically) {
                 time()
                 card(besideWidth)
             }

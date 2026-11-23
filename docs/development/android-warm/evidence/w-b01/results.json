@@ -1,0 +1,243 @@
+{
+  "card": "W-B01",
+  "app": {
+    "applicationId": "me.travel.journal",
+    "versionName": "0.1",
+    "variant": "debug",
+    "androidApi": 35
+  },
+  "reference": {
+    "figmaFile": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr",
+    "widthDp": 360,
+    "systemFontScale": 1.0,
+    "appFontScale": 1.0,
+    "pages": [
+      {
+        "page": "H01",
+        "node": "6:3271",
+        "reference": "output/安卓前端/01-行程首页.png",
+        "capture": "h01.png"
+      },
+      {
+        "page": "D_EDIT",
+        "node": "6:3628",
+        "reference": "output/安卓前端/03-地点详情-编辑态.png",
+        "capture": "d_edit.png"
+      },
+      {
+        "page": "D_SHOW",
+        "node": "7:235",
+        "reference": "output/安卓前端/03-地点详情-展示态.png",
+        "capture": "d_show.png"
+      },
+      {
+        "page": "E04",
+        "node": "7:319",
+        "reference": "output/安卓前端/04-编辑地点.png",
+        "capture": "e04.png"
+      },
+      {
+        "page": "A_ICONS",
+        "node": "7:1451",
+        "reference": "output/安卓前端/配套页面/A_ICONS-选择图标.png",
+        "capture": "a_icons.png"
+      },
+      {
+        "page": "A_CUSTOM",
+        "node": "7:1488",
+        "reference": "output/安卓前端/配套页面/A_CUSTOM-自定义信息.png",
+        "capture": "a_custom.png"
+      },
+      {
+        "page": "A_SEARCH",
+        "node": "7:1582",
+        "reference": "output/安卓前端/配套页面/A_SEARCH-搜索地点.png",
+        "capture": "a_search.png"
+      },
+      {
+        "page": "A_TIME",
+        "node": "7:1611",
+        "reference": "output/安卓前端/配套页面/A_TIME-日期与时间.png",
+        "capture": "a_time.png"
+      },
+      {
+        "page": "A_APPOINTMENT",
+        "node": "7:1652",
+        "reference": "output/安卓前端/配套页面/A_APPOINTMENT-预约与固定时间.png",
+        "capture": "a_appointment.png"
+      },
+      {
+        "page": "A_MENU",
+        "node": "7:1877",
+        "reference": "output/安卓前端/配套页面/A_MENU-亮马河漫步.png",
+        "capture": "a_menu.png"
+      },
+      {
+        "page": "A_ADD",
+        "node": "7:1908",
+        "reference": "output/安卓前端/配套页面/A_ADD-添加活动.png",
+        "capture": "a_add.png"
+      }
+    ]
+  },
+  "large": {
+    "widthDp": 320,
+    "systemFontScale": 2.0,
+    "appFontScale": 1.3
+  },
+  "apkChecks": {
+    "itinerary-figma": {
+      "passed": 11,
+      "checks": [
+        "B01-ui-figma-captured-H01",
+        "B01-ui-figma-captured-D_EDIT",
+        "B01-ui-figma-captured-D_SHOW",
+        "B01-ui-figma-captured-A_CUSTOM",
+        "B01-ui-figma-captured-A_ICONS",
+        "B01-ui-figma-captured-E04",
+        "B01-ui-figma-captured-A_SEARCH",
+        "B01-ui-figma-captured-A_TIME",
+        "B01-ui-figma-captured-A_APPOINTMENT",
+        "B01-ui-figma-captured-A_MENU",
+        "B01-ui-figma-captured-A_ADD"
+      ]
+    },
+    "itinerary-ui": {
+      "passed": 20,
+      "checks": [
+        "B01-ui-default-three-cards-fit",
+        "B01-ui-default-traffic-more-touch-targets",
+        "B01-ui-default-cover-has-no-replacement-control",
+        "B01-ui-default-name-to-value-does-not-commit",
+        "B01-ui-default-blank-tap-commits-both-fields",
+        "B01-ui-default-done-adds-second-custom",
+        "B01-ui-default-icon-cancel-keeps-fields",
+        "B01-ui-default-real-ime-input",
+        "B01-ui-default-search-clear-cancels",
+        "B01-ui-default-native-time-controls",
+        "B01-ui-default-appointment-does-not-rewrite-duration",
+        "B01-ui-default-native-date-creates-real-day",
+        "B01-ui-default-save-id-cross-day-and-custom",
+        "B01-ui-default-event-cancel-keeps-committed-custom",
+        "B01-ui-default-itinerary-origin-return",
+        "B01-ui-default-map-origin-return-callback",
+        "B01-ui-default-add-after-id-anchor",
+        "B01-ui-default-delete-dialog-cancel",
+        "B01-ui-default-delete-dialog-confirm",
+        "B01-ui-default-eleven-states-observed"
+      ]
+    },
+    "itinerary": {
+      "passed": 22,
+      "checks": [
+        "B01-arbitrary-text-unmatched",
+        "B01-two-custom-fields-persist",
+        "B01-icon-cancel-keeps-both-inputs",
+        "B01-event-cancel-keeps-committed-custom",
+        "B01-patch-keeps-concurrent-title",
+        "B01-note-patch-keeps-concurrent-default-icon-and-day",
+        "B01-editor-cancel-returns-menu-caller",
+        "B01-cross-day-order-identity",
+        "B01-after-anchor-consumer",
+        "B01-time-appointment-separate",
+        "B01-overnight-needs-explicit-day",
+        "B01-draft-restore-fields-and-ids",
+        "B01-missing-target-does-not-write",
+        "B01-core-io-failure-keeps-draft",
+        "B01-custom-io-failure-keeps-input",
+        "B01-no-key-preserves-unmatched",
+        "B01-resolve-before-location-binding",
+        "B01-late-resolve-cannot-fill-other-target",
+        "B01-same-id-workspace-replacement-clears-owned-session",
+        "B01-replacement-late-resolve-cannot-refill-same-id-draft",
+        "B01-delete-cancel-no-write",
+        "B01-delete-shares-actions-and-cleans-extension"
+      ]
+    },
+    "itinerary-scroll-ui": {
+      "passed": 3,
+      "checks": [
+        "B01-ui-scroll-return-long-day-requires-scroll",
+        "B01-ui-scroll-return-more-detail-back-keeps-day",
+        "B01-ui-scroll-return-more-detail-back-keeps-last-item-bounds"
+      ]
+    },
+    "itinerary-large-ui": {
+      "passed": 2,
+      "checks": [
+        "B01-ui-large-ime-save-visible",
+        "B01-ui-large-long-ime-input-saved"
+      ]
+    },
+    "root-navigation": {
+      "passed": 32,
+      "checks": [
+        "U02-default-context",
+        "U02-four-root-selection-roundtrip",
+        "U02-h01-changed-day-sync-keeps-same-map-point",
+        "U02-h01-map-all-and-unscheduled-stay-distinct",
+        "U02-nested-source",
+        "U02-parent-return-roundtrip",
+        "U02-return-root-context",
+        "U02-conversation-id-not-trip-name",
+        "U02-history-independent-of-trip",
+        "U02-agent-pages-original-caller",
+        "U02-import-history-chat-return",
+        "U02-media-session-source-return",
+        "U02-library-draft-media-return",
+        "U02-library-settings-import-return",
+        "U02-library-settings-manage-delete-return",
+        "U02-itinerary-map-detail-return",
+        "U02-services-provider-roundtrip",
+        "U02-day-route-panel-return",
+        "U02-day-route-all-keeps-null",
+        "U02-day-journey-return-context",
+        "U02-empty-workspace-export-return",
+        "U02-artifact-entry-recreation-isolation",
+        "U02-all-cannot-evaluate",
+        "U02-unscheduled-cannot-evaluate",
+        "U02-concrete-assessment-id",
+        "U02-overview-result-day-return",
+        "U02-child-map-return-context",
+        "U02-deleted-event-closes-target",
+        "U02-deleted-day-valid-context",
+        "U02-empty-workspace-valid-context",
+        "U02-event-draft-roundtrip-patch",
+        "U02-new-event-day-isolation"
+      ]
+    },
+    "theme-figma": {
+      "passed": 7,
+      "checks": [
+        "U01-figma-input-focus-and-blank-blur",
+        "U01-figma-sheet-cancel-and-back",
+        "U01-figma-height-motion-false",
+        "U01-figma-feedback-timing-false",
+        "U01-figma-height-motion-true",
+        "U01-figma-feedback-timing-true",
+        "U01-figma-centered-title-slots"
+      ]
+    }
+  },
+  "actualRootApp": {
+    "eventId": "d2-e0",
+    "dayId": "day-2",
+    "checks": [
+      "timeline_menu_cancel_retains_day",
+      "timeline_saves_same_event",
+      "timeline_cancel_preserves_event",
+      "map_opens_timeline_edited_event",
+      "map_saves_same_event",
+      "map_cancel_and_return_preserve_day_and_event",
+      "timeline_reads_map_edits",
+      "timeline_moves_down_without_saving_draft",
+      "timeline_moves_up_without_saving_draft",
+      "reorder_editor_cancel_returns_to_origin_menu"
+    ],
+    "passed": 10,
+    "providerRequests": 0
+  },
+  "systemUi": "键盘、系统状态栏与手势区由 Android 呈现。两种底部弹层沿系统手势区布局。",
+  "sampleSearch": "高德联想及 POI 补全由本地拦截夹具提供。地址读取实际候选字段，样例距离未随候选返回。",
+  "providerNetworkRequests": 0
+}
