@@ -1,10 +1,10 @@
 {
   "batch": "UI-20261124",
   "date": "2026-11-24",
-  "scope": "暖色 Android。先逐项定位与发卡。现有缺陷据六张用户图和 main 源码登记，模拟器全量采集时在同一清单补记页面和状态。",
+  "scope": "暖色 Android 本轮只完成六图与跨页面的定向缺陷定位、核对已有卡并发布。修前全可达图库、Figma 重建和 Kotlin 实施由原任务卡后续执行。",
   "baseline": {
     "commit": "b24f8dabaa5cceb35c423506a64c3cf447ecf952",
-    "screenshotApk": "用户供图的安装包版本尚未绑定",
+    "screenshotApk": "用户附件的安装包未绑定。图1地点卡与 #58 的图标、布局及弱阴影特征接近，具体提交未知。",
     "overlappingPullRequests": [
       58,
       60
@@ -98,7 +98,7 @@
       "id": "UI-20261124-D01",
       "task": "UI-20261124-01",
       "title": "跨页面卡片间距过近",
-      "state": "截图可见，源码已定位",
+      "state": "模拟器量测确认，按新需求调整间距",
       "marks": [
         { "image": 3, "x": 36, "y": 1111, "width": 1008, "height": 43 },
         { "image": 3, "x": 36, "y": 1329, "width": 1008, "height": 38 },
@@ -110,14 +110,27 @@
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanPage.kt:118",
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:135"
       ],
-      "observed": "评估卡连续白块只有窄缝，探索固定工作目标卡与滚动区视觉紧贴。不同层级的间距都由小间距或各页自己的值驱动。",
-      "acceptance": "分别量出卡组外距、卡内距和滚动区边界。相同语义卡的外距统一，活动卡保持横向较长、纵向紧凑，交通行继续使用紧凑表达。"
+      "observed": "T05 三个白卡在当前模拟器 x=850 的纵向截面为 [836,1076)、[1100,1292)、[1316,1508) px，外间距均为 24px（8dp）。C07 在滚动中卡片可紧贴工作目标，D16 判为视口裁切。不同用途的列表、卡内与内容外间距需分别检查。",
+      "acceptance": "分别量出卡组外距、卡内距和滚动区边界。相同语义卡的外距统一，活动卡保持横向较长、纵向紧凑，交通行继续使用紧凑表达。",
+      "proof": {
+        "route": "H01 时间评估 → T05；C07 同一会话滚动",
+        "captures": [
+          "02-T05-Day1",
+          "27-C07-mid-scroll",
+          "28-C07-top"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-565",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-827",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=75-2497"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D02",
       "task": "UI-20261124-01",
       "title": "同类信息卡阴影规则不一致",
-      "state": "截图可见，源码已定位",
+      "state": "实图和源码确认跨页投影规则不同",
       "marks": [
         { "image": 2, "x": 250, "y": 823, "width": 803, "height": 602 },
         { "image": 3, "x": 27, "y": 869, "width": 1027, "height": 693 },
@@ -129,17 +142,32 @@
         "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:150",
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:194",
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:271",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:202",
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:225",
-        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:148"
+        "android/src/main/java/me/travel/journal/ui/explore/history/ConversationHistory.kt:383",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreCard.kt:54",
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:339",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:143"
       ],
-      "observed": "图2的时间线卡可见投影，图3、5的部分卡面较平。图1地点卡截图可见弱边缘，但 main 的 MapPlaceCard 使用未主动绘制纸面阴影的 WarmCard。遮罩、比例和各态需以同一候选复核。",
-      "acceptance": "给同一语义的内容卡共用圆角、填充、留白与阴影；地图图层、气泡和视觉封面按自己的语义定义，有独立真机效果的面比较真实截图。"
+      "observed": "H01 WarmActivityCard 用纸面投影；T05/A_DAY 的 PlanCard 调用不启用阴影；S05 停留卡显式启用；WarmCard 本身不绘制同一阴影，消费包括探索目标与回执、部分设置和评估/导航摘要。附件1的地图地点卡可见弱边缘；#58 头提交 1c3f8c8 的 MapPlaceCard 单独用 2dp blur。main 基线 MapPlaceCard 用无纸面阴影的 WarmCard，不能借此断定附件1无遮阴影。",
+      "acceptance": "给同一语义的内容卡共用圆角、填充、留白与阴影；地图图层、气泡和视觉封面按自己的语义定义，有独立真机效果的面比较真实截图。",
+      "proof": {
+        "route": "同一 APK 下 H01 → T05，M02 地点卡，C07 工作目标/工具卡，L06",
+        "captures": [
+          "01-H01-Day1",
+          "02-T05-Day1",
+          "19-M02-Day3",
+          "26-C07-bottom",
+          "08-L06"
+        ],
+        "pendingMapCode": "https://github.com/JunyeFu/Travel-with-me/blob/1c3f8c85bc05589529233883154a52323f47b917/android/src/main/java/me/travel/journal/ui/map/MapPage.kt#L267"
+      }
     },
     {
       "id": "UI-20261124-D03",
       "task": "UI-20261124-01",
       "title": "底部导航可见区域需要收窄为原本的 80%",
-      "state": "用户新增要求，源码已核对现状",
+      "state": "新增设计要求，已量化基线",
       "marks": [
         { "image": 1, "x": 36, "y": 2190, "width": 1008, "height": 197 },
         { "image": 2, "x": 36, "y": 2190, "width": 1008, "height": 197 },
@@ -149,14 +177,28 @@
       "source": [
         "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:336"
       ],
-      "observed": "四根使用同一 WarmRootBar，当前内容区为宿主宽度减左右各 12dp。截图中四项接近铺满。",
-      "acceptance": "常规状态将原有效宽度乘 0.8 并居中。横向调整不改竖向高度、系统留白或页面缩放。四个根及有底栏子页同时使用，320dp/200% 下仍能读、能点，各项至少 48dp 触区。"
+      "observed": "当前应用底栏使用可用宽减两侧各 12dp 的内容条；H01/T05/M02 共用底栏。Figma 主组件 6:2452，H01、T05 的实例宽 785px。360dp 的目标视觉宽为 268.8dp，320dp 为 236.8dp，现有 56dp 胶囊加 8dp 横余量每项为 64dp。后续规格必须给出窄屏下视觉与4个触区的摆放。",
+      "acceptance": "常规状态将原有效宽度乘 0.8 并居中。横向调整不改竖向高度、系统留白或页面缩放。四个根及有底栏子页同时使用，320dp/200% 下仍能读、能点，各项至少 48dp 触区。",
+      "proof": {
+        "route": "点击行程 → 时间评估或地图 → 日程上下文返回",
+        "captures": [
+          "01-H01-Day1",
+          "02-T05-Day1",
+          "19-M02-Day3"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-2452",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3412",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-614",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3559"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D04",
       "task": "UI-20261124-01",
-      "title": "默认字号层级和卡片纵向占用需量化",
-      "state": "截图观察，待同场景量测",
+      "title": "活动副标题过早换行和评估卡密度需要修订",
+      "state": "同场景实图量测确认排版，字号基线已核",
       "marks": [
         { "image": 2, "x": 255, "y": 830, "width": 789, "height": 241 },
         { "image": 2, "x": 274, "y": 1080, "width": 698, "height": 123 },
@@ -170,14 +212,27 @@
         "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:184",
         "android/src/main/java/me/travel/journal/data/PreferencesStore.kt:20"
       ],
-      "observed": "图2活动副标题偏早换行，图3、5卡片的标题、正文与间距仍需分层。图6表单的视觉节奏不一致。源码已有字号与密度选项，单看截图像素或现有默认 sp 无法断定违反规范。",
-      "acceptance": "按设计合同逐页实测字号、行高、信息可见数、容器宽高、触区、换行和截断。用项目字阶作比较起点，测试标准字号与 200%，保留用户可调及长中文内容。"
+      "observed": "H01 Day1 酒店副标题的可用宽为 456px（152dp），文本在两行占 120px，页面仍有左右结构空间。T05 同场景三卡分别高 80、64、64dp（D01 截面）。源码默认页标题20/28sp、正文16/24sp、辅助14/20sp。问题集中在信息分配、长中文换行和过高的短文本容器，单一 sp 数不能证明违反 Android 规范。",
+      "acceptance": "按设计合同逐页实测字号、行高、信息可见数、容器宽高、触区、换行和截断。用项目字阶作比较起点，测试标准字号与 200%，保留用户可调及长中文内容。",
+      "proof": {
+        "route": "同候选、默认字号 H01 Day1 → T05 Day1，切回时保留 Day1",
+        "captures": [
+          "01-H01-Day1",
+          "02-T05-Day1",
+          "28-C07-top"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3271",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-502",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D05",
       "task": "UI-20261124-02",
       "title": "地图缺少按日查看完整日程的入口",
-      "state": "用户新增要求，源码已核对现状",
+      "state": "新增交互，APK 与源码已核对",
       "marks": [
         { "image": 1, "x": 35, "y": 2119, "width": 220, "height": 95 },
         { "image": 1, "x": 36, "y": 306, "width": 1008, "height": 129 },
@@ -189,14 +244,24 @@
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:199",
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:221"
       ],
-      "observed": "图1仅看见日期、当前地点和下一站，当前代码的日期筛选、条件未排期 chip 及地图下地点 chips 是不同控件，没有独立的日程入口。",
-      "acceptance": "在整机左下、底栏上增加背包，点击进入按日期范围展示的日程条目页。移除旧的同层横排日程入口，保留正常 Day 筛选；把旧未排期和地点的可达能力写清并保留。"
+      "observed": "基线显示日期栏、底图/配置区、地点 chips 和当前/下一站，无日程清单。#58 已有不同显示策略：核实且 SDK 已加载时不画地点 chips。重新安排横排日程时，需要保留日期筛选、可达未排期及当前点选择；统计使用真实活动，坐标未核实的活动也要计入。",
+      "acceptance": "在整机左下、底栏上增加背包，点击进入按日期范围展示的日程条目页。移除旧的同层横排日程入口，保留正常 Day 筛选；把旧未排期和地点的可达能力写清并保留。",
+      "proof": {
+        "route": "地图切 Day3，检查地点 chips、当前/下一站、详情、底栏上下区域和回到地图",
+        "captures": [
+          "19-M02-Day3",
+          "21-M02-return"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D06",
       "task": "UI-20261124-02",
       "title": "背包缺少右上红色日程数量角标",
-      "state": "用户新增要求，源码已核对现状",
+      "state": "新增交互，APK 与源码已核对",
       "marks": [
         { "image": 1, "x": 36, "y": 2119, "width": 225, "height": 95 }
       ],
@@ -204,13 +269,23 @@
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:199"
       ],
       "observed": "地图没有背包或数量表示。",
-      "acceptance": "定义角标统计范围并与日程页条目数使用同一来源，覆盖单日、全部、未排期、零条及多位数。数量变化随切日和增删更新，辅助朗读能读出数量。"
+      "acceptance": "定义角标统计范围并与日程页条目数使用同一来源，覆盖单日、全部、未排期、零条及多位数。数量变化随切日和增删更新，辅助朗读能读出数量。",
+      "proof": {
+        "route": "地图切 Day3，检查地点 chips、当前/下一站、详情、底栏上下区域和回到地图",
+        "captures": [
+          "19-M02-Day3",
+          "21-M02-return"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D07",
       "task": "UI-20261124-02",
       "title": "日程页缺少左上返回及地图上下文回程",
-      "state": "用户新增要求，源码已核对现状",
+      "state": "新增交互，APK 与源码已核对",
       "marks": [
         { "image": 1, "x": 36, "y": 135, "width": 465, "height": 124 }
       ],
@@ -220,13 +295,23 @@
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:210"
       ],
       "observed": "新增日程页当前没有路由和返回状态；现有地图详情和外部导航已有各自来源。",
-      "acceptance": "新增日程页顶部返回图标并接系统返回。从 Day 或具体点进入后返回，仍在原行程、日期和选中地点，并验原详情、路线与导航入口。标记范围表示回程来源界面。"
+      "acceptance": "新增日程页顶部返回图标并接系统返回。从 Day 或具体点进入后返回，仍在原行程、日期和选中地点，并验原详情、路线与导航入口。标记范围表示回程来源界面。",
+      "proof": {
+        "route": "地图切 Day3，检查地点 chips、当前/下一站、详情、底栏上下区域和回到地图",
+        "captures": [
+          "19-M02-Day3",
+          "21-M02-return"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D08",
       "task": "UI-20261124-02",
       "title": "Day 列表与地图间缺少水平分隔线",
-      "state": "截图可见，源码已定位",
+      "state": "在基线 APK 复现",
       "marks": [
         { "image": 1, "x": 36, "y": 401, "width": 1008, "height": 43 }
       ],
@@ -235,13 +320,23 @@
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:159"
       ],
       "observed": "日期 LazyRow 结束后直接绘制地图视口，截图中无水平边界。",
-      "acceptance": "在日期行下加入主题分隔线，对齐内容边，横滑和切日后稳定，不覆盖高德视口或标识。"
+      "acceptance": "在日期行下加入主题分隔线，对齐内容边，横滑和切日后稳定，不覆盖高德视口或标识。",
+      "proof": {
+        "route": "地图 → Day3，日期条底缘直接进入地图容器",
+        "captures": [
+          "19-M02-Day3"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3510",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3526"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D09",
       "task": "UI-20261124-03",
       "title": "H01 与 T05 分别绘制封面，图像和取景不一致",
-      "state": "截图可见，源码已定位",
+      "state": "同一候选复现照片缺失；Figma 与原生均确认重复实现",
       "marks": [
         { "image": 2, "x": 36, "y": 258, "width": 1008, "height": 392 },
         { "image": 3, "x": 36, "y": 282, "width": 1008, "height": 392 }
@@ -251,14 +346,25 @@
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:143",
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanPage.kt:122"
       ],
-      "observed": "H01 私有 Cover 含北京示例资源和用户资产分支。T05 的 DayPlanCover 独立解码可空文件，图3只看到蓝底，图2可见建筑。",
-      "acceptance": "Figma 使用同一个封面主组件，Kotlin 使用同一渲染入口与同一资产解析。18:7、裁剪、遮罩、标题和元信息按图2。仅入口文案和动作按宿主传入。验北京默认、自选裁剪、无图和长题名。"
+      "observed": "H01 与 T05 是独立 Compose 渲染：Cover 可读取内置北京照片和应用资产，DayPlanCover 对可空文件单独处理。原生 H01 显示天坛，T05 同一行程只有渐变；H01 地点计数还包含未排期，T05 只加各天。当前 Figma 6:3291、7:528 是两个普通 FRAME，宽 784.93px、照片 hash 一样，均非同一主组件实例。",
+      "acceptance": "Figma 使用同一个封面主组件，Kotlin 使用同一渲染入口与同一资产解析。18:7、裁剪、遮罩、标题和元信息按图2。仅入口文案和动作按宿主传入。验北京默认、自选裁剪、无图和长题名。",
+      "proof": {
+        "route": "北京示例 Day1 → 时间评估，检查同一行程的照片、遮罩和元信息",
+        "captures": [
+          "01-H01-Day1",
+          "02-T05-Day1"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3291",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-528"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D10",
       "task": "UI-20261124-03",
       "title": "共用封面的白色按钮宽度需以图3为准",
-      "state": "截图可见，源码已定位",
+      "state": "双页尺寸差异复现，图3白按钮定为规格",
       "marks": [
         { "image": 2, "x": 84, "y": 493, "width": 337, "height": 122 },
         { "image": 3, "x": 84, "y": 550, "width": 315, "height": 92 }
@@ -267,30 +373,58 @@
         "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:482",
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:178"
       ],
-      "observed": "两页按钮的白色视觉外形宽度不同。图3白按钮在本图约 315px，约为同卡宽的 31.25%。",
-      "acceptance": "共用按钮采用图3的视觉宽度基准，其余外观以图2。大字时让文本有空间，保持可点击范围至少 48dp。时间评估与日程安排动作仍分别正确回到来源。"
+      "observed": "同候选图2同款 H01 与 T05 的按钮外形、字阶及空间不一样。Figma H01 6:3297 实际按钮 261.64×84.10px，T05 7:534 为 245.29×70.08px。附件图3可见白按钮约 315px，约为同卡宽的31.25%，属于另一分辨率的图片参考。",
+      "acceptance": "共用按钮采用图3的视觉宽度基准，其余外观以图2。大字时让文本有空间，保持可点击范围至少 48dp。时间评估与日程安排动作仍分别正确回到来源。",
+      "proof": {
+        "route": "H01 时间评估 ↔ T05 日程安排",
+        "captures": [
+          "01-H01-Day1",
+          "02-T05-Day1"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3297",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-534"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D11",
       "task": "UI-20261124-04",
-      "title": "具体日期的当天设置进入或填写不可用",
-      "state": "用户报告，待模拟器复现",
+      "title": "当天设置缺项时只显示通用保存失败",
+      "state": "复现具体失败路径；页面整体不能进入未复现",
       "marks": [
         { "image": 3, "x": 36, "y": 877, "width": 1008, "height": 242 },
         { "image": 4, "x": 35, "y": 302, "width": 1012, "height": 542 }
       ],
       "source": [
-        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanPage.kt:118",
-        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:54"
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanPage.kt:166",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:75",
+        "android/src/main/java/me/travel/journal/application/DayPlanActions.kt:98",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanDraftModel.kt:240"
       ],
-      "observed": "用户报告不可用。截图只能证明至少出现过出发时间弹窗，源码也有进入编辑和保存的路径，失效点未绑定到附件 APK。",
-      "acceptance": "分别验证全部与 Day 1 等具体日的进入，填写起终点、选出发与结束、确认保存、返回再打开，提供点击复现及失败阶段。"
+      "observed": "从 Day1 的时间评估成功进入当天设置。出发时间弹窗初始确认禁用，输入 08:30 后确认可点且回填。仅保存这一个值时页面主按钮仍可点，显示「保存失败或日程已变化，草稿仍保留；请核对后重试」，没有指出需要起点、终点和结束时间。DayPlanActions 对起终地点/有效时间不齐、结束不在出发之后返回通用 invalid_input。 另补两点使用同一已知位置的往返测试，填起终点和 08:15／20:45 后可保存，重新打开可读回。",
+      "acceptance": "保留会打开、取消、回填的路径。缺少或不合法字段时指明问题或防止错误提交。完整日期、时分和起终点提交后重进读回；兼容旧日程。附件原机的完整操作及候选版本仍未知。",
+      "proof": {
+        "route": "H01 → 时间评估 → Day1 当天设置 → 出发时间输入08:30并确认 → 保留起终点及结束为空 → 确认安排",
+        "captures": [
+          "03-A_DAY",
+          "04-departure-empty",
+          "05-departure-valid",
+          "06-A_DAY-draft",
+          "07b-incomplete-save",
+          "38-A_DAY-complete",
+          "39-A_DAY-reopened"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D12",
       "task": "UI-20261124-04",
       "title": "出发和结束时间仍依赖手输文本",
-      "state": "截图可见，源码已定位",
+      "state": "两种时间弹层均当次复现手输",
       "marks": [
         { "image": 4, "x": 132, "y": 971, "width": 816, "height": 182 },
         { "image": 4, "x": 132, "y": 1197, "width": 816, "height": 277 }
@@ -299,14 +433,25 @@
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:54",
         "android/src/main/java/me/travel/journal/application/DayPlanActions.kt:202"
       ],
-      "observed": "现有 WarmInput 保存 HH:mm 加次日位，输入框没有年月日时分的点选。旧值在服务层转为分钟偏移。",
-      "acceptance": "两种时间字段点击打开日历及点选时分，能确认、取消和回显，旧 HH:mm/次日记录能继续读入。约定行程日期与绝对日期映射，验无基准日、月末跨月、跨日和结束早于出发，改动联验评估、路线和写入。"
+      "observed": "出发、目标结束两处只开普通单行输入、次日开关和确认。现场实际完成了旧格式 08:30 的确认回填。暖色 `DayPlanActions` 计算的是日内分钟加次日偏移；旧原生/网页已使用 `day.plan.travelDate`，新绝对日期需沿这个锚点接入，不能被 HH:mm 丢掉。",
+      "acceptance": "两种时间字段点击打开日历及点选时分，能确认、取消和回显，旧 HH:mm/次日记录能继续读入。约定行程日期与绝对日期映射，验无基准日、月末跨月、跨日和结束早于出发，改动联验评估、路线和写入。",
+      "proof": {
+        "route": "当天设置 → 出发时间及目标结束依次打开 → 输入 → 取消/确认",
+        "captures": [
+          "04-departure-empty",
+          "05-departure-valid",
+          "07-end-empty"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D13",
       "task": "UI-20261124-04",
       "title": "出发和结束选择卡应为象牙白",
-      "state": "截图可见，源码已定位",
+      "state": "模拟器取证，象牙白是新增视觉要求",
       "marks": [
         { "image": 4, "x": 60, "y": 741, "width": 960, "height": 1032 }
       ],
@@ -315,13 +460,23 @@
         "android/src/main/java/me/travel/journal/ui/theme/WarmTheme.kt:26"
       ],
       "observed": "图4外层选择弹层呈浅紫，源码用未显式传容器颜色的 AlertDialog。",
-      "acceptance": "为新选择器提供 Figma 核可的象牙白容器，保持遮罩、输入聚焦、选中态和禁用态清晰。全局云雾白背景沿用。"
+      "acceptance": "为新选择器提供 Figma 核可的象牙白容器，保持遮罩、输入聚焦、选中态和禁用态清晰。全局云雾白背景沿用。",
+      "proof": {
+        "route": "当天设置的出发/目标结束弹层",
+        "captures": [
+          "04-departure-empty",
+          "07-end-empty"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D14",
       "task": "UI-20261124-05",
       "title": "用户消息与助手消息没有各自的左右布局",
-      "state": "源码已确认，待模拟器截图",
+      "state": "按角色的合成会话实图和源码已确认",
       "marks": [
         { "image": 5, "x": 48, "y": 831, "width": 984, "height": 439 }
       ],
@@ -329,14 +484,23 @@
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:143",
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:213"
       ],
-      "observed": "图5的可见段是助手消息，无法直接看到用户消息。源码按身份选择名称和头像后共用同一左侧消息布局。",
-      "acceptance": "用户身份与气泡靠右，助手靠左，短句、长中文、换行、头像和大字排版均可读；保留复制、发送顺序和滚动位置。"
+      "observed": "顶部查同一测试会话的第一条用户文字与紧随的助手回复，双方头像和文字起点都在左边，气泡都是同一个近整列的 WarmCard。附件5只显示助手段，本次补齐两种实际渲染。",
+      "acceptance": "用户身份与气泡靠右，助手靠左，短句、长中文、换行、头像和大字排版均可读；保留复制、发送顺序和滚动位置。",
+      "proof": {
+        "route": "探索 → 同一会话 → 回到列表顶部查看用户和助手",
+        "captures": [
+          "28-C07-top"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D15",
       "task": "UI-20261124-05",
       "title": "用户和助手缺少独立气泡配色设置",
-      "state": "用户新增要求，源码已核对现状",
+      "state": "新增配置，当前 Compose 与持久化路径已核",
       "marks": [
         { "image": 5, "x": 933, "y": 154, "width": 89, "height": 80 },
         { "image": 5, "x": 48, "y": 927, "width": 984, "height": 342 }
@@ -348,13 +512,23 @@
         "android/src/main/java/me/travel/journal/data/ProfileStore.kt:23"
       ],
       "observed": "聊天双方共用卡面颜色，设置的数据入口现有名字和头像。",
-      "acceptance": "设置加入我的气泡、助手气泡两项独立选择和即时预览，保存后重启仍生效，老设置读到默认配色。普通和流式助手文字同色，文字对比满足 4.5:1，工具卡仍保持自身语义。"
+      "acceptance": "设置加入我的气泡、助手气泡两项独立选择和即时预览，保存后重启仍生效，老设置读到默认配色。普通和流式助手文字同色，文字对比满足 4.5:1，工具卡仍保持自身语义。",
+      "proof": {
+        "route": "探索聊天读取当前双方档案；设置仅有名和头像配置",
+        "captures": [
+          "28-C07-top",
+          "40-profile-settings"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D16",
       "task": "UI-20261124-05",
-      "title": "探索工作目标与上方可见消息卡边缘疑似相接",
-      "state": "截图观察，待同场景量测",
+      "title": "工作目标卡紧邻时呈现滚动裁切，未证实遮挡",
+      "state": "观察已核，作为间距及裁切回归，不立遮挡缺陷",
       "marks": [
         { "image": 5, "x": 48, "y": 482, "width": 984, "height": 62 }
       ],
@@ -362,14 +536,26 @@
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:133",
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:135"
       ],
-      "observed": "图5第一条可见卡片顶部只露出一部分。停在滚动中间有可能是自然裁切；需要分辨到底是容器重叠还是滚动剪裁。",
-      "acceptance": "录制会话顶部、中途、底部及发送回流，检验固定工作目标、消息列表、键盘和输入条无互相遮挡。确认为正常裁切时记录复测事实。"
+      "observed": "同一 APK 的中段滑动有一片前条白卡贴着固定工作目标底沿，回列表顶部完整露出消息头像、正文与两边间距。代码中工作目标和 LazyColumn 是同一 Column 的相邻节点，画面符合滚动区裁切。未见内容穿入固定卡或丢失。D01 继续跟踪底沿间距。",
+      "acceptance": "保留列表边缘正常裁切，检查焦点/固定卡/顶端留白。若在其它复现场景发生元素实际被遮或不能点，按真实路径单独登记。",
+      "proof": {
+        "route": "打开同一合成会话 → 停在列表中段 → 滑回顶部 → 打开/关掉键盘",
+        "captures": [
+          "27-C07-mid-scroll",
+          "28-C07-top",
+          "30-C07-keyboard"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-827",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=75-2497"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D17",
       "task": "UI-20261124-06",
       "title": "新建行程目的地输入框无描边及填充",
-      "state": "截图可见，源码已定位",
+      "state": "静态与聚焦实图均复现",
       "marks": [
         { "image": 6, "x": 36, "y": 710, "width": 1008, "height": 96 }
       ],
@@ -377,13 +563,23 @@
         "android/src/main/java/me/travel/journal/ui/library/LibraryPresentation.kt:144"
       ],
       "observed": "图6在目的地位置只见图标、占位及光标，CityEntry 的 Row 内加入 BasicTextField 没有明确可编辑外轮廓或表单底色。",
-      "acceptance": "接统一暖色输入容器，保留地点图标、可选提示、输入与提交语义。默认、聚焦、已填、禁用均客观可辨。"
+      "acceptance": "接统一暖色输入容器，保留地点图标、可选提示、输入与提交语义。默认、聚焦、已填、禁用均客观可辨。",
+      "proof": {
+        "route": "行程库 → 新建行程 → 点击目的地，键盘出现",
+        "captures": [
+          "09-A_NEW",
+          "10-A_NEW-focus"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1976"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D18",
       "task": "UI-20261124-06",
       "title": "探索消息输入框有细边但填充与底色层级不明显",
-      "state": "截图可见，源码已定位",
+      "state": "同候选实图及颜色核对确认",
       "marks": [
         { "image": 5, "x": 190, "y": 1988, "width": 655, "height": 177 }
       ],
@@ -392,20 +588,374 @@
         "android/src/main/java/me/travel/journal/ui/theme/WarmTheme.kt:32",
         "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:233"
       ],
-      "observed": "图5消息输入框可见浅描边，框内底色与页面接近。此处是单独的 OutlinedTextField。",
-      "acceptance": "按同一控件系统定义消息复合输入的填充与聚焦描边。保留多行、附件、发送、禁用及键盘避让，验证空/焦点/多行/错误。"
+      "observed": "探索消息框有一圈弱轮廓，底色几乎与云雾白同层，附件5与实图形状一致。主题浅边 #E6DED6 对背景 #F5F7F6 为 1.24:1，对白为 1.33:1，作为唯一轮廓显著不足；存在焦点、异常或填充区分时需分开核。",
+      "acceptance": "按同一控件系统定义消息复合输入的填充与聚焦描边。保留多行、附件、发送、禁用及键盘避让，验证空/焦点/多行/错误。",
+      "proof": {
+        "route": "探索输入空白，点击输入再观察焦点和键盘",
+        "captures": [
+          "28-C07-top",
+          "30-C07-keyboard"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-870",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2133"
+        ]
+      }
     },
     {
       "id": "UI-20261124-D19",
       "task": "UI-20261124-06",
       "title": "导入攻略文本的无焦点输入边界需复核",
-      "state": "源码候选，待截图核对",
+      "state": "历史实图和当前源码确认无焦点态仅有白底",
       "marks": [],
       "source": [
         "android/src/main/java/me/travel/journal/ui/library/LibraryPresentation.kt:166"
       ],
-      "observed": "GuideTextEntry 有填充，边框只在聚焦时绘制，等待真实画面对照，不把所有 BasicTextField 当成同一个缺陷。",
-      "acceptance": "按字段类型核查无焦点边界、聚焦、已填、错误和禁用。同步检查新建、编辑、点位搜索、行程导入、会话搜索/输入、凭据和自定义字段，实证后逐页补独立标记。"
+      "observed": "GuideTextEntry 无焦点时有白填充，描边只在聚焦时绘制。历史同类运行图 A_IMPORT_SOURCE 可见白色输入区。它和 D17「既无底又无边」分开，作为输入规范验收。",
+      "acceptance": "按字段类型核查无焦点边界、聚焦、已填、错误和禁用。同步检查新建、编辑、点位搜索、行程导入、会话搜索/输入、凭据和自定义字段，实证后逐页补独立标记。",
+      "proof": {
+        "route": "行程库 → 导入补充来源 → 攻略文本，默认与已聚焦",
+        "captures": [],
+        "historical": "android-warm-20261117/library/figma-20261119/native-supplement-aligned/A_IMPORT_SOURCE.png"
+      }
+    },
+    {
+      "id": "UI-20261124-D20",
+      "task": "UI-20261124-01",
+      "title": "行程、时间评估和地图的日期条分别实现，地图末项裁切",
+      "state": "同候选实图与源码已确认",
+      "marks": [
+        { "image": 1, "x": 36, "y": 306, "width": 1008, "height": 104 },
+        { "image": 2, "x": 36, "y": 698, "width": 1008, "height": 106 },
+        { "image": 3, "x": 36, "y": 722, "width": 1008, "height": 106 }
+      ],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:374",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:425",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:62",
+        "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:144"
+      ],
+      "observed": "H01 ItineraryPill、T05 DayPlanDates 和 M02 FilterChip 三套样式。H01/T05 的 Day1 文本起点分别 x=261/285px。M02 Day4 在其横滑起始态只露出 x=1038–1080px，须再滑动查看。#58 草案已有另一套地图日期栏，需以归并后候选为准。",
+      "acceptance": "统一可复用的日期组件规范和选中/横滑策略，保留行程、评估和地图相应的全部/未排期业务语义；在可视区能发现末项，短和多天、大字验证。按 #37 的地图归并候选复核。",
+      "proof": {
+        "route": "H01 Day1 → T05 Day1；地图 Day3 在日期条左端，查看 Day4",
+        "captures": [
+          "01-H01-Day1",
+          "02-T05-Day1",
+          "19-M02-Day3"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3312",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-549",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3510"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D21",
+      "task": "UI-20261124-06",
+      "title": "活动地点与草稿地点搜索缺少当天地点搜索的焦点反馈",
+      "state": "当前源码确认，历史画面补证",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:99",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:621",
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:524"
+      ],
+      "observed": "A_DAYPLACE SearchBar 带随焦点变化的 1/2dp 边框；E04 中 A_SEARCH 固定暖底并将默认/聚焦指示设透明；A_DRAFT_PICK_PLACE 只画白底，无同等焦点描边。三个入口文字和数据来源可以不同，输入的基本可识别性需要一致。",
+      "acceptance": "将三组搜索框落到明确共享变体，验证默认、聚焦、已填、清空及键盘。可保留页面数据源和查询/写回语义。",
+      "proof": {
+        "route": "E04 搜索活动地点；A_DAY 选择起终点；调整草稿地点搜索的聚焦态",
+        "captures": [
+          "37-A_DAYPLACE"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1582",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=110-3047"
+        ],
+        "historical": [
+          "android-warm-20261117/library/figma-20261119/native-supplement-aligned/A_DRAFT_PICK_PLACE.png",
+          "android-warm-dayplan-20261117/figma-20261119/acceptance-final/A_DAYPLACE.png"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D22",
+      "task": "UI-20261124-03",
+      "title": "Y12 应用前的封面预览另画第三套封面",
+      "state": "源码和设计合同确认，历史实图支持",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/media/MediaPage.kt:429",
+        "android/src/main/java/me/travel/journal/ui/media/MediaPage.kt:475",
+        "docs/design/cover-upload-crop.md:20",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:482",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:143"
+      ],
+      "observed": "Y12「真实封面组件」合同下实际走 CropPreview，自行决定背景渐变、字阶、按钮和长文字下置。与 H01/T05 分开的实现可让应用前的预览不同于应用后。L06 路线缩略图保留独立语义。",
+      "acceptance": "Figma 与 Kotlin 以相同裁剪结果复用同一真实封面组件，并保留 Y12 的重新调整和应用外层操作。对相同图片、取景和文字比对 Y12 与 H01/T05。",
+      "proof": {
+        "route": "更换封面 → 裁剪 → 预览 Y12 → 应用 → H01 与 T05",
+        "captures": [],
+        "historical": "android-warm-20261117/media/figma-20261119/native/Y12.png"
+      }
+    },
+    {
+      "id": "UI-20261124-D23",
+      "task": "UI-20261124-07",
+      "title": "Figma 活动覆盖层以整页与独立 H01 背板实现",
+      "state": "Figma 关系和原生实际弹层确认",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:317",
+        "android/src/main/java/me/travel/journal/ui/components/WarmOverlays.kt:42"
+      ],
+      "observed": "6:3369→A_MENU 7:1877 和 6:3405→A_ADD 7:1908 是 NODE/NAVIGATE，各有独立 H01 Frame 背板。逐个对照两个滚动区各92层，默认状态的几何、文字与可见效果未见漂移，底栏仍共享主组件。Kotlin 则在同一 timeline() 之上实际打开 WarmSheet。",
+      "acceptance": "原型对活动菜单和新增覆盖保存同一底层的日期、滚动和封面实例。打开、关闭及返回不应掉回另一份默认背景；底栏继续复用。",
+      "proof": {
+        "route": "H01 Day3 → 活动更多 → 在后面添加活动 → 关闭回原 H01",
+        "captures": [
+          "14-H01-Day3",
+          "15-H01-menu",
+          "16-H01-add",
+          "18-H01-return"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1877",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1908",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=204-3571",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=204-3792",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=73-2469"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D24",
+      "task": "UI-20261124-07",
+      "title": "Figma 三处活动更多未传所点活动给菜单",
+      "state": "原型反应与绑定确认；原生保留正确所点项",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:319",
+        "docs/design/android-navigation-contract.md:87"
+      ],
+      "observed": "活动「更多」6:3344、6:3369、6:3395 都只有跳到 A_MENU 的反应，缺少写所点活动的变量动作。菜单标题41:1775绑定 selectedPlace，默认亮马河漫步。原生运行按 located.event.title() 从所选事件生成标题。",
+      "acceptance": "逐一从酒店、亮马河和午餐打开菜单并呈现正确活动，返回保留所选日期/位置，后续编辑和加入活动依据原对象。",
+      "proof": {
+        "route": "H01 Day3 → 每条活动更多，目前原型标题仍取独立变量",
+        "captures": [
+          "15-H01-menu",
+          "35-menu-hotel",
+          "36-menu-lunch"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3344",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3369",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3395",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=41-1775"
+        ],
+        "note": "同一 APK 中从三条不同活动实际打开，分别显示各自标题。Figma 标题参数问题由原型反应核查确认。"
+      }
+    },
+    {
+      "id": "UI-20261124-D25",
+      "task": "UI-20261124-09",
+      "title": "设计规定共用 A_TEXT，行程设置打开旧多字段管理面板",
+      "state": "相同行程、同候选两条真实入口复现",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:183",
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:306",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:163",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:621",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:985",
+        "android/src/main/java/me/travel/journal/ui/explore/history/ConversationHistory.kt:198",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:200",
+        "docs/design/android-navigation-contract.md:243"
+      ],
+      "observed": "行程库更多→重命名进入单字段「编辑名称」和「完成」。H01 行程设置→行程名称却打开含路线名称、城市、保存路线、封面、工具和删除的旧「行程设置」弹窗。Figma 设置/新建名称/会话重命名反应共同目标7:1543；源码会话另走重命名 AlertDialog，活动名称走编辑表单内联。",
+      "acceptance": "按目标和来源共用 A_TEXT 或明确批准的可配置同类变体；新建名称仍写草稿，活动、会话与行程分别写回。关闭和完成回来源。旧管理功能需要保留自己的入口。",
+      "proof": {
+        "route": "相同行程 L06 更多→重命名；H01→设置→行程名称；会话历史→重命名；活动编辑内联",
+        "captures": [
+          "11-L06-rename",
+          "12-H01-settings",
+          "13-settings-rename",
+          "33-history-rename",
+          "34-E04-name"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1543",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=34-2768",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2591",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=64-2484"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D26",
+      "task": "UI-20261124-10",
+      "title": "库内『对话创建』和草稿『继续对话』打开不可输入的探索壳",
+      "state": "两条实际路线复现，源码确认根因",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:185",
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:254",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:151",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:463",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:705",
+        "docs/design/android-navigation-contract.md:326",
+        "docs/design/android-navigation-contract.md:345"
+      ],
+      "observed": "两个入口进入题为探索的简化页，只提供工作目标、会话历史、设置和返回导入，后一条还显示草稿题名，页面均没有输入消息。LibraryPage 传来的文本/偏好被 JournalNavigationHost 以 null 会话 ID 打开，isChatHandoff 需要非空导致未走 ExploreChatPage。",
+      "acceptance": "从两个入口进入可输入、可继续处理同一上下文的探索，保持草稿或导入情境及来源回程。沿用 #22 已验的聊天到导入方向与授权确认。",
+      "proof": {
+        "route": "L06 → 导入行程 → 对话创建；返回→导入示例→调整草稿→继续对话",
+        "captures": [
+          "22-A_IMPORT",
+          "23-import-chat",
+          "24-A_ADJUST-library",
+          "25-adjust-chat",
+          "26-C07-bottom"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2067"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D27",
+      "task": "UI-20261124-10",
+      "title": "探索草稿与行程库草稿在设计和原生落到不同调整界面",
+      "state": "Figma 反应确认，原生双路由确认",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:229",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreCard.kt:75",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:344",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreNativeHost.kt:136",
+        "docs/design/android-aux-pages/A_ADJUST.md:20"
+      ],
+      "observed": "Figma C07 的调整动作7:864导航到 A_ADJUST 7:2067，库示例流程已有真正 A_ADJUST。Kotlin 探索按工具卡按钮拆出预览草稿、调整天数、移动活动和选择封面，其中预览独走 TripDraftPreviewPage。实际页面不同并不表明已经验收的编辑能力失效。",
+      "acceptance": "补齐真实调用路径与原型的共享调整框架或批准变体。跨入口验证预览、编辑、草稿封面、采用和返回。保留 #22 已验的编辑动作。",
+      "proof": {
+        "route": "库→导入示例→调整草稿；探索→行程草稿卡→预览草稿及独立调整",
+        "captures": [
+          "24-A_ADJUST-library",
+          "26-C07-bottom",
+          "29-A_ADJUST-explore"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-864",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2067"
+        ],
+        "note": "相同 APK 下库与聊天的样例同题、天数与总量，部分日期标题及样例草稿来源不同。此处只比较可达路径、操作和页面结构。"
+      }
+    },
+    {
+      "id": "UI-20261124-D28",
+      "task": "W-A04",
+      "title": "探索输入聚焦缺少原型规定的两项对话建议",
+      "state": "原型实读及模拟器键盘态确认",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:181",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:197",
+        "docs/design/android-aux-pages/A_COMPOSE.md:11"
+      ],
+      "observed": "Figma A_COMPOSE 实际有「创建四日行程」「评估并导出」，当前 Compose 点输入只显示系统键盘与普通聊天输入。附件菜单的「行程文本」是独立的文本对话框，目标和行为都不同。",
+      "acceptance": "按已定的 A_COMPOSE 对话输入状态复核两条入口与焦点，建议的动作保留当前会话。归现有 W-A04 #22，不拆第二张相同功能卡。",
+      "proof": {
+        "route": "探索聊天 → 点击消息输入 → 键盘显示，核两条建议",
+        "captures": [
+          "30-C07-keyboard"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2133"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D29",
+      "task": "UI-20261124-06",
+      "title": "新建行程目的地原型为只读，Kotlin 实际可编辑",
+      "state": "原型和合同确认、原生聚焦实图复现",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPresentation.kt:144",
+        "docs/design/android-aux-pages/A_NEW.md:7",
+        "docs/design/android-navigation-contract.md:321"
+      ],
+      "observed": "A_NEW Figma 只展示「北京」，目的地没有输入动作，方案写只读。Android CityEntry 实际可点、拉起键盘。和 D17 的无边框分开记录设计合同遗漏。",
+      "acceptance": "让原型和逐页规格包含可选目的地的默认、聚焦、已填写状态。保留可输入原语义及创建后的城市信息。",
+      "proof": {
+        "route": "L06 → 新建行程 → 聚焦目的地",
+        "captures": [
+          "09-A_NEW",
+          "10-A_NEW-focus"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1976"
+        ]
+      }
+    }
+  ],
+  "audit": {
+    "previousDelivery": "此前只记录了 D01–D19 的附件或静态证据，建立 #61–#69。没有本批模拟器和跨页运行取证，没有失败条件或重复实现的具体证据交接。",
+    "capture": {
+      "source": "06ebd1d245a28ea0b7be1f1b93c5d60a8cb6e511",
+      "apkSha256": "aa1dff809dfefe0d6156cda733d730bfd8008206e605372a4795445a8edd8e95",
+      "control": "与基线 b24f8da 比较 android/src、build.gradle、settings.gradle 和 gradle.properties 无差异。#58 草案的地图样式单独核对。六张用户图的 APK 仍未知。",
+      "device": "独立无窗口 Pixel_9a 模拟器 emulator-5586",
+      "screen": "1080×2400px、480dpi（360×800dp）、系统字号100%",
+      "inputs": "本地北京四日／杭州两日行程、合成探索会话。地图只用未预配 Key 的本地原生导航和界面，记录的真实截图均来自运行的 APK。",
+      "evidence": "同目录 2026-11-24-evidence.md；模拟器原图及 UI 树控件坐标在本机定向复现目录。标记引用的窗口为应用或控件可见范围。",
+      "targetedScreenshots": 41,
+      "screenshotIndex": "PNG 文件名与对应 JSON 的 captures 键相同。GitHub 证据页展示有代表性的等比缩略图，原始 PNG 与可访问树在本机复现目录。"
+    },
+    "statuses": "模拟器已复现指当次独立模拟器中的 APK。源代码或设计静态确认、历史真机或模拟器截图、用户新增规格分别记明。未绑定附件 APK 或未覆盖的场景保留范围限制。"
+  },
+  "relationshipControls": [
+    {
+      "route": "H01 的 Day3 亮马河更多→查看详情，M02 同日同点→详情",
+      "result": "同一地点详情的标题、信息与页面结构相同；系统返回恢复各自日期、地点/来源。无替换。 两张 D_SHOW 实图的 SHA-256 完全相同。",
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:228",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:126"
+      ],
+      "captures": [
+        "17-D_SHOW-H01",
+        "18-H01-return",
+        "20-D_SHOW-M02",
+        "21-M02-return"
+      ],
+      "limits": "无 Key 预览与真实高德底图是不同条件，当前补证只验原生来源回程。"
+    },
+    {
+      "route": "H01 活动更多、继续添加与关闭",
+      "result": "Kotlin 为原地覆盖；Figma 有独立原型页面和背板副本，默认节点视觉一致。",
+      "captures": [
+        "14-H01-Day3",
+        "15-H01-menu",
+        "16-H01-add"
+      ],
+      "related": [
+        "UI-20261124-D23",
+        "UI-20261124-D24"
+      ]
+    },
+    {
+      "route": "会话固定工作目标与滚动切换",
+      "result": "D16 正常裁切，已经与视觉间距诉求区分。",
+      "captures": [
+        "27-C07-mid-scroll",
+        "28-C07-top"
+      ]
+    },
+    {
+      "route": "不同内容语义的卡片",
+      "result": "L06 路线缩略图、D_SHOW 只读详情、头像裁剪和角色气泡不因外形相近而判为同一卡片。A_HISTORY_SEARCH 和 A_DAYPLACE 已有各自实际焦点边界，需要保留。"
     }
   ]
 }
