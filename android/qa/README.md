@@ -38,6 +38,8 @@ $serial = 'YOUR_TEST_DEVICE_SERIAL'
 
 ## 暖色专项与进程重开
 
+`map-dev-ui` 用测试 APK 中的本地标记走真实 M02 页的点选、同坐标活动选择、详情目标及日期／路线跳转。在隔离模拟器执行 `am instrument -w -e phase map-dev-ui me.travel.journal.test/me.travel.journal.repairs.ProbeInstrumentation` 无需 Key、网络或人工确认。结果属于开发验收，正式授权见 [W-Q04](../../docs/development/android-warm/cards/W-Q04.md)。
+
 已观测到单个loopback夹具异常可终止整个Android测试进程，因而支持固定专项隔离执行：`-e phase workspace`、`preferences`、`credentials`、`credential-sdk`、`deepseek`、`amap`、`navigation`，加在上述`am instrument -w`之后。每次只认当次results及退出码，不把某组通过扩成全组通过。
 
 `legacy`只执行原34项，包含F14三种文本量和三种长图选项；M02修改渲染后用它复核原契约，无需重复未变供应商组。新增模块单独运行`root-navigation`、`conversation`、`conversation-reopen`、`artifact`、`artifact-album`、`assessment`；其中`artifact-album`会在模拟器相册实际创建一张合成PNG，应只在明确的验收阶段执行。

@@ -94,6 +94,7 @@ public class ProbeInstrumentation extends Instrumentation {
                     break;
                 case "library-ui-seed": selected=WarmExploreChecks.prepareLibraryUi(this);break;
                 case "map": selected=WarmMapChecks.run(getTargetContext());break;
+                case "map-dev-ui": selected=WarmMapDevChecks.run(this);break;
                 case "map-reopen": selected=WarmMapChecks.reopen(getTargetContext());break;
                 case "dayroute": selected=WarmDayRouteChecks.run(getTargetContext());break;
                 case "dayroute-verified-capability": {
