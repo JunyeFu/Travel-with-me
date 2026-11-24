@@ -916,6 +916,20 @@
     },
     "statuses": "模拟器已复现指当次独立模拟器中的 APK。源代码或设计静态确认、历史真机或模拟器截图、用户新增规格分别记明。未绑定附件 APK 或未覆盖的场景保留范围限制。"
   },
+  "issues": {
+    "UI-20261124-00": "https://github.com/JunyeFu/Travel-with-me/issues/61",
+    "UI-20261124-01": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+    "UI-20261124-02": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+    "UI-20261124-03": "https://github.com/JunyeFu/Travel-with-me/issues/65",
+    "UI-20261124-04": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+    "UI-20261124-05": "https://github.com/JunyeFu/Travel-with-me/issues/68",
+    "UI-20261124-06": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+    "UI-20261124-07": "https://github.com/JunyeFu/Travel-with-me/issues/62",
+    "UI-20261124-08": "https://github.com/JunyeFu/Travel-with-me/issues/69",
+    "UI-20261124-09": "https://github.com/JunyeFu/Travel-with-me/issues/70",
+    "UI-20261124-10": "https://github.com/JunyeFu/Travel-with-me/issues/71",
+    "W-A04": "https://github.com/JunyeFu/Travel-with-me/issues/22"
+  },
   "relationshipControls": [
     {
       "route": "H01 的 Day3 亮马河更多→查看详情，M02 同日同点→详情",
