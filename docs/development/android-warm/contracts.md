@@ -1,6 +1,6 @@
 # 暖色版共享开发合同
 
-2026-11-17。供[31张任务卡](README.md)共用。这里固定行为和数据边界；类型/方法名是建议落点，实施时沿用现有风格，不为文档先创建空接口。实现基线见[架构](../../architecture/android-warm-architecture.md)。
+2026-11-17。供[开发与验收任务卡](README.md)共用。这里固定行为和数据边界；类型/方法名是建议落点，实施时沿用现有风格，不为文档先创建空接口。实现基线见[架构](../../architecture/android-warm-architecture.md)。
 
 ## S-BASE
 

@@ -18,7 +18,7 @@
 
 ## 设计和协作规范
 
-- [31 张任务卡和直接依赖](docs/development/android-warm/README.md)。
+- [32 张任务卡和直接依赖](docs/development/android-warm/README.md)。最终权限集中在 [W-Q04](docs/development/android-warm/cards/W-Q04.md)，开发卡的本地流程由 Agent 用测试数据自主验收。
 - [逐卡阶段、交接和继续条件](work/android-warm-dispatch.md#逐卡阶段交接)。卡内的窗口名称代表交接职责，当前人选以 Issue 为准。
 - [Figma 原型与渲染、交互合同](docs/development/android-warm/contracts.md#figma-原型一致性)。
 - [多人排班试验方案](docs/development/android-warm/github-schedule-experiment.md)。当前采用 Issues 人工确认，可在跟踪到多人抢卡或重复协调后试验专用状态分支。

@@ -47,7 +47,7 @@ import me.travel.journal.ui.theme.LocalDisplayPreferences
 
 /** Root owns these IDs and callbacks; this page never stores a second workspace or advances a journey. */
 @Composable
-fun MapPage(
+internal fun MapPage(
     ctx: ComponentActivity,
     actions: NavigationActions,
     sdkSession: AmapSdkSession,
@@ -65,6 +65,7 @@ fun MapPage(
     bottomBar: @Composable () -> Unit = {},
     onSdkState: ((AmapSdkState) -> Unit)? = null,
     privacyAgreed: MutableState<Boolean> = rememberSaveable { mutableStateOf(false) },
+    offlineMap: (@Composable (AmapMapContent, Modifier, (String) -> Unit) -> Unit)? = null,
 ) = key(selection.tripId) {
     val core by actions.workspace.collectAsStateWithLifecycle()
     val snapshot = remember(core, selection) { actions.map(selection) }
@@ -186,23 +187,29 @@ fun MapPage(
                 }
                 Spacer(Modifier.height(4.dp))
                 val selected = map.selected
-                val needsPlaceList = sdkState != AmapSdkState.Initialized || map.places.any { it.coordinate == null }
+                val mapReady = offlineMap != null || sdkState == AmapSdkState.Initialized
+                val needsPlaceList = !mapReady || map.places.any { it.coordinate == null }
                 val cardOverlap = if (selected != null && !needsPlaceList) 12.dp else 0.dp
                 Column(Modifier.weight(1f), verticalArrangement =
                     Arrangement.spacedBy(-cardOverlap)) {
                     Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)
                         .clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primaryContainer)) {
-                        AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
-                            onState = { state ->
-                                sdkState = state
-                                onSdkState?.invoke(state)
-                            }, onPickEvent = { id ->
-                                map.places.find { it.ref.eventId == id }?.let { place ->
-                                    if (map.places.count { it.coordinate == place.coordinate } > 1) sharedMarkerId = id
-                                    else select(place)
-                                }
-                            }, logoBottomInset = cardOverlap + 4.dp)
-                        if (sdkState != AmapSdkState.Initialized) {
+                        val pickEvent: (String) -> Unit = { id ->
+                            map.places.find { it.ref.eventId == id }?.let { place ->
+                                if (map.places.count { it.coordinate == place.coordinate } > 1) sharedMarkerId = id
+                                else select(place)
+                            }
+                        }
+                        if (offlineMap != null) {
+                            offlineMap(map.content, Modifier.fillMaxSize(), pickEvent)
+                        } else {
+                            AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
+                                onState = { state ->
+                                    sdkState = state
+                                    onSdkState?.invoke(state)
+                                }, onPickEvent = pickEvent, logoBottomInset = cardOverlap + 4.dp)
+                        }
+                        if (!mapReady) {
                             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                                 verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp, Alignment.CenterVertically),
                                 horizontalAlignment = Alignment.CenterHorizontally) {
