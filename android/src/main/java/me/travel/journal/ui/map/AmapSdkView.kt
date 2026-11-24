@@ -33,6 +33,7 @@ fun AmapSdkView(
     modifier: Modifier = Modifier,
     onState: (AmapSdkState) -> Unit,
     onPickEvent: (String) -> Unit,
+    interactive: Boolean = true,
 ) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
@@ -57,6 +58,15 @@ fun AmapSdkView(
     var framedPoints by rememberSaveable(view) { mutableStateOf<List<Double>?>(null) }
     var framedFocus by rememberSaveable(view) { mutableStateOf<List<Double>?>(null) }
     DisposableEffect(view, owner) {
+        if (!interactive) {
+            view.map.uiSettings.apply {
+                setAllGesturesEnabled(false)
+                isZoomControlsEnabled = false
+                isCompassEnabled = false
+                isScaleControlsEnabled = false
+            }
+            view.importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        }
         var resumed = false
         val observer = LifecycleEventObserver { _, event ->
             when (event) {

@@ -52,7 +52,9 @@ import me.travel.journal.ui.media.MediaPreviewLabels
 import me.travel.journal.ui.itinerary.*
 import me.travel.journal.ui.settings.*
 import me.travel.journal.ui.map.MapPage
+import me.travel.journal.ui.map.AmapPrivacyConsent
 import me.travel.journal.ui.map.AmapSdkState
+import me.travel.journal.ui.map.AmapSdkView
 import me.travel.journal.ui.map.DefaultNavigationPage
 import me.travel.journal.ui.map.SingleHandoffPage
 import me.travel.journal.ui.dayroute.DayRoutePage
@@ -112,6 +114,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         return
     }
     val navigation = rememberSaveable(saver = JournalNavigation.saver) { JournalNavigation() }
+    val amapPrivacyAgreed = rememberSaveable { mutableStateOf(false) }
     val replacement = model.replacements
     val roots = rememberSaveableStateHolder()
     val pages = rememberSaveableStateHolder()
@@ -258,10 +261,13 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     if (!isChatHandoff(navigation.current)) navigation.selectRoot(WarmRootDestination.explore)
                 }
             }, modifier = Modifier.fillMaxSize(), bottomBar = bottomBar,
-            mapContent = { ref, modifier ->
-                val actualTrip = trips.find { it.getString("id") == ref.tripId }
-                val event = itinerary.locate(ref.tripId, ref.eventId)?.event
-                if (actualTrip != null && event != null) Column(modifier) { RouteMap(actualTrip, listOf(event), ref.eventId) {} }
+            mapContent = { content, modifier ->
+                if (amapPrivacyAgreed.value) {
+                    val revisions by model.credentials.revisions.collectAsStateWithLifecycle()
+                    AmapSdkView(model.amapSdk, revisions.getValue(Provider.AMapSdk),
+                        AmapPrivacyConsent(shown = true, includesAmapPolicy = true, agreed = true),
+                        content, modifier, onState = {}, onPickEvent = {}, interactive = false)
+                }
             })
     }
     @Composable fun mapContent(tripId: String?, dayId: String?, eventId: String?, childRoute: JournalRoute?) {
@@ -290,6 +296,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             modifier = Modifier.fillMaxSize().systemBarsPadding(),
             sourceRoute = childRoute?.sourceRoute ?: "M02", onBack = if (child) ({ close() }) else null,
             bottomBar = { if (!child) WarmRootBar(navigation.root, ::switchRoot) },
+            privacyAgreed = amapPrivacyAgreed,
             onSdkState = sdkTestEntry?.let { entryKey -> { state ->
                 val outcome = when (state) {
                     AmapSdkState.Initialized -> AgentConnectionOutcome.initialized
