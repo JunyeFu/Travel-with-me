@@ -22,8 +22,8 @@
 | R08 · 08-探索-评估与导出.png | [native/result-chat.png](native/result-chat.png) | 原 APK，实际入口，已采长图回执，评估卡同屏仍待补 |
 | P09 · 09-探索-助手设置.png | [native/40-profile-settings.png](native/40-profile-settings.png) | 原 APK，实际入口 |
 | K10 · 10-探索-服务配置.png | [native/extra-services.png](native/extra-services.png) | 原 APK，实际入口 |
-| X11 · 11-封面-旋转裁剪.png | 待补采 | 需系统选图并进入裁剪。 |
-| Y12 · 12-封面-效果预览.png | 待补采 | 需完成取景后打开封面预览。 |
+| X11 · 11-封面-旋转裁剪.png | [probe/visual-media-figma/X11.png](probe/visual-media-figma/X11.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| Y12 · 12-封面-效果预览.png | [probe/visual-media-figma/Y12.png](probe/visual-media-figma/Y12.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
 | A_SETTINGS · 配套页面/A_SETTINGS-行程设置.png | [native/12-H01-settings.png](native/12-H01-settings.png) | 原 APK，实际入口 |
 | A_PHOTO · 配套页面/A_PHOTO-选择封面.png | [native/extra-photo.png](native/extra-photo.png) | 原 APK，实际入口 |
 | A_ICONS · 配套页面/A_ICONS-选择图标.png | [probe/itinerary-figma/figma-a_icons.png](probe/itinerary-figma/figma-a_icons.png) | 同 APK，原生探针页面夹具 |
@@ -58,8 +58,8 @@
 | A_MODEL · 配套页面/A_MODEL-模型.png | [native/follow-model.png](native/follow-model.png) | 原 APK，实际入口 |
 | A_TEST · 配套页面/A_TEST-连接测试.png | [native/follow-test.png](native/follow-test.png) | 原 APK，实际入口 |
 | A_SDK · 配套页面/A_SDK-应用绑定信息.png | 待补采 | 补采该入口与指定状态。 |
-| A_ROTATED · 配套页面/A_ROTATED-裁剪封面.png | 待补采 | 需裁剪旋转。 |
-| A_ADJUSTED · 配套页面/A_ADJUSTED-裁剪封面.png | 待补采 | 需裁剪微调。 |
+| A_ROTATED · 配套页面/A_ROTATED-裁剪封面.png | [probe/visual-media-figma/A_ROTATED.png](probe/visual-media-figma/A_ROTATED.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_ADJUSTED · 配套页面/A_ADJUSTED-裁剪封面.png | [probe/visual-media-figma/A_ADJUSTED.png](probe/visual-media-figma/A_ADJUSTED.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
 | A_HISTORY_SEARCH · 配套页面/A_HISTORY_SEARCH-搜索会话.png | [native/extra-history-search.png](native/extra-history-search.png) | 原 APK，实际入口 |
 | A_HISTORY_MENU · 配套页面/A_HISTORY_MENU-北京四日慢旅行.png | [native/32-history-menu.png](native/32-history-menu.png) | 原 APK，实际入口 |
 | A_HISTORY_DELETE · 配套页面/A_HISTORY_DELETE-删除会话？.png | [native/extra-history-delete.png](native/extra-history-delete.png) | 原 APK，实际入口 |
@@ -165,6 +165,7 @@
 - [native/quick-探索.png](native/quick-探索.png)（1080×2400）
 - [native/quick-行程.png](native/quick-行程.png)（1080×2400）
 - [native/quick-行程库.png](native/quick-行程库.png)（1080×2400）
+- [native/replacement-source.png](native/replacement-source.png)（2160×4800）
 - [native/result-chat.png](native/result-chat.png)（1080×2400）
 - [native/routes-stale-return.png](native/routes-stale-return.png)（1080×2400）
 - [native/routes-stale.png](native/routes-stale.png)（1080×2400）
@@ -200,4 +201,12 @@
 - [probe/visual-library-figma-ui/A_TEXT.png](probe/visual-library-figma-ui/A_TEXT.png)（1080×2400）
 - [probe/visual-library-figma-ui/A_TRIPMENU.png](probe/visual-library-figma-ui/A_TRIPMENU.png)（1080×2400）
 - [probe/visual-library-figma-ui/L06.png](probe/visual-library-figma-ui/L06.png)（1080×2400）
+- [probe/visual-media-figma/A_ADJUSTED.png](probe/visual-media-figma/A_ADJUSTED.png)（1080×2400）
 - [probe/visual-media-figma/A_PHOTO.png](probe/visual-media-figma/A_PHOTO.png)（1080×2400）
+- [probe/visual-media-figma/A_ROTATED.png](probe/visual-media-figma/A_ROTATED.png)（1080×2400）
+- [probe/visual-media-figma/X11.png](probe/visual-media-figma/X11.png)（1080×2400）
+- [probe/visual-media-figma/Y12.png](probe/visual-media-figma/Y12.png)（1080×2400）
+
+## 封面替换素材
+
+- [replacement-cover.png](replacement-cover.png)（1764×686，18:7）。从 2160×4800 的模拟器草稿封面实图提取原像素。重新选图验收使用此文件，并核对设备内外 SHA-256。原有设计素材继续留存。

@@ -1,0 +1,184 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      120,
+      240,
+      264,
+      384
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "调整草稿",
+    "bounds": [
+      336,
+      228,
+      1824,
+      396
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "草稿封面",
+    "bounds": [
+      72,
+      528,
+      2088,
+      1312
+    ],
+    "class": "android.widget.ImageView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "更换草稿封面",
+    "bounds": [
+      1872,
+      1066,
+      2016,
+      1210
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "北京四日慢旅行",
+    "bounds": [
+      72,
+      1360,
+      744,
+      1504
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京 · 4天 · 16个地点",
+    "bounds": [
+      72,
+      1552,
+      961,
+      1672
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 1 · 天坛与老城",
+    "bounds": [
+      72,
+      1720,
+      2088,
+      1864
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 2 · 故宫与景山",
+    "bounds": [
+      72,
+      1912,
+      2088,
+      2056
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 3 · 朝阳水岸",
+    "bounds": [
+      72,
+      2104,
+      2088,
+      2248
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 4 · 颐和园",
+    "bounds": [
+      72,
+      2296,
+      2088,
+      2440
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "留出更多休息时间",
+    "bounds": [
+      360,
+      2560,
+      1128,
+      2704
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "确认创建",
+    "bounds": [
+      888,
+      2908,
+      1272,
+      3052
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "继续对话",
+    "bounds": [
+      888,
+      3244,
+      1272,
+      3388
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

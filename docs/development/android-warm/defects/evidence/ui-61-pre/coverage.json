@@ -120,19 +120,19 @@
       "design": "11-封面-旋转裁剪.png",
       "id": "X11",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "需系统选图并进入裁剪。"
+      "status": "已采",
+      "image": "probe/visual-media-figma/X11.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "12-封面-效果预览.png",
       "id": "Y12",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "需完成取景后打开封面预览。"
+      "status": "已采",
+      "image": "probe/visual-media-figma/Y12.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "配套页面/A_SETTINGS-行程设置.png",
@@ -444,19 +444,19 @@
       "design": "配套页面/A_ROTATED-裁剪封面.png",
       "id": "A_ROTATED",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "需裁剪旋转。"
+      "status": "已采",
+      "image": "probe/visual-media-figma/A_ROTATED.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "配套页面/A_ADJUSTED-裁剪封面.png",
       "id": "A_ADJUSTED",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "需裁剪微调。"
+      "status": "已采",
+      "image": "probe/visual-media-figma/A_ADJUSTED.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "配套页面/A_HISTORY_SEARCH-搜索会话.png",
@@ -1026,6 +1026,11 @@
       "height": 2400
     },
     {
+      "path": "native/replacement-source.png",
+      "width": 2160,
+      "height": 4800
+    },
+    {
       "path": "native/result-chat.png",
       "width": 1080,
       "height": 2400
@@ -1201,7 +1206,27 @@
       "height": 2400
     },
     {
+      "path": "probe/visual-media-figma/A_ADJUSTED.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
       "path": "probe/visual-media-figma/A_PHOTO.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/A_ROTATED.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/X11.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/Y12.png",
       "width": 1080,
       "height": 2400
     }
