@@ -63,8 +63,6 @@ await $fig.done();
 await Promise.all(bars.flatMap(bar => bar.children.map(child => child.setReactionsAsync([]))));
 await Promise.all(hits.map(([hit, reaction]) => hit.node.setReactionsAsync(reaction)));
 await Promise.all(settingsTrail.map(([source, reaction]) => source.setReactionsAsync(reaction)));
-page.flowStartingPoints = [{ nodeId: trip.id, name: '暖色 Android · 四根导航与当天设置' }];
-
 return {
   page: page.id,
   firstFrame: trip.id,

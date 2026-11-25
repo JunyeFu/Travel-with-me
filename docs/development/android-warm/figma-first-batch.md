@@ -45,4 +45,10 @@
 
 浏览器回归包含平年与闰年二月、年月日及小时分钟选择、两端隔离、提交后再进入、取消不写入和逐层回程。[运行回执](evidence/figma-62-picker/browser-results.json)。
 
-[Figma 可编辑布局脚本](figma-day-picker.use-figma.js)包含 360 宽的出发与结束实例，以及一张 320 宽的大字样本。离线结构复核确认两个布局组件、三个画板、每月 31 个日期层和可重复执行。Figma 写入、实例截图、原型交互和 Android 真机字号验收各自单独登记。
+[Figma 可编辑布局脚本](figma-day-picker.use-figma.js)包含 360 宽的出发与结束实例，以及一张 320 宽的大字样本。
+
+## Figma 恢复后的写入与复核
+
+- 共享底栏的 5 个实例均为 628px 且居中。Figma 写入返回 12 条四根跳转和 20 个触区，H01 到 A_SETTINGS 到 A_DAY 的入口和返回已写入。保留原有两个流程入口。[Figma 行程画板](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807) · [Figma 实图](evidence/figma-62-picker/figma-home.png)。
+- 日期和时分已在 Figma 写入两个可编辑组件、三个实例画板。[出发时间](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3479) · [结束时间](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3568) · [窄屏大字](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3657)。默认和窄屏已检查 [Figma 出发实图](evidence/figma-62-picker/figma-departure.png) 与 [Figma 大字实图](evidence/figma-62-picker/figma-narrow.png)。
+- 日期与时分的选择、确认和关闭目前可在浏览器样板点测。Figma 样本画板的弹层与草稿交互，以及 Android 真实系统字号仍待核验。
