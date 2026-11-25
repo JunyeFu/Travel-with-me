@@ -19,7 +19,7 @@
 | T05 · 05-时间评估总览.png | [native/02-T05-Day1.png](native/02-T05-Day1.png) | 原 APK，实际入口 |
 | L06 · 06-行程库.png | [native/08-L06.png](native/08-L06.png) | 原 APK，实际入口 |
 | C07 · 07-探索-创建行程.png | [native/28-C07-top.png](native/28-C07-top.png) | 原 APK，实际入口 |
-| R08 · 08-探索-评估与导出.png | 待补采 | 需评估与导出文件卡夹具。 |
+| R08 · 08-探索-评估与导出.png | [native/result-chat.png](native/result-chat.png) | 原 APK，实际入口，已采长图回执，评估卡同屏仍待补 |
 | P09 · 09-探索-助手设置.png | [native/40-profile-settings.png](native/40-profile-settings.png) | 原 APK，实际入口 |
 | K10 · 10-探索-服务配置.png | [native/extra-services.png](native/extra-services.png) | 原 APK，实际入口 |
 | X11 · 11-封面-旋转裁剪.png | 待补采 | 需系统选图并进入裁剪。 |
@@ -165,6 +165,7 @@
 - [native/quick-探索.png](native/quick-探索.png)（1080×2400）
 - [native/quick-行程.png](native/quick-行程.png)（1080×2400）
 - [native/quick-行程库.png](native/quick-行程库.png)（1080×2400）
+- [native/result-chat.png](native/result-chat.png)（1080×2400）
 - [native/stay.png](native/stay.png)（1080×2400）
 - [native/transport.png](native/transport.png)（1080×2400）
 - [probe/itinerary-figma/figma-a_add.png](probe/itinerary-figma/figma-a_add.png)（1080×2400）

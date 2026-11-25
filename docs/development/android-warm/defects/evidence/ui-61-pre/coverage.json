@@ -93,10 +93,10 @@
       "design": "08-探索-评估与导出.png",
       "id": "R08",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "需评估与导出文件卡夹具。"
+      "status": "已采",
+      "image": "native/result-chat.png",
+      "source": "原 APK，实际入口，已采长图回执，评估卡同屏仍待补",
+      "reason": ""
     },
     {
       "design": "09-探索-助手设置.png",
@@ -1022,6 +1022,11 @@
     },
     {
       "path": "native/quick-行程库.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/result-chat.png",
       "width": 1080,
       "height": 2400
     },
