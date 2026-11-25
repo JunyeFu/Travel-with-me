@@ -2018,6 +2018,387 @@
         "issue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
         "qualification": "原图待核区域；现有用户附件标注保留。"
       }
+    },
+    {
+      "id": "UI-20261124-D37",
+      "task": "UI-20261124-14",
+      "title": "评估结果缺少所属行程和日期",
+      "state": "同状态实图与 Figma 导出确认；复验跨行程与大字号。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/assessment/AssessmentResultPage.kt:39",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:888"
+      ],
+      "observed": "正常结果与过期结果都只显示通用「时间评估」。用户难以确认数值和后续操作属于哪个行程及 Day。实图和现有设计均有此缺口。",
+      "acceptance": "各状态使用同一紧凑上下文，能识别当前行程与日期；320dp／200% 下仍可读。",
+      "proof": {
+        "route": "从两个行程、不同 Day 打开评估结果，比较正常、待补及过期态。",
+        "captures": [
+          "native/assessment-default-result.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1751"
+        ]
+      },
+      "maturityReview": {
+        "page": "A_RESULT",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/93",
+        "marked": [
+          {
+            "capture": "native/assessment-default-result.png",
+            "rectPx": [
+              36,
+              98,
+              1008,
+              470
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D38",
+      "task": "UI-20261124-14",
+      "title": "评估过期提示要求更新路段却返回停留页签",
+      "state": "过期实图与既有导航合同确认；#90 以同一候选验证新路段回程。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/assessment/AssessmentResultPage.kt:57",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:900"
+      ],
+      "observed": "过期页要求更新交通耗时，原型和原生的主要操作均返回停留页签，用户需再找路段交通并辨认受影响路段。",
+      "acceptance": "明确受影响路段，直接回同一 Day 的交通编辑位置。重评前保持旧结果过期。",
+      "proof": {
+        "route": "更新已评估行程的起终点，打开过期结果并选择返回停留与交通。",
+        "captures": [
+          "native/assessment-expired-result.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1751"
+        ]
+      },
+      "maturityReview": {
+        "page": "A_RESULT",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/93",
+        "marked": [
+          {
+            "capture": "native/assessment-expired-result.png",
+            "rectPx": [
+              36,
+              264,
+              1008,
+              762
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D39",
+      "task": "W-N01",
+      "title": "大字号下地图空态的服务配置入口不可见",
+      "state": "#61 普通包基线确认；未判断滚动后不可达。#37 对其他候选的验收记录保留。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:163"
+      ],
+      "observed": "320dp／200% 实图和 UI 树显示地图空态提示被截断，初屏没有服务配置 CTA；普通尺寸实际可见。",
+      "acceptance": "空态原因和配置操作在初屏可辨且可触达，返回保留日期及点位。",
+      "proof": {
+        "route": "无有效地图配置，以 320dp／200% 打开地图，对照普通尺寸。",
+        "captures": [
+          "native/large-地图.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499"
+        ]
+      },
+      "maturityReview": {
+        "page": "M02",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+        "marked": [
+          {
+            "capture": "native/large-地图.png",
+            "rectPx": [
+              36,
+              550,
+              888,
+              283
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D40",
+      "task": "UI-20261124-15",
+      "title": "重新提取可静默替换已有攻略草稿",
+      "state": "源码确认。标记为探针入口，需 #90 以受控成功结果补证。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:203",
+        "android/src/main/java/me/travel/journal/ui/library/ImportViewModel.kt:197",
+        "android/src/main/java/me/travel/journal/ui/library/ImportViewModel.kt:220",
+        "android/src/main/java/me/travel/journal/ui/library/ImportViewModel.kt:361"
+      ],
+      "observed": "已有草稿时真提取直接执行，成功结果替换草稿并清空原封面及已采纳项。已有草稿和成功候选缺少选择与撤回状态。",
+      "acceptance": "明确保留/替换；取消、失败或选择保留时不丢原草稿、封面和原文。",
+      "proof": {
+        "route": "保留已编辑并选好封面的草稿，输入第二份有效攻略，完成提取。",
+        "captures": [
+          "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2705"
+        ]
+      },
+      "maturityReview": {
+        "page": "A_IMPORT_SOURCE",
+        "severity": "高",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/94",
+        "marked": [
+          {
+            "capture": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+            "rectPx": [
+              36,
+              210,
+              1008,
+              540
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D41",
+      "task": "UI-20261124-15",
+      "title": "缺少模型时导入的恢复按钮误开 Key 编辑器",
+      "state": "源码确认；探针图仅标记操作区，缺参回程待补实测。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/library/ImportViewModel.kt:178",
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:224",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:595"
+      ],
+      "observed": "空模型 ID 与缺凭据共用一类状态，只提供凭据操作。当前导入模型参数仍缺失，用户无法通过该引导解决。",
+      "acceptance": "缺模型直达导入参数；缺 Key 才进凭据编辑。返回保留原文与城市，能重试。",
+      "proof": {
+        "route": "填入攻略并留空模型 ID 后选择提取，再点错误提示里的配置动作。",
+        "captures": [
+          "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2705"
+        ]
+      },
+      "maturityReview": {
+        "page": "A_IMPORT_SOURCE",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/94",
+        "marked": [
+          {
+            "capture": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+            "rectPx": [
+              36,
+              220,
+              1008,
+              610
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D42",
+      "task": "W-U03",
+      "title": "一次保存两个名字可能在报错前只写入一个",
+      "state": "源码确认；实图为正常两字段界面，失败/重开待 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsModel.kt:125"
+      ],
+      "observed": "同一个保存操作顺序写入，后一字段未通过校验时，前一字段可能已经持久化，返回无法恢复。",
+      "acceptance": "任一字段无效时两者均不写入且反馈指向具体字段；两者有效时一次保存一致。",
+      "proof": {
+        "route": "在名字页改有效用户名字，助手名留空，保存后返回并重新打开。",
+        "captures": [
+          "native/extra-name.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2280"
+        ]
+      },
+      "maturityReview": {
+        "page": "A_NAME",
+        "severity": "高",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+        "marked": [
+          {
+            "capture": "native/extra-name.png",
+            "rectPx": [
+              36,
+              235,
+              1008,
+              550
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D43",
+      "task": "W-A04",
+      "title": "新会话的发送和照片缺少就地选择工作目标的路径",
+      "state": "源码确认；现有截图为已选目标会话，只标记附件入口和面板。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:178",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt:111",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt:138"
+      ],
+      "observed": "新会话未设置目标时，发送和附件启用判断主要依赖已有会话，点击后在 ViewModel 阶段被拒。照片面板不主动转到选目标。",
+      "acceptance": "在当前操作位置引导选择目标并保留输入，取消可退回。明确哪些动作需要目标。",
+      "proof": {
+        "route": "新建会话，在尚未设工作目标时输入文字并尝试发送，再点加号和照片。",
+        "captures": [
+          "native/extra-attach.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809"
+        ]
+      },
+      "maturityReview": {
+        "page": "C07/A_ATTACH",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+        "marked": [
+          {
+            "capture": "native/extra-attach.png",
+            "rectPx": [
+              0,
+              1476,
+              1080,
+              924
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D44",
+      "task": "UI-20261124-15",
+      "title": "行程库满额禁用新建但没有说明和管理入口",
+      "state": "源码与 W-B02 既有禁用记录确认；#61 图仅标基础操作位置。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:251",
+        "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt:280"
+      ],
+      "observed": "达到三条上限后根页面直接禁用新建。仅草稿采用路径有说明，根页面没有就地告诉用户如何腾出名额。",
+      "acceptance": "保留三条上限，满额时说明原因并提供可达的管理入口；释放名额后恢复新建。",
+      "proof": {
+        "route": "建立或导入三条行程后返回行程库，检查新建操作及提示。",
+        "captures": [
+          "native/08-L06.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-681"
+        ]
+      },
+      "maturityReview": {
+        "page": "L06",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/94",
+        "marked": [
+          {
+            "capture": "native/08-L06.png",
+            "rectPx": [
+              36,
+              2045,
+              1008,
+              165
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D45",
+      "task": "W-U03",
+      "title": "空凭据仍可提交且单服务清除缺少确认",
+      "state": "空白截图包已确认按钮可用。清除与提示表现依据源码，合成凭据路径待复验。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/ServiceSettings.kt:41",
+        "android/src/main/java/me/travel/journal/ui/settings/ServiceSettings.kt:53",
+        "android/src/main/java/me/travel/journal/ui/settings/ServiceSettings.kt:68"
+      ],
+      "observed": "专用测试图及控件树显示空值的保存可用。源码将成功和失败信息统一使用错误色；单服务清除直接提交，而全量重置已有确认。",
+      "acceptance": "空态、校验提示和成功/错误可区分；有破坏性的清除具备确认与取消。凭据保护继续生效。",
+      "proof": {
+        "route": "在空白/合成凭据分别操作保存、清除与取消，检查反馈、返回和真实存储。",
+        "captures": [
+          "native/credential-A_KEY.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2360"
+        ]
+      },
+      "maturityReview": {
+        "page": "A_KEY",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+        "marked": [
+          {
+            "capture": "native/credential-A_KEY.png",
+            "rectPx": [
+              36,
+              2190,
+              1008,
+              153
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面、组件或状态流",
+          "Kotlin 实现和同场景复验"
+        ]
+      }
     }
   ],
   "audit": {
@@ -2046,6 +2427,14 @@
         "conditionalStates": 3
       },
       "figmaNodes": 64
+    },
+    "maturityReview20261125": {
+      "issue": "https://github.com/JunyeFu/Travel-with-me/issues/69",
+      "basis": "独立子代理判断设计与运行界面的任务完成度，即使当前实图与 Figma 一致也登记有证据的设计缺陷。",
+      "scope": ["控件可辨识与主次层级", "输入与交互状态", "失败恢复与来源回程", "窄屏、大字与键盘可用性"],
+      "evidence": ["页面与状态", "入口与截图像素区域", "Figma 节点与 Kotlin 锚点", "用户影响与严重度", "可复验的通过条件"],
+      "repair": "沿用既有缺陷和修复卡，未覆盖的缺陷发新卡。每张受影响修复卡分别提交 Figma 和 Kotlin 成果，关联同一缺陷；#62 同步设计，#90 按同场景复验。",
+      "status": "独立完成度复核进行中"
     }
   },
   "issues": {
@@ -2065,7 +2454,10 @@
     "UI-20261124-12": "https://github.com/JunyeFu/Travel-with-me/issues/92",
     "UI-20261124-13": "https://github.com/JunyeFu/Travel-with-me/issues/91",
     "W-M02": "https://github.com/JunyeFu/Travel-with-me/issues/35",
-    "W-U03": "https://github.com/JunyeFu/Travel-with-me/issues/45"
+    "W-U03": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+    "W-N01": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+    "UI-20261124-14": "https://github.com/JunyeFu/Travel-with-me/issues/93",
+    "UI-20261124-15": "https://github.com/JunyeFu/Travel-with-me/issues/94"
   },
   "relationshipControls": [
     {

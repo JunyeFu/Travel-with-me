@@ -140,3 +140,25 @@
 ## 设计交接
 
 优先锁定封面、日期及底栏、表单焦点、时间选择、附件面板和原会话回程。导出目的地、评估卡目标、分享来源和服务概览需按各自操作更新状态及回程规格。确认语义后由各 Kotlin 卡落实，并将同候选复拍和未覆盖条件交 #90。
+
+## 页面完成度独立复核
+
+对 #61 的页面和状态另做完成度复核。实图与 Figma 一致时，子代理仍检查主次操作是否可辨，轮廓、填充或文字是否足以表达交互，以及焦点、禁用、等待、空态、错误恢复和退出回程是否完整。在窄屏、大字和键盘条件下检查可读、可点和可返回。文本按钮可用文字、位置和层级明确传达动作。
+
+记录具体用户影响、证据与复验条件。标注截图位置并链接 Figma 节点和 Kotlin 锚点。已确认问题写入同一缺陷 JSON，已有范围回填原卡，新增范围另发卡。修复卡必须同时更新 Figma 和 Kotlin，关联同一缺陷 ID。证据不足时列明补证场景。#62 更新设计交付，#90 复验新设计和运行界面是否解决原问题。
+
+### 首批独立复核
+
+本批复核了行程与地点、地图、时间评估、探索、行程库、导入和设置的关键路径。以下标记包含现有状态实图及部分只代表入口的原图，证据限制和实际复验方式以缺陷 JSON 为准。全状态完成度复核仍在 #69 跟踪。
+
+| 缺陷 | 问题 | #61 图与像素标记 | 修复卡 |
+| --- | --- | --- | --- |
+| D37 | 评估结果缺少所属行程和日期 | [参考图](evidence/ui-61-pre/native/assessment-default-result.png) [36, 98, 1008, 470] | [#93](https://github.com/JunyeFu/Travel-with-me/issues/93) |
+| D38 | 评估过期提示要求更新路段却返回停留页签 | [参考图](evidence/ui-61-pre/native/assessment-expired-result.png) [36, 264, 1008, 762] | [#93](https://github.com/JunyeFu/Travel-with-me/issues/93) |
+| D39 | 大字号下地图空态的服务配置入口不可见 | [参考图](evidence/ui-61-pre/native/large-地图.png) [36, 550, 888, 283] | [#37](https://github.com/JunyeFu/Travel-with-me/issues/37) |
+| D40 | 重新提取可静默替换已有攻略草稿 | [参考图](evidence/ui-61-pre/probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png) [36, 210, 1008, 540] | [#94](https://github.com/JunyeFu/Travel-with-me/issues/94) |
+| D41 | 缺少模型时导入的恢复按钮误开 Key 编辑器 | [参考图](evidence/ui-61-pre/probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png) [36, 220, 1008, 610] | [#94](https://github.com/JunyeFu/Travel-with-me/issues/94) |
+| D42 | 一次保存两个名字可能在报错前只写入一个 | [参考图](evidence/ui-61-pre/native/extra-name.png) [36, 235, 1008, 550] | [#45](https://github.com/JunyeFu/Travel-with-me/issues/45) |
+| D43 | 新会话的发送和照片缺少就地选择工作目标的路径 | [参考图](evidence/ui-61-pre/native/extra-attach.png) [0, 1476, 1080, 924] | [#22](https://github.com/JunyeFu/Travel-with-me/issues/22) |
+| D44 | 行程库满额禁用新建但没有说明和管理入口 | [参考图](evidence/ui-61-pre/native/08-L06.png) [36, 2045, 1008, 165] | [#94](https://github.com/JunyeFu/Travel-with-me/issues/94) |
+| D45 | 空凭据仍可提交且单服务清除缺少确认 | [参考图](evidence/ui-61-pre/native/credential-A_KEY.png) [36, 2190, 1008, 153] | [#45](https://github.com/JunyeFu/Travel-with-me/issues/45) |
