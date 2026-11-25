@@ -1016,7 +1016,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-02",
@@ -1026,7 +1030,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-03",
@@ -1036,7 +1044,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-04",
@@ -1046,7 +1058,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-05",
@@ -1056,7 +1072,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-06",
@@ -1066,7 +1086,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-07",
@@ -1076,7 +1100,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-08",
@@ -1086,7 +1114,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-09",
@@ -1096,7 +1128,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-10",
@@ -1106,7 +1142,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-11",
@@ -1116,7 +1156,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-12",
@@ -1126,7 +1170,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-13",
@@ -1264,7 +1312,11 @@
         69,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-24",
@@ -1287,7 +1339,11 @@
         69,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     },
     {
       "id": "NAV-26",
@@ -1299,7 +1355,11 @@
         44,
         90
       ],
-      "status": "待验"
+      "status": "待验",
+      "issue44Evidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
+      }
     }
   ]
 }

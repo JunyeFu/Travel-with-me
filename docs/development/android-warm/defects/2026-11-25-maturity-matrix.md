@@ -2,7 +2,7 @@
 
 [逐页与运行路由矩阵](2026-11-25-maturity-matrix.json) · [已有关系与证据](2026-11-25-relations.md) · [缺陷 JSON](2026-11-24.json)
 
-67 个设计状态、32 个运行路由、补充系统/运行界面纳入验收。设计状态和运行路由有交集，按矩阵追踪。26 个专项场景均为待验。
+67 个设计状态、32 个运行路由、补充系统/运行界面纳入验收。设计状态和运行路由有交集，按矩阵追踪。26 个专项场景均进入 #90 的最终候选验收。
 
 | 序号 | 路径 | 可验收结果 | 任务卡 |
 | --- | --- | --- | --- |
@@ -34,3 +34,5 @@
 | NAV-26 | 深层页开启键盘、转屏或回到前台后，用系统返回、顶部返回、取消、外部取消逐层恢复 | 每次只消耗适用的一层；焦点、遮罩、滚动和内容安全恢复；外部态注明条件 | [#41](https://github.com/JunyeFu/Travel-with-me/issues/41)、[#43](https://github.com/JunyeFu/Travel-with-me/issues/43)、[#44](https://github.com/JunyeFu/Travel-with-me/issues/44)、[#90](https://github.com/JunyeFu/Travel-with-me/issues/90) |
 
 新缺陷沿稳定 ID 记录 Figma 节点、Kotlin 锚点、修前与修后证据。关闭 #90 前需完成逐页、跨根和多层回程验收。
+
+#44 普通 Debug 候选验证了四根 12 个跳转、D46、重点多层开合和深层回程。全页面与系统外部场景仍由 #90 跟踪。 [实测证据](https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md) · [实现 PR](https://github.com/JunyeFu/Travel-with-me/pull/95)

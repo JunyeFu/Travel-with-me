@@ -2404,7 +2404,7 @@
       "id": "UI-20261124-D46",
       "task": "W-U02",
       "title": "跨行程切换后顶部地图与底栏地图读取不同的行程来源",
-      "state": "同一 Kotlin 候选的路径差异已核；北京／杭州实际切换与设计期望待定向复验。",
+      "state": "修前、修后普通 Debug 在同一隔离 Pixel 9a 实点；D46 单卡验收通过，提交 PR #95。全页候选复验归 #90。",
       "marks": [],
       "source": [
         "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:217",
@@ -2446,6 +2446,11 @@
           "Figma 根跳转和状态规则",
           "Kotlin 状态迁移与实际回程"
         ]
+      },
+      "executionEvidence": {
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md",
+        "pullRequest": "https://github.com/JunyeFu/Travel-with-me/pull/95",
+        "result": "跨行程两入口进入杭州 Day 1 且无北京旧点位；同一行程地图保留 Day 2 独立点位；顶部入口同步行程 Day 3。"
       }
     }
   ],
@@ -2479,8 +2484,19 @@
     "maturityReview20261125": {
       "issue": "https://github.com/JunyeFu/Travel-with-me/issues/69",
       "basis": "独立子代理判断设计与运行界面的任务完成度，即使当前实图与 Figma 一致也登记有证据的设计缺陷。",
-      "scope": ["控件可辨识与主次层级", "输入与交互状态", "失败恢复与来源回程", "窄屏、大字与键盘可用性"],
-      "evidence": ["页面与状态", "入口与截图像素区域", "Figma 节点与 Kotlin 锚点", "用户影响与严重度", "可复验的通过条件"],
+      "scope": [
+        "控件可辨识与主次层级",
+        "输入与交互状态",
+        "失败恢复与来源回程",
+        "窄屏、大字与键盘可用性"
+      ],
+      "evidence": [
+        "页面与状态",
+        "入口与截图像素区域",
+        "Figma 节点与 Kotlin 锚点",
+        "用户影响与严重度",
+        "可复验的通过条件"
+      ],
       "repair": "沿用既有缺陷和修复卡，未覆盖的缺陷发新卡。每张受影响修复卡分别提交 Figma 和 Kotlin 成果，关联同一缺陷；#62 同步设计，#90 按同场景复验。",
       "status": "独立完成度复核进行中",
       "matrix": "2026-11-25-maturity-matrix.json"
