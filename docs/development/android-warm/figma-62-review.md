@@ -1,5 +1,7 @@
 # #62 暖色 Android 改版交接与验收记录
 
+[查看最终点测与结项](figma-62-closure.md)。本页保留阶段记录。
+
 [可编辑 Figma 改版页](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807) · [设计状态索引](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=296-5933) · [逐项机器索引](figma-62-coverage.json)
 
 ## 本轮可见交付

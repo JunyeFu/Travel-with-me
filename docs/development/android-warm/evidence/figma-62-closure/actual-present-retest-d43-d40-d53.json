@@ -1,0 +1,562 @@
+{
+  "kind": "Figma Present exception route evidence",
+  "stage": "retest",
+  "time": "2026-11-25T13:24:56.7153807+00:00",
+  "viewport": {
+    "width": 1200,
+    "height": 1920
+  },
+  "presentationRoot": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/?page-id=264%3A2806&scaling=contain",
+  "runs": [
+    {
+      "id": "D43",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        "在 C07 与 R08 中点输入框中央可填写示例草稿而不提交。",
+        "恢复缺工作目标后回到原会话。C07 选择杭州后工作目标标签显示杭州；R08 选择北京保留原会话。",
+        "重开输入前后每个会话的截图 SHA-256 分别完全相同，输入草稿仍可见；纸飞机单独响应。"
+      ],
+      "clicks": [
+        {
+          "label": "context",
+          "point": [
+            600,
+            290
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "335-6077",
+          "screenshot": "fixed-target-context.png",
+          "sha256": "1707c0767de9a7fac1a37f7628cae2a84a7d49c86029e3dc1fc3a2d62eed29ce"
+        },
+        {
+          "label": "none",
+          "point": [
+            590,
+            688
+          ],
+          "key": null,
+          "from": "335-6077",
+          "to": "264-2984",
+          "screenshot": "fixed-target-none.png",
+          "sha256": "25403a0f74a0f759adf8760e436bb7b232ddbb40ca2ce52b57570c1c12e2f3f6"
+        },
+        {
+          "label": "composer",
+          "point": [
+            530,
+            1570
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "279-5785",
+          "screenshot": "fixed-target-composer.png",
+          "sha256": "ffa8f0417a16749e52b6aecb742ac8d66cd91933f37ef9e4064b6f82d554c47c"
+        },
+        {
+          "label": "input",
+          "point": [
+            545,
+            1230
+          ],
+          "key": null,
+          "from": "279-5785",
+          "to": "279-5785",
+          "screenshot": "fixed-target-input.png",
+          "sha256": "2a86e764d596f8387e806e0b150ac88d55a4d28dd2e1ce248e98f415579c61e3"
+        },
+        {
+          "label": "topCancel",
+          "point": [
+            270,
+            176
+          ],
+          "key": null,
+          "from": "279-5785",
+          "to": "264-2984",
+          "screenshot": "fixed-target-topCancel.png",
+          "sha256": "70d074c305d2e7383771c41c4778053b012c05b10296f2b8eb2171a9bf691e7d"
+        },
+        {
+          "label": "sendNoTarget",
+          "point": [
+            914,
+            1570
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "fixed-target-sendNoTarget.png",
+          "sha256": "419730b395a07637e4c0cd8a5ba1075966d549e76af8c00eb97dff4180552d1e"
+        },
+        {
+          "label": "choose",
+          "point": [
+            601,
+            765
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "fixed-target-choose.png",
+          "sha256": "6aaa345f20d60b8bbb36d9b4aa57c13c63ea6e0fb6920f6024ffc531ea615f0f"
+        },
+        {
+          "label": "pickHZ",
+          "point": [
+            582,
+            525
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "fixed-target-pickHZ.png",
+          "sha256": "3f8ffa3a2e643e8e070bd54b80fab98e8a56726959f345de451201f8518408f1"
+        },
+        {
+          "label": "reopenComposer",
+          "point": [
+            546,
+            1570
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "279-5785",
+          "screenshot": "fixed-target-reopenComposer.png",
+          "sha256": "2a86e764d596f8387e806e0b150ac88d55a4d28dd2e1ce248e98f415579c61e3"
+        },
+        {
+          "label": "context",
+          "point": [
+            605,
+            290
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "335-6077",
+          "screenshot": "fixed-target-r08-context.png",
+          "sha256": "f42ad5b30330269d2c85e01f0dc8f2a089a5ca642b41963ff193a8f23a86a3da"
+        },
+        {
+          "label": "none",
+          "point": [
+            595,
+            689
+          ],
+          "key": null,
+          "from": "335-6077",
+          "to": "264-3080",
+          "screenshot": "fixed-target-r08-none.png",
+          "sha256": "8c588620507b234665702b42f9adcbae0953df672718d0116a93b3014e093b3f"
+        },
+        {
+          "label": "composer",
+          "point": [
+            534,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-5785",
+          "screenshot": "fixed-target-r08-composer.png",
+          "sha256": "289d023aa20625b7ad751c2e28fca5fbc83d0532bdccfe73aa255d25b66575cf"
+        },
+        {
+          "label": "input",
+          "point": [
+            546,
+            1230
+          ],
+          "key": null,
+          "from": "279-5785",
+          "to": "279-5785",
+          "screenshot": "fixed-target-r08-input.png",
+          "sha256": "3327815e31516b7b4483d4138570fe938a0a8cebc0bdc9cf0948362e31b0de3f"
+        },
+        {
+          "label": "backInput",
+          "point": [
+            270,
+            177
+          ],
+          "key": null,
+          "from": "279-5785",
+          "to": "264-3080",
+          "screenshot": "fixed-target-r08-backInput.png",
+          "sha256": "b1084ba6f68b7a6b27b15d4869b38ace37147c6094af1585051ce55ad3159abc"
+        },
+        {
+          "label": "sendNoTarget",
+          "point": [
+            911,
+            1568
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-target-r08-sendNoTarget.png",
+          "sha256": "4b9b8e07b3854d04f6139d52f848d319569e4e7e3dded7268114b4b91a549497"
+        },
+        {
+          "label": "recover",
+          "point": [
+            605,
+            768
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-target-r08-recover.png",
+          "sha256": "96d20f3e8ed7df575c1120cc136d4932dea16362dc4389c4e66899548bd40d06"
+        },
+        {
+          "label": "pickBJ",
+          "point": [
+            597,
+            402
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-target-r08-pickBJ.png",
+          "sha256": "37d0a38e2807cc1d184f99bd56a2a0046b5b09b143904525340e1de18693da15"
+        },
+        {
+          "label": "reopenInput",
+          "point": [
+            548,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-5785",
+          "screenshot": "fixed-target-r08-reopenInput.png",
+          "sha256": "3327815e31516b7b4483d4138570fe938a0a8cebc0bdc9cf0948362e31b0de3f"
+        }
+      ]
+    },
+    {
+      "id": "D53",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        "取消模型选择后，测试进入缺模型覆盖层。",
+        "从提示点模型，选择 deepseek-flash 后两层收起，直接回原服务配置。",
+        "回到服务配置后仍需主动点测试，随后进入连接成功示意。实际服务连接为原生合同。"
+      ],
+      "clicks": [
+        {
+          "label": "gear",
+          "point": [
+            917,
+            175
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-3932",
+          "screenshot": "fixed-test-model-gear.png",
+          "sha256": "0e10742068a9598eece65011f8ba20e708325e737c10db265b49e1870c4be5c2"
+        },
+        {
+          "label": "services",
+          "point": [
+            585,
+            1525
+          ],
+          "key": null,
+          "from": "279-3932",
+          "to": "279-3983",
+          "screenshot": "fixed-test-model-services.png",
+          "sha256": "7a8e8d73968e8de35d8ce772eb85c445d4f50968618427f70d9da601efef8991"
+        },
+        {
+          "label": "model",
+          "point": [
+            419,
+            680
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-7127",
+          "screenshot": "fixed-test-model-model.png",
+          "sha256": "47fd69ec97f043ba268ad64c1a444f0b706fdc243935afa56b19dfe5b01608b8"
+        },
+        {
+          "label": "clear",
+          "point": [
+            600,
+            628
+          ],
+          "key": null,
+          "from": "279-7127",
+          "to": "279-3983",
+          "screenshot": "fixed-test-model-clear.png",
+          "sha256": "7a8e8d73968e8de35d8ce772eb85c445d4f50968618427f70d9da601efef8991"
+        },
+        {
+          "label": "test",
+          "point": [
+            811,
+            681
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-3983",
+          "screenshot": "fixed-test-model-test.png",
+          "sha256": "1bdcf5ddd4da7205f5a4ccdded273a47fb88f6d3ba514d65319b604d6d88edb1"
+        },
+        {
+          "label": "recover",
+          "point": [
+            614,
+            765
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-3983",
+          "screenshot": "fixed-test-model-recover.png",
+          "sha256": "48daa681aba52a1d3edbb918982a50fddf8690852a6a3207c12b9aa4922cbec7"
+        },
+        {
+          "label": "setModel",
+          "point": [
+            590,
+            316
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-3983",
+          "screenshot": "fixed-test-model-setModel.png",
+          "sha256": "7a8e8d73968e8de35d8ce772eb85c445d4f50968618427f70d9da601efef8991"
+        },
+        {
+          "label": "retry",
+          "point": [
+            810,
+            681
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-7138",
+          "screenshot": "fixed-test-model-retry.png",
+          "sha256": "5a9f55dec1e83d369498711cf434680fae6368573b3f964eb5dc309bf98dbe69"
+        }
+      ]
+    },
+    {
+      "id": "D40",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        "原入口导入并提取，触发保留或替换确认。保留可返回原导入再开旧草稿。",
+        "在攻略输入框填写无可识别地点的示例，提取并确认替换触发提取未完成覆盖层。",
+        "返回修改后原文画面与失败前 SHA-256 完全相同。重开旧草稿画面也与失败前相同，旧草稿预览可安全打开。",
+        "提取服务为演示样例，系统和真实服务回调仍待原生验证。"
+      ],
+      "clicks": [
+        {
+          "label": "settings",
+          "point": [
+            920,
+            176
+          ],
+          "key": null,
+          "from": "264-3051",
+          "to": "279-8436",
+          "screenshot": "fixed-old-draft-settings.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "import",
+          "point": [
+            557,
+            1371
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "279-8485",
+          "screenshot": "fixed-old-draft-import.png",
+          "sha256": "80c726d2ce39d1ea4d93ed331fb495d64efdec0a1e022a53a72a8fc180d28060"
+        },
+        {
+          "label": "paste",
+          "point": [
+            410,
+            604
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8485",
+          "screenshot": "fixed-old-draft-paste.png",
+          "sha256": "35c37cb303c8315f9ab75a43e93ed6fe6773bcbf4e95260bb3040b99d56c80a0"
+        },
+        {
+          "label": "openOld",
+          "point": [
+            568,
+            1160
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8581",
+          "screenshot": "fixed-old-draft-openOld.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "oldBack",
+          "point": [
+            270,
+            177
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-8485",
+          "screenshot": "fixed-old-draft-oldBack.png",
+          "sha256": "35c37cb303c8315f9ab75a43e93ed6fe6773bcbf4e95260bb3040b99d56c80a0"
+        },
+        {
+          "label": "extract",
+          "point": [
+            807,
+            604
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "290-5766",
+          "screenshot": "fixed-old-draft-extract.png",
+          "sha256": "e160a20640a4c773972dbdccaf5da957e6af8d7685dbd87779075e16d390dee1"
+        },
+        {
+          "label": "replace",
+          "point": [
+            604,
+            766
+          ],
+          "key": null,
+          "from": "290-5766",
+          "to": "279-8581",
+          "screenshot": "fixed-old-draft-replace.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "settings",
+          "point": [
+            925,
+            176
+          ],
+          "key": null,
+          "from": "264-3051",
+          "to": "279-8436",
+          "screenshot": "verified-d40-failure-settings.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "import",
+          "point": [
+            551,
+            1371
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "279-8485",
+          "screenshot": "verified-d40-failure-import.png",
+          "sha256": "f96826273a852c833ee2ba537dff29427e89255674bb43ff0f50234908878191"
+        },
+        {
+          "label": "oldBefore",
+          "point": [
+            566,
+            1160
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8581",
+          "screenshot": "verified-d40-failure-oldBefore.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "backImport",
+          "point": [
+            270,
+            177
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-8485",
+          "screenshot": "verified-d40-failure-backImport.png",
+          "sha256": "f96826273a852c833ee2ba537dff29427e89255674bb43ff0f50234908878191"
+        },
+        {
+          "label": "nonPlaceInput",
+          "point": [
+            491,
+            404
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8485",
+          "screenshot": "verified-d40-failure-nonPlaceInput.png",
+          "sha256": "cbb218080210ae1e4053512b8c3e770b573a968d1f42790b34acd9dea00ba8d2"
+        },
+        {
+          "label": "extract",
+          "point": [
+            806,
+            605
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "290-5766",
+          "screenshot": "verified-d40-failure-extract.png",
+          "sha256": "87947e2ef9c6ea5fd409544877aaa9f1be0029c1759764780eacb720ed515a25"
+        },
+        {
+          "label": "replace",
+          "point": [
+            601,
+            765
+          ],
+          "key": null,
+          "from": "290-5766",
+          "to": "290-5766",
+          "screenshot": "verified-d40-failure-replace.png",
+          "sha256": "0637a7cc78d7b29450d1b11b3060f63773aeef6d4a860414c873f71784c0e5fc"
+        },
+        {
+          "label": "returnEdit",
+          "point": [
+            593,
+            556
+          ],
+          "key": null,
+          "from": "290-5766",
+          "to": "279-8485",
+          "screenshot": "verified-d40-failure-returnEdit.png",
+          "sha256": "cbb218080210ae1e4053512b8c3e770b573a968d1f42790b34acd9dea00ba8d2"
+        },
+        {
+          "label": "openOldAgain",
+          "point": [
+            565,
+            1163
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8581",
+          "screenshot": "verified-d40-failure-openOldAgain.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "oldPreview",
+          "point": [
+            612,
+            1607
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-5667",
+          "screenshot": "verified-d40-failure-oldPreview.png",
+          "sha256": "17c01f0d78eb3077b935d02792a1538dc1d4764d990afa3edd89c61ac58ff16d"
+        }
+      ]
+    }
+  ]
+}

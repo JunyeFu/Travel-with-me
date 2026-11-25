@@ -1,5 +1,7 @@
 # #62 Figma 演示复验
 
+[查看最终点测与结项](figma-62-closure.md)。本页保留阶段记录。
+
 2026-11-25。主代理修改 Figma，三个子代理独立点测。使用 Chromium 打开 Figma 的真实 `/proto`，记录点击、URL 节点和画面哈希。结构读取只确认保存的动作，页面跳转和可见变化以演示回执为准。
 
 [原型入口](https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/?node-id=264-2807&page-id=264%3A2806) · [状态索引](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=296-5933) · [结构回读](evidence/figma-62-present/figma-readback.json)

@@ -1,0 +1,256 @@
+{
+  "environment": "Chromium 1200x1920, actual Figma /proto",
+  "tabTransitions": [
+    {
+      "id": "NAV01",
+      "wheelPx": 535,
+      "scrolled": true,
+      "returnedToScroll": true,
+      "frames": [
+        {
+          "step": "before",
+          "file": "scroll-NAV01-before.png",
+          "sha256": "75cbc82db4032fd887fa42b7b7f8e59e2f141858472b0c0fc01e18df722e6e1e"
+        },
+        {
+          "step": "scrolled",
+          "file": "scroll-NAV01-scrolled.png",
+          "sha256": "0ca174e8e204314b9931cc4601d832a5d9c06baf9c078c02805a615efb953756"
+        },
+        {
+          "step": "away",
+          "file": "scroll-NAV01-away.png",
+          "sha256": "a26a6a21af491e866da6cbbd06dfbf51163104511a50a811eca88f4f38d7d79e"
+        },
+        {
+          "step": "back",
+          "file": "scroll-NAV01-back.png",
+          "sha256": "0ca174e8e204314b9931cc4601d832a5d9c06baf9c078c02805a615efb953756"
+        }
+      ]
+    },
+    {
+      "id": "NAV02",
+      "wheelPx": 535,
+      "scrolled": true,
+      "returnedToScroll": true,
+      "frames": [
+        {
+          "step": "before",
+          "file": "scroll-NAV02-before.png",
+          "sha256": "d805b65403eb420848b3617b7c2ad51e5cd3307813171fea8181fc9911cfada0"
+        },
+        {
+          "step": "scrolled",
+          "file": "scroll-NAV02-scrolled.png",
+          "sha256": "0ca174e8e204314b9931cc4601d832a5d9c06baf9c078c02805a615efb953756"
+        },
+        {
+          "step": "away",
+          "file": "scroll-NAV02-away.png",
+          "sha256": "f0453afd95b26a09fe00503c5055371c9bbbca0c4af66b356260204b71326b85"
+        },
+        {
+          "step": "back",
+          "file": "scroll-NAV02-back.png",
+          "sha256": "0ca174e8e204314b9931cc4601d832a5d9c06baf9c078c02805a615efb953756"
+        }
+      ]
+    },
+    {
+      "id": "NAV03",
+      "wheelPx": 535,
+      "scrolled": true,
+      "returnedToScroll": true,
+      "frames": [
+        {
+          "step": "before",
+          "file": "scroll-NAV03-before.png",
+          "sha256": "d7360f763f06595c5a565c18c917050ac98fbe8e35366132c6f53b4527821531"
+        },
+        {
+          "step": "scrolled",
+          "file": "scroll-NAV03-scrolled.png",
+          "sha256": "80554b7545109fe6208bf36fb202ec1910f535de64dbdbbdb84f8507b66c4551"
+        },
+        {
+          "step": "away",
+          "file": "scroll-NAV03-away.png",
+          "sha256": "15c1675159b8850da4698ba263f4051e05a5c1ac3d2520b4903cb12e166ad301"
+        },
+        {
+          "step": "back",
+          "file": "scroll-NAV03-back.png",
+          "sha256": "80554b7545109fe6208bf36fb202ec1910f535de64dbdbbdb84f8507b66c4551"
+        }
+      ]
+    },
+    {
+      "id": "NAV07",
+      "wheelPx": 535,
+      "scrolled": true,
+      "returnedToScroll": true,
+      "frames": [
+        {
+          "step": "before",
+          "file": "scroll-NAV07-before.png",
+          "sha256": "2f19db15d32bc6c31b00042be188413552142027e7993c55dc3bf85fd7e5e3cd"
+        },
+        {
+          "step": "scrolled",
+          "file": "scroll-NAV07-scrolled.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        },
+        {
+          "step": "away",
+          "file": "scroll-NAV07-away.png",
+          "sha256": "8a0638038a8e8093ae5afe10894decdd19d9cea5b175d83209220b53319351a8"
+        },
+        {
+          "step": "back",
+          "file": "scroll-NAV07-back.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        }
+      ]
+    },
+    {
+      "id": "NAV08-final",
+      "wheelPx": 535,
+      "scrolled": true,
+      "returnedToScroll": true,
+      "frames": [
+        {
+          "step": "before",
+          "file": "scroll-NAV08-final-before.png",
+          "sha256": "2f19db15d32bc6c31b00042be188413552142027e7993c55dc3bf85fd7e5e3cd"
+        },
+        {
+          "step": "scrolled",
+          "file": "scroll-NAV08-final-scrolled.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        },
+        {
+          "step": "away",
+          "file": "scroll-NAV08-final-away.png",
+          "sha256": "19c0ead90b7d4dedf784fba7955fe503e43ee5bca189bc25ea8b668ce5bd31ae"
+        },
+        {
+          "step": "back",
+          "file": "scroll-NAV08-final-back.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        }
+      ]
+    },
+    {
+      "id": "NAV09",
+      "wheelPx": 535,
+      "scrolled": true,
+      "returnedToScroll": true,
+      "frames": [
+        {
+          "step": "before",
+          "file": "scroll-NAV09-before.png",
+          "sha256": "2f19db15d32bc6c31b00042be188413552142027e7993c55dc3bf85fd7e5e3cd"
+        },
+        {
+          "step": "scrolled",
+          "file": "scroll-NAV09-scrolled.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        },
+        {
+          "step": "away",
+          "file": "scroll-NAV09-away.png",
+          "sha256": "176dd0bf8150429b23b0db1b6a55a59e7b8806040807c7f15a2b3982621be372"
+        },
+        {
+          "step": "back",
+          "file": "scroll-NAV09-back.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        }
+      ]
+    }
+  ],
+  "overlayRoundTrips": [
+    {
+      "id": "NAV23",
+      "subcase": "chat",
+      "opened": true,
+      "returnedTwice": true,
+      "frames": [
+        {
+          "step": "scrolled",
+          "file": "nav23-chat-scrolled.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        },
+        {
+          "step": "attachment",
+          "file": "nav23-chat-attachment.png",
+          "sha256": "9db01541efa60c18fa28843a5f8ce673db297c84cd78d8c696631c9b86cd06a4"
+        },
+        {
+          "step": "close",
+          "file": "nav23-chat-close.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        },
+        {
+          "step": "reopen",
+          "file": "nav23-chat-reopen.png",
+          "sha256": "9db01541efa60c18fa28843a5f8ce673db297c84cd78d8c696631c9b86cd06a4"
+        },
+        {
+          "step": "return",
+          "file": "nav23-chat-return.png",
+          "sha256": "21e78050c1b0e0445b1c08cf5e28fbcf388887637917051d5945078cbaaf142b"
+        }
+      ]
+    },
+    {
+      "id": "NAV23",
+      "subcase": "timeline",
+      "opened": true,
+      "returnedTwice": true,
+      "frames": [
+        {
+          "step": "scrolled",
+          "file": "nav23-timeline-scrolled.png",
+          "sha256": "92c9e19b9a1e4251e7626afe1c3296436431838374f6af1ba7f5558a75e6c70b"
+        },
+        {
+          "step": "menu",
+          "file": "nav23-timeline-menu.png",
+          "sha256": "b281f4188919b9cef8e31e38ad139fa1ba1da52054781e55fb33f4e433928fc2"
+        },
+        {
+          "step": "close",
+          "file": "nav23-timeline-close.png",
+          "sha256": "92c9e19b9a1e4251e7626afe1c3296436431838374f6af1ba7f5558a75e6c70b"
+        },
+        {
+          "step": "reopen",
+          "file": "nav23-timeline-reopen.png",
+          "sha256": "b281f4188919b9cef8e31e38ad139fa1ba1da52054781e55fb33f4e433928fc2"
+        },
+        {
+          "step": "return",
+          "file": "nav23-timeline-return.png",
+          "sha256": "92c9e19b9a1e4251e7626afe1c3296436431838374f6af1ba7f5558a75e6c70b"
+        }
+      ]
+    }
+  ],
+  "fixedWorkTarget": {
+    "bounds": [
+      253,
+      218,
+      960,
+      274
+    ],
+    "scenarios": [
+      "NAV07",
+      "NAV08-final",
+      "NAV09"
+    ],
+    "beforeAndAfterRegionsMatch": true,
+    "sha256": "6111f405ca48bab17d705f28a6dbb723908841d4e5e4cec0ab199d8526bccc3d"
+  }
+}

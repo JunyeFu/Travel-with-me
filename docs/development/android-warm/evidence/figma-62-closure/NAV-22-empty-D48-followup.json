@@ -1,0 +1,130 @@
+{
+  "localTime": "2026-11-25 21:18–21:21 Asia/Shanghai",
+  "viewport": {
+    "height": 1920,
+    "width": 1200
+  },
+  "method": "Chromium/Playwright 在真实 Figma /proto 按顺序点击并检查路由与实图",
+  "checks": [
+    {
+      "observation": "我的名字入口正确。助手入口出现偏移的红色空框，推挤随行文案并留下我的名字红框，须修正布局与单一焦点。",
+      "evidence": [
+        {
+          "sha256": "018779af8ee61ac588f67bb39cf537cdad699f005657e9e281d9ace1aa6206b7",
+          "file": "NAV-22-final-assistant-name-focus.png"
+        },
+        {
+          "sha256": "a19e65b8d21ae748d4605022fb6dd68650d86dc0369379d74b1993c9a6e257a0",
+          "file": "NAV-22-final-user-name-focus.png"
+        }
+      ],
+      "id": "NAV-22/D44",
+      "files": [
+        "NAV-22-final-assistant-name-focus.png",
+        "NAV-22-final-user-name-focus.png"
+      ],
+      "status": "failed"
+    },
+    {
+      "observation": "服务279:3983 → SDK 279:7149 → 签名错误290:5865 → SDK 279:7149 → 服务279:3983；没有回退错误循环。",
+      "evidence": [
+        {
+          "sha256": "fa3c516d910bcb47311a6859e82ef7eab8acf79f6d105fe4b1e3910ee1b56f95",
+          "file": "NAV-22-final-sha-missing.png"
+        },
+        {
+          "sha256": "98c54dab483837db024aa761354250fedb3b32337d19f4afcbfdc8d14898fa7d",
+          "file": "NAV-22-final-sha-recovery.png"
+        },
+        {
+          "sha256": "f9a340d69d4059a8ec02381e42f2feadd7216a5aa28221da129fae2ca2a4ef21",
+          "file": "NAV-22-final-sdk-binding-back.png"
+        }
+      ],
+      "id": "NAV-22/D49",
+      "files": [
+        "NAV-22-final-sha-missing.png",
+        "NAV-22-final-sha-recovery.png",
+        "NAV-22-final-sdk-binding-back.png"
+      ],
+      "status": "passed"
+    },
+    {
+      "observation": "在 Figma 演示中移除 DeepSeek 样例凭据后，只有此服务显示未配置，测试进入缺凭据页。未访问真实凭据。",
+      "evidence": [
+        {
+          "sha256": "6a058371a48b5771df8e655018085cac4ef187f3b59aae1831ec7ab5f115901c",
+          "file": "NAV-22-final-ds-key-confirm-removal.png"
+        },
+        {
+          "sha256": "009ca02024e85b9ed6dc434c25ef3ddf0e17eac1288102d7cf4c560d67b68c4d",
+          "file": "NAV-22-final-ds-key-back.png"
+        },
+        {
+          "sha256": "7ca0f0c05bf08e16a49e6870dc1f8396e393923f08383e3d7fc8847473ec5b3c",
+          "file": "NAV-22-final-ds-key-test.png"
+        }
+      ],
+      "id": "NAV-22/D45",
+      "files": [
+        "NAV-22-final-ds-key-confirm-removal.png",
+        "NAV-22-final-ds-key-back.png",
+        "NAV-22-final-ds-key-test.png"
+      ],
+      "status": "passed"
+    },
+    {
+      "observation": "删除北京，杭州上移。再删除杭州并退出管理及设置，真实 L06 显示还没有行程；新建 CTA 可到 A_NEW。管理页空态目前仅有标题。",
+      "evidence": [
+        {
+          "sha256": "ed85c08dc664b7be863fbdae0c3e70b137012a5def1b158087a54a44f6178b82",
+          "file": "assessment-library-final-beijing-delete-confirm.png"
+        },
+        {
+          "sha256": "38b1ff20fef4d54dac7bba2ed907c2c60af4c1a79f7d5deb95a4e97a1a12f983",
+          "file": "empty-library-final-confirm-hangzhou-delete.png"
+        },
+        {
+          "sha256": "56ec6c08eabcf8cf280ffc38294f812317eca5b6453f8dd25ce09ab6fef31253",
+          "file": "empty-library-final-library-back.png"
+        },
+        {
+          "sha256": "64e0e2a4d25b21ab9a82bbff185821ba20702dc3353b67235b1641159cba97f0",
+          "file": "empty-library-final-new-from-empty.png"
+        }
+      ],
+      "id": "D42/空行程库",
+      "files": [
+        "assessment-library-final-beijing-delete-confirm.png",
+        "empty-library-final-confirm-hangzhou-delete.png",
+        "empty-library-final-library-back.png",
+        "empty-library-final-new-from-empty.png"
+      ],
+      "status": "passed"
+    },
+    {
+      "observation": "T05 正常入口点击 Day1、2、3，分别待填、部分、已完成。三种卡同时显示完成勾、固定起终点和时间，未体现各自缺失情况。",
+      "evidence": [
+        {
+          "sha256": "51548e5e72b30e53ea6ced855397d2dadd2646b8621ee3438e3bf0cda97537e8",
+          "file": "assessment-library-final-day1.png"
+        },
+        {
+          "sha256": "1bc7b08062068529c3f9bf5050cd47bc8c616c6a456f1d71e4517f85fabe393a",
+          "file": "assessment-library-final-day2.png"
+        },
+        {
+          "sha256": "eda5d27c4cc577be443761ffac35f014d8491d1140ee8f20ce7e37223ed41a50",
+          "file": "assessment-library-final-day3.png"
+        }
+      ],
+      "id": "NAV-17/D48",
+      "files": [
+        "assessment-library-final-day1.png",
+        "assessment-library-final-day2.png",
+        "assessment-library-final-day3.png"
+      ],
+      "status": "partial"
+    }
+  ]
+}

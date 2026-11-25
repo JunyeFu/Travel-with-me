@@ -1,0 +1,918 @@
+{
+  "kind": "Figma Present independent cross-check",
+  "time": "2026-11-25T13:36:00.2606542+00:00",
+  "viewport": {
+    "width": 1200,
+    "height": 1920
+  },
+  "presentationRoot": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/?page-id=264%3A2806&scaling=contain",
+  "runs": [
+    {
+      "id": "D21",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        "三个最新独立会话分别从业务入口调用活动、当天、草稿地点搜索。默认、输入、清空均见单一字段，无旧输入框遮露。",
+        "活动输入「亮马河」与展示结果对应，清空恢复「搜索地点」，返回上一层添加活动，再取消回原 H01。",
+        "当天输入「朝阳公园」筛至对应地点；清空恢复占位和常用地点，返回原当天设置。",
+        "草稿输入「天坛」后两个结果均属于天坛，清空恢复「搜索地点」，返回原草稿编辑。",
+        "Figma 演示使用固定样例和键盘示意，真实 IME 和地点服务为 Android 验收。"
+      ],
+      "clicks": [
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-start.png",
+          "sha256": "c2202cd61fbdc84a1bb53a87154de475de1a9c8baadfd78294a210b2fd8fba7d"
+        },
+        {
+          "label": "assessment",
+          "point": [
+            380,
+            465
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "279-3829",
+          "screenshot": "cross-d21-h01-assessment.png",
+          "sha256": "498e860fa8b1c7419b47294ad258a3e8e66ab672d3bb6502baa36cf64bf24127"
+        },
+        {
+          "label": "daySettings",
+          "point": [
+            548,
+            783
+          ],
+          "key": null,
+          "from": "279-3829",
+          "to": "264-3175",
+          "screenshot": "cross-d21-h01-daySettings.png",
+          "sha256": "674a58bfb55b3c81fb9a97492238f0170cb467ba971c61accf6d13311eedd4fb"
+        },
+        {
+          "label": "startPoint",
+          "point": [
+            615,
+            416
+          ],
+          "key": null,
+          "from": "264-3175",
+          "to": "279-8304",
+          "screenshot": "cross-d21-h01-startPoint.png",
+          "sha256": "1a2fd0b3c8c374dfd1b19dde11f83619fa2404dd7a5b51c3bd90658ee633ed72"
+        },
+        {
+          "label": "pointFocus",
+          "point": [
+            514,
+            317
+          ],
+          "key": null,
+          "from": "279-8304",
+          "to": "279-8304",
+          "screenshot": "cross-d21-h01-pointFocus.png",
+          "sha256": "34f0f7d291f0f33e67b7426d6be4cf1c45c02e73d08ab7bb82a60762d7be51ca"
+        },
+        {
+          "label": "pointClear",
+          "point": [
+            925,
+            319
+          ],
+          "key": null,
+          "from": "279-8304",
+          "to": "279-8304",
+          "screenshot": "cross-d21-h01-pointClear.png",
+          "sha256": "6ada19f78ce6572c76b7c7786baf94973949ac34979aeea7afd4ea2df5fb78c9"
+        },
+        {
+          "label": "pointBack",
+          "point": [
+            269,
+            175
+          ],
+          "key": null,
+          "from": "279-8304",
+          "to": "264-3175",
+          "screenshot": "cross-d21-h01-pointBack.png",
+          "sha256": "674a58bfb55b3c81fb9a97492238f0170cb467ba971c61accf6d13311eedd4fb"
+        },
+        {
+          "label": "dayBack",
+          "point": [
+            269,
+            176
+          ],
+          "key": null,
+          "from": "264-3175",
+          "to": "279-3829",
+          "screenshot": "cross-d21-h01-dayBack.png",
+          "sha256": "498e860fa8b1c7419b47294ad258a3e8e66ab672d3bb6502baa36cf64bf24127"
+        },
+        {
+          "label": "assessmentBack",
+          "point": [
+            269,
+            176
+          ],
+          "key": null,
+          "from": "279-3829",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-assessmentBack.png",
+          "sha256": "c2202cd61fbdc84a1bb53a87154de475de1a9c8baadfd78294a210b2fd8fba7d"
+        },
+        {
+          "label": "addActivity",
+          "point": [
+            900,
+            1567
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-addActivity.png",
+          "sha256": "db35999b896df8fea8d0b034513271d1072ce4d3d462c0052bfd23159aa7f48c"
+        },
+        {
+          "label": "activitySearch",
+          "point": [
+            445,
+            1394
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-activitySearch.png",
+          "sha256": "5aad86d10d704edb93fc5571f6b6eee1a548a7a7418bd49c055a3a8db926b898"
+        },
+        {
+          "label": "activityFieldTop",
+          "point": [
+            510,
+            323
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-activityFieldTop.png",
+          "sha256": "811acadb4779d355baed8dc95d7b8d9265aad2a8badeec8326c15750e686ea97"
+        },
+        {
+          "label": "activityFocus",
+          "point": [
+            505,
+            465
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-activityFocus.png",
+          "sha256": "c4032273412d1b429a28142ad76336aac280f4a6a9b1e5dcd83281a3b3d1c0b1"
+        },
+        {
+          "label": "activityClear",
+          "point": [
+            923,
+            323
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-activityClear.png",
+          "sha256": "9b880ca9fb329f5cdd27baa8924961814693c2ebfb67037bb915b8ece6fc28fb"
+        },
+        {
+          "label": "activityBack",
+          "point": [
+            270,
+            176
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-activityBack.png",
+          "sha256": "db35999b896df8fea8d0b034513271d1072ce4d3d462c0052bfd23159aa7f48c"
+        },
+        {
+          "label": "closeAdd",
+          "point": [
+            600,
+            1763
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "cross-d21-h01-closeAdd.png",
+          "sha256": "c2202cd61fbdc84a1bb53a87154de475de1a9c8baadfd78294a210b2fd8fba7d"
+        },
+        {
+          "label": "openPlace",
+          "point": [
+            785,
+            434
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-8629",
+          "screenshot": "cross-d21-d27-library-openPlace.png",
+          "sha256": "23681dc65a16f25fe6b10fe541366efc6229b645b996adf2c4edd1dfb4f717f8"
+        },
+        {
+          "label": "query",
+          "point": [
+            405,
+            285
+          ],
+          "key": null,
+          "from": "279-8629",
+          "to": "279-8629",
+          "screenshot": "cross-d21-d27-library-query.png",
+          "sha256": "59c4c87c1035305d42784ec953aaa085fa67fa58727d64b92ae26a7195b4bbf8"
+        },
+        {
+          "label": "clear",
+          "point": [
+            901,
+            284
+          ],
+          "key": null,
+          "from": "279-8629",
+          "to": "279-8629",
+          "screenshot": "cross-d21-d27-library-clear.png",
+          "sha256": "23681dc65a16f25fe6b10fe541366efc6229b645b996adf2c4edd1dfb4f717f8"
+        },
+        {
+          "label": "back",
+          "point": [
+            269,
+            175
+          ],
+          "key": null,
+          "from": "279-8629",
+          "to": "279-8581",
+          "screenshot": "cross-d21-d27-library-back.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "add",
+          "point": [
+            900,
+            1567
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "refresh-d21-activity-add.png",
+          "sha256": "66603514d13af4153b2baa1dfa4511b1372431ac6c563a9c5cbd10107256ddce"
+        },
+        {
+          "label": "open",
+          "point": [
+            445,
+            1394
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "refresh-d21-activity-open.png",
+          "sha256": "ed4350edac843a20a6dde5ed4ab77e4b3d6f8933fb90f9689c38a12d192772a9"
+        },
+        {
+          "label": "query",
+          "point": [
+            514,
+            322
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "refresh-d21-activity-query.png",
+          "sha256": "377e34866467ec09207dbcb8c09937033bc97e0513888862760cf607b8a7234e"
+        },
+        {
+          "label": "clear",
+          "point": [
+            924,
+            321
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "refresh-d21-activity-clear.png",
+          "sha256": "0c50460438da34e1275da9a812d13e8a63a35f8aced9a56682e4243e8769f8ca"
+        },
+        {
+          "label": "back",
+          "point": [
+            269,
+            175
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "refresh-d21-activity-back.png",
+          "sha256": "66603514d13af4153b2baa1dfa4511b1372431ac6c563a9c5cbd10107256ddce"
+        },
+        {
+          "label": "closeAdd",
+          "point": [
+            602,
+            1763
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "264-2807",
+          "screenshot": "refresh-d21-activity-closeAdd.png",
+          "sha256": "cc2a5d7ac2beb852472effcdea80326e0966a219a1360bf8a2af809592ded175"
+        },
+        {
+          "label": "assessment",
+          "point": [
+            380,
+            465
+          ],
+          "key": null,
+          "from": "264-2807",
+          "to": "279-3829",
+          "screenshot": "refresh-d21-day-assessment.png",
+          "sha256": "c725289c5d858c74d8d00b9aa7179acb446fb31e24a10f3ba41a6443c744517a"
+        },
+        {
+          "label": "day",
+          "point": [
+            548,
+            783
+          ],
+          "key": null,
+          "from": "279-3829",
+          "to": "264-3175",
+          "screenshot": "refresh-d21-day-day.png",
+          "sha256": "74d2d5d0fe6492b8983c5406e47d89fa43946b367050828d959b352dba7c9512"
+        },
+        {
+          "label": "open",
+          "point": [
+            615,
+            416
+          ],
+          "key": null,
+          "from": "264-3175",
+          "to": "279-8304",
+          "screenshot": "refresh-d21-day-open.png",
+          "sha256": "fea3952635818dd3195d84c51d089fc6f971b798a4904f54a01ebb56ceb9c237"
+        },
+        {
+          "label": "query",
+          "point": [
+            514,
+            317
+          ],
+          "key": null,
+          "from": "279-8304",
+          "to": "279-8304",
+          "screenshot": "refresh-d21-day-query.png",
+          "sha256": "07b97d6d6df53fe1fe5cc56221faab65c04bf21e7f8206551bca584463efa80f"
+        },
+        {
+          "label": "clear",
+          "point": [
+            925,
+            319
+          ],
+          "key": null,
+          "from": "279-8304",
+          "to": "279-8304",
+          "screenshot": "refresh-d21-day-clear.png",
+          "sha256": "bc93cbcb63c80bacbff1742b5cd8e42db231b9502392ed30549ce131d4f516ed"
+        },
+        {
+          "label": "back",
+          "point": [
+            269,
+            175
+          ],
+          "key": null,
+          "from": "279-8304",
+          "to": "264-3175",
+          "screenshot": "refresh-d21-day-back.png",
+          "sha256": "74d2d5d0fe6492b8983c5406e47d89fa43946b367050828d959b352dba7c9512"
+        },
+        {
+          "label": "settings",
+          "point": [
+            925,
+            176
+          ],
+          "key": null,
+          "from": "264-3051",
+          "to": "279-8436",
+          "screenshot": "refresh-d21-draft-settings.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "import",
+          "point": [
+            557,
+            1372
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "279-8485",
+          "screenshot": "refresh-d21-draft-import.png",
+          "sha256": "f96826273a852c833ee2ba537dff29427e89255674bb43ff0f50234908878191"
+        },
+        {
+          "label": "draft",
+          "point": [
+            563,
+            1160
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8581",
+          "screenshot": "refresh-d21-draft-draft.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "open",
+          "point": [
+            785,
+            434
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-8629",
+          "screenshot": "refresh-d21-draft-open.png",
+          "sha256": "81cb014c06f75b6c5f6d1fb9d11615bed807363c4e010ce4fcc9869e81bdaab2"
+        },
+        {
+          "label": "query",
+          "point": [
+            405,
+            285
+          ],
+          "key": null,
+          "from": "279-8629",
+          "to": "279-8629",
+          "screenshot": "refresh-d21-draft-query.png",
+          "sha256": "11ed7de30aaa8f4bd5c85efa39a88a94ca4639e79102265be9c3f1ca7f4b18fd"
+        },
+        {
+          "label": "clear",
+          "point": [
+            901,
+            284
+          ],
+          "key": null,
+          "from": "279-8629",
+          "to": "279-8629",
+          "screenshot": "refresh-d21-draft-clear.png",
+          "sha256": "81cb014c06f75b6c5f6d1fb9d11615bed807363c4e010ce4fcc9869e81bdaab2"
+        },
+        {
+          "label": "back",
+          "point": [
+            269,
+            175
+          ],
+          "key": null,
+          "from": "279-8629",
+          "to": "279-8581",
+          "screenshot": "refresh-d21-draft-back.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        "C07 调整安排直达共享预览 279:5667，编辑和预览互通，逐层返回原会话。",
+        "L06 设置导入的旧草稿进同一 279:8581 与 279:5667，逐层回到原行程库。"
+      ],
+      "clicks": [
+        {
+          "label": "adjust",
+          "point": [
+            785,
+            1014
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "279-5667",
+          "screenshot": "cross-d27-explore-adjust.png",
+          "sha256": "17c01f0d78eb3077b935d02792a1538dc1d4764d990afa3edd89c61ac58ff16d"
+        },
+        {
+          "label": "edit",
+          "point": [
+            606,
+            1513
+          ],
+          "key": null,
+          "from": "279-5667",
+          "to": "279-8581",
+          "screenshot": "cross-d27-explore-edit.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "viewAgain",
+          "point": [
+            604,
+            1607
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-5667",
+          "screenshot": "cross-d27-explore-viewAgain.png",
+          "sha256": "17c01f0d78eb3077b935d02792a1538dc1d4764d990afa3edd89c61ac58ff16d"
+        },
+        {
+          "label": "previewBack",
+          "point": [
+            267,
+            176
+          ],
+          "key": null,
+          "from": "279-5667",
+          "to": "279-8581",
+          "screenshot": "cross-d27-explore-previewBack.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "editBack",
+          "point": [
+            267,
+            176
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-5667",
+          "screenshot": "cross-d27-explore-editBack.png",
+          "sha256": "17c01f0d78eb3077b935d02792a1538dc1d4764d990afa3edd89c61ac58ff16d"
+        },
+        {
+          "label": "closePreview",
+          "point": [
+            267,
+            176
+          ],
+          "key": null,
+          "from": "279-5667",
+          "to": "264-2984",
+          "screenshot": "cross-d27-explore-closePreview.png",
+          "sha256": "c51238526fd79eec43c43838eebaf5dfe45b7071806dbf578c9e6f3676798d19"
+        },
+        {
+          "label": "settings",
+          "point": [
+            925,
+            176
+          ],
+          "key": null,
+          "from": "264-3051",
+          "to": "279-8436",
+          "screenshot": "cross-d21-d27-library-settings.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "import",
+          "point": [
+            557,
+            1372
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "279-8485",
+          "screenshot": "cross-d21-d27-library-import.png",
+          "sha256": "10791dbeacdc4c866000b620320caabaf7f705d7af4aa66d7e87ea3b43f76345"
+        },
+        {
+          "label": "draft",
+          "point": [
+            563,
+            1160
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8581",
+          "screenshot": "cross-d21-d27-library-draft.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "preview",
+          "point": [
+            603,
+            1607
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-5667",
+          "screenshot": "cross-d21-d27-library-preview.png",
+          "sha256": "8ea866972a07ca13b4f179f91e651356a5325700e2b85ea2f8989dcf77038fa8"
+        },
+        {
+          "label": "edit",
+          "point": [
+            605,
+            1509
+          ],
+          "key": null,
+          "from": "279-5667",
+          "to": "279-8581",
+          "screenshot": "cross-d21-d27-library-edit.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "editBack",
+          "point": [
+            270,
+            176
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-5667",
+          "screenshot": "cross-d21-d27-library-editBack.png",
+          "sha256": "8ea866972a07ca13b4f179f91e651356a5325700e2b85ea2f8989dcf77038fa8"
+        },
+        {
+          "label": "previewBack",
+          "point": [
+            270,
+            176
+          ],
+          "key": null,
+          "from": "279-5667",
+          "to": "279-8581",
+          "screenshot": "cross-d21-d27-library-previewBack.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "backImport",
+          "point": [
+            270,
+            177
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-8485",
+          "screenshot": "cross-d21-d27-library-backImport.png",
+          "sha256": "10791dbeacdc4c866000b620320caabaf7f705d7af4aa66d7e87ea3b43f76345"
+        },
+        {
+          "label": "backSettings",
+          "point": [
+            270,
+            177
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8436",
+          "screenshot": "cross-d21-d27-library-backSettings.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "backLibrary",
+          "point": [
+            270,
+            177
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "264-3051",
+          "screenshot": "cross-d21-d27-library-backLibrary.png",
+          "sha256": "d5d1cdecfa3f7b1087fc4104dd77c72f9e86515c1b3dba6cc9c4a3bb3ce4e050"
+        }
+      ]
+    },
+    {
+      "id": "D45",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        "DeepSeek 凭据清空后保存显示填写有效凭据，返回不污染已保存数据。",
+        "取消移除回服务仍显示已配置。确认移除只清 DeepSeek，地图 Web 和 SDK 仍显示已配置，打开高德仅见遮罩。",
+        "保存新的示例 DeepSeek 凭据回服务显示已配置，另外两类状态保持。只用 Figma 示例，未接触真实凭据。"
+      ],
+      "clicks": [
+        {
+          "label": "gear",
+          "point": [
+            924,
+            175
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "279-3932",
+          "screenshot": "cross-d45-gear.png",
+          "sha256": "8b877f916e3792df599dbb2a7508fdfeced92799d34c9de81c99cb0f2d410d7c"
+        },
+        {
+          "label": "services",
+          "point": [
+            586,
+            1525
+          ],
+          "key": null,
+          "from": "279-3932",
+          "to": "279-3983",
+          "screenshot": "cross-d45-services.png",
+          "sha256": "7a8e8d73968e8de35d8ce772eb85c445d4f50968618427f70d9da601efef8991"
+        },
+        {
+          "label": "openModelKey",
+          "point": [
+            419,
+            551
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-7035",
+          "screenshot": "cross-d45-openModelKey.png",
+          "sha256": "f250fa0011fea0c35af7ccf6483426f764c030565ceba048f176854cacef8dd1"
+        },
+        {
+          "label": "clear",
+          "point": [
+            596,
+            698
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-7035",
+          "screenshot": "cross-d45-clear.png",
+          "sha256": "d101ec086f6948a6f3cee373bd229c2907e230356ad2f7981d932a67891a7b92"
+        },
+        {
+          "label": "emptySave",
+          "point": [
+            915,
+            175
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "290-5811",
+          "screenshot": "cross-d45-emptySave.png",
+          "sha256": "72513a31ab00abedf07d2531258e90742ccdfa1650ba74578990f9eeff6447c0"
+        },
+        {
+          "label": "returnKey",
+          "point": [
+            603,
+            763
+          ],
+          "key": null,
+          "from": "290-5811",
+          "to": "279-7035",
+          "screenshot": "cross-d45-returnKey.png",
+          "sha256": "d101ec086f6948a6f3cee373bd229c2907e230356ad2f7981d932a67891a7b92"
+        },
+        {
+          "label": "remove",
+          "point": [
+            605,
+            839
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "290-5820",
+          "screenshot": "cross-d45-remove.png",
+          "sha256": "91db94b76dc9a613e591b2849e35d6f839f51facb8e6e05138618cf97805a48b"
+        },
+        {
+          "label": "cancelRemove",
+          "point": [
+            600,
+            883
+          ],
+          "key": null,
+          "from": "290-5820",
+          "to": "279-7035",
+          "screenshot": "cross-d45-cancelRemove.png",
+          "sha256": "d101ec086f6948a6f3cee373bd229c2907e230356ad2f7981d932a67891a7b92"
+        },
+        {
+          "label": "backServices",
+          "point": [
+            269,
+            175
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-3983",
+          "screenshot": "cross-d45-backServices.png",
+          "sha256": "7a8e8d73968e8de35d8ce772eb85c445d4f50968618427f70d9da601efef8991"
+        },
+        {
+          "label": "reopenKey",
+          "point": [
+            419,
+            551
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-7035",
+          "screenshot": "cross-d45-reopenKey.png",
+          "sha256": "f250fa0011fea0c35af7ccf6483426f764c030565ceba048f176854cacef8dd1"
+        },
+        {
+          "label": "removeAgain",
+          "point": [
+            605,
+            837
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "290-5820",
+          "screenshot": "cross-d45-removeAgain.png",
+          "sha256": "91db94b76dc9a613e591b2849e35d6f839f51facb8e6e05138618cf97805a48b"
+        },
+        {
+          "label": "confirmRemove",
+          "point": [
+            598,
+            764
+          ],
+          "key": null,
+          "from": "290-5820",
+          "to": "279-7035",
+          "screenshot": "cross-d45-confirmRemove.png",
+          "sha256": "f250fa0011fea0c35af7ccf6483426f764c030565ceba048f176854cacef8dd1"
+        },
+        {
+          "label": "backServicesAfterRemoval",
+          "point": [
+            269,
+            175
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-3983",
+          "screenshot": "cross-d45-backServicesAfterRemoval.png",
+          "sha256": "1f79afd76ce588e0f7a31600bbe88108a35b109be532debad9e147ba82f1f08f"
+        },
+        {
+          "label": "mapKey",
+          "point": [
+            422,
+            928
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-7035",
+          "screenshot": "cross-d45-mapKey.png",
+          "sha256": "8f02fac318d6b6c18ae871bb47c4d66cf4bc996547232954af9d6369a71eab38"
+        },
+        {
+          "label": "mapKeyBack",
+          "point": [
+            270,
+            175
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-3983",
+          "screenshot": "cross-d45-mapKeyBack.png",
+          "sha256": "1f79afd76ce588e0f7a31600bbe88108a35b109be532debad9e147ba82f1f08f"
+        },
+        {
+          "label": "dsReopen",
+          "point": [
+            428,
+            549
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-7035",
+          "screenshot": "cross-d45-dsReopen.png",
+          "sha256": "d101ec086f6948a6f3cee373bd229c2907e230356ad2f7981d932a67891a7b92"
+        },
+        {
+          "label": "pasteFixture",
+          "point": [
+            295,
+            533
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-7035",
+          "screenshot": "cross-d45-pasteFixture.png",
+          "sha256": "f79a8d1ced6f2c01f344a3686cc795dd322237c8f94320effe6674674cfeaeea"
+        },
+        {
+          "label": "saveDS",
+          "point": [
+            916,
+            177
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-3983",
+          "screenshot": "cross-d45-saveDS.png",
+          "sha256": "7a8e8d73968e8de35d8ce772eb85c445d4f50968618427f70d9da601efef8991"
+        }
+      ]
+    }
+  ]
+}

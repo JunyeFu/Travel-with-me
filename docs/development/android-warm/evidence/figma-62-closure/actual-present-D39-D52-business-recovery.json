@@ -1,0 +1,451 @@
+{
+  "loggedAt": "2026-11-25T13:21:05.174Z",
+  "method": "Actual source controls, Figma Present",
+  "runs": {
+    "D39": [
+      {
+        "label": "start",
+        "actual": "264-2984",
+        "file": "actual-D39-00-start.png",
+        "sha256": "b474227a54b704d5f53bf0110840e3852a2c859c5d39a48840ebfb6fa85ded97"
+      },
+      {
+        "label": "agent-settings",
+        "actual": "279-3932",
+        "file": "actual-D39-01-agent-settings.png",
+        "sha256": "1603463e6e880cbac7791924e3b9295f8701fa6674dbacd5a9630a6f8208e80e",
+        "from": "264-2984",
+        "expected": "279-3932",
+        "point": [
+          658,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "services",
+        "actual": "279-3983",
+        "file": "actual-D39-02-services.png",
+        "sha256": "4e193fa8c05015e8fce93353c1989b2fc6199370d2ddba9a08925433164e40d9",
+        "from": "279-3932",
+        "expected": "279-3983",
+        "point": [
+          500,
+          752
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "sdk-open",
+        "actual": "279-7035",
+        "file": "actual-D39-03-sdk-open.png",
+        "sha256": "2980b4e71607b48b4c50b4512339929ecbbf8d5c8cec756994dee4abb2fb50b9",
+        "from": "279-3983",
+        "expected": "279-7035",
+        "point": [
+          500,
+          636
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "revoke",
+        "actual": "290-5820",
+        "file": "actual-D39-04-revoke.png",
+        "sha256": "e0144cd5c66128b51df2cb34733885fd69f9cdf82f53f26638b4a87148ed1a99",
+        "from": "279-7035",
+        "expected": "290-5820",
+        "point": [
+          500,
+          439
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "revoke-confirm",
+        "actual": "279-7035",
+        "file": "actual-D39-05-revoke-confirm.png",
+        "sha256": "2980b4e71607b48b4c50b4512339929ecbbf8d5c8cec756994dee4abb2fb50b9",
+        "from": "290-5820",
+        "expected": "279-7035",
+        "point": [
+          500,
+          404
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "revoke-editor-back",
+        "actual": "279-3983",
+        "file": "actual-D39-06-revoke-editor-back.png",
+        "sha256": "048e53ecb4749413e30372de83f90bec0e4c2e33db9dda6cc736a8f7d6d877a2",
+        "from": "279-7035",
+        "expected": "279-3983",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "services-back",
+        "actual": "279-3932",
+        "file": "actual-D39-07-services-back.png",
+        "sha256": "1603463e6e880cbac7791924e3b9295f8701fa6674dbacd5a9630a6f8208e80e",
+        "from": "279-3983",
+        "expected": "279-3932",
+        "point": [
+          342,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "agent-back",
+        "actual": "264-2984",
+        "file": "actual-D39-08-agent-back.png",
+        "sha256": "859ffcdc3c6aad92908eaa54a93e7c539fe5b0aae88ed2f66f94e037921d7932",
+        "from": "279-3932",
+        "expected": "264-2984",
+        "point": [
+          342,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "map-empty",
+        "actual": "290-5757",
+        "file": "actual-D39-09-map-empty.png",
+        "sha256": "0230477c29b1801aac04ddf1e7b68651df6c2dffd36c0159ae5435018cdd0862",
+        "from": "264-2984",
+        "expected": "290-5757",
+        "point": [
+          454,
+          882
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "configure",
+        "actual": "279-3983",
+        "file": "actual-D39-10-configure.png",
+        "sha256": "048e53ecb4749413e30372de83f90bec0e4c2e33db9dda6cc736a8f7d6d877a2",
+        "from": "290-5757",
+        "expected": "279-3983",
+        "point": [
+          500,
+          517
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "sdk-edit",
+        "actual": "279-7035",
+        "file": "actual-D39-11-sdk-edit.png",
+        "sha256": "74f8e63a403bf97653d3551058663ea73a27a494ff3aec89329e830c0b4811d1",
+        "from": "279-3983",
+        "expected": "279-7035",
+        "point": [
+          500,
+          636
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "sdk-sample",
+        "actual": "279-7035",
+        "file": "actual-D39-12-sdk-sample.png",
+        "sha256": "659480faea93f03485567b77a6dfbc04b092225a25a936096d885dba0de9ec41",
+        "from": "279-7035",
+        "expected": "279-7035",
+        "point": [
+          354,
+          290
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "sdk-save",
+        "actual": "279-3983",
+        "file": "actual-D39-13-sdk-save.png",
+        "sha256": "4e193fa8c05015e8fce93353c1989b2fc6199370d2ddba9a08925433164e40d9",
+        "from": "279-7035",
+        "expected": "279-3983",
+        "point": [
+          654,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "resume-map",
+        "actual": "264-2930",
+        "file": "actual-D39-14-resume-map.png",
+        "sha256": "4e9c666c6d4aaed5040420e57c9e22901bf4847204fe8dd990c9261b0ac4c912",
+        "from": "279-3983",
+        "expected": "264-2930",
+        "point": [
+          342,
+          117
+        ],
+        "result": "matched"
+      }
+    ],
+    "D52": [
+      {
+        "label": "start",
+        "actual": "264-2807",
+        "file": "actual-D52-00-start.png",
+        "sha256": "95d0dd363e5dc6e022b28ab0edf69d5cc903418b5d3872386b024337a881be68"
+      },
+      {
+        "label": "assessment",
+        "actual": "279-3829",
+        "file": "actual-D52-01-assessment.png",
+        "sha256": "911663e144eba35cd32208188504272b15afc257eb02a30aaac37f8da2a32464",
+        "from": "264-2807",
+        "expected": "279-3829",
+        "point": [
+          390,
+          257
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "day-settings",
+        "actual": "264-3175",
+        "file": "actual-D52-02-day-settings.png",
+        "sha256": "7d4c2947533eb8d3608969995dc2927b2cccdd7adb85e8bf7cf8daec539f4e92",
+        "from": "279-3829",
+        "expected": "264-3175",
+        "point": [
+          500,
+          412
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "new-start",
+        "actual": "279-8304",
+        "file": "actual-D52-03-new-start.png",
+        "sha256": "5af090ac0e9beb0da25cd4f1b8b1b86a5bb081b86b1409876270e9923a6e2de0",
+        "from": "264-3175",
+        "expected": "279-8304",
+        "point": [
+          500,
+          227
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "park",
+        "actual": "264-3175",
+        "file": "actual-D52-04-park.png",
+        "sha256": "c1bed92cfa600ebdfdf937fdaabba35322010885f6fa56ef5a5c9b67ed0f1894",
+        "from": "279-8304",
+        "expected": "264-3175",
+        "point": [
+          500,
+          377
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "new-end",
+        "actual": "279-8304",
+        "file": "actual-D52-05-new-end.png",
+        "sha256": "aa7fa972a8f19f75198ed0f56d780d67ceaf69fd700dc5239f95e15ab6ea6eb0",
+        "from": "264-3175",
+        "expected": "279-8304",
+        "point": [
+          500,
+          377
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "hotel",
+        "actual": "264-3175",
+        "file": "actual-D52-06-hotel.png",
+        "sha256": "36508366fc3b880607e406192afddf03772281f5f950b5dd813cf114872c6261",
+        "from": "279-8304",
+        "expected": "264-3175",
+        "point": [
+          500,
+          295
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "save-boundary",
+        "actual": "279-3829",
+        "file": "actual-D52-07-save-boundary.png",
+        "sha256": "e41d3d4d53bde4780d99a5644be1381a78aae081be1120bc7af18d5725bdb3bc",
+        "from": "264-3175",
+        "expected": "279-3829",
+        "point": [
+          500,
+          882
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "map",
+        "actual": "264-2930",
+        "file": "actual-D52-08-map.png",
+        "sha256": "6837d15ea2febc2e5bde22e18ebfa01b5355e485097c645e12fabab39da5b3af",
+        "from": "279-3829",
+        "expected": "264-2930",
+        "point": [
+          606,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "routes",
+        "actual": "279-5016",
+        "file": "actual-D52-09-routes.png",
+        "sha256": "d164684197fce68058b1edc31888474222fc874c0ccc5dd9aeb2ced61a0d33b8",
+        "from": "264-2930",
+        "expected": "279-5016",
+        "point": [
+          597,
+          113
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "queue-missing",
+        "actual": "290-5883",
+        "file": "actual-D52-10-queue-missing.png",
+        "sha256": "1dd126967f42a3d7d555e8f97088780093f93f72a39ee470bd99daa8441b58a3",
+        "from": "279-5016",
+        "expected": "290-5883",
+        "point": [
+          500,
+          838
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "fix",
+        "actual": "279-3737",
+        "file": "actual-D52-11-fix.png",
+        "sha256": "231b56b0ae83cd874ea5a00c337109ef05d4b74def8023b4a5be638beda9ebbe",
+        "from": "290-5883",
+        "expected": "279-3737",
+        "point": [
+          500,
+          404
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "stay-confirm",
+        "actual": "279-4910",
+        "file": "actual-D52-12-stay-confirm.png",
+        "sha256": "ac6b8daabd07d33fa1ddb02652899098afad027a8c8266b08683ac8079c2075a",
+        "from": "279-3737",
+        "expected": "279-4910",
+        "point": [
+          500,
+          882
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "travel-mode-1",
+        "actual": "279-4910",
+        "file": "actual-D52-13-travel-mode-1.png",
+        "sha256": "c95c036b121d87135065c6f853099949f51b32c71bd4192707ffe1bf2ddb546f",
+        "from": "279-4910",
+        "expected": "279-4910",
+        "point": [
+          500,
+          333
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "travel-mode-2",
+        "actual": "279-4910",
+        "file": "actual-D52-14-travel-mode-2.png",
+        "sha256": "829a3d8305bc3fb7063a70ff03db39d5c9026375343527b8cfd949f5712e5402",
+        "from": "279-4910",
+        "expected": "279-4910",
+        "point": [
+          500,
+          491
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "transport-confirm",
+        "actual": "279-3737",
+        "file": "actual-D52-15-transport-confirm.png",
+        "sha256": "231b56b0ae83cd874ea5a00c337109ef05d4b74def8023b4a5be638beda9ebbe",
+        "from": "279-4910",
+        "expected": "279-3737",
+        "point": [
+          500,
+          882
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "assessment-return",
+        "actual": "279-3829",
+        "file": "actual-D52-16-assessment-return.png",
+        "sha256": "e41d3d4d53bde4780d99a5644be1381a78aae081be1120bc7af18d5725bdb3bc",
+        "from": "279-3737",
+        "expected": "279-3829",
+        "point": [
+          342,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "map-again",
+        "actual": "264-2930",
+        "file": "actual-D52-17-map-again.png",
+        "sha256": "6837d15ea2febc2e5bde22e18ebfa01b5355e485097c645e12fabab39da5b3af",
+        "from": "279-3829",
+        "expected": "264-2930",
+        "point": [
+          606,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "routes-again",
+        "actual": "279-5016",
+        "file": "actual-D52-18-routes-again.png",
+        "sha256": "d164684197fce68058b1edc31888474222fc874c0ccc5dd9aeb2ced61a0d33b8",
+        "from": "264-2930",
+        "expected": "279-5016",
+        "point": [
+          597,
+          113
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "queue-ready",
+        "actual": "290-5883",
+        "file": "actual-D52-19-queue-ready.png",
+        "sha256": "1dd126967f42a3d7d555e8f97088780093f93f72a39ee470bd99daa8441b58a3",
+        "from": "279-5016",
+        "expected": "279-5122",
+        "point": [
+          500,
+          838
+        ],
+        "result": "mismatch"
+      }
+    ]
+  }
+}

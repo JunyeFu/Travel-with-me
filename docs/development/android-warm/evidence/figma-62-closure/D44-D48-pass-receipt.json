@@ -1,0 +1,107 @@
+{
+  "localTime": "2026-11-25 21:29–21:31 Asia/Shanghai",
+  "viewport": {
+    "height": 1920,
+    "width": 1200
+  },
+  "method": "Chromium/Playwright 重新加载真实 Figma Present，依次实点；用程序读取实际节点，对照 PNG 和 SHA-256",
+  "checks": [
+    {
+      "id": "D44/NAV-22",
+      "observation": "从探索设置分别点助手和我的名字，两次均只有对应一框暖红与相应光标，均可返回设置再回探索。",
+      "files": [
+        "D44-latest-verified-assistant.png",
+        "D44-latest-verified-user.png",
+        "D44-latest-verified-explore-return.png"
+      ],
+      "evidence": [
+        {
+          "file": "D44-latest-verified-assistant.png",
+          "sha256": "9b82bf4d359d989d8012bc69fab025d2775ba045263624c81cee1d225bd1effa"
+        },
+        {
+          "file": "D44-latest-verified-user.png",
+          "sha256": "39aa9d7c5ae11de6d0d6dddd6376297a83c09c05ab558590f5846d0a302d3790"
+        },
+        {
+          "file": "D44-latest-verified-explore-return.png",
+          "sha256": "8d6a71e942a69a81b7cceb49f44c376ef9f46bfddcebbad5f23aeda7fc60f8e9"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "D48/NAV-17",
+      "observation": "H01 Day1 直接进入 T05 显示待填写，A_DAY 四项空；切 Day2 部分完成，实际只有起点和出发；Day3 已完成，数据完整。未完成 T05 第三卡隐藏评估数字。",
+      "files": [
+        "D48-final-clean-T05-day1.png",
+        "D48-final-clean-open-day1.png",
+        "D48-final-clean-T05-day2.png",
+        "D48-final-clean-open-day2.png",
+        "D48-final-clean-T05-day3.png",
+        "D48-final-clean-open-day3.png"
+      ],
+      "evidence": [
+        {
+          "file": "D48-final-clean-T05-day1.png",
+          "sha256": "fc03ca86308ba22a34126fa2926a954725e28903ff433bb06561e94aec174d5d"
+        },
+        {
+          "file": "D48-final-clean-open-day1.png",
+          "sha256": "66f9799362f55ed1710da13b06af8ab9e09580f9fa44f8a6a6a66829c2ce1af8"
+        },
+        {
+          "file": "D48-final-clean-T05-day2.png",
+          "sha256": "75a1d6f30f091906470f674f221f5071432825f1b9e795c4165998e6e79d33e0"
+        },
+        {
+          "file": "D48-final-clean-open-day2.png",
+          "sha256": "612379ca7b0afef3d715c9d8d99cc553dba67f826e3710a51b7dc3333a443cc2"
+        },
+        {
+          "file": "D48-final-clean-T05-day3.png",
+          "sha256": "7f0769a294c6cc28b953c1cc13a85d1b0c13aeae385a7c77e2afdb1b3c4d87b0"
+        },
+        {
+          "file": "D48-final-clean-open-day3.png",
+          "sha256": "18fa70bf4e601da7c1271312fa57cab98472332fb5775df75396dc5b0dfe81d5"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "D48/NAV-17/跨年持久化",
+      "observation": "Day 1 通过冒泡地点选择和日历实点保存2026-12-31 08:30至2027-01-01 20:00。切 Day 3 表单像素一致，再回 Day1 与保存前最终稿像素一致。",
+      "files": [
+        "D48-final-clean-end-confirm.png",
+        "D48-final-clean-save-day1.png",
+        "D48-final-clean-T05-still-day1.png",
+        "D48-final-clean-day3-unchanged.png",
+        "D48-final-clean-day1-persisted.png"
+      ],
+      "evidence": [
+        {
+          "file": "D48-final-clean-end-confirm.png",
+          "sha256": "a1031ec3a904bef5ae33672703d0dac171de9b979ae9ce4a387090d726ce979f"
+        },
+        {
+          "file": "D48-final-clean-save-day1.png",
+          "sha256": "a3830e0adc0b584636ee21381aac44e5ea03df27a3f2896ed1735e13982271fb"
+        },
+        {
+          "file": "D48-final-clean-T05-still-day1.png",
+          "sha256": "13cde787171bb839439c388e44edbfb8150ed8f3018efa73f4bdf9c0481c60d1"
+        },
+        {
+          "file": "D48-final-clean-day3-unchanged.png",
+          "sha256": "18fa70bf4e601da7c1271312fa57cab98472332fb5775df75396dc5b0dfe81d5"
+        },
+        {
+          "file": "D48-final-clean-day1-persisted.png",
+          "sha256": "a1031ec3a904bef5ae33672703d0dac171de9b979ae9ce4a387090d726ce979f"
+        }
+      ],
+      "status": "passed"
+    }
+  ]
+}
