@@ -1,0 +1,463 @@
+{
+  "NAV-14": [
+    {
+      "label": "start",
+      "actual": "264-2807",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2807",
+      "shot": "NAV-14-00-start.png",
+      "hash": "97b5f48e800de0fbadbb7723e50d1aa81dcc1535d63e057aa826443bd7352417"
+    },
+    {
+      "from": "264-2807",
+      "expected": "264-2807",
+      "point": [
+        650,
+        526
+      ],
+      "label": "open-activity-menu",
+      "actual": "264-2807",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2807",
+      "shot": "NAV-14-01-open-activity-menu.png",
+      "hash": "452bba9231324a98ceed3e45923eea6480f14675b4bf0504b6ea388605728cd0"
+    },
+    {
+      "from": "264-2807",
+      "expected": "264-2807",
+      "point": [
+        500,
+        774
+      ],
+      "label": "add-after",
+      "actual": "264-2807",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2807",
+      "shot": "NAV-14-02-add-after.png",
+      "hash": "077584b52bffa70be9866ce092275e69afa90d98b543628fa4dc6bb5eafb6581"
+    },
+    {
+      "from": "264-2807",
+      "expected": "279-4365",
+      "point": [
+        500,
+        711
+      ],
+      "label": "search",
+      "actual": "279-4365",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-4365",
+      "shot": "NAV-14-03-search.png",
+      "hash": "e817bc7e0fc73e9f921817ab0882e563222a32e91db4538c41f8930c6e47865f"
+    },
+    {
+      "from": "279-4365",
+      "expected": "264-2807",
+      "point": [
+        337,
+        117
+      ],
+      "label": "cancel-search",
+      "actual": "264-2807",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2807",
+      "shot": "NAV-14-04-cancel-search.png",
+      "hash": "97b5f48e800de0fbadbb7723e50d1aa81dcc1535d63e057aa826443bd7352417"
+    },
+    {
+      "from": "264-2807",
+      "expected": "264-2807",
+      "point": [
+        500,
+        893
+      ],
+      "label": "close-add",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-14-05-close-add.png",
+      "hash": "27d248f5bb9dda82118fddad68d8d81f0714e2a6da619440965dc4e5f2ad9492"
+    }
+  ],
+  "NAV-15-itinerary": [
+    {
+      "label": "start",
+      "actual": "264-2807",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2807",
+      "shot": "NAV-15-itinerary-00-start.png",
+      "hash": "97b5f48e800de0fbadbb7723e50d1aa81dcc1535d63e057aa826443bd7352417"
+    },
+    {
+      "from": "264-2807",
+      "expected": "279-3617",
+      "point": [
+        542,
+        526
+      ],
+      "label": "river-activity",
+      "actual": "279-3617",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3617",
+      "shot": "NAV-15-itinerary-01-river-activity.png",
+      "hash": "004c06397e0a0de0dd053dacf247686e74a996d7c57f44ebfa75f368c89293f9"
+    },
+    {
+      "from": "279-3617",
+      "expected": "279-3669",
+      "point": [
+        652,
+        113
+      ],
+      "label": "edit",
+      "actual": "279-3669",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3669",
+      "shot": "NAV-15-itinerary-02-edit.png",
+      "hash": "253c1a5d16ef7251195f5e621307d200b5f783f65755fbbdb541a19c73cc265f"
+    },
+    {
+      "from": "279-3669",
+      "expected": "279-4154",
+      "point": [
+        342,
+        198
+      ],
+      "label": "icon-picker",
+      "actual": "279-4154",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-4154",
+      "shot": "NAV-15-itinerary-03-icon-picker.png",
+      "hash": "a95a47c6bfc91d005a9b38f5b375b5123e7b4b0ee9586b267cf7e43c9ac7c619"
+    },
+    {
+      "from": "279-4154",
+      "expected": "279-3669",
+      "point": [
+        337,
+        117
+      ],
+      "label": "icon-cancel",
+      "actual": "279-3669",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3669",
+      "shot": "NAV-15-itinerary-04-icon-cancel.png",
+      "hash": "253c1a5d16ef7251195f5e621307d200b5f783f65755fbbdb541a19c73cc265f"
+    },
+    {
+      "from": "279-3669",
+      "expected": "279-4154",
+      "point": [
+        342,
+        198
+      ],
+      "label": "icon-picker-reopen",
+      "actual": "279-4154",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-4154",
+      "shot": "NAV-15-itinerary-05-icon-picker-reopen.png",
+      "hash": "a95a47c6bfc91d005a9b38f5b375b5123e7b4b0ee9586b267cf7e43c9ac7c619"
+    },
+    {
+      "from": "279-4154",
+      "expected": "279-3669",
+      "point": [
+        405,
+        205
+      ],
+      "label": "icon-pick",
+      "actual": "279-3669",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3669",
+      "shot": "NAV-15-itinerary-06-icon-pick.png",
+      "hash": "4f42cd3952889fdc5636c8fb2f3cd3145e8b893a5c0cb28156683cb0ba317f31"
+    },
+    {
+      "from": "279-3669",
+      "expected": "279-3617",
+      "point": [
+        500,
+        882
+      ],
+      "label": "save",
+      "actual": "279-3617",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3617",
+      "shot": "NAV-15-itinerary-07-save.png",
+      "hash": "004c06397e0a0de0dd053dacf247686e74a996d7c57f44ebfa75f368c89293f9"
+    },
+    {
+      "from": "279-3617",
+      "expected": "264-2807",
+      "point": [
+        342,
+        117
+      ],
+      "label": "detail-back",
+      "actual": "264-2807",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2807",
+      "shot": "NAV-15-itinerary-08-detail-back.png",
+      "hash": "97b5f48e800de0fbadbb7723e50d1aa81dcc1535d63e057aa826443bd7352417"
+    }
+  ],
+  "NAV-15-map": [
+    {
+      "label": "start",
+      "actual": "264-2930",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2930",
+      "shot": "NAV-15-map-00-start.png",
+      "hash": "a5bbdfc466049ea5357766812f54a4019f2bde014fd76e0738811d9d2d02bcce"
+    },
+    {
+      "from": "264-2930",
+      "expected": "279-3617",
+      "point": [
+        588,
+        733
+      ],
+      "label": "detail",
+      "actual": "279-3617",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3617",
+      "shot": "NAV-15-map-01-detail.png",
+      "hash": "e3991b626cadad22b3334b63dcfb6cb58793a9e2f5aedac92f2f21b64f60f3b9"
+    },
+    {
+      "from": "279-3617",
+      "expected": "279-3561",
+      "point": [
+        500,
+        650
+      ],
+      "label": "row-edit",
+      "actual": "279-3561",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3561",
+      "shot": "NAV-15-map-02-row-edit.png",
+      "hash": "f634dd6f145ae0fa0fea7c36c2f1de2ec2a41a1ae15e865ae7d27ec98c20bc35"
+    },
+    {
+      "from": "279-3561",
+      "expected": "279-4175",
+      "point": [
+        404,
+        658
+      ],
+      "label": "row-name",
+      "actual": "279-4175",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-4175",
+      "shot": "NAV-15-map-03-row-name.png",
+      "hash": "fd16d3d33bcea161f88099e2bbbc72acee63702fa95b13c9a1772f453f931e5a"
+    },
+    {
+      "from": "279-4175",
+      "expected": "279-3561",
+      "point": [
+        337,
+        117
+      ],
+      "label": "row-cancel",
+      "actual": "279-3561",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3561",
+      "shot": "NAV-15-map-04-row-cancel.png",
+      "hash": "f634dd6f145ae0fa0fea7c36c2f1de2ec2a41a1ae15e865ae7d27ec98c20bc35"
+    },
+    {
+      "from": "279-3561",
+      "expected": "279-4175",
+      "point": [
+        404,
+        658
+      ],
+      "label": "row-reopen",
+      "actual": "279-4175",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-4175",
+      "shot": "NAV-15-map-05-row-reopen.png",
+      "hash": "fd16d3d33bcea161f88099e2bbbc72acee63702fa95b13c9a1772f453f931e5a"
+    },
+    {
+      "from": "279-4175",
+      "expected": "279-3617",
+      "point": [
+        654,
+        117
+      ],
+      "label": "row-confirm",
+      "actual": "279-3617",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-3617",
+      "shot": "NAV-15-map-06-row-confirm.png",
+      "hash": "e3991b626cadad22b3334b63dcfb6cb58793a9e2f5aedac92f2f21b64f60f3b9"
+    },
+    {
+      "from": "279-3617",
+      "expected": "264-2930",
+      "point": [
+        342,
+        117
+      ],
+      "label": "detail-back",
+      "actual": "264-2930",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2930",
+      "shot": "NAV-15-map-07-detail-back.png",
+      "hash": "a5bbdfc466049ea5357766812f54a4019f2bde014fd76e0738811d9d2d02bcce"
+    }
+  ],
+  "NAV-23-attachments": [
+    {
+      "label": "start",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-00-start.png",
+      "hash": "595704987da2abb5b60660e3f4950e6a4873ffc2e97aadf8b1148fc06d52266f"
+    },
+    {
+      "from": "264-2984",
+      "expected": "264-2984",
+      "point": [
+        346,
+        799
+      ],
+      "label": "attach",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-01-attach.png",
+      "hash": "6b466ffa223ad0a93994329e7a50675d6e0adfbcab2ef3b8733eacb96eea122d"
+    },
+    {
+      "from": "264-2984",
+      "expected": "264-2984",
+      "point": [
+        500,
+        306
+      ],
+      "label": "outside",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-02-outside.png",
+      "hash": "595704987da2abb5b60660e3f4950e6a4873ffc2e97aadf8b1148fc06d52266f"
+    },
+    {
+      "from": "264-2984",
+      "expected": "264-2984",
+      "point": [
+        346,
+        799
+      ],
+      "label": "attach-again",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-03-attach-again.png",
+      "hash": "6b466ffa223ad0a93994329e7a50675d6e0adfbcab2ef3b8733eacb96eea122d"
+    },
+    {
+      "from": "264-2984",
+      "expected": "264-2984",
+      "point": [
+        500,
+        881
+      ],
+      "label": "close",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-04-close.png",
+      "hash": "595704987da2abb5b60660e3f4950e6a4873ffc2e97aadf8b1148fc06d52266f"
+    },
+    {
+      "from": "264-2984",
+      "expected": "264-2984",
+      "point": [
+        346,
+        799
+      ],
+      "label": "attach-again2",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-05-attach-again2.png",
+      "hash": "6b466ffa223ad0a93994329e7a50675d6e0adfbcab2ef3b8733eacb96eea122d"
+    },
+    {
+      "from": "264-2984",
+      "expected": "279-5785",
+      "point": [
+        593,
+        719
+      ],
+      "label": "text",
+      "actual": "279-5785",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-5785",
+      "shot": "NAV-23-attachments-06-text.png",
+      "hash": "17509fafbac61aeeab661f4f48490f476568a6e9c7faa8b7e447c67db9d36e45"
+    },
+    {
+      "from": "279-5785",
+      "expected": "264-2984",
+      "point": [
+        337,
+        117
+      ],
+      "label": "text-back",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-07-text-back.png",
+      "hash": "595704987da2abb5b60660e3f4950e6a4873ffc2e97aadf8b1148fc06d52266f"
+    },
+    {
+      "from": "264-2984",
+      "expected": "264-2984",
+      "point": [
+        500,
+        881
+      ],
+      "label": "close-if-present",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-attachments-08-close-if-present.png",
+      "hash": "958ce2719a1a3adf8907566b9e61203080c9f1d8c721d9358321fb50a3f76701"
+    }
+  ],
+  "NAV-23-draft": [
+    {
+      "label": "start",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-draft-00-start.png",
+      "hash": "595704987da2abb5b60660e3f4950e6a4873ffc2e97aadf8b1148fc06d52266f"
+    },
+    {
+      "from": "264-2984",
+      "expected": "279-5667",
+      "point": [
+        588,
+        526
+      ],
+      "label": "draft",
+      "actual": "279-5667",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-5667",
+      "shot": "NAV-23-draft-01-draft.png",
+      "hash": "67abaaac1f853879b3eb8e5857735e6a375c367d514f8b40180ae3d75855e2ed"
+    },
+    {
+      "from": "279-5667",
+      "expected": "264-2984",
+      "point": [
+        337,
+        117
+      ],
+      "label": "draft-back",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-draft-02-draft-back.png",
+      "hash": "595704987da2abb5b60660e3f4950e6a4873ffc2e97aadf8b1148fc06d52266f"
+    },
+    {
+      "from": "264-2984",
+      "expected": "279-5667",
+      "point": [
+        588,
+        526
+      ],
+      "label": "draft-reopen",
+      "actual": "279-5667",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=279-5667",
+      "shot": "NAV-23-draft-03-draft-reopen.png",
+      "hash": "67abaaac1f853879b3eb8e5857735e6a375c367d514f8b40180ae3d75855e2ed"
+    },
+    {
+      "from": "279-5667",
+      "expected": "264-2984",
+      "point": [
+        337,
+        117
+      ],
+      "label": "draft-close-repeat",
+      "actual": "264-2984",
+      "url": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/%E9%9A%8F%E8%A1%8C%E6%89%8B%E8%B4%A6-%C2%B7-Android%E9%A1%B5%E9%9D%A2%E6%96%B9%E6%A1%88%E4%B8%8E%E4%BA%A4%E4%BA%92%E5%8E%9F%E5%9E%8B?scaling=contain&node-id=264-2984",
+      "shot": "NAV-23-draft-04-draft-close-repeat.png",
+      "hash": "595704987da2abb5b60660e3f4950e6a4873ffc2e97aadf8b1148fc06d52266f"
+    }
+  ]
+}

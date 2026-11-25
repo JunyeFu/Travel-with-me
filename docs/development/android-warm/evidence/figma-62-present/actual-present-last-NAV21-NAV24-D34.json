@@ -1,0 +1,447 @@
+{
+  "loggedAt": "2026-11-25T12:38:46.339Z",
+  "method": "Actual Figma Present clicks in independent Chromium contexts",
+  "flags": {
+    "NAV-24": {
+      "allNodesMatch": true,
+      "finalVisualMatchesInitial": true
+    },
+    "NAV-21": {
+      "allNodesMatch": true,
+      "finalVisualMatchesInitial": false
+    },
+    "D34": {
+      "allNodesMatch": true,
+      "finalVisualMatchesInitial": false
+    }
+  },
+  "runs": {
+    "NAV-24": [
+      {
+        "label": "start",
+        "actual": "264-3051",
+        "file": "last-NAV-24-00-start.png",
+        "sha256": "53e0e92e6506db7797e1684e9ffec39c78e87e453e9c021d47212518afe93ebe"
+      },
+      {
+        "label": "settings",
+        "actual": "279-8436",
+        "file": "last-NAV-24-01-settings.png",
+        "sha256": "45a71605eaab0d4408358324e5a08f23b5cce0111c4525d6fd32b8b475d7f479",
+        "from": "264-3051",
+        "expected": "279-8436",
+        "point": [
+          658,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "original-import",
+        "actual": "279-8485",
+        "file": "last-NAV-24-02-original-import.png",
+        "sha256": "2eada455a4a0ee83ad152873982e52aa1427922c2421cb9b50fb71d324310942",
+        "from": "279-8436",
+        "expected": "279-8485",
+        "point": [
+          500,
+          702
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "pick-file",
+        "actual": "335-6087",
+        "file": "last-NAV-24-03-pick-file.png",
+        "sha256": "0d41644dfa352dfc1e9f89285a76c65a9a32134e7790ee9822074701ea5025b2",
+        "from": "279-8485",
+        "expected": "335-6087",
+        "point": [
+          500,
+          408
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "valid-sample",
+        "actual": "279-8581",
+        "file": "last-NAV-24-04-valid-sample.png",
+        "sha256": "3d3db41231f2fda96498ae6ce74c912a28487e572bafdd1862a6e7a4f8d765ef",
+        "from": "335-6087",
+        "expected": "279-8581",
+        "point": [
+          500,
+          227
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "draft-back",
+        "actual": "279-8485",
+        "file": "last-NAV-24-05-draft-back.png",
+        "sha256": "2eada455a4a0ee83ad152873982e52aa1427922c2421cb9b50fb71d324310942",
+        "from": "279-8581",
+        "expected": "279-8485",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "import-back",
+        "actual": "279-8436",
+        "file": "last-NAV-24-06-import-back.png",
+        "sha256": "45a71605eaab0d4408358324e5a08f23b5cce0111c4525d6fd32b8b475d7f479",
+        "from": "279-8485",
+        "expected": "279-8436",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "settings-back",
+        "actual": "264-3051",
+        "file": "last-NAV-24-07-settings-back.png",
+        "sha256": "53e0e92e6506db7797e1684e9ffec39c78e87e453e9c021d47212518afe93ebe",
+        "from": "279-8436",
+        "expected": "264-3051",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      }
+    ],
+    "NAV-21": [
+      {
+        "label": "start",
+        "actual": "264-3051",
+        "file": "last-NAV-21-00-start.png",
+        "sha256": "53e0e92e6506db7797e1684e9ffec39c78e87e453e9c021d47212518afe93ebe"
+      },
+      {
+        "label": "new",
+        "actual": "279-5504",
+        "file": "last-NAV-21-01-new.png",
+        "sha256": "892382ff83ccbd159fd675e75663d1ad8f65ddbc28bc64434023610d3c3057d8",
+        "from": "264-3051",
+        "expected": "279-5504",
+        "point": [
+          407,
+          783
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "name",
+        "actual": "279-4276",
+        "file": "last-NAV-21-02-name.png",
+        "sha256": "4513d9a7cf354e1d17b80495db9a5f9f0c1e21c14b67ab3b276b2f8308124d62",
+        "from": "279-5504",
+        "expected": "279-4276",
+        "point": [
+          500,
+          198
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "name-sample",
+        "actual": "279-4276",
+        "file": "last-NAV-21-03-name-sample.png",
+        "sha256": "edd1ca9c70a612a477433527ff1b1c483390f05ac1a61376b2f356a8e84c4198",
+        "from": "279-4276",
+        "expected": "279-4276",
+        "point": [
+          500,
+          199
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "save-name",
+        "actual": "279-5504",
+        "file": "last-NAV-21-04-save-name.png",
+        "sha256": "c9e701583dbc8f02edbe3504f90bb0249900456559b8967c8a323b8b87a766e7",
+        "from": "279-4276",
+        "expected": "279-5504",
+        "point": [
+          654,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "create-third",
+        "actual": "264-2807",
+        "file": "last-NAV-21-05-create-third.png",
+        "sha256": "0994373611d0a003712d6c46dc8d5d6241e435ade4bd92bc24a4f50fd9542807",
+        "from": "279-5504",
+        "expected": "264-2807",
+        "point": [
+          500,
+          882
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "back-library",
+        "actual": "264-3051",
+        "file": "last-NAV-21-06-back-library.png",
+        "sha256": "53e0e92e6506db7797e1684e9ffec39c78e87e453e9c021d47212518afe93ebe",
+        "from": "264-2807",
+        "expected": "264-3051",
+        "point": [
+          639,
+          882
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "try-new-full",
+        "actual": "290-5802",
+        "file": "last-NAV-21-07-try-new-full.png",
+        "sha256": "3a94dd8c9288ea7b223ba7b5aee38116cfd5246829ad669d3c26bdc6ecf5d2df",
+        "from": "264-3051",
+        "expected": "290-5802",
+        "point": [
+          407,
+          783
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "manage",
+        "actual": "279-8520",
+        "file": "last-NAV-21-08-manage.png",
+        "sha256": "8ca494545aa9399fd596c6a0d6647afe91032f0c322ff64bc054d2cd55030089",
+        "from": "290-5802",
+        "expected": "279-8520",
+        "point": [
+          500,
+          404
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "delete-confirm",
+        "actual": "279-8558",
+        "file": "last-NAV-21-09-delete-confirm.png",
+        "sha256": "2203a892a82ed1405e76a7864bfba1e558842b7e9645dd7e88a63872c35741ae",
+        "from": "279-8520",
+        "expected": "279-8558",
+        "point": [
+          631,
+          291
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "delete",
+        "actual": "279-8520",
+        "file": "last-NAV-21-10-delete.png",
+        "sha256": "7950834ceb86b924202d5f0fca6e7d039f28f7b157d9ee861d9608dfe34fbe24",
+        "from": "279-8558",
+        "expected": "279-8520",
+        "point": [
+          587,
+          554
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "manage-back",
+        "actual": "290-5802",
+        "file": "last-NAV-21-11-manage-back.png",
+        "sha256": "3a94dd8c9288ea7b223ba7b5aee38116cfd5246829ad669d3c26bdc6ecf5d2df",
+        "from": "279-8520",
+        "expected": "290-5802",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "dismiss-full",
+        "actual": "264-3051",
+        "file": "last-NAV-21-12-dismiss-full.png",
+        "sha256": "53e0e92e6506db7797e1684e9ffec39c78e87e453e9c021d47212518afe93ebe",
+        "from": "290-5802",
+        "expected": "264-3051",
+        "point": [
+          500,
+          465
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "new-enabled",
+        "actual": "279-5504",
+        "file": "last-NAV-21-13-new-enabled.png",
+        "sha256": "c9e701583dbc8f02edbe3504f90bb0249900456559b8967c8a323b8b87a766e7",
+        "from": "264-3051",
+        "expected": "279-5504",
+        "point": [
+          407,
+          783
+        ],
+        "result": "matched"
+      }
+    ],
+    "D34": [
+      {
+        "label": "start",
+        "actual": "264-2807",
+        "file": "last-D34-00-start.png",
+        "sha256": "97b5f48e800de0fbadbb7723e50d1aa81dcc1535d63e057aa826443bd7352417"
+      },
+      {
+        "label": "settings",
+        "actual": "264-3137",
+        "file": "last-D34-01-settings.png",
+        "sha256": "de5f6cdf15c7bbcff3f14ba1a19e32ba7f9f50fb015fa4fd2753fccb59875f81",
+        "from": "264-2807",
+        "expected": "264-3137",
+        "point": [
+          658,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "open-display",
+        "actual": "279-8400",
+        "file": "last-D34-02-open-display.png",
+        "sha256": "4c46732026de3952d56ff207315f89461227eee79d9be8e4bdf5d40b65d231a8",
+        "from": "264-3137",
+        "expected": "279-8400",
+        "point": [
+          500,
+          592
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "font-130",
+        "actual": "279-8400",
+        "file": "last-D34-03-font-130.png",
+        "sha256": "67ee3749a8af94370752a2c926729eb1e9402baaa977b71bbd4c62b4ff5fda97",
+        "from": "279-8400",
+        "expected": "279-8400",
+        "point": [
+          614,
+          311
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "width-88",
+        "actual": "279-8400",
+        "file": "last-D34-04-width-88.png",
+        "sha256": "d1660e18be7a53cf29f94c0a98325872b0d163046a2dfb3d45c2c46003873308",
+        "from": "279-8400",
+        "expected": "279-8400",
+        "point": [
+          386,
+          421
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "height-88",
+        "actual": "279-8400",
+        "file": "last-D34-05-height-88.png",
+        "sha256": "dd0c88f599e8db2731b0e8a478d9b696e141dc765491853b08bbfe98e631b026",
+        "from": "279-8400",
+        "expected": "279-8400",
+        "point": [
+          614,
+          531
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "horizontal-gap-16",
+        "actual": "279-8400",
+        "file": "last-D34-06-horizontal-gap-16.png",
+        "sha256": "8117946d7f952570f136870e08e6f4fd4ebafee5c3c7cf8db86b042900eee5c3",
+        "from": "279-8400",
+        "expected": "279-8400",
+        "point": [
+          614,
+          641
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "vertical-gap-16",
+        "actual": "279-8400",
+        "file": "last-D34-07-vertical-gap-16.png",
+        "sha256": "0194ecc654d7049b7cd055c75c2a860ede2af00781baec3586fa5385e02db5d0",
+        "from": "279-8400",
+        "expected": "279-8400",
+        "point": [
+          614,
+          751
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "apply",
+        "actual": "264-3137",
+        "file": "last-D34-08-apply.png",
+        "sha256": "c1357795cdbd8b714ca09d219c946af55c139352df41f5d26ae541860c11d02d",
+        "from": "279-8400",
+        "expected": "264-3137",
+        "point": [
+          500,
+          873
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "check-persistence",
+        "actual": "279-8400",
+        "file": "last-D34-09-check-persistence.png",
+        "sha256": "1bacf39db747ab0546a455fa9d63870104cd74dd8ca477eda57bce417011a37b",
+        "from": "264-3137",
+        "expected": "279-8400",
+        "point": [
+          500,
+          592
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "reset",
+        "actual": "279-8400",
+        "file": "last-D34-10-reset.png",
+        "sha256": "7c90dee0d3ae00383c2948bd2a15e12bf8d801c429abc16f516e5dd4fa77f2c8",
+        "from": "279-8400",
+        "expected": "279-8400",
+        "point": [
+          645,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "dismiss",
+        "actual": "264-3137",
+        "file": "last-D34-11-dismiss.png",
+        "sha256": "c1357795cdbd8b714ca09d219c946af55c139352df41f5d26ae541860c11d02d",
+        "from": "279-8400",
+        "expected": "264-3137",
+        "point": [
+          342,
+          117
+        ],
+        "result": "matched"
+      }
+    ]
+  }
+}

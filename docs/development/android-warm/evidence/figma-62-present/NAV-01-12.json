@@ -1,0 +1,555 @@
+{
+  "date": "2026-11-25",
+  "method": "Windows Chromium / Playwright 对真实 Figma /proto canvas 的鼠标操作，交叉核对路由查询参数和实图",
+  "prototype": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/?node-id=264-2807&page-id=264%3A2806",
+  "viewport": {
+    "height": 1920,
+    "width": 1200
+  },
+  "cases": [
+    {
+      "id": "NAV-01",
+      "source": "H01",
+      "target": "M02",
+      "observedNodes": [
+        "264-2807",
+        "264-2930",
+        "264-2807"
+      ],
+      "browserClicks": [
+        [
+          521,
+          1740
+        ],
+        [
+          364,
+          1740
+        ]
+      ],
+      "seedState": "Day 2 从页面日期条真实点选",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "af37ea3253da1ea168e5aaec5341392d33e5161ecaa98b0447c7895059835f53",
+        "file": "NAV-01-source.png"
+      },
+      "destination": {
+        "sha256": "e31825a61d0190005dae33c22fd3d5171c0825288abacb2f10935bd48e6f3e73",
+        "file": "NAV-01-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "af37ea3253da1ea168e5aaec5341392d33e5161ecaa98b0447c7895059835f53",
+        "file": "NAV-01-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-02",
+      "source": "H01",
+      "target": "C07",
+      "observedNodes": [
+        "264-2807",
+        "264-2984",
+        "264-2807"
+      ],
+      "browserClicks": [
+        [
+          678,
+          1740
+        ],
+        [
+          364,
+          1740
+        ]
+      ],
+      "seedState": "Day 2 从页面日期条真实点选",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "af37ea3253da1ea168e5aaec5341392d33e5161ecaa98b0447c7895059835f53",
+        "file": "NAV-02-source.png"
+      },
+      "destination": {
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-02-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "af37ea3253da1ea168e5aaec5341392d33e5161ecaa98b0447c7895059835f53",
+        "file": "NAV-02-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-03",
+      "source": "H01",
+      "target": "L06",
+      "observedNodes": [
+        "264-2807",
+        "264-3051",
+        "264-2807"
+      ],
+      "browserClicks": [
+        [
+          835,
+          1740
+        ],
+        [
+          364,
+          1740
+        ]
+      ],
+      "seedState": "Day 2 从页面日期条真实点选",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "af37ea3253da1ea168e5aaec5341392d33e5161ecaa98b0447c7895059835f53",
+        "file": "NAV-03-source.png"
+      },
+      "destination": {
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-03-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "af37ea3253da1ea168e5aaec5341392d33e5161ecaa98b0447c7895059835f53",
+        "file": "NAV-03-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-04",
+      "source": "M02",
+      "target": "H01",
+      "observedNodes": [
+        "264-2930",
+        "264-2807",
+        "264-2930"
+      ],
+      "browserClicks": [
+        [
+          364,
+          1740
+        ],
+        [
+          521,
+          1740
+        ]
+      ],
+      "seedState": "Day 4 从地图日期条真实点选",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-04-source.png"
+      },
+      "destination": {
+        "sha256": "6d7b20758d606669b599466e7ebdaf171c860cf43e110fdab56b26047f17ffcf",
+        "file": "NAV-04-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-04-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-05",
+      "source": "M02",
+      "target": "C07",
+      "observedNodes": [
+        "264-2930",
+        "264-2984",
+        "264-2930"
+      ],
+      "browserClicks": [
+        [
+          678,
+          1740
+        ],
+        [
+          521,
+          1740
+        ]
+      ],
+      "seedState": "Day 4 从地图日期条真实点选",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-05-source.png"
+      },
+      "destination": {
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-05-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-05-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-06",
+      "source": "M02",
+      "target": "L06",
+      "observedNodes": [
+        "264-2930",
+        "264-3051",
+        "264-2930"
+      ],
+      "browserClicks": [
+        [
+          835,
+          1740
+        ],
+        [
+          521,
+          1740
+        ]
+      ],
+      "seedState": "Day 4 从地图日期条真实点选",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-06-source.png"
+      },
+      "destination": {
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-06-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-06-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-07",
+      "source": "C07",
+      "target": "H01",
+      "observedNodes": [
+        "264-2984",
+        "264-2807",
+        "264-2984"
+      ],
+      "browserClicks": [
+        [
+          364,
+          1740
+        ],
+        [
+          678,
+          1740
+        ]
+      ],
+      "seedState": "标准画板，后续另做真实非默认状态探针",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-07-source.png"
+      },
+      "destination": {
+        "sha256": "6d7b20758d606669b599466e7ebdaf171c860cf43e110fdab56b26047f17ffcf",
+        "file": "NAV-07-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-07-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-08",
+      "source": "C07",
+      "target": "M02",
+      "observedNodes": [
+        "264-2984",
+        "264-2930",
+        "264-2984"
+      ],
+      "browserClicks": [
+        [
+          521,
+          1740
+        ],
+        [
+          678,
+          1740
+        ]
+      ],
+      "seedState": "标准画板，后续另做真实非默认状态探针",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-08-source.png"
+      },
+      "destination": {
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-08-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-08-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-09",
+      "source": "C07",
+      "target": "L06",
+      "observedNodes": [
+        "264-2984",
+        "264-3051",
+        "264-2984"
+      ],
+      "browserClicks": [
+        [
+          835,
+          1740
+        ],
+        [
+          678,
+          1740
+        ]
+      ],
+      "seedState": "标准画板，后续另做真实非默认状态探针",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-09-source.png"
+      },
+      "destination": {
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-09-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-09-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-10",
+      "source": "L06",
+      "target": "H01",
+      "observedNodes": [
+        "264-3051",
+        "264-2807",
+        "264-3051"
+      ],
+      "browserClicks": [
+        [
+          364,
+          1740
+        ],
+        [
+          835,
+          1740
+        ]
+      ],
+      "seedState": "标准画板，后续另做真实非默认状态探针",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-10-source.png"
+      },
+      "destination": {
+        "sha256": "6d7b20758d606669b599466e7ebdaf171c860cf43e110fdab56b26047f17ffcf",
+        "file": "NAV-10-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-10-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-11",
+      "source": "L06",
+      "target": "M02",
+      "observedNodes": [
+        "264-3051",
+        "264-2930",
+        "264-3051"
+      ],
+      "browserClicks": [
+        [
+          521,
+          1740
+        ],
+        [
+          835,
+          1740
+        ]
+      ],
+      "seedState": "标准画板，后续另做真实非默认状态探针",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-11-source.png"
+      },
+      "destination": {
+        "sha256": "a99ab2144cac23e332a455c3d47f806fd89554c5840eaae05d5e9934ae61f01e",
+        "file": "NAV-11-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-11-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    },
+    {
+      "id": "NAV-12",
+      "source": "L06",
+      "target": "C07",
+      "observedNodes": [
+        "264-3051",
+        "264-2984",
+        "264-3051"
+      ],
+      "browserClicks": [
+        [
+          678,
+          1740
+        ],
+        [
+          835,
+          1740
+        ]
+      ],
+      "seedState": "标准画板，后续另做真实非默认状态探针",
+      "outcome": "路径和返回画面通过",
+      "before": {
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-12-source.png"
+      },
+      "destination": {
+        "sha256": "c145e4fa8b3b34b832f47e7ccbd8d21bdd23970555b11c86ba9fd16080621a80",
+        "file": "NAV-12-destination.png"
+      },
+      "returned": {
+        "matchesSource": true,
+        "sha256": "d441c59639fc631918959686b76fce3df9d8775c324f5bd55e01fcda43f2bd64",
+        "file": "NAV-12-return.png"
+      },
+      "fullScenario": "未通过，见下方上下文探针和滚动证据"
+    }
+  ],
+  "contextProbes": [
+    {
+      "id": "F-01",
+      "evidence": [
+        "state-2.png",
+        "state-3.png",
+        "state-4.png",
+        "state-5.png"
+      ],
+      "outcome": "failed",
+      "observed": "H01 回来选中的日期从 Day 2 被改成 Day 4。",
+      "affects": [
+        "NAV-01",
+        "NAV-04",
+        "NAV-05",
+        "NAV-06",
+        "NAV-11",
+        "D46"
+      ],
+      "path": "H01 Day 2 → 底栏地图 → M02 Day 4 → 底栏行程"
+    },
+    {
+      "id": "F-02",
+      "evidence": [
+        "contexts-2.png",
+        "contexts-3.png",
+        "contexts-4.png",
+        "contexts-5.png"
+      ],
+      "outcome": "failed",
+      "observed": "返回落在 C07 默认会话，R08 的评估和导出结果会话丢失。",
+      "affects": [
+        "NAV-07",
+        "NAV-08",
+        "NAV-09"
+      ],
+      "path": "C07 → 会话历史的第二条 → R08 → 底栏地图 → 底栏探索"
+    },
+    {
+      "id": "F-03",
+      "evidence": [
+        "contexts-6.png",
+        "contexts-7.png",
+        "contexts-8.png",
+        "contexts-9.png"
+      ],
+      "outcome": "failed",
+      "observed": "行程封面、地图标题和底图切换到杭州，行程库当前标记仍在北京，地图主地点仍为亮马河漫步。",
+      "affects": [
+        "NAV-10",
+        "NAV-11",
+        "NAV-12",
+        "D46"
+      ],
+      "path": "L06 → 杭州行程 → L06 → M02"
+    },
+    {
+      "id": "F-04",
+      "evidence": [
+        "contexts-9.png",
+        "contexts-10.png",
+        "contexts-11.png"
+      ],
+      "outcome": "failed",
+      "observed": "地图点击图钉无可见地点切换。背包打开北京 Day 1 的两条日程。",
+      "affects": [
+        "NAV-11",
+        "D02",
+        "D46"
+      ],
+      "path": "杭州 Day 1 地图 → 点击图钉 → 地图背包"
+    }
+  ],
+  "scrollProbes": [
+    {
+      "browserWheelPixels": 570,
+      "observedScreenChanged": false,
+      "evidence": [
+        "scroll-H01-before.png",
+        "scroll-H01-after.png"
+      ],
+      "root": "H01"
+    },
+    {
+      "browserWheelPixels": 570,
+      "observedScreenChanged": false,
+      "evidence": [
+        "scroll-M02-before.png",
+        "scroll-M02-after.png"
+      ],
+      "root": "M02"
+    },
+    {
+      "browserWheelPixels": 570,
+      "observedScreenChanged": false,
+      "evidence": [
+        "scroll-C07-before.png",
+        "scroll-C07-after.png"
+      ],
+      "root": "C07"
+    },
+    {
+      "browserWheelPixels": 570,
+      "observedScreenChanged": false,
+      "evidence": [
+        "scroll-L06-before.png",
+        "scroll-L06-after.png"
+      ],
+      "root": "L06"
+    }
+  ],
+  "interpretation": "12 组往返访问都到目标，12 对屏幕图哈希相同。根页面在该视口没有内容滚动反馈，无法创建待恢复的内容滚动位置。对应会话和跨行程的数据问题仍失败。"
+}

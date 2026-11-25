@@ -1,0 +1,1388 @@
+{
+  "kind": "Figma Present actual click evidence",
+  "stage": "latest independent retest of fixed routes",
+  "time": "2026-11-25T12:39:59.6251638+00:00",
+  "viewport": {
+    "width": 1200,
+    "height": 1920
+  },
+  "presentationRoot": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/?page-id=264%3A2806&scaling=contain",
+  "runs": [
+    {
+      "id": "NAV-19",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        [
+          "pass",
+          "R08 照片覆盖层取消回原附件且恢复与照片前同哈希，取消附件后回原会话且同哈希。"
+        ],
+        [
+          "pass",
+          "C07 提交文本附件后新增「请按这条行程文本继续」气泡；R08 取消文本回原附件。"
+        ],
+        [
+          "pass",
+          "C07/R08 从附件开照片示意相册，选择照片及裁剪预览，应用后各自回原会话并显示「已发送照片」。"
+        ],
+        [
+          "pass",
+          "R08 长图保存返回显示「已保存」，分享取消后仍保持；预览→分享取消→顶部返回也实点回 R08。"
+        ],
+        [
+          "platform",
+          "Android 系统相册、写入媒体、外部分享和一次性回调仅为平台合同。"
+        ],
+        [
+          "fixed",
+          "R08 附件文本提交已复点，留在原结果会话并增加文本气泡。相册改成覆盖层后，R08 选择与应用照片仍回 R08。"
+        ]
+      ],
+      "clicks": [
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "retest-19-r08-start.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "attach",
+          "point": [
+            284,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "retest-19-r08-attach.png",
+          "sha256": "f80ca7340ded8fd5b6a4de4929fe90c34fc7b769dc9dca3c51dbae3f11e28f86"
+        },
+        {
+          "label": "photo",
+          "point": [
+            405,
+            1410
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "retest-19-r08-photo.png",
+          "sha256": "029583d484d2749e1dd8550afb17f1e685895abd762cd17c04df8f84da99723e"
+        },
+        {
+          "label": "photoBack",
+          "point": [
+            266,
+            177
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "retest-19-r08-photoBack.png",
+          "sha256": "f80ca7340ded8fd5b6a4de4929fe90c34fc7b769dc9dca3c51dbae3f11e28f86"
+        },
+        {
+          "label": "attachCancel",
+          "point": [
+            600,
+            1745
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "retest-19-r08-attachCancel.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "preview",
+          "point": [
+            350,
+            1171
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-6730",
+          "screenshot": "retest-19-r08-preview.png",
+          "sha256": "14a8f42855d5ad20b9800c4f654abbd473aa9c9763334134c751b418acf4da92"
+        },
+        {
+          "label": "save",
+          "point": [
+            410,
+            1741
+          ],
+          "key": null,
+          "from": "279-6730",
+          "to": "279-6761",
+          "screenshot": "retest-19-r08-save.png",
+          "sha256": "efc01523987fefb923c448d42673861d3a0219de7c89c6a21af52eb956959957"
+        },
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "latest-19-r08-start.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "preview",
+          "point": [
+            350,
+            1171
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-6730",
+          "screenshot": "latest-19-r08-preview.png",
+          "sha256": "14a8f42855d5ad20b9800c4f654abbd473aa9c9763334134c751b418acf4da92"
+        },
+        {
+          "label": "save",
+          "point": [
+            410,
+            1741
+          ],
+          "key": null,
+          "from": "279-6730",
+          "to": "279-6761",
+          "screenshot": "latest-19-r08-save.png",
+          "sha256": "3034a268f0f0b7d3336113dd8a64931908991b7f01958dbd98fcc960fe7d5b26"
+        },
+        {
+          "label": "return",
+          "point": [
+            602,
+            1780
+          ],
+          "key": null,
+          "from": "279-6761",
+          "to": "264-3080",
+          "screenshot": "latest-19-r08-return.png",
+          "sha256": "d9255fffe2243587c322ea1fb5c51d4e83c6a3758d7b6f62ae682b7499052bb7"
+        },
+        {
+          "label": "share",
+          "point": [
+            811,
+            1172
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-6830",
+          "screenshot": "latest-19-r08-share.png",
+          "sha256": "20253a5f9b258530bd4917c065cb2046412afeff21e582599facadf7715682d1"
+        },
+        {
+          "label": "shareCancel",
+          "point": [
+            925,
+            1424
+          ],
+          "key": null,
+          "from": "279-6830",
+          "to": "264-3080",
+          "screenshot": "latest-19-r08-shareCancel.png",
+          "sha256": "d9255fffe2243587c322ea1fb5c51d4e83c6a3758d7b6f62ae682b7499052bb7"
+        },
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "latest-19-c07-start.png",
+          "sha256": "d0d6073c997d64a877e852c58634c178d227ba803f9bd9636f84eb401e87235b"
+        },
+        {
+          "label": "attach",
+          "point": [
+            284,
+            1570
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "latest-19-c07-attach.png",
+          "sha256": "419eb4e6bcda43337899ec58fae5061cfada6bf198665d9ec978d8146a161dbd"
+        },
+        {
+          "label": "text",
+          "point": [
+            788,
+            1410
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "latest-19-c07-text.png",
+          "sha256": "15917a3b911fc68f4b871485424730f0fd34158f976eee0d4b50f83f1b24c491"
+        },
+        {
+          "label": "submit",
+          "point": [
+            912,
+            1230
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "latest-19-c07-submit.png",
+          "sha256": "5ef2199bbf2d9859e1844605470a6536611e8badd1251929e7f48a02913b42b9"
+        },
+        {
+          "label": "attachAfterSubmit",
+          "point": [
+            284,
+            1570
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "latest-19-c07-attachAfterSubmit.png",
+          "sha256": "419eb4e6bcda43337899ec58fae5061cfada6bf198665d9ec978d8146a161dbd"
+        },
+        {
+          "label": "photo",
+          "point": [
+            405,
+            1410
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "latest-19-c07-photo.png",
+          "sha256": "0a9b851869241cb2f59bf0f8e529424ddb84c0ddfe766ff6ded5307b4e52a461"
+        },
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "final-19-c07-start.png",
+          "sha256": "d0d6073c997d64a877e852c58634c178d227ba803f9bd9636f84eb401e87235b"
+        },
+        {
+          "label": "attach",
+          "point": [
+            285,
+            1570
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "final-19-c07-attach.png",
+          "sha256": "419eb4e6bcda43337899ec58fae5061cfada6bf198665d9ec978d8146a161dbd"
+        },
+        {
+          "label": "photo",
+          "point": [
+            405,
+            1411
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "final-19-c07-photo.png",
+          "sha256": "029583d484d2749e1dd8550afb17f1e685895abd762cd17c04df8f84da99723e"
+        },
+        {
+          "label": "picker",
+          "point": [
+            602,
+            312
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "279-8683",
+          "screenshot": "final-19-c07-picker.png",
+          "sha256": "379ff1b621881cbeeadcbdadae004e2622bfaa170a8f995d9b04cc1a65ef519f"
+        },
+        {
+          "label": "choose",
+          "point": [
+            430,
+            495
+          ],
+          "key": null,
+          "from": "279-8683",
+          "to": "279-4027",
+          "screenshot": "final-19-c07-choose.png",
+          "sha256": "2117693d6ecddb8a515281161850bc19a47fb8dab4aa80fd15b35de1c2beceb1"
+        },
+        {
+          "label": "preview",
+          "point": [
+            599,
+            1738
+          ],
+          "key": null,
+          "from": "279-4027",
+          "to": "279-4092",
+          "screenshot": "final-19-c07-preview.png",
+          "sha256": "5411002c14627360cfdbd535dbc65cbc5c36e3897a6232c90012688c645f05ee"
+        },
+        {
+          "label": "apply",
+          "point": [
+            603,
+            1743
+          ],
+          "key": null,
+          "from": "279-4092",
+          "to": "264-2984",
+          "screenshot": "final-19-c07-apply.png",
+          "sha256": "46c314cdcf1b409b8914706ca0d3c4269faa563eb0b4b7f6db427a6488406d4b"
+        },
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "final-19-r08-start.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "attach",
+          "point": [
+            285,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "final-19-r08-attach.png",
+          "sha256": "f80ca7340ded8fd5b6a4de4929fe90c34fc7b769dc9dca3c51dbae3f11e28f86"
+        },
+        {
+          "label": "photo",
+          "point": [
+            405,
+            1411
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "final-19-r08-photo.png",
+          "sha256": "029583d484d2749e1dd8550afb17f1e685895abd762cd17c04df8f84da99723e"
+        },
+        {
+          "label": "picker",
+          "point": [
+            602,
+            312
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-8683",
+          "screenshot": "final-19-r08-picker.png",
+          "sha256": "379ff1b621881cbeeadcbdadae004e2622bfaa170a8f995d9b04cc1a65ef519f"
+        },
+        {
+          "label": "choose",
+          "point": [
+            429,
+            496
+          ],
+          "key": null,
+          "from": "279-8683",
+          "to": "279-4027",
+          "screenshot": "final-19-r08-choose.png",
+          "sha256": "75e38a61170368f77373c340ae91155d7575f46c313a51a0ce10456087553f9d"
+        },
+        {
+          "label": "preview",
+          "point": [
+            602,
+            1740
+          ],
+          "key": null,
+          "from": "279-4027",
+          "to": "279-4092",
+          "screenshot": "final-19-r08-preview.png",
+          "sha256": "f3bbc96fbf9c603bbf02f239747b1fb97b175de4c1d03f77085b26bcdb4e2c20"
+        },
+        {
+          "label": "apply",
+          "point": [
+            603,
+            1743
+          ],
+          "key": null,
+          "from": "279-4092",
+          "to": "264-3080",
+          "screenshot": "final-19-r08-apply.png",
+          "sha256": "63c44e3c72bae1cacbff0750201c4c80f2158e1fc4e6056cbf0dbc92e3ec4827"
+        },
+        {
+          "label": "textBack",
+          "point": [
+            266,
+            177
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "19-r08-textBack.png",
+          "sha256": "f80ca7340ded8fd5b6a4de4929fe90c34fc7b769dc9dca3c51dbae3f11e28f86"
+        },
+        {
+          "label": "attachmentClose",
+          "point": [
+            600,
+            1744
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "19-r08-attachmentClose.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "shareCancel",
+          "point": [
+            924,
+            1426
+          ],
+          "key": null,
+          "from": "279-6830",
+          "to": "279-6730",
+          "screenshot": "19-r08-shareCancel.png",
+          "sha256": "14a8f42855d5ad20b9800c4f654abbd473aa9c9763334134c751b418acf4da92"
+        },
+        {
+          "label": "previewBack",
+          "point": [
+            266,
+            177
+          ],
+          "key": null,
+          "from": "279-6730",
+          "to": "264-3080",
+          "screenshot": "19-r08-previewBack.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "before",
+          "point": null,
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-19-r08-before.png",
+          "sha256": "63c44e3c72bae1cacbff0750201c4c80f2158e1fc4e6056cbf0dbc92e3ec4827"
+        },
+        {
+          "label": "attach",
+          "point": [
+            285,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-19-r08-attach.png",
+          "sha256": "f80ca7340ded8fd5b6a4de4929fe90c34fc7b769dc9dca3c51dbae3f11e28f86"
+        },
+        {
+          "label": "text",
+          "point": [
+            790,
+            1410
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-19-r08-text.png",
+          "sha256": "ef49206d2ecee5defcc6e725316cb316c897a7735bdd35e4144486f0c7fc2a17"
+        },
+        {
+          "label": "submit",
+          "point": [
+            912,
+            1230
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-2984",
+          "screenshot": "extra-19-r08-submit.png",
+          "sha256": "5201129602e8a09440e1d6f556dfc740863f513b9e36998e2bf8be9e6aa156fa"
+        },
+        {
+          "label": "before",
+          "point": null,
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-before.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "attach",
+          "point": [
+            285,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-attach.png",
+          "sha256": "18f72a0cfcf636527f099b99ee4e42da10b2043f5d20aa4b5eff2716bf50e54e"
+        },
+        {
+          "label": "text",
+          "point": [
+            790,
+            1410
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-text.png",
+          "sha256": "df81859fe128cad5a593dffa3d7868fc289bedef7ac20f931be06ccdb40bab46"
+        },
+        {
+          "label": "submit",
+          "point": [
+            912,
+            1230
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-submit.png",
+          "sha256": "c397647e48ef269f9fc6d1b43481332f49ab721ad985a373f255cbe3951202ef"
+        },
+        {
+          "label": "attach",
+          "point": [
+            285,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-photo-attach.png",
+          "sha256": "18f72a0cfcf636527f099b99ee4e42da10b2043f5d20aa4b5eff2716bf50e54e"
+        },
+        {
+          "label": "photo",
+          "point": [
+            405,
+            1410
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-photo-photo.png",
+          "sha256": "029583d484d2749e1dd8550afb17f1e685895abd762cd17c04df8f84da99723e"
+        },
+        {
+          "label": "picker",
+          "point": [
+            604,
+            312
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-photo-picker.png",
+          "sha256": "b94a9e5fedfab2afe32321eee07d82adbea72a83c3c51f4df5afcd6b2d230366"
+        },
+        {
+          "label": "choose",
+          "point": [
+            428,
+            494
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-4027",
+          "screenshot": "fixed-19-r08-photo-choose.png",
+          "sha256": "75e38a61170368f77373c340ae91155d7575f46c313a51a0ce10456087553f9d"
+        },
+        {
+          "label": "preview",
+          "point": [
+            602,
+            1741
+          ],
+          "key": null,
+          "from": "279-4027",
+          "to": "279-4092",
+          "screenshot": "fixed-19-r08-photo-preview.png",
+          "sha256": "9a497ba9f9d102779eb3ecf865c1e2775bd23e44ea30294dde7ea713bc0773ce"
+        },
+        {
+          "label": "apply",
+          "point": [
+            602,
+            1744
+          ],
+          "key": null,
+          "from": "279-4092",
+          "to": "264-3080",
+          "screenshot": "fixed-19-r08-photo-apply.png",
+          "sha256": "ac31ceb6ddcf7d5b3fa08bc8605a2f7257f853de2ad088abc5c491682614e089"
+        }
+      ]
+    },
+    {
+      "id": "NAV-20",
+      "status": "figma-scenarios-pass",
+      "checks": [
+        [
+          "pass",
+          "L06→设置→导入，攻略字段默认和粘贴状态白底（灰区中心实拍 RGB 255/255/255）；设置模型后从缺模型恢复直接回有原文的导入。"
+        ],
+        [
+          "pass",
+          "取消替换保留旧稿，重开编辑后更换地点可在预览回显天坛公园南门。编辑、预览、导入和设置逐级返回。"
+        ],
+        [
+          "pass",
+          "在演示中移除示例凭据后提取进入缺凭据流程；保存新的示意凭据后回原导入，保留原文且重新提取进入保留或替换确认。"
+        ],
+        [
+          "platform",
+          "真实 DeepSeek 连接、提取结果、无效凭据错误和真机键盘不在演示执行范围。"
+        ]
+      ],
+      "clicks": [
+        {
+          "label": "settings",
+          "point": [
+            925,
+            176
+          ],
+          "key": null,
+          "from": "264-3051",
+          "to": "279-8436",
+          "screenshot": "final-20-settings.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "import",
+          "point": [
+            550,
+            1370
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "279-8485",
+          "screenshot": "final-20-import.png",
+          "sha256": "10791dbeacdc4c866000b620320caabaf7f705d7af4aa66d7e87ea3b43f76345"
+        },
+        {
+          "label": "paste",
+          "point": [
+            412,
+            605
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8485",
+          "screenshot": "final-20-paste.png",
+          "sha256": "d5d7eb96313420220e69bbd4cdbaddec39d7dc55ccb773a45e88c5402d267f0e"
+        },
+        {
+          "label": "options",
+          "point": [
+            610,
+            1304
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8644",
+          "screenshot": "final-20-options.png",
+          "sha256": "05dd1baeafcdb8bcf566f715276f8a6616a39f587f230c919b9363fc11ddc639"
+        },
+        {
+          "label": "clearModel",
+          "point": [
+            602,
+            765
+          ],
+          "key": null,
+          "from": "279-8644",
+          "to": "279-8485",
+          "screenshot": "final-20-clearModel.png",
+          "sha256": "d5d7eb96313420220e69bbd4cdbaddec39d7dc55ccb773a45e88c5402d267f0e"
+        },
+        {
+          "label": "extractMissing",
+          "point": [
+            800,
+            604
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "290-5775",
+          "screenshot": "final-20-extractMissing.png",
+          "sha256": "ad7733b8d4cdc9a399955567d1421400a15573b47fb90f2ed14657e894c6979b"
+        },
+        {
+          "label": "restoreModel",
+          "point": [
+            584,
+            767
+          ],
+          "key": null,
+          "from": "290-5775",
+          "to": "279-8644",
+          "screenshot": "final-20-restoreModel.png",
+          "sha256": "05dd1baeafcdb8bcf566f715276f8a6616a39f587f230c919b9363fc11ddc639"
+        },
+        {
+          "label": "applyModel",
+          "point": [
+            600,
+            1602
+          ],
+          "key": null,
+          "from": "279-8644",
+          "to": "279-8485",
+          "screenshot": "final-20-applyModel.png",
+          "sha256": "d5d7eb96313420220e69bbd4cdbaddec39d7dc55ccb773a45e88c5402d267f0e"
+        },
+        {
+          "label": "extract",
+          "point": [
+            800,
+            604
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "290-5766",
+          "screenshot": "final-20-extract.png",
+          "sha256": "50068fd20aa6d9e349c4584f0cc719409701e61e4ffd1322cd7e76259f957a74"
+        },
+        {
+          "label": "keepOld",
+          "point": [
+            610,
+            885
+          ],
+          "key": null,
+          "from": "290-5766",
+          "to": "279-8485",
+          "screenshot": "final-20-keepOld.png",
+          "sha256": "d5d7eb96313420220e69bbd4cdbaddec39d7dc55ccb773a45e88c5402d267f0e"
+        },
+        {
+          "label": "resume",
+          "point": [
+            566,
+            1160
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8581",
+          "screenshot": "final-20-resume.png",
+          "sha256": "21bc530ab8d8315f4a52e70b9483e01f3bace288416a774234e5b3b8f4fb8827"
+        },
+        {
+          "label": "place",
+          "point": [
+            784,
+            438
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-8629",
+          "screenshot": "final-20-place.png",
+          "sha256": "23681dc65a16f25fe6b10fe541366efc6229b645b996adf2c4edd1dfb4f717f8"
+        },
+        {
+          "label": "other",
+          "point": [
+            540,
+            640
+          ],
+          "key": null,
+          "from": "279-8629",
+          "to": "279-8581",
+          "screenshot": "final-20-other.png",
+          "sha256": "227e9cd956fe39021bf5e07257fbbbc7bd6e59f870cb5e0b9b21c63480d0daec"
+        },
+        {
+          "label": "preview",
+          "point": [
+            602,
+            1606
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-5667",
+          "screenshot": "final-20-preview.png",
+          "sha256": "872bc2f8db158ede3e1bf08cc7f94431f9698655fcd8968e937e279f7ddb254e"
+        },
+        {
+          "label": "gear",
+          "point": [
+            924,
+            175
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "279-3932",
+          "screenshot": "key-20-gear.png",
+          "sha256": "344e3c260ba51195c4410e6307eaf3cb999513940931f1da0a92e4ac215b7960"
+        },
+        {
+          "label": "services",
+          "point": [
+            587,
+            1525
+          ],
+          "key": null,
+          "from": "279-3932",
+          "to": "279-3983",
+          "screenshot": "key-20-services.png",
+          "sha256": "3d91a917de3f11037efec86a5904daf80de41f00f0d1d43d07f94f384429efd8"
+        },
+        {
+          "label": "deepseek",
+          "point": [
+            440,
+            548
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-7035",
+          "screenshot": "key-20-deepseek.png",
+          "sha256": "6e6e4ca44e30ea91a04e4dc70043fb3ebd137c0846fa99113a2cb54d69dffcd3"
+        },
+        {
+          "label": "remove",
+          "point": [
+            600,
+            832
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "290-5820",
+          "screenshot": "key-20-remove.png",
+          "sha256": "4647a55e33fba62ea40cd0390e8ad150e35d5f94d91df418baf9643860e306e1"
+        },
+        {
+          "label": "confirmRemove",
+          "point": [
+            600,
+            765
+          ],
+          "key": null,
+          "from": "290-5820",
+          "to": "279-7035",
+          "screenshot": "key-20-confirmRemove.png",
+          "sha256": "6e6e4ca44e30ea91a04e4dc70043fb3ebd137c0846fa99113a2cb54d69dffcd3"
+        },
+        {
+          "label": "backKey",
+          "point": [
+            269,
+            177
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-3983",
+          "screenshot": "key-20-backKey.png",
+          "sha256": "649fc843dc151f738ba891c05986b2b3036e8d39c58b8c748dfe19d65219e32a"
+        },
+        {
+          "label": "backService",
+          "point": [
+            269,
+            177
+          ],
+          "key": null,
+          "from": "279-3983",
+          "to": "279-3932",
+          "screenshot": "key-20-backService.png",
+          "sha256": "344e3c260ba51195c4410e6307eaf3cb999513940931f1da0a92e4ac215b7960"
+        },
+        {
+          "label": "backSettings",
+          "point": [
+            269,
+            177
+          ],
+          "key": null,
+          "from": "279-3932",
+          "to": "264-2984",
+          "screenshot": "key-20-backSettings.png",
+          "sha256": "d0d6073c997d64a877e852c58634c178d227ba803f9bd9636f84eb401e87235b"
+        },
+        {
+          "label": "library",
+          "point": [
+            833,
+            1725
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-3051",
+          "screenshot": "key-20-library.png",
+          "sha256": "4c3eaa320a70ab93b3a9adc495071fa98d33acc2b2bb68ef5049239f9e2bc503"
+        },
+        {
+          "label": "librarySettings",
+          "point": [
+            925,
+            176
+          ],
+          "key": null,
+          "from": "264-3051",
+          "to": "279-8436",
+          "screenshot": "key-20-librarySettings.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "import",
+          "point": [
+            553,
+            1371
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "279-8485",
+          "screenshot": "key-20-import.png",
+          "sha256": "bd89fd46bcefad4d9b5c264e9eb2adb7419ed51119218e7a0ea8e0a435f45255"
+        },
+        {
+          "label": "paste",
+          "point": [
+            413,
+            604
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8485",
+          "screenshot": "key-20-paste.png",
+          "sha256": "c50174f622996bcea3d0d0a09854eb5dcd55290cf94b6c5ea10e966f66fec7bc"
+        },
+        {
+          "label": "extractMissingKey",
+          "point": [
+            801,
+            604
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "378-6076",
+          "screenshot": "key-20-extractMissingKey.png",
+          "sha256": "ec847d628da03c42a3865733894365043812ab5de6cea97fd7ffa798e0c5bde3"
+        },
+        {
+          "label": "recover",
+          "point": [
+            630,
+            537
+          ],
+          "key": null,
+          "from": "378-6076",
+          "to": "279-7035",
+          "screenshot": "key-20-recover.png",
+          "sha256": "1ba5c1be682364b4024bd4d14e68964637666c54cf78e6565b1359724880e9d6"
+        },
+        {
+          "label": "fillFixture",
+          "point": [
+            302,
+            527
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-7035",
+          "screenshot": "key-20-fillFixture.png",
+          "sha256": "015164014165caf44351d813529849aa328bd9c6c7af3cfdf1ef6273cbbe184c"
+        },
+        {
+          "label": "save",
+          "point": [
+            913,
+            176
+          ],
+          "key": null,
+          "from": "279-7035",
+          "to": "279-8485",
+          "screenshot": "key-20-save.png",
+          "sha256": "c50174f622996bcea3d0d0a09854eb5dcd55290cf94b6c5ea10e966f66fec7bc"
+        },
+        {
+          "label": "retry",
+          "point": [
+            801,
+            605
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "290-5766",
+          "screenshot": "key-20-retry.png",
+          "sha256": "96d2089a6abb9151536b541c3f8a7e2329990e62c6813949f942d7ee6892bba2"
+        },
+        {
+          "label": "draftReturn",
+          "point": [
+            267,
+            177
+          ],
+          "key": null,
+          "from": "279-5667",
+          "to": "279-8581",
+          "screenshot": "20-draftReturn.png",
+          "sha256": "227e9cd956fe39021bf5e07257fbbbc7bd6e59f870cb5e0b9b21c63480d0daec"
+        },
+        {
+          "label": "editorReturn",
+          "point": [
+            267,
+            177
+          ],
+          "key": null,
+          "from": "279-8581",
+          "to": "279-8485",
+          "screenshot": "20-editorReturn.png",
+          "sha256": "84bdd33c588b32ca347ca189f92ef594d6e33a807f2d17d010a6f83fda2b2b27"
+        },
+        {
+          "label": "importReturn",
+          "point": [
+            267,
+            177
+          ],
+          "key": null,
+          "from": "279-8485",
+          "to": "279-8436",
+          "screenshot": "20-importReturn.png",
+          "sha256": "caa8eca64d7d8c4ed38252e3f2fb0be12b72d6025923d3d91408db2cdbd29b7e"
+        },
+        {
+          "label": "settingsReturn",
+          "point": [
+            267,
+            177
+          ],
+          "key": null,
+          "from": "279-8436",
+          "to": "264-3051",
+          "screenshot": "20-settingsReturn.png",
+          "sha256": "8f233b67459531d2786b637d78aaae19a23a5d49967603bef1255ce2127bc30d"
+        }
+      ]
+    },
+    {
+      "id": "NAV-26",
+      "status": "browser-subset-pass",
+      "checks": [
+        [
+          "pass",
+          "C07 打开带光标和键盘图示的全屏编辑，竖转横再恢复、切到另一个标签再回来，目标原型节点和可见示例草稿保持。"
+        ],
+        [
+          "pass",
+          "C07→附件→文本后顶部返回关闭文本层并恢复附件，再取消关闭附件回 C07。"
+        ],
+        [
+          "platform",
+          "浏览器 Escape 触发 Figma 界面变化，但没有关闭图示键盘；此现象不能作为 Android 系统返回证据。横屏是浏览器重设视口，后台是浏览器切换标签；IME、原生 Activity 生命周期、外部选择器取消和恢复均待在 Android 验收。"
+        ],
+        [
+          "fixed",
+          "R08→附件→照片→模拟相册取消，回照片选择、附件、原 R08，各画面 SHA-256 与进入前对应层一致。"
+        ]
+      ],
+      "clicks": [
+        {
+          "label": "composer",
+          "point": [
+            550,
+            1572
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "279-5785",
+          "screenshot": "26-composer.png",
+          "sha256": "ea6ea41054dc77cc4a6837d87fbc0ab23e01e53648004ca65fcb93fa3f6f4194"
+        },
+        {
+          "label": "escape",
+          "point": null,
+          "key": "Escape",
+          "from": "279-5785",
+          "to": "279-5785",
+          "screenshot": "26-escape.png",
+          "sha256": "7a15d1c4017e3c1ca667702431446435e2d734f225bfb871bcc20f79063a3ee1"
+        },
+        {
+          "label": "landscape",
+          "point": [
+            920,
+            1920
+          ],
+          "key": "rotate",
+          "from": "279-5785",
+          "to": "279-5785",
+          "screenshot": "26-landscape.png",
+          "sha256": "65f3c09cfa6cf7d03a34cf5077c0aa2fe6c5b7b25f2f130b7a11c7af879fe547"
+        },
+        {
+          "label": "portrait",
+          "point": [
+            1920,
+            1200
+          ],
+          "key": "rotate",
+          "from": "279-5785",
+          "to": "279-5785",
+          "screenshot": "26-portrait.png",
+          "sha256": "d7ea3c7afa4e03b73ec0f1af866bc7c9017f713c11528089656769d59ae3bc3c"
+        },
+        {
+          "label": "backgroundForeground",
+          "point": null,
+          "key": "tab",
+          "from": "279-5785",
+          "to": "279-5785",
+          "screenshot": "26-backgroundForeground.png",
+          "sha256": "d7ea3c7afa4e03b73ec0f1af866bc7c9017f713c11528089656769d59ae3bc3c"
+        },
+        {
+          "label": "topBack",
+          "point": [
+            266,
+            177
+          ],
+          "key": null,
+          "from": "279-5785",
+          "to": "264-2984",
+          "screenshot": "26-topBack.png",
+          "sha256": "08caa440d5b52aaeea1f911a5825c5fdecb384099a8103fb299384fc6681779e"
+        },
+        {
+          "label": "attachment",
+          "point": [
+            283,
+            1570
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "26-attachment.png",
+          "sha256": "419eb4e6bcda43337899ec58fae5061cfada6bf198665d9ec978d8146a161dbd"
+        },
+        {
+          "label": "text",
+          "point": [
+            790,
+            1430
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "26-text.png",
+          "sha256": "df81859fe128cad5a593dffa3d7868fc289bedef7ac20f931be06ccdb40bab46"
+        },
+        {
+          "label": "escapeLayer",
+          "point": null,
+          "key": "Escape",
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "26-escapeLayer.png",
+          "sha256": "a742cfc7655d4ed286e4a9736d5bdcc226bb5e4e64e381560c9a45443d13fde0"
+        },
+        {
+          "label": "topAfterEscape",
+          "point": [
+            269,
+            173
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "26-topAfterEscape.png",
+          "sha256": "141c8b5ab910f551b48bcf776e131dfa1975c8d48a2ca8872626619c4e58ddfe"
+        },
+        {
+          "label": "attachmentCancel",
+          "point": [
+            600,
+            1744
+          ],
+          "key": null,
+          "from": "264-2984",
+          "to": "264-2984",
+          "screenshot": "26-attachmentCancel.png",
+          "sha256": "d0d6073c997d64a877e852c58634c178d227ba803f9bd9636f84eb401e87235b"
+        },
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-26-r08-start.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "attach",
+          "point": [
+            285,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-26-r08-attach.png",
+          "sha256": "f80ca7340ded8fd5b6a4de4929fe90c34fc7b769dc9dca3c51dbae3f11e28f86"
+        },
+        {
+          "label": "photo",
+          "point": [
+            405,
+            1410
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-26-r08-photo.png",
+          "sha256": "029583d484d2749e1dd8550afb17f1e685895abd762cd17c04df8f84da99723e"
+        },
+        {
+          "label": "systemPhotoFixture",
+          "point": [
+            604,
+            312
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "279-8683",
+          "screenshot": "extra-26-r08-systemPhotoFixture.png",
+          "sha256": "379ff1b621881cbeeadcbdadae004e2622bfaa170a8f995d9b04cc1a65ef519f"
+        },
+        {
+          "label": "topReturn",
+          "point": [
+            270,
+            175
+          ],
+          "key": null,
+          "from": "279-8683",
+          "to": "264-3080",
+          "screenshot": "extra-26-r08-topReturn.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "topReturn2",
+          "point": [
+            270,
+            175
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-26-r08-topReturn2.png",
+          "sha256": "e154e6145a9913e036d6e147c8e209f4e9d6dc05439434e5400cfba87f13702b"
+        },
+        {
+          "label": "cancelAttach",
+          "point": [
+            603,
+            1746
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "extra-26-r08-cancelAttach.png",
+          "sha256": "1007af541c0fe1c1f5ba6db366762fb23c25da53453cea5c2a710e8e0edaf78f"
+        },
+        {
+          "label": "start",
+          "point": null,
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-26-r08-start.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        },
+        {
+          "label": "attach",
+          "point": [
+            285,
+            1570
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-26-r08-attach.png",
+          "sha256": "18f72a0cfcf636527f099b99ee4e42da10b2043f5d20aa4b5eff2716bf50e54e"
+        },
+        {
+          "label": "photo",
+          "point": [
+            405,
+            1410
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-26-r08-photo.png",
+          "sha256": "029583d484d2749e1dd8550afb17f1e685895abd762cd17c04df8f84da99723e"
+        },
+        {
+          "label": "systemPhotoFixture",
+          "point": [
+            604,
+            312
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-26-r08-systemPhotoFixture.png",
+          "sha256": "b94a9e5fedfab2afe32321eee07d82adbea72a83c3c51f4df5afcd6b2d230366"
+        },
+        {
+          "label": "topReturn",
+          "point": [
+            270,
+            175
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-26-r08-topReturn.png",
+          "sha256": "029583d484d2749e1dd8550afb17f1e685895abd762cd17c04df8f84da99723e"
+        },
+        {
+          "label": "topReturn2",
+          "point": [
+            270,
+            175
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-26-r08-topReturn2.png",
+          "sha256": "18f72a0cfcf636527f099b99ee4e42da10b2043f5d20aa4b5eff2716bf50e54e"
+        },
+        {
+          "label": "cancelAttach",
+          "point": [
+            603,
+            1746
+          ],
+          "key": null,
+          "from": "264-3080",
+          "to": "264-3080",
+          "screenshot": "fixed-26-r08-cancelAttach.png",
+          "sha256": "e3e2a30feec51191cad7d484891a2e40d80f047e9dd7e5258a42cc85303b3d09"
+        }
+      ]
+    }
+  ]
+}

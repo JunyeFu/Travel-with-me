@@ -1,0 +1,92 @@
+[
+  {
+    "name": "settings",
+    "x": 0.9,
+    "y": 0.065,
+    "expected": "264-3137",
+    "actual": "264-3137",
+    "file": "D34-last-settings.png",
+    "sha256": "de5f6cdf15c7bbcff3f14ba1a19e32ba7f9f50fb015fa4fd2753fccb59875f81"
+  },
+  {
+    "name": "display",
+    "x": 0.5,
+    "y": 0.604,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-display.png",
+    "sha256": "4c46732026de3952d56ff207315f89461227eee79d9be8e4bdf5d40b65d231a8"
+  },
+  {
+    "name": "font",
+    "x": 0.788,
+    "y": 0.285,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-font.png",
+    "sha256": "67ee3749a8af94370752a2c926729eb1e9402baaa977b71bbd4c62b4ff5fda97"
+  },
+  {
+    "name": "width",
+    "x": 0.212,
+    "y": 0.41,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-width.png",
+    "sha256": "d1660e18be7a53cf29f94c0a98325872b0d163046a2dfb3d45c2c46003873308"
+  },
+  {
+    "name": "height",
+    "x": 0.788,
+    "y": 0.535,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-height.png",
+    "sha256": "dd0c88f599e8db2731b0e8a478d9b696e141dc765491853b08bbfe98e631b026"
+  },
+  {
+    "name": "horizontal",
+    "x": 0.79,
+    "y": 0.69,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-horizontal.png",
+    "sha256": "5c6adea43d6e520857596f302f8adb7dbfbb9976e91cbb646b72a69388c72005"
+  },
+  {
+    "name": "vertical",
+    "x": 0.79,
+    "y": 0.816,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-vertical.png",
+    "sha256": "c9fdde0cd0d70a8c254dfe573fefa08e41513e1bf45b8f79d976a527de0d31aa"
+  },
+  {
+    "name": "apply",
+    "x": 0.5,
+    "y": 0.924,
+    "expected": "264-3137",
+    "actual": "264-3137",
+    "file": "D34-last-apply.png",
+    "sha256": "1c2d0a51bb12213649624898a5647ab3f32971e5240c0daa3acf29343a69055e"
+  },
+  {
+    "name": "reopen-adjusted",
+    "x": 0.45,
+    "y": 0.67,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-reopen-adjusted.png",
+    "sha256": "6f059ab31a773ea83b615ad75f7be7daf24bfe0e9ab63b2356c7bb36d525505e"
+  },
+  {
+    "name": "reset",
+    "x": 0.867,
+    "y": 0.065,
+    "expected": "279-8400",
+    "actual": "279-8400",
+    "file": "D34-last-reset.png",
+    "sha256": "7c90dee0d3ae00383c2948bd2a15e12bf8d801c429abc16f516e5dd4fa77f2c8"
+  }
+]

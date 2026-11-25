@@ -1,0 +1,212 @@
+{
+  "source": "Figma saved design/API readback",
+  "page": "264:2806",
+  "editableFrames": 109,
+  "actionControls": 867,
+  "calendar": {
+    "instances": [
+      {
+        "id": "316:5917",
+        "component": "311:5916"
+      },
+      {
+        "id": "316:6025",
+        "component": "311:5916"
+      }
+    ],
+    "yearRange": "2020–2035",
+    "months": 12,
+    "independentDrafts": true
+  },
+  "controls": {
+    "279:4153": {
+      "name": "Action/A_PHOTO.pick",
+      "actions": 3,
+      "links": [
+        "279:8683",
+        "279:8683"
+      ]
+    },
+    "279:8685": {
+      "name": "Action/A_PHOTO_DEMO.back",
+      "actions": 3,
+      "links": [
+        "279:4134"
+      ]
+    },
+    "279:5429": {
+      "name": "Action/A_ADD.search",
+      "actions": 2,
+      "links": [
+        "279:4365"
+      ]
+    },
+    "279:4367": {
+      "name": "Action/A_SEARCH.back",
+      "actions": 2,
+      "links": []
+    },
+    "279:5779": {
+      "name": "Action/A_ATTACH.text",
+      "actions": 2,
+      "links": [
+        "279:5785"
+      ]
+    },
+    "279:5787": {
+      "name": "Action/A_COMPOSE.back",
+      "actions": 2,
+      "links": []
+    },
+    "279:5792": {
+      "name": "Action/A_COMPOSE.trip",
+      "actions": 3,
+      "links": [
+        "264:2984",
+        "264:2984",
+        "264:3080"
+      ]
+    },
+    "279:8438": {
+      "name": "Action/A_SETTINGS.back",
+      "actions": 1,
+      "links": [
+        "264:3051"
+      ]
+    },
+    "279:8487": {
+      "name": "Action/A_IMPORT.back",
+      "actions": 2,
+      "links": [
+        "279:8436"
+      ]
+    },
+    "279:8494": {
+      "name": "Action/A_IMPORT_SOURCE.extract",
+      "actions": 4,
+      "links": [
+        "290:5775",
+        "378:6076",
+        "290:5766",
+        "279:8581"
+      ]
+    },
+    "279:7039": {
+      "name": "Action/A_KEY.done",
+      "actions": 5,
+      "links": [
+        "290:5811",
+        "279:8485"
+      ]
+    },
+    "264:3180": {
+      "name": "Action/A_DAY.done",
+      "actions": 14,
+      "links": [
+        "290:5919",
+        "290:5928"
+      ]
+    },
+    "264:3186": {
+      "name": "Action/A_DAY.startPoint",
+      "actions": 6,
+      "links": [
+        "279:8304"
+      ]
+    },
+    "264:3199": {
+      "name": "Action/A_DAY.endPoint",
+      "actions": 6,
+      "links": [
+        "279:8304"
+      ]
+    },
+    "264:3150": {
+      "name": "Action/A_SETTINGS.day",
+      "actions": 20,
+      "links": [
+        "264:3175"
+      ]
+    },
+    "279:4387": {
+      "name": "Action/A_TIME.done",
+      "actions": 2,
+      "links": []
+    },
+    "264:3077": {
+      "name": "Action/L06.new",
+      "actions": 2,
+      "links": [
+        "290:5802",
+        "279:5504"
+      ]
+    },
+    "279:5509": {
+      "name": "Action/A_NEW.create",
+      "actions": 12,
+      "links": [
+        "264:2807"
+      ]
+    },
+    "279:8556": {
+      "name": "Action/A_TRIP_DELETE.confirm",
+      "actions": 4,
+      "links": []
+    },
+    "279:8579": {
+      "name": "Action/A_TRIP_DELETE_OTHER.confirm",
+      "actions": 4,
+      "links": []
+    },
+    "264:2976": {
+      "name": "Action/M02.next",
+      "actions": 3,
+      "links": []
+    },
+    "283:5903": {
+      "name": "Action/M02.schedule",
+      "actions": 8,
+      "links": [
+        "283:5912",
+        "283:5951",
+        "283:5962",
+        "283:5981",
+        "283:6000",
+        "362:6093",
+        "362:6093",
+        "362:6093"
+      ]
+    },
+    "268:3308": {
+      "name": "Hit/底栏/地图",
+      "actions": 24,
+      "links": [
+        "290:5757",
+        "264:2930"
+      ]
+    },
+    "268:3311": {
+      "name": "Hit/底栏/行程",
+      "actions": 7,
+      "links": [
+        "264:2807"
+      ]
+    }
+  },
+  "subsequentDayTargets": [
+    [
+      "397:6068",
+      56.066650390625,
+      289.955810546875,
+      728.8666381835938,
+      130.8222198486328
+    ],
+    [
+      "397:6069",
+      56.066650390625,
+      607.6669921875,
+      728.8666381835938,
+      130.8222198486328
+    ]
+  ]
+}

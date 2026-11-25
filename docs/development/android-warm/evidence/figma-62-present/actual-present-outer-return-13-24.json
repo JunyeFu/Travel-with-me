@@ -1,0 +1,266 @@
+{
+  "loggedAt": "2026-11-25T12:33:00.299Z",
+  "method": "Actual Figma Present clicks in independent Chromium contexts",
+  "flags": {
+    "NAV-13": {
+      "allNodesMatch": true,
+      "finalVisualMatchesInitial": true
+    },
+    "NAV-24": {
+      "allNodesMatch": false,
+      "finalVisualMatchesInitial": false
+    }
+  },
+  "runs": {
+    "NAV-13": [
+      {
+        "label": "start",
+        "actual": "264-2807",
+        "file": "outer-return-NAV-13-00-start.png",
+        "sha256": "97b5f48e800de0fbadbb7723e50d1aa81dcc1535d63e057aa826443bd7352417"
+      },
+      {
+        "label": "settings",
+        "actual": "264-3137",
+        "file": "outer-return-NAV-13-01-settings.png",
+        "sha256": "de5f6cdf15c7bbcff3f14ba1a19e32ba7f9f50fb015fa4fd2753fccb59875f81",
+        "from": "264-2807",
+        "expected": "264-3137",
+        "point": [
+          658,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "cover",
+        "actual": "279-4134",
+        "file": "outer-return-NAV-13-02-cover.png",
+        "sha256": "0a39c04ada0e3391770d4339a9b81cdff80c0ad00aeaa071b5e5f5bab66b6c2a",
+        "from": "264-3137",
+        "expected": "279-4134",
+        "point": [
+          500,
+          272
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "picker",
+        "actual": "279-8683",
+        "file": "outer-return-NAV-13-03-picker.png",
+        "sha256": "2061c40d58498d070888e7484f03a10f47dbaaf78afc8afce22622ac4e5611d4",
+        "from": "279-4134",
+        "expected": "279-8683",
+        "point": [
+          500,
+          183
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "river",
+        "actual": "279-4027",
+        "file": "outer-return-NAV-13-04-river.png",
+        "sha256": "70f7b4b7c7c2b71d7c4997117d3bca4df35da12f99e4cc92129e9cea4b543fb2",
+        "from": "279-8683",
+        "expected": "279-4027",
+        "point": [
+          595,
+          289
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "rotate",
+        "actual": "279-7165",
+        "file": "outer-return-NAV-13-05-rotate.png",
+        "sha256": "2837043eb2659d01088566251ab4a1bbab59ae49bf3795a5fe260cd6cc62f65b",
+        "from": "279-4027",
+        "expected": "279-7165",
+        "point": [
+          396,
+          755
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "preview",
+        "actual": "279-4092",
+        "file": "outer-return-NAV-13-06-preview.png",
+        "sha256": "af773b7fa9c42bcbd45a5e16b59e94075d50aa3d9f88f8082240ec9f8e0cb050",
+        "from": "279-7165",
+        "expected": "279-4092",
+        "point": [
+          500,
+          882
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "adjust",
+        "actual": "279-7165",
+        "file": "outer-return-NAV-13-07-adjust.png",
+        "sha256": "2837043eb2659d01088566251ab4a1bbab59ae49bf3795a5fe260cd6cc62f65b",
+        "from": "279-4092",
+        "expected": "279-7165",
+        "point": [
+          500,
+          820
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "crop-back",
+        "actual": "279-8683",
+        "file": "outer-return-NAV-13-08-crop-back.png",
+        "sha256": "2061c40d58498d070888e7484f03a10f47dbaaf78afc8afce22622ac4e5611d4",
+        "from": "279-7165",
+        "expected": "279-8683",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "picker-back",
+        "actual": "279-4134",
+        "file": "outer-return-NAV-13-09-picker-back.png",
+        "sha256": "0a39c04ada0e3391770d4339a9b81cdff80c0ad00aeaa071b5e5f5bab66b6c2a",
+        "from": "279-8683",
+        "expected": "279-4134",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "photo-back",
+        "actual": "264-3137",
+        "file": "outer-return-NAV-13-10-photo-back.png",
+        "sha256": "de5f6cdf15c7bbcff3f14ba1a19e32ba7f9f50fb015fa4fd2753fccb59875f81",
+        "from": "279-4134",
+        "expected": "264-3137",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "settings-back",
+        "actual": "264-2807",
+        "file": "outer-return-NAV-13-11-settings-back.png",
+        "sha256": "97b5f48e800de0fbadbb7723e50d1aa81dcc1535d63e057aa826443bd7352417",
+        "from": "264-3137",
+        "expected": "264-2807",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      }
+    ],
+    "NAV-24": [
+      {
+        "label": "start",
+        "actual": "264-3051",
+        "file": "outer-return-NAV-24-00-start.png",
+        "sha256": "53e0e92e6506db7797e1684e9ffec39c78e87e453e9c021d47212518afe93ebe"
+      },
+      {
+        "label": "settings",
+        "actual": "279-8436",
+        "file": "outer-return-NAV-24-01-settings.png",
+        "sha256": "8f6beea4619eef48b8351a3cd3c8ce9145dd040ed17b80e62cc88a42b7662f00",
+        "from": "264-3051",
+        "expected": "279-8436",
+        "point": [
+          658,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "original-import",
+        "actual": "279-8485",
+        "file": "outer-return-NAV-24-02-original-import.png",
+        "sha256": "9265f4d47e6a089d918cc5ceebd123e3aa8c4c1fb9004363f17f71b64dc521c4",
+        "from": "279-8436",
+        "expected": "279-8485",
+        "point": [
+          500,
+          702
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "pick-file",
+        "actual": "335-6087",
+        "file": "outer-return-NAV-24-03-pick-file.png",
+        "sha256": "0d41644dfa352dfc1e9f89285a76c65a9a32134e7790ee9822074701ea5025b2",
+        "from": "279-8485",
+        "expected": "335-6087",
+        "point": [
+          500,
+          408
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "valid-sample",
+        "actual": "279-8581",
+        "file": "outer-return-NAV-24-04-valid-sample.png",
+        "sha256": "3d3db41231f2fda96498ae6ce74c912a28487e572bafdd1862a6e7a4f8d765ef",
+        "from": "335-6087",
+        "expected": "279-8581",
+        "point": [
+          500,
+          227
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "draft-back",
+        "actual": "279-8485",
+        "file": "outer-return-NAV-24-05-draft-back.png",
+        "sha256": "9265f4d47e6a089d918cc5ceebd123e3aa8c4c1fb9004363f17f71b64dc521c4",
+        "from": "279-8581",
+        "expected": "279-8485",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "import-back",
+        "actual": "279-8436",
+        "file": "outer-return-NAV-24-06-import-back.png",
+        "sha256": "8f6beea4619eef48b8351a3cd3c8ce9145dd040ed17b80e62cc88a42b7662f00",
+        "from": "279-8485",
+        "expected": "279-8436",
+        "point": [
+          337,
+          117
+        ],
+        "result": "matched"
+      },
+      {
+        "label": "settings-back",
+        "actual": "279-8485",
+        "file": "outer-return-NAV-24-07-settings-back.png",
+        "sha256": "9265f4d47e6a089d918cc5ceebd123e3aa8c4c1fb9004363f17f71b64dc521c4",
+        "from": "279-8436",
+        "expected": "264-3051",
+        "point": [
+          337,
+          117
+        ],
+        "result": "mismatch"
+      }
+    ]
+  }
+}

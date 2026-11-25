@@ -1,0 +1,395 @@
+{
+  "date": "2026-11-25",
+  "method": "Chromium/Playwright 在真实 Figma /proto 演示画布执行鼠标动作；用当前浏览器节点与实图确认",
+  "viewport": {
+    "width": 1200,
+    "height": 1920
+  },
+  "scope": "修改前与同时进行修改期间的阶段验收。失败条目应在变更发布后复点。",
+  "checks": {
+    "NAV-17": [
+      {
+        "evidence": [
+          {
+            "sha256": "cbc8ba15085ea312311150c087376ae95fadb21973beb9ff6835e288daf565e5",
+            "file": "NAV-17-month-grid.png"
+          },
+          {
+            "sha256": "f500ddd323ac472e99ba38662508a68df5e985ff2cb2667e3f0836ec2777cb25",
+            "file": "NAV-17-year-grid-end.png"
+          },
+          {
+            "sha256": "bda9bf89024eaf14f17519057b316db2169bb9c2247619ff4fb4349198c1844e",
+            "file": "NAV-17-december-31.png"
+          },
+          {
+            "sha256": "4239deb871f112c0f0fa99872b9a164d9df446284c5b83da5c8db17175e11771",
+            "file": "NAV-17-january-1.png"
+          },
+          {
+            "sha256": "2fd2a3e4c50621238d2584a7b43b257c129319530c1d7b8f00b00b693068155c",
+            "file": "NAV-17-draft-both.png"
+          }
+        ],
+        "outcome": "passed",
+        "label": "跨月跨年双方独立草稿",
+        "observed": "可点 2026年12月31日和2027年1月1日，双端保持独立时分。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "2e38f3941b6a67b6e42e93b8ba7e2c9bbd0c489d2a74a61aa395e6fbb7423821",
+            "file": "NAV-17-february-29.png"
+          },
+          {
+            "sha256": "2fd2a3e4c50621238d2584a7b43b257c129319530c1d7b8f00b00b693068155c",
+            "file": "NAV-17-cancel-leap.png"
+          },
+          {
+            "sha256": "4239deb871f112c0f0fa99872b9a164d9df446284c5b83da5c8db17175e11771",
+            "file": "NAV-17-reopen-after-cancel.png"
+          }
+        ],
+        "outcome": "passed",
+        "label": "闰日和弹层取消回读",
+        "observed": "2028 闰年 2月29日可选，取消保存与返回后重开仍为 2027年1月1日 20:00。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "7d8cb1390c30737333be02346ba73047ffb86f145954e65b39d478584a8af86c",
+            "file": "NAV-17-real-assessment.png"
+          },
+          {
+            "sha256": "f3fca41784dbcc42123f1d921b6a1ab8883caedb0ff17a24af5cbc8e0a8df1b4",
+            "file": "NAV-17-real-day.png"
+          },
+          {
+            "sha256": "88a1f986b51dbba6f5cf40917b5e7f6dcf059cec07cdc0de53bbe536de0e7c86",
+            "file": "NAV-17-invalid-draft.png"
+          },
+          {
+            "sha256": "965aaad11f945303e72810ad6c23dcde90b27c064d2b5946e4e4dc33547ce94e",
+            "file": "NAV-17-invalid-submit.png"
+          },
+          {
+            "sha256": "88a1f986b51dbba6f5cf40917b5e7f6dcf059cec07cdc0de53bbe536de0e7c86",
+            "file": "NAV-17-invalid-fix.png"
+          },
+          {
+            "sha256": "73a6e11d9f4d9003c23717c8b3daee6098ce18963e5612c87209cde4a2e2cb4c",
+            "file": "NAV-17-correct-draft.png"
+          },
+          {
+            "sha256": "51896bb00195e69685c540bc6594d84ad1228345de31900ead601fa31538be05",
+            "file": "NAV-17-correct-submit.png"
+          }
+        ],
+        "outcome": "passed",
+        "label": "真正入口及非法区间",
+        "observed": "H01 → T05 → A_DAY → 结束时间选 4月3日（早于5月3日出发）→ 拦截 290-5928 → 修改返回旧草稿 → 改结束 5月4日提交到 T05"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "6268fe45ba544e40b2c73a3d9e97099a6859c432f551ad51db0d078f09cb6c8b",
+            "file": "h01-full.png"
+          },
+          {
+            "sha256": "7d8cb1390c30737333be02346ba73047ffb86f145954e65b39d478584a8af86c",
+            "file": "NAV-17-real-assessment.png"
+          }
+        ],
+        "outcome": "failed",
+        "label": "共用封面",
+        "observed": "T05 使用纯蓝渐变，不显示 H01 封面天坛图。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "61387db82f01f800244ee9bd4a16cf1778b7d9bce663ddd0def7d84cb9438e7b",
+            "file": "NAV-17-stay.png"
+          },
+          {
+            "sha256": "f3a91ce2237015c34af7d18bc6b055e9fade3a4f5b9433ecac814b596455f6b2",
+            "file": "NAV-17-stay-time.png"
+          },
+          {
+            "sha256": "f3a91ce2237015c34af7d18bc6b055e9fade3a4f5b9433ecac814b596455f6b2",
+            "file": "NAV-17-stay-time-select-a.png"
+          },
+          {
+            "sha256": "f3a91ce2237015c34af7d18bc6b055e9fade3a4f5b9433ecac814b596455f6b2",
+            "file": "NAV-17-stay-time-select-b.png"
+          },
+          {
+            "sha256": "61387db82f01f800244ee9bd4a16cf1778b7d9bce663ddd0def7d84cb9438e7b",
+            "file": "NAV-17-stay-time-return.png"
+          }
+        ],
+        "outcome": "failed",
+        "label": "停留时间提交",
+        "observed": "从 279-3737 跳 279-4382，点 09:30 / 11:00 两图同原图 SHA，确认回 S05 仍是 09:15–10:45。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "e10da4c87066fad42d3d98dc666fd93e53e67f5abffdb71164b23d69168fa7af",
+            "file": "NAV-17-stay-reservation.png"
+          },
+          {
+            "sha256": "f3a91ce2237015c34af7d18bc6b055e9fade3a4f5b9433ecac814b596455f6b2",
+            "file": "NAV-17-reservation-arrival.png"
+          },
+          {
+            "sha256": "f3a91ce2237015c34af7d18bc6b055e9fade3a4f5b9433ecac814b596455f6b2",
+            "file": "NAV-17-reservation-arrival-alt.png"
+          },
+          {
+            "sha256": "e10da4c87066fad42d3d98dc666fd93e53e67f5abffdb71164b23d69168fa7af",
+            "file": "NAV-17-reservation-arrival-save.png"
+          },
+          {
+            "sha256": "61387db82f01f800244ee9bd4a16cf1778b7d9bce663ddd0def7d84cb9438e7b",
+            "file": "NAV-17-reservation-save.png"
+          }
+        ],
+        "outcome": "partial",
+        "label": "预约到达时间两层返回",
+        "observed": "279-4891 → 279-4382 → 279-4891 → 279-3737 可走，页面仍按开始结束双列展示，备选没有写入。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "73a6e11d9f4d9003c23717c8b3daee6098ce18963e5612c87209cde4a2e2cb4c",
+            "file": "NAV-17-day-reopen.png"
+          },
+          {
+            "sha256": "73a6e11d9f4d9003c23717c8b3daee6098ce18963e5612c87209cde4a2e2cb4c",
+            "file": "NAV-17-day-place.png"
+          }
+        ],
+        "outcome": "partial",
+        "label": "点起点控件",
+        "observed": "点击起点中央 (460,380) 保持 A_DAY。边缘和实际控件范围仍待验证。"
+      }
+    ],
+    "NAV-22": [
+      {
+        "evidence": [
+          {
+            "sha256": "779e45e05bda78e4e144e4c1b93745c3f1018bc99f7de51b9c516d34cd8de9b2",
+            "file": "NAV-22-H-settings.png"
+          },
+          {
+            "sha256": "6268fe45ba544e40b2c73a3d9e97099a6859c432f551ad51db0d078f09cb6c8b",
+            "file": "NAV-22-H-return.png"
+          },
+          {
+            "sha256": "779e45e05bda78e4e144e4c1b93745c3f1018bc99f7de51b9c516d34cd8de9b2",
+            "file": "NAV-22-M-settings.png"
+          },
+          {
+            "sha256": "6aef3f3b7e73f40b425ef5aecaccb89ddcc39421a67b5702946ad954e84aeec2",
+            "file": "NAV-22-M-return.png"
+          },
+          {
+            "sha256": "dd201dbb86cd6649b19d1a8f685f0cafb5c1ac93e3a7549fdbbfff706b364275",
+            "file": "NAV-22-C-settings.png"
+          },
+          {
+            "sha256": "faa5610f6d0b191e9e3cebf4084de5681633e86242d775fc81dba91a904972bf",
+            "file": "NAV-22-C-return.png"
+          },
+          {
+            "sha256": "962f59a0c2a1b7ba350b60633d78df417e57be2cf58291f9c346112540ce85a1",
+            "file": "NAV-22-L-settings.png"
+          },
+          {
+            "sha256": "8b4b878629dd019c0a7ae0a13aa92f4e7315f5400bc284fcd605fbb3f9881efd",
+            "file": "NAV-22-L-return.png"
+          }
+        ],
+        "outcome": "passed",
+        "label": "四根设置打开及来源返回",
+        "observed": "H01 与 M02 共用 264-3137，C07 到 279-3932，L06 到 279-8436，真实点击返回均落回来源。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "1908632decf32b2993aa5dc29f615e9eafeb9a3f087ad581b98523f8e5ab8fad",
+            "file": "NAV-22-L-assistant-name.png"
+          },
+          {
+            "sha256": "52c2e32a1511839f80fc77e02b140bc828889dc51c09fa1ebc082989087898fc",
+            "file": "NAV-22-clear-assistant.png"
+          },
+          {
+            "sha256": "8f3ed946d340abc8a0c1cfd9440c0eadc6d5c8b2f056eb4e32c2aeff389a0b51",
+            "file": "NAV-22-save-invalid-name.png"
+          },
+          {
+            "sha256": "52c2e32a1511839f80fc77e02b140bc828889dc51c09fa1ebc082989087898fc",
+            "file": "NAV-22-name-recover.png"
+          },
+          {
+            "sha256": "dd201dbb86cd6649b19d1a8f685f0cafb5c1ac93e3a7549fdbbfff706b364275",
+            "file": "NAV-22-name-back.png"
+          }
+        ],
+        "outcome": "partial",
+        "label": "姓名错误及来源",
+        "observed": "行程库→设置→助手→名字，清空助手名再保存进入 290-5784，返回可继续编辑。但点击助手名字段打开“名字”时，焦点已落在我的名字。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "4436eac086928faa07c93b4fff5254150afef2ec25fd76243e4c6de8419eb40d",
+            "file": "NAV-22-services.png"
+          },
+          {
+            "sha256": "d8ea884acd53d3dec0a01807efbf38e0c9feb976de6f08916df0b4882c2691f4",
+            "file": "NAV-22-binding.png"
+          },
+          {
+            "sha256": "be5cdbd2c9a1dc0b0f2e01f2a5c765f55cd4549e08d8c49410f2b424f226506b",
+            "file": "NAV-22-copy-missing-sha.png"
+          }
+        ],
+        "outcome": "failed",
+        "label": "绑定签名分支",
+        "observed": "由服务配置点 Android SDK 绑定进入 279-7149，签名未生成，复制 SHA-1 却显示已复制 SHA-1。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "945053bbc7f0840b53798eebcd1c8f66c00145612583af37fd3284054c4afd6e",
+            "file": "NAV-22-sdk-key.png"
+          },
+          {
+            "sha256": "b9306de721aeab5bc70f32cd7288b55c6400a9a71bb3f54d76206ed790c0de39",
+            "file": "NAV-22-sdk-key-empty-save.png"
+          },
+          {
+            "sha256": "945053bbc7f0840b53798eebcd1c8f66c00145612583af37fd3284054c4afd6e",
+            "file": "NAV-22-sdk-key-empty-recover.png"
+          },
+          {
+            "sha256": "4436eac086928faa07c93b4fff5254150afef2ec25fd76243e4c6de8419eb40d",
+            "file": "NAV-22-sdk-key-back.png"
+          }
+        ],
+        "outcome": "passed",
+        "label": "SDK 凭据为空时返回",
+        "observed": "绑定返回服务，进入 SDK 编辑，清空后保存进入 290-5811，恢复回同一 SDK 编辑，返回服务。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "49ef821ceb4ca153e231c1f90af1cb16f8f492e19f78c17d26cd99a9073117dd",
+            "file": "NAV-22-test-connection.png"
+          },
+          {
+            "sha256": "9d93fb1fd9c6a6e9e6e6e8c03ed282066ddf366a799719cf023f9a4607f8ca04",
+            "file": "NAV-22-deepseek-remove.png"
+          },
+          {
+            "sha256": "b12797cff6a7921fdc64532e1d9a51a7bfb98f50839c0dbb5a4417ac1c25a402",
+            "file": "NAV-22-deepseek-remove-confirm.png"
+          },
+          {
+            "sha256": "4436eac086928faa07c93b4fff5254150afef2ec25fd76243e4c6de8419eb40d",
+            "file": "NAV-22-deepseek-after-removal.png"
+          },
+          {
+            "sha256": "6e09001dd66999a49782d1328f73b49f0a39993634122058af42c5070f6a189c",
+            "file": "NAV-22-deepseek-test-missing.png"
+          }
+        ],
+        "outcome": "partial",
+        "label": "移除凭据与测试",
+        "observed": "DeepSeek 测试默认走成功。模拟移除后点测试进入 290-5901，概览和编辑处仍显示已配置/遮罩圆点。"
+      }
+    ],
+    "NAV-25": [
+      {
+        "evidence": [
+          {
+            "sha256": "6ee66851ed923a4218957f27f64256ec1cc87e1a908d0fc893810715b6fb6d0a",
+            "file": "NAV-25-beijing-map.png"
+          },
+          {
+            "sha256": "6ee66851ed923a4218957f27f64256ec1cc87e1a908d0fc893810715b6fb6d0a",
+            "file": "NAV-25-beijing-marker.png"
+          },
+          {
+            "sha256": "af0e47a09a6aa916bd89c2ec17b3cfb76e82799940b3e85f0e78e3dd974ade5e",
+            "file": "NAV-25-library.png"
+          },
+          {
+            "sha256": "f65eb2f1506d7ba6f5b542674cc96836857430b785b4bb199925be94520ab20c",
+            "file": "NAV-25-hangzhou-trip.png"
+          },
+          {
+            "sha256": "a22596e1b6c1ea8e8bd7c911c794379fd09a91a4b125520ceaeef157eb048671",
+            "file": "NAV-25-library-after-choice.png"
+          },
+          {
+            "sha256": "e39c0cb9f3f104ac4445954c9b8dddbf744b5897754449d7c575d4d13360b7a0",
+            "file": "NAV-25-hangzhou-map-bottom.png"
+          },
+          {
+            "sha256": "696d7c27b3745b8e4c1b7ed9dd58795fd5d590d2a246a51bb7ee792d608d7931",
+            "file": "NAV-25-hangzhou-day2.png"
+          },
+          {
+            "sha256": "94fd2fc70e68a85d6a382e30c3342a24522e8ef1a79a5126a353cff455682d18",
+            "file": "NAV-25-hangzhou-trip-from-map.png"
+          },
+          {
+            "sha256": "696d7c27b3745b8e4c1b7ed9dd58795fd5d590d2a246a51bb7ee792d608d7931",
+            "file": "NAV-25-hangzhou-top-map.png"
+          },
+          {
+            "sha256": "a22596e1b6c1ea8e8bd7c911c794379fd09a91a4b125520ceaeef157eb048671",
+            "file": "NAV-25-library-after-compare.png"
+          },
+          {
+            "sha256": "6268fe45ba544e40b2c73a3d9e97099a6859c432f551ad51db0d078f09cb6c8b",
+            "file": "NAV-25-beijing-trip.png"
+          },
+          {
+            "sha256": "d405efa6f4a05c89ea4f92c3ccba052b1268be19b94d2495c40f1160360cc16a",
+            "file": "NAV-25-beijing-day2.png"
+          },
+          {
+            "sha256": "a95bf508798c243787d697687312c96446500fbadc16fa592ab1e448548e94e6",
+            "file": "NAV-25-beijing-top-map.png"
+          }
+        ],
+        "outcome": "partial",
+        "label": "北京地图→杭州→北京两入口",
+        "observed": "13次点击均到可达页面。杭州 Day1 底栏地图切标题/底图，主卡仍北京的亮马河漫步，首次徽章计数 6，杭州 Day2 无高亮。返回北京选 Day2，顶部地图跟 Day2，主卡仍是亮马河漫步。"
+      },
+      {
+        "evidence": [
+          {
+            "sha256": "a3d2cb39df46ec332c3eefcdb38eadfb4fef0c790812a8ae2387f642545f9de6",
+            "file": "contexts-9.png"
+          },
+          {
+            "sha256": "19d5df5d7149a3fbf93698f4204b8a5f9abba316e9d85b97e2eed506ec059a59",
+            "file": "contexts-10.png"
+          },
+          {
+            "sha256": "ebb7c047fe895fa1875edea45d16e22b9716633f2b24a248eba6bf58c2a82923",
+            "file": "contexts-11.png"
+          }
+        ],
+        "outcome": "failed",
+        "label": "杭州点位和清单内容",
+        "observed": "杭州地图点位控件不改变画面，背包进入北京 Day1 的前往酒店放行李、吃寿司郎。"
+      }
+    ]
+  }
+}

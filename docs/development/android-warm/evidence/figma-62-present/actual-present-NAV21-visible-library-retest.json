@@ -1,0 +1,138 @@
+[
+  {
+    "name": "baseline",
+    "actual": "264-3051",
+    "file": "NAV21-visible-baseline.png",
+    "sha256": "53e0e92e6506db7797e1684e9ffec39c78e87e453e9c021d47212518afe93ebe"
+  },
+  {
+    "name": "new",
+    "actual": "279-5504",
+    "file": "NAV21-visible-new.png",
+    "sha256": "892382ff83ccbd159fd675e75663d1ad8f65ddbc28bc64434023610d3c3057d8",
+    "from": "264-3051",
+    "expected": "279-5504",
+    "x": 0.264,
+    "y": 0.822
+  },
+  {
+    "name": "name",
+    "actual": "279-4276",
+    "file": "NAV21-visible-name.png",
+    "sha256": "4513d9a7cf354e1d17b80495db9a5f9f0c1e21c14b67ab3b276b2f8308124d62",
+    "from": "279-5504",
+    "expected": "279-4276",
+    "x": 0.5,
+    "y": 0.157
+  },
+  {
+    "name": "name-sample",
+    "actual": "279-4276",
+    "file": "NAV21-visible-name-sample.png",
+    "sha256": "edd1ca9c70a612a477433527ff1b1c483390f05ac1a61376b2f356a8e84c4198",
+    "from": "279-4276",
+    "expected": "279-4276",
+    "x": 0.5,
+    "y": 0.158
+  },
+  {
+    "name": "save-name",
+    "actual": "279-5504",
+    "file": "NAV21-visible-save-name.png",
+    "sha256": "c9e701583dbc8f02edbe3504f90bb0249900456559b8967c8a323b8b87a766e7",
+    "from": "279-4276",
+    "expected": "279-5504",
+    "x": 0.889,
+    "y": 0.065
+  },
+  {
+    "name": "create-third",
+    "actual": "264-2807",
+    "file": "NAV21-visible-create-third.png",
+    "sha256": "0994373611d0a003712d6c46dc8d5d6241e435ade4bd92bc24a4f50fd9542807",
+    "from": "279-5504",
+    "expected": "264-2807",
+    "x": 0.5,
+    "y": 0.934
+  },
+  {
+    "name": "back-library",
+    "actual": "264-3051",
+    "file": "NAV21-visible-back-library.png",
+    "sha256": "c8dd4e16b4d692bcc662178378ddbae50f99a412c3ae93628e07c8de6686b234",
+    "from": "264-2807",
+    "expected": "264-3051",
+    "x": 0.85,
+    "y": 0.934
+  },
+  {
+    "name": "try-new-full",
+    "actual": "290-5802",
+    "file": "NAV21-visible-try-new-full.png",
+    "sha256": "85d22d5a4b1d4c5f653d233c3dbeee5acf98a7123d67bbde1ea3e10f96d1b0be",
+    "from": "264-3051",
+    "expected": "290-5802",
+    "x": 0.264,
+    "y": 0.822
+  },
+  {
+    "name": "manage",
+    "actual": "279-8520",
+    "file": "NAV21-visible-manage.png",
+    "sha256": "3442dbaf7e9852ac535c9173ecd8b2cfa03362a92d2f4c81d69e2d9ca6b96d6c",
+    "from": "290-5802",
+    "expected": "279-8520",
+    "x": 0.5,
+    "y": 0.391
+  },
+  {
+    "name": "delete-confirm",
+    "actual": "279-8558",
+    "file": "NAV21-visible-delete-confirm.png",
+    "sha256": "2203a892a82ed1405e76a7864bfba1e558842b7e9645dd7e88a63872c35741ae",
+    "from": "279-8520",
+    "expected": "279-8558",
+    "x": 0.83,
+    "y": 0.263
+  },
+  {
+    "name": "delete",
+    "actual": "279-8520",
+    "file": "NAV21-visible-delete.png",
+    "sha256": "6954e420f8e49ef6615ce2fba4a05ba01792520142a1183fc5757f4e7b4a8f5f",
+    "from": "279-8558",
+    "expected": "279-8520",
+    "x": 0.72,
+    "y": 0.561
+  },
+  {
+    "name": "manage-back",
+    "actual": "290-5802",
+    "file": "NAV21-visible-manage-back.png",
+    "sha256": "85d22d5a4b1d4c5f653d233c3dbeee5acf98a7123d67bbde1ea3e10f96d1b0be",
+    "from": "279-8520",
+    "expected": "290-5802",
+    "x": 0.089,
+    "y": 0.065
+  },
+  {
+    "name": "dismiss-full",
+    "actual": "264-3051",
+    "file": "NAV21-visible-dismiss-full.png",
+    "sha256": "b77da826c0386af58c829bb7e61fcbda8d271619b0b9af7584bbd3e4110f6475",
+    "from": "290-5802",
+    "expected": "264-3051",
+    "x": 0.5,
+    "y": 0.46
+  },
+  {
+    "name": "new-enabled",
+    "actual": "279-5504",
+    "file": "NAV21-visible-new-enabled.png",
+    "sha256": "c9e701583dbc8f02edbe3504f90bb0249900456559b8967c8a323b8b87a766e7",
+    "from": "264-3051",
+    "expected": "279-5504",
+    "x": 0.264,
+    "y": 0.822
+  }
+]

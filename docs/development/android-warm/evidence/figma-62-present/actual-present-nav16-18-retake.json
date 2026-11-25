@@ -1,0 +1,229 @@
+{
+  "NAV-16-retake": [
+    {
+      "start": "264-2930",
+      "bellVisible": false
+    },
+    {
+      "label": "route",
+      "from": "264-2930",
+      "expected": "279-5016",
+      "actual": "279-5016",
+      "point": [
+        597,
+        113
+      ],
+      "buttonTip": false,
+      "shot": "NAV-16-retake-01-route.png",
+      "sha256": "cad031ae69f8cc5a0d8a71125e6f236b7d67054dd7929380e7e846d4f8dc5361",
+      "popup": []
+    },
+    {
+      "label": "sequential",
+      "from": "279-5016",
+      "expected": "279-5122",
+      "actual": "279-5122",
+      "point": [
+        500,
+        838
+      ],
+      "buttonTip": false,
+      "shot": "NAV-16-retake-02-sequential.png",
+      "sha256": "7b3b0f4947e37b2a4e4b9fa0e3114111335695290cec02a0b286e3ef691be656",
+      "popup": []
+    },
+    {
+      "label": "external-cancel",
+      "from": "279-5122",
+      "expected": "279-5122",
+      "actual": "279-5122",
+      "point": [
+        500,
+        766
+      ],
+      "buttonTip": false,
+      "shot": "NAV-16-retake-03-external-cancel.png",
+      "sha256": "7b3b0f4947e37b2a4e4b9fa0e3114111335695290cec02a0b286e3ef691be656",
+      "popup": [
+        {
+          "url": "https://www.figma.com/exit?url=https%3A%2F%2Furi.amap.com%2Fnavigation%3Fto%3D116.4788%2C39.949254%2C%25E4%25BA%25AE%25E9%25A9%25AC%25E6%25B2%25B3%25E5%259B%25BD%25E9%2599%2585%25E9%25A3%258E%25E6%2583%2585%25E6%25B0%25B4%25E5%25B2%25B8%26mode%3Dcar%26src%3Dtravel-with-me%26callnative%3D1",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "label": "day-exit",
+      "from": "279-5122",
+      "expected": "264-2930",
+      "actual": "264-2930",
+      "point": [
+        500,
+        889
+      ],
+      "buttonTip": false,
+      "shot": "NAV-16-retake-04-day-exit.png",
+      "sha256": "7dc91aa647abd59761112f2ff2411eddca9d834d13a54b7f20ebf1f83afc70bb",
+      "popup": []
+    },
+    {
+      "label": "route-reopen",
+      "from": "264-2930",
+      "expected": "279-5016",
+      "actual": "279-5016",
+      "point": [
+        597,
+        113
+      ],
+      "buttonTip": false,
+      "shot": "NAV-16-retake-05-route-reopen.png",
+      "sha256": "cad031ae69f8cc5a0d8a71125e6f236b7d67054dd7929380e7e846d4f8dc5361",
+      "popup": []
+    },
+    {
+      "label": "route-back",
+      "from": "279-5016",
+      "expected": "264-2930",
+      "actual": "264-2930",
+      "point": [
+        500,
+        900
+      ],
+      "buttonTip": false,
+      "shot": "NAV-16-retake-06-route-back.png",
+      "sha256": "7dc91aa647abd59761112f2ff2411eddca9d834d13a54b7f20ebf1f83afc70bb",
+      "popup": []
+    }
+  ],
+  "NAV-18-retake": [
+    {
+      "start": "264-2984",
+      "bellVisible": false
+    },
+    {
+      "label": "send-to-result",
+      "from": "264-2984",
+      "expected": "264-3080",
+      "actual": "264-3080",
+      "point": [
+        658,
+        799
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-01-send-to-result.png",
+      "sha256": "257e806b603874c9eecc5b2991ec73f1a8cb287f2511142d41f89abf9d3a0579",
+      "popup": []
+    },
+    {
+      "label": "history",
+      "from": "264-3080",
+      "expected": "279-5540",
+      "actual": "279-5540",
+      "point": [
+        606,
+        117
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-02-history.png",
+      "sha256": "17c56a720b059ced260aca2f8c8182c58a3f66457216ea8b7042953ca759aadf",
+      "popup": []
+    },
+    {
+      "label": "more",
+      "from": "279-5540",
+      "expected": "279-7378",
+      "actual": "279-7378",
+      "point": [
+        658,
+        375
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-03-more.png",
+      "sha256": "d9b355ed587bcc8c6c312a14eaf5e4af2dc7a84b5992cd322605798762ae2e8b",
+      "popup": []
+    },
+    {
+      "label": "rename",
+      "from": "279-7378",
+      "expected": "279-4276",
+      "actual": "279-4276",
+      "point": [
+        500,
+        784
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-04-rename.png",
+      "sha256": "65a594e028ffb0b14c2a34f58ba9ae558639f6e86da42a7144e7211d5e9e6dd2",
+      "popup": []
+    },
+    {
+      "label": "cancel-rename",
+      "from": "279-4276",
+      "expected": "279-7378",
+      "actual": "279-7378",
+      "point": [
+        337,
+        117
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-05-cancel-rename.png",
+      "sha256": "7f237ef965c1f29671916dd91b5c1e63d795797ea37adb93696011c17eeb4923",
+      "popup": []
+    },
+    {
+      "label": "delete",
+      "from": "279-7378",
+      "expected": "279-7529",
+      "actual": "279-7529",
+      "point": [
+        500,
+        838
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-06-delete.png",
+      "sha256": "cc561782a2f92adfce6b20fbe6330f0332b0b847d53d7d197841cfffa742fc56",
+      "popup": []
+    },
+    {
+      "label": "cancel-delete",
+      "from": "279-7529",
+      "expected": "279-7378",
+      "actual": "279-7378",
+      "point": [
+        412,
+        551
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-07-cancel-delete.png",
+      "sha256": "7f237ef965c1f29671916dd91b5c1e63d795797ea37adb93696011c17eeb4923",
+      "popup": []
+    },
+    {
+      "label": "menu-close",
+      "from": "279-7378",
+      "expected": "279-5540",
+      "actual": "279-5540",
+      "point": [
+        500,
+        900
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-08-menu-close.png",
+      "sha256": "4fd81c23fdea25c16a66ade20645506cbf714d6b5b90722edfa9b2d5ce894a37",
+      "popup": []
+    },
+    {
+      "label": "original",
+      "from": "279-5540",
+      "expected": "264-3080",
+      "actual": "264-2984",
+      "point": [
+        337,
+        117
+      ],
+      "buttonTip": false,
+      "shot": "NAV-18-retake-09-original.png",
+      "sha256": "7b0c335291008a9e8ad20c55a2ec587a0162241fe10bdd3d091d2cae57a925d1",
+      "popup": []
+    }
+  ]
+}

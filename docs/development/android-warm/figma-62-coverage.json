@@ -178,7 +178,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2989",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3085"
       ],
-      "acceptance": "保留列表边缘正常裁切，检查焦点/固定卡/顶端留白。若在其它复现场景发生元素实际被遮或不能点，按真实路径单独登记。"
+      "acceptance": "保留列表边缘正常裁切，检查焦点/固定卡/顶端留白。若在其它复现场景发生元素实际被遮或不能点，按真实路径单独登记。",
+      "presentValidation": {
+        "status": "局部通过",
+        "observation": "上下文与内容布局可见，完整长会话滚动位置尚无对照。",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "UI-20261124-D17",
@@ -234,7 +239,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8629"
       ],
-      "acceptance": "将三组搜索框落到明确共享变体，验证默认、聚焦、已填、清空及键盘。可保留页面数据源和查询/写回语义。"
+      "acceptance": "将三组搜索框落到明确共享变体，验证默认、聚焦、已填、清空及键盘。可保留页面数据源和查询/写回语义。",
+      "presentValidation": {
+        "status": "局部通过",
+        "observation": "三组获得焦点描边。当天搜索两个入口和草稿搜点已实点，多个焦点和清空组合仍需把 Android 键盘和 Figma 示例分别核验。",
+        "evidence": "evidence/figma-62-present/root-final-day-start-search.png"
+      }
     },
     {
       "id": "UI-20261124-D22",
@@ -302,7 +312,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8581"
       ],
-      "acceptance": "补齐真实调用路径与原型的共享调整框架或批准变体。跨入口验证预览、编辑、草稿封面、采用和返回。保留 #22 已验的编辑动作。"
+      "acceptance": "补齐真实调用路径与原型的共享调整框架或批准变体。跨入口验证预览、编辑、草稿封面、采用和返回。保留 #22 已验的编辑动作。",
+      "presentValidation": {
+        "status": "演示通过",
+        "observation": "从预览可编辑地点，导入草稿可换地点并回显预览，探索和库复用调整界面与封面。",
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+      }
     },
     {
       "id": "UI-20261124-D28",
@@ -380,7 +395,12 @@
       "figma": [
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400"
       ],
-      "acceptance": "按批准的分段组件统一五组选择及重置，保留实际预览、选中提示、字号和已保存偏好。"
+      "acceptance": "按批准的分段组件统一五组选择及重置，保留实际预览、选中提示、字号和已保存偏好。",
+      "presentValidation": {
+        "status": "演示通过",
+        "observation": "五组可分别选择，应用、重开记忆和重置已实点。",
+        "evidence": "evidence/figma-62-present/actual-present-D34-settings-verified.json"
+      }
     },
     {
       "id": "UI-20261124-D35",
@@ -434,7 +454,12 @@
       "figma": [
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5757"
       ],
-      "acceptance": "空态原因和配置操作在初屏可辨且可触达，返回保留日期及点位。"
+      "acceptance": "空态原因和配置操作在初屏可辨且可触达，返回保留日期及点位。",
+      "presentValidation": {
+        "status": "已接线待复验",
+        "observation": "地图入口用 SDK 可配置状态打开大字恢复，并连服务设置。缺配置后返回点位的整条运行证据待补。",
+        "evidence": "evidence/figma-62-present/figma-readback.json"
+      }
     },
     {
       "id": "UI-20261124-D40",
@@ -445,7 +470,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5766",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8494"
       ],
-      "acceptance": "明确保留/替换；取消、失败或选择保留时不丢原草稿、封面和原文。"
+      "acceptance": "明确保留/替换；取消、失败或选择保留时不丢原草稿、封面和原文。",
+      "presentValidation": {
+        "status": "局部通过",
+        "observation": "已有草稿时从提取进入保留／替换，取消和保留在演示回源。模拟提取失败后的旧封面及原文事务待测。",
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+      }
     },
     {
       "id": "UI-20261124-D41",
@@ -456,7 +486,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5775",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644"
       ],
-      "acceptance": "缺模型直达导入参数；缺 Key 才进凭据编辑。返回保留原文与城市，能重试。"
+      "acceptance": "缺模型直达导入参数；缺 Key 才进凭据编辑。返回保留原文与城市，能重试。",
+      "presentValidation": {
+        "status": "演示通过",
+        "observation": "缺模型回参数，缺 DS 凭据回相应配置，两条修复后均回原文继续。",
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+      }
     },
     {
       "id": "UI-20261124-D42",
@@ -467,7 +502,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5784",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932"
       ],
-      "acceptance": "任一字段无效时两者均不写入且反馈指向具体字段；两者有效时一次保存一致。"
+      "acceptance": "任一字段无效时两者均不写入且反馈指向具体字段；两者有效时一次保存一致。",
+      "presentValidation": {
+        "status": "局部通过",
+        "observation": "姓名草稿独立，空值错误返回。单角色入口焦点调整已保存，修后连续保存与取消需补证。",
+        "evidence": "evidence/figma-62-present/NAV-17-22-25.json"
+      }
     },
     {
       "id": "UI-20261124-D43",
@@ -478,7 +518,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5793",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785"
       ],
-      "acceptance": "在当前操作位置引导选择目标并保留输入，取消可退回。明确哪些动作需要目标。"
+      "acceptance": "在当前操作位置引导选择目标并保留输入，取消可退回。明确哪些动作需要目标。",
+      "presentValidation": {
+        "status": "已接线待复验",
+        "observation": "发送或附件缺目标进入选择工作目标。保留输入的整条复验待补。",
+        "evidence": "evidence/figma-62-present/figma-readback.json"
+      }
     },
     {
       "id": "UI-20261124-D44",
@@ -489,7 +534,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5802",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051"
       ],
-      "acceptance": "保留三条上限，满额时说明原因并提供可达的管理入口；释放名额后恢复新建。"
+      "acceptance": "保留三条上限，满额时说明原因并提供可达的管理入口；释放名额后恢复新建。",
+      "presentValidation": {
+        "status": "主要分支通过",
+        "observation": "正常两条创建第三条、满额进入管理、删除恢复新建和列表变化实点。空库待补。",
+        "evidence": "evidence/figma-62-present/actual-present-NAV21-visible-library-retest.json"
+      }
     },
     {
       "id": "UI-20261124-D45",
@@ -500,7 +550,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5811",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5820"
       ],
-      "acceptance": "空态、校验提示和成功/错误可区分；有破坏性的清除具备确认与取消。凭据保护继续生效。"
+      "acceptance": "空态、校验提示和成功/错误可区分；有破坏性的清除具备确认与取消。凭据保护继续生效。",
+      "presentValidation": {
+        "status": "主要分支通过",
+        "observation": "空凭据、清除确认和缺凭据回配置演示通过。最后一版三服务状态绑定未逐一复测。",
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+      }
     },
     {
       "id": "UI-20261124-D46",
@@ -512,7 +567,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051"
       ],
-      "acceptance": "用两条行程按 NAV-25 核实实际行为；设计明确跨行程同步或独立地图上下文。若同步，不能带着另一行程点位；若允许独立保存，须能识别地图上下文并可快速切到当前行程。"
+      "acceptance": "用两条行程按 NAV-25 核实实际行为；设计明确跨行程同步或独立地图上下文。若同步，不能带着另一行程点位；若允许独立保存，须能识别地图上下文并可快速切到当前行程。",
+      "presentValidation": {
+        "status": "原型通过",
+        "observation": "跨行程地图重置、同城独立选日、点位往返、杭州清单通过；真实地图相机归 #90。",
+        "evidence": "evidence/figma-62-present/markers-persistence-map-return.png"
+      }
     },
     {
       "id": "UI-20261124-D47",
@@ -535,7 +595,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5847",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5856"
       ],
-      "acceptance": "为待填写、部分完成和已完成提供可区分图标或文字，不只依赖颜色。点卡仍进入同一 Day，已填写状态对照 41、42。"
+      "acceptance": "为待填写、部分完成和已完成提供可区分图标或文字，不只依赖颜色。点卡仍进入同一 Day，已填写状态对照 41、42。",
+      "presentValidation": {
+        "status": "已接线待复验",
+        "observation": "待填写、部分完成、已完成由已选日或保存结果更新。三种画面和同日回程组合待补。",
+        "evidence": "evidence/figma-62-present/figma-readback.json"
+      }
     },
     {
       "id": "UI-20261124-D49",
@@ -566,7 +631,12 @@
       "figma": [
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5874"
       ],
-      "acceptance": "补画生成选项、键盘及系统栏安全区，Kotlin 保证生成按钮和系统手势区不重叠。分别验手势、三键、窄屏和大字的点击及回程。"
+      "acceptance": "补画生成选项、键盘及系统栏安全区，Kotlin 保证生成按钮和系统手势区不重叠。分别验手势、三键、窄屏和大字的点击及回程。",
+      "presentValidation": {
+        "status": "已接线待复验",
+        "observation": "320 大字探索可到导出选项及生成；Figma 组合点测、三键和键盘安全区待补。",
+        "evidence": "evidence/figma-62-present/figma-readback.json"
+      }
     },
     {
       "id": "UI-20261124-D52",
@@ -576,7 +646,12 @@
       "figma": [
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5883"
       ],
-      "acceptance": "缺项时把补全地点与交通作为主操作，清楚显示缺项和如何恢复。条件齐全后再突出准备队列，来回保持同一 Day。"
+      "acceptance": "缺项时把补全地点与交通作为主操作，清楚显示缺项和如何恢复。条件齐全后再突出准备队列，来回保持同一 Day。",
+      "presentValidation": {
+        "status": "已接线待复验",
+        "observation": "路段未齐时原导航入口引导回停留交通。缺项到齐备的返回组合待补。",
+        "evidence": "evidence/figma-62-present/figma-readback.json"
+      }
     },
     {
       "id": "UI-20261124-D53",
@@ -587,7 +662,12 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5892",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5901"
       ],
-      "acceptance": "打开时就显示可用前置条件和正确恢复入口，缺模型去模型选择，缺凭据去本服务配置。返回状态即时更新，仍由用户确认发起测试。"
+      "acceptance": "打开时就显示可用前置条件和正确恢复入口，缺模型去模型选择，缺凭据去本服务配置。返回状态即时更新，仍由用户确认发起测试。",
+      "presentValidation": {
+        "status": "局部通过",
+        "observation": "服务测试入口根据模型和凭据状态给恢复。缺 Key 触发实点，缺模型改选后回测试组合待补。",
+        "evidence": "evidence/figma-62-present/NAV-17-22-25.json"
+      }
     }
   ],
   "states": [
@@ -1462,7 +1542,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "行程 Day 2 与地图 Day 4 各自保持，两组往返截图相同。",
+        "result": "往返通过，长列表滚动未验证",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-02",
@@ -1472,7 +1558,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "行程到探索后返回，保留 Day 2。",
+        "result": "往返通过，长列表滚动未验证",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-03",
@@ -1482,7 +1574,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "行程到行程库后返回，保留 Day 2。",
+        "result": "往返通过，长列表滚动未验证",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-04",
@@ -1492,7 +1590,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "地图到行程后返回，日期与复测点位保持。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-05",
@@ -1502,7 +1606,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "地图到探索后返回，日期与主卡回显。",
+        "result": "往返通过，地图相机另验",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-06",
@@ -1512,7 +1622,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "地图到行程库后返回，日期和点位保持。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-07",
@@ -1522,7 +1638,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "结果会话到行程后回到同一 R08。",
+        "result": "往返通过，会话长列表滚动未验证",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-08",
@@ -1532,7 +1654,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "结果会话到地图后回到同一 R08。",
+        "result": "往返通过，会话长列表滚动未验证",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-09",
@@ -1542,7 +1670,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "结果会话到行程库后回到同一 R08。",
+        "result": "往返通过，会话长列表滚动未验证",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-10",
@@ -1552,7 +1686,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "行程库到行程再退回，库画面回显。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-11",
@@ -1562,7 +1702,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "行程库到地图再退回，库画面回显。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-12",
@@ -1572,7 +1718,13 @@
         44,
         90
       ],
-      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "行程库到探索再退回，库画面回显。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+      }
     },
     {
       "id": "NAV-13",
@@ -1583,7 +1735,13 @@
         65,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "选照片、旋转、预览、重调，逐层退到行程。最终截图与初始完全相同。",
+        "result": "Figma 相册示意通过",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-14",
@@ -1595,7 +1753,13 @@
         62,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "活动更多、添加、搜索逐层退回，重复打开逐层画面哈希一致。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-15",
@@ -1608,7 +1772,13 @@
         70,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "两个入口到详情与自定义编辑，选图标后取消重开，编辑画面恢复。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-16",
@@ -1622,7 +1792,13 @@
         67,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "单站、逐站、高德外跳确认中止和返回地图已点。过期结果经业务评估进入交通。",
+        "result": "原型范围通过，真实高德回程归 #90",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-17",
@@ -1635,7 +1811,13 @@
         93,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "日历、起终点、时间区间、预约、失效与交通回程分支实点。",
+        "result": "原型候选时间通过，自由时间录入由 Kotlin 验",
+        "evidence": "evidence/figma-62-present/NAV-17-22-25.json"
+      }
     },
     {
       "id": "NAV-18",
@@ -1647,7 +1829,13 @@
         70,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "R08 历史搜索、结果菜单、重命名取消、删除取消，退回原 R08。",
+        "result": "原型范围通过",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-19",
@@ -1660,7 +1848,13 @@
         91,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "两会话分别提交照片、文本与取消。R08 长图保存回执与源卡一致，分享逐层回。",
+        "result": "Figma 示意通过，Android 相册／分享回调归 #90",
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+      }
     },
     {
       "id": "NAV-20",
@@ -1673,7 +1867,13 @@
         94,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "模型与凭据分别引导恢复，回原文；旧稿、编辑、地点选择和预览回显实点。",
+        "result": "主要分支通过，提取失败后事务和原生服务另验",
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+      }
     },
     {
       "id": "NAV-21",
@@ -1685,7 +1885,13 @@
         94,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "新建第三条真实显示、满额、管理、删除杭州后列表缩减，再进入新建。",
+        "result": "主要分支通过，删除至空库未复验",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-22",
@@ -1697,7 +1903,13 @@
         59,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "四根设置正确回程。显示五项保存及重置通过。空凭据、姓名失败和 SDK 错误已触发。",
+        "result": "角色焦点与 SDK 回程已修，最后一版组合复验待补",
+        "evidence": "evidence/figma-62-present/NAV-17-22-25.json"
+      }
     },
     {
       "id": "NAV-23",
@@ -1710,7 +1922,13 @@
         69,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "附件与文本重复开关、遮罩和逐层退出实点通过。",
+        "result": "覆盖层通过，长时间线折叠后的滚动位置未验证",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-24",
@@ -1721,7 +1939,13 @@
         44,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "文件错误重试、取消、有效文件、备份恢复以及逐层回原库均实点。",
+        "result": "文件示意通过，启动恢复与系统回调归 #90",
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+      }
     },
     {
       "id": "NAV-25",
@@ -1733,7 +1957,13 @@
         69,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "北京和杭州切换、顶部地图与底栏独立日、杭州三种清单、同城选点返回均实际点测。",
+        "result": "原型范围通过，真实地图相机归 #90",
+        "evidence": "evidence/figma-62-present/NAV-17-22-25.json"
+      }
     },
     {
       "id": "NAV-26",
@@ -1745,7 +1975,19 @@
         44,
         90
       ],
-      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验",
+      "presentValidation": {
+        "executed": true,
+        "observation": "浏览器旋转视口、切标签和会话→附件→照片→相册的逐层取消均实点。",
+        "result": "浏览器可模拟子集通过，Android IME／系统返回归 #90",
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+      }
     }
-  ]
+  ],
+  "presentReview": {
+    "file": "figma-62-present-review.md",
+    "scenariosExecuted": 26,
+    "allCriteriaPassed": false,
+    "issueState": "open"
+  }
 }
