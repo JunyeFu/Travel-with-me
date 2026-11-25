@@ -1,0 +1,100 @@
+[
+  {
+    "label": "Close sheet",
+    "bounds": [
+      0,
+      0,
+      1080,
+      1737
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "分享行程",
+    "bounds": [
+      36,
+      1773,
+      228,
+      1845
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "五一北京行程.png",
+    "bounds": [
+      36,
+      1857,
+      423,
+      1929
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "关闭",
+    "bounds": [
+      936,
+      1785,
+      1008,
+      1857
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "复制分享信息",
+    "bounds": [
+      204,
+      1989,
+      492,
+      2061
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "打开系统分享",
+    "bounds": [
+      936,
+      1989,
+      1008,
+      2061
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "完成",
+    "bounds": [
+      492,
+      2184,
+      588,
+      2256
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

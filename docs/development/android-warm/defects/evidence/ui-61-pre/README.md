@@ -49,8 +49,8 @@
 | A_ATTACH · 配套页面/A_ATTACH-添加内容.png | [native/extra-attach.png](native/extra-attach.png) | 原 APK，实际入口 |
 | A_COMPOSE · 配套页面/A_COMPOSE-探索.png | [native/30-C07-keyboard.png](native/30-C07-keyboard.png) | 原 APK，实际入口 |
 | A_EXPORT · 配套页面/A_EXPORT-长图预览.png | [native/extra-share.png](native/extra-share.png) | 原 APK，实际入口 |
-| A_SAVED · 配套页面/A_SAVED-已保存到相册.png | 待补采 | 补采该入口与指定状态。 |
-| A_SHARE · 配套页面/A_SHARE-分享行程.png | 待补采 | 补采该入口与指定状态。 |
+| A_SAVED · 配套页面/A_SAVED-已保存到相册.png | [native/follow-save-preview.png](native/follow-save-preview.png) | 原 APK，实际入口 |
+| A_SHARE · 配套页面/A_SHARE-分享行程.png | [native/follow-share-sheet.png](native/follow-share-sheet.png) | 原 APK，实际入口 |
 | A_AVATAR · 配套页面/A_AVATAR-更换头像.png | [native/follow-avatar.png](native/follow-avatar.png) | 原 APK，实际入口 |
 | A_NAME · 配套页面/A_NAME-名字.png | [native/extra-name.png](native/extra-name.png) | 原 APK，实际入口 |
 | A_DEFAULTNAV · 配套页面/A_DEFAULTNAV-高德导航设置.png | [native/extra-defaultnav.png](native/extra-defaultnav.png) | 原 APK，实际入口 |
@@ -149,6 +149,8 @@
 - [native/follow-export-generated.png](native/follow-export-generated.png)（1080×2400）
 - [native/follow-handoff.png](native/follow-handoff.png)（1080×2400）
 - [native/follow-model.png](native/follow-model.png)（1080×2400）
+- [native/follow-save-preview.png](native/follow-save-preview.png)（1080×2400）
+- [native/follow-share-sheet.png](native/follow-share-sheet.png)（1080×2400）
 - [native/follow-test.png](native/follow-test.png)（1080×2400）
 - [native/large-new.png](native/large-new.png)（960×2400）
 - [native/large-地图.png](native/large-地图.png)（960×2400）

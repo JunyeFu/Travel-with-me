@@ -363,19 +363,19 @@
       "design": "配套页面/A_SAVED-已保存到相册.png",
       "id": "A_SAVED",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "native/follow-save-preview.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
     },
     {
       "design": "配套页面/A_SHARE-分享行程.png",
       "id": "A_SHARE",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "native/follow-share-sheet.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
     },
     {
       "design": "配套页面/A_AVATAR-更换头像.png",
@@ -942,6 +942,16 @@
     },
     {
       "path": "native/follow-model.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-save-preview.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-share-sheet.png",
       "width": 1080,
       "height": 2400
     },
