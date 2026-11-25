@@ -1,0 +1,34 @@
+{
+  "source": "saved Figma prototype reactions replayed against variable defaults",
+  "checks": [
+    "出发初始值",
+    "小时选择显示",
+    "日期选中态更新",
+    "确认弹层仅写出发草稿",
+    "两端草稿隔离",
+    "结束初始值",
+    "点遮罩取消不写入",
+    "再次打开恢复草稿",
+    "取消不写入分钟",
+    "确认安排提交两端",
+    "变化使旧评估失效",
+    "再次进入读取正式日期",
+    "当天设置返回丢弃未提交草稿"
+  ],
+  "touchSummary": [
+    {
+      "id": "269:3479",
+      "dayCount": 31,
+      "first": "日期时分/遮罩",
+      "hourCount": 24,
+      "minuteCount": 60
+    },
+    {
+      "id": "269:3568",
+      "dayCount": 31,
+      "first": "日期时分/遮罩",
+      "hourCount": 24,
+      "minuteCount": 60
+    }
+  ]
+}

@@ -51,4 +51,12 @@
 
 - 共享底栏的 5 个实例均为 628px 且居中。Figma 写入返回 12 条四根跳转和 20 个触区，H01 到 A_SETTINGS 到 A_DAY 的入口和返回已写入。保留原有两个流程入口。[Figma 行程画板](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807) · [Figma 实图](evidence/figma-62-picker/figma-home.png)。
 - 日期和时分已在 Figma 写入两个可编辑组件、三个实例画板。[出发时间](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3479) · [结束时间](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3568) · [窄屏大字](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3657)。默认和窄屏已检查 [Figma 出发实图](evidence/figma-62-picker/figma-departure.png) 与 [Figma 大字实图](evidence/figma-62-picker/figma-narrow.png)。
-- 日期与时分的选择、确认和关闭目前可在浏览器样板点测。Figma 样本画板的弹层与草稿交互，以及 Android 真实系统字号仍待核验。
+- 日期与时分的全量年月选择、确认和关闭可在浏览器样板点测。Android 真实系统字号仍待核验。
+
+## Figma 日期与时分交互
+
+从 [当天设置](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175) 的出发时间或目标结束进入各自的弹层。原型以 2026 年 5 月为行程样例，日期含 1–31 日，小时含 00–23，分钟含 00–59。选值更新选中态。点遮罩或取消仅关闭弹层，弹层内「确认」写回对应草稿，「确认安排」才提交两端。日期或时分变化保留既有评估失效逻辑。
+
+- [Figma 保存的动作回放](evidence/figma-62-picker/figma-action-replay.json)包含 13 项状态检查，覆盖选择、关闭、两端隔离、重新进入、保存后回读及丢弃未提交草稿。验证方式是读取 Figma 文件中已保存的变量和动作后回放。
+- 已视觉检查 [当天设置实图](evidence/figma-62-picker/wired-day.png)、[出发弹层实图](evidence/figma-62-picker/wired-departure.png) 和 [结束弹层实图](evidence/figma-62-picker/wired-end.png)。弹层截图是单独渲染，底层当天设置由原型展示时叠在遮罩后。
+- [Figma 交互写入脚本](figma-day-picker-interactions.use-figma.js)保留了原有当日设置写入。跨月、跨年、错误提示、实际 Android 字号及 Figma 演示态逐次点测仍需单独验收。
