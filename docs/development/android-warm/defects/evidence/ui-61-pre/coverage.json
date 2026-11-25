@@ -1133,7 +1133,8 @@
     {
       "path": "probe/settings-ui/system1.0-trip-settings.png",
       "width": 1080,
-      "height": 2400
+      "height": 2400,
+      "observedState": "P09 助手设置（长名称探针），文件名错配；请勿作为 A_SETTINGS 行程设置依据。"
     },
     {
       "path": "probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",

@@ -217,3 +217,7 @@
 
 - 两页通过探索 → 助手设置 → 模型与地图服务进入，补采后各打开与返回两次。空白凭据页显示未配置。绑定信息对应本次专用测试包。
 - 截图限制仅在本次 debuggable visualqa 包暂时取消。采集完成后恢复工作树，正式源码的保护保持生效。
+
+## 逐图审查发现的证据说明
+
+`probe/settings-ui/system1.0-trip-settings.png` 实际显示 P09「助手设置」及长名称，不能作为 A_SETTINGS 行程设置的证据。原图保留。行程设置实际入口见 [native/12-H01-settings.png](native/12-H01-settings.png)，库来源状态见 [A_SETTINGS_LIBRARY](probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png)。

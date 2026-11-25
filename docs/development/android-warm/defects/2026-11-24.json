@@ -2452,6 +2452,309 @@
         "pullRequest": "https://github.com/JunyeFu/Travel-with-me/pull/95",
         "result": "跨行程两入口进入杭州 Day 1 且无北京旧点位；同一行程地图保留 Day 2 独立点位；顶部入口同步行程 Day 3。"
       }
+    },
+    {
+      "id": "UI-20261124-D47",
+      "task": "W-B01",
+      "title": "已匹配地点的更换入口看起来像只读字段",
+      "state": "此次逐图发现并对照 Kotlin。控件状态及截图证据已核对，修后动态验证归 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:202",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:723"
+      ],
+      "observed": "地点和已有地址是可点击入口，但没有箭头或更换提示，同屏预约行却提示能进入下一页。设计稿也使用相同的只读样式。",
+      "acceptance": "在已有地点时用清楚的更换入口打开搜索，取消回同一编辑草稿。只读地点详情仍保持原语义，核对默认和 320dp/200%。",
+      "proof": {
+        "route": "E04",
+        "captures": [
+          "native/34-E04-name.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-319"
+        ],
+        "designState": "按对应页面同步设计。"
+      },
+      "maturityReview": {
+        "page": "E04",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/23",
+        "marked": [
+          {
+            "capture": "native/34-E04-name.png",
+            "rectPx": [
+              36,
+              510,
+              1008,
+              108
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 实现与同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D48",
+      "task": "UI-20261124-04",
+      "title": "时间评估当天设置未填写却显示对勾",
+      "state": "此次逐图发现并对照 Kotlin。控件状态及截图证据已核对，修后动态验证归 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:225",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:269"
+      ],
+      "observed": "起终点和时间均显示待选择、待填写，当天设置卡仍用对勾。源码对所有边界状态使用同一图标，容易把待办误读为完成。",
+      "acceptance": "为待填写、部分完成和已完成提供可区分图标或文字，不只依赖颜色。点卡仍进入同一 Day，已填写状态对照 41、42。",
+      "proof": {
+        "route": "T05",
+        "captures": [
+          "native/02-T05-Day1.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-502"
+        ],
+        "designState": "按对应页面同步设计。"
+      },
+      "maturityReview": {
+        "page": "T05",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+        "marked": [
+          {
+            "capture": "native/02-T05-Day1.png",
+            "rectPx": [
+              36,
+              830,
+              1008,
+              255
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 实现与同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D49",
+      "task": "W-U03",
+      "title": "SDK 绑定信息无法复制包名和 SHA-1",
+      "state": "此次逐图发现并对照 Kotlin。控件状态及截图证据已核对，修后动态验证归 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:261",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:265"
+      ],
+      "observed": "包名和跨行 SHA-1 作为静态文本显示，用户在控制台配置时需手抄，源码无复制或文本选取。截图为隔离空凭据包。",
+      "acceptance": "允许分别复制当前实际包名和完整 SHA-1，复制反馈清楚；未读到证书时提示原因。公开绑定信息与 API Key 输入隔离，验空白、测试包和普通包。",
+      "proof": {
+        "route": "A_SDK",
+        "captures": [
+          "native/credential-A_SDK.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2443"
+        ],
+        "designState": "按对应页面同步设计。"
+      },
+      "maturityReview": {
+        "page": "A_SDK",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+        "marked": [
+          {
+            "capture": "native/credential-A_SDK.png",
+            "rectPx": [
+              48,
+              302,
+              984,
+              418
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 实现与同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D50",
+      "task": "UI-20261124-01",
+      "title": "排版预览暴露没有动作的三点菜单",
+      "state": "此次逐图发现并对照 Kotlin。控件状态及截图证据已核对，修后动态验证归 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:237",
+        "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:117",
+        "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:167"
+      ],
+      "observed": "预览卡三点区域在 UI 树中为启用的点击控件，Kotlin 的预览给卡片两个空回调。只读示例看起来可进入更多。",
+      "acceptance": "Figma 和 Kotlin 把卡片定义为只读排版样例，保留实时视图变化并移除误导性三点入口和空点击语义；真实活动卡继续可点击。",
+      "proof": {
+        "route": "A_DISPLAY",
+        "captures": [
+          "native/extra-display.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=170-3049"
+        ],
+        "designState": "按对应页面同步设计。"
+      },
+      "maturityReview": {
+        "page": "A_DISPLAY",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+        "marked": [
+          {
+            "capture": "native/extra-display.png",
+            "rectPx": [
+              860,
+              340,
+              125,
+              150
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 实现与同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D51",
+      "task": "W-M02",
+      "title": "生成文件主按钮与系统手势提示重叠",
+      "state": "此次逐图发现并对照 Kotlin。控件状态及截图证据已核对，修后动态验证归 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:112",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:147",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:179"
+      ],
+      "observed": "手势提示出现在「生成文件」按钮下沿上方，普通长图预览有足够底部留白。截图确认重叠区域，触摸冲突需要实测。现有 A_EXPORT 图是文件生成后的预览。",
+      "acceptance": "补画生成选项、键盘及系统栏安全区，Kotlin 保证生成按钮和系统手势区不重叠。分别验手势、三键、窄屏和大字的点击及回程。",
+      "proof": {
+        "route": "导出行程（选项）",
+        "captures": [
+          "native/extra-share.png"
+        ],
+        "figma": [],
+        "designState": "Figma 需新增导出选项态；现有 A_EXPORT 对应生成后的长图预览。"
+      },
+      "maturityReview": {
+        "page": "导出行程（选项）",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+        "marked": [
+          {
+            "capture": "native/extra-share.png",
+            "rectPx": [
+              36,
+              2210,
+              1008,
+              190
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 实现与同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D52",
+      "task": "W-N03",
+      "title": "地点未齐时仍把准备队列作为主操作",
+      "state": "此次逐图发现并对照 Kotlin。控件状态及截图证据已核对，修后动态验证归 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/dayjourney/DayJourneyPage.kt:97",
+        "android/src/main/java/me/travel/journal/ui/dayjourney/DayJourneyPage.kt:124",
+        "android/src/main/java/me/travel/journal/application/DayJourneyActions.kt:27"
+      ],
+      "observed": "起终点均待补齐，「准备当天队列」仍可点击且最醒目。源码显示准备阶段后端校验路线，首屏却把当前可执行的补全置为次操作。",
+      "acceptance": "缺项时把补全地点与交通作为主操作，清楚显示缺项和如何恢复。条件齐全后再突出准备队列，来回保持同一 Day。",
+      "proof": {
+        "route": "A_DAYNAV",
+        "captures": [
+          "native/follow-daynav.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1842"
+        ],
+        "designState": "按对应页面同步设计。"
+      },
+      "maturityReview": {
+        "page": "A_DAYNAV",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/39",
+        "marked": [
+          {
+            "capture": "native/follow-daynav.png",
+            "rectPx": [
+              48,
+              2028,
+              984,
+              120
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 实现与同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D53",
+      "task": "W-U03",
+      "title": "连接测试的缺模型恢复入口出现过晚",
+      "state": "此次逐图发现并对照 Kotlin。控件状态及截图证据已核对，修后动态验证归 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:246",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:256",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsModel.kt:213"
+      ],
+      "observed": "进入页面已显示模型 ID 未选择，唯一底部主动作仍是开始测试。模型或凭据的配置操作要等用户先试错后才出现。",
+      "acceptance": "打开时就显示可用前置条件和正确恢复入口，缺模型去模型选择，缺凭据去本服务配置。返回状态即时更新，仍由用户确认发起测试。",
+      "proof": {
+        "route": "A_TEST",
+        "captures": [
+          "native/follow-test.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2418"
+        ],
+        "designState": "按对应页面同步设计。"
+      },
+      "maturityReview": {
+        "page": "A_TEST",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+        "marked": [
+          {
+            "capture": "native/follow-test.png",
+            "rectPx": [
+              36,
+              200,
+              1008,
+              2110
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 实现与同场景复验"
+        ]
+      }
     }
   ],
   "audit": {
@@ -2500,6 +2803,20 @@
       "repair": "沿用既有缺陷和修复卡，未覆盖的缺陷发新卡。每张受影响修复卡分别提交 Figma 和 Kotlin 成果，关联同一缺陷；#62 同步设计，#90 按同场景复验。",
       "status": "独立完成度复核进行中",
       "matrix": "2026-11-25-maturity-matrix.json"
+    },
+    "imageMaturityReview20261125": {
+      "availableScreenshots": 122,
+      "reviewedThisRound": 114,
+      "carriedPrior": 8,
+      "countsThisRound": {
+        "existing": 67,
+        "new_defect": 7,
+        "evidence_limit": 5,
+        "no_new": 34,
+        "index_mismatch": 1
+      },
+      "report": "2026-11-25-image-maturity-review.json",
+      "limits": "逐图设计完成度复核。探针、专用包、滚动中间态和系统界面按原来源标注。流程、动态状态与同候选复验继续归 #69/#90。"
     }
   },
   "issues": {
@@ -2523,7 +2840,9 @@
     "W-N01": "https://github.com/JunyeFu/Travel-with-me/issues/37",
     "W-U02": "https://github.com/JunyeFu/Travel-with-me/issues/44",
     "UI-20261124-14": "https://github.com/JunyeFu/Travel-with-me/issues/93",
-    "UI-20261124-15": "https://github.com/JunyeFu/Travel-with-me/issues/94"
+    "UI-20261124-15": "https://github.com/JunyeFu/Travel-with-me/issues/94",
+    "W-B01": "https://github.com/JunyeFu/Travel-with-me/issues/23",
+    "W-N03": "https://github.com/JunyeFu/Travel-with-me/issues/39"
   },
   "relationshipControls": [
     {
