@@ -1,0 +1,1305 @@
+{
+  "purpose": "覆盖整个暖色 Android 升级的逐页成熟度关卡。矩阵建立不代表已执行。",
+  "baselineSources": [
+    "2026-11-25-relations.json",
+    "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt"
+  ],
+  "acceptance": {
+    "everyState": "由独立子代理审查按钮识别、主次层级、反馈、焦点和错误恢复。默认尺寸全页验，适用的窄屏／系统 200%、键盘、空/无配置/加载/失败和外部返回同样覆盖。",
+    "candidate": "设计、运行候选和实际入口证据绑定。历史截图或探针作为参考，须从真实入口验证。",
+    "navigation": "每次记录来源、目标、层级、触发、返回方式及前后任务实体、滚动/输入。连续打开与折叠测试至少两轮，对支持折叠的内容和多层对话分别检查。",
+    "closure": "所有可达及设计状态都要有负责卡与可核的通过记录。外部条件未满足时标阻塞并开放复验；没有修复遗漏、待验或阻塞后再完成全量验收。"
+  },
+  "states": [
+    {
+      "id": "H01",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3271",
+      "preImage": "native/01-H01-Day1.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "M02",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499",
+      "preImage": "native/19-M02-Day3.png",
+      "preEvidenceLimit": "无有效 Key 的地图空态可对照。已加载高德底图另需同候选和有效配置。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "D_EDIT",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3628",
+      "preImage": "probe/itinerary-figma/figma-d_edit.png",
+      "preEvidenceLimit": "仅活动定向探针。验证普通包编辑、空白失焦和返回仍需同数据入口。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "D_SHOW",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-235",
+      "preImage": "native/17-D_SHOW-H01.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "E04",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-319",
+      "preImage": "native/34-E04-name.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "S05",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-402",
+      "preImage": "native/stay.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "T05",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-502",
+      "preImage": "native/02-T05-Day1.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "L06",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-681",
+      "preImage": "native/08-L06.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "C07",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809",
+      "preImage": "native/28-C07-top.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "R08",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-956",
+      "preImage": "native/result-chat.png",
+      "preEvidenceLimit": "长图卡已采，评估卡同屏及「查看当天安排」回程未拍。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "P09",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1130",
+      "preImage": "native/40-profile-settings.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "K10",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1205",
+      "preImage": "native/extra-services.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "X11",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1295",
+      "preImage": "probe/visual-media-figma/X11.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "Y12",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1339",
+      "preImage": "probe/visual-media-figma/Y12.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_SETTINGS",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1381",
+      "preImage": "native/12-H01-settings.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_PHOTO",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1424",
+      "preImage": "native/extra-photo.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_ICONS",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1451",
+      "preImage": "probe/itinerary-figma/figma-a_icons.png",
+      "preEvidenceLimit": "为定向探针，普通包从活动/自定义入口切换图标需复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_CUSTOM",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1488",
+      "preImage": "probe/itinerary-figma/figma-a_custom.png",
+      "preEvidenceLimit": "为定向探针，补正常入口的编辑取消和失焦。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TEXT",
+      "state": "files",
+      "group": "地点搜索与名称输入",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1543",
+      "preImage": "native/11-L06-rename.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_SEARCH",
+      "state": "files",
+      "group": "地点搜索与名称输入",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1582",
+      "preImage": "probe/itinerary-figma/figma-a_search.png",
+      "preEvidenceLimit": "活动搜索为探针图；实测搜索需同可分享地图条件。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TIME",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1611",
+      "preImage": "probe/itinerary-figma/figma-a_time.png",
+      "preEvidenceLimit": "探针来自活动编辑。S05 的手输、关闭和保存行为由源码确认，普通包对照需补采。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_APPOINTMENT",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1652",
+      "preImage": "probe/itinerary-figma/figma-a_appointment.png",
+      "preEvidenceLimit": "探针来自活动编辑。S05 实际目标截图、关闭重开和回程留给 #90。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DAY",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681",
+      "preImage": "native/03-A_DAY.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DAYPLACE",
+      "state": "files",
+      "group": "地点搜索与名称输入",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=110-3047",
+      "preImage": "native/37-A_DAYPLACE.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TRANSPORT",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1716",
+      "preImage": "native/transport.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_RESULT",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1751",
+      "preImage": "native/assessment-default-result.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_NAV",
+      "state": "files",
+      "group": "地图地点、路线和导航",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1786",
+      "preImage": "native/extra-routes.png",
+      "preEvidenceLimit": "截图为待核实或待更新。高德预填与外部回程需完整坐标和所需兼容版本。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_HANDOFF",
+      "state": "files",
+      "group": "地图地点、路线和导航",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1817",
+      "preImage": "native/follow-handoff.png",
+      "preEvidenceLimit": "图为未安装或版本无法处理，无法凭此核实已安装高德外跳/回程。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DAYNAV",
+      "state": "files",
+      "group": "地图地点、路线和导航",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1842",
+      "preImage": "native/follow-daynav.png",
+      "preEvidenceLimit": "图为队列准备态。开始、到站和结束需有效路线。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_MENU",
+      "state": "files",
+      "group": "行程覆盖层",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1877",
+      "preImage": "native/15-H01-menu.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_ADD",
+      "state": "files",
+      "group": "行程覆盖层",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1908",
+      "preImage": "native/16-H01-add.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TRIPMENU",
+      "state": "files",
+      "group": "行程覆盖层",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1939",
+      "preImage": "native/extra-tripmenu.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_NEW",
+      "state": "files",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1976",
+      "preImage": "native/09-A_NEW.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_IMPORT",
+      "state": "files",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2011",
+      "preImage": "native/22-A_IMPORT.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_HISTORY",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2036",
+      "preImage": "native/31-history.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_ADJUST",
+      "state": "files",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2067",
+      "preImage": "native/24-A_ADJUST-library.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_ATTACH",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2108",
+      "preImage": "native/extra-attach.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_COMPOSE",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2133",
+      "preImage": "native/30-C07-keyboard.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_EXPORT",
+      "state": "files",
+      "group": "导出、相册、分享和返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2168",
+      "preImage": "native/follow-export-generated.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_SAVED",
+      "state": "files",
+      "group": "导出、相册、分享和返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2199",
+      "preImage": "native/follow-save-preview.png",
+      "preEvidenceLimit": "图来自手动预览保存，探索同一 PNG 卡的直接保存未采相册回执。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_SHARE",
+      "state": "files",
+      "group": "导出、相册、分享和返回",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2224",
+      "preImage": "native/follow-share-sheet.png",
+      "preEvidenceLimit": "图来自手动长图预览，探索同一 PNG 的系统分享取消回程需同场景复核。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_AVATAR",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2253",
+      "preImage": "native/follow-avatar.png",
+      "preEvidenceLimit": "无头像与已有头像变体不可直接比构图；按角色选图后复核回程。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_NAME",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2280",
+      "preImage": "native/extra-name.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DEFAULTNAV",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2325",
+      "preImage": "native/extra-defaultnav.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_KEY",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2360",
+      "preImage": "native/credential-A_KEY.png",
+      "preEvidenceLimit": "隔离截图包实际入口，凭据为空。普通包截图保护与真实服务验证另行执行。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_MODEL",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2399",
+      "preImage": "native/follow-model.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TEST",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2418",
+      "preImage": "native/follow-test.png",
+      "preEvidenceLimit": "普通包实图为未测试，Figma 导出为成功状态，需要配置后复验结果变体。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_SDK",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2443",
+      "preImage": "native/credential-A_SDK.png",
+      "preEvidenceLimit": "隔离截图包实际入口，仅核包名、指纹、公用入口与返回；不代表 LIVE。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_ROTATED",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2462",
+      "preImage": "probe/visual-media-figma/A_ROTATED.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_ADJUSTED",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2506",
+      "preImage": "probe/visual-media-figma/A_ADJUSTED.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_HISTORY_SEARCH",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=44-2084",
+      "preImage": "native/extra-history-search.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_HISTORY_MENU",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2327",
+      "preImage": "native/32-history-menu.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_HISTORY_DELETE",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2633",
+      "preImage": "native/extra-history-delete.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DISPLAY",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=170-3049",
+      "preImage": "native/extra-display.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_SETTINGS_LIBRARY",
+      "state": "supplementalStates",
+      "group": "设置、头像与服务配置",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2648",
+      "preImage": "probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_IMPORT_SOURCE",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2705",
+      "preImage": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TRIP_MANAGE",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2753",
+      "preImage": "probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TRIP_DELETE",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2767",
+      "preImage": "probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_TRIP_DELETE_OTHER",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2790",
+      "preImage": "probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DRAFT_EDIT",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=231-2813",
+      "preImage": "probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DRAFT_EDIT_NEXT",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=233-2773",
+      "preImage": "probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DRAFT_PICK_PLACE",
+      "state": "supplementalStates",
+      "group": "地点搜索与名称输入",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=233-2794",
+      "preImage": "probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_IMPORT_OPTIONS",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=237-2793",
+      "preImage": "probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_DRAFT_OPTIONS",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=237-2805",
+      "preImage": "probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png",
+      "preEvidenceLimit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "T05",
+      "state": "conditionalStates",
+      "group": "根导航、日期、卡片与显示",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-502",
+      "preImage": "native/assessment-expired-overview.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_RESULT",
+      "state": "conditionalStates",
+      "group": "当天、停留、交通和评估",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1751",
+      "preImage": "native/assessment-expired-result.png",
+      "preEvidenceLimit": "",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    },
+    {
+      "id": "A_NAV",
+      "state": "conditionalStates",
+      "group": "地图地点、路线和导航",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1786",
+      "preImage": "native/routes-stale.png",
+      "preEvidenceLimit": "截图为待核实或待更新。高德预填与外部回程需完整坐标和所需兼容版本。",
+      "findingIssue": 69,
+      "retestIssue": 90,
+      "status": "待成熟度逐页签核"
+    }
+  ],
+  "runtimeRoutes": [
+    {
+      "symbol": "Tools",
+      "page": "tools",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "工具与系统过渡；区分实际可见页面和短暂桥接态",
+      "status": "待验"
+    },
+    {
+      "symbol": "EventEdit",
+      "page": "E04",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "EventMap",
+      "page": "M02",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "Assessment",
+      "page": "T05",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "Days",
+      "page": "manage-days",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "日期管理；验证未排期/已有活动时变更后的返回",
+      "status": "待验"
+    },
+    {
+      "symbol": "NewTrip",
+      "page": "A_NEW",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "TripSettings",
+      "page": "A_SETTINGS",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "DeleteTrip",
+      "page": "delete-trip",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "删除入口和确认；与 A_TRIP_DELETE 对照来源",
+      "status": "待验"
+    },
+    {
+      "symbol": "Guide",
+      "page": "A_IMPORT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "Services",
+      "page": "K10",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "Share",
+      "page": "A_SHARE",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "Import",
+      "page": "import-core",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "核心 JSON 导入和恢复；系统选择器与核对预览",
+      "status": "待验"
+    },
+    {
+      "symbol": "History",
+      "page": "A_HISTORY",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "AssessmentResult",
+      "page": "A_RESULT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "DayBoundaries",
+      "page": "A_DAY",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "DayArrange",
+      "page": "S05",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "DayTransport",
+      "page": "A_TRANSPORT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "Itinerary",
+      "page": "D_SHOW",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "Media",
+      "page": "X11",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "AssistantSettings",
+      "page": "P09",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "RenameTrip",
+      "page": "trip-name",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "设置旧名称管理入口；D25 对照 A_TEXT",
+      "status": "待验"
+    },
+    {
+      "symbol": "DefaultNavigation",
+      "page": "A_DEFAULTNAV",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "ExploreHandoff",
+      "page": "C07",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "DayRoute",
+      "page": "A_NAV",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "SingleHandoff",
+      "page": "A_HANDOFF",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "DayJourney",
+      "page": "A_DAYNAV",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "AgentPreview",
+      "page": "agent-preview",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "对话草稿预览；D27 对照 A_ADJUST",
+      "status": "待验"
+    },
+    {
+      "symbol": "AgentExportPreview",
+      "page": "A_EXPORT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "DisplaySettings",
+      "page": "A_DISPLAY",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "ConnectionTest",
+      "page": "A_TEST",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "LibraryImportSource",
+      "page": "A_IMPORT_SOURCE",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    },
+    {
+      "symbol": "LibraryManageTrips",
+      "page": "A_TRIP_MANAGE",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "scope": "与设计/截图矩阵关联并沿实际入口核对",
+      "status": "待验"
+    }
+  ],
+  "additionalSurfaces": [
+    {
+      "id": "A_BACKUP",
+      "scope": "完整备份、文件选择与恢复预览",
+      "status": "待验"
+    },
+    {
+      "id": "K_RECOVERY",
+      "scope": "启动损坏恢复页、重试及退出",
+      "status": "待验"
+    },
+    {
+      "id": "PLATFORM_PICKER",
+      "scope": "系统照片/文件选择、取消/授权",
+      "status": "待验"
+    },
+    {
+      "id": "PLATFORM_SHARE",
+      "scope": "系统分享菜单、取消及回调",
+      "status": "待验"
+    },
+    {
+      "id": "PLATFORM_AMAP",
+      "scope": "高德外部导航与回前台",
+      "status": "待验"
+    },
+    {
+      "id": "A_CREDENTIAL_OVERVIEW",
+      "scope": "凭据管理与重置确认",
+      "status": "待验"
+    }
+  ],
+  "navigationScenarios": [
+    {
+      "id": "NAV-01",
+      "recipe": "H01 行程→底栏 M02 地图→再回 H01 行程。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-02",
+      "recipe": "H01 行程→底栏 C07 探索→再回 H01 行程。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-03",
+      "recipe": "H01 行程→底栏 L06 行程库→再回 H01 行程。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-04",
+      "recipe": "M02 地图→底栏 H01 行程→再回 M02 地图。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-05",
+      "recipe": "M02 地图→底栏 C07 探索→再回 M02 地图。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-06",
+      "recipe": "M02 地图→底栏 L06 行程库→再回 M02 地图。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-07",
+      "recipe": "C07 探索→底栏 H01 行程→再回 C07 探索。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-08",
+      "recipe": "C07 探索→底栏 M02 地图→再回 C07 探索。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-09",
+      "recipe": "C07 探索→底栏 L06 行程库→再回 C07 探索。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-10",
+      "recipe": "L06 行程库→底栏 H01 行程→再回 L06 行程库。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-11",
+      "recipe": "L06 行程库→底栏 M02 地图→再回 L06 行程库。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-12",
+      "recipe": "L06 行程库→底栏 C07 探索→再回 L06 行程库。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-13",
+      "recipe": "H01→设置→封面选择→系统选择器→裁剪→预览→重新调整；逐层返回",
+      "expected": "选中行程、日期、源图与旋转草稿保持；取消不应用，确认只应用一次",
+      "issues": [
+        44,
+        65,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-14",
+      "recipe": "H01→活动更多→在后面添加→搜索地点→取消→返回活动列表；重复打开和关闭",
+      "expected": "活动锚点和时间线滚动恢复；取消不创建；覆盖层动作无串位",
+      "issues": [
+        23,
+        44,
+        62,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-15",
+      "recipe": "H01/M02→同一地点详情→编辑→改图标或自定义→收起→再展开→取消或确认；按来源逐层返回",
+      "expected": "同一资料，保存与取消语义明确；地图保持点位或行程保持滚动",
+      "issues": [
+        23,
+        44,
+        63,
+        70,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-16",
+      "recipe": "M02→路线→逐站导航→取消外部导航；已过期路线→路段交通→返回地图",
+      "expected": "地图 Day、地点、路线选择恢复；外部失败可继续，旧候选不当作已验",
+      "issues": [
+        37,
+        38,
+        39,
+        44,
+        67,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-17",
+      "recipe": "H01→评估→当天设置→地点搜索/时间选择；停留→时间/预约；过期结果→交通",
+      "expected": "日期、草稿、结果归属保持；二级确认不会越层写入；失败可定点修复",
+      "issues": [
+        44,
+        64,
+        92,
+        93,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-18",
+      "recipe": "C07/R08→会话历史→搜索→菜单→重命名或删除确认→取消→原会话；重复",
+      "expected": "会话、查询、原卡、滚动和当前输入保持，子层关闭不切错会话",
+      "issues": [
+        20,
+        44,
+        70,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-19",
+      "recipe": "C07/R08→附件→照片选择/行程文本→取消与提交；R08→长图预览→保存或系统分享→逐层退回",
+      "expected": "工作目标、卡片、草稿和文件保持；外部回调只消费一次",
+      "issues": [
+        22,
+        35,
+        44,
+        91,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-20",
+      "recipe": "L06→设置→导入→模型参数/凭据→提取→草稿编辑→选点→预览；取消与重新打开",
+      "expected": "原攻略、城市、模型、旧稿及封面保持；取消不静默替换，不错回根",
+      "issues": [
+        24,
+        44,
+        71,
+        94,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-21",
+      "recipe": "L06→设置→管理→删除确认→返回；满额/空库→管理；有行程和空库分别验证",
+      "expected": "仅明确确认后删除；目标不串位；库列表及上下文重读正确",
+      "issues": [
+        24,
+        44,
+        94,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-22",
+      "recipe": "四根各自打开设置→资料/名字/显示或服务→SDK 绑定→凭据或测试→返回",
+      "expected": "角色、服务、来源和未提交资料保留；键盘关闭、返回和保存分级",
+      "issues": [
+        44,
+        45,
+        59,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-23",
+      "recipe": "支持折叠的时间线、列表/草稿、覆盖层或输入区连做展开→折叠→再展开，再走返回",
+      "expected": "仅顶部可交互，底层可恢复；滚动、已选实体和草稿符合界面合同，无残留遮罩或重复提交",
+      "issues": [
+        43,
+        44,
+        66,
+        69,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-24",
+      "recipe": "导入或恢复→系统文件选择→确认或取消；备份/恢复/启动错误工具页→重试与退出",
+      "expected": "可回真实调用者；取消无写入；系统结果不重放；合格证据标注 fixture 与实机",
+      "issues": [
+        41,
+        44,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-25",
+      "recipe": "北京地图选点→行程库→打开杭州 Day1→底栏地图，与行程页顶部地图对照；回北京再选 Day",
+      "expected": "明确两入口跨行程行为并验证实际旅程、日期和点位。独立地图选择若要保留，需清楚呈现且排除旧点位错误复用",
+      "issues": [
+        44,
+        62,
+        69,
+        90
+      ],
+      "status": "待验"
+    },
+    {
+      "id": "NAV-26",
+      "recipe": "深层页开启键盘、转屏或回到前台后，用系统返回、顶部返回、取消、外部取消逐层恢复",
+      "expected": "每次只消耗适用的一层；焦点、遮罩、滚动和内容安全恢复；外部态注明条件",
+      "issues": [
+        41,
+        43,
+        44,
+        90
+      ],
+      "status": "待验"
+    }
+  ]
+}

@@ -2399,6 +2399,54 @@
           "Kotlin 实现和同场景复验"
         ]
       }
+    },
+    {
+      "id": "UI-20261124-D46",
+      "task": "W-U02",
+      "title": "跨行程切换后顶部地图与底栏地图读取不同的行程来源",
+      "state": "同一 Kotlin 候选的路径差异已核；北京／杭州实际切换与设计期望待定向复验。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:217",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:220",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:242",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:443",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:913"
+      ],
+      "observed": "库打开杭州更新行程根选择，底栏地图只切根并读取旧地图选择。行程顶部地图写入当前行程/Day。现场验证旧点位是否保留及是否符合允许的独立地图语义。",
+      "acceptance": "用两条行程按 NAV-25 核实实际行为；设计明确跨行程同步或独立地图上下文。若同步，不能带着另一行程点位；若允许独立保存，须能识别地图上下文并可快速切到当前行程。",
+      "proof": {
+        "route": "北京地图选点→行程库→杭州 Day 1→底栏地图；同一 H01 顶部地图作对照。",
+        "captures": [
+          "native/19-M02-Day3.png",
+          "native/08-L06.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-681"
+        ],
+        "limits": "#61 截图验证入口及基线状态，尚无一次串联双行程的运行证据。"
+      },
+      "maturityReview": {
+        "page": "H01/M02/L06",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/44",
+        "marked": [
+          {
+            "capture": "native/19-M02-Day3.png",
+            "rectPx": [
+              36,
+              90,
+              1008,
+              150
+            ]
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 根跳转和状态规则",
+          "Kotlin 状态迁移与实际回程"
+        ]
+      }
     }
   ],
   "audit": {
@@ -2434,7 +2482,8 @@
       "scope": ["控件可辨识与主次层级", "输入与交互状态", "失败恢复与来源回程", "窄屏、大字与键盘可用性"],
       "evidence": ["页面与状态", "入口与截图像素区域", "Figma 节点与 Kotlin 锚点", "用户影响与严重度", "可复验的通过条件"],
       "repair": "沿用既有缺陷和修复卡，未覆盖的缺陷发新卡。每张受影响修复卡分别提交 Figma 和 Kotlin 成果，关联同一缺陷；#62 同步设计，#90 按同场景复验。",
-      "status": "独立完成度复核进行中"
+      "status": "独立完成度复核进行中",
+      "matrix": "2026-11-25-maturity-matrix.json"
     }
   },
   "issues": {
@@ -2456,6 +2505,7 @@
     "W-M02": "https://github.com/JunyeFu/Travel-with-me/issues/35",
     "W-U03": "https://github.com/JunyeFu/Travel-with-me/issues/45",
     "W-N01": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+    "W-U02": "https://github.com/JunyeFu/Travel-with-me/issues/44",
     "UI-20261124-14": "https://github.com/JunyeFu/Travel-with-me/issues/93",
     "UI-20261124-15": "https://github.com/JunyeFu/Travel-with-me/issues/94"
   },
