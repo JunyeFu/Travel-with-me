@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="70dp" android:height="70dp" android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/brand_clay" />
+        </shape>
+    </item>
+    <item android:width="108dp" android:height="108dp" android:gravity="center"
+        android:drawable="@drawable/brand_icon_foreground" />
+</layer-list>

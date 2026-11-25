@@ -1,0 +1,20 @@
+{
+  "launcherIconBounds": [
+    287,
+    2002,
+    540,
+    2328
+  ],
+  "coldLaunch": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 2366\r\nWaitTime: 2370\r\nComplete",
+  "homeLabels": [
+    "行程",
+    "打开地图",
+    "行程设置",
+    "行程封面",
+    "五一北京行程",
+    "北京 · 4天 · 16个地点",
+    "时间评估",
+    "全部"
+  ],
+  "warmResumeSameProcess": true
+}

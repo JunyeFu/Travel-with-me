@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TravelJournal" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/brand_launch_surface</item>
+    </style>
+
+    <style name="Theme.TravelJournal.LaunchBase" parent="Theme.TravelJournal">
+        <item name="android:statusBarColor">@color/brand_launch_surface</item>
+        <item name="android:navigationBarColor">@color/brand_launch_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.TravelJournal.Starting" parent="Theme.TravelJournal.LaunchBase">
+        <item name="android:windowBackground">@drawable/brand_launch_window</item>
+    </style>
+</resources>

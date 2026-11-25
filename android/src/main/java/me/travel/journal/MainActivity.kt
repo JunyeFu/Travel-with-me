@@ -63,6 +63,7 @@ val surface = WarmColors.card
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_TravelJournal)
         super.onCreate(savedInstanceState)
         val app = application as JournalApplication
         setContent {
