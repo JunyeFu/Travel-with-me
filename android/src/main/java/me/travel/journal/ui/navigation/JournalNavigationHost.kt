@@ -909,7 +909,14 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             roots.SaveableStateProvider(navigation.root.name) {
                 if (navigation.root == WarmRootDestination.trip && trip != null) {
                     itineraryContent(trip.getString("id"), navigation.selection.dayId,
-                        bottomBar = { WarmRootBar(navigation.root, ::switchRoot) })
+                        bottomBar = {
+                            WarmRootBar(navigation.root, onSelect = { destination ->
+                                if (destination == WarmRootDestination.map && !workspaceBusy) {
+                                    navigation.openMapTabFromItinerary(trip.getString("id"), navigation.selection.dayId)
+                                    message = ""
+                                } else switchRoot(destination)
+                            })
+                        })
                 } else if (navigation.root == WarmRootDestination.map && trip != null) {
                     mapContent(trip.getString("id"), navigation.selection.dayId, navigation.selection.eventId, null)
                 } else if (navigation.root == WarmRootDestination.library) {

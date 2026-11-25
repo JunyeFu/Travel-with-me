@@ -83,7 +83,7 @@ object WarmRootNavigationChecks {
         daySync.select(mapPoint)
         daySync.selectRoot(tripRoot)
         daySync.selectItineraryDay("trip-a", "day-b")
-        daySync.selectRoot(mapRoot)
+        daySync.openMapTabFromItinerary("trip-a", "day-b")
         val ordinaryReturn = daySync.selection == mapPoint
         daySync.selectRoot(tripRoot)
         daySync.selectItineraryDay("trip-a", "day-a")
@@ -96,6 +96,14 @@ object WarmRootNavigationChecks {
         val unscheduled = JournalNavigation.restore(parcel(daySync.save())).apply { reconcile(workspace) }
         check("U02-h01-map-all-and-unscheduled-stay-distinct", allOnMap &&
             unscheduled.selections.getValue(mapRoot) == RootSelection("trip-a", "") && unscheduled.selection.dayId == "")
+        val tripSwitch = JournalNavigation().apply { reconcile(workspace) }
+        tripSwitch.select(mapPoint, mapRoot)
+        tripSwitch.select(RootSelection("trip-b", "other-day"), tripRoot)
+        tripSwitch.openMapTabFromItinerary("trip-b", "other-day")
+        val restoredMapTab = JournalNavigation.restore(parcel(tripSwitch.save()))
+        check("U02-map-tab-follows-a-different-itinerary-trip", restoredMapTab.root == mapRoot &&
+            restoredMapTab.selection == RootSelection("trip-b", "other-day") &&
+            restoredMapTab.selections.getValue(tripRoot) == RootSelection("trip-b", "other-day"))
         restored.selectRoot(WarmRootDestination.map)
         restored.open(JournalScreen.Tools)
         restored.open(JournalScreen.Services)
