@@ -1,11 +1,6 @@
 {
-  "launcherIconBounds": [
-    821,
-    1833,
-    1018,
-    2056
-  ],
-  "coldLaunch": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 4684\r\nWaitTime: 4688\r\nComplete",
+  "coldLaunch": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 1675\r\nWaitTime: 1678\r\nComplete",
+  "warmResumeSameProcess": true,
   "homeLabels": [
     "行程",
     "打开地图",
@@ -16,13 +11,14 @@
     "时间评估",
     "全部"
   ],
-  "warmResumeSameProcess": true,
-  "apkSha256": "19b414d1a4fef8a15bb16b3f3e6a8b93266d4836b7a16c513359b1310a110e0f",
-  "device": "Pixel 9a / Android 15 / 1080×2400",
-  "iconShapes": {
-    "roundedSquare": "Rendered from the packaged adaptive icon vectors and palette with a rounded-square reference mask",
-    "circle": "Pixel Launcher application drawer"
+  "apkSha256": "fb18832409cd73a60737b182c0514f9ddb495b48608beb2729985db8a89244c6",
+  "device": "Pixel 9a / Android 15 / 1080×2400 / 480dpi",
+  "splashFrame": "launch-07.png",
+  "splashLayout": {
+    "wordmarkWidthDp": 150,
+    "brushVisibleAtBothEdges": true,
+    "wordmarkWidthPx": 450,
+    "artworkViewportWidthPx": 1080
   },
-  "iconObservation": "Cream background, route with matching round endpoints, and a detached pin directly above the right endpoint.",
-  "splashEvidenceCommit": "8c9a02d2bc53018a647558f517a057b4f257b918"
+  "launcherEvidenceCommit": "a5a5a78d0df3aac1f3a8ddf5af6de0c38acbe9e0"
 }

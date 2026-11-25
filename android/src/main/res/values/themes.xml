@@ -11,7 +11,5 @@
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 
-    <style name="Theme.TravelJournal.Starting" parent="Theme.TravelJournal.LaunchBase">
-        <item name="android:windowBackground">@drawable/brand_launch_window</item>
-    </style>
+    <style name="Theme.TravelJournal.Starting" parent="Theme.TravelJournal.LaunchBase" />
 </resources>
