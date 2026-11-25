@@ -1,0 +1,100 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      72,
+      120,
+      144,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "连接测试",
+    "bounds": [
+      180,
+      114,
+      1044,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "DeepSeek",
+    "bounds": [
+      48,
+      288,
+      277,
+      360
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "模型ID",
+    "bounds": [
+      48,
+      408,
+      173,
+      468
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "未选择",
+    "bounds": [
+      48,
+      468,
+      192,
+      540
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "尚未测试",
+    "bounds": [
+      48,
+      588,
+      240,
+      660
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "开始测试",
+    "bounds": [
+      444,
+      2196,
+      636,
+      2268
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "label": "探索",
+    "bounds": [
+      36,
+      114,
+      756,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "会话历史",
+    "bounds": [
+      792,
+      120,
+      864,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "助手设置",
+    "bounds": [
+      936,
+      120,
+      1008,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "工作目标",
+    "bounds": [
+      84,
+      288,
+      252,
+      348
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "五一北京行程 · 全部日期",
+    "bounds": [
+      84,
+      348,
+      634,
+      420
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "小林",
+    "bounds": [
+      168,
+      534,
+      252,
+      594
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京四日慢游，封面用天坛照片。",
+    "bounds": [
+      84,
+      636,
+      804,
+      708
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "随行",
+    "bounds": [
+      168,
+      846,
+      252,
+      906
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "我按五一北京行程安排四日路线。先确认草稿，再保存到当前行程。",
+    "bounds": [
+      84,
+      948,
+      996,
+      1092
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "小林",
+    "bounds": [
+      168,
+      1158,
+      252,
+      1218
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "添加内容",
+    "bounds": [
+      60,
+      1359,
+      132,
+      1431
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "输入消息",
+    "bounds": [
+      240,
+      1269,
+      408,
+      1329
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "发送",
+    "bounds": [
+      912,
+      1359,
+      1008,
+      1431
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "false"
+  }
+]

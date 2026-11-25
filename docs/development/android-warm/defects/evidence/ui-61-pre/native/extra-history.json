@@ -1,0 +1,128 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      60,
+      120,
+      132,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "会话历史",
+    "bounds": [
+      168,
+      114,
+      888,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "新建会话",
+    "bounds": [
+      924,
+      120,
+      996,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "搜索会话",
+    "bounds": [
+      204,
+      312,
+      396,
+      384
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "更早",
+    "bounds": [
+      36,
+      456,
+      120,
+      516
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京四日慢旅行",
+    "bounds": [
+      198,
+      570,
+      534,
+      642
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "第5条测试消息，到达亮马河后慢走，在蓝色港湾吃午饭。到达亮马河后慢走，在蓝色港湾吃午饭。到达亮马河后慢走，在蓝色港湾吃午饭。到达亮马河后慢走，在蓝色港湾吃午饭。到达亮马河后慢走，在蓝色港湾吃午饭。到达亮马河后慢走，在蓝色港湾吃午饭。",
+    "bounds": [
+      198,
+      642,
+      867,
+      762
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "10月9日",
+    "bounds": [
+      891,
+      546,
+      1044,
+      606
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京四日慢旅行，更多",
+    "bounds": [
+      936,
+      630,
+      1008,
+      702
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

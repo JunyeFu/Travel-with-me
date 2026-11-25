@@ -1,0 +1,128 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      60,
+      120,
+      132,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "时间评估",
+    "bounds": [
+      168,
+      114,
+      912,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "路线需要更新",
+    "bounds": [
+      36,
+      264,
+      324,
+      336
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "更新相关路段的耗时后再评估。",
+    "bounds": [
+      36,
+      360,
+      708,
+      432
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "起点",
+    "bounds": [
+      72,
+      516,
+      309,
+      588
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "朝阳公园",
+    "bounds": [
+      333,
+      516,
+      1008,
+      588
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "终点",
+    "bounds": [
+      72,
+      732,
+      309,
+      804
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "汉庭酒店（通州会议中心店）",
+    "bounds": [
+      333,
+      732,
+      1008,
+      804
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "返回停留与交通",
+    "bounds": [
+      372,
+      924,
+      708,
+      996
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

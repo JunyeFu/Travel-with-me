@@ -1,0 +1,226 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      72,
+      120,
+      144,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "地点详情",
+    "bounds": [
+      180,
+      114,
+      852,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "编辑",
+    "bounds": [
+      900,
+      120,
+      996,
+      192
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "亮马河漫步",
+    "bounds": [
+      42,
+      264,
+      342,
+      348
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "亮马河国际风情水岸",
+    "bounds": [
+      114,
+      354,
+      492,
+      414
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 3 · 上午",
+    "bounds": [
+      42,
+      420,
+      295,
+      480
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "在地图查看",
+    "bounds": [
+      42,
+      504,
+      1038,
+      840
+    ],
+    "class": "android.widget.Button",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "计划时间",
+    "bounds": [
+      162,
+      920,
+      354,
+      980
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "09:15 — 10:45",
+    "bounds": [
+      378,
+      912,
+      1038,
+      984
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "停留时长",
+    "bounds": [
+      162,
+      1088,
+      354,
+      1148
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "90分钟",
+    "bounds": [
+      378,
+      1080,
+      1038,
+      1152
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地点",
+    "bounds": [
+      162,
+      1256,
+      354,
+      1316
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "亮马河国际风情水岸",
+    "bounds": [
+      378,
+      1248,
+      1038,
+      1320
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地址",
+    "bounds": [
+      162,
+      1424,
+      354,
+      1484
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "朝阳公园路6号蓝色港湾",
+    "bounds": [
+      378,
+      1416,
+      1038,
+      1488
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "新增自定义信息",
+    "bounds": [
+      78,
+      1572,
+      150,
+      1644
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

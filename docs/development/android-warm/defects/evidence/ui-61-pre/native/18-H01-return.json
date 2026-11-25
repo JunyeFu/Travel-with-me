@@ -1,0 +1,464 @@
+[
+  {
+    "label": "行程",
+    "bounds": [
+      36,
+      102,
+      756,
+      186
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "打开地图",
+    "bounds": [
+      792,
+      108,
+      864,
+      180
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程设置",
+    "bounds": [
+      936,
+      108,
+      1008,
+      180
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程封面",
+    "bounds": [
+      456,
+      216,
+      1044,
+      608
+    ],
+    "class": "android.widget.ImageView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "五一北京行程",
+    "bounds": [
+      84,
+      240,
+      444,
+      324
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京 · 4天 · 16个地点",
+    "bounds": [
+      84,
+      324,
+      525,
+      384
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "时间评估",
+    "bounds": [
+      192,
+      476,
+      384,
+      548
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "全部",
+    "bounds": [
+      75,
+      674,
+      159,
+      734
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "Day 1",
+    "bounds": [
+      261,
+      674,
+      368,
+      734
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "Day 2",
+    "bounds": [
+      470,
+      674,
+      577,
+      734
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "Day 3",
+    "bounds": [
+      679,
+      674,
+      786,
+      734
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 4",
+    "bounds": [
+      888,
+      674,
+      995,
+      734
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "08:30",
+    "bounds": [
+      90,
+      878,
+      204,
+      938
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "从酒店出发",
+    "bounds": [
+      396,
+      812,
+      636,
+      884
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "汉庭酒店(通州会议中心店)",
+    "bounds": [
+      396,
+      884,
+      852,
+      1004
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "从酒店出发，更多",
+    "bounds": [
+      912,
+      872,
+      984,
+      944
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "驾车 · 约35分钟",
+    "bounds": [
+      384,
+      1060,
+      700,
+      1120
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "09:15",
+    "bounds": [
+      90,
+      1208,
+      204,
+      1268
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "10:45",
+    "bounds": [
+      90,
+      1268,
+      204,
+      1328
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "亮马河漫步",
+    "bounds": [
+      396,
+      1202,
+      636,
+      1274
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "亮马河国际风情水岸",
+    "bounds": [
+      396,
+      1274,
+      774,
+      1334
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "亮马河漫步，更多",
+    "bounds": [
+      912,
+      1232,
+      984,
+      1304
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "步行 · 约12分钟",
+    "bounds": [
+      384,
+      1396,
+      700,
+      1456
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "11:00",
+    "bounds": [
+      90,
+      1544,
+      204,
+      1604
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "12:00",
+    "bounds": [
+      90,
+      1604,
+      204,
+      1664
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "蓝色港湾午餐",
+    "bounds": [
+      396,
+      1538,
+      684,
+      1610
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "SOLANA蓝色港湾",
+    "bounds": [
+      396,
+      1610,
+      726,
+      1670
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "蓝色港湾午餐，更多",
+    "bounds": [
+      912,
+      1568,
+      984,
+      1640
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "添加活动",
+    "bounds": [
+      888,
+      1920,
+      1032,
+      2064
+    ],
+    "class": "android.widget.Button",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程",
+    "bounds": [
+      120,
+      2244,
+      204,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地图",
+    "bounds": [
+      372,
+      2244,
+      456,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "探索",
+    "bounds": [
+      624,
+      2244,
+      708,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程库",
+    "bounds": [
+      855,
+      2244,
+      981,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

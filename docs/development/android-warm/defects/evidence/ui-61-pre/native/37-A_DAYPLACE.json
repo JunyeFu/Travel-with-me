@@ -1,0 +1,142 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      60,
+      120,
+      132,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "选择起点",
+    "bounds": [
+      168,
+      114,
+      912,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "常用地点",
+    "bounds": [
+      36,
+      456,
+      204,
+      516
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京南站",
+    "bounds": [
+      198,
+      573,
+      390,
+      645
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "丰台区 · 永外大街车站路12号",
+    "bounds": [
+      198,
+      645,
+      766,
+      705
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "汉庭酒店(通州会议中心店)",
+    "bounds": [
+      198,
+      795,
+      760,
+      867
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "通州区 · 酒店",
+    "bounds": [
+      198,
+      867,
+      468,
+      927
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "Search",
+    "bounds": [
+      36,
+      264,
+      1044,
+      432
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "搜索地点",
+    "bounds": [
+      192,
+      312,
+      384,
+      384
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "清除",
+    "bounds": [
+      924,
+      312,
+      996,
+      384
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      60,
+      120,
+      132,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "当天设置",
+    "bounds": [
+      168,
+      114,
+      912,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 1",
+    "bounds": [
+      36,
+      252,
+      143,
+      312
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "起点 · 选择地点",
+    "bounds": [
+      72,
+      348,
+      1008,
+      540
+    ],
+    "class": "android.widget.Button",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "出发时间",
+    "bounds": [
+      108,
+      606,
+      465,
+      666
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "08:30",
+    "bounds": [
+      477,
+      600,
+      906,
+      672
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "终点 · 选择地点",
+    "bounds": [
+      72,
+      756,
+      1008,
+      948
+    ],
+    "class": "android.widget.Button",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "目标结束",
+    "bounds": [
+      108,
+      1014,
+      465,
+      1074
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "请选择",
+    "bounds": [
+      477,
+      1008,
+      906,
+      1080
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "确认安排",
+    "bounds": [
+      444,
+      2196,
+      636,
+      2268
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

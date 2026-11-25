@@ -1,0 +1,254 @@
+[
+  {
+    "label": "探索",
+    "bounds": [
+      36,
+      96,
+      636,
+      239
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "会话历史",
+    "bounds": [
+      672,
+      132,
+      744,
+      204
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "助手设置",
+    "bounds": [
+      816,
+      132,
+      888,
+      204
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "工作目标",
+    "bounds": [
+      84,
+      311,
+      396,
+      423
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "五一北京行程 · 全部日期",
+    "bounds": [
+      84,
+      423,
+      780,
+      675
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "6项活动",
+    "bounds": [
+      84,
+      723,
+      383,
+      739
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "颐和园慢游",
+    "bounds": [
+      84,
+      811,
+      474,
+      923
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "2项活动",
+    "bounds": [
+      84,
+      923,
+      383,
+      1049
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "预览草稿",
+    "bounds": [
+      132,
+      1121,
+      468,
+      1247
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "采用草稿",
+    "bounds": [
+      132,
+      1295,
+      468,
+      1421
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "调整天数",
+    "bounds": [
+      132,
+      1469,
+      468,
+      1595
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "添加内容",
+    "bounds": [
+      60,
+      1928,
+      132,
+      2000
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "输入消息",
+    "bounds": [
+      240,
+      1862,
+      576,
+      1988
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "发送",
+    "bounds": [
+      720,
+      1886,
+      888,
+      2012
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "false"
+  },
+  {
+    "label": "行程",
+    "bounds": [
+      61,
+      2192,
+      217,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "地图",
+    "bounds": [
+      266,
+      2192,
+      422,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "探索",
+    "bounds": [
+      471,
+      2192,
+      627,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "行程库",
+    "bounds": [
+      671,
+      2192,
+      905,
+      2304
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

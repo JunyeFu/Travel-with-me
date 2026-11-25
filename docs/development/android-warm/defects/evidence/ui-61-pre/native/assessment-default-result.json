@@ -1,0 +1,254 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      60,
+      120,
+      132,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "时间评估",
+    "bounds": [
+      168,
+      114,
+      912,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "时间充裕",
+    "bounds": [
+      216,
+      312,
+      408,
+      384
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "预计结束",
+    "bounds": [
+      84,
+      426,
+      472,
+      486
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "19:20",
+    "bounds": [
+      472,
+      414,
+      1008,
+      498
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "目标结束",
+    "bounds": [
+      78,
+      612,
+      246,
+      672
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "20:00",
+    "bounds": [
+      78,
+      690,
+      255,
+      774
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "可用余量",
+    "bounds": [
+      594,
+      612,
+      762,
+      672
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "40分钟",
+    "bounds": [
+      594,
+      690,
+      804,
+      774
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地点停留",
+    "bounds": [
+      132,
+      864,
+      674,
+      936
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "已安排",
+    "bounds": [
+      698,
+      870,
+      1044,
+      930
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "交通",
+    "bounds": [
+      132,
+      960,
+      674,
+      1032
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "已确认",
+    "bounds": [
+      698,
+      966,
+      1044,
+      1026
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "机动时间",
+    "bounds": [
+      132,
+      1056,
+      674,
+      1128
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "有余量",
+    "bounds": [
+      698,
+      1062,
+      1044,
+      1122
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "查看日程",
+    "bounds": [
+      444,
+      1188,
+      636,
+      1260
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "优化安排",
+    "bounds": [
+      444,
+      1356,
+      636,
+      1428
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "false"
+  },
+  {
+    "label": "返回评估总览",
+    "bounds": [
+      396,
+      1524,
+      684,
+      1596
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

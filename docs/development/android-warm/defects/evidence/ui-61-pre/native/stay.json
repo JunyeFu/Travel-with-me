@@ -1,0 +1,282 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      72,
+      120,
+      144,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "停留与交通",
+    "bounds": [
+      180,
+      114,
+      1044,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "全部",
+    "bounds": [
+      246,
+      282,
+      330,
+      342
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "Day 1",
+    "bounds": [
+      738,
+      282,
+      847,
+      342
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "停留时长",
+    "bounds": [
+      192,
+      444,
+      384,
+      516
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "路段交通",
+    "bounds": [
+      696,
+      444,
+      888,
+      516
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "上一个活动",
+    "bounds": [
+      108,
+      636,
+      180,
+      708
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "false"
+  },
+  {
+    "label": "亮马河漫步",
+    "bounds": [
+      240,
+      636,
+      754,
+      708
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "1/1",
+    "bounds": [
+      778,
+      642,
+      840,
+      702
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "下一个活动",
+    "bounds": [
+      900,
+      636,
+      972,
+      708
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "false"
+  },
+  {
+    "label": "停留时长 · 20分钟",
+    "bounds": [
+      36,
+      768,
+      1044,
+      960
+    ],
+    "class": "android.widget.Button",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "30分钟",
+    "bounds": [
+      59,
+      1026,
+      257,
+      1086
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "60分钟",
+    "bounds": [
+      314,
+      1026,
+      512,
+      1086
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "90分钟",
+    "bounds": [
+      569,
+      1026,
+      767,
+      1086
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "120分钟",
+    "bounds": [
+      824,
+      1026,
+      1022,
+      1086
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "时间区间",
+    "bounds": [
+      132,
+      1194,
+      372,
+      1254
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "设置时间区间",
+    "bounds": [
+      396,
+      1188,
+      684,
+      1260
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "预约",
+    "bounds": [
+      132,
+      1362,
+      372,
+      1422
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "预约与固定时间",
+    "bounds": [
+      396,
+      1356,
+      732,
+      1428
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "继续确认交通",
+    "bounds": [
+      396,
+      2196,
+      684,
+      2268
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

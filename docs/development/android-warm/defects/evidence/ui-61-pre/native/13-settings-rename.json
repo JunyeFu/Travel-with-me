@@ -1,0 +1,184 @@
+[
+  {
+    "label": "行程设置",
+    "bounds": [
+      114,
+      354,
+      792,
+      438
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "关闭",
+    "bounds": [
+      831,
+      360,
+      927,
+      432
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "五一北京行程",
+    "bounds": [
+      114,
+      519,
+      966,
+      723
+    ],
+    "class": "android.widget.EditText",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "路线名称",
+    "bounds": [
+      162,
+      519,
+      330,
+      573
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "北京",
+    "bounds": [
+      114,
+      747,
+      966,
+      951
+    ],
+    "class": "android.widget.EditText",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "城市",
+    "bounds": [
+      162,
+      741,
+      246,
+      801
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "保存路线",
+    "bounds": [
+      162,
+      1011,
+      354,
+      1083
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "修改封面",
+    "bounds": [
+      162,
+      1179,
+      354,
+      1251
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "时间安排",
+    "bounds": [
+      162,
+      1347,
+      354,
+      1419
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "管理日期",
+    "bounds": [
+      162,
+      1515,
+      354,
+      1587
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "工具",
+    "bounds": [
+      162,
+      1683,
+      258,
+      1755
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "导出与分享",
+    "bounds": [
+      162,
+      1851,
+      402,
+      1923
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "删除这条路线",
+    "bounds": [
+      162,
+      2019,
+      450,
+      2076
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

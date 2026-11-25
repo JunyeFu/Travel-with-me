@@ -1,0 +1,604 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      72,
+      120,
+      144,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "显示与排版",
+    "bounds": [
+      180,
+      114,
+      852,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "重置",
+    "bounds": [
+      900,
+      120,
+      996,
+      192
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "未定",
+    "bounds": [
+      132,
+      378,
+      216,
+      438
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "排版预览",
+    "bounds": [
+      372,
+      312,
+      564,
+      384
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "长内容按当前宽度自然换行",
+    "bounds": [
+      372,
+      384,
+      828,
+      504
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "排版预览，更多",
+    "bounds": [
+      888,
+      372,
+      960,
+      444
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "文字大小",
+    "bounds": [
+      48,
+      552,
+      240,
+      624
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "文字大小：标准",
+    "bounds": [
+      48,
+      636,
+      240,
+      780
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "标准",
+    "bounds": [
+      96,
+      672,
+      192,
+      744
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "文字大小：较大",
+    "bounds": [
+      264,
+      636,
+      456,
+      780
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "较大",
+    "bounds": [
+      312,
+      672,
+      408,
+      744
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "文字大小：更大",
+    "bounds": [
+      480,
+      636,
+      672,
+      780
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "更大",
+    "bounds": [
+      528,
+      672,
+      624,
+      744
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "卡片宽度",
+    "bounds": [
+      48,
+      804,
+      240,
+      876
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "卡片宽度：88%",
+    "bounds": [
+      48,
+      888,
+      243,
+      1032
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "88%",
+    "bounds": [
+      96,
+      924,
+      195,
+      996
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "卡片宽度：94%",
+    "bounds": [
+      267,
+      888,
+      462,
+      1032
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "94%",
+    "bounds": [
+      315,
+      924,
+      414,
+      996
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "卡片宽度：100%",
+    "bounds": [
+      486,
+      888,
+      708,
+      1032
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "100%",
+    "bounds": [
+      534,
+      924,
+      660,
+      996
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "卡片高度",
+    "bounds": [
+      48,
+      1056,
+      240,
+      1128
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "卡片高度：紧凑",
+    "bounds": [
+      48,
+      1140,
+      240,
+      1284
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "紧凑",
+    "bounds": [
+      96,
+      1176,
+      192,
+      1248
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "卡片高度：舒适",
+    "bounds": [
+      264,
+      1140,
+      456,
+      1284
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "舒适",
+    "bounds": [
+      312,
+      1176,
+      408,
+      1248
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "卡片高度：宽松",
+    "bounds": [
+      480,
+      1140,
+      672,
+      1284
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "宽松",
+    "bounds": [
+      528,
+      1176,
+      624,
+      1248
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "横向间距",
+    "bounds": [
+      48,
+      1308,
+      240,
+      1380
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "横向间距：紧凑",
+    "bounds": [
+      48,
+      1392,
+      240,
+      1536
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "紧凑",
+    "bounds": [
+      96,
+      1428,
+      192,
+      1500
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "横向间距：标准",
+    "bounds": [
+      264,
+      1392,
+      456,
+      1536
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "标准",
+    "bounds": [
+      312,
+      1428,
+      408,
+      1500
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "横向间距：宽松",
+    "bounds": [
+      480,
+      1392,
+      672,
+      1536
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "宽松",
+    "bounds": [
+      528,
+      1428,
+      624,
+      1500
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "纵向间距",
+    "bounds": [
+      48,
+      1560,
+      240,
+      1632
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "纵向间距：紧凑",
+    "bounds": [
+      48,
+      1644,
+      240,
+      1788
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "紧凑",
+    "bounds": [
+      96,
+      1680,
+      192,
+      1752
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "纵向间距：标准",
+    "bounds": [
+      264,
+      1644,
+      456,
+      1788
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "标准",
+    "bounds": [
+      312,
+      1680,
+      408,
+      1752
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "纵向间距：宽松",
+    "bounds": [
+      480,
+      1644,
+      672,
+      1788
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "宽松",
+    "bounds": [
+      528,
+      1680,
+      624,
+      1752
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "应用设置",
+    "bounds": [
+      444,
+      2196,
+      636,
+      2268
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

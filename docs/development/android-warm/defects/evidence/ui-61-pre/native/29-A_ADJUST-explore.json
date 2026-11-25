@@ -1,0 +1,296 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      72,
+      120,
+      144,
+      192
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程草稿",
+    "bounds": [
+      180,
+      114,
+      1044,
+      198
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京四日慢旅行",
+    "bounds": [
+      48,
+      288,
+      384,
+      360
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "天坛与老城",
+    "bounds": [
+      84,
+      408,
+      324,
+      480
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "前往酒店放行李",
+    "bounds": [
+      84,
+      504,
+      420,
+      576
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "吃寿司郎",
+    "bounds": [
+      84,
+      600,
+      276,
+      672
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "故宫与景山",
+    "bounds": [
+      84,
+      744,
+      324,
+      816
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "从酒店出发",
+    "bounds": [
+      84,
+      840,
+      324,
+      912
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "紫光园吃午饭",
+    "bounds": [
+      84,
+      936,
+      372,
+      1008
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "春风在书店撸猫",
+    "bounds": [
+      84,
+      1032,
+      420,
+      1104
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "人大通州校区转转",
+    "bounds": [
+      84,
+      1128,
+      468,
+      1200
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "万象汇吃晚餐",
+    "bounds": [
+      84,
+      1224,
+      372,
+      1296
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "回酒店休息",
+    "bounds": [
+      84,
+      1320,
+      324,
+      1392
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "朝阳水岸休闲",
+    "bounds": [
+      84,
+      1464,
+      372,
+      1536
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "从酒店出发",
+    "bounds": [
+      84,
+      1560,
+      324,
+      1632
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "亮马河漫步",
+    "bounds": [
+      84,
+      1656,
+      324,
+      1728
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "蓝色港湾午餐",
+    "bounds": [
+      84,
+      1752,
+      372,
+      1824
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "逛商场 + 朝阳公园",
+    "bounds": [
+      84,
+      1848,
+      469,
+      1920
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "蓝色港湾晚餐",
+    "bounds": [
+      84,
+      1944,
+      372,
+      2016
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "回酒店休息",
+    "bounds": [
+      84,
+      2040,
+      324,
+      2112
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "颐和园慢游",
+    "bounds": [
+      84,
+      2184,
+      324,
+      2256
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  }
+]

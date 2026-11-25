@@ -1,0 +1,86 @@
+[
+  {
+    "label": "Close sheet",
+    "bounds": [
+      0,
+      0,
+      1080,
+      1476
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "Drag handle",
+    "bounds": [
+      492,
+      1542,
+      588,
+      1554
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "添加内容",
+    "bounds": [
+      48,
+      1668,
+      288,
+      1752
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "照片",
+    "bounds": [
+      492,
+      1836,
+      588,
+      1908
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程文本",
+    "bounds": [
+      444,
+      1980,
+      636,
+      2052
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      492,
+      2172,
+      588,
+      2244
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

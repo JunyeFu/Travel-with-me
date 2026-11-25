@@ -1,0 +1,72 @@
+[
+  {
+    "label": "删除会话？",
+    "bounds": [
+      72,
+      990,
+      312,
+      1062
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "北京四日慢旅行",
+    "bounds": [
+      72,
+      1086,
+      408,
+      1158
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "删除后无法恢复此会话。",
+    "bounds": [
+      72,
+      1182,
+      534,
+      1242
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      252,
+      1302,
+      348,
+      1374
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "删除",
+    "bounds": [
+      732,
+      1302,
+      828,
+      1374
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]
