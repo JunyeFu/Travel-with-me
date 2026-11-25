@@ -5,7 +5,7 @@
     1018,
     2056
   ],
-  "coldLaunch": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 6163\r\nWaitTime: 6172\r\nComplete",
+  "coldLaunch": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 4684\r\nWaitTime: 4688\r\nComplete",
   "homeLabels": [
     "行程",
     "打开地图",
@@ -17,12 +17,12 @@
     "全部"
   ],
   "warmResumeSameProcess": true,
-  "apkSha256": "36a85f0d4ac6a1c451365b63faf752f28b42066f84fb3a4c5e161a84817aa4ce",
+  "apkSha256": "19b414d1a4fef8a15bb16b3f3e6a8b93266d4836b7a16c513359b1310a110e0f",
   "device": "Pixel 9a / Android 15 / 1080×2400",
   "iconShapes": {
     "roundedSquare": "Rendered from the packaged adaptive icon vectors and palette with a rounded-square reference mask",
     "circle": "Pixel Launcher application drawer"
   },
-  "iconObservation": "Cream fill with terracotta route and pin. The notebook layer was removed.",
+  "iconObservation": "Cream background, route with matching round endpoints, and a detached pin directly above the right endpoint.",
   "splashEvidenceCommit": "8c9a02d2bc53018a647558f517a057b4f257b918"
 }
