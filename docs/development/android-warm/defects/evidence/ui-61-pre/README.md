@@ -48,7 +48,7 @@
 | A_ADJUST · 配套页面/A_ADJUST-调整草稿.png | [native/24-A_ADJUST-library.png](native/24-A_ADJUST-library.png) | 原 APK，实际入口 |
 | A_ATTACH · 配套页面/A_ATTACH-添加内容.png | [native/extra-attach.png](native/extra-attach.png) | 原 APK，实际入口 |
 | A_COMPOSE · 配套页面/A_COMPOSE-探索.png | [native/30-C07-keyboard.png](native/30-C07-keyboard.png) | 原 APK，实际入口 |
-| A_EXPORT · 配套页面/A_EXPORT-长图预览.png | [native/extra-share.png](native/extra-share.png) | 原 APK，实际入口 |
+| A_EXPORT · 配套页面/A_EXPORT-长图预览.png | [native/follow-export-generated.png](native/follow-export-generated.png) | 原 APK，实际长图预览。[生成选项为独立状态](native/extra-share.png) |
 | A_SAVED · 配套页面/A_SAVED-已保存到相册.png | [native/follow-save-preview.png](native/follow-save-preview.png) | 原 APK，实际入口 |
 | A_SHARE · 配套页面/A_SHARE-分享行程.png | [native/follow-share-sheet.png](native/follow-share-sheet.png) | 原 APK，实际入口 |
 | A_AVATAR · 配套页面/A_AVATAR-更换头像.png | [native/follow-avatar.png](native/follow-avatar.png) | 原 APK，实际入口 |

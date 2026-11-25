@@ -355,9 +355,9 @@
       "id": "A_EXPORT",
       "group": "files",
       "status": "已采",
-      "image": "native/extra-share.png",
+      "image": "native/follow-export-generated.png",
       "source": "原 APK，实际入口",
-      "reason": ""
+      "reason": "extra-share.png 为独立的生成选项态，保留作前一步参考。"
     },
     {
       "design": "配套页面/A_SAVED-已保存到相册.png",

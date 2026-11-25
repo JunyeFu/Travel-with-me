@@ -100,10 +100,34 @@
       "title": "跨页面卡片间距过近",
       "state": "模拟器量测确认，按新需求调整间距",
       "marks": [
-        { "image": 3, "x": 36, "y": 1111, "width": 1008, "height": 43 },
-        { "image": 3, "x": 36, "y": 1329, "width": 1008, "height": 38 },
-        { "image": 5, "x": 48, "y": 497, "width": 984, "height": 34 },
-        { "image": 5, "x": 48, "y": 1258, "width": 984, "height": 40 }
+        {
+          "image": 3,
+          "x": 36,
+          "y": 1111,
+          "width": 1008,
+          "height": 43
+        },
+        {
+          "image": 3,
+          "x": 36,
+          "y": 1329,
+          "width": 1008,
+          "height": 38
+        },
+        {
+          "image": 5,
+          "x": 48,
+          "y": 497,
+          "width": 984,
+          "height": 34
+        },
+        {
+          "image": 5,
+          "x": 48,
+          "y": 1258,
+          "width": 984,
+          "height": 40
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanOverview.kt:194",
@@ -124,6 +148,25 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-827",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=75-2497"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示",
+          "当天、停留、交通和评估"
+        ],
+        "marked": [
+          {
+            "capture": "native/02-T05-Day1.png",
+            "rectPx": [
+              36,
+              835,
+              1008,
+              575
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -132,10 +175,34 @@
       "title": "同类信息卡阴影规则不一致",
       "state": "实图和源码确认跨页投影规则不同",
       "marks": [
-        { "image": 2, "x": 250, "y": 823, "width": 803, "height": 602 },
-        { "image": 3, "x": 27, "y": 869, "width": 1027, "height": 693 },
-        { "image": 5, "x": 39, "y": 273, "width": 1002, "height": 1515 },
-        { "image": 1, "x": 28, "y": 1535, "width": 1024, "height": 629 }
+        {
+          "image": 2,
+          "x": 250,
+          "y": 823,
+          "width": 803,
+          "height": 602
+        },
+        {
+          "image": 3,
+          "x": 27,
+          "y": 869,
+          "width": 1027,
+          "height": 693
+        },
+        {
+          "image": 5,
+          "x": 39,
+          "y": 273,
+          "width": 1002,
+          "height": 1515
+        },
+        {
+          "image": 1,
+          "x": 28,
+          "y": 1535,
+          "width": 1024,
+          "height": 629
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:88",
@@ -161,6 +228,25 @@
           "08-L06"
         ],
         "pendingMapCode": "https://github.com/JunyeFu/Travel-with-me/blob/1c3f8c85bc05589529233883154a52323f47b917/android/src/main/java/me/travel/journal/ui/map/MapPage.kt#L267"
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示",
+          "当天、停留、交通和评估"
+        ],
+        "marked": [
+          {
+            "capture": "native/02-T05-Day1.png",
+            "rectPx": [
+              36,
+              835,
+              1008,
+              575
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -169,10 +255,34 @@
       "title": "底部导航可见区域需要收窄为原本的 80%",
       "state": "新增设计要求，已量化基线",
       "marks": [
-        { "image": 1, "x": 36, "y": 2190, "width": 1008, "height": 197 },
-        { "image": 2, "x": 36, "y": 2190, "width": 1008, "height": 197 },
-        { "image": 3, "x": 36, "y": 2190, "width": 1008, "height": 197 },
-        { "image": 5, "x": 36, "y": 2190, "width": 1008, "height": 197 }
+        {
+          "image": 1,
+          "x": 36,
+          "y": 2190,
+          "width": 1008,
+          "height": 197
+        },
+        {
+          "image": 2,
+          "x": 36,
+          "y": 2190,
+          "width": 1008,
+          "height": 197
+        },
+        {
+          "image": 3,
+          "x": 36,
+          "y": 2190,
+          "width": 1008,
+          "height": 197
+        },
+        {
+          "image": 5,
+          "x": 36,
+          "y": 2190,
+          "width": 1008,
+          "height": 197
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/components/WarmComponents.kt:336"
@@ -192,6 +302,24 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-614",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3559"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示"
+        ],
+        "marked": [
+          {
+            "capture": "native/01-H01-Day1.png",
+            "rectPx": [
+              36,
+              2175,
+              1008,
+              174
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -200,11 +328,41 @@
       "title": "活动副标题过早换行和评估卡密度需要修订",
       "state": "同场景实图量测确认排版，字号基线已核",
       "marks": [
-        { "image": 2, "x": 255, "y": 830, "width": 789, "height": 241 },
-        { "image": 2, "x": 274, "y": 1080, "width": 698, "height": 123 },
-        { "image": 3, "x": 36, "y": 876, "width": 1008, "height": 681 },
-        { "image": 5, "x": 47, "y": 925, "width": 986, "height": 850 },
-        { "image": 6, "x": 36, "y": 321, "width": 1008, "height": 487 }
+        {
+          "image": 2,
+          "x": 255,
+          "y": 830,
+          "width": 789,
+          "height": 241
+        },
+        {
+          "image": 2,
+          "x": 274,
+          "y": 1080,
+          "width": 698,
+          "height": 123
+        },
+        {
+          "image": 3,
+          "x": 36,
+          "y": 876,
+          "width": 1008,
+          "height": 681
+        },
+        {
+          "image": 5,
+          "x": 47,
+          "y": 925,
+          "width": 986,
+          "height": 850
+        },
+        {
+          "image": 6,
+          "x": 36,
+          "y": 321,
+          "width": 1008,
+          "height": 487
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/theme/WarmTheme.kt:50",
@@ -226,6 +384,25 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-502",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示",
+          "当天、停留、交通和评估"
+        ],
+        "marked": [
+          {
+            "capture": "native/01-H01-Day1.png",
+            "rectPx": [
+              264,
+              780,
+              780,
+              270
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -234,9 +411,27 @@
       "title": "地图缺少按日查看完整日程的入口",
       "state": "新增交互，APK 与源码已核对",
       "marks": [
-        { "image": 1, "x": 35, "y": 2119, "width": 220, "height": 95 },
-        { "image": 1, "x": 36, "y": 306, "width": 1008, "height": 129 },
-        { "image": 1, "x": 35, "y": 1545, "width": 1011, "height": 617 }
+        {
+          "image": 1,
+          "x": 35,
+          "y": 2119,
+          "width": 220,
+          "height": 95
+        },
+        {
+          "image": 1,
+          "x": 36,
+          "y": 306,
+          "width": 1008,
+          "height": 129
+        },
+        {
+          "image": 1,
+          "x": 35,
+          "y": 1545,
+          "width": 1011,
+          "height": 617
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:144",
@@ -255,6 +450,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "地图地点、路线和导航"
+        ],
+        "marked": [
+          {
+            "capture": "native/19-M02-Day3.png",
+            "rectPx": [
+              24,
+              1890,
+              420,
+              415
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+        "qualification": "入口、预计承载区域或证据缺口，不能当缺失控件出现的实图。"
       }
     },
     {
@@ -263,7 +476,13 @@
       "title": "背包缺少右上红色日程数量角标",
       "state": "新增交互，APK 与源码已核对",
       "marks": [
-        { "image": 1, "x": 36, "y": 2119, "width": 225, "height": 95 }
+        {
+          "image": 1,
+          "x": 36,
+          "y": 2119,
+          "width": 225,
+          "height": 95
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:199"
@@ -279,6 +498,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "地图地点、路线和导航"
+        ],
+        "marked": [
+          {
+            "capture": "native/19-M02-Day3.png",
+            "rectPx": [
+              24,
+              1890,
+              420,
+              415
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+        "qualification": "入口、预计承载区域或证据缺口，不能当缺失控件出现的实图。"
       }
     },
     {
@@ -287,7 +524,13 @@
       "title": "日程页缺少左上返回及地图上下文回程",
       "state": "新增交互，APK 与源码已核对",
       "marks": [
-        { "image": 1, "x": 36, "y": 135, "width": 465, "height": 124 }
+        {
+          "image": 1,
+          "x": 36,
+          "y": 135,
+          "width": 465,
+          "height": 124
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:144",
@@ -305,6 +548,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3499"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "地图地点、路线和导航"
+        ],
+        "marked": [
+          {
+            "capture": "native/21-M02-return.png",
+            "rectPx": [
+              0,
+              72,
+              1080,
+              150
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+        "qualification": "入口、预计承载区域或证据缺口，不能当缺失控件出现的实图。"
       }
     },
     {
@@ -313,7 +574,13 @@
       "title": "Day 列表与地图间缺少水平分隔线",
       "state": "在基线 APK 复现",
       "marks": [
-        { "image": 1, "x": 36, "y": 401, "width": 1008, "height": 43 }
+        {
+          "image": 1,
+          "x": 36,
+          "y": 401,
+          "width": 1008,
+          "height": 43
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:144",
@@ -330,6 +597,24 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3510",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3526"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "地图地点、路线和导航"
+        ],
+        "marked": [
+          {
+            "capture": "native/19-M02-Day3.png",
+            "rectPx": [
+              30,
+              190,
+              1020,
+              165
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -338,8 +623,20 @@
       "title": "H01 与 T05 分别绘制封面，图像和取景不一致",
       "state": "同一候选复现照片缺失；Figma 与原生均确认重复实现",
       "marks": [
-        { "image": 2, "x": 36, "y": 258, "width": 1008, "height": 392 },
-        { "image": 3, "x": 36, "y": 282, "width": 1008, "height": 392 }
+        {
+          "image": 2,
+          "x": 36,
+          "y": 258,
+          "width": 1008,
+          "height": 392
+        },
+        {
+          "image": 3,
+          "x": 36,
+          "y": 282,
+          "width": 1008,
+          "height": 392
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:482",
@@ -358,6 +655,25 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3291",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-528"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示",
+          "封面素材、裁剪和应用"
+        ],
+        "marked": [
+          {
+            "capture": "native/02-T05-Day1.png",
+            "rectPx": [
+              36,
+              234,
+              1008,
+              410
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/65",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -366,8 +682,20 @@
       "title": "共用封面的白色按钮宽度需以图3为准",
       "state": "双页尺寸差异复现，图3白按钮定为规格",
       "marks": [
-        { "image": 2, "x": 84, "y": 493, "width": 337, "height": 122 },
-        { "image": 3, "x": 84, "y": 550, "width": 315, "height": 92 }
+        {
+          "image": 2,
+          "x": 84,
+          "y": 493,
+          "width": 337,
+          "height": 122
+        },
+        {
+          "image": 3,
+          "x": 84,
+          "y": 550,
+          "width": 315,
+          "height": 92
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:482",
@@ -385,6 +713,25 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3297",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-534"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示",
+          "封面素材、裁剪和应用"
+        ],
+        "marked": [
+          {
+            "capture": "native/02-T05-Day1.png",
+            "rectPx": [
+              65,
+              488,
+              425,
+              140
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/65",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -393,8 +740,20 @@
       "title": "当天设置缺项时只显示通用保存失败",
       "state": "复现具体失败路径；页面整体不能进入未复现",
       "marks": [
-        { "image": 3, "x": 36, "y": 877, "width": 1008, "height": 242 },
-        { "image": 4, "x": 35, "y": 302, "width": 1012, "height": 542 }
+        {
+          "image": 3,
+          "x": 36,
+          "y": 877,
+          "width": 1008,
+          "height": 242
+        },
+        {
+          "image": 4,
+          "x": 35,
+          "y": 302,
+          "width": 1012,
+          "height": 542
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanPage.kt:166",
@@ -418,6 +777,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "当天、停留、交通和评估"
+        ],
+        "marked": [
+          {
+            "capture": "native/07b-incomplete-save.png",
+            "rectPx": [
+              0,
+              1850,
+              1080,
+              495
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -426,8 +803,20 @@
       "title": "出发和结束时间仍依赖手输文本",
       "state": "两种时间弹层均当次复现手输",
       "marks": [
-        { "image": 4, "x": 132, "y": 971, "width": 816, "height": 182 },
-        { "image": 4, "x": 132, "y": 1197, "width": 816, "height": 277 }
+        {
+          "image": 4,
+          "x": 132,
+          "y": 971,
+          "width": 816,
+          "height": 182
+        },
+        {
+          "image": 4,
+          "x": 132,
+          "y": 1197,
+          "width": 816,
+          "height": 277
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:54",
@@ -445,6 +834,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "当天、停留、交通和评估"
+        ],
+        "marked": [
+          {
+            "capture": "native/04-departure-empty.png",
+            "rectPx": [
+              60,
+              600,
+              960,
+              1090
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -453,7 +860,13 @@
       "title": "出发和结束选择卡应为象牙白",
       "state": "模拟器取证，象牙白是新增视觉要求",
       "marks": [
-        { "image": 4, "x": 60, "y": 741, "width": 960, "height": 1032 }
+        {
+          "image": 4,
+          "x": 60,
+          "y": 741,
+          "width": 960,
+          "height": 1032
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:430",
@@ -470,6 +883,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "当天、停留、交通和评估"
+        ],
+        "marked": [
+          {
+            "capture": "native/04-departure-empty.png",
+            "rectPx": [
+              60,
+              600,
+              960,
+              1090
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -478,7 +909,13 @@
       "title": "用户消息与助手消息没有各自的左右布局",
       "state": "按角色的合成会话实图和源码已确认",
       "marks": [
-        { "image": 5, "x": 48, "y": 831, "width": 984, "height": 439 }
+        {
+          "image": 5,
+          "x": 48,
+          "y": 831,
+          "width": 984,
+          "height": 439
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:143",
@@ -494,6 +931,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史"
+        ],
+        "marked": [
+          {
+            "capture": "native/28-C07-top.png",
+            "rectPx": [
+              36,
+              545,
+              1008,
+              1110
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/68",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -502,8 +957,20 @@
       "title": "用户和助手缺少独立气泡配色设置",
       "state": "新增配置，当前 Compose 与持久化路径已核",
       "marks": [
-        { "image": 5, "x": 933, "y": 154, "width": 89, "height": 80 },
-        { "image": 5, "x": 48, "y": 927, "width": 984, "height": 342 }
+        {
+          "image": 5,
+          "x": 933,
+          "y": 154,
+          "width": 89,
+          "height": 80
+        },
+        {
+          "image": 5,
+          "x": 48,
+          "y": 927,
+          "width": 984,
+          "height": 342
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:148",
@@ -522,6 +989,25 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史",
+          "设置、头像与服务配置"
+        ],
+        "marked": [
+          {
+            "capture": "native/40-profile-settings.png",
+            "rectPx": [
+              36,
+              240,
+              1008,
+              1290
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/68",
+        "qualification": "入口、预计承载区域或证据缺口，不能当缺失控件出现的实图。"
       }
     },
     {
@@ -530,7 +1016,13 @@
       "title": "工作目标卡紧邻时呈现滚动裁切，未证实遮挡",
       "state": "观察已核，作为间距及裁切回归，不立遮挡缺陷",
       "marks": [
-        { "image": 5, "x": 48, "y": 482, "width": 984, "height": 62 }
+        {
+          "image": 5,
+          "x": 48,
+          "y": 482,
+          "width": 984,
+          "height": 62
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:133",
@@ -549,6 +1041,24 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-827",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=75-2497"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史"
+        ],
+        "marked": [
+          {
+            "capture": "native/27-C07-mid-scroll.png",
+            "rectPx": [
+              36,
+              245,
+              1008,
+              415
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/68",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -557,7 +1067,13 @@
       "title": "新建行程目的地输入框无描边及填充",
       "state": "静态与聚焦实图均复现",
       "marks": [
-        { "image": 6, "x": 36, "y": 710, "width": 1008, "height": 96 }
+        {
+          "image": 6,
+          "x": 36,
+          "y": 710,
+          "width": 1008,
+          "height": 96
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/library/LibraryPresentation.kt:144"
@@ -573,6 +1089,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1976"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "新建、导入、管理和草稿"
+        ],
+        "marked": [
+          {
+            "capture": "native/10-A_NEW-focus.png",
+            "rectPx": [
+              36,
+              575,
+              1008,
+              260
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -581,7 +1115,13 @@
       "title": "探索消息输入框有细边但填充与底色层级不明显",
       "state": "同候选实图及颜色核对确认",
       "marks": [
-        { "image": 5, "x": 190, "y": 1988, "width": 655, "height": 177 }
+        {
+          "image": 5,
+          "x": 190,
+          "y": 1988,
+          "width": 655,
+          "height": 177
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:184",
@@ -600,6 +1140,24 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-870",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2133"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史"
+        ],
+        "marked": [
+          {
+            "capture": "native/30-C07-keyboard.png",
+            "rectPx": [
+              145,
+              1210,
+              850,
+              380
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -617,6 +1175,24 @@
         "route": "行程库 → 导入补充来源 → 攻略文本，默认与已聚焦",
         "captures": [],
         "historical": "android-warm-20261117/library/figma-20261119/native-supplement-aligned/A_IMPORT_SOURCE.png"
+      },
+      "relationshipReview": {
+        "groups": [
+          "新建、导入、管理和草稿"
+        ],
+        "marked": [
+          {
+            "capture": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+            "rectPx": [
+              30,
+              215,
+              1020,
+              440
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -625,9 +1201,27 @@
       "title": "行程、时间评估和地图的日期条分别实现，地图末项裁切",
       "state": "同候选实图与源码已确认",
       "marks": [
-        { "image": 1, "x": 36, "y": 306, "width": 1008, "height": 104 },
-        { "image": 2, "x": 36, "y": 698, "width": 1008, "height": 106 },
-        { "image": 3, "x": 36, "y": 722, "width": 1008, "height": 106 }
+        {
+          "image": 1,
+          "x": 36,
+          "y": 306,
+          "width": 1008,
+          "height": 104
+        },
+        {
+          "image": 2,
+          "x": 36,
+          "y": 698,
+          "width": 1008,
+          "height": 106
+        },
+        {
+          "image": 3,
+          "x": 36,
+          "y": 722,
+          "width": 1008,
+          "height": 106
+        }
       ],
       "source": [
         "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:374",
@@ -649,6 +1243,25 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-549",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3510"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示",
+          "地图地点、路线和导航"
+        ],
+        "marked": [
+          {
+            "capture": "native/19-M02-Day3.png",
+            "rectPx": [
+              35,
+              230,
+              1045,
+              150
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -677,6 +1290,25 @@
           "android-warm-20261117/library/figma-20261119/native-supplement-aligned/A_DRAFT_PICK_PLACE.png",
           "android-warm-dayplan-20261117/figma-20261119/acceptance-final/A_DAYPLACE.png"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "地点详情、活动与返回",
+          "地点搜索与名称输入"
+        ],
+        "marked": [
+          {
+            "capture": "probe/itinerary-figma/figma-a_search.png",
+            "rectPx": [
+              36,
+              215,
+              1008,
+              180
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -698,6 +1330,24 @@
         "route": "更换封面 → 裁剪 → 预览 Y12 → 应用 → H01 与 T05",
         "captures": [],
         "historical": "android-warm-20261117/media/figma-20261119/native/Y12.png"
+      },
+      "relationshipReview": {
+        "groups": [
+          "封面素材、裁剪和应用"
+        ],
+        "marked": [
+          {
+            "capture": "probe/visual-media-figma/Y12.png",
+            "rectPx": [
+              36,
+              460,
+              1008,
+              560
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/65",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -727,6 +1377,24 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=204-3792",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=73-2469"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "行程覆盖层"
+        ],
+        "marked": [
+          {
+            "capture": "native/15-H01-menu.png",
+            "rectPx": [
+              0,
+              72,
+              1080,
+              1240
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/62",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -755,6 +1423,24 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=41-1775"
         ],
         "note": "同一 APK 中从三条不同活动实际打开，分别显示各自标题。Figma 标题参数问题由原型反应核查确认。"
+      },
+      "relationshipReview": {
+        "groups": [
+          "行程覆盖层"
+        ],
+        "marked": [
+          {
+            "capture": "native/35-menu-hotel.png",
+            "rectPx": [
+              0,
+              1240,
+              1080,
+              440
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/62",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -790,6 +1476,28 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2591",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=64-2484"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "地点详情、活动与返回",
+          "地点搜索与名称输入",
+          "新建、导入、管理和草稿",
+          "探索、附件与历史",
+          "设置、头像与服务配置"
+        ],
+        "marked": [
+          {
+            "capture": "native/13-settings-rename.png",
+            "rectPx": [
+              40,
+              440,
+              1000,
+              1420
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/70",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -822,6 +1530,24 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809",
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2067"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "新建、导入、管理和草稿"
+        ],
+        "marked": [
+          {
+            "capture": "native/23-import-chat.png",
+            "rectPx": [
+              0,
+              120,
+              1080,
+              2150
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/71",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -851,6 +1577,25 @@
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2067"
         ],
         "note": "相同 APK 下库与聊天的样例同题、天数与总量，部分日期标题及样例草稿来源不同。此处只比较可达路径、操作和页面结构。"
+      },
+      "relationshipReview": {
+        "groups": [
+          "新建、导入、管理和草稿",
+          "探索、附件与历史"
+        ],
+        "marked": [
+          {
+            "capture": "native/29-A_ADJUST-explore.png",
+            "rectPx": [
+              30,
+              175,
+              1020,
+              2030
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/71",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     },
     {
@@ -874,6 +1619,24 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2133"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史"
+        ],
+        "marked": [
+          {
+            "capture": "native/30-C07-keyboard.png",
+            "rectPx": [
+              0,
+              1150,
+              1080,
+              580
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+        "qualification": "入口、预计承载区域或证据缺口，不能当缺失控件出现的实图。"
       }
     },
     {
@@ -898,6 +1661,362 @@
         "figma": [
           "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1976"
         ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "新建、导入、管理和草稿"
+        ],
+        "marked": [
+          {
+            "capture": "native/10-A_NEW-focus.png",
+            "rectPx": [
+              36,
+              575,
+              1008,
+              260
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
+      }
+    },
+    {
+      "id": "UI-20261124-D30",
+      "task": "UI-20261124-12",
+      "title": "编辑地点与停留页分别实现同一时间段和预约编辑器",
+      "state": "Kotlin 与 Figma 确认；S05 实际目标图缺，标记为入口，探针只验证 E04 对应样式。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:220",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:270",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryModel.kt:263",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:240",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:293",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:439"
+      ],
+      "observed": "Figma E04、S05 分别打开同一个 A_TIME、A_APPOINTMENT。Kotlin 的 E04 使用点选，S05 面板手输 HH:mm 并另带次日开关。关闭固定到达时，S05 确认清除分钟，E04 在关闭的草稿中保留分钟。",
+      "acceptance": "两来源共享批准的时间编辑器和状态契约。明确按来源显示日期/次日；取消保持原草稿，各自提交沿原事务边界。",
+      "proof": {
+        "route": "E04 和 S05 分别打开时间区间/预约，修改后取消、提交、关闭重开。",
+        "captures": [
+          "native/34-E04-name.png",
+          "probe/itinerary-figma/figma-a_time.png",
+          "probe/itinerary-figma/figma-a_appointment.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-319",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-402",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1611",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1652"
+        ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "地点详情、活动与返回",
+          "当天、停留、交通和评估"
+        ],
+        "marked": [
+          {
+            "capture": "native/stay.png",
+            "rectPx": [
+              36,
+              1160,
+              1008,
+              295
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/92",
+        "qualification": "入口、预计承载区域或证据缺口，不能当缺失控件出现的实图。"
+      }
+    },
+    {
+      "id": "UI-20261124-D31",
+      "task": "UI-20261124-13",
+      "title": "探索附件双列图标卡被纵向按钮替换，原型复用固定背板",
+      "state": "普通包面板图及 Kotlin、Figma 已确认；结果会话的相同开合回程纳入 #90。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:183",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:205"
+      ],
+      "observed": "Figma A_ATTACH 为暖色双列图标瓦片，C07 与 R08 均跳到同一 A_ATTACH 帧，背板层固定为 C07。实际截图为当前会话覆盖，默认淡紫容器内是两条纵向满宽按钮，无图标。",
+      "acceptance": "两来源共用附件面板组件，按 Figma 样式保留照片/文本、取消和窄幅变体，关闭保留调用者、原卡和滚动位置。",
+      "proof": {
+        "route": "从探索点加号，分别从创建和结果会话打开附件，取消并核对原会话，选择照片/文本。",
+        "captures": [
+          "native/28-C07-top.png",
+          "native/result-chat.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-809",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-956",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2108"
+        ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史"
+        ],
+        "marked": [
+          {
+            "capture": "native/extra-attach.png",
+            "rectPx": [
+              0,
+              1476,
+              1080,
+              924
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/91",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
+      }
+    },
+    {
+      "id": "UI-20261124-D32",
+      "task": "W-M02",
+      "title": "同一探索 PNG 的保存入口目标不同",
+      "state": "源码与原型确认；图为手动预览相册回执和探索原卡，未证实同一 PNG 的两次实测。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt:149",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt:156",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreCard.kt:73",
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreCard.kt:90",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:100",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:190",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:226",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:693",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:702"
+      ],
+      "observed": "Figma 直接保存和预览内保存均指向 A_SAVED 相册回执。Kotlin 卡片保存使用 SAF 文件目标，预览内保存使用 MediaStore。旧 A04 记录认可文件方式，改版需把明确可选的文件与相册语义画出来。",
+      "acceptance": "原型、按钮文案和实际目的地一致；用同一 PNG 校验相册/文件路径及成功、拒绝、取消、返回来源。",
+      "proof": {
+        "route": "R08 的同一文件先点保存，再进预览点保存图片，比较目的地和回执。",
+        "captures": [
+          "native/result-chat.png",
+          "native/follow-export-generated.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-956",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2168",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2199"
+        ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史",
+          "导出、相册、分享和返回"
+        ],
+        "marked": [
+          {
+            "capture": "native/follow-save-preview.png",
+            "rectPx": [
+              0,
+              1780,
+              1080,
+              620
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
+      }
+    },
+    {
+      "id": "UI-20261124-D33",
+      "task": "W-A04",
+      "title": "探索评估卡的目标页在原型与 Kotlin 不同",
+      "state": "源码与原型确认；#61 R08 实图只含文件卡，此处只标出该会话的待补区域。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreCard.kt:70",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:335",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:340",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:342"
+      ],
+      "observed": "Figma R08「查看当天安排」跳到 T05。Kotlin open-day 使用原行程和日期打开 H01。历史原生约定支持进入当天日程，#62 确定单一可读目标后同步规格。",
+      "acceptance": "明确打开当天行程或时间评估的设计，验证使用原卡 trip/day，返回同一卡及会话。",
+      "proof": {
+        "route": "生成评估卡后点击查看当天安排，核对目标页、Day 和返回，然后与 Figma 试点对照。",
+        "captures": [
+          "native/02-T05-Day1.png",
+          "native/01-H01-Day1.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-956",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-502",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3271"
+        ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "探索、附件与历史"
+        ],
+        "marked": [
+          {
+            "capture": "native/result-chat.png",
+            "rectPx": [
+              36,
+              550,
+              1008,
+              1420
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+        "qualification": "入口、预计承载区域或证据缺口，不能当缺失控件出现的实图。"
+      }
+    },
+    {
+      "id": "UI-20261124-D34",
+      "task": "UI-20261124-01",
+      "title": "显示设置与统一样式的分段选择外观不一致",
+      "state": "普通包截图、Figma 及源码确认显示设置通用选项样式；其数据样例属于变体。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:237",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:288",
+        "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:462"
+      ],
+      "observed": "A_DISPLAY 五个选项组在设计稿使用连续分段及选中标识，普通包实图为独立矩形条目。显示预览已使用真实 WarmActivityCard；卡片样本文字与设置项外观分开判断。",
+      "acceptance": "按批准的分段组件统一五组选择及重置，保留实际预览、选中提示、字号和已保存偏好。",
+      "proof": {
+        "route": "A_SETTINGS 或 P09 → 显示与排版，选择不同项并返回验证持久化。",
+        "captures": [
+          "native/14-H01-Day3.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=170-3049",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3271",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1130",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1381"
+        ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "根导航、日期、卡片与显示",
+          "设置、头像与服务配置"
+        ],
+        "marked": [
+          {
+            "capture": "native/extra-display.png",
+            "rectPx": [
+              36,
+              210,
+              1008,
+              1580
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
+      }
+    },
+    {
+      "id": "UI-20261124-D35",
+      "task": "W-M02",
+      "title": "同名分享入口与源页面回执的覆盖关系未在设计中区分",
+      "state": "原型/源码与手动导出实图确认；还需同一文件从探索实际操作复拍。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:460",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:629",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:1040",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:58",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:147",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:234",
+        "android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt:255"
+      ],
+      "observed": "行程设置和库的「分享行程」原型直接跳 A_SHARE，实际打开导出生成配置。已有文件预览的「分享」则覆盖预览；Figma A_SHARE/A_SAVED 背板固定为 R08，容易把手动导出带回探索。",
+      "acceptance": "分别定义生成前/已有文件两种共有操作和来源回程，保留文件类型、权限和取消，任何结果不能换到其他行程。",
+      "proof": {
+        "route": "从行程设置、行程更多、已有文件预览、R08 逐一打开分享或保存，检查背板、文件与返回。",
+        "captures": [
+          "native/follow-export-generated.png",
+          "native/follow-share-sheet.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1381",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1939",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2168",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2199",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2224",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-956"
+        ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "导出、相册、分享和返回"
+        ],
+        "marked": [
+          {
+            "capture": "native/extra-share.png",
+            "rectPx": [
+              30,
+              215,
+              1020,
+              2065
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
+      }
+    },
+    {
+      "id": "UI-20261124-D36",
+      "task": "W-U03",
+      "title": "服务概览将可编辑凭据控件画在概览和编辑器两处",
+      "state": "K10 普通包；A_KEY/A_SDK 隔离包空值实测，A_TEST 为测试前。LIVE 保留待验。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:204",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:212",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:231",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:261",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:272",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsModel.kt:167",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsModel.kt:265",
+        "android/src/main/java/me/travel/journal/ui/settings/ServiceSettings.kt:24"
+      ],
+      "observed": "K10 同时画三个遮盖输入及两处眼睛、又链接独立 A_KEY。实际普通包概览只展示状态及配置动作，各服务均进入独立编辑器。A_KEY 与 A_SDK 是不同用途，Kotlin 共用凭据编辑器属于正确复用。",
+      "acceptance": "Figma 和规格统一为概览状态与独立编辑两层，补未配置、测试前和绑定后返回；不将真实凭据搬回概览。",
+      "proof": {
+        "route": "P09 → K10 → 各 Key 或 A_SDK → 编辑 → 取消保存返回，分别检查来源和公开绑定信息。",
+        "captures": [
+          "native/credential-A_KEY.png",
+          "native/credential-A_SDK.png",
+          "native/follow-test.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1130",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1205",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2360",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2399",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2418",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2443"
+        ]
+      },
+      "relationshipReview": {
+        "groups": [
+          "设置、头像与服务配置"
+        ],
+        "marked": [
+          {
+            "capture": "native/extra-services.png",
+            "rectPx": [
+              36,
+              210,
+              1008,
+              2060
+            ]
+          }
+        ],
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+        "qualification": "原图待核区域；现有用户附件标注保留。"
       }
     }
   ],
@@ -914,7 +2033,20 @@
       "targetedScreenshots": 41,
       "screenshotIndex": "PNG 文件名与对应 JSON 的 captures 键相同。GitHub 证据页展示有代表性的等比缩略图，原始 PNG 与可访问树在本机复现目录。"
     },
-    "statuses": "模拟器已复现指当次独立模拟器中的 APK。源代码或设计静态确认、历史真机或模拟器截图、用户新增规格分别记明。未绑定附件 APK 或未覆盖的场景保留范围限制。"
+    "statuses": "模拟器已复现指当次独立模拟器中的 APK。源代码或设计静态确认、历史真机或模拟器截图、用户新增规格分别记明。未绑定附件 APK 或未覆盖的场景保留范围限制。",
+    "relationshipReview20261125": {
+      "scope": "#69 跳转、打开、覆盖、返回审计",
+      "baseline": "evidence/ui-61-pre/coverage.json",
+      "matrix": "2026-11-25-relations.json",
+      "handoff": "https://github.com/JunyeFu/Travel-with-me/issues/62",
+      "retest": "https://github.com/JunyeFu/Travel-with-me/issues/90",
+      "states": {
+        "files": 54,
+        "supplementalStates": 10,
+        "conditionalStates": 3
+      },
+      "figmaNodes": 64
+    }
   },
   "issues": {
     "UI-20261124-00": "https://github.com/JunyeFu/Travel-with-me/issues/61",
@@ -928,12 +2060,17 @@
     "UI-20261124-08": "https://github.com/JunyeFu/Travel-with-me/issues/69",
     "UI-20261124-09": "https://github.com/JunyeFu/Travel-with-me/issues/70",
     "UI-20261124-10": "https://github.com/JunyeFu/Travel-with-me/issues/71",
-    "W-A04": "https://github.com/JunyeFu/Travel-with-me/issues/22"
+    "W-A04": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+    "UI-20261124-11": "https://github.com/JunyeFu/Travel-with-me/issues/90",
+    "UI-20261124-12": "https://github.com/JunyeFu/Travel-with-me/issues/92",
+    "UI-20261124-13": "https://github.com/JunyeFu/Travel-with-me/issues/91",
+    "W-M02": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+    "W-U03": "https://github.com/JunyeFu/Travel-with-me/issues/45"
   },
   "relationshipControls": [
     {
       "route": "H01 的 Day3 亮马河更多→查看详情，M02 同日同点→详情",
-      "result": "同一地点详情的标题、信息与页面结构相同；系统返回恢复各自日期、地点/来源。无替换。 两张 D_SHOW 实图的 SHA-256 完全相同。",
+      "result": "旧定向批次报告两图相同。#61 两张新实图逐像素对照有 1106 个像素不同，全在系统状态栏 y19–50。应用内容一致，返回各自日期和选点。",
       "source": [
         "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:228",
         "android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt:126"
