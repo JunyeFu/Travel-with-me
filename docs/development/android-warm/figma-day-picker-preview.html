@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>当天设置 · 日期与时间</title>
+<style>
+  :root { color-scheme: light; --paper: #f5f7f6; --ink: #30271f; --muted: #6f6256; --primary: #a94d32; --ivory: #fff9ed; --line: #b6a79b; --tint: #f4e7df; font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100%, 420px); min-height: 100dvh; margin: auto; display: flex; flex-direction: column; padding: 0 12px 12px; }
+  header { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; min-height: 64px; }
+  header button { padding-inline: 4px; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 1.25rem; text-align: center; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1rem; }
+  section { display: grid; gap: 8px; }
+  .day { padding: 10px 0 12px 4px; color: var(--muted); }
+  .panel { border-radius: 18px; background: white; padding: 12px; box-shadow: 0 2px 6px #35251516; }
+  .panel p { overflow-wrap: anywhere; }
+  button, select { min-height: 48px; color: inherit; font: inherit; }
+  button { border: 0; background: transparent; cursor: pointer; border-radius: 12px; padding: 6px 10px; }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .primary { background: var(--primary); color: white; font-weight: 600; }
+  .outline { border: 1px solid var(--line); }
+  .field { text-align: left; width: 100%; display: grid; gap: 4px; background: #fff; }
+  .value { color: var(--muted); overflow-wrap: anywhere; }
+  .primary-page { width: 100%; margin-top: auto; }
+  .panel + .panel { margin-top: 12px; }
+  [data-page] { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  dialog { width: min(100%, 420px); max-width: none; max-height: 94dvh; padding: 0; border: 0; margin: auto auto 0; border-radius: 24px 24px 0 0; background: var(--ivory); color: var(--ink); box-shadow: 0 -8px 28px #2e241a26; }
+  dialog::backdrop { background: #30271f70; }
+  form { display: flex; flex-direction: column; max-height: 94dvh; }
+  .sheet-title { padding: 16px 12px 12px; }
+  .sheet-scroll { padding: 0 12px 8px; overflow-y: auto; }
+  .month { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px; margin-bottom: 8px; }
+  .select-field { display: grid; min-width: 0; gap: 4px; }
+  .caption { font-size: .875rem; color: var(--muted); }
+  select { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: white; padding: 4px 6px; }
+  .calendar { display: grid; grid-template-columns: repeat(7, minmax(48px, 1fr)); margin-bottom: 10px; }
+  .weekday { text-align: center; font-size: .875rem; padding-block: 6px; color: var(--muted); }
+  .date { min-width: 48px; padding: 0; aspect-ratio: 1; justify-self: stretch; font-variant-numeric: tabular-nums; }
+  .date[aria-pressed="true"] { color: white; background: var(--primary); font-weight: 600; }
+  .date-age { display: none; }
+  .time { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 6px; }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #e6ded6; }
+  @media (max-width: 359px) {
+    .calendar { display: flex; flex-direction: column; max-height: 192px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .weekday, .blank { display: none; }
+    .date { aspect-ratio: auto; text-align: left; padding: 6px 12px; width: 100%; }
+    .date-age { display: inline; }
+  }
+</style>
+<main>
+  <section data-page="trip">
+    <header><span></span><h1>行程</h1><button data-next="settings" aria-label="行程设置">设置</button></header>
+    <section class="panel"><h2>五一北京行程</h2><p class="value">北京 · 4天</p><p>Day 3 · 亮马河漫步</p></section>
+  </section>
+  <section data-page="settings" hidden>
+    <header><button data-back aria-label="返回">‹</button><h1>行程设置</h1><span></span></header>
+    <button type="button" class="field panel" data-next="day">当天安排</button>
+  </section>
+  <section data-page="day" hidden>
+    <header><button data-back aria-label="返回">‹</button><h1>当天设置</h1><span></span></header>
+    <p class="day">Day 3</p>
+    <div class="panel">
+      <h3>起点</h3><p class="value">汉庭酒店（通州会议中心店）</p>
+      <button type="button" class="field outline" data-open="start">出发时间 <span class="value"></span></button>
+    </div>
+    <div class="panel">
+      <h3>终点</h3><p class="value">朝阳公园</p>
+      <button type="button" class="field outline" data-open="end">目标结束 <span class="value"></span></button>
+    </div>
+    <button type="button" class="primary primary-page" id="apply-day">确认安排</button>
+  </section>
+</main>
+<dialog aria-labelledby="picker-title">
+  <form method="dialog">
+    <h2 class="sheet-title" id="picker-title"></h2>
+    <div class="sheet-scroll">
+      <div class="month">
+        <label class="select-field"><span class="caption">年份</span><select id="year"></select></label>
+        <label class="select-field"><span class="caption">月份</span><select id="month"></select></label>
+      </div>
+      <div class="calendar" aria-label="日期"></div>
+      <div class="time">
+        <label class="select-field"><span class="caption">小时</span><select id="hour"></select></label>
+        <label class="select-field"><span class="caption">分钟</span><select id="minute"></select></label>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="submit" value="cancel" class="outline">取消</button>
+      <button type="submit" value="apply" class="primary">确认</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  const dialog = document.querySelector('dialog');
+  const calendar = document.querySelector('.calendar');
+  const controls = Object.fromEntries(['year', 'month', 'hour', 'minute'].map(key => [key, document.getElementById(key)]));
+  let committed = { start: { year: 2026, month: 5, day: 3, hour: 8, minute: 30 }, end: { year: 2026, month: 5, day: 3, hour: 20, minute: 0 } };
+  let dayDraft;
+  let pickerDraft;
+  let endpoint;
+  let pendingClose;
+  const two = number => String(number).padStart(2, '0');
+  const long = date => date.year + '年' + date.month + '月' + date.day + '日 ' + two(date.hour) + ':' + two(date.minute);
+  function options(name, first, last, format = String) {
+    controls[name].replaceChildren(...Array.from({ length: last - first + 1 }, (_, i) => new Option(format(first + i), first + i)));
+  }
+  options('year', 2024, 2032);
+  options('month', 1, 12, number => number + '月');
+  options('hour', 0, 23, two);
+  options('minute', 0, 59, two);
+  function renderDay() {
+    document.querySelectorAll('[data-open]').forEach(button => {
+      button.querySelector('.value').textContent = long(dayDraft[button.dataset.open]);
+    });
+  }
+  function renderCalendar(scrollSelection = true) {
+    const { year, month } = pickerDraft;
+    const offset = (new Date(year, month - 1, 1).getDay() + 6) % 7;
+    const last = new Date(year, month, 0).getDate();
+    calendar.replaceChildren();
+    for (const weekday of '一二三四五六日') {
+      const label = document.createElement('span');
+      label.className = 'weekday';
+      label.textContent = weekday;
+      calendar.append(label);
+    }
+    for (let index = 0; index < offset; index += 1) {
+      const blank = document.createElement('span');
+      blank.className = 'blank';
+      blank.setAttribute('aria-hidden', 'true');
+      calendar.append(blank);
+    }
+    for (let day = 1; day <= last; day += 1) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'date';
+      button.dataset.date = day;
+      button.setAttribute('aria-label', month + '月' + day + '日');
+      button.setAttribute('aria-pressed', String(day === pickerDraft.day));
+      button.append(day);
+      const suffix = document.createElement('span');
+      suffix.className = 'date-age';
+      suffix.textContent = '日';
+      button.append(suffix);
+      calendar.append(button);
+    }
+    if (scrollSelection && calendar.scrollHeight > calendar.clientHeight) {
+      const selected = calendar.querySelector('[aria-pressed="true"]');
+      calendar.scrollTop = selected.offsetTop - calendar.offsetTop - 48;
+    }
+  }
+  calendar.addEventListener('click', event => {
+    const button = event.target.closest('button[data-date]');
+    if (!button) return;
+    calendar.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+    pickerDraft.day = Number(button.dataset.date);
+    button.setAttribute('aria-pressed', 'true');
+  });
+  Object.entries(controls).forEach(([key, select]) => {
+    select.addEventListener('change', () => {
+      pickerDraft[key] = Number(select.value);
+      if (key === 'year' || key === 'month') {
+        pickerDraft.day = Math.min(pickerDraft.day, new Date(pickerDraft.year, pickerDraft.month, 0).getDate());
+        renderCalendar();
+      }
+    });
+  });
+  function renderLocation(location) {
+    const page = location?.page ?? 'trip';
+    document.querySelectorAll('[data-page]').forEach(node => { node.hidden = node.dataset.page !== page; });
+    if (page !== 'day') dayDraft = null;
+    if (page === 'day') {
+      dayDraft ??= structuredClone(committed);
+      renderDay();
+    }
+    if (!location?.endpoint) {
+      if (dialog.open) { pendingClose = true; dialog.close(); }
+      return;
+    }
+    endpoint = location.endpoint;
+    pickerDraft = { ...dayDraft[endpoint] };
+    dialog.returnValue = '';
+    document.getElementById('picker-title').textContent = endpoint === 'start' ? '选择出发时间' : '选择结束时间';
+    for (const [key, select] of Object.entries(controls)) select.value = pickerDraft[key];
+    dialog.showModal();
+    renderCalendar();
+  }
+  function openLocation(location) {
+    history.pushState(location, '');
+    renderLocation(location);
+  }
+  history.replaceState({ page: 'trip' }, '');
+  window.addEventListener('popstate', event => renderLocation(event.state));
+  document.querySelectorAll('[data-next]').forEach(button => {
+    button.addEventListener('click', () => openLocation({ page: button.dataset.next }));
+  });
+  document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => history.back()));
+  document.querySelectorAll('[data-open]').forEach(button => {
+    button.addEventListener('click', () => openLocation({ page: 'day', endpoint: button.dataset.open }));
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX >= bounds.right ||
+        event.clientY < bounds.top || event.clientY >= bounds.bottom) {
+      dialog.close('cancel');
+    }
+  });
+  dialog.addEventListener('close', () => {
+    if (pendingClose) { pendingClose = false; return; }
+    if (dialog.returnValue === 'apply') dayDraft[endpoint] = { ...pickerDraft };
+    history.back();
+  });
+  document.getElementById('apply-day').addEventListener('click', () => {
+    committed = structuredClone(dayDraft);
+    history.back();
+  });
+</script>
+</html>

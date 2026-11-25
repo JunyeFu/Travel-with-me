@@ -1,0 +1,32 @@
+[
+  {
+    "viewport": 360,
+    "fontPercent": 100,
+    "width": 360,
+    "overflow": 0,
+    "calendarLayout": "grid",
+    "dateHeight": 48,
+    "smallestTarget": 48,
+    "pageOverflow": 0,
+    "leapYear": true,
+    "cancellation": true,
+    "endpointIsolation": true,
+    "layeredBack": true,
+    "committedSave": true
+  },
+  {
+    "viewport": 320,
+    "fontPercent": 200,
+    "width": 320,
+    "overflow": 0,
+    "calendarLayout": "flex",
+    "dateHeight": 48,
+    "smallestTarget": 48,
+    "pageOverflow": 0,
+    "leapYear": true,
+    "cancellation": true,
+    "endpointIsolation": true,
+    "layeredBack": true,
+    "committedSave": true
+  }
+]
