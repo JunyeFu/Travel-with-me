@@ -1,0 +1,47 @@
+{
+  "detail_process_restored": {
+    "old_pid": "11054",
+    "new_pid": "11579"
+  },
+  "map_point_preserved": true,
+  "day_preserved": "Day 3",
+  "cancel_popped_separate_layers": true,
+  "itinerary_scroll_restored": [
+    [
+      "春风在书店撸猫，更多",
+      [
+        912,
+        776,
+        984,
+        780
+      ]
+    ],
+    [
+      "人大通州校区转转，更多",
+      [
+        912,
+        1044,
+        984,
+        1116
+      ]
+    ],
+    [
+      "万象汇吃晚餐，更多",
+      [
+        912,
+        1380,
+        984,
+        1452
+      ]
+    ],
+    [
+      "回酒店休息，更多",
+      [
+        912,
+        1740,
+        984,
+        1812
+      ]
+    ]
+  ]
+}
