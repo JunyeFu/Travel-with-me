@@ -498,91 +498,91 @@
       "design": "补充状态-行程库/A_SETTINGS_LIBRARY.png",
       "id": "A_SETTINGS_LIBRARY",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_IMPORT_SOURCE.png",
       "id": "A_IMPORT_SOURCE",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_TRIP_MANAGE.png",
       "id": "A_TRIP_MANAGE",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_TRIP_DELETE.png",
       "id": "A_TRIP_DELETE",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_TRIP_DELETE_OTHER.png",
       "id": "A_TRIP_DELETE_OTHER",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_DRAFT_EDIT.png",
       "id": "A_DRAFT_EDIT",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_DRAFT_EDIT_NEXT.png",
       "id": "A_DRAFT_EDIT_NEXT",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_DRAFT_PICK_PLACE.png",
       "id": "A_DRAFT_PICK_PLACE",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "需隔离视觉测试包及受控 POI 夹具。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_IMPORT_OPTIONS.png",
       "id": "A_IMPORT_OPTIONS",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "补充状态-行程库/A_DRAFT_OPTIONS.png",
       "id": "A_DRAFT_OPTIONS",
       "group": "supplementalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
     },
     {
       "design": "条件状态/T05-评估过期.png",
@@ -1092,6 +1092,91 @@
     },
     {
       "path": "probe/settings-ui/system1.0-trip-settings.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_ADJUST.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_IMPORT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_NEW.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_TEXT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_TRIPMENU.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/L06.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/A_PHOTO.png",
       "width": 1080,
       "height": 2400
     }

@@ -64,16 +64,16 @@
 | A_HISTORY_MENU · 配套页面/A_HISTORY_MENU-北京四日慢旅行.png | [native/32-history-menu.png](native/32-history-menu.png) | 原 APK，实际入口 |
 | A_HISTORY_DELETE · 配套页面/A_HISTORY_DELETE-删除会话？.png | [native/extra-history-delete.png](native/extra-history-delete.png) | 原 APK，实际入口 |
 | A_DISPLAY · 配套页面/A_DISPLAY-显示与排版.png | [native/extra-display.png](native/extra-display.png) | 原 APK，实际入口 |
-| A_SETTINGS_LIBRARY · 补充状态-行程库/A_SETTINGS_LIBRARY.png | 待补采 | 补采该入口与指定状态。 |
-| A_IMPORT_SOURCE · 补充状态-行程库/A_IMPORT_SOURCE.png | 待补采 | 补采该入口与指定状态。 |
-| A_TRIP_MANAGE · 补充状态-行程库/A_TRIP_MANAGE.png | 待补采 | 补采该入口与指定状态。 |
-| A_TRIP_DELETE · 补充状态-行程库/A_TRIP_DELETE.png | 待补采 | 补采该入口与指定状态。 |
-| A_TRIP_DELETE_OTHER · 补充状态-行程库/A_TRIP_DELETE_OTHER.png | 待补采 | 补采该入口与指定状态。 |
-| A_DRAFT_EDIT · 补充状态-行程库/A_DRAFT_EDIT.png | 待补采 | 补采该入口与指定状态。 |
-| A_DRAFT_EDIT_NEXT · 补充状态-行程库/A_DRAFT_EDIT_NEXT.png | 待补采 | 补采该入口与指定状态。 |
-| A_DRAFT_PICK_PLACE · 补充状态-行程库/A_DRAFT_PICK_PLACE.png | 待补采 | 需隔离视觉测试包及受控 POI 夹具。 |
-| A_IMPORT_OPTIONS · 补充状态-行程库/A_IMPORT_OPTIONS.png | 待补采 | 补采该入口与指定状态。 |
-| A_DRAFT_OPTIONS · 补充状态-行程库/A_DRAFT_OPTIONS.png | 待补采 | 补采该入口与指定状态。 |
+| A_SETTINGS_LIBRARY · 补充状态-行程库/A_SETTINGS_LIBRARY.png | [probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png](probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_IMPORT_SOURCE · 补充状态-行程库/A_IMPORT_SOURCE.png | [probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png](probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_TRIP_MANAGE · 补充状态-行程库/A_TRIP_MANAGE.png | [probe/visual-library-figma-supplement/A_TRIP_MANAGE.png](probe/visual-library-figma-supplement/A_TRIP_MANAGE.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_TRIP_DELETE · 补充状态-行程库/A_TRIP_DELETE.png | [probe/visual-library-figma-supplement/A_TRIP_DELETE.png](probe/visual-library-figma-supplement/A_TRIP_DELETE.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_TRIP_DELETE_OTHER · 补充状态-行程库/A_TRIP_DELETE_OTHER.png | [probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png](probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_DRAFT_EDIT · 补充状态-行程库/A_DRAFT_EDIT.png | [probe/visual-library-figma-supplement/A_DRAFT_EDIT.png](probe/visual-library-figma-supplement/A_DRAFT_EDIT.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_DRAFT_EDIT_NEXT · 补充状态-行程库/A_DRAFT_EDIT_NEXT.png | [probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png](probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_DRAFT_PICK_PLACE · 补充状态-行程库/A_DRAFT_PICK_PLACE.png | [probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png](probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_IMPORT_OPTIONS · 补充状态-行程库/A_IMPORT_OPTIONS.png | [probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png](probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
+| A_DRAFT_OPTIONS · 补充状态-行程库/A_DRAFT_OPTIONS.png | [probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png](probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
 | T05 · 条件状态/T05-评估过期.png | [native/assessment-expired-overview.png](native/assessment-expired-overview.png) | 原 APK，实际入口 |
 | A_RESULT · 条件状态/A_RESULT-评估过期.png | [native/assessment-expired-result.png](native/assessment-expired-result.png) | 原 APK，实际入口 |
 | A_NAV · 条件状态/A_NAV-路线待更新.png | 待补采 | 补采该入口与指定状态。 |
@@ -179,3 +179,20 @@
 - [probe/settings-ui/system1.0-display-preview.png](probe/settings-ui/system1.0-display-preview.png)（1080×2400）
 - [probe/settings-ui/system1.0-profiles.png](probe/settings-ui/system1.0-profiles.png)（1080×2400）
 - [probe/settings-ui/system1.0-trip-settings.png](probe/settings-ui/system1.0-trip-settings.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_DRAFT_EDIT.png](probe/visual-library-figma-supplement/A_DRAFT_EDIT.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png](probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png](probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png](probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png](probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png](probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png](probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_TRIP_DELETE.png](probe/visual-library-figma-supplement/A_TRIP_DELETE.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png](probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png)（1080×2400）
+- [probe/visual-library-figma-supplement/A_TRIP_MANAGE.png](probe/visual-library-figma-supplement/A_TRIP_MANAGE.png)（1080×2400）
+- [probe/visual-library-figma-ui/A_ADJUST.png](probe/visual-library-figma-ui/A_ADJUST.png)（1080×2400）
+- [probe/visual-library-figma-ui/A_IMPORT.png](probe/visual-library-figma-ui/A_IMPORT.png)（1080×2400）
+- [probe/visual-library-figma-ui/A_NEW.png](probe/visual-library-figma-ui/A_NEW.png)（1080×2400）
+- [probe/visual-library-figma-ui/A_TEXT.png](probe/visual-library-figma-ui/A_TEXT.png)（1080×2400）
+- [probe/visual-library-figma-ui/A_TRIPMENU.png](probe/visual-library-figma-ui/A_TRIPMENU.png)（1080×2400）
+- [probe/visual-library-figma-ui/L06.png](probe/visual-library-figma-ui/L06.png)（1080×2400）
+- [probe/visual-media-figma/A_PHOTO.png](probe/visual-media-figma/A_PHOTO.png)（1080×2400）
