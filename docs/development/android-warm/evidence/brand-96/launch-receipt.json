@@ -1,11 +1,11 @@
 {
   "launcherIconBounds": [
     287,
-    2002,
+    2389,
     540,
-    2328
+    2400
   ],
-  "coldLaunch": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 2366\r\nWaitTime: 2370\r\nComplete",
+  "coldLaunch": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 2268\r\nWaitTime: 2269\r\nComplete",
   "homeLabels": [
     "行程",
     "打开地图",
@@ -16,5 +16,13 @@
     "时间评估",
     "全部"
   ],
-  "warmResumeSameProcess": true
+  "warmResumeSameProcess": true,
+  "apkSha256": "b9d54387439cbaa176f896029d7d6fc5f7106836bc52fd96d26a63b986f6adfa",
+  "device": "Pixel 9a / Android 15 / 1080×2400",
+  "splashFrame": "cold-06.png",
+  "splashObservation": "Watercolor edges and full centered Travel With Me wordmark visible; empty gap separates lettering from illustration.",
+  "iconShapes": {
+    "roundedSquare": "Rendered from the packaged adaptive icon vectors and palette with a rounded-square reference mask",
+    "circle": "Pixel Launcher application drawer"
+  }
 }

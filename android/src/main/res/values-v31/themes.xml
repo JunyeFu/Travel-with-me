@@ -2,6 +2,6 @@
 <resources>
     <style name="Theme.TravelJournal.Starting" parent="Theme.TravelJournal.LaunchBase">
         <item name="android:windowSplashScreenBackground">@color/brand_launch_surface</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/brand_splash_logo</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/brand_watercolor</item>
     </style>
 </resources>
