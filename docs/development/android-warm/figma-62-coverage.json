@@ -1,0 +1,1751 @@
+{
+  "sourceCommit": {
+    "defects": "47492eafb4fdfe4f0a53a02bde0b83c70f6ad2d2",
+    "maturity": "12cdc79b6c2142a344263859d1c8ef5bc4161a3a"
+  },
+  "beforeEvidence": "https://github.com/JunyeFu/Travel-with-me/issues/61",
+  "figmaReview": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2806",
+  "defects": [
+    {
+      "id": "UI-20261124-D01",
+      "title": "跨页面卡片间距过近",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3893",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2989"
+      ],
+      "acceptance": "分别量出卡组外距、卡内距和滚动区边界。相同语义卡的外距统一，活动卡保持横向较长、纵向紧凑，交通行继续使用紧凑表达。"
+    },
+    {
+      "id": "UI-20261124-D02",
+      "title": "同类信息卡阴影规则不一致",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2967",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3893"
+      ],
+      "acceptance": "给同一语义的内容卡共用圆角、填充、留白与阴影；地图图层、气泡和视觉封面按自己的语义定义，有独立真机效果的面比较真实截图。"
+    },
+    {
+      "id": "UI-20261124-D03",
+      "title": "底部导航可见区域需要收窄为原本的 80%",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2867",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=296-5790"
+      ],
+      "acceptance": "常规状态将原有效宽度乘 0.8 并居中。横向调整不改竖向高度、系统留白或页面缩放。四个根及有底栏子页同时使用，320dp/200% 下仍能读、能点，各项至少 48dp 触区。"
+    },
+    {
+      "id": "UI-20261124-D04",
+      "title": "活动副标题过早换行和评估卡密度需要修订",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3893"
+      ],
+      "acceptance": "按设计合同逐页实测字号、行高、信息可见数、容器宽高、触区、换行和截断。用项目字阶作比较起点，测试标准字号与 200%，保留用户可调及长中文内容。"
+    },
+    {
+      "id": "UI-20261124-D05",
+      "title": "地图缺少按日查看完整日程的入口",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5903",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5981"
+      ],
+      "acceptance": "在整机左下、底栏上增加背包，点击进入按日期范围展示的日程条目页。移除旧的同层横排日程入口，保留正常 Day 筛选；把旧未排期和地点的可达能力写清并保留。"
+    },
+    {
+      "id": "UI-20261124-D06",
+      "title": "背包缺少右上红色日程数量角标",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5910"
+      ],
+      "acceptance": "定义角标统计范围并与日程页条目数使用同一来源，覆盖单日、全部、未排期、零条及多位数。数量变化随切日和增删更新，辅助朗读能读出数量。"
+    },
+    {
+      "id": "UI-20261124-D07",
+      "title": "日程页缺少左上返回及地图上下文回程",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5982"
+      ],
+      "acceptance": "新增日程页顶部返回图标并接系统返回。从 Day 或具体点进入后返回，仍在原行程、日期和选中地点，并验原详情、路线与导航入口。标记范围表示回程来源界面。"
+    },
+    {
+      "id": "UI-20261124-D08",
+      "title": "Day 列表与地图间缺少水平分隔线",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/67",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5911"
+      ],
+      "acceptance": "在日期行下加入主题分隔线，对齐内容边，横滑和切日后稳定，不覆盖高德视口或标识。"
+    },
+    {
+      "id": "UI-20261124-D09",
+      "title": "H01 与 T05 分别绘制封面，图像和取景不一致",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/65",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=282-5833",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=282-5891",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=282-5911"
+      ],
+      "acceptance": "Figma 使用同一个封面主组件，Kotlin 使用同一渲染入口与同一资产解析。18:7、裁剪、遮罩、标题和元信息按图2。仅入口文案和动作按宿主传入。验北京默认、自选裁剪、无图和长题名。"
+    },
+    {
+      "id": "UI-20261124-D10",
+      "title": "共用封面的白色按钮宽度需以图3为准",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/65",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=282-5833"
+      ],
+      "acceptance": "共用按钮采用图3的视觉宽度基准，其余外观以图2。大字时让文本有空间，保持可点击范围至少 48dp。时间评估与日程安排动作仍分别正确回到来源。"
+    },
+    {
+      "id": "UI-20261124-D11",
+      "title": "当天设置缺项时只显示通用保存失败",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3180",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5919"
+      ],
+      "acceptance": "保留会打开、取消、回填的路径。缺少或不合法字段时指明问题或防止错误提交。完整日期、时分和起终点提交后重进读回；兼容旧日程。附件原机的完整操作及候选版本仍未知。"
+    },
+    {
+      "id": "UI-20261124-D12",
+      "title": "出发和结束时间仍依赖手输文本",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3479",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3568",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5928"
+      ],
+      "acceptance": "两种时间字段点击打开日历及点选时分，能确认、取消和回显，旧 HH:mm/次日记录能继续读入。约定行程日期与绝对日期映射，验无基准日、月末跨月、跨日和结束早于出发，改动联验评估、路线和写入。"
+    },
+    {
+      "id": "UI-20261124-D13",
+      "title": "出发和结束选择卡应为象牙白",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3310",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=269-3398"
+      ],
+      "acceptance": "为新选择器提供 Figma 核可的象牙白容器，保持遮罩、输入聚焦、选中态和禁用态清晰。全局云雾白背景沿用。"
+    },
+    {
+      "id": "UI-20261124-D14",
+      "title": "用户消息与助手消息没有各自的左右布局",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/68",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3080"
+      ],
+      "acceptance": "用户身份与气泡靠右，助手靠左，短句、长中文、换行、头像和大字排版均可读；保留复制、发送顺序和滚动位置。"
+    },
+    {
+      "id": "UI-20261124-D15",
+      "title": "用户和助手缺少独立气泡配色设置",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/68",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=287-5668",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=287-5674"
+      ],
+      "acceptance": "设置加入我的气泡、助手气泡两项独立选择和即时预览，保存后重启仍生效，老设置读到默认配色。普通和流式助手文字同色，文字对比满足 4.5:1，工具卡仍保持自身语义。"
+    },
+    {
+      "id": "UI-20261124-D16",
+      "title": "工作目标卡紧邻时呈现滚动裁切，未证实遮挡",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/68",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2989",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3085"
+      ],
+      "acceptance": "保留列表边缘正常裁切，检查焦点/固定卡/顶端留白。若在其它复现场景发生元素实际被遮或不能点，按真实路径单独登记。"
+    },
+    {
+      "id": "UI-20261124-D17",
+      "title": "新建行程目的地输入框无描边及填充",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5523",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=299-5854"
+      ],
+      "acceptance": "接统一暖色输入容器，保留地点图标、可选提示、输入与提交语义。默认、聚焦、已填、禁用均客观可辨。"
+    },
+    {
+      "id": "UI-20261124-D18",
+      "title": "探索消息输入框有细边但填充与底色层级不明显",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2993",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3089"
+      ],
+      "acceptance": "按同一控件系统定义消息复合输入的填充与聚焦描边。保留多行、附件、发送、禁用及键盘避让，验证空/焦点/多行/错误。"
+    },
+    {
+      "id": "UI-20261124-D19",
+      "title": "导入攻略文本的无焦点输入边界需复核",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8489",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=287-5659"
+      ],
+      "acceptance": "按字段类型核查无焦点边界、聚焦、已填、错误和禁用。同步检查新建、编辑、点位搜索、行程导入、会话搜索/输入、凭据和自定义字段，实证后逐页补独立标记。"
+    },
+    {
+      "id": "UI-20261124-D20",
+      "title": "行程、时间评估和地图的日期条分别实现，地图末项裁切",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=289-5654",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930"
+      ],
+      "acceptance": "统一可复用的日期组件规范和选中/横滑策略，保留行程、评估和地图相应的全部/未排期业务语义；在可视区能发现末项，短和多天、大字验证。按 #37 的地图归并候选复核。"
+    },
+    {
+      "id": "UI-20261124-D21",
+      "title": "活动地点与草稿地点搜索缺少当天地点搜索的焦点反馈",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4365",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8629"
+      ],
+      "acceptance": "将三组搜索框落到明确共享变体，验证默认、聚焦、已填、清空及键盘。可保留页面数据源和查询/写回语义。"
+    },
+    {
+      "id": "UI-20261124-D22",
+      "title": "Y12 应用前的封面预览另画第三套封面",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/65",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=282-5833",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=282-5931"
+      ],
+      "acceptance": "Figma 与 Kotlin 以相同裁剪结果复用同一真实封面组件，并保留 Y12 的重新调整和应用外层操作。对相同图片、取景和文字比对 Y12 与 H01/T05。"
+    },
+    {
+      "id": "UI-20261124-D23",
+      "title": "Figma 活动覆盖层以整页与独立 H01 背板实现",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/62",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5156",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5301"
+      ],
+      "acceptance": "原型对活动菜单和新增覆盖保存同一底层的日期、滚动和封面实例。打开、关闭及返回不应掉回另一份默认背景；底栏继续复用。"
+    },
+    {
+      "id": "UI-20261124-D24",
+      "title": "Figma 三处活动更多未传所点活动给菜单",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/62",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5283",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807"
+      ],
+      "acceptance": "逐一从酒店、亮马河和午餐打开菜单并呈现正确活动，返回保留所选日期/位置，后续编辑和加入活动依据原对象。"
+    },
+    {
+      "id": "UI-20261124-D25",
+      "title": "设计规定共用 A_TEXT，行程设置打开旧多字段管理面板",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/70",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051"
+      ],
+      "acceptance": "按目标和来源共用 A_TEXT 或明确批准的可配置同类变体；新建名称仍写草稿，活动、会话与行程分别写回。关闭和完成回来源。旧管理功能需要保留自己的入口。"
+    },
+    {
+      "id": "UI-20261124-D26",
+      "title": "库内『对话创建』和草稿『继续对话』打开不可输入的探索壳",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/71",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5532",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5702",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785"
+      ],
+      "acceptance": "从两个入口进入可输入、可继续处理同一上下文的探索，保持草稿或导入情境及来源回程。沿用 #22 已验的聊天到导入方向与授权确认。"
+    },
+    {
+      "id": "UI-20261124-D27",
+      "title": "探索草稿与行程库草稿在设计和原生落到不同调整界面",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/71",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8581"
+      ],
+      "acceptance": "补齐真实调用路径与原型的共享调整框架或批准变体。跨入口验证预览、编辑、草稿封面、采用和返回。保留 #22 已验的编辑动作。"
+    },
+    {
+      "id": "UI-20261124-D28",
+      "title": "探索输入聚焦缺少原型规定的两项对话建议",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785"
+      ],
+      "acceptance": "按已定的 A_COMPOSE 对话输入状态复核两条入口与焦点，建议的动作保留当前会话。归现有 W-A04 #22，不拆第二张相同功能卡。"
+    },
+    {
+      "id": "UI-20261124-D29",
+      "title": "新建行程目的地原型为只读，Kotlin 实际可编辑",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/63",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5523",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=287-5680"
+      ],
+      "acceptance": "让原型和逐页规格包含可选目的地的默认、聚焦、已填写状态。保留可输入原语义及创建后的城市信息。"
+    },
+    {
+      "id": "UI-20261124-D30",
+      "title": "编辑地点与停留页分别实现同一时间段和预约编辑器",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/92",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4382",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4891",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737"
+      ],
+      "acceptance": "两来源共享批准的时间编辑器和状态契约。明确按来源显示日期/次日；取消保持原草稿，各自提交沿原事务边界。"
+    },
+    {
+      "id": "UI-20261124-D31",
+      "title": "探索附件双列图标卡被纵向按钮替换，原型复用固定背板",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/91",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5704",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3088",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2992"
+      ],
+      "acceptance": "两来源共用附件面板组件，按 Figma 样式保留照片/文本、取消和窄幅变体，关闭保留调用者、原卡和滚动位置。"
+    },
+    {
+      "id": "UI-20261124-D32",
+      "title": "同一探索 PNG 的保存入口目标不同",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "disposition": "设计和平台合同已标明，需系统回调或跨行程实测",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5910",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3135"
+      ],
+      "acceptance": "原型、按钮文案和实际目的地一致；用同一 PNG 校验相册/文件路径及成功、拒绝、取消、返回来源。"
+    },
+    {
+      "id": "UI-20261124-D33",
+      "title": "探索评估卡的目标页在原型与 Kotlin 不同",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3123",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968"
+      ],
+      "acceptance": "明确打开当天行程或时间评估的设计，验证使用原卡 trip/day，返回同一卡及会话。"
+    },
+    {
+      "id": "UI-20261124-D34",
+      "title": "显示设置与统一样式的分段选择外观不一致",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400"
+      ],
+      "acceptance": "按批准的分段组件统一五组选择及重置，保留实际预览、选中提示、字号和已保存偏好。"
+    },
+    {
+      "id": "UI-20261124-D35",
+      "title": "同名分享入口与源页面回执的覆盖关系未在设计中区分",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "disposition": "设计和平台合同已标明，需系统回调或跨行程实测",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5910",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830"
+      ],
+      "acceptance": "分别定义生成前/已有文件两种共有操作和来源回程，保留文件类型、权限和取消，任何结果不能换到其他行程。"
+    },
+    {
+      "id": "UI-20261124-D36",
+      "title": "服务概览将可编辑凭据控件画在概览和编辑器两处",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7035"
+      ],
+      "acceptance": "Figma 和规格统一为概览状态与独立编辑两层，补未配置、测试前和绑定后返回；不将真实凭据搬回概览。"
+    },
+    {
+      "id": "UI-20261124-D37",
+      "title": "评估结果缺少所属行程和日期",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/93",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=293-5790",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5748"
+      ],
+      "acceptance": "各状态使用同一紧凑上下文，能识别当前行程与日期；320dp／200% 下仍可读。"
+    },
+    {
+      "id": "UI-20261124-D38",
+      "title": "评估过期提示要求更新路段却返回停留页签",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/93",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4983",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910"
+      ],
+      "acceptance": "明确受影响路段，直接回同一 Day 的交通编辑位置。重评前保持旧结果过期。"
+    },
+    {
+      "id": "UI-20261124-D39",
+      "title": "大字号下地图空态的服务配置入口不可见",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5757"
+      ],
+      "acceptance": "空态原因和配置操作在初屏可辨且可触达，返回保留日期及点位。"
+    },
+    {
+      "id": "UI-20261124-D40",
+      "title": "重新提取可静默替换已有攻略草稿",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/94",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5766",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8494"
+      ],
+      "acceptance": "明确保留/替换；取消、失败或选择保留时不丢原草稿、封面和原文。"
+    },
+    {
+      "id": "UI-20261124-D41",
+      "title": "缺少模型时导入的恢复按钮误开 Key 编辑器",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/94",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5775",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644"
+      ],
+      "acceptance": "缺模型直达导入参数；缺 Key 才进凭据编辑。返回保留原文与城市，能重试。"
+    },
+    {
+      "id": "UI-20261124-D42",
+      "title": "一次保存两个名字可能在报错前只写入一个",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5784",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932"
+      ],
+      "acceptance": "任一字段无效时两者均不写入且反馈指向具体字段；两者有效时一次保存一致。"
+    },
+    {
+      "id": "UI-20261124-D43",
+      "title": "新会话的发送和照片缺少就地选择工作目标的路径",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5793",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785"
+      ],
+      "acceptance": "在当前操作位置引导选择目标并保留输入，取消可退回。明确哪些动作需要目标。"
+    },
+    {
+      "id": "UI-20261124-D44",
+      "title": "行程库满额禁用新建但没有说明和管理入口",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/94",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5802",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051"
+      ],
+      "acceptance": "保留三条上限，满额时说明原因并提供可达的管理入口；释放名额后恢复新建。"
+    },
+    {
+      "id": "UI-20261124-D45",
+      "title": "空凭据仍可提交且单服务清除缺少确认",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5811",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5820"
+      ],
+      "acceptance": "空态、校验提示和成功/错误可区分；有破坏性的清除具备确认与取消。凭据保护继续生效。"
+    },
+    {
+      "id": "UI-20261124-D46",
+      "title": "跨行程切换后顶部地图与底栏地图读取不同的行程来源",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/44",
+      "disposition": "设计和平台合同已标明，需系统回调或跨行程实测",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051"
+      ],
+      "acceptance": "用两条行程按 NAV-25 核实实际行为；设计明确跨行程同步或独立地图上下文。若同步，不能带着另一行程点位；若允许独立保存，须能识别地图上下文并可快速切到当前行程。"
+    },
+    {
+      "id": "UI-20261124-D47",
+      "title": "已匹配地点的更换入口看起来像只读字段",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/23",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3690",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5829"
+      ],
+      "acceptance": "在已有地点时用清楚的更换入口打开搜索，取消回同一编辑草稿。只读地点详情仍保持原语义，核对默认和 320dp/200%。"
+    },
+    {
+      "id": "UI-20261124-D48",
+      "title": "时间评估当天设置未填写却显示对勾",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/64",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5838",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5847",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5856"
+      ],
+      "acceptance": "为待填写、部分完成和已完成提供可区分图标或文字，不只依赖颜色。点卡仍进入同一 Day，已填写状态对照 41、42。"
+    },
+    {
+      "id": "UI-20261124-D49",
+      "title": "SDK 绑定信息无法复制包名和 SHA-1",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=293-5793",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5865"
+      ],
+      "acceptance": "允许分别复制当前实际包名和完整 SHA-1，复制反馈清楚；未读到证书时提示原因。公开绑定信息与 API Key 输入隔离，验空白、测试包和普通包。"
+    },
+    {
+      "id": "UI-20261124-D50",
+      "title": "排版预览暴露没有动作的三点菜单",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/66",
+      "disposition": "已写入设计或原型，逐项验收见交接",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8407"
+      ],
+      "acceptance": "Figma 和 Kotlin 把卡片定义为只读排版样例，保留实时视图变化并移除误导性三点入口和空点击语义；真实活动卡继续可点击。"
+    },
+    {
+      "id": "UI-20261124-D51",
+      "title": "生成文件主按钮与系统手势提示重叠",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5874"
+      ],
+      "acceptance": "补画生成选项、键盘及系统栏安全区，Kotlin 保证生成按钮和系统手势区不重叠。分别验手势、三键、窄屏和大字的点击及回程。"
+    },
+    {
+      "id": "UI-20261124-D52",
+      "title": "地点未齐时仍把准备队列作为主操作",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/39",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5883"
+      ],
+      "acceptance": "缺项时把补全地点与交通作为主操作，清楚显示缺项和如何恢复。条件齐全后再突出准备队列，来回保持同一 Day。"
+    },
+    {
+      "id": "UI-20261124-D53",
+      "title": "连接测试的缺模型恢复入口出现过晚",
+      "owner": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "figma": [
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5892",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5901"
+      ],
+      "acceptance": "打开时就显示可用前置条件和正确恢复入口，缺模型去模型选择，缺凭据去本服务配置。返回状态即时更新，仍由用户确认发起测试。"
+    }
+  ],
+  "states": [
+    {
+      "id": "H01",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "before": "native/01-H01-Day1.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "M02",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "before": "native/19-M02-Day3.png",
+      "limit": "无有效 Key 的地图空态可对照。已加载高德底图另需同候选和有效配置。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "D_EDIT",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "before": "probe/itinerary-figma/figma-d_edit.png",
+      "limit": "仅活动定向探针。验证普通包编辑、空白失焦和返回仍需同数据入口。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3561",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "D_SHOW",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "before": "native/17-D_SHOW-H01.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3617",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "E04",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "before": "native/34-E04-name.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "S05",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "before": "native/stay.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "T05",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "before": "native/02-T05-Day1.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "L06",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "before": "native/08-L06.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "C07",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/28-C07-top.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "R08",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/result-chat.png",
+      "limit": "长图卡已采，评估卡同屏及「查看当天安排」回程未拍。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3080",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "P09",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/40-profile-settings.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "K10",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/extra-services.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "X11",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "before": "probe/visual-media-figma/X11.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4027",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "Y12",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "before": "probe/visual-media-figma/Y12.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4092",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_SETTINGS",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/12-H01-settings.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_PHOTO",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "before": "native/extra-photo.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4134",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_ICONS",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "before": "probe/itinerary-figma/figma-a_icons.png",
+      "limit": "为定向探针，普通包从活动/自定义入口切换图标需复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4154",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_CUSTOM",
+      "state": "files",
+      "group": "地点详情、活动与返回",
+      "before": "probe/itinerary-figma/figma-a_custom.png",
+      "limit": "为定向探针，补正常入口的编辑取消和失焦。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4175",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TEXT",
+      "state": "files",
+      "group": "地点搜索与名称输入",
+      "before": "native/11-L06-rename.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_SEARCH",
+      "state": "files",
+      "group": "地点搜索与名称输入",
+      "before": "probe/itinerary-figma/figma-a_search.png",
+      "limit": "活动搜索为探针图；实测搜索需同可分享地图条件。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4365",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TIME",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "before": "probe/itinerary-figma/figma-a_time.png",
+      "limit": "探针来自活动编辑。S05 的手输、关闭和保存行为由源码确认，普通包对照需补采。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4382",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_APPOINTMENT",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "before": "probe/itinerary-figma/figma-a_appointment.png",
+      "limit": "探针来自活动编辑。S05 实际目标截图、关闭重开和回程留给 #90。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4891",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DAY",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "before": "native/03-A_DAY.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DAYPLACE",
+      "state": "files",
+      "group": "地点搜索与名称输入",
+      "before": "native/37-A_DAYPLACE.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TRANSPORT",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "before": "native/transport.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_RESULT",
+      "state": "files",
+      "group": "当天、停留、交通和评估",
+      "before": "native/assessment-default-result.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_NAV",
+      "state": "files",
+      "group": "地图地点、路线和导航",
+      "before": "native/extra-routes.png",
+      "limit": "截图为待核实或待更新。高德预填与外部回程需完整坐标和所需兼容版本。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_HANDOFF",
+      "state": "files",
+      "group": "地图地点、路线和导航",
+      "before": "native/follow-handoff.png",
+      "limit": "图为未安装或版本无法处理，无法凭此核实已安装高德外跳/回程。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5110",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DAYNAV",
+      "state": "files",
+      "group": "地图地点、路线和导航",
+      "before": "native/follow-daynav.png",
+      "limit": "图为队列准备态。开始、到站和结束需有效路线。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5122",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_MENU",
+      "state": "files",
+      "group": "行程覆盖层",
+      "before": "native/15-H01-menu.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5156",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_ADD",
+      "state": "files",
+      "group": "行程覆盖层",
+      "before": "native/16-H01-add.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5301",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TRIPMENU",
+      "state": "files",
+      "group": "行程覆盖层",
+      "before": "native/extra-tripmenu.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5446",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_NEW",
+      "state": "files",
+      "group": "新建、导入、管理和草稿",
+      "before": "native/09-A_NEW.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5504",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_IMPORT",
+      "state": "files",
+      "group": "新建、导入、管理和草稿",
+      "before": "native/22-A_IMPORT.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5526",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_HISTORY",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/31-history.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5540",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_ADJUST",
+      "state": "files",
+      "group": "新建、导入、管理和草稿",
+      "before": "native/24-A_ADJUST-library.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_ATTACH",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/extra-attach.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5704",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_COMPOSE",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/30-C07-keyboard.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_EXPORT",
+      "state": "files",
+      "group": "导出、相册、分享和返回",
+      "before": "native/follow-export-generated.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6730",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_SAVED",
+      "state": "files",
+      "group": "导出、相册、分享和返回",
+      "before": "native/follow-save-preview.png",
+      "limit": "图来自手动预览保存，探索同一 PNG 卡的直接保存未采相册回执。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6761",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_SHARE",
+      "state": "files",
+      "group": "导出、相册、分享和返回",
+      "before": "native/follow-share-sheet.png",
+      "limit": "图来自手动长图预览，探索同一 PNG 的系统分享取消回程需同场景复核。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_AVATAR",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/follow-avatar.png",
+      "limit": "无头像与已有头像变体不可直接比构图；按角色选图后复核回程。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6903",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_NAME",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/extra-name.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6913",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DEFAULTNAV",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/extra-defaultnav.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7009",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_KEY",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/credential-A_KEY.png",
+      "limit": "隔离截图包实际入口，凭据为空。普通包截图保护与真实服务验证另行执行。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7035",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_MODEL",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/follow-model.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7127",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TEST",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/follow-test.png",
+      "limit": "普通包实图为未测试，Figma 导出为成功状态，需要配置后复验结果变体。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7138",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_SDK",
+      "state": "files",
+      "group": "设置、头像与服务配置",
+      "before": "native/credential-A_SDK.png",
+      "limit": "隔离截图包实际入口，仅核包名、指纹、公用入口与返回；不代表 LIVE。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7149",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_ROTATED",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "before": "probe/visual-media-figma/A_ROTATED.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7165",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_ADJUSTED",
+      "state": "files",
+      "group": "封面素材、裁剪和应用",
+      "before": "probe/visual-media-figma/A_ADJUSTED.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7226",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_HISTORY_SEARCH",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/extra-history-search.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7287",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_HISTORY_MENU",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/32-history-menu.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7378",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_HISTORY_DELETE",
+      "state": "files",
+      "group": "探索、附件与历史",
+      "before": "native/extra-history-delete.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7529",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DISPLAY",
+      "state": "files",
+      "group": "根导航、日期、卡片与显示",
+      "before": "native/extra-display.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_SETTINGS_LIBRARY",
+      "state": "supplementalStates",
+      "group": "设置、头像与服务配置",
+      "before": "probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8436",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_IMPORT_SOURCE",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8485",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TRIP_MANAGE",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TRIP_DELETE",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8535",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_TRIP_DELETE_OTHER",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8558",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DRAFT_EDIT",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8581",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DRAFT_EDIT_NEXT",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8605",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DRAFT_PICK_PLACE",
+      "state": "supplementalStates",
+      "group": "地点搜索与名称输入",
+      "before": "probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8629",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_IMPORT_OPTIONS",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_DRAFT_OPTIONS",
+      "state": "supplementalStates",
+      "group": "新建、导入、管理和草稿",
+      "before": "probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png",
+      "limit": "当前图来自探针；普通包入页、确认、取消和来源回程留作同候选复验。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8656",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "T05",
+      "state": "conditionalStates",
+      "group": "根导航、日期、卡片与显示",
+      "before": "native/assessment-expired-overview.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_RESULT",
+      "state": "conditionalStates",
+      "group": "当天、停留、交通和评估",
+      "before": "native/assessment-expired-result.png",
+      "limit": "",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "designCheck": "画板已登记，交互以场景层验收"
+    },
+    {
+      "id": "A_NAV",
+      "state": "conditionalStates",
+      "group": "地图地点、路线和导航",
+      "before": "native/routes-stale.png",
+      "limit": "截图为待核实或待更新。高德预填与外部回程需完整坐标和所需兼容版本。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "designCheck": "画板已登记，交互以场景层验收"
+    }
+  ],
+  "runtimeRoutes": [
+    {
+      "route": "Tools",
+      "page": "tools",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": null,
+      "contract": "平台桥接。保留调用页；关闭只退出桥接层。"
+    },
+    {
+      "route": "EventEdit",
+      "page": "E04",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "EventMap",
+      "page": "M02",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "Assessment",
+      "page": "T05",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "Days",
+      "page": "manage-days",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
+      "contract": "日期管理独立于当天边界；实际变更后重读 Day，取消保留来源。"
+    },
+    {
+      "route": "NewTrip",
+      "page": "A_NEW",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5504",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "TripSettings",
+      "page": "A_SETTINGS",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "DeleteTrip",
+      "page": "delete-trip",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8535",
+      "contract": "删除确认绑定具体 tripId；取消时还原原列表与滚动。"
+    },
+    {
+      "route": "Guide",
+      "page": "A_IMPORT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5526",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "Services",
+      "page": "K10",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "Share",
+      "page": "A_SHARE",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "Import",
+      "page": "import-core",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5937",
+      "contract": "核心 JSON 走系统文件选择和恢复预览；返回只消费一次回调。"
+    },
+    {
+      "route": "History",
+      "page": "A_HISTORY",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5540",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "AssessmentResult",
+      "page": "A_RESULT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "DayBoundaries",
+      "page": "A_DAY",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "DayArrange",
+      "page": "S05",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "DayTransport",
+      "page": "A_TRANSPORT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "Itinerary",
+      "page": "D_SHOW",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3617",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "Media",
+      "page": "X11",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4027",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "AssistantSettings",
+      "page": "P09",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "RenameTrip",
+      "page": "trip-name",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
+      "contract": "由行程库或设置打开共用名称编辑器；取消保留草稿来源。"
+    },
+    {
+      "route": "DefaultNavigation",
+      "page": "A_DEFAULTNAV",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7009",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "ExploreHandoff",
+      "page": "C07",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "DayRoute",
+      "page": "A_NAV",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "SingleHandoff",
+      "page": "A_HANDOFF",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5110",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "DayJourney",
+      "page": "A_DAYNAV",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5122",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "AgentPreview",
+      "page": "agent-preview",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
+      "contract": "探索和行程库采用同一个草稿对象与当前选中地点；返回原会话或库。"
+    },
+    {
+      "route": "AgentExportPreview",
+      "page": "A_EXPORT",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6730",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "DisplaySettings",
+      "page": "A_DISPLAY",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "ConnectionTest",
+      "page": "A_TEST",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7138",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "LibraryImportSource",
+      "page": "A_IMPORT_SOURCE",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8485",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    },
+    {
+      "route": "LibraryManageTrips",
+      "page": "A_TRIP_MANAGE",
+      "source": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigation.kt",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520",
+      "contract": "与设计/截图矩阵关联并沿实际入口核对"
+    }
+  ],
+  "platform": [
+    {
+      "surface": "A_BACKUP",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5937",
+      "contract": "选择文件 → 预览 → 明确确认；取消和失败保留旧工作区。"
+    },
+    {
+      "surface": "K_RECOVERY",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5946",
+      "contract": "重试读取留在当前层；备份恢复分开入口并要求明确确认。"
+    },
+    {
+      "surface": "PLATFORM_PICKER",
+      "figma": null,
+      "contract": "照片及文件选择由系统提供；取消保留来源和当前草稿，成功回调只消费一次。"
+    },
+    {
+      "surface": "PLATFORM_SHARE",
+      "figma": null,
+      "contract": "系统分享完成或取消后回调用页；保留生成文件和会话滚动，避免重复回执。"
+    },
+    {
+      "surface": "PLATFORM_AMAP",
+      "figma": null,
+      "contract": "外部高德由地点、行程和线路上下文发起；回前台恢复原 Day 与点位。"
+    },
+    {
+      "surface": "A_CREDENTIAL_OVERVIEW",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+      "contract": "概览显示服务状态；Key 编辑与清除确认单独打开，返回原服务。"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "NAV-01",
+      "recipe": "H01 行程→底栏 M02 地图→再回 H01 行程。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-02",
+      "recipe": "H01 行程→底栏 C07 探索→再回 H01 行程。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-03",
+      "recipe": "H01 行程→底栏 L06 行程库→再回 H01 行程。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-04",
+      "recipe": "M02 地图→底栏 H01 行程→再回 M02 地图。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-05",
+      "recipe": "M02 地图→底栏 C07 探索→再回 M02 地图。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-06",
+      "recipe": "M02 地图→底栏 L06 行程库→再回 M02 地图。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-07",
+      "recipe": "C07 探索→底栏 H01 行程→再回 C07 探索。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-08",
+      "recipe": "C07 探索→底栏 M02 地图→再回 C07 探索。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-09",
+      "recipe": "C07 探索→底栏 L06 行程库→再回 C07 探索。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-10",
+      "recipe": "L06 行程库→底栏 H01 行程→再回 L06 行程库。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-11",
+      "recipe": "L06 行程库→底栏 M02 地图→再回 L06 行程库。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-12",
+      "recipe": "L06 行程库→底栏 C07 探索→再回 L06 行程库。从已选择非默认对象和存在滚动的状态开始。",
+      "expected": "目标页、页面选中态和可用任务正确，返回保持来源原行程/日程/点位/会话或列表及滚动；按约定同步或保留各根独立状态。",
+      "issues": [
+        44,
+        90
+      ],
+      "evidence": "四根连线原型结构核验；滚动与动态状态由设备复验"
+    },
+    {
+      "id": "NAV-13",
+      "recipe": "H01→设置→封面选择→系统选择器→裁剪→预览→重新调整；逐层返回",
+      "expected": "选中行程、日期、源图与旋转草稿保持；取消不应用，确认只应用一次",
+      "issues": [
+        44,
+        65,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-14",
+      "recipe": "H01→活动更多→在后面添加→搜索地点→取消→返回活动列表；重复打开和关闭",
+      "expected": "活动锚点和时间线滚动恢复；取消不创建；覆盖层动作无串位",
+      "issues": [
+        23,
+        44,
+        62,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-15",
+      "recipe": "H01/M02→同一地点详情→编辑→改图标或自定义→收起→再展开→取消或确认；按来源逐层返回",
+      "expected": "同一资料，保存与取消语义明确；地图保持点位或行程保持滚动",
+      "issues": [
+        23,
+        44,
+        63,
+        70,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-16",
+      "recipe": "M02→路线→逐站导航→取消外部导航；已过期路线→路段交通→返回地图",
+      "expected": "地图 Day、地点、路线选择恢复；外部失败可继续，旧候选不当作已验",
+      "issues": [
+        37,
+        38,
+        39,
+        44,
+        67,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-17",
+      "recipe": "H01→评估→当天设置→地点搜索/时间选择；停留→时间/预约；过期结果→交通",
+      "expected": "日期、草稿、结果归属保持；二级确认不会越层写入；失败可定点修复",
+      "issues": [
+        44,
+        64,
+        92,
+        93,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-18",
+      "recipe": "C07/R08→会话历史→搜索→菜单→重命名或删除确认→取消→原会话；重复",
+      "expected": "会话、查询、原卡、滚动和当前输入保持，子层关闭不切错会话",
+      "issues": [
+        20,
+        44,
+        70,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-19",
+      "recipe": "C07/R08→附件→照片选择/行程文本→取消与提交；R08→长图预览→保存或系统分享→逐层退回",
+      "expected": "工作目标、卡片、草稿和文件保持；外部回调只消费一次",
+      "issues": [
+        22,
+        35,
+        44,
+        91,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-20",
+      "recipe": "L06→设置→导入→模型参数/凭据→提取→草稿编辑→选点→预览；取消与重新打开",
+      "expected": "原攻略、城市、模型、旧稿及封面保持；取消不静默替换，不错回根",
+      "issues": [
+        24,
+        44,
+        71,
+        94,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-21",
+      "recipe": "L06→设置→管理→删除确认→返回；满额/空库→管理；有行程和空库分别验证",
+      "expected": "仅明确确认后删除；目标不串位；库列表及上下文重读正确",
+      "issues": [
+        24,
+        44,
+        94,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-22",
+      "recipe": "四根各自打开设置→资料/名字/显示或服务→SDK 绑定→凭据或测试→返回",
+      "expected": "角色、服务、来源和未提交资料保留；键盘关闭、返回和保存分级",
+      "issues": [
+        44,
+        45,
+        59,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-23",
+      "recipe": "支持折叠的时间线、列表/草稿、覆盖层或输入区连做展开→折叠→再展开，再走返回",
+      "expected": "仅顶部可交互，底层可恢复；滚动、已选实体和草稿符合界面合同，无残留遮罩或重复提交",
+      "issues": [
+        43,
+        44,
+        66,
+        69,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-24",
+      "recipe": "导入或恢复→系统文件选择→确认或取消；备份/恢复/启动错误工具页→重试与退出",
+      "expected": "可回真实调用者；取消无写入；系统结果不重放；合格证据标注 fixture 与实机",
+      "issues": [
+        41,
+        44,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-25",
+      "recipe": "北京地图选点→行程库→打开杭州 Day1→底栏地图，与行程页顶部地图对照；回北京再选 Day",
+      "expected": "明确两入口跨行程行为并验证实际旅程、日期和点位。独立地图选择若要保留，需清楚呈现且排除旧点位错误复用",
+      "issues": [
+        44,
+        62,
+        69,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    },
+    {
+      "id": "NAV-26",
+      "recipe": "深层页开启键盘、转屏或回到前台后，用系统返回、顶部返回、取消、外部取消逐层恢复",
+      "expected": "每次只消耗适用的一层；焦点、遮罩、滚动和内容安全恢复；外部态注明条件",
+      "issues": [
+        41,
+        43,
+        44,
+        90
+      ],
+      "evidence": "交互与平台规范已登记；整段演示态及同候选需复验"
+    }
+  ]
+}
