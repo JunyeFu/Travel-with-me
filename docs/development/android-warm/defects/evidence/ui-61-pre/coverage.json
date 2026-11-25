@@ -606,10 +606,10 @@
       "design": "条件状态/A_NAV-路线待更新.png",
       "id": "A_NAV",
       "group": "conditionalStates",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "native/routes-stale.png",
+      "source": "原 APK，实际入口，首尾路线坐标待核实的待更新态",
+      "reason": ""
     }
   ],
   "quick": [
@@ -1027,6 +1027,16 @@
     },
     {
       "path": "native/result-chat.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/routes-stale-return.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/routes-stale.png",
       "width": 1080,
       "height": 2400
     },

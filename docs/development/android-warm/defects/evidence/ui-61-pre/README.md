@@ -76,7 +76,7 @@
 | A_DRAFT_OPTIONS · 补充状态-行程库/A_DRAFT_OPTIONS.png | [probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png](probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
 | T05 · 条件状态/T05-评估过期.png | [native/assessment-expired-overview.png](native/assessment-expired-overview.png) | 原 APK，实际入口 |
 | A_RESULT · 条件状态/A_RESULT-评估过期.png | [native/assessment-expired-result.png](native/assessment-expired-result.png) | 原 APK，实际入口 |
-| A_NAV · 条件状态/A_NAV-路线待更新.png | 待补采 | 补采该入口与指定状态。 |
+| A_NAV · 条件状态/A_NAV-路线待更新.png | [native/routes-stale.png](native/routes-stale.png) | 原 APK，实际入口，首尾路线坐标待核实的待更新态 |
 
 ## 快速点检与大字取证
 
@@ -166,6 +166,8 @@
 - [native/quick-行程.png](native/quick-行程.png)（1080×2400）
 - [native/quick-行程库.png](native/quick-行程库.png)（1080×2400）
 - [native/result-chat.png](native/result-chat.png)（1080×2400）
+- [native/routes-stale-return.png](native/routes-stale-return.png)（1080×2400）
+- [native/routes-stale.png](native/routes-stale.png)（1080×2400）
 - [native/stay.png](native/stay.png)（1080×2400）
 - [native/transport.png](native/transport.png)（1080×2400）
 - [probe/itinerary-figma/figma-a_add.png](probe/itinerary-figma/figma-a_add.png)（1080×2400）

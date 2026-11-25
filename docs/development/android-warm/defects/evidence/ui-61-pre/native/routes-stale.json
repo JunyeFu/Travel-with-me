@@ -1,0 +1,240 @@
+[
+  {
+    "label": "Close sheet",
+    "bounds": [
+      0,
+      0,
+      1080,
+      216
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "返回",
+    "bounds": [
+      72,
+      264,
+      144,
+      336
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "高德路线",
+    "bounds": [
+      180,
+      258,
+      1044,
+      342
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "五一北京行程 · 第一天",
+    "bounds": [
+      48,
+      432,
+      550,
+      504
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "起点 · 朝阳公园",
+    "bounds": [
+      84,
+      552,
+      442,
+      624
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地点坐标待核实",
+    "bounds": [
+      84,
+      648,
+      378,
+      708
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "第1站 · 目的地",
+    "bounds": [
+      84,
+      732,
+      421,
+      804
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地点坐标待核实",
+    "bounds": [
+      84,
+      828,
+      378,
+      888
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "终点 · 汉庭酒店（通州会议中心店）",
+    "bounds": [
+      84,
+      912,
+      874,
+      984
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地点坐标待核实",
+    "bounds": [
+      84,
+      1008,
+      378,
+      1068
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "首尾路线待更新：朝阳公园需核实坐标、目的地需核实坐标、汉庭酒店（通州会议中心店）需核实坐标",
+    "bounds": [
+      48,
+      1116,
+      1032,
+      1332
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "正式计划：步行",
+    "bounds": [
+      48,
+      1356,
+      342,
+      1416
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "仅本次全程驾车",
+    "bounds": [
+      120,
+      1476,
+      456,
+      1548
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "预填高德步行路线",
+    "bounds": [
+      348,
+      1692,
+      732,
+      1764
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "false"
+  },
+  {
+    "label": "返回停留与交通",
+    "bounds": [
+      372,
+      1860,
+      708,
+      1932
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "当天逐站导航",
+    "bounds": [
+      396,
+      2028,
+      684,
+      2100
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      492,
+      2196,
+      588,
+      2268
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]
