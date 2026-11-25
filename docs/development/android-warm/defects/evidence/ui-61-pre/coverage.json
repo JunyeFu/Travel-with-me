@@ -408,10 +408,10 @@
       "design": "配套页面/A_KEY-API Key.png",
       "id": "A_KEY",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "凭据页由 FLAG_SECURE 保护。需要用测试凭据核入口和返回，保留保护。"
+      "status": "已采",
+      "image": "native/credential-A_KEY.png",
+      "source": "专用 visualqa Debug 截图包，实际入口，无凭据",
+      "reason": ""
     },
     {
       "design": "配套页面/A_MODEL-模型.png",
@@ -435,10 +435,10 @@
       "design": "配套页面/A_SDK-应用绑定信息.png",
       "id": "A_SDK",
       "group": "files",
-      "status": "待补采",
-      "image": "",
-      "source": "",
-      "reason": "补采该入口与指定状态。"
+      "status": "已采",
+      "image": "native/credential-A_SDK.png",
+      "source": "专用 visualqa Debug 截图包，实际入口，无凭据",
+      "reason": ""
     },
     {
       "design": "配套页面/A_ROTATED-裁剪封面.png",
@@ -856,6 +856,16 @@
       "height": 2400
     },
     {
+      "path": "native/credential-A_KEY.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/credential-A_SDK.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
       "path": "native/extra-attach.png",
       "width": 1080,
       "height": 2400
@@ -1235,6 +1245,12 @@
     "package": "me.travel.journal.visualqa",
     "source": "same source as ordinary Debug",
     "sha256": "8bf7acdd68e8d58c92d1238e6e05437fc8251888c72947118f5f8dbf58f52be2"
+  },
+  "credentialQa": {
+    "package": "me.travel.journal.visualqa",
+    "source": "ordinary source with screenshot restriction disabled only in debuggable visualqa",
+    "sha256": "0456e9c036dad2ca1e4f667b5ec6bba3057c026671593fbb4a10f5b0048968d6",
+    "credentials": "empty"
   },
   "quickClickBoundsPx": {
     "行程": {

@@ -54,10 +54,10 @@
 | A_AVATAR · 配套页面/A_AVATAR-更换头像.png | [native/follow-avatar.png](native/follow-avatar.png) | 原 APK，实际入口 |
 | A_NAME · 配套页面/A_NAME-名字.png | [native/extra-name.png](native/extra-name.png) | 原 APK，实际入口 |
 | A_DEFAULTNAV · 配套页面/A_DEFAULTNAV-高德导航设置.png | [native/extra-defaultnav.png](native/extra-defaultnav.png) | 原 APK，实际入口 |
-| A_KEY · 配套页面/A_KEY-API Key.png | 待补采 | 凭据页由 FLAG_SECURE 保护。需要用测试凭据核入口和返回，保留保护。 |
+| A_KEY · 配套页面/A_KEY-API Key.png | [native/credential-A_KEY.png](native/credential-A_KEY.png) | 专用 visualqa Debug 截图包，实际入口，无凭据 |
 | A_MODEL · 配套页面/A_MODEL-模型.png | [native/follow-model.png](native/follow-model.png) | 原 APK，实际入口 |
 | A_TEST · 配套页面/A_TEST-连接测试.png | [native/follow-test.png](native/follow-test.png) | 原 APK，实际入口 |
-| A_SDK · 配套页面/A_SDK-应用绑定信息.png | 待补采 | 补采该入口与指定状态。 |
+| A_SDK · 配套页面/A_SDK-应用绑定信息.png | [native/credential-A_SDK.png](native/credential-A_SDK.png) | 专用 visualqa Debug 截图包，实际入口，无凭据 |
 | A_ROTATED · 配套页面/A_ROTATED-裁剪封面.png | [probe/visual-media-figma/A_ROTATED.png](probe/visual-media-figma/A_ROTATED.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
 | A_ADJUSTED · 配套页面/A_ADJUSTED-裁剪封面.png | [probe/visual-media-figma/A_ADJUSTED.png](probe/visual-media-figma/A_ADJUSTED.png) | 同源码 visualqa 专用包，探针实图，生产入口预留复验 |
 | A_HISTORY_SEARCH · 配套页面/A_HISTORY_SEARCH-搜索会话.png | [native/extra-history-search.png](native/extra-history-search.png) | 原 APK，实际入口 |
@@ -131,6 +131,8 @@
 - [native/assessment-default-result.png](native/assessment-default-result.png)（1080×2400）
 - [native/assessment-expired-overview.png](native/assessment-expired-overview.png)（1080×2400）
 - [native/assessment-expired-result.png](native/assessment-expired-result.png)（1080×2400）
+- [native/credential-A_KEY.png](native/credential-A_KEY.png)（1080×2400）
+- [native/credential-A_SDK.png](native/credential-A_SDK.png)（1080×2400）
 - [native/extra-attach.png](native/extra-attach.png)（1080×2400）
 - [native/extra-defaultnav.png](native/extra-defaultnav.png)（1080×2400）
 - [native/extra-display.png](native/extra-display.png)（1080×2400）
@@ -210,3 +212,8 @@
 ## 封面替换素材
 
 - [replacement-cover.png](replacement-cover.png)（1764×686，18:7）。从 2160×4800 的模拟器草稿封面实图提取原像素。重新选图验收使用此文件，并核对设备内外 SHA-256。原有设计素材继续留存。
+
+## 凭据与 SDK 绑定页补证
+
+- 两页通过探索 → 助手设置 → 模型与地图服务进入，补采后各打开与返回两次。空白凭据页显示未配置。绑定信息对应本次专用测试包。
+- 截图限制仅在本次 debuggable visualqa 包暂时取消。采集完成后恢复工作树，正式源码的保护保持生效。
