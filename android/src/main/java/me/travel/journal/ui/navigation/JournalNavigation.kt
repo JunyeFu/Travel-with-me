@@ -51,6 +51,12 @@ class JournalNavigation {
     fun rootEntryKey(destination: WarmRootDestination): String = "$instanceId:root:${destination.name}"
 
     fun selectRoot(destination: WarmRootDestination) { root = destination }
+    fun openMapTabFromItinerary(tripId: String, dayId: String?) {
+        if (selections.getValue(WarmRootDestination.map).tripId != tripId) {
+            selectMapDay(tripId, dayId)
+        }
+        selectRoot(WarmRootDestination.map)
+    }
     fun select(context: RootSelection, destination: WarmRootDestination = root) {
         selections = selections + (destination to context)
     }

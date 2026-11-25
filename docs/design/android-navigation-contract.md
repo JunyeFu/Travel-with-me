@@ -73,7 +73,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 
 | 控件ID | 可见区域 | 目标 | 行为与返回 |
 | --- | --- | --- | --- |
-| H01.map | 顶部地图 | M02 | NAVIGATE； |
+| H01.map | 顶部地图 | M02 | NAVIGATE；显式打开首页当前行程和日期。仅当地图原选择属于同一行程及同一日期时保留点位。 |
 | H01.settings | 设置 | A_SETTINGS | NAVIGATE； |
 | H01.assessment | 时间评估 | T05 | NAVIGATE； |
 | H01.day0 | 全部 | SELF | STATE；selectedDay=全部；保持当前页面并同步所选日期标题 |
@@ -91,7 +91,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | H01.transport2 | 步行约12分钟 | A_TRANSPORT | NAVIGATE； |
 | H01.add | 添加活动 | A_ADD | NAVIGATE； |
 | H01.nav.trip | 行程 | H01 | NAVIGATE； |
-| H01.nav.map | 地图 | M02 | NAVIGATE； |
+| H01.nav.map | 地图 | M02 | NAVIGATE；跨行程同步首页行程和日期，并清除上一行程点位。同一行程保留地图单独选择的日期和点位。 |
 | H01.nav.explore | 探索 | C07 | NAVIGATE； |
 | H01.nav.library | 行程库 | L06 | NAVIGATE； |
 | M02.settings | 设置 | A_SETTINGS | NAVIGATE； |
