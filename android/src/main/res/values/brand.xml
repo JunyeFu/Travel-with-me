@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="brand_launch_surface">#F5F7F6</color>
-    <color name="brand_clay">#CE624F</color>
     <color name="brand_route">#A94D32</color>
     <color name="brand_paper">#FFF8EB</color>
     <color name="brand_pin_center">#FFD48F</color>
