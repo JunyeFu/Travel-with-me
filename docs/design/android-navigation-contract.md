@@ -187,7 +187,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | C07.context | 当前行程 | H01 | NAVIGATE； |
 | C07.photo | 草稿封面照片 | A_PHOTO | NAVIGATE； |
 | C07.create | 创建行程 | H01 | NAVIGATE；创建示例行程；成功后可返回探索继续 |
-| C07.adjust | 调整安排 | A_ADJUST | NAVIGATE； |
+| C07.adjust | 调整安排 | A_ADJUST | NAVIGATE，按同一会话草稿 ID 打开封面和概要，原生选封面及采用确认回此页 |
 | C07.attach | 添加附件 | A_ATTACH | NAVIGATE； |
 | C07.input | 消息输入 | A_COMPOSE | NAVIGATE； |
 | C07.send | 发送评估与导出请求 | R08 | NAVIGATE； |
@@ -325,7 +325,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_NEW.destination | 目的地（可选） | SELF | INPUT，原地编辑城市文本并随创建草稿提交 |
 | A_NEW.create | 创建行程 | H01 | NAVIGATE； |
 | A_IMPORT.back | 返回／取消 | BACK | BACK； |
-| A_IMPORT.chat | 对话创建 | C07 | NAVIGATE； |
+| A_IMPORT.chat | 对话创建 | C07 | NAVIGATE，建立可输入的本地会话，保留导入来源，返回导入页 |
 | A_IMPORT.paste | 导入示例行程 | A_ADJUST | NAVIGATE； |
 | A_HISTORY.back | 返回／取消 | R08 | NAVIGATE； |
 | A_HISTORY.new | 新建会话 | A_COMPOSE | NAVIGATE； |
@@ -344,7 +344,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_ADJUST.cover | 更换草稿封面 | A_PHOTO | NAVIGATE； |
 | A_ADJUST.relax | 留出更多休息时间 | SELF | STATE；保存到当前草稿的休息偏好，沿实际采用流程使用。 |
 | A_ADJUST.apply | 确认创建 | H01 | NAVIGATE； |
-| A_ADJUST.chat | 继续对话 | C07 | NAVIGATE； |
+| A_ADJUST.chat | 继续对话 | C07 | NAVIGATE，传同一草稿、封面与休息偏好。库入口返回合并已保存变更，探索入口返回原会话 |
 | A_ATTACH.photo | 照片 | A_PHOTO | NAVIGATE； |
 | A_ATTACH.text | 行程文本 | A_COMPOSE | NAVIGATE； |
 | A_ATTACH.back | 返回／取消 | BACK | BACK； |

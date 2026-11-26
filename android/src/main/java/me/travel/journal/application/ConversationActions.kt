@@ -13,13 +13,32 @@ enum class ConversationTargetState { ready, not_selected, missing }
 data class ConversationGroup(val label: String, val conversations: List<Conversation>)
 
 class ConversationActions(val store: ConversationStore, private val workspace: WorkspaceStore) {
-    fun create(name: String = "新会话", target: ConversationContext? = null): MutationResult {
+    fun create(name: String = "新会话", target: ConversationContext? = null): MutationResult =
+        create(name, target, null, emptyList())
+
+    internal fun createFromLibrary(name: String, target: ConversationContext, source: JSONObject, draftActions: List<String>): MutationResult =
+        create(name, target, source, draftActions)
+
+    private fun create(name: String, target: ConversationContext?, source: JSONObject?, draftActions: List<String>): MutationResult {
         if (name.isBlank()) return invalid("请填写会话名称")
         return workspace.withSnapshot { current ->
             if (target != null && !validTarget(current, target)) return@withSnapshot invalid("请选择有效的行程和日期")
             val now = System.currentTimeMillis()
             val conversation = Conversation(UUID.randomUUID().toString(), name, now, now, target = target)
-            store.update { it.copy(currentId = conversation.id, conversations = it.conversations + conversation) }
+            val initialized = if (source == null) conversation else {
+                val context = requireNotNull(target)
+                val runId = UUID.randomUUID().toString()
+                val call = DeepSeekToolCall(UUID.randomUUID().toString(), "importLibraryDraft", "{}")
+                val result = JSONObject().put("status", "prepared").put("data", source).toString()
+                val draft = source.optJSONObject("draft")
+                conversation.copy(
+                    runs = listOf(ConversationRun(runId, ConversationRunState.completed, context)),
+                    tools = listOf(ConversationTool(runId, call, context, ConversationToolState.completed, result)),
+                    cards = if (draft == null) emptyList() else listOf(ConversationCard("$runId:${call.id}", runId,
+                        "trip_draft", "completed", context, draft.getString("title"), result, draftActions)),
+                )
+            }
+            store.update { it.copy(currentId = conversation.id, conversations = it.conversations + initialized) }
                 .let { if (it.accepted) it.copy(entityId = conversation.id) else it }
         }
     }

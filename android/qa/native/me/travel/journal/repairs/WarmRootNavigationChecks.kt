@@ -118,6 +118,18 @@ object WarmRootNavigationChecks {
         nested.open(JournalScreen.Services)
         check("U02-conversation-id-not-trip-name", nested.current?.conversationId == "conversation-a" && nested.current?.sourceRoute == "C07")
 
+        val libraryChat = JournalNavigation().apply {
+            selectRoot(WarmRootDestination.library)
+            open(JournalScreen.ExploreHandoff, conversationId = "import-conversation", sourceRoute = "A_ADJUST",
+                libraryEntryId = rootEntryKey(WarmRootDestination.library), libraryDraftId = "test-draft",
+                libraryConversationId = "import-conversation")
+            selectRouteConversation("other-conversation")
+        }
+        val returnedChat = JournalNavigation.restore(parcel(libraryChat.save())).pop()
+        check("UI-71-library-return-binding-survives-history-and-parcel", returnedChat?.conversationId == "other-conversation" &&
+            returnedChat.libraryConversationId == "import-conversation" && returnedChat.libraryDraftId == "test-draft" &&
+            returnedChat.libraryEntryId == libraryChat.rootEntryKey(WarmRootDestination.library))
+
         val history = JournalNavigation()
         history.reconcile(workspace)
         history.selectRoot(WarmRootDestination.explore)

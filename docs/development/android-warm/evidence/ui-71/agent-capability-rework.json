@@ -1,0 +1,129 @@
+[
+  {
+    "id": "A03-F06-dialog-prefill-controlled-candidates-and-bind",
+    "passed": true,
+    "observed": {
+      "query": "北京图书馆",
+      "city": "北京市",
+      "candidateCount": 2,
+      "formalUnchangedBeforeSelection": true,
+      "bound": {
+        "tripId": "trip",
+        "dayId": "day",
+        "eventId": "a",
+        "placeName": "北京图书馆",
+        "city": "北京市",
+        "address": "分馆乙",
+        "poiId": "branch-b",
+        "entityId": "a"
+      }
+    }
+  },
+  {
+    "id": "A03-F01-F11-same-draft-resize-move-and-cancel",
+    "passed": true,
+    "observed": {
+      "draftId": "09e1aea1-772b-4b26-9d2d-d75a37516861",
+      "days": 3,
+      "eventId": "641a41f7-9106-46a9-83da-c26a17993b56",
+      "destinationDayId": "bdb75acc-4a53-4b23-ba86-46115e742707",
+      "formalUnchangedThroughCancel": true
+    }
+  },
+  {
+    "id": "A03-F16-rotated-draft-cover-applies-with-latest-adoption",
+    "passed": true,
+    "observed": {
+      "draftId": "09e1aea1-772b-4b26-9d2d-d75a37516861",
+      "cropWidth": 216,
+      "cropHeight": 84,
+      "quarterTurns": 1,
+      "fineDegrees": 5,
+      "savedCoverMatches": true
+    }
+  },
+  {
+    "id": "A03-F24-native-test-receipts-safe-owned-and-durable",
+    "passed": true,
+    "observed": {
+      "completed": true,
+      "cancelled": true,
+      "failed": true,
+      "wrongOwnerRejected": true,
+      "duplicateRejected": true
+    }
+  },
+  {
+    "id": "A03-F12-json-import-receipts-and-replacement-gate",
+    "passed": true,
+    "observed": {
+      "cancelled": true,
+      "failed": true,
+      "imported": true,
+      "oldExecutionStopped": true,
+      "wrongOperationRejected": true
+    }
+  },
+  {
+    "id": "A03-F29-full-restore-actual-outcome-to-origin-card",
+    "passed": true,
+    "observed": {
+      "cancelled": true,
+      "invalidZipFailed": true,
+      "coreUnchangedUntilConfirm": true,
+      "restoredByBackupActions": true,
+      "receiptSaved": true,
+      "originalCoreRestored": true
+    }
+  },
+  {
+    "id": "A03-F14-actual-PNG-scopes-one-file-per-card",
+    "passed": true,
+    "observed": {
+      "files": [
+        {
+          "scope": {
+            "kind": "trip",
+            "label": "整条行程",
+            "tripId": "trip",
+            "dayId": null,
+            "includeUnscheduled": false,
+            "notes": true,
+            "transport": false
+          },
+          "mimeType": "image/png",
+          "width": 900,
+          "sameFile": true
+        },
+        {
+          "scope": {
+            "kind": "day",
+            "label": "Day 1 · 第一天",
+            "tripId": "trip",
+            "dayId": "day",
+            "includeUnscheduled": false,
+            "notes": true,
+            "transport": false
+          },
+          "mimeType": "image/png",
+          "width": 900,
+          "sameFile": true
+        },
+        {
+          "scope": {
+            "kind": "unscheduled",
+            "label": "未排期",
+            "tripId": "trip",
+            "dayId": "",
+            "includeUnscheduled": true,
+            "notes": true,
+            "transport": false
+          },
+          "mimeType": "image/png",
+          "width": 900,
+          "sameFile": true
+        }
+      ]
+    }
+  }
+]

@@ -31,7 +31,7 @@ data class JournalRoute(val entryId: Int, val screen: JournalScreen, val sourceR
     val sourceRoot: WarmRootDestination, val tripId: String?, val dayId: String?, val eventId: String? = null,
     val conversationId: String? = null, val mediaSessionId: String? = null, val provider: String? = null,
     val returnActivity: ActivityRef? = null, val libraryEntryId: String? = null, val libraryDraftId: String? = null,
-    val handoffDestination: String? = null, val handoffMode: String? = null) {
+    val handoffDestination: String? = null, val handoffMode: String? = null, val libraryConversationId: String? = null) {
     val isLibrarySettings get() = screen == JournalScreen.TripSettings && sourceRoute == "L06" &&
         sourceRoot == WarmRootDestination.library && dayId == null
 }
@@ -86,10 +86,11 @@ class JournalNavigation {
     fun open(screen: JournalScreen, tripId: String? = selection.tripId, dayId: String? = selection.dayId,
         eventId: String? = null, conversationId: String? = selection.conversationId, mediaSessionId: String? = null,
         sourceRoute: String = current?.screen?.pageId ?: rootPage(root), provider: String? = null, returnActivity: ActivityRef? = null,
-        libraryEntryId: String? = null, libraryDraftId: String? = null, handoffDestination: String? = null, handoffMode: String? = null): Boolean {
+        libraryEntryId: String? = null, libraryDraftId: String? = null, handoffDestination: String? = null, handoffMode: String? = null,
+        libraryConversationId: String? = null): Boolean {
         if ((screen.needsDay && dayId.isNullOrEmpty()) || (screen == JournalScreen.Assessment && dayId == "")) return false
         stack = stack + JournalRoute(nextEntry++, screen, sourceRoute, root, tripId, dayId, eventId, conversationId, mediaSessionId, provider, returnActivity, libraryEntryId, libraryDraftId,
-            handoffDestination, handoffMode)
+            handoffDestination, handoffMode, libraryConversationId)
         return true
     }
     fun pop(): JournalRoute? {
@@ -168,6 +169,7 @@ class JournalNavigation {
             putString("mediaSessionId", route.mediaSessionId)
             putString("provider", route.provider)
             putString("libraryEntryId", route.libraryEntryId); putString("libraryDraftId", route.libraryDraftId)
+            putString("libraryConversationId", route.libraryConversationId)
             putString("handoffDestination", route.handoffDestination); putString("handoffMode", route.handoffMode)
             route.returnActivity?.let { ref -> putBundle("returnActivity", Bundle().apply {
                 putString("trip", ref.tripId); putString("day", ref.dayId); putString("event", ref.eventId); putString("origin", ref.detailOrigin.name)
@@ -196,7 +198,7 @@ class JournalNavigation {
                     context.tripId, context.dayId, context.eventId, context.conversationId, state.getString("mediaSessionId"), state.getString("provider"),
                     state.getBundle("returnActivity")?.let { ActivityRef(it.getString("trip")!!, it.getString("day")!!, it.getString("event")!!,
                         DetailOrigin.valueOf(it.getString("origin")!!)) }, state.getString("libraryEntryId"), state.getString("libraryDraftId"),
-                    state.getString("handoffDestination"), state.getString("handoffMode"))
+                    state.getString("handoffDestination"), state.getString("handoffMode"), state.getString("libraryConversationId"))
             }
         }
         val saver = Saver<JournalNavigation, Bundle>(save = { it.save() }, restore = ::restore)
