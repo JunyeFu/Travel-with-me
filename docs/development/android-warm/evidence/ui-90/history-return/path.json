@@ -1,0 +1,79 @@
+{
+  "widthDp": 360,
+  "systemFontScale": 1.0,
+  "source": "R08",
+  "currentConversation": "qa68-primary",
+  "filteredTitle": "FilterTarget90",
+  "filteredQueryStillPresentAfterKeyboardBack": true,
+  "filterResultMenuExposed": false,
+  "plainHistoryCancellationPreservedArchive": true,
+  "draftRetained": "KeepDraft90",
+  "originalCardAction": "查看当天安排",
+  "originalCardBounds": [
+    116,
+    940,
+    368,
+    1003
+  ],
+  "returnedCardBounds": [
+    116,
+    750,
+    368,
+    813
+  ],
+  "before": {
+    "card": [
+      116,
+      940,
+      368,
+      1003
+    ],
+    "viewport": [
+      0,
+      357,
+      945,
+      1626
+    ],
+    "input": [
+      168,
+      1668,
+      735,
+      1847
+    ],
+    "imeVisible": false
+  },
+  "after": {
+    "card": [
+      116,
+      750,
+      368,
+      813
+    ],
+    "viewport": [
+      0,
+      357,
+      945,
+      1626
+    ],
+    "input": [
+      168,
+      1668,
+      735,
+      1847
+    ],
+    "imeVisible": false
+  },
+  "returnAnchorPreserved": false,
+  "verticalShiftPx": -190,
+  "workspaceUnchanged": true,
+  "filteredControls": [
+    "11月24日",
+    "FilterTarget90",
+    "会话搜索关键词",
+    "历史回复也会保留。",
+    "搜索会话",
+    "搜索结果",
+    "清除",
+    "返回"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "status": "待修",
+  "findings": [
+    {
+      "navigationId": "NAV-15",
+      "finding": "自定义编辑父层",
+      "status": "待修",
+      "runtime": "Android 15、360dp／100%、同一标准 APK、无高德 SDK Key",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/23",
+      "approved": "地图进入同一地点。D_SHOW → D_EDIT → A_CUSTOM。取消回 D_EDIT，重开确认到 D_SHOW。",
+      "observed": "在地图入口打开同一地点后，已存第二条自定义行直接打开 A_CUSTOM。修改后取消回 D_SHOW，两条已存数据不动，页面没有内联编辑框。",
+      "reproduction": [
+        "地图选择 Day 3",
+        "点日程背包选亮马河漫步并打开详情",
+        "准备两条有效自定义信息",
+        "点第二条进入独立面板并改动内容",
+        "顶部返回后检查父编辑层和已存两条记录"
+      ],
+      "acceptance": "独立面板由编辑行进入，取消时只丢本层未提交修改并回到原行的编辑层，保留目的活动、原稿和进入来源。确认、再开及两根返回分别实测。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-nav14-15-23.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt#L174",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryModel.kt#L335"
+      ],
+      "runtimeEvidence": [
+        "detail-return/path.json",
+        "detail-return/05-map-two-readonly.png",
+        "detail-return/06-full-editor.png",
+        "detail-return/06b-cancelled-to-readonly.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-18",
+      "finding": "搜索命中行缺更多",
+      "status": "待修",
+      "runtime": "Android 15、360dp／100%、同一标准 APK、合成 R08",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/20",
+      "approved": "R08 回到历史，非空查询命中结果后从该行进入更多，再进入重命名或删除确认。取消退回结果，查询和相应键盘层保留。",
+      "observed": "相同会话在普通历史有更多，在非空搜索命中时仅可打开会话。系统返回先收键盘，查询还在，但只能离开搜索后使用菜单。",
+      "reproduction": [
+        "探索结果会话进入会话历史",
+        "搜索已存会话名",
+        "系统返回收键盘",
+        "对照同一条在搜索结果及普通历史的更多入口"
+      ],
+      "acceptance": "搜索结果和普通列表共用更多入口。两类取消恢复搜索值、滚动和键盘，再退回同一原会话、结果卡和输入草稿。同步 Figma 规格和 Kotlin。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-retest-nav13-14-18-23-24.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/history/ConversationHistory.kt#L154",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/history/ConversationHistory.kt#L169"
+      ],
+      "runtimeEvidence": [
+        "history-return/filter.json",
+        "history-return/02-search-result-no-menu.png",
+        "history-return/02b-ordinary-result-has-menu.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-18",
+      "finding": "退回原结果卡位置漂移",
+      "status": "待修",
+      "runtime": "Android 15、360dp／100%、同一标准 APK、合成 R08",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/20",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "approved": "从历史退回原 R08，保留同一会话、结果卡、滚动和当前输入。",
+      "observed": "普通历史菜单取消后回同一会话。草稿、会话数据及工作区未写；消息视口和输入条边界一致、键盘关闭，结果卡动作垂直位移 -190px。",
+      "reproduction": [
+        "在 R08 输入草稿并收起键盘",
+        "记录原卡片位置与消息视口",
+        "打开历史，在普通列表分别取消重命名和删除",
+        "逐层回探索并等画面稳定，对照同一结果卡"
+      ],
+      "acceptance": "保持原会话和草稿之外，恢复同一结果卡锚点及像素偏移。正常浏览与长列表均复验，明确用户主动滚动和新回复时才触发跟随。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-retest-nav13-14-18-23-24.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt#L250",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt#L267"
+      ],
+      "runtimeEvidence": [
+        "history-return/path.json",
+        "history-return/01-live-result-before.png",
+        "history-return/05-original-result-after.png"
+      ]
+    }
+  ]
+}
