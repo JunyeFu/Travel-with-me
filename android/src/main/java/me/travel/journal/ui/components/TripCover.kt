@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.constrainHeight
@@ -33,6 +34,7 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.travel.journal.title
+import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
 
 private const val CoverAspectRatio = 18f / 7f
@@ -92,6 +94,7 @@ internal fun TripCover(
     val colors = MaterialTheme.colorScheme
     val hasPhoto = photo != null || demo
     val textColor = if (hasPhoto) Color.White else colors.onSurface
+    val largeText = LocalDensity.current.fontScale * LocalDisplayPreferences.current.fontScale > 1.3f
     BoxWithConstraints(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
         .background(if (hasPhoto) CoverShade else colors.surfaceVariant)) {
         val coverWidth = maxWidth
@@ -112,7 +115,7 @@ internal fun TripCover(
                 verticalArrangement = Arrangement.SpaceBetween) {
                 Column(Modifier.padding(horizontal = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (title.isNotEmpty()) Text(title, color = textColor, style = MaterialTheme.typography.titleLarge,
-                        maxLines = 4, overflow = TextOverflow.Ellipsis)
+                        maxLines = if (largeText) 2 else 4, overflow = TextOverflow.Ellipsis)
                     if (subtitle.isNotEmpty()) Text(subtitle, color = textColor, style = MaterialTheme.typography.bodySmall,
                         maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
