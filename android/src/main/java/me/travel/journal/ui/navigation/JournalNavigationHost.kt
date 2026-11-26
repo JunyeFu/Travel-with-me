@@ -618,6 +618,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             }
             SettingsHost(ctx, settings, model.assets, onReturn = { close() },
                 onRenameTrip = { source -> navigation.open(JournalScreen.RenameTrip, source.tripId, source.dayId, sourceRoute = "A_SETTINGS") },
+                onManageTrip = { source -> navigation.open(JournalScreen.TripManagement, source.tripId, source.dayId, sourceRoute = "A_SETTINGS") },
                 onDaySettings = { source ->
                     if (source.dayId == "") scope.launch { rootSnackbar.showSnackbar("请先选择具体日期，再设置当天安排") }
                     else navigation.open(if (source.dayId == null) JournalScreen.Assessment else JournalScreen.DayBoundaries,
@@ -829,6 +830,26 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         }
         return
     }
+    val nameRoute = navigation.current?.takeIf { it.screen == JournalScreen.RenameTrip }
+    if (nameRoute != null) {
+        val namedTrip = trips.find { it.getString("id") == nameRoute.tripId }
+        pages.SaveableStateProvider(nameRoute.entryId) {
+            if (namedTrip == null) {
+                WarmFormPage("编辑名称", onBack = ::close) { Text("行程已移除") }
+            } else {
+                val initialName = rememberSaveable { namedTrip.title() }
+                var name by rememberSaveable { mutableStateOf(initialName) }
+                var nameError by rememberSaveable { mutableStateOf("") }
+                WarmNamePage("行程名称", name, { name = it; nameError = "" }, onDone = {
+                    if (name == initialName) close() else {
+                        val result = actions.updateTrip(namedTrip.getString("id"), title = name)
+                        if (result.accepted) close() else nameError = result.message.ifBlank { "名称未保存" }
+                    }
+                }, onBack = ::close)
+            }
+        }
+        return
+    }
     val planRoute = navigation.current?.takeIf { it.screen in listOf(JournalScreen.Assessment,
         JournalScreen.DayBoundaries, JournalScreen.DayArrange, JournalScreen.DayTransport) }
     if (planRoute != null) {
@@ -973,7 +994,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             JournalScreen.TripSettings, JournalScreen.AssistantSettings, JournalScreen.DefaultNavigation,
             JournalScreen.NewTrip, JournalScreen.Guide, JournalScreen.LibraryImportSource, JournalScreen.LibraryManageTrips, JournalScreen.ExploreHandoff,
             JournalScreen.DayRoute, JournalScreen.SingleHandoff, JournalScreen.DayJourney, JournalScreen.AgentPreview, JournalScreen.AgentExportPreview,
-            JournalScreen.DisplaySettings, JournalScreen.ConnectionTest -> Unit // Own their complete page above.
+            JournalScreen.DisplaySettings, JournalScreen.ConnectionTest, JournalScreen.RenameTrip -> Unit // Own their complete page above.
             JournalScreen.EventEdit -> if (target != null && (route.dayId == "" || targetDay != null)) {
                 val events = targetDay?.getJSONArray("events") ?: target.getJSONArray("unscheduled")
                 val event = objects(events).find { it.getString("id") == route.eventId }
@@ -985,16 +1006,15 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     remove = { finish(actions.removeEvent(route.tripId!!, route.dayId!!, route.eventId.orEmpty())) },
                     save = { finish(actions.saveEvent(route.tripId!!, it)) })
             }
-            JournalScreen.RenameTrip, JournalScreen.Days -> {
-                val initialName = rememberSaveable { target?.title().orEmpty() }
+            JournalScreen.TripManagement, JournalScreen.Days -> {
                 val initialCity = rememberSaveable { target?.optString("city").orEmpty() }
-                var name by rememberSaveable { mutableStateOf(if (route.screen == JournalScreen.RenameTrip) initialName else "") }
+                var name by rememberSaveable { mutableStateOf("") }
                 var city by rememberSaveable { mutableStateOf(initialCity) }
-                DialogPage(when (route.screen) { JournalScreen.NewTrip -> "新建路线"; JournalScreen.Days -> "管理日期"; else -> "行程设置" }, ::close) {
+                DialogPage(if (route.screen == JournalScreen.Days) "管理日期" else "管理当前行程", ::close) {
                     if (message.isNotEmpty()) Text(message, color = clay)
-                    Field(name, if (route.screen == JournalScreen.Days) "日期名称" else "路线名称") { name = it }
-                    if (route.screen != JournalScreen.Days) Field(city, "城市") { city = it }
+
                     if (route.screen == JournalScreen.Days && target != null) {
+                        Field(name, "日期名称") { name = it }
                         Action("添加一天") {
                             if (name.isNotBlank() && report(actions.addDay(target.getString("id"), name))) {
                                 val latest = objects(store.snapshot()!!.getJSONArray("trips")).first { it.getString("id") == target.getString("id") }
@@ -1007,11 +1027,12 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                             Action("重命名当天") { if (name.isNotBlank()) finish(actions.updateDay(target.getString("id"), targetDay.getString("id"), name)) }
                             if (targetDays.size > 1) Action("移除当天，地点转入未排期") { finish(actions.removeDay(target.getString("id"), targetDay.getString("id"))) }
                         }
-                    } else Action("保存路线") {
-                        if (name.isNotBlank() && target != null)
-                            finish(actions.updateTrip(target.getString("id"), name.takeIf { it != initialName }, city.takeIf { it != initialCity }))
                     }
-                    if (route.screen == JournalScreen.RenameTrip && target != null) {
+                    if (route.screen == JournalScreen.TripManagement && target != null) {
+                        WarmInput(city, { city = it }, "城市")
+                        Action("保存城市") {
+                            finish(actions.updateTrip(target.getString("id"), city = city.takeIf { it != initialCity }))
+                        }
                         Action("修改封面") {
                             if (!mediaOpening) {
                                 mediaOpening = true

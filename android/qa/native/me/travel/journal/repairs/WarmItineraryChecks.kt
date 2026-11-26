@@ -617,15 +617,18 @@ object WarmItineraryChecks {
             if (large) {
                 click("编辑", ItineraryPage.E04)
                 val long = "中文 English 长地点与活动内容完整保留。".repeat(18)
+                click("活动名称", ItineraryPage.A_TEXT)
                 input("活动名称", long)
                 await(condition = ::imeShown)
                 snapshot("e04-ime")
-                val save = reveal("保存修改")
+                val save = reveal("完成")
                 val aboveIme = main(instrumentation) {
                     val rootBox = Rect().also(activity.window.decorView::getWindowVisibleDisplayFrame)
                     bounds(save).bottom <= rootBox.bottom
                 }
                 check("ime-save-visible", aboveIme && imeShown(), bounds(save).toShortString())
+                click("完成", ItineraryPage.E04)
+                check("long-name-draft-before-save", model.form?.title == long && model.currentActivity()?.event?.title() != long)
                 click("保存修改", ItineraryPage.D_SHOW)
                 check("long-ime-input-saved", model.currentActivity()?.event?.title() == long)
                 completed = true
@@ -655,9 +658,12 @@ object WarmItineraryChecks {
             tap(reveal("地点详情")); page(ItineraryPage.D_SHOW); hideIme()
             click("编辑", ItineraryPage.E04)
             val name = "真实中文 English 活动标题".repeat(8)
+            click("活动名称", ItineraryPage.A_TEXT)
             input("活动名称", name)
             await(condition = ::imeShown); snapshot("e04-ime")
-            check("real-ime-input", imeShown() && model.form?.title == name)
+            check("real-ime-input-still-isolated", imeShown() && model.form?.title != name)
+            click("完成", ItineraryPage.E04)
+            check("name-draft-and-date-return", model.form?.title == name && model.form?.dayId == f.firstId && model.currentActivity()?.event?.title() != name)
             hideIme()
             click("地点", ItineraryPage.A_SEARCH)
             input("地点名称", "无Key原始名称"); snapshot("a-search")
@@ -695,7 +701,10 @@ object WarmItineraryChecks {
             click("保存修改", ItineraryPage.D_SHOW)
             check("save-id-cross-day-and-custom", model.target?.eventId == f.firstEvent && model.currentActivity()?.dayId == f.secondId &&
                 model.currentActivity()?.event?.title() == name && f.presentation.customInfo(f.tripId, f.firstEvent).size == 2)
-            click("编辑"); input("活动名称", "取消的活动内容"); hideIme(); click("返回", ItineraryPage.D_SHOW)
+            click("编辑", ItineraryPage.E04); click("活动名称", ItineraryPage.A_TEXT)
+            input("活动名称", "取消的活动内容"); hideIme(); click("返回", ItineraryPage.E04)
+            check("name-back-keeps-activity-draft", model.form?.title == name && model.form?.dayId == f.secondId)
+            click("返回", ItineraryPage.D_SHOW)
             check("event-cancel-keeps-committed-custom", model.currentActivity()?.event?.title() == name &&
                 f.presentation.customInfo(f.tripId, f.firstEvent).any { it.getString("value") == "已独立提交的预约信息" })
             click("返回", ItineraryPage.H01)
@@ -706,11 +715,13 @@ object WarmItineraryChecks {
             click("玉渊潭公园，更多", ItineraryPage.A_MENU); snapshot("a-menu-add")
             click("在后面添加活动", ItineraryPage.A_ADD); snapshot("a-menu-add")
             click("手动添加", ItineraryPage.E04)
-            input("活动名称", "UI锚点后的新增活动"); click("保存修改", ItineraryPage.D_SHOW); hideIme()
+            click("活动名称", ItineraryPage.A_TEXT); input("活动名称", "UI锚点后的新增活动")
+            click("完成", ItineraryPage.E04); click("保存修改", ItineraryPage.D_SHOW); hideIme()
             val newId = model.target!!.eventId
             val events = objects(model.trip(f.tripId)!!.getJSONArray("days").getJSONObject(0).getJSONArray("events"))
             check("add-after-id-anchor", events.zipWithNext().any { (left, right) -> left.title() == "玉渊潭公园" && right.getString("id") == newId })
-            click("编辑", ItineraryPage.E04); input("活动名称", "未保存的顺序草稿"); hideIme()
+            click("编辑", ItineraryPage.E04); click("活动名称", ItineraryPage.A_TEXT)
+            input("活动名称", "未保存的顺序草稿"); click("完成", ItineraryPage.E04); hideIme()
             click("其他操作"); click("立即上移", ItineraryPage.E04)
             val moved = objects(model.trip(f.tripId)!!.getJSONArray("days").getJSONObject(0).getJSONArray("events"))
             kotlin.check(moved.zipWithNext().any { (left, right) -> left.getString("id") == newId && right.title() == "玉渊潭公园" } &&
@@ -720,7 +731,7 @@ object WarmItineraryChecks {
             check("delete-dialog-cancel", model.locate(f.tripId, newId) != null && !model.deleteConfirmation)
             click("删除活动"); click("确认删除", ItineraryPage.H01)
             check("delete-dialog-confirm", model.locate(f.tripId, newId) == null)
-            check("eleven-states-observed", ItineraryPage.entries.all { it.name in seenPages }, JSONArray(seenPages.toList()))
+            check("all-itinerary-states-observed", ItineraryPage.entries.all { it.name in seenPages }, JSONArray(seenPages.toList()))
             completed = true
         } finally {
             File(evidence, "$mode-results.json").writeText(obj("checks" to results, "pages" to JSONArray(seenPages.toList()),

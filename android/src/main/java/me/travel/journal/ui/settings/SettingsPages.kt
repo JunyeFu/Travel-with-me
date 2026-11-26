@@ -70,6 +70,7 @@ fun SettingsHost(
     onLeaveTest: ((ServiceTest) -> Unit)? = null,
     onLibraryImport: (() -> Unit)? = null,
     onLibraryManage: (() -> Unit)? = null,
+    onManageTrip: ((SettingsSource) -> Unit)? = null,
 ) {
     val profiles by model.profileState.collectAsStateWithLifecycle()
     val workspace by model.workspace.store.raw.collectAsStateWithLifecycle()
@@ -162,6 +163,10 @@ fun SettingsHost(
                             LibrarySettingsRow("当天安排", WarmIcons.trip, enabled, day)
                             HorizontalDivider()
                             LibrarySettingsRow("分享行程", LibraryIcons.share, enabled, share)
+                            if (onManageTrip != null) {
+                                HorizontalDivider()
+                                LibrarySettingsRow("管理当前行程", WarmIcons.settings, enabled, { onManageTrip(model.source) })
+                            }
                         }
                     }
                 } else {
@@ -169,6 +174,7 @@ fun SettingsHost(
                     WarmInfoRow("行程名称", trip.title(), onClick = rename.takeIf { enabled })
                     WarmInfoRow("当天安排", "", onClick = day.takeIf { enabled })
                     WarmInfoRow("分享行程", "", onClick = share.takeIf { enabled })
+                    if (onManageTrip != null) WarmInfoRow("管理当前行程", "", onClick = if (enabled) ({ onManageTrip(model.source) }) else null)
                 }
             } else if (!librarySettings) {
                 Text("原行程已不存在，请返回来源页面")

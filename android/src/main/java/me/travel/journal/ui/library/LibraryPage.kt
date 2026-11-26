@@ -127,6 +127,11 @@ fun LibraryPage(
         }, modifier)
         return
     }
+    if (ready && s.stage == LibraryStage.edit_name) {
+        WarmNamePage("行程名称", s.nameText, model::nameText, model::saveName, ::back, modifier,
+            enabled = !locked, errorMessage = s.message)
+        return
+    }
     val title = when (s.stage) {
         LibraryStage.library -> "行程库"
         LibraryStage.new_trip -> "新建行程"
@@ -138,13 +143,10 @@ fun LibraryPage(
         LibraryStage.manage_trips -> "管理行程"
     }
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("library-page")) {
-        LibraryHeader(title, if (s.stage == LibraryStage.library) null else ::back,
-            withDone = s.stage == LibraryStage.edit_name) {
+        LibraryHeader(title, if (s.stage == LibraryStage.library) null else ::back) {
             if (s.stage == LibraryStage.library) IconButton(onSettings) {
                 Icon(WarmIcons.settings, "设置", tint = MaterialTheme.colorScheme.onBackground)
             }
-            if (s.stage == LibraryStage.edit_name) WarmActionButton("完成", { model.saveName() },
-                enabled = !locked && s.nameText.isNotBlank(), style = WarmActionStyle.text)
         }
         if (!ready) return@Column
         if (s.message.isNotBlank()) Text(s.message, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -171,11 +173,11 @@ fun LibraryPage(
                         Modifier.fillMaxWidth(), enabled = !locked, style = WarmActionStyle.tonal)
                 }
                 LibraryStage.new_trip -> {
-                    NameEntry(s.newName, { model.openName("new", s.newName) }, !locked)
+                    WarmNameEntry("行程名称", s.newName, { model.openName("new", s.newName) }, enabled = !locked)
                     DayCount(s.dayCount, model::newDays, !locked)
                     CityEntry(s.city, model::city, !locked)
                 }
-                LibraryStage.edit_name -> NameEditor(s.nameText, model::nameText, model::saveName, !locked)
+                LibraryStage.edit_name -> Unit
                 LibraryStage.import_trip -> {
                     LibraryActionRow("对话创建", WarmIcons.explore, {
                         scope.launch {
