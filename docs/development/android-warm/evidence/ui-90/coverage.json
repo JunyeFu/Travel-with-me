@@ -4,6 +4,7 @@
   "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/README.md",
   "approvedFigmaIndex": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/figma-62-coverage.json",
   "approvedFigma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2806",
+  "approvedFigmaEvidenceBase": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm",
   "candidate": {
     "branchBaseline": "3b4faa515f63ab0ebd6abc34d81df5011a1718dd",
     "apkBuiltFrom": "df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de",
@@ -139,8 +140,17 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/34-E04-name.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，320dp／200%，北京活动合成夹具",
+        "observation": "23:00 至次日 00:30 保存为 90 分钟。预约关闭重开保留值，取消不改变父草稿，父页确认后实际落库。",
+        "after": [
+          "activity-clock/paths.json",
+          "activity-clock/320-E04-clock.png",
+          "activity-clock/320-E04-interval.png",
+          "activity-clock/320-E04-appointment.png",
+          "activity-clock/320-E04-saved.png"
+        ],
+        "remaining": "360dp 及其他活动编辑分支待按规格复验。"
       }
     },
     {
@@ -153,8 +163,17 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/stay.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，320dp／200%，北京活动合成夹具",
+        "observation": "23:00 至次日 00:30 保存为 90 分钟。预约关闭重开保留值，取消不改变父草稿，父页确认后实际落库。",
+        "after": [
+          "activity-clock/paths.json",
+          "activity-clock/320-S05-clock.png",
+          "activity-clock/320-S05-interval.png",
+          "activity-clock/320-S05-appointment.png",
+          "activity-clock/320-S05-saved.png"
+        ],
+        "remaining": "360dp 及其他活动编辑分支待按规格复验。"
       }
     },
     {
@@ -377,8 +396,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_time.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，320dp／200%，北京活动合成夹具",
+        "observation": "同一活动从 E04 编辑与 S05 停留两处进入，时间区间、预约与取消均保留父草稿，最终 90 分钟落库。两边底部按钮均高于手势区。",
+        "after": [
+          "activity-clock/paths.json",
+          "activity-clock/320-E04-clock.png",
+          "activity-clock/320-E04-interval.png",
+          "activity-clock/320-E04-appointment.png",
+          "activity-clock/320-E04-saved.png",
+          "activity-clock/320-S05-clock.png",
+          "activity-clock/320-S05-interval.png",
+          "activity-clock/320-S05-appointment.png",
+          "activity-clock/320-S05-saved.png"
+        ],
+        "remaining": "360dp 及其他活动编辑分支待按规格复验。"
       }
     },
     {
@@ -391,8 +423,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_appointment.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，320dp／200%，北京活动合成夹具",
+        "observation": "同一活动从 E04 编辑与 S05 停留两处进入，时间区间、预约与取消均保留父草稿，最终 90 分钟落库。两边底部按钮均高于手势区。",
+        "after": [
+          "activity-clock/paths.json",
+          "activity-clock/320-E04-clock.png",
+          "activity-clock/320-E04-interval.png",
+          "activity-clock/320-E04-appointment.png",
+          "activity-clock/320-E04-saved.png",
+          "activity-clock/320-S05-clock.png",
+          "activity-clock/320-S05-interval.png",
+          "activity-clock/320-S05-appointment.png",
+          "activity-clock/320-S05-saved.png"
+        ],
+        "remaining": "360dp 及其他活动编辑分支待按规格复验。"
       }
     },
     {
@@ -1115,8 +1160,17 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，320dp／200%，北京活动合成夹具",
+        "observation": "23:00 至次日 00:30 保存为 90 分钟。预约关闭重开保留值，取消不改变父草稿，父页确认后实际落库。",
+        "after": [
+          "activity-clock/paths.json",
+          "activity-clock/320-E04-clock.png",
+          "activity-clock/320-E04-interval.png",
+          "activity-clock/320-E04-appointment.png",
+          "activity-clock/320-E04-saved.png"
+        ],
+        "remaining": "360dp 及其他活动编辑分支待按规格复验。"
       }
     },
     {
@@ -1126,8 +1180,16 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，无高德 Key 的两行程夹具",
+        "observation": "北京 Day 3 背包 3 项，分别用系统返回和顶部返回保持 Day。清单可选点，详情返回仍是同一地点。杭州 Day 1 背包显示 0。",
+        "after": [
+          "roots/after/00-beijing-schedule.png",
+          "roots/after/00-beijing-schedule.json",
+          "roots/after/01-beijing-map.png",
+          "roots/after/03-bottom-map.png"
+        ],
+        "remaining": "非空杭州、真实底图与镜头。"
       }
     },
     {
@@ -1137,8 +1199,22 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK 正常入口，固定北京/杭州行程与过期交通夹具",
+        "observation": "360dp／100% 和 320dp／200%：切换行程后核日期、Day 和受影响路段。系统返回与确认留在同一结果，过期数字不显示。",
+        "after": [
+          "assessment/paths.json",
+          "assessment/360-01-normal.png",
+          "assessment/360-02-pending.png",
+          "assessment/360-03-pending-edit-day.png",
+          "assessment/360-04-stale.png",
+          "assessment/360-05-focused-transport.png",
+          "assessment/360-06-system-back-to-result.png",
+          "assessment/360-07-save-back-to-result.png",
+          "assessment/360-08-same-day-overview.png",
+          "assessment/320-05-focused-transport.png",
+          "assessment/320-07-save-back-to-result.png"
+        ]
       }
     },
     {
@@ -1247,8 +1323,22 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK 正常入口，固定北京/杭州行程与过期交通夹具",
+        "observation": "360dp／100% 和 320dp／200%：切换行程后核日期、Day 和受影响路段。系统返回与确认留在同一结果，过期数字不显示。",
+        "after": [
+          "assessment/paths.json",
+          "assessment/360-01-normal.png",
+          "assessment/360-02-pending.png",
+          "assessment/360-03-pending-edit-day.png",
+          "assessment/360-04-stale.png",
+          "assessment/360-05-focused-transport.png",
+          "assessment/360-06-system-back-to-result.png",
+          "assessment/360-07-save-back-to-result.png",
+          "assessment/360-08-same-day-overview.png",
+          "assessment/320-05-focused-transport.png",
+          "assessment/320-07-save-back-to-result.png"
+        ]
       }
     },
     {
@@ -1258,8 +1348,22 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK 正常入口，固定北京/杭州行程与过期交通夹具",
+        "observation": "360dp／100% 和 320dp／200%：切换行程后核日期、Day 和受影响路段。系统返回与确认留在同一结果，过期数字不显示。",
+        "after": [
+          "assessment/paths.json",
+          "assessment/360-01-normal.png",
+          "assessment/360-02-pending.png",
+          "assessment/360-03-pending-edit-day.png",
+          "assessment/360-04-stale.png",
+          "assessment/360-05-focused-transport.png",
+          "assessment/360-06-system-back-to-result.png",
+          "assessment/360-07-save-back-to-result.png",
+          "assessment/360-08-same-day-overview.png",
+          "assessment/320-05-focused-transport.png",
+          "assessment/320-07-save-back-to-result.png"
+        ]
       }
     },
     {
@@ -1269,8 +1373,17 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，320dp／200%，北京活动合成夹具",
+        "observation": "23:00 至次日 00:30 保存为 90 分钟。预约关闭重开保留值，取消不改变父草稿，父页确认后实际落库。",
+        "after": [
+          "activity-clock/paths.json",
+          "activity-clock/320-S05-clock.png",
+          "activity-clock/320-S05-interval.png",
+          "activity-clock/320-S05-appointment.png",
+          "activity-clock/320-S05-saved.png"
+        ],
+        "remaining": "360dp 及其他活动编辑分支待按规格复验。"
       }
     },
     {
@@ -1280,8 +1393,22 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK 正常入口，固定北京/杭州行程与过期交通夹具",
+        "observation": "360dp／100% 和 320dp／200%：切换行程后核日期、Day 和受影响路段。系统返回与确认留在同一结果，过期数字不显示。",
+        "after": [
+          "assessment/paths.json",
+          "assessment/360-01-normal.png",
+          "assessment/360-02-pending.png",
+          "assessment/360-03-pending-edit-day.png",
+          "assessment/360-04-stale.png",
+          "assessment/360-05-focused-transport.png",
+          "assessment/360-06-system-back-to-result.png",
+          "assessment/360-07-save-back-to-result.png",
+          "assessment/360-08-same-day-overview.png",
+          "assessment/320-05-focused-transport.png",
+          "assessment/320-07-save-back-to-result.png"
+        ]
       }
     },
     {
@@ -1520,12 +1647,13 @@
         "executed": true,
         "observation": "实际向下滚动 535px，再进行主标签往返。返回画面与滚动后画面 SHA-256 相同。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1545,12 +1673,13 @@
         "executed": true,
         "observation": "实际向下滚动 535px，再进行主标签往返。返回画面与滚动后画面 SHA-256 相同。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1570,12 +1699,13 @@
         "executed": true,
         "observation": "实际向下滚动 535px，再进行主标签往返。返回画面与滚动后画面 SHA-256 相同。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1595,12 +1725,13 @@
         "executed": true,
         "observation": "地图到行程后返回，日期与复测点位保持。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/../figma-62-present/markers-persistence-map-return.png"
+        "evidence": "evidence/figma-62-closure/../figma-62-present/markers-persistence-map-return.png",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/markers-persistence-map-return.png"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1620,12 +1751,13 @@
         "executed": true,
         "observation": "地图到探索后返回，日期与主卡回显。",
         "result": "Figma 往返通过，真实地图相机按 #90 验收",
-        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+        "evidence": "evidence/figma-62-present/NAV-01-12.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1645,12 +1777,13 @@
         "executed": true,
         "observation": "地图到行程库后返回，日期和点位保持。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/../figma-62-present/markers-persistence-map-return.png"
+        "evidence": "evidence/figma-62-closure/../figma-62-present/markers-persistence-map-return.png",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/markers-persistence-map-return.png"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1670,12 +1803,13 @@
         "executed": true,
         "observation": "实际向下滚动 535px，再进行主标签往返。返回画面与滚动后画面 SHA-256 相同。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1695,12 +1829,13 @@
         "executed": true,
         "observation": "实际向下滚动 535px，再进行主标签往返。返回画面与滚动后画面 SHA-256 相同。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1720,12 +1855,13 @@
         "executed": true,
         "observation": "实际向下滚动 535px，再进行主标签往返。返回画面与滚动后画面 SHA-256 相同。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1745,12 +1881,13 @@
         "executed": true,
         "observation": "行程库到行程再退回，库画面回显。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+        "evidence": "evidence/figma-62-present/NAV-01-12.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1770,12 +1907,13 @@
         "executed": true,
         "observation": "行程库到地图再退回，库画面回显。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+        "evidence": "evidence/figma-62-present/NAV-01-12.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1795,12 +1933,13 @@
         "executed": true,
         "observation": "行程库到探索再退回，库画面回显。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-present/NAV-01-12.json"
+        "evidence": "evidence/figma-62-present/NAV-01-12.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及行程与地图 Day 3 保持。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
         "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
         "after": [
           "roots/matrix/root-pairs.json"
@@ -1821,7 +1960,8 @@
         "executed": true,
         "observation": "选照片、旋转、预览、重调，逐层退到行程。最终截图与初始完全相同。",
         "result": "Figma 可模拟范围通过，原生交互按 #90 和平台合同验收",
-        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
         "result": "未验",
@@ -1843,7 +1983,8 @@
         "executed": true,
         "observation": "活动更多、添加、搜索逐层退回，重复打开逐层画面哈希一致。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
         "result": "未验",
@@ -1866,7 +2007,8 @@
         "executed": true,
         "observation": "两个入口到详情与自定义编辑，选图标后取消重开，编辑画面恢复。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
         "result": "未验",
@@ -1890,7 +2032,8 @@
         "executed": true,
         "observation": "完整路径与缺项恢复通过；高德真实回调交 #90。",
         "result": "Figma 可模拟范围通过，原生交互按 #90 和平台合同验收",
-        "evidence": "evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
+        "evidence": "evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
       },
       "runtime": {
         "result": "未验",
@@ -1913,7 +2056,8 @@
         "executed": true,
         "observation": "跨月跨年、闰日、按日隔离、两种时间编辑和待填回程通过。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json"
+        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/D44-D48-pass-receipt.json"
       },
       "runtime": {
         "result": "部分通过",
@@ -1950,7 +2094,8 @@
         "executed": true,
         "observation": "R08 历史搜索、结果菜单、重命名取消、删除取消，退回原 R08。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
         "result": "未验",
@@ -1973,7 +2118,8 @@
         "executed": true,
         "observation": "两会话分别提交照片、文本与取消。R08 长图保存回执与源卡一致，分享逐层回。",
         "result": "Figma 可模拟范围通过，原生交互按 #90 和平台合同验收",
-        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json"
       },
       "runtime": {
         "result": "未验",
@@ -1996,7 +2142,8 @@
         "executed": true,
         "observation": "旧稿保留、提取失败、缺模型／凭据两种恢复和草稿回显均实点。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
+        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
         "result": "未验",
@@ -2018,7 +2165,8 @@
         "executed": true,
         "observation": "真实新增第三条、满额、管理、删除与空库均实点。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/NAV-22-empty-D48-followup.json"
+        "evidence": "evidence/figma-62-closure/NAV-22-empty-D48-followup.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/NAV-22-empty-D48-followup.json"
       },
       "runtime": {
         "result": "未验",
@@ -2040,7 +2188,8 @@
         "executed": true,
         "observation": "四根设置来源、双名字焦点、凭据和 SDK 错误回程均实点。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json"
+        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/D44-D48-pass-receipt.json"
       },
       "runtime": {
         "result": "未验",
@@ -2063,7 +2212,8 @@
         "executed": true,
         "observation": "时间线菜单和会话附件均在真实滚动后连续开关两次，返回画面哈希保持。",
         "result": "Figma 演示通过",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "部分通过",
@@ -2094,7 +2244,8 @@
         "executed": true,
         "observation": "文件错误重试、取消、有效文件、备份恢复以及逐层回原库均实点。",
         "result": "Figma 可模拟范围通过，原生交互按 #90 和平台合同验收",
-        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md"
+        "evidence": "evidence/figma-62-present/actual-present-final-independent-review.md",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
         "result": "未验",
@@ -2116,12 +2267,14 @@
         "executed": true,
         "observation": "北京和杭州切换、顶部地图与底栏独立日、杭州三种清单、同城选点返回均实际点测。",
         "result": "Figma 可模拟范围通过，原生交互按 #90 和平台合同验收",
-        "evidence": "evidence/figma-62-closure/../figma-62-present/markers-persistence-map-return.png"
+        "evidence": "evidence/figma-62-closure/../figma-62-present/markers-persistence-map-return.png",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/markers-persistence-map-return.png"
       },
       "runtime": {
-        "result": "所列场景通过",
-        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具",
-        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到杭州，两处地图入口均显示杭州 Day 1。再切回北京，地图为北京 Day 1。",
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具，无高德 Key",
+        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。",
+        "remaining": "非空杭州的非默认点位、两处地图入口及镜头返回。真实底图和镜头另按高德条件验。",
         "after": [
           "roots/after/01-beijing-map.png",
           "roots/after/01-beijing-map.json",
@@ -2151,7 +2304,8 @@
         "executed": true,
         "observation": "浏览器旋转视口、切标签和会话→附件→照片→相册的逐层取消均实点。",
         "result": "Figma 可模拟范围通过，原生交互按 #90 和平台合同验收",
-        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json"
       },
       "runtime": {
         "result": "未验",
@@ -2420,7 +2574,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "长会话真实滚动，固定工作目标区哈希一致；返回保持滚动。",
-        "evidence": "evidence/figma-62-closure/scroll-present.json"
+        "evidence": "evidence/figma-62-closure/scroll-present.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
         "result": "未验",
@@ -2501,7 +2656,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "三组均只有单一输入，焦点、关键词、候选、清空占位和回程实点。",
-        "evidence": "evidence/figma-62-closure/actual-present-d21-d27-d45.json"
+        "evidence": "evidence/figma-62-closure/actual-present-d21-d27-d45.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-d21-d27-d45.json"
       },
       "runtime": {
         "result": "未验",
@@ -2598,7 +2754,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "探索和行程库打开相同预览与编辑页面，再退回各自来源。",
-        "evidence": "evidence/figma-62-closure/actual-present-d21-d27-d45.json"
+        "evidence": "evidence/figma-62-closure/actual-present-d21-d27-d45.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-d21-d27-d45.json"
       },
       "runtime": {
         "result": "未验",
@@ -2650,8 +2807,21 @@
       ],
       "acceptance": "两来源共享批准的时间编辑器和状态契约。明确按来源显示日期/次日；取消保持原草稿，各自提交沿原事务边界。",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，320dp／200%，北京活动合成夹具",
+        "observation": "同一活动从 E04 编辑与 S05 停留两处进入，时间区间、预约与取消均保留父草稿，最终 90 分钟落库。两边底部按钮均高于手势区。",
+        "after": [
+          "activity-clock/paths.json",
+          "activity-clock/320-E04-clock.png",
+          "activity-clock/320-E04-interval.png",
+          "activity-clock/320-E04-appointment.png",
+          "activity-clock/320-E04-saved.png",
+          "activity-clock/320-S05-clock.png",
+          "activity-clock/320-S05-interval.png",
+          "activity-clock/320-S05-appointment.png",
+          "activity-clock/320-S05-saved.png"
+        ],
+        "remaining": "360dp 及其他活动编辑分支待按规格复验。"
       }
     },
     {
@@ -2718,7 +2888,8 @@
       "presentValidation": {
         "status": "演示通过",
         "observation": "五组可分别选择，应用、重开记忆和重置已实点。",
-        "evidence": "evidence/figma-62-present/actual-present-D34-settings-verified.json"
+        "evidence": "evidence/figma-62-present/actual-present-D34-settings-verified.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-D34-settings-verified.json"
       },
       "runtime": {
         "result": "未验",
@@ -2825,7 +2996,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "清除模拟 SDK 经真实入口触发大字空态，填写后恢复地图。",
-        "evidence": "evidence/figma-62-closure/actual-present-D39-D52-business-recovery.json"
+        "evidence": "evidence/figma-62-closure/actual-present-D39-D52-business-recovery.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-D39-D52-business-recovery.json"
       },
       "runtime": {
         "result": "未验",
@@ -2845,7 +3017,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "替换中实际出现提取失败，原文和旧草稿分别逐像素保持。",
-        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
+        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
         "result": "未验",
@@ -2865,7 +3038,8 @@
       "presentValidation": {
         "status": "演示通过",
         "observation": "缺模型回参数，缺 DS 凭据回相应配置，两条修复后均回原文继续。",
-        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json"
+        "evidence": "evidence/figma-62-present/actual-present-final-nav19-20-26.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json"
       },
       "runtime": {
         "result": "未验",
@@ -2885,7 +3059,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "双角色名字入口独立聚焦，错误回程和原资料已核。",
-        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json"
+        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/D44-D48-pass-receipt.json"
       },
       "runtime": {
         "result": "源码确认为待修",
@@ -2908,7 +3083,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "C07/R08 缺目标恢复到原会话，保留已有输入。",
-        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
+        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
         "result": "源码确认为待修",
@@ -2931,7 +3107,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "空库提示和新建实际从正常库触发；满额参见前轮实图。",
-        "evidence": "evidence/figma-62-closure/NAV-22-empty-D48-followup.json"
+        "evidence": "evidence/figma-62-closure/NAV-22-empty-D48-followup.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/NAV-22-empty-D48-followup.json"
       },
       "runtime": {
         "result": "未验",
@@ -2951,7 +3128,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "空凭据、移除确认、取消、遮罩及服务间隔离实点。",
-        "evidence": "evidence/figma-62-closure/actual-present-d21-d27-d45.json"
+        "evidence": "evidence/figma-62-closure/actual-present-d21-d27-d45.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-d21-d27-d45.json"
       },
       "runtime": {
         "result": "源码确认为待修",
@@ -2975,12 +3153,14 @@
       "presentValidation": {
         "status": "原型通过",
         "observation": "跨行程地图重置、同城独立选日、点位往返、杭州清单通过；真实地图相机归 #90。",
-        "evidence": "evidence/figma-62-present/markers-persistence-map-return.png"
+        "evidence": "evidence/figma-62-present/markers-persistence-map-return.png",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/markers-persistence-map-return.png"
       },
       "runtime": {
-        "result": "所列场景通过",
-        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具",
-        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到杭州，两处地图入口均显示杭州 Day 1。再切回北京，地图为北京 Day 1。",
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具，无高德 Key",
+        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。",
+        "remaining": "非空杭州的非默认点位、两处地图入口及镜头返回。真实底图和镜头另按高德条件验。",
         "after": [
           "roots/after/01-beijing-map.png",
           "roots/after/01-beijing-map.json",
@@ -3027,7 +3207,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "三种进度对应不同数据，保存跨年后按天持久化并隔离。",
-        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json"
+        "evidence": "evidence/figma-62-closure/D44-D48-pass-receipt.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/D44-D48-pass-receipt.json"
       },
       "runtime": {
         "result": "未验",
@@ -3078,7 +3259,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "320dp／200% 导出单一主按钮和逐层取消通过，平台安全区验收归 #90。",
-        "evidence": "evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
+        "evidence": "evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
       },
       "runtime": {
         "result": "未验",
@@ -3097,7 +3279,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "变更起终点触发缺项，补齐交通后同地图、同 Day 进入逐站。",
-        "evidence": "evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
+        "evidence": "evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
       },
       "runtime": {
         "result": "源码确认为待修",
@@ -3120,7 +3303,8 @@
       "presentValidation": {
         "status": "Figma 演示通过",
         "observation": "缺模型补选后回原服务，重试及已缺凭据路径通过。",
-        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
+        "evidence": "evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json",
+        "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
         "result": "源码确认为待修",
