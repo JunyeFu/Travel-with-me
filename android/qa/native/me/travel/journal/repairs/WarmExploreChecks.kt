@@ -349,6 +349,40 @@ object WarmExploreChecks {
             check("media-retry-only-closes-after-saved-receipt", retried.accepted && g.vm.state.host == null && g.media.current(sessionId) == null &&
                 g.conversations.tool(first, attachment.runId, attachment.toolCallId) == toolAfterSave)
             until { g.runner.state.value[first]?.phase == AgentPhase.completed }
+            val originalEntries = exploreEntries(requireNotNull(g.vm.current())).map { it.id }
+            val originalInput = g.vm.state.input
+            val selectedPhoto = requireNotNull(withContext(Dispatchers.Main) {
+                g.vm.sheet(ExploreSheet.attachments)
+                g.vm.photoAttachment()
+            })
+            check("attachment-tap-returns-only-its-own-photo-request", selectedPhoto.conversationId == first &&
+                selectedPhoto.kind == AgentSystemKind.photo && selectedPhoto.runId != attachment.runId &&
+                g.runner.isPending(selectedPhoto) && g.vm.state.sheet == ExploreSheet.attachments)
+            kotlin.check(withContext(Dispatchers.Main) { g.vm.beginHost(selectedPhoto, "") })
+            val photoCancelled = g.vm.completeHost(selectedPhoto, "", AgentNativeResult.Cancelled)
+            check("attachment-cancel-retains-panel-and-visible-conversation", photoCancelled.accepted && g.vm.state.host == null &&
+                g.vm.state.sheet == ExploreSheet.attachments && g.vm.state.input == originalInput &&
+                exploreEntries(requireNotNull(g.vm.current())).map { it.id } == originalEntries)
+            val sheetLocked = CountDownLatch(1); val releaseSheet = CountDownLatch(1)
+            val sheetFileLock = thread {
+                g.conversations.store.update { archive -> sheetLocked.countDown(); releaseSheet.await(6, TimeUnit.SECONDS); archive }
+            }
+            try {
+                kotlin.check(sheetLocked.await(5, TimeUnit.SECONDS))
+                val opening = async(Dispatchers.Main) { g.vm.photoAttachment() }
+                until { g.vm.state.busy }
+                withContext(Dispatchers.Main) {
+                    g.vm.sheet(ExploreSheet.compose)
+                    g.vm.sheet(ExploreSheet.none)
+                    g.vm.sheet(ExploreSheet.attachments)
+                }
+                releaseSheet.countDown(); sheetFileLock.join(6000)
+                check("attachment-early-dismissal-cancels-only-that-launch", opening.await() == null && g.vm.state.host == null &&
+                    g.vm.state.sheet == ExploreSheet.attachments && g.vm.state.input == originalInput &&
+                    g.runner.systemRequests.value.none { it.conversationId == first && it.kind == AgentSystemKind.photo } &&
+                    exploreEntries(requireNotNull(g.vm.current())).map { it.id } == originalEntries)
+            } finally { releaseSheet.countDown(); sheetFileLock.join(6000) }
+            withContext(Dispatchers.Main) { g.vm.sheet(ExploreSheet.none) }
             val second = g.conversations.create("另一个会话", ConversationContext.Global).entityId!!
             until { g.vm.state.conversationId == second }
             check("old-card-cannot-act-in-another-conversation", g.vm.cardTarget(fileCard, "share-artifact") == null)

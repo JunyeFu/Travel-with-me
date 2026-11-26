@@ -16,6 +16,8 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -35,7 +37,7 @@ enum class ExploreSheet { none, attachments, compose }
 data class ExploreUiState(val conversationId: String? = null, val input: String = "", val compose: String = "",
     val sheet: ExploreSheet = ExploreSheet.none, val busy: Boolean = false, val message: String = "",
     val ready: Boolean = false, val host: AgentSystemRequest? = null, val guideReceiving: Boolean = false,
-    val mediaClosePending: Boolean = false, val nativeReceiptPending: Boolean = false)
+    val mediaClosePending: Boolean = false, val nativeReceiptPending: Boolean = false, val attachmentError: String = "")
 
 /** Retained UI state only. The one application Runner owns jobs, formal results and all tool execution. */
 class ExploreViewModel : ViewModel() {
@@ -95,7 +97,10 @@ class ExploreViewModel : ViewModel() {
 
     fun input(value: String) { state = state.copy(input = value); persist() }
     fun compose(value: String) { state = state.copy(compose = value); persist() }
-    fun sheet(value: ExploreSheet) { state = state.copy(sheet = value) }
+    fun sheet(value: ExploreSheet) {
+        if (state.sheet != value) leavePresentation()
+        state = state.copy(sheet = value, attachmentError = "")
+    }
     fun useComposedText() {
         val joined = listOf(state.input, state.compose).filter(String::isNotBlank).joinToString("\n\n")
         state = state.copy(input = joined, compose = "", sheet = ExploreSheet.none); persist()
@@ -135,11 +140,49 @@ class ExploreViewModel : ViewModel() {
         val id = state.conversationId ?: return
         action { show(runner!!.continueSavedResult(id, runId, modelId), id) }
     }
-    fun photoAttachment() {
-        val conversation = current() ?: return message("请先新建或选择会话")
-        val target = conversation.target ?: return message("请先选择工作目标")
-        state = state.copy(sheet = ExploreSheet.none)
-        action { show(runner!!.runTool(conversation.id, "requestPhotoSelection", JSONObject(), target), conversation.id) }
+    suspend fun photoAttachment(): AgentSystemRequest? {
+        if (state.busy || !state.ready || state.sheet != ExploreSheet.attachments) return null
+        val conversation = current() ?: return null
+        val sourceRevision = presentationRevision
+        fun report(reason: String) {
+            if (presentationRevision == sourceRevision && state.conversationId == conversation.id)
+                state = state.copy(attachmentError = reason)
+        }
+        val target = conversation.target
+        if (target == null) {
+            report("请先选择工作目标")
+            return null
+        }
+        val agent = checkNotNull(runner)
+        val caller = currentCoroutineContext()
+        state = state.copy(busy = true, attachmentError = "")
+        return try {
+            // A local tool may be persisted after its sheet has closed. Settle that exact request before leaving.
+            withContext(NonCancellable) {
+                val result = agent.runTool(conversation.id, "requestPhotoSelection", JSONObject(), target)
+                if (!result.accepted) {
+                    report(result.message.ifBlank { "未打开照片，请重试" })
+                    return@withContext null
+                }
+                val runId = requireNotNull(result.entityId)
+                val (request, progress) = combine(agent.systemRequests, agent.state) { pending, progress ->
+                    pending.firstOrNull { it.conversationId == conversation.id && it.runId == runId && it.kind == AgentSystemKind.photo } to
+                        progress[conversation.id]?.takeIf { it.runId == runId }
+                }.first { (request, progress) ->
+                    request != null || progress?.phase in setOf(AgentPhase.completed, AgentPhase.cancelled, AgentPhase.failed,
+                        AgentPhase.interrupted, AgentPhase.needs_verification)
+                }
+                if (!caller.isActive || presentationRevision != sourceRevision || current()?.id != conversation.id) {
+                    if (request != null) agent.cancelRequest(request)
+                    return@withContext null
+                }
+                if (request == null) report(progress?.message.orEmpty().ifBlank { "未打开照片，请重试" })
+                request
+            }
+        } catch (_: IOException) {
+            report("照片操作未保存，请重试")
+            null
+        } finally { state = state.copy(busy = false) }
     }
     fun cardTarget(card: ConversationCard, action: String): AgentCardTarget? {
         val owner = current()?.takeIf { c -> c.cards.any { it.id == card.id && it.runId == card.runId } } ?: return null
@@ -197,6 +240,7 @@ class ExploreViewModel : ViewModel() {
         if (state.busy || state.nativeReceiptPending || current()?.id != request.conversationId || runner?.isPending(request) != true) {
             message("该操作已停止、切换会话或结果待核实"); return false
         }
+        val attachmentPhoto = request.kind == AgentSystemKind.photo && state.sheet == ExploreSheet.attachments
         val visibleRevision = presentationRevision
         val caller = currentCoroutineContext()
         state = state.copy(busy = true, message = "")
@@ -206,7 +250,8 @@ class ExploreViewModel : ViewModel() {
                 val result = withContext(NonCancellable) { runner!!.claimSystemRequest(request) }
                 if (result.status != MutationStatus.applied) { show(result, request.conversationId); return false }
                 if (!caller.isActive || visibleRevision != presentationRevision || current()?.id != request.conversationId || runner?.isPending(request) != true) {
-                    withContext(NonCancellable) { runner!!.resume(request, modelId, AgentNativeResult.Failed("原生操作未启动，来源页面已离开")) }
+                    val outcome = if (attachmentPhoto) AgentNativeResult.Cancelled else AgentNativeResult.Failed("原生操作未启动，来源页面已离开")
+                    withContext(NonCancellable) { runner!!.resume(request, modelId, outcome) }
                     return false
                 }
             }
@@ -250,7 +295,8 @@ class ExploreViewModel : ViewModel() {
                 storedMediaReceipt = null
                 state = state.copy(mediaClosePending = false)
             }
-            if (state.host == request) state = state.copy(host = null)
+            if (state.host == request) state = state.copy(host = null,
+                sheet = if (request.kind == AgentSystemKind.photo && native == AgentNativeResult.Completed) ExploreSheet.none else state.sheet)
         } else if (runner?.isPending(request) != true && state.host == request) {
             state = state.copy(host = null)
         }
