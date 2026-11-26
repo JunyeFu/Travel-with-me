@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.io.IOException
@@ -29,6 +32,7 @@ import me.travel.journal.data.Provider
 import me.travel.journal.platform.PreparedNavigation
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.itinerary.ActivityRef
+import me.travel.journal.ui.itinerary.ItineraryIcons
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 
 /** Root owns these IDs and callbacks; this page never stores a second workspace or advances a journey. */
@@ -87,6 +91,17 @@ fun MapPage(
             onSelectionChange(next)
         }
         fun select(place: MapPlace) { changeSelection(selection.copy(eventId = place.ref.eventId)) }
+        var sharedMarkerId by rememberSaveable(selection.dayId) { mutableStateOf<String?>(null) }
+        val markerPlace = map.places.find { it.ref.eventId == sharedMarkerId }
+        if (markerPlace != null) WarmSheet(onDismissRequest = { sharedMarkerId = null }) {
+            Text("选择活动", style = MaterialTheme.typography.titleSmall)
+            map.places.filter { it.coordinate == markerPlace.coordinate }.forEach { place ->
+                WarmSheetAction(place.title, ItineraryIcons.image(place.icon), {
+                    sharedMarkerId = null
+                    select(place)
+                })
+            }
+        }
         fun navigate(place: MapPlace) {
             if (busy) return
             busy = true
@@ -100,7 +115,7 @@ fun MapPage(
                         is PreparedNavigation.Ready -> when (launchSingleNavigation(ctx, navigation)) {
                             SingleNavigationLaunch.AppUnavailable -> {
                                 unavailableEvent = navigation.target.eventId
-                                unavailableName = navigation.name
+                                unavailableName = place.title
                                 unavailableMode = navigation.mode
                             }
                             SingleNavigationLaunch.Launched -> message = "已发起高德路线请求"
@@ -126,53 +141,62 @@ fun MapPage(
                     changeSelection(selection.copy(dayId = dayId, eventId = null))
                 }
                 HorizontalDivider(Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
-                Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)
-                    .clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.primaryContainer)) {
-                    AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
-                        onState = { state ->
-                            sdkState = state
-                            onSdkState?.invoke(state)
-                        }, onPickEvent = { id -> map.places.find { it.ref.eventId == id }?.let(::select) })
-                    if (sdkState != AmapSdkState.Initialized) {
-                        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp, Alignment.CenterVertically),
-                            horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(WarmIcons.map, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
-                            when (sdkState) {
-                                AmapSdkState.NotConfigured, AmapSdkState.RequiresConfiguration -> {
-                                    Text("配置高德地图服务后显示地图", style = MaterialTheme.typography.bodyLarge)
-                                    WarmActionButton("服务配置", { leave(onConfigureServices) })
+                val selected = map.selected
+                val cardOverlap = if (selected != null && sdkState == AmapSdkState.Initialized) 12.dp else 0.dp
+                Column(Modifier.weight(1f), verticalArrangement =
+                    Arrangement.spacedBy(-cardOverlap)) {
+                    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)
+                        .clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primaryContainer)) {
+                        AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
+                            onState = { state ->
+                                sdkState = state
+                                onSdkState?.invoke(state)
+                            }, onPickEvent = { id ->
+                                map.places.find { it.ref.eventId == id }?.let { place ->
+                                    if (map.places.count { it.coordinate == place.coordinate } > 1) sharedMarkerId = id
+                                    else select(place)
                                 }
-                                AmapSdkState.PrivacyRequired -> {
-                                    Text("地图由高德地图 Android SDK（北京高德图强科技有限公司）提供。为展示地图，SDK会按其政策处理设备、应用及网络信息。", style = MaterialTheme.typography.bodySmall)
-                                    WarmActionButton("高德地图开放平台隐私权政策", {
-                                        leave {
-                                            try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://lbs.amap.com/pages/privacy/"))) }
-                                            catch (_: ActivityNotFoundException) { message = "当前设备无法打开隐私政策链接。" }
-                                        }
-                                    }, style = WarmActionStyle.text)
-                                    SideEffect { privacyShown = true }
-                                    WarmActionButton("同意并显示地图", { privacyAgreed.value = true }, enabled = privacyShown)
+                            }, logoBottomInset = cardOverlap + 4.dp)
+                        if (sdkState != AmapSdkState.Initialized) {
+                            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp, Alignment.CenterVertically),
+                                horizontalAlignment = Alignment.CenterHorizontally) {
+                                Icon(WarmIcons.map, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
+                                when (sdkState) {
+                                    AmapSdkState.NotConfigured, AmapSdkState.RequiresConfiguration -> {
+                                        Text("配置高德地图服务后显示地图", style = MaterialTheme.typography.bodyLarge)
+                                        WarmActionButton("服务配置", { leave(onConfigureServices) })
+                                    }
+                                    AmapSdkState.PrivacyRequired -> {
+                                        Text("地图由高德地图 Android SDK（北京高德图强科技有限公司）提供。为展示地图，SDK会按其政策处理设备、应用及网络信息。", style = MaterialTheme.typography.bodySmall)
+                                        WarmActionButton("高德地图开放平台隐私权政策", {
+                                            leave {
+                                                try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://lbs.amap.com/pages/privacy/"))) }
+                                                catch (_: ActivityNotFoundException) { message = "当前设备无法打开隐私政策链接。" }
+                                            }
+                                        }, style = WarmActionStyle.text)
+                                        SideEffect { privacyShown = true }
+                                        WarmActionButton("同意并显示地图", { privacyAgreed.value = true }, enabled = privacyShown)
+                                    }
+                                    AmapSdkState.RestartRequired -> Text("地图配置已变更，请重新启动应用后查看地图。", style = MaterialTheme.typography.bodyLarge)
+                                    AmapSdkState.InitializationFailed -> {
+                                        Text("地图初始化失败，请检查服务配置。", style = MaterialTheme.typography.bodyLarge)
+                                        WarmActionButton("服务配置", { leave(onConfigureServices) })
+                                    }
+                                    else -> CircularProgressIndicator(Modifier.size(24.dp))
                                 }
-                                AmapSdkState.RestartRequired -> Text("地图配置已变更，请重新启动应用后查看地图。", style = MaterialTheme.typography.bodyLarge)
-                                AmapSdkState.InitializationFailed -> {
-                                    Text("地图初始化失败，请检查服务配置。", style = MaterialTheme.typography.bodyLarge)
-                                    WarmActionButton("服务配置", { leave(onConfigureServices) })
-                                }
-                                else -> CircularProgressIndicator(Modifier.size(24.dp))
                             }
+                        } else if (map.content.markers.isEmpty() && map.places.isNotEmpty()) {
+                            Text("当前日期还没有已核实坐标的地点", Modifier.align(Alignment.TopCenter).padding(12.dp), style = MaterialTheme.typography.bodySmall)
                         }
-                    } else if (map.content.markers.isEmpty()) {
-                        Text("当前日期还没有已核实坐标的地点", Modifier.align(Alignment.TopCenter).padding(12.dp), style = MaterialTheme.typography.bodySmall)
                     }
-                }
-                Column(Modifier.fillMaxWidth().heightIn(max = cardMaxHeight).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
-                    val selected = map.selected
-                    if (selected == null) Text(if (map.places.isEmpty()) "该日期还没有活动地点。" else "请选择地点。", Modifier.padding(12.dp))
-                    else MapPlaceCard(selected, map.next, busy, onNext = ::select, onNavigate = { navigate(selected) }, onDetail = { leave { onDetail(selected.ref) } })
-                    if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(4.dp))
+                    Column(Modifier.fillMaxWidth().heightIn(max = cardMaxHeight).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
+                        if (selected == null) Text(if (map.places.isEmpty()) "当天没有活动" else "请选择地点", Modifier.padding(12.dp))
+                        else MapPlaceCard(selected, map.next, busy, onNext = ::select, onNavigate = { navigate(selected) }, onDetail = { leave { onDetail(selected.ref) } })
+                        if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall)
+                        Spacer(Modifier.height(4.dp))
+                    }
                 }
                 MapScheduleButton(
                     count = map.places.size,
@@ -201,22 +225,43 @@ private fun MapPlaceCard(place: MapPlace, next: MapPlace?, busy: Boolean, onNext
     onNavigate: () -> Unit, onDetail: () -> Unit) {
     val gaps = LocalDisplayPreferences.current
     val fontScale = LocalDensity.current.fontScale
-    WarmCard {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
-            Icon(WarmIcons.place, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-            Text(place.title, style = MaterialTheme.typography.titleSmall)
-        }
-        Text("${place.time} · ${place.stay}", style = MaterialTheme.typography.bodySmall)
-        Text(place.address.ifEmpty { place.name }, style = MaterialTheme.typography.bodySmall)
-        if (next != null) WarmActionButton("下一站  ${next.title}", { onNext(next) }, Modifier.fillMaxWidth(), style = WarmActionStyle.text)
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            if (fontScale > 1.3f || maxWidth < 260.dp) Column(verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
-                WarmActionButton("打开导航", onNavigate, Modifier.fillMaxWidth(), enabled = !busy)
-                WarmActionButton("详情", onDetail, Modifier.fillMaxWidth(), style = WarmActionStyle.tonal)
-            } else Row(horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
-                WarmActionButton("打开导航", onNavigate, Modifier.weight(1f), enabled = !busy)
-                WarmActionButton("详情", onDetail, Modifier.weight(1f), style = WarmActionStyle.tonal)
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Column(Modifier.width((maxWidth * gaps.cardWidthRatio).coerceAtMost(336.dp))
+            .heightIn(min = gaps.cardDensity.minHeightDp.dp)
+            .warmPaperCardShadow(blurRadius = 2.dp)
+            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(WarmPaperCardRadius))
+            .padding(horizontal = 12.dp, vertical = gaps.cardDensity.paddingDp.dp),
+            verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
+                MapActivityIcon(place.icon)
+                Text(place.title, style = MaterialTheme.typography.titleSmall)
+            }
+            Text(listOf("${place.time} · ${place.stay}", place.name).joinToString("  "),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (next != null) Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = { onNext(next) }),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
+                MapActivityIcon(next.icon)
+                Text("下一站", Modifier.widthIn(min = 80.dp), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(next.title, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (fontScale > 1.3f || maxWidth < 260.dp) Column(verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
+                    WarmActionButton("打开导航", onNavigate, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !busy)
+                    WarmActionButton("详情", onDetail, Modifier.fillMaxWidth().heightIn(min = 48.dp), style = WarmActionStyle.tonal)
+                } else Row(horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
+                    WarmActionButton("打开导航", onNavigate, Modifier.weight(1f).heightIn(min = 48.dp), enabled = !busy)
+                    WarmActionButton("详情", onDetail, Modifier.weight(1f).heightIn(min = 48.dp), style = WarmActionStyle.tonal)
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun MapActivityIcon(icon: String) {
+    Box(Modifier.size(24.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(10.dp)),
+        contentAlignment = Alignment.Center) {
+        Icon(ItineraryIcons.image(icon), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

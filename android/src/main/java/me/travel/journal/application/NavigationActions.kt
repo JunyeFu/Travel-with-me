@@ -15,7 +15,7 @@ import org.json.JSONObject
 data class MapSelection(val tripId: String, val dayId: String?, val eventId: String? = null)
 data class MapDay(val id: String, val label: String)
 data class MapPlace(val ref: ActivityRef, val title: String, val name: String, val address: String,
-    val time: String, val stay: String, val coordinate: AmapCoordinate?)
+    val time: String, val stay: String, val coordinate: AmapCoordinate?, val icon: String)
 data class MapSnapshot(val selection: MapSelection, val title: String, val days: List<MapDay>,
     val hasUnscheduled: Boolean, val places: List<MapPlace>, val content: AmapMapContent) {
     val selected get() = if (selection.eventId == null) places.firstOrNull() else places.find { it.ref.eventId == selection.eventId }
@@ -79,7 +79,7 @@ fun mapSnapshot(trip: JSONObject, selection: MapSelection): MapSnapshot? {
             "停留${numberText(lo)}${if (hi == lo) "" else "—${numberText(hi)}"}分钟" else "停留待安排"
         MapPlace(ActivityRef(selection.tripId, day, event.getString("id"), DetailOrigin.M02), event.title(),
             location?.optString("name")?.takeIf { it.isNotBlank() } ?: "地点未匹配", location?.optString("addr").orEmpty(),
-            time, stay, verifiedMapCoordinate(location))
+            time, stay, verifiedMapCoordinate(location), event.optString("icon"))
     }
     val markers = places.mapNotNull { place -> place.coordinate?.let { AmapMarker(place.ref.eventId, place.title, it) } }
     val focusId = selection.eventId ?: places.firstOrNull()?.ref?.eventId
