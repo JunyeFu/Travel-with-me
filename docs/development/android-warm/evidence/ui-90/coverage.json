@@ -284,8 +284,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/X11.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ]
       }
     },
     {
@@ -298,8 +311,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/Y12.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ]
       }
     },
     {
@@ -326,8 +352,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-photo.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ]
       }
     },
     {
@@ -382,8 +421,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_search.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，固定北京示例",
+        "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。",
+        "after": [
+          "activity-append/path.json",
+          "activity-append/01-scroll-anchor.png",
+          "activity-append/02-from-activity-menu.png",
+          "activity-append/03-add-layer.png",
+          "activity-append/04-filled-keyboard.png",
+          "activity-append/05-ime-dismissed.png",
+          "activity-append/06-restored-activity-list.png",
+          "activity-append-narrow/path.json",
+          "activity-append-narrow/01-scroll-anchor.png",
+          "activity-append-narrow/02-from-activity-menu.png",
+          "activity-append-narrow/03-add-layer.png",
+          "activity-append-narrow/04-filled-keyboard.png",
+          "activity-append-narrow/05-ime-dismissed.png",
+          "activity-append-narrow/06-restored-activity-list.png"
+        ],
+        "remaining": "其他入口、成功添加和错误态另验。"
       }
     },
     {
@@ -590,8 +647,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/15-H01-menu.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，固定北京示例",
+        "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。",
+        "after": [
+          "activity-append/path.json",
+          "activity-append/01-scroll-anchor.png",
+          "activity-append/02-from-activity-menu.png",
+          "activity-append/03-add-layer.png",
+          "activity-append/04-filled-keyboard.png",
+          "activity-append/05-ime-dismissed.png",
+          "activity-append/06-restored-activity-list.png",
+          "activity-append-narrow/path.json",
+          "activity-append-narrow/01-scroll-anchor.png",
+          "activity-append-narrow/02-from-activity-menu.png",
+          "activity-append-narrow/03-add-layer.png",
+          "activity-append-narrow/04-filled-keyboard.png",
+          "activity-append-narrow/05-ime-dismissed.png",
+          "activity-append-narrow/06-restored-activity-list.png"
+        ],
+        "remaining": "其他入口、成功添加和错误态另验。"
       }
     },
     {
@@ -604,8 +679,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/16-H01-add.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，固定北京示例",
+        "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。",
+        "after": [
+          "activity-append/path.json",
+          "activity-append/01-scroll-anchor.png",
+          "activity-append/02-from-activity-menu.png",
+          "activity-append/03-add-layer.png",
+          "activity-append/04-filled-keyboard.png",
+          "activity-append/05-ime-dismissed.png",
+          "activity-append/06-restored-activity-list.png",
+          "activity-append-narrow/path.json",
+          "activity-append-narrow/01-scroll-anchor.png",
+          "activity-append-narrow/02-from-activity-menu.png",
+          "activity-append-narrow/03-add-layer.png",
+          "activity-append-narrow/04-filled-keyboard.png",
+          "activity-append-narrow/05-ime-dismissed.png",
+          "activity-append-narrow/06-restored-activity-list.png"
+        ],
+        "remaining": "其他入口、成功添加和错误态另验。"
       }
     },
     {
@@ -856,8 +949,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/A_ROTATED.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ]
       }
     },
     {
@@ -870,8 +976,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/A_ADJUSTED.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ]
       }
     },
     {
@@ -1429,8 +1548,22 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4027",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ],
+        "remaining": "头像、探索附件、导入草稿封面的入口另外实测。"
       }
     },
     {
@@ -1601,8 +1734,22 @@
       "figma": null,
       "contract": "照片及文件选择由系统提供；取消保留来源和当前草稿，成功回调只消费一次。",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ],
+        "remaining": "SAF 文件、头像和探索来源的系统选择成功与取消待验。"
       }
     },
     {
@@ -1964,8 +2111,21 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "after": [
+          "cover-return/path.json",
+          "cover-return/apply.json",
+          "cover-return/01-system-picker.png",
+          "cover-return/02-rotated-crop.png",
+          "cover-return/03-preview.png",
+          "cover-return/04-adjust-again.png",
+          "cover-return/05-revised-preview.png",
+          "cover-return/06-original-itinerary.png",
+          "cover-return/07-apply-preview.png",
+          "cover-return/08-applied-itinerary.png"
+        ]
       }
     },
     {
@@ -1987,8 +2147,25 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，固定北京示例",
+        "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。",
+        "after": [
+          "activity-append/path.json",
+          "activity-append/01-scroll-anchor.png",
+          "activity-append/02-from-activity-menu.png",
+          "activity-append/03-add-layer.png",
+          "activity-append/04-filled-keyboard.png",
+          "activity-append/05-ime-dismissed.png",
+          "activity-append/06-restored-activity-list.png",
+          "activity-append-narrow/path.json",
+          "activity-append-narrow/01-scroll-anchor.png",
+          "activity-append-narrow/02-from-activity-menu.png",
+          "activity-append-narrow/03-add-layer.png",
+          "activity-append-narrow/04-filled-keyboard.png",
+          "activity-append-narrow/05-ime-dismissed.png",
+          "activity-append-narrow/06-restored-activity-list.png"
+        ]
       }
     },
     {
@@ -2308,8 +2485,26 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，固定北京示例",
+        "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。",
+        "after": [
+          "activity-append/path.json",
+          "activity-append/01-scroll-anchor.png",
+          "activity-append/02-from-activity-menu.png",
+          "activity-append/03-add-layer.png",
+          "activity-append/04-filled-keyboard.png",
+          "activity-append/05-ime-dismissed.png",
+          "activity-append/06-restored-activity-list.png",
+          "activity-append-narrow/path.json",
+          "activity-append-narrow/01-scroll-anchor.png",
+          "activity-append-narrow/02-from-activity-menu.png",
+          "activity-append-narrow/03-add-layer.png",
+          "activity-append-narrow/04-filled-keyboard.png",
+          "activity-append-narrow/05-ime-dismissed.png",
+          "activity-append-narrow/06-restored-activity-list.png"
+        ],
+        "remaining": "转屏和进程恢复，其他底层页、外部取消和返回组合待验。"
       }
     }
   ],

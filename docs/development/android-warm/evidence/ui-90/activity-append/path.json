@@ -1,0 +1,44 @@
+{
+  "widthDp": 360,
+  "systemFontScale": 1.0,
+  "day": "Day 3",
+  "activityAnchor": "逛商场 + 朝阳公园，更多",
+  "anchorBounds": [
+    798,
+    944,
+    861,
+    1007
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "searchFresh": true,
+      "typedText": "CorrectPlace1",
+      "firstBackClosedKeyboard": true,
+      "searchExit": "top",
+      "addLayerCancel": true,
+      "activityBounds": [
+        798,
+        944,
+        861,
+        1007
+      ],
+      "workspaceUnchanged": true
+    },
+    {
+      "cycle": 2,
+      "searchFresh": true,
+      "typedText": "CorrectPlace2",
+      "firstBackClosedKeyboard": true,
+      "searchExit": "system",
+      "addLayerCancel": true,
+      "activityBounds": [
+        798,
+        944,
+        861,
+        1007
+      ],
+      "workspaceUnchanged": true
+    }
+  ]
+}
