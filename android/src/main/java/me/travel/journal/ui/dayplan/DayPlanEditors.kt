@@ -22,6 +22,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -34,6 +35,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import java.time.LocalDate
 import kotlin.math.ceil
 import me.travel.journal.application.*
@@ -456,8 +459,14 @@ private fun DraftEditorPage(title: String, close: () -> Unit, fields: @Composabl
 
 @Composable
 private fun ScheduleDialog(close: () -> Unit, content: @Composable () -> Unit) {
-    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-        content = content)
+    val navigationBottom = ViewCompat.getRootWindowInsets(LocalView.current)
+        ?.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
+    // Keep the action clear of the gesture handle even when the dialog reports no navigation inset.
+    val bottom = with(LocalDensity.current) { navigationBottom.toDp().coerceAtLeast(24.dp) }
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+            .padding(bottom = bottom).consumeWindowInsets(WindowInsets(bottom = bottom))) { content() }
+    }
 }
 
 private fun formattedTime(text: String, nextDay: Boolean) = if (nextDay && text.isNotBlank()) "次日 $text" else text
