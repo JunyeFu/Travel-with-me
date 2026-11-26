@@ -1,0 +1,12 @@
+{
+  "widthDp": 360,
+  "picker": "topResumedActivity=ActivityRecord{bc5bfd6 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t635}",
+  "selectorCancelKeptCoreAndPresentation": true,
+  "invalidFileRetryOpenedActualPicker": true,
+  "validBackupTitles": [
+    "源行程1",
+    "源行程2"
+  ],
+  "previewCancelKeptCoreAndPresentation": true,
+  "returnSource": "导入文本或文件"
+}

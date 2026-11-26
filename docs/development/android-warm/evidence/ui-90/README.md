@@ -18,14 +18,16 @@
 | NAV-15 | Android 15 模拟器，360dp／100%。行程和地图打开同一亮马河漫步。自定义行两输入失焦提交、关闭重开及跨入口读回，活动图标取消与保存、原行程滚动和地图选中卡恢复都已核验。第二条自定义的独立编辑取消直接退到只读详情，批准原型应恢复内联编辑。 [输入态](detail-return/01-inline.png) · [两条只读](detail-return/05-map-two-readonly.png) · [实际取消](detail-return/06b-cancelled-to-readonly.png) · [路径回执](detail-return/path.json) |
 | NAV-17、D37／D38 | Android 15 模拟器，360dp／100% 和 320dp／200%。在行程库切换北京和杭州，核对跨年日期归属、Day 2 补齐设置入口、Day 3 过期中段、系统返回和确认回同一结果。旧数字仍隐藏。使用固定估时夹具。 [路径回执](assessment/paths.json) · [320dp 过期结果](assessment/320-04-stale.png) · [320dp 确认回程](assessment/320-07-save-back-to-result.png) |
 | NAV-18 | Android 15 模拟器，360dp／100%。从 R08 进入历史，搜索命中行缺「更多」。普通列表的重命名和删除取消保留会话、草稿和工作区数据，两次回原会话时同一结果动作均上移 190px。第二次复验记录一致的消息视口、输入条和键盘关闭状态。 [搜索命中](history-return/02-search-result-no-menu.png) · [普通同一行](history-return/02b-ordinary-result-has-menu.png) · [位置回执](history-return/path.json) |
+| NAV-21 | Android 15 模拟器。360dp／100% 从满额进入管理，取消保留三条，设置入口确认只删目标并返回原设置，删至仅剩一条验证自动切换当前行程，删至零条后仍可进入空管理。320dp／200% 在真实界面从两条新建第三条，再验证满额、取消、仅删新建条目和容量恢复。 [常规回执](library-management/path.json) · [空库管理](library-management/09-empty-management-reopened.png) · [大字首屏](library-management-narrow/02-at-capacity.png) · [大字回执](library-management-narrow/path.json) |
 | NAV-23 | Android 11 模拟器，360dp／100%。活动菜单、会话历史搜索和行程库导入参数各开合两轮并逐层返回。长列表、草稿与输入区的折叠要另复验。 [活动](roots/matrix/06-activity-sheets-after-two-cycles.png) · [探索](roots/matrix/07-explore-multilevel-return.png) · [行程库](roots/matrix/08-library-multilevel-return.png) |
+| NAV-24 | Android 15 使用真实文件选择器。核心 JSON 和完整备份 ZIP 分别经过选择取消、坏文件和有效预览取消，核心、旧攻略／草稿及适用的扩展数据保持，关闭后回原导入来源。Android 11 独立 AVD 冷启遇损坏恢复点时锁定编辑，失败重试和退出重进维持门禁，换回SHA-256 校验一致的恢复点后，点重试恢复核心、详情及图片并清除标记。标准核心 v6 是替换确认，Figma 未注明格式的样例文件进入草稿编辑。成功选择后确认安装和系统回调重放另验。 [真实文件选择](system-file-returns/01-system-documentsui.png) · [核心预览取消](system-file-returns/core-preview.json) · [ZIP 预览取消](system-file-returns/backup-preview.json) · [启动恢复](system-file-returns/startup-recovery.json) |
 | NAV-25、D05／D06／D07、D46 | 通过地图日程背包检查北京 Day 3 三项活动、系统及顶部返回、选亮马河漫步后往返详情。从行程库切到零活动的杭州，两处地图入口显示杭州 Day 1，无北京旧点。再切北京核 Day 1。此场景部分通过，有活动的杭州点位和镜头回程待验。 [北京日程](roots/after/00-beijing-schedule.png) · [点位](roots/after/01-beijing-map.png) · [杭州底栏入口](roots/after/03-bottom-map.png) · [顶部入口](roots/after/04-top-map.png) |
 | D30、NAV-17 时间编辑支路 | Android 15 模拟器，320dp／200%。同一活动从 E04 编辑和 S05 停留各进入一次，均点选 23:00 至次日 00:30。核对预约关闭重开、取消保留草稿、底部按钮触区和父页确认后实际保存 90 分钟。 [两入口数据](activity-clock/paths.json) · [活动编辑](activity-clock/320-E04-interval.png) · [停留安排](activity-clock/320-S05-interval.png) |
 | 启动和 Launcher | Android 11 模拟器启动视口为 1080×2280、440dpi，根导航测试为 990×2220、440dpi。已复验应用从冷启动到行程首页。水彩画铺至两侧，字标实测 411px，150dp 对应 412.5px。启用系统圆角方形遮罩后实拍 Pixel Launcher 并从网格点开，结束后恢复遮罩设置。Android 15 的圆形与主题单色在同一 SHA 下已实拍。 [旧系统启动](android-11/launch.json) · [圆角方形 Launcher](android-11/launcher-rounded-rectangle.png) · [Android 15 同包实拍](../brand-96/integration/README.md) |
 
 Android 8（API 26）镜像已准备。首次模拟器启动日志报告系统已启动，ADB 未列出该设备；另一版本模拟器在初始化阶段退出。该次未安装 APK。Android 8 至 10 的启动窗口和实体设备圆角方形 Launcher 验证仍待完成。
 
-新增路径差异的预期、实测、截图位置和复验条件逐项登记。地点详情归 #23，会话历史归 #20，返回结果卡的锚点与探索 #22 关联。 [差异记录](relationship-findings.json)
+新增路径差异的预期、实测、截图位置和复验条件逐项登记。地点详情归 #23，会话历史归 #20，返回结果卡的锚点与探索 #22 关联。样例草稿与核心 v6 文件的入口规格归 #24 对齐，核心替换保持现有显式确认。 [差异记录](relationship-findings.json)
 
 ## 整卡签收前的依赖
 

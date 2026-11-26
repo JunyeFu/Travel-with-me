@@ -1,0 +1,13 @@
+{
+  "api": 30,
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "isolatedAvd": "TravelQa90Api30",
+  "fixture": "Synthetic pending restore with unreadable point, then original valid point",
+  "repairedPointVerifiedSha256": "f0d8d9824260130836b1298f2774594ebcb5c3eff2c42dd7c0d029240b9b9fa9",
+  "failedRetryRemainedLocked": true,
+  "backAndRelaunchRemainedLocked": true,
+  "resumedWorkbenchVisible": true,
+  "coreAndPresentationMatchArchive": true,
+  "assetBytesMatchArchive": true,
+  "pendingMarkerCleared": true
+}

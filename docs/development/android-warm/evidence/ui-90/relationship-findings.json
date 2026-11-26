@@ -81,6 +81,32 @@
         "history-return/01-live-result-before.png",
         "history-return/05-original-result-after.png"
       ]
+    },
+    {
+      "navigationId": "NAV-24",
+      "finding": "样例文件道具与核心 JSON 合同",
+      "status": "待对齐",
+      "runtime": "Android API 35、360dp／100%、同一标准 APK、真实 DocumentsUI 与合成 v6 JSON",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/24",
+      "approved": "Figma 的「选择 JSON 文件」样例北京行程.json 选中后进入编辑地点与停留；回执未注明文件的 schema。",
+      "observed": "同名入口收到合法 v6 核心 JSON 后进入现行替换核心行程确认。退回后原行程、攻略及已经存在的示例草稿仍在。",
+      "reproduction": [
+        "从行程库进设置和导入文本或文件",
+        "选择设备 Downloads 中合成 v6 核心行程",
+        "核对替换确认而非草稿页",
+        "取消后核对原核心与攻略草稿"
+      ],
+      "acceptance": "对齐两种文件及来源的含义和取消回程。核心 v6 一直走显式替换确认及恢复点；Figma 若表示新增可编辑草稿，应标明其来源与适用格式。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-last-NAV21-NAV24-D34.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/library/ImportViewModel.kt#L149",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt#L327"
+      ],
+      "runtimeEvidence": [
+        "system-file-returns/core-preview.json",
+        "system-file-returns/01-system-documentsui.png",
+        "system-file-returns/03-valid-json-replacement-preview.png"
+      ]
     }
   ]
 }

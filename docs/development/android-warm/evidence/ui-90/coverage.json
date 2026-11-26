@@ -247,8 +247,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/08-L06.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ]
       }
     },
     {
@@ -786,8 +804,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/09-A_NEW.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ]
       }
     },
     {
@@ -1182,8 +1218,16 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android API 35 模拟器，360dp／100%，相同标准 APK 和真实 Android DocumentsUI",
+        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。",
+        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "after": [
+          "system-file-returns/core-preview.json",
+          "system-file-returns/01-system-documentsui.png",
+          "system-file-returns/02-invalid-json-retains-source.png",
+          "system-file-returns/03-valid-json-replacement-preview.png"
+        ]
       }
     },
     {
@@ -1196,8 +1240,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ]
       }
     },
     {
@@ -1210,8 +1272,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ]
       }
     },
     {
@@ -1224,8 +1304,26 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ]
       }
     },
     {
@@ -1834,8 +1932,16 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8485",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android API 35 模拟器，360dp／100%，相同标准 APK 和真实 Android DocumentsUI",
+        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。",
+        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "after": [
+          "system-file-returns/core-preview.json",
+          "system-file-returns/01-system-documentsui.png",
+          "system-file-returns/02-invalid-json-retains-source.png",
+          "system-file-returns/03-valid-json-replacement-preview.png"
+        ]
       }
     },
     {
@@ -1845,8 +1951,26 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ]
       }
     }
   ],
@@ -1856,8 +1980,16 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5937",
       "contract": "选择文件 → 预览 → 明确确认；取消和失败保留旧工作区。",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android API 35 模拟器，360dp／100%，相同标准 APK 和真实 Android DocumentsUI",
+        "observation": "完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。",
+        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "after": [
+          "system-file-returns/backup-preview.json",
+          "system-file-returns/05-broken-zip-retry.png",
+          "system-file-returns/06-full-backup-preview.png",
+          "system-file-returns/07-backup-return-to-import.png"
+        ]
       }
     },
     {
@@ -1865,8 +1997,17 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5946",
       "contract": "重试读取留在当前层；备份恢复分开入口并要求明确确认。",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 独立 AVD，同一标准 APK 与中断恢复夹具",
+        "observation": "标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。",
+        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "after": [
+          "system-file-returns/startup-recovery.json",
+          "system-file-returns/10-startup-editing-gate.png",
+          "system-file-returns/11-failed-retry-stays-locked.png",
+          "system-file-returns/12-back-and-relaunch-still-gated.png",
+          "system-file-returns/13-startup-retry-recovered.png"
+        ]
       }
     },
     {
@@ -1875,8 +2016,8 @@
       "contract": "照片及文件选择由系统提供；取消保留来源和当前草稿，成功回调只消费一次。",
       "runtime": {
         "result": "部分通过",
-        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
-        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "method": "标准 APK 的 Android 15 系统相册与 Android API 35 文件选择",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。 行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。",
         "after": [
           "cover-return/path.json",
           "cover-return/apply.json",
@@ -1887,9 +2028,13 @@
           "cover-return/05-revised-preview.png",
           "cover-return/06-original-itinerary.png",
           "cover-return/07-apply-preview.png",
-          "cover-return/08-applied-itinerary.png"
+          "cover-return/08-applied-itinerary.png",
+          "system-file-returns/core-preview.json",
+          "system-file-returns/01-system-documentsui.png",
+          "system-file-returns/02-invalid-json-retains-source.png",
+          "system-file-returns/03-valid-json-replacement-preview.png"
         ],
-        "remaining": "SAF 文件、头像和探索来源的系统选择成功与取消待验。"
+        "remaining": "头像、探索来源、凭据/权限和回调重放条件另验。"
       }
     },
     {
@@ -2512,8 +2657,26 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/NAV-22-empty-D48-followup.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ]
       }
     },
     {
@@ -2591,8 +2754,25 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android API 35 模拟器，360dp／100%，相同标准 APK 和真实 Android DocumentsUI",
+        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。 标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。",
+        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "after": [
+          "system-file-returns/core-preview.json",
+          "system-file-returns/01-system-documentsui.png",
+          "system-file-returns/02-invalid-json-retains-source.png",
+          "system-file-returns/03-valid-json-replacement-preview.png",
+          "system-file-returns/backup-preview.json",
+          "system-file-returns/05-broken-zip-retry.png",
+          "system-file-returns/06-full-backup-preview.png",
+          "system-file-returns/07-backup-return-to-import.png",
+          "system-file-returns/startup-recovery.json",
+          "system-file-returns/10-startup-editing-gate.png",
+          "system-file-returns/11-failed-retry-stays-locked.png",
+          "system-file-returns/12-back-and-relaunch-still-gated.png",
+          "system-file-returns/13-startup-retry-recovered.png"
+        ]
       }
     },
     {
@@ -3472,8 +3652,27 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/NAV-22-empty-D48-followup.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，合成行程",
+        "observation": "满额时新建禁用。容量入口取消删除不改行程和目标。设置入口确认只删指定行程，返回原设置和行程库后可新建。活动行程删除时重选，最后一条删除后在空库可重进管理。200% 实际创建第三条并复验确认、取消与恢复容量。",
+        "after": [
+          "library-management/path.json",
+          "library-management-narrow/path.json",
+          "library-management/01-library-at-capacity.png",
+          "library-management/02-delete-cancel-bound-to-target.png",
+          "library-management/03-management-remaining.png",
+          "library-management/04-management-back-to-settings.png",
+          "library-management/05-library-slot-open.png",
+          "library-management/06-new-trip-reachable.png",
+          "library-management/07-manage-empty-after-last-delete.png",
+          "library-management/08-library-empty.png",
+          "library-management/09-empty-management-reopened.png",
+          "library-management-narrow/01-new-trip-draft.png",
+          "library-management-narrow/02-at-capacity.png",
+          "library-management-narrow/03-cancel-created-trip-delete.png",
+          "library-management-narrow/04-create-available-again.png"
+        ],
+        "remaining": "此批验证 L06 入口，满额草稿的原内容及返回另测。"
       }
     },
     {
