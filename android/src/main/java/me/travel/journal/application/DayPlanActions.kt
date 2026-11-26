@@ -56,6 +56,11 @@ fun DayBoundaryInput.issues(): Map<DayBoundaryField, String> = buildMap {
 }
 data class DayPlanSnapshot(val key: DayPlanKey, val trip: JSONObject, val day: JSONObject)
 data class DayLegKey(val from: String, val to: String)
+internal fun dayLegEndpointName(node: String, locationId: String, locations: JSONObject, events: Map<String, JSONObject>): String =
+    if (node == "start" || node == "end") locations.optJSONObject(locationId)?.optString("name").orEmpty()
+        .ifBlank { if (node == "start") "待选起点" else "待选终点" }
+    else events[node]?.title().orEmpty()
+
 data class DayRoadTicket(val key: DayPlanKey, val leg: DayLegKey, val fromLocationId: String,
     val toLocationId: String, val input: AmapRoadInput)
 data class DayEventTimeEdit(val values: JSONObject = JSONObject(), val visit: JSONObject = JSONObject())

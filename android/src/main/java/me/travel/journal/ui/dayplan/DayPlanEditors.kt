@@ -321,9 +321,6 @@ internal fun TransportFields(snapshot: DayPlanSnapshot, actions: DayPlanActions,
     val events = objects(snapshot.day.getJSONArray("events")).associateBy { it.getString("id") }
     val locations = snapshot.trip.getJSONObject("locations")
     var expanded by rememberSaveable(index) { mutableStateOf(false) }
-    fun label(node: String, locationId: String): String = if (node == "start" || node == "end")
-        locations.optJSONObject(locationId)?.optString("name").orEmpty().ifBlank { if (node == "start") "待选起点" else "待选终点" }
-    else events[node]?.title().orEmpty()
     visible.forEach { leg ->
         val key = actions.legKey(leg)
         val selected = leg.optString("mode")
@@ -331,10 +328,10 @@ internal fun TransportFields(snapshot: DayPlanSnapshot, actions: DayPlanActions,
         val result = model.draft()?.roads?.get(ticket)
         PlanCard {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(label(key.from, leg.optString("fromLocationId")), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall,
+                Text(dayLegEndpointName(key.from, leg.optString("fromLocationId"), locations, events), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                 PlanSecondary("→")
-                Text(label(key.to, leg.optString("toLocationId")), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall,
+                Text(dayLegEndpointName(key.to, leg.optString("toLocationId"), locations, events), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             val defaultOptions = if (key.from == "start") listOf("driving", "walking") else listOf("walking", "driving")

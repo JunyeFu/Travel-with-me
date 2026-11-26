@@ -33,6 +33,7 @@ fun AssessmentResultPage(
     service: DayPlanService, tripId: String, dayId: String?, onBack: () -> Unit,
     onViewSchedule: (String, String) -> Unit, onOverview: (String, String?) -> Unit,
     onEditDay: (String, String) -> Unit, onArrange: (String, String) -> Unit,
+    onUpdateTransport: (String, String, DayLegKey) -> Unit,
     onOptimize: ((String, String) -> Unit)? = null, modifier: Modifier = Modifier,
 ) {
     val current by service.changes.collectAsState()
@@ -46,6 +47,8 @@ fun AssessmentResultPage(
             .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp)) {
             val action = Modifier.fillMaxWidth().minimumInteractiveComponentSize().heightIn(min = 44.dp)
+            assessment.dayNumber?.let { number -> AssessmentContext(assessment.tripTitle,
+                listOfNotNull("Day $number", assessment.calendarDate?.toString()).joinToString(" · ")) }
             when {
                 assessment.complete && id != null -> {
                     CurrentAssessment(assessment)
@@ -54,19 +57,19 @@ fun AssessmentResultPage(
                         enabled = onOptimize != null, style = WarmActionStyle.tonal)
                     WarmActionButton("返回评估总览", { onOverview(tripId, dayId) }, action, style = WarmActionStyle.text)
                 }
-                assessment.availability == AssessmentAvailability.available && !assessment.latest && id != null -> {
-                    Text("路线需要更新", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
-                    Text("更新相关路段的耗时后再评估。", style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (assessment.startPlace.isNotBlank()) AssessmentEndpoint("起点", assessment.startPlace)
-                    if (assessment.endPlace.isNotBlank()) AssessmentEndpoint("终点", assessment.endPlace)
-                    assessment.missing.filterNot { it == "取得真实路段耗时并确认交通方式" }.forEach {
-                        Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading))
+                assessment.affectedLegs.isNotEmpty() && id != null -> {
+                    WarmCard {
+                        Text("路线需要更新", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                        Text("受影响路段", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        assessment.affectedLegs.forEach { leg ->
+                            Text("${leg.fromName} → ${leg.toName}", style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading))
+                        }
                     }
+                    WarmActionButton("更新受影响路段", { onUpdateTransport(tripId, id, assessment.affectedLegs.first().key) }, action)
                     if (assessment.needsDaySettings) {
                         WarmActionButton("补齐当天设置", { onEditDay(tripId, id) }, action, style = WarmActionStyle.tonal)
                     }
-                    WarmActionButton("返回停留与交通", { onArrange(tripId, id) }, action)
+                    WarmActionButton("返回评估总览", { onOverview(tripId, dayId) }, action, style = WarmActionStyle.text)
                 }
                 else -> {
                     val available = assessment.availability == AssessmentAvailability.available
@@ -187,17 +190,22 @@ private fun AssessmentFact(icon: ImageVector, label: String, value: String) {
 }
 
 @Composable
-private fun AssessmentEndpoint(label: String, place: String) {
+private fun AssessmentContext(tripTitle: String, dateLabel: String) {
     val preferences = LocalDisplayPreferences.current
     val colors = MaterialTheme.colorScheme
+    val style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium, lineBreak = LineBreak.Heading)
     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        Surface(Modifier.width(maxWidth * preferences.cardWidthRatio).heightIn(min = preferences.cardDensity.minHeightDp.dp),
-            shape = RoundedCornerShape(16.dp), color = colors.surface) {
-            Row(Modifier.padding(horizontal = 12.dp, vertical = preferences.cardDensity.paddingDp.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(preferences.horizontalGapDp.dp)) {
-                Text(label, Modifier.weight(.26f), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
-                Text(place, Modifier.weight(.74f), style = MaterialTheme.typography.titleSmall.copy(lineBreak = LineBreak.Heading))
+        val width = maxWidth * preferences.cardWidthRatio
+        val stack = width < 280.dp || LocalDensity.current.fontScale * preferences.fontScale > 1.3f
+        Surface(Modifier.width(width), shape = RoundedCornerShape(12.dp), color = colors.primaryContainer,
+            contentColor = colors.onSurface) {
+            val inset = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+            if (stack) Column(inset, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(tripTitle, style = style)
+                Text(dateLabel, style = style)
+            } else Row(inset, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(tripTitle, Modifier.weight(1f), style = style)
+                Text(dateLabel, style = style)
             }
         }
     }

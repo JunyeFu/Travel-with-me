@@ -2,6 +2,7 @@ package me.travel.journal.repairs
 
 import android.content.Context
 import java.io.File
+import java.time.LocalDate
 import java.util.UUID
 import me.travel.journal.*
 import me.travel.journal.application.*
@@ -54,6 +55,17 @@ object WarmAssessmentChecks {
         }
         val changedCoordinates = fixture().apply { getJSONObject("locations").getJSONObject("stop").put("lnglat", JSONArray(listOf(116.8, 40.2))) }
         check("B04-current-coordinates-reject-old-estimate", service(changedCoordinates).evaluateDay("trip", "day").let { !it.latest && !it.complete && it.completionSeconds == null })
+        val changedStart = fixture().apply { getJSONObject("locations").getJSONObject("start-place").put("lnglat", JSONArray(listOf(116.08, 39.05))) }
+        check("UI-93-only-affected-route-gets-recovery", service(changedStart).evaluateDay("trip", "day").let {
+            it.affectedLegs == listOf(AssessmentLeg(DayLegKey("start", "event"), "出发地", "活动")) &&
+                !it.complete && it.completionSeconds == null && it.marginSeconds == null
+        })
+        val firstEstimate = fixture().apply {
+            objects(getJSONArray("days").getJSONObject(0).getJSONObject("plan").getJSONArray("legs")).forEach { it.remove("estimate") }
+        }
+        check("UI-93-first-estimate-remains-incomplete", service(firstEstimate).evaluateDay("trip", "day").let {
+            !it.complete && it.affectedLegs.isEmpty() && it.completionSeconds == null && it.marginSeconds == null
+        })
         for ((deadline, status) in listOf(565 to "overrun", 575 to "possible-overrun", 660 to "within-window")) {
             val t = fixture()
             t.getJSONArray("days").getJSONObject(0).getJSONObject("plan").getJSONObject("end").put("minute", deadline)
@@ -77,9 +89,13 @@ object WarmAssessmentChecks {
         second.getJSONArray("events").getJSONObject(0).put("id", "event-two")
         second.getJSONObject("plan").getJSONArray("legs").getJSONObject(0).put("to", "event-two")
         second.getJSONObject("plan").getJSONArray("legs").getJSONObject(1).put("from", "event-two")
+        second.getJSONObject("plan").put("travelDate", "2026-12-31")
         multi.getJSONArray("days").put(second)
         val aggregate = service(multi)
         check("B04-all-days-not-first-day", aggregate.evaluateDay("trip", null).availability == AssessmentAvailability.day_required && aggregate.evaluateTrip("trip").getJSONArray("days").length() == 2)
+        check("UI-93-result-gets-date-from-requested-day", aggregate.evaluateDay("trip", "day-two").let {
+            it.tripTitle == "合成评估输入" && it.dayNumber == 2 && it.calendarDate == LocalDate.of(2026, 12, 31) && it.complete
+        })
         check("B04-cross-owner-and-deleted-id", aggregate.evaluateDay("other-trip", "day").availability == AssessmentAvailability.missing_trip &&
             aggregate.evaluateDay("trip", "other-day").availability == AssessmentAvailability.missing_day)
         return results
@@ -108,6 +124,33 @@ object WarmAssessmentChecks {
         check("B04-current-store-coordinate-change-outdated", !stale.latest && stale.status == "incomplete" && stale.completionSeconds == null && stale.marginSeconds == null && store.raw.value == rawChanged)
         store.mutate { it.getJSONArray("trips").getJSONObject(0).getJSONArray("days").remove(0); MutationStatus.applied }
         check("B04-deleted-day-not-another-day", service.evaluateDay("trip", "day").availability == AssessmentAvailability.missing_day)
+        val twoStops = fixture().apply {
+            val day = getJSONArray("days").getJSONObject(0)
+            val locations = getJSONObject("locations")
+            val second = JSONObject(locations.getJSONObject("stop").toString()).put("name", "第二站")
+                .put("lnglat", JSONArray(listOf(116.15, 39.15)))
+            locations.put("second", second)
+            day.getJSONArray("events").put(obj("id" to "event-two", "title" to "第二站", "locationId" to "second",
+                "visit" to obj("min" to 10, "max" to 20)))
+            val legs = day.getJSONObject("plan").getJSONArray("legs")
+            val middle = legs.getJSONObject(1).put("to", "event-two").put("toLocationId", "second")
+            middle.getJSONObject("estimate").getJSONObject("query").put("to", second.getJSONArray("lnglat"))
+            val last = JSONObject(middle.toString()).put("from", "event-two").put("to", "end")
+                .put("fromLocationId", "second").put("toLocationId", "end-place")
+            last.getJSONObject("estimate").getJSONObject("query").put("from", second.getJSONArray("lnglat"))
+                .put("to", locations.getJSONObject("end-place").getJSONArray("lnglat"))
+            legs.put(last)
+        }
+        val reorderStore = seeded(directory, twoStops)
+        val reorderService = DayPlanService(reorderStore)
+        val reorderActions = WorkspaceActions(reorderStore, PresentationStore(directory, AssetStore(directory)))
+        val established = reorderService.evaluateDay("trip", "day").complete
+        val moved = reorderActions.moveEvent("trip", "day", "event-two", "day", 0)
+        val afterMove = reorderService.evaluateDay("trip", "day")
+        check("UI-93-reorder-all-estimated-legs-keeps-recovery", established && moved.accepted && !afterMove.complete &&
+            afterMove.completionSeconds == null && afterMove.marginSeconds == null &&
+            afterMove.affectedLegs.map { it.key } == listOf(DayLegKey("start", "event-two"),
+                DayLegKey("event-two", "event"), DayLegKey("event", "end")))
         return results
     }
 

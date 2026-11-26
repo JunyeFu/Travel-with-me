@@ -1,5 +1,6 @@
 package me.travel.journal.application
 
+import java.time.LocalDate
 import me.travel.journal.data.WorkspaceStore
 import me.travel.journal.describeDayPlan
 import me.travel.journal.evaluateDayPlan
@@ -11,6 +12,7 @@ import org.json.JSONObject
 
 data class AssessmentRange(val min: Double, val max: Double)
 data class AssessmentConflict(val eventId: String, val title: String, val lateSeconds: AssessmentRange)
+data class AssessmentLeg(val key: DayLegKey, val fromName: String, val toName: String)
 enum class AssessmentAvailability { available, workspace_unavailable, missing_trip, day_required, missing_day }
 
 /** A projection, not a second Day model. All times here are seconds from the day origin. */
@@ -24,6 +26,8 @@ data class DayAssessment(
     val conflicts: List<AssessmentConflict> = emptyList(),
     val needsDaySettings: Boolean = false,
     private val calculationJson: String? = null,
+    val dayNumber: Int? = null, val calendarDate: LocalDate? = null,
+    val affectedLegs: List<AssessmentLeg> = emptyList(),
 ) {
     val complete get() = availability == AssessmentAvailability.available && status != "incomplete" && latest
     fun toJson(): JSONObject = obj(
@@ -48,9 +52,10 @@ class DayPlanService(private val workspace: WorkspaceStore) {
         val trip = objects(current.getJSONArray("trips")).firstOrNull { it.getString("id") == tripId }
             ?: return@withSnapshot unavailable(tripId, dayId, AssessmentAvailability.missing_trip, "行程已不存在，请重新选择")
         if (dayId.isNullOrBlank()) return@withSnapshot unavailable(tripId, dayId, AssessmentAvailability.day_required, "请选择具体日期，或返回全部日期总览")
-        val day = objects(trip.getJSONArray("days")).firstOrNull { it.getString("id") == dayId }
-            ?: return@withSnapshot unavailable(tripId, dayId, AssessmentAvailability.missing_day, "日期已不存在，请重新选择")
-        project(trip, day)
+        val days = objects(trip.getJSONArray("days"))
+        val dayIndex = days.indexOfFirst { it.getString("id") == dayId }
+        if (dayIndex < 0) return@withSnapshot unavailable(tripId, dayId, AssessmentAvailability.missing_day, "日期已不存在，请重新选择")
+        project(trip, days[dayIndex], dayIndex + 1)
     }
 
     /** “全部” is a list of actual days, never an implicit evaluation of day zero. */
@@ -58,10 +63,11 @@ class DayPlanService(private val workspace: WorkspaceStore) {
         val trip = current?.getJSONArray("trips")?.let(::objects)?.firstOrNull { it.getString("id") == tripId }
         if (trip == null) return@withSnapshot obj("tripId" to tripId,
             "availability" to if (current == null) "workspace_unavailable" else "missing_trip", "days" to JSONArray())
-        obj("tripId" to tripId, "availability" to "available", "days" to JSONArray(objects(trip.getJSONArray("days")).map { project(trip, it).toJson() }))
+        obj("tripId" to tripId, "availability" to "available", "days" to JSONArray(objects(trip.getJSONArray("days"))
+            .mapIndexed { index, day -> project(trip, day, index + 1).toJson() }))
     }
 
-    private fun project(trip: JSONObject, day: JSONObject): DayAssessment {
+    private fun project(trip: JSONObject, day: JSONObject, dayNumber: Int): DayAssessment {
         // WorkspaceStore supplies a detached snapshot. Match actual request inputs without saving or querying roads.
         syncDayPlan(trip, day)
         val result = evaluateDayPlan(day)
@@ -69,12 +75,21 @@ class DayPlanService(private val workspace: WorkspaceStore) {
         val start = plan?.optJSONObject("start")
         val end = plan?.optJSONObject("end")
         val legs = plan?.optJSONArray("legs")?.let(::objects).orEmpty()
-        val latest = legs.none { it.optString("queryState") in setOf("pending", "failed", "cancelled", "changed") }
+        val needsRefresh = legs.filter { it.optString("queryState") in setOf("pending", "failed", "cancelled", "changed") }
+        val latest = needsRefresh.isEmpty()
         val status = result.getString("status")
         val completion = result.optJSONArray("completion")?.let { AssessmentRange(it.getDouble(0), it.getDouble(1)) }
         val deadline = jsonNumber(end?.opt("minute"))?.times(60)
         val locations = trip.getJSONObject("locations")
         val events = objects(day.getJSONArray("events"))
+        val byEventId = events.associateBy { it.getString("id") }
+        // A day with no recorded road estimate is still being filled in. New adjacency on an estimated day can need refresh.
+        val hasRoadHistory = plan?.optBoolean("hadRealRoadEstimate") == true || legs.any(::hasRealRoadEstimate)
+        val affected = if (hasRoadHistory) needsRefresh.map { leg ->
+            val key = DayLegKey(leg.getString("from"), leg.getString("to"))
+            AssessmentLeg(key, dayLegEndpointName(key.from, leg.optString("fromLocationId"), locations, byEventId),
+                dayLegEndpointName(key.to, leg.optString("toLocationId"), locations, byEventId))
+        } else emptyList()
         val missing = (0 until result.getJSONArray("missing").length()).map { result.getJSONArray("missing").getString(it) }
         val conflicts = result.optJSONArray("conflicts")?.let(::objects).orEmpty().map { conflict ->
             val id = conflict.getString("eventId")
@@ -88,7 +103,7 @@ class DayPlanService(private val workspace: WorkspaceStore) {
             locations.optJSONObject(end?.optString("locationId").orEmpty())?.optString("name").orEmpty(),
             completion, if (completion != null && deadline != null) AssessmentRange(deadline - completion.max, deadline - completion.min) else null,
             conflicts, plan == null || missing.any { it == "填写出发地点和时间" || it == "填写结束地点和时间" || it == "结束时间须晚于出发时间" },
-            result.toString())
+            result.toString(), dayNumber, readBoundaryDate(plan?.optString("travelDate").orEmpty()), affected)
     }
 
     private fun unavailable(tripId: String, dayId: String?, availability: AssessmentAvailability, reason: String) =

@@ -38,7 +38,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_APPOINTMENT | 预约与固定时间 | [方案](android-aux-pages/A_APPOINTMENT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1652) |
 | A_DAY | 当天设置 | [方案](android-aux-pages/A_DAY.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681) |
 | A_TRANSPORT | 停留与交通·路段交通 | [方案](android-aux-pages/A_TRANSPORT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1716) |
-| A_RESULT | 时间评估 | [方案](android-aux-pages/A_RESULT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1751) |
+| A_RESULT | 时间评估 | [方案](android-aux-pages/A_RESULT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968) |
 | A_NAV | 高德路线 | [方案](android-aux-pages/A_NAV.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1786) |
 | A_HANDOFF | 打开高德地图 | [方案](android-aux-pages/A_HANDOFF.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1817) |
 | A_DAYNAV | 当天导航 | [方案](android-aux-pages/A_DAYNAV.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1842) |
@@ -294,7 +294,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_RESULT.schedule | 查看日程 | H01 | NAVIGATE； |
 | A_RESULT.agent | 优化安排 | R08 | NAVIGATE； |
 | A_RESULT.done | 返回评估总览 | T05 | NAVIGATE； |
-| A_RESULT.updateRoute | 返回停留与交通 | S05 | NAVIGATE；旧评估过期态，不把旧数字当新结果。 |
+| A_RESULT.editDay | 补齐当天设置 | A_DAY | 保留原补齐入口以及当前行程与日期。 |
+| A_RESULT.updateRoute | 更新受影响路段 | A_TRANSPORT | 打开同一行程、同一天及首个受影响路段。返回或确认后回到该结果。 |
 | A_NAV.amap | 完整路线预填（未就绪） | S05/AMAP_EXTERNAL | CONDITIONAL；当前酒店缺核实坐标，dayNavReady=false阻止旧三点URL；完整首尾点序/坐标核实并生成新URI后方可启用。 |
 | A_NAV.day | 当天逐站导航 | A_DAYNAV | NAVIGATE； |
 | A_NAV.back | 取消 | BACK | BACK； |
