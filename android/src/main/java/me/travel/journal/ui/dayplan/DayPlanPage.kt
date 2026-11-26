@@ -84,6 +84,7 @@ fun DayPlanPage(
         if (key != null) { model.release(); onAssess(key.tripId, key.dayId, sourceRoute) }
     }
     val page = if (key != null) model.page else if (entry == DayPlanPageKind.stay) entry else DayPlanPageKind.overview
+    var showBoundaryErrors by rememberSaveable(dayId) { mutableStateOf(false) }
     Dialog(onDismissRequest = ::back, properties = DialogProperties(
         dismissOnClickOutside = false, dismissOnBackPress = !model.busy, decorFitsSystemWindows = false)) {
         val dialogView = LocalView.current
@@ -128,12 +129,15 @@ fun DayPlanPage(
                                 }
                                 val service = remember(actions) { DayPlanService(actions.workspace) }
                                 val assessment = remember(raw, key) { key?.let { service.evaluateDay(it.tripId, it.dayId) } }
-                                DayOverview(tripId, dayId == null, snapshot, assessment, model.hasEdits(), model::openBoundaries,
+                                DayOverview(tripId, dayId == null, snapshot, assessment, model.hasEdits(), {
+                                    showBoundaryErrors = false
+                                    model.openBoundaries()
+                                },
                                     { model.navigate(DayPlanPageKind.stay) }, ::assess, assessmentContent)
                             }
                             DayPlanPageKind.boundaries -> {
                                 DayPlanDayLabel(dayLabel, 28.dp)
-                                BoundaryFields(model)
+                                BoundaryFields(model, showBoundaryErrors)
                             }
                             DayPlanPageKind.place -> snapshot?.let { PlaceFields(it, actions, model, onConfigureMap) }
                             DayPlanPageKind.stay, DayPlanPageKind.transport -> {
@@ -165,7 +169,13 @@ fun DayPlanPage(
                     vertical = 8.dp)) {
                     when (page) {
                         DayPlanPageKind.boundaries -> WarmActionButton("确认安排", {
-                            model.saveBoundary { if (entry == DayPlanPageKind.boundaries) closeRoot() }
+                            showBoundaryErrors = true
+                            if (model.boundary()?.value?.issues()?.isEmpty() == true) {
+                                model.saveBoundary {
+                                    showBoundaryErrors = false
+                                    if (entry == DayPlanPageKind.boundaries) closeRoot()
+                                }
+                            }
                         }, Modifier.fillMaxWidth(), enabled = !model.busy && snapshot != null)
                         DayPlanPageKind.stay -> WarmActionButton("继续确认交通", { model.navigate(DayPlanPageKind.transport) },
                             Modifier.fillMaxWidth(), enabled = !model.busy && snapshot != null)

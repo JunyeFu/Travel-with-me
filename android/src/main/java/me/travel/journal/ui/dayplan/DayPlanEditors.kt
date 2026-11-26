@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import java.time.LocalDate
 import kotlin.math.ceil
 import me.travel.journal.application.*
 import me.travel.journal.clockText
@@ -51,8 +52,9 @@ import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
 
 @Composable
-internal fun BoundaryFields(model: DayPlanDraftModel) {
+internal fun BoundaryFields(model: DayPlanDraftModel, showErrors: Boolean) {
     val input = model.boundary()?.value ?: return
+    val errors = if (showErrors) input.issues() else emptyMap()
     val topPadding = (LocalDisplayPreferences.current.cardDensity.paddingDp - 8).dp
     var editTime by rememberSaveable { mutableStateOf<DayPointTarget?>(null) }
     listOf(DayPointTarget.start, DayPointTarget.end).forEach { target ->
@@ -61,29 +63,48 @@ internal fun BoundaryFields(model: DayPlanDraftModel) {
         val timeLabel = if (start) "出发时间" else "目标结束"
         val time = if (start) input.departure else input.deadline
         val nextDay = if (start) input.departureNextDay else input.deadlineNextDay
+        val date = if (start) input.departureDate else input.deadlineDate
         val place = if (start) input.start else input.end
         PlanCard(topPadding = topPadding) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PlanOutlinedSlot(title, place?.name ?: "选择地点", !model.busy) { model.choosePoint(target) }
-                PlanValueRow(timeLabel, formattedTime(time, nextDay).ifBlank { "请选择" }, enabled = !model.busy) {
+                errors[if (start) DayBoundaryField.start else DayBoundaryField.end]?.let { BoundaryError(it) }
+                val shownTime = date?.let { "${it.year}年${it.monthValue}月${it.dayOfMonth}日 $time" }
+                    ?: formattedTime(time, nextDay)
+                PlanValueRow(timeLabel, shownTime.ifBlank { "请选择" }, enabled = !model.busy) {
                     editTime = target
                 }
+                errors[if (start) DayBoundaryField.departure else DayBoundaryField.deadline]?.let { BoundaryError(it) }
             }
         }
         if (editTime == target) {
-            DraftEditorDialog(timeLabel, { editTime = null }) { finish ->
-                var text by rememberSaveable { mutableStateOf(time) }
-                var tomorrow by rememberSaveable { mutableStateOf(nextDay) }
-                WarmInput(text, { text = it }, timeLabel, singleLine = true)
-                DayToggle("次日", tomorrow) { tomorrow = it }
-                WarmActionButton("确认", {
-                    model.editBoundary(if (start) input.copy(departure = text, departureNextDay = tomorrow)
-                        else input.copy(deadline = text, deadlineNextDay = tomorrow))
-                    finish()
-                }, Modifier.fillMaxWidth(), enabled = parseDayMinute(text, tomorrow) != null)
+            val seed = date ?: if (start) {
+                input.deadlineDate?.minusDays(if (input.deadlineNextDay && !nextDay) 1 else 0) ?: LocalDate.now()
+            } else (input.departureDate ?: LocalDate.now()).plusDays(if (nextDay && !input.departureNextDay) 1 else 0)
+            fun edit(selected: LocalDate, clock: String): DayBoundaryInput = if (start) {
+                input.copy(departure = clock, departureDate = selected,
+                    departureNextDay = nextDay && selected == date)
+            } else {
+                input.copy(deadline = clock, deadlineDate = selected, deadlineNextDay =
+                    if (selected == date) nextDay else input.departureDate?.let { selected > it } ?: nextDay)
             }
+            DayDateTimePicker(if (start) "选择出发时间" else "选择结束时间", seed,
+                parseDayMinute(time, false) ?: if (start) 8 * 60 + 30 else 20 * 60,
+                onDismiss = { editTime = null },
+                warning = { selected, clock ->
+                    if (start || input.departure.isBlank()) null else edit(selected, clock).issues()[DayBoundaryField.deadline]
+                },
+                onConfirm = { selected, clock ->
+                    model.editBoundary(edit(selected, clock))
+                    editTime = null
+                })
         }
     }
+}
+
+@Composable
+internal fun BoundaryError(message: String) {
+    Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

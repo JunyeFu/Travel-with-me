@@ -6,6 +6,7 @@ import android.os.Looper
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import java.io.File
+import java.time.LocalDate
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
@@ -110,6 +111,36 @@ object WarmDayPlanDraftChecks {
         val workspace = store(directory)
         val actions = DayPlanActions(workspace)
         val original = actions.boundaries(snapshot(actions))
+        check("B03-date-legacy-offset-readback", original.departureDate.toString() == "2026-11-17" &&
+            original.deadlineDate.toString() == "2026-11-18" && original.deadlineNextDay)
+        val undated = fixture().also { it.getJSONArray("trips").getJSONObject(0)
+            .getJSONArray("days").getJSONObject(0).getJSONObject("plan").remove("travelDate") }
+        val calendarStore = store(File(directory, "calendar").apply { mkdirs() }, undated)
+        val calendar = DayPlanActions(calendarStore)
+        val undatedBoundary = calendar.boundaries(snapshot(calendar))
+        check("B03-date-undated-legacy-readback", undatedBoundary.departureDate == null &&
+            undatedBoundary.deadlineDate == null && undatedBoundary.deadline == "04:00" && undatedBoundary.deadlineNextDay)
+        val december = LocalDate.of(2026, 12, 31)
+        val crossYear = undatedBoundary.copy(departureDate = december, deadlineDate = december.plusDays(1))
+        val savedYear = calendar.saveBoundaries(key, DayBoundaryDraft(undatedBoundary, crossYear))
+        val yearPlan = snapshot(calendar).day.getJSONObject("plan")
+        val reopened = calendar.boundaries(snapshot(calendar))
+        check("B03-date-cross-year-save", savedYear.accepted && yearPlan.getString("travelDate") == "2026-12-31" &&
+            yearPlan.getJSONObject("end").getInt("minute") == 1680 && reopened.deadlineDate == LocalDate.of(2027, 1, 1))
+        val leap = LocalDate.of(2028, 2, 29)
+        val leapDay = reopened.copy(departure = "08:30", departureDate = leap, deadline = "20:00",
+            deadlineNextDay = false, deadlineDate = leap)
+        val savedLeap = calendar.saveBoundaries(key, DayBoundaryDraft(reopened, leapDay))
+        val leapReadback = calendar.boundaries(snapshot(calendar))
+        check("B03-date-leap-same-day", savedLeap.accepted && leapReadback.departureDate == leap &&
+            leapReadback.deadlineDate == leap && !leapReadback.deadlineNextDay && leapReadback.departure == "08:30")
+        val beforeInvalidDate = calendarStore.raw.value
+        val invalidDate = leapReadback.copy(deadline = "08:00")
+        val invalidSave = calendar.saveBoundaries(key, DayBoundaryDraft(leapReadback, invalidDate))
+        val outside = leapReadback.copy(deadlineDate = leap.plusDays(2))
+        val outsideSave = calendar.saveBoundaries(key, DayBoundaryDraft(leapReadback, outside))
+        check("B03-date-order-and-range-no-partial-write", invalidSave.message == "结束时间须晚于出发时间" &&
+            outsideSave.message == "目标结束最晚可选出发次日" && calendarStore.raw.value == beforeInvalidDate)
         var boundary = DayBoundaryDraft(original, original.copy(start = actions.locations(snapshot(actions)).first { it.id == "b" }))
         boundary = boundary.copy(value = boundary.value.copy(end = original.start))
         val beforeCancel = workspace.raw.value
