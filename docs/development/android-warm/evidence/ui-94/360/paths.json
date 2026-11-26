@@ -1,0 +1,50 @@
+[
+  {
+    "id": "UI-94-capacity-and-management-cancel",
+    "passed": true,
+    "observed": 3
+  },
+  {
+    "id": "UI-94-direct-key-editor",
+    "passed": true,
+    "observed": true
+  },
+  {
+    "id": "UI-94-missing-model-and-key-recover-to-same-entry-without-request",
+    "passed": true,
+    "observed": true
+  },
+  {
+    "id": "UI-94-saving-key-returns-to-import-without-auto-request",
+    "passed": true,
+    "observed": true
+  },
+  {
+    "id": "UI-94-failure-and-cancel-keep-old-content",
+    "passed": true,
+    "observed": true
+  },
+  {
+    "id": "UI-94-original-and-offered-candidate-persist-separately",
+    "passed": true,
+    "observed": true
+  },
+  {
+    "id": "UI-94-keep-system-back-and-explicit-replacement",
+    "passed": true,
+    "observed": 5
+  },
+  {
+    "id": "UI-94-capacity-delete-back-resumes-same-draft-and-adopts",
+    "passed": true,
+    "observed": true
+  },
+  {
+    "id": "UI-94-device-profile",
+    "passed": true,
+    "observed": {
+      "fontScale": 1,
+      "densityDpi": 420
+    }
+  }
+]
