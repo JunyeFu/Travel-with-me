@@ -1,0 +1,9 @@
+// Isolate the controlled launcher flow from the user's saved workspace and credentials.
+gradle.beforeProject { p ->
+    p.plugins.withId('com.android.application') {
+        p.layout.buildDirectory.set(new File(p.rootDir, 'build/library-recovery'))
+        p.androidComponents.finalizeDsl { dsl ->
+            dsl.defaultConfig.applicationId = 'me.travel.journal.ui94qa'
+        }
+    }
+}

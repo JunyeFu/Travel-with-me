@@ -22,7 +22,7 @@
 | L06 的设置齿轮 | 打开 A_SETTINGS_LIBRARY，作为 A_SETTINGS 的行程库来源状态 | 返回 L06，保留当前行程、列表与滚动位置 |
 | A_SETTINGS_LIBRARY 的导入文本或文件 | 打开 A_IMPORT_SOURCE，沿用输入、文件和恢复入口 | 返回设置分支，回到原行程库来源 |
 | A_SETTINGS_LIBRARY 的管理行程 | 打开 A_TRIP_MANAGE，可管理实际已有的行程 | 返回设置分支，保留行程库状态 |
-| A_IMPORT_SOURCE 的攻略文本、粘贴攻略、提取行程 | 真实键盘和系统剪贴板；有输入时可提取，成功进入 A_DRAFT_EDIT | 保留来源和未采用草稿；提取失败回导入表单，可继续编辑 |
+| A_IMPORT_SOURCE 的攻略文本、粘贴攻略、提取行程 | 真实键盘与系统剪贴板。有输入时可提取。有旧草稿时，成功候选先进入替换确认。 | 保留、取消或失败后继续使用原草稿、封面、编辑和当前攻略。确认替换后打开新候选的 A_DRAFT_EDIT。 |
 | A_IMPORT_SOURCE 的选择 JSON 文件、恢复上次工作区、完整备份与恢复 | 分别调用现有系统选择器、核心恢复点预览及 A_BACKUP 流程；确认前保留当前库 | 系统取消或验证失败保留现有工作区，返回真实调用来源 |
 | A_IMPORT_SOURCE 的继续编辑草稿 | 仅当实际草稿存在时可用，沿原草稿 ID 打开 A_DRAFT_EDIT | 回到来源，原草稿可继续编辑 |
 | A_IMPORT_SOURCE 的导入参数 | 打开 A_IMPORT_OPTIONS，填写可选城市和本次使用的 DeepSeek 模型 ID | 完成回导入表单，保留原文和选择；这些字段用于当前导入 |
@@ -33,6 +33,12 @@
 | A_DRAFT_EDIT 的查看草稿 | 打开原 A_ADJUST 摘要视图，继续采用或对话 | 返回实际来源和选中地点。只有原确认创建路径写入正式行程 |
 
 Figma 使用示例文本和选择状态展示粘贴、地点切换和删除结果。真实文本、系统文件、恢复和增删改按 Android 原生流程验收。A_SETTINGS_LIBRARY 的两个附加入口仅在行程库来源可见；其他来源沿既定 A_SETTINGS。
+
+## 草稿替换、导入恢复与容量
+
+- 候选校验通过后才询问替换。替换只更新本地草稿，正式写入由确认创建触发。继续对话时沿用该草稿的原攻略。[替换确认](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5766)
+- 模型 ID 为空时打开本次导入参数。缺少 DeepSeek Key 时打开现有凭据编辑器。完成或返回后保留同一导入表单、原文与草稿，由用户重新提取。[缺模型](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5775) · [缺凭据](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=378-6076)
+- 行程库或草稿预览满三条时显示上限说明和管理入口。取消删除保留三条。确认删除后返回原库或草稿，空出名额即可继续创建。[满额状态](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5802) · [管理行程](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520)
 
 ## 开发归属
 

@@ -497,7 +497,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                         scope.launch {
                             val result = withContext(Dispatchers.IO) {
                                 model.toolRegistry.openLibraryConversation(source, snapshot, state.draftCoverAssetId,
-                                    moreRest, preferredTripId, state.guide, state.exampleDraft)
+                                    moreRest, preferredTripId, if (snapshot == null) state.guide else state.draftGuide ?: state.guide, state.exampleDraft)
                             }
                             if (navigation.current?.entryId == sourceEntry && navigation.root == sourceRoot &&
                                 library.isEntry(owner) && library.state.handoffPending) {
@@ -632,6 +632,11 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     }
     val settingsRoute = navigation.current?.takeIf { it.screen in listOf(JournalScreen.Services, JournalScreen.TripSettings,
         JournalScreen.AssistantSettings, JournalScreen.DisplaySettings, JournalScreen.ConnectionTest) }
+    if (settingsRoute?.screen == JournalScreen.Services && settingsRoute.sourceRoute == "A_IMPORT" &&
+        settingsRoute.provider == Provider.DeepSeek.name) {
+        ServiceSettings(ctx, model.credentials, ::close, Provider.DeepSeek)
+        return
+    }
     if (settingsRoute != null) {
         pages.SaveableStateProvider(settingsRoute.entryId) {
         val entryKey = navigation.entryKey(settingsRoute)
