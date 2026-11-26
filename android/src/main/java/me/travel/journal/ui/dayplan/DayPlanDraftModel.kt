@@ -305,12 +305,14 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
     private fun boundaryJson(value: DayBoundaryInput): JSONObject {
         fun place(p: DayPlace?) = p?.let { obj("id" to it.id, "data" to it.data, "new" to it.isNew) }
         return obj("start" to place(value.start), "departure" to value.departure, "departureNextDay" to value.departureNextDay,
-            "end" to place(value.end), "deadline" to value.deadline, "deadlineNextDay" to value.deadlineNextDay)
+            "end" to place(value.end), "deadline" to value.deadline, "deadlineNextDay" to value.deadlineNextDay,
+            "departureDate" to value.departureDate?.toString(), "deadlineDate" to value.deadlineDate?.toString())
     }
     private fun boundaryValue(root: JSONObject): DayBoundaryInput {
         fun place(key: String) = root.optJSONObject(key)?.let { DayPlace(it.getString("id"), it.getString("data"), it.getBoolean("new")) }
         return DayBoundaryInput(place("start"), root.getString("departure"), root.getBoolean("departureNextDay"),
-            place("end"), root.getString("deadline"), root.getBoolean("deadlineNextDay"))
+            place("end"), root.getString("deadline"), root.getBoolean("deadlineNextDay"),
+            readBoundaryDate(root.optString("departureDate")), readBoundaryDate(root.optString("deadlineDate")))
     }
 }
 

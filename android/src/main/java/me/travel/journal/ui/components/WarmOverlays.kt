@@ -39,10 +39,14 @@ import kotlin.math.sqrt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WarmSheet(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun WarmSheet(
+    onDismissRequest: () -> Unit,
+    containerColor: Color = MaterialTheme.colorScheme.background,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     ModalBottomSheet(onDismissRequest = onDismissRequest,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        shape = RoundedCornerShape(22.dp), containerColor = MaterialTheme.colorScheme.background,
+        shape = RoundedCornerShape(22.dp), containerColor = containerColor,
         tonalElevation = 0.dp, scrimColor = Color.Black.copy(alpha = .28f), dragHandle = null,
         content = content)
 }

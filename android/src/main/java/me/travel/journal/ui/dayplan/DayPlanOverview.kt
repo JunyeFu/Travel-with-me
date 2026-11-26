@@ -118,8 +118,24 @@ internal fun PlanIconBadge(icon: ImageVector, size: Int = 28) {
 internal fun DayOverview(tripId: String, aggregate: Boolean, snapshot: DayPlanSnapshot?, assessment: DayAssessment?,
     dirty: Boolean, boundaries: () -> Unit, schedule: () -> Unit, assess: () -> Unit,
     assessmentContent: @Composable (String, String?) -> Unit) {
-    OverviewCard("当天设置", WarmIcons.check, snapshot != null, boundaries) {
+    val filled = listOf(assessment?.startPlace?.takeIf(String::isNotBlank),
+        assessment?.endPlace?.takeIf(String::isNotBlank), assessment?.departureSeconds, assessment?.deadlineSeconds)
+        .count { it != null }
+    val startTime = assessment?.departureSeconds
+    val endTime = assessment?.deadlineSeconds
+    val boundariesComplete = filled == 4 && startTime != null && endTime != null && endTime > startTime
+    val boundaryIcon = when {
+        boundariesComplete -> WarmIcons.check
+        filled == 0 -> WarmIcons.trip
+        else -> WarmIcons.edit
+    }
+    OverviewCard("当天设置", boundaryIcon, snapshot != null, boundaries) {
         if (assessment != null) {
+            PlanSecondary(when {
+                boundariesComplete -> "已完成"
+                filled == 0 -> "待填写"
+                else -> "部分完成"
+            })
             Row(Modifier.widthIn(max = 230.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 PlanSecondary(assessment.startPlace.ifBlank { "待选择" }, Modifier.weight(1f), oneLine = true)
                 PlanSecondary("→", Modifier.widthIn(min = 14.dp))
