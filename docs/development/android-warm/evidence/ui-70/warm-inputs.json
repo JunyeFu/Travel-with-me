@@ -1,0 +1,26 @@
+[
+  {
+    "id": "UI63-field-states-visible",
+    "passed": true
+  },
+  {
+    "id": "UI63-credential-protected-on-entry",
+    "passed": true
+  },
+  {
+    "id": "UI63-credential-empty-shows-field-error",
+    "passed": true
+  },
+  {
+    "id": "UI63-synthetic-value-masked-and-error-cleared",
+    "passed": true
+  },
+  {
+    "id": "UI63-explicit-reveal-keeps-secure-window",
+    "passed": true
+  },
+  {
+    "id": "UI63-credential-cancel-restores-window",
+    "passed": true
+  }
+]

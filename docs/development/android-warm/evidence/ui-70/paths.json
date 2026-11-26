@@ -1,0 +1,45 @@
+{
+  "360 new trip": {
+    "savedDraftOnly": true,
+    "retainedCityAndDays": true,
+    "systemBackDiscards": true
+  },
+  "360 existing library": {
+    "wroteOnlyTripTitle": "demo-trip-bj-may",
+    "menuRestoredOnSaveAndCancel": true
+  },
+  "360 activity": {
+    "draftBeforeCommit": true,
+    "keptSameDayAndEvent": "d3-e1",
+    "onlyTitleChanged": true
+  },
+  "360 conversation": {
+    "keptSameConversation": "qa68-history",
+    "othersUnchanged": true,
+    "systemBackRestoresSelectedMenu": true
+  },
+  "320 new trip": {
+    "savedDraftOnly": true,
+    "retainedCityAndDays": true,
+    "systemBackDiscards": true
+  },
+  "320 activity": {
+    "draftBeforeCommit": true,
+    "keptSameDayAndEvent": "d3-e1",
+    "onlyTitleChanged": true
+  },
+  "320 conversation": {
+    "keptSameConversation": "qa68-history",
+    "othersUnchanged": true,
+    "systemBackRestoresSelectedMenu": true
+  },
+  "360 trip settings": {
+    "wroteOnlyTitle": "demo-trip-bj-may",
+    "previous": "五一北京行程",
+    "managementActionsPresent": true,
+    "deleteCancelKeepsTrip": true,
+    "unchangedNamePreserved": true,
+    "citySaveIsolated": true,
+    "sameDayReturned": true
+  }
+}
