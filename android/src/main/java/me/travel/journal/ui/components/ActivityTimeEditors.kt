@@ -59,7 +59,8 @@ internal fun ActivityTimeEditor(start: Double?, end: Double?, onStart: (Double) 
 internal fun ActivityAppointmentEditor(enabled: Boolean, minute: Double?, onToggle: (Boolean) -> Unit,
     onChoose: () -> Unit, onBack: () -> Unit, onSave: () -> Unit, modifier: Modifier = Modifier,
     feedback: @Composable () -> Unit = {}) {
-    ScheduleEditorPage("预约与固定时间", onBack, modifier, actions = {
+    // Word joiners keep 固定时间 on one line when the title wraps at large font sizes.
+    ScheduleEditorPage("预约与固定时间", onBack, modifier, visualTitle = "预约与固\u2060定\u2060时\u2060间", actions = {
         WarmActionButton("保存", onSave, Modifier.fillMaxWidth().semantics { contentDescription = "保存预约设置" },
             enabled = !enabled || minute != null)
     }) {
@@ -91,11 +92,11 @@ internal fun TimeEditorValue(label: String, value: String, showChevron: Boolean 
 }
 
 @Composable
-private fun ScheduleEditorPage(title: String, onBack: () -> Unit, modifier: Modifier,
+private fun ScheduleEditorPage(title: String, onBack: () -> Unit, modifier: Modifier, visualTitle: String = title,
     actions: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val gap = LocalDisplayPreferences.current.verticalGapDp.dp
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding()) {
-        WarmCenteredTopBar(title, onBack)
+        WarmCenteredTopBar(title, onBack, visualTitle = visualTitle)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(gap), content = content)
         Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) { actions() }

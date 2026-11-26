@@ -506,7 +506,8 @@ object WarmItineraryChecks {
                 for (attempt in 0..16) {
                     val option = nodes().firstOrNull { it.windowId == popupWindow && it.isVisibleToUser && matches(it, value) }
                     if (option != null) {
-                        tap(checkNotNull(controlAncestor(option)))
+                        val control = checkNotNull(controlAncestor(option))
+                        kotlin.check(control.performAction(AccessibilityNodeInfo.ACTION_CLICK)) { "$unit $value did not accept selection" }
                         await { find("$unit $value") != null }
                         return
                     }

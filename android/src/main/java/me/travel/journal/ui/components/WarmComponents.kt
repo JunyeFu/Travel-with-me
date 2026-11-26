@@ -32,6 +32,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
@@ -287,11 +290,16 @@ fun WarmTopBar(title: String, modifier: Modifier = Modifier, onBack: (() -> Unit
 /** The centered search/title layout reserves both side slots even when there is no end action. */
 @Composable
 fun WarmCenteredTopBar(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
-    endSlotWidth: Dp = 48.dp, actions: @Composable RowScope.() -> Unit = {}) {
+    endSlotWidth: Dp = 48.dp, visualTitle: String = title,
+    actions: @Composable RowScope.() -> Unit = {}) {
     Row(modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically) {
         WarmIconButton(WarmIcons.back, "返回", onBack)
-        Text(title, Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.titleLarge,
+        val titleSemantics = if (visualTitle == title) Modifier else Modifier.clearAndSetSemantics {
+            contentDescription = title
+            heading()
+        }
+        Text(visualTitle, Modifier.weight(1f).padding(vertical = 8.dp).then(titleSemantics), style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center)
         Row(Modifier.widthIn(min = endSlotWidth), horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically, content = actions)
