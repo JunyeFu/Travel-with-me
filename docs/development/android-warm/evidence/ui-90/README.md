@@ -1,0 +1,31 @@
+# #90 同一 APK 的阶段复验
+
+[验收卡 #90](https://github.com/JunyeFu/Travel-with-me/issues/90) · [修前画面库](https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/README.md) · [批准设计和 Figma 演示回执](https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/figma-62-coverage.json) · [逐项对照](coverage.json)
+
+## 候选与证据口径
+
+- 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
+- 运行原生用例使用配对的 `me.travel.journal.test`，测试 APK SHA-256 `7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8`。Android 15 Pixel 9a 在 420dpi、360dp／100% 运行本轮 13 组原生检查，369 项均通过。 [原生测试回执](native/)
+- 对照表保留 67 个设计状态、32 条 Compose 路由、6 项平台表面、26 条导航场景、53 个缺陷的原始 ID。每一项分别附修前、批准设计与实际来源。部分通过与未验分支留在对应行。
+
+## 从正常入口复验
+
+| 范围 | 测试与结果 |
+| --- | --- |
+| NAV-01–12 | Android 11 模拟器，360dp／100%，实点四根导航的 12 个往返方向。使用北京、杭州和本机会话夹具检查根页面身份与底栏选中态，两行程相关根保留 Day 3。逐根滚动、独立点位和会话锚点待补。 [回执](roots/matrix/root-pairs.json) |
+| NAV-17、D37／D38 | Android 15 模拟器，360dp／100% 和 320dp／200%。在行程库切换北京和杭州，核对跨年日期归属、Day 2 补齐设置入口、Day 3 过期中段、系统返回和确认回同一结果。旧数字仍隐藏。使用固定估时夹具。 [路径回执](assessment/paths.json) · [320dp 过期结果](assessment/320-04-stale.png) · [320dp 确认回程](assessment/320-07-save-back-to-result.png) |
+| NAV-23 | Android 11 模拟器，360dp／100%。活动菜单、会话历史搜索和行程库导入参数各开合两轮并逐层返回。长列表、草稿与输入区的折叠要另复验。 [活动](roots/matrix/06-activity-sheets-after-two-cycles.png) · [探索](roots/matrix/07-explore-multilevel-return.png) · [行程库](roots/matrix/08-library-multilevel-return.png) |
+| NAV-25、D05／D06／D07、D46 | 通过地图日程背包检查北京 Day 3 三项活动、系统及顶部返回、选亮马河漫步后往返详情。切杭州后以两处地图入口核杭州 Day 1 和零活动。再切北京核 Day 1。高德底图本轮未配置。 [北京日程](roots/after/00-beijing-schedule.png) · [点位](roots/after/01-beijing-map.png) · [杭州底栏入口](roots/after/03-bottom-map.png) · [顶部入口](roots/after/04-top-map.png) |
+| 启动和 Launcher | Android 11 模拟器从冷启动到行程首页。水彩画铺至两侧，字标实测 411px，150dp 对应 412.5px。启用系统圆角方形遮罩后实拍 Pixel Launcher 并从网格点开，结束后恢复遮罩设置。Android 15 的圆形与主题单色在同一 SHA 下已实拍。 [旧系统启动](android-11/launch.json) · [圆角方形 Launcher](android-11/launcher-rounded-rectangle.png) · [Android 15 同包实拍](../brand-96/integration/README.md) |
+
+## 整卡签收前的依赖
+
+| 原卡 | 当前源码查到的差异 |
+| --- | --- |
+| [#22](https://github.com/JunyeFu/Travel-with-me/issues/22) | D28 输入建议、D33 评估卡应进入 T05、D43 无目标时就地进入目标选择。 |
+| [#45](https://github.com/JunyeFu/Travel-with-me/issues/45) | D42 双名称原子保存、D45 凭据校验与清除确认、D49 复制 SDK 绑定信息、D53 连接测试前置配置。 |
+| [#23](https://github.com/JunyeFu/Travel-with-me/issues/23)、[#35](https://github.com/JunyeFu/Travel-with-me/issues/35)、[#39](https://github.com/JunyeFu/Travel-with-me/issues/39) | D47 已匹配地点更换提示、D32 探索长图保存目的地、D52 逐站导航未就绪主操作。 |
+| [#37](https://github.com/JunyeFu/Travel-with-me/issues/37) | 地图返修 PR #58 的提交 `1c3f8c8` 在当前候选祖先中不存在。现行地图背包可独立复验。真实底图、同坐标选点、镜头与高德外跳分别留证。 [返修 PR](https://github.com/JunyeFu/Travel-with-me/pull/58) |
+| [#41](https://github.com/JunyeFu/Travel-with-me/issues/41)、[#59](https://github.com/JunyeFu/Travel-with-me/issues/59) | 此批 ADB 只有模拟器。真实供应商请求、实体设备的导航返回和权限顺序仍待验。 |
+
+源码待修项的文件和行号已写入对照表。复验状态保留进行中，当前冻结包用于复现与分阶段对比。后续修复合并后需要重新固定候选并按矩阵复验。

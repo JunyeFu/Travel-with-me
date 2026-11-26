@@ -1,0 +1,172 @@
+[
+  {
+    "id": "N01-sdk-no-key",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-sdk-real-consent-required",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-sdk-initializes-once",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-sdk-same-value-revision-stops-old",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-sdk-legacy-call-cannot-reset-gate",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-sdk-clear-and-readd-requires-restart",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-sdk-different-value-requires-restart",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-sdk-unreadable-key-stops",
+    "passed": true,
+    "observed": "synthetic initialization callback only"
+  },
+  {
+    "id": "N01-date-filter-uses-ordinals-with-real-day-ids",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-current-day-marker-ids",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-aggregate-preserves-repeated-place-activities",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-unverified-coordinate-not-promoted",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-missing-coordinate-still-selectable",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-selection-next-and-date-identity",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-deleted-selection-never-switches-target",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-real-current-road-drawn",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-current-plan-times-shown",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-changed-endpoint-road-hidden",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-cancelled-road-hidden",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-default-driving-before-explicit-choice",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-single-latest-id-coordinate-and-default",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-needs-coordinate-keeps-original-id",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-launch-fixed-package-only-ready",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-activity-not-found-recovery-boundary",
+    "passed": true,
+    "observed": "simulated ActivityNotFoundException; real uninstalled UI still pending"
+  },
+  {
+    "id": "N01-non-ready-never-launched",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-unrelated-launch-error-not-hidden",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-single-launch-keeps-default",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-explicit-riding-applies-to-next-request",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-preference-save-failure-keeps-official",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-cancelled-preparation-does-not-continue",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-real-vault-unrelated-revision-ignored",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-real-vault-same-value-revision-gated",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  },
+  {
+    "id": "N01-failed-vault-write-does-not-advance",
+    "passed": true,
+    "observed": "non-empty atomic .new fault; checks write status, revision and original synthetic vault"
+  },
+  {
+    "id": "N01-deleted-event-cannot-launch-another",
+    "passed": true,
+    "observed": "isolated native map facts; no LIVE SDK/app"
+  }
+]

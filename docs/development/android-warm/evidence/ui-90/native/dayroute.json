@@ -1,0 +1,105 @@
+[
+  {
+    "id": "N02-actual-endpoints-all-activities-and-repeats",
+    "passed": true
+  },
+  {
+    "id": "N02-unverified-via-wording-not-unsupported-claim",
+    "passed": true
+  },
+  {
+    "id": "N02-exact-device-verified-mode-and-count-matrix",
+    "passed": true
+  },
+  {
+    "id": "N02-ready-chinese-names-and-matching-coordinates-in-order",
+    "passed": true
+  },
+  {
+    "id": "N02-bare-default-hotel-blocks-old-route",
+    "passed": true
+  },
+  {
+    "id": "N02-missing-end-never-dropped",
+    "passed": true
+  },
+  {
+    "id": "N02-missing-mode-not-filled-from-default",
+    "passed": true
+  },
+  {
+    "id": "N02-mismatched-adjacency-not-reused",
+    "passed": true
+  },
+  {
+    "id": "N02-mixed-plan-preserved-for-station-flow",
+    "passed": true
+  },
+  {
+    "id": "N02-navigation-independent-of-assessment",
+    "passed": true
+  },
+  {
+    "id": "N02-driving-only-this-request",
+    "passed": true
+  },
+  {
+    "id": "N02-explicit-driving-keeps-formal-mode-missing",
+    "passed": true
+  },
+  {
+    "id": "N02-driving-does-not-open-unverified-via",
+    "passed": true
+  },
+  {
+    "id": "N02-endpoint-coordinate-mode-expire-preview",
+    "passed": true
+  },
+  {
+    "id": "N02-repeated-place-order-still-expires-preview",
+    "passed": true
+  },
+  {
+    "id": "N02-name-time-window-do-not-expire-navigation",
+    "passed": true
+  },
+  {
+    "id": "N02-concrete-day-and-preview-owner-required",
+    "passed": true
+  },
+  {
+    "id": "N02-ready-launch-fixed-package-and-current-facts",
+    "passed": true,
+    "observed": "isolated native IO / intercepted Intent; no external AMap"
+  },
+  {
+    "id": "N02-launch-rechecks-after-actual-coordinate-commit",
+    "passed": true,
+    "observed": "isolated native IO / intercepted Intent; no external AMap"
+  },
+  {
+    "id": "N02-refresh-uses-committed-coordinate",
+    "passed": true,
+    "observed": "isolated native IO / intercepted Intent; no external AMap"
+  },
+  {
+    "id": "N02-test-candidate-is-not-a-production-launch",
+    "passed": true,
+    "observed": "isolated native IO / intercepted Intent; no external AMap"
+  },
+  {
+    "id": "N02-unverified-hotel-blocks-otherwise-ready-multistop-launch",
+    "passed": true,
+    "observed": "isolated native IO / intercepted Intent; no external AMap"
+  },
+  {
+    "id": "N02-missing-app-returned-for-real-recovery-callback",
+    "passed": true,
+    "observed": "isolated native IO / intercepted Intent; no external AMap"
+  },
+  {
+    "id": "N02-deleted-day-no-launch-or-other-day-fallback",
+    "passed": true,
+    "observed": "isolated native IO / intercepted Intent; no external AMap"
+  }
+]

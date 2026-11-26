@@ -1,0 +1,226 @@
+[
+  {
+    "label": "行程",
+    "bounds": [
+      33,
+      94,
+      693,
+      171
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "打开地图",
+    "bounds": [
+      726,
+      99,
+      792,
+      165
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程设置",
+    "bounds": [
+      858,
+      99,
+      924,
+      165
+    ],
+    "class": "android.view.View",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "杭州两天慢旅行",
+    "bounds": [
+      83,
+      231,
+      468,
+      308
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "杭州 · 2天 · 0个地点",
+    "bounds": [
+      83,
+      314,
+      465,
+      369
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "时间评估",
+    "bounds": [
+      163,
+      458,
+      315,
+      513
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "全部",
+    "bounds": [
+      111,
+      618,
+      187,
+      673
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "Day 1",
+    "bounds": [
+      329,
+      618,
+      430,
+      673
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "Day 2",
+    "bounds": [
+      560,
+      618,
+      661,
+      673
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "未排期",
+    "bounds": [
+      785,
+      618,
+      899,
+      673
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "这一天还没有活动",
+    "bounds": [
+      33,
+      722,
+      385,
+      788
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "添加活动",
+    "bounds": [
+      814,
+      1714,
+      946,
+      1846
+    ],
+    "class": "android.widget.Button",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程",
+    "bounds": [
+      180,
+      2011,
+      256,
+      2066
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": null
+  },
+  {
+    "label": "地图",
+    "bounds": [
+      365,
+      2011,
+      441,
+      2066
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "探索",
+    "bounds": [
+      550,
+      2011,
+      626,
+      2066
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  },
+  {
+    "label": "行程库",
+    "bounds": [
+      716,
+      2011,
+      830,
+      2066
+    ],
+    "class": "android.widget.TextView",
+    "enabled": "true",
+    "selected": "false",
+    "focused": "false",
+    "click_enabled": "true"
+  }
+]

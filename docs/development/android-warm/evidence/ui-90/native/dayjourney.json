@@ -1,0 +1,197 @@
+[
+  {
+    "id": "N03-origin-and-repeated-nodes-kept",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-first-target-and-real-leg",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-confirm-only-one-leg",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-repeated-old-confirm-rejected",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-skip-preserves-distinct-outcome",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-last-confirm-completes-without-overflow",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-ended-queue-does-not-advance",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-name-only-does-not-expire-input",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-repeat-location-reorder-expires-input",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-coordinate-mode-preference-expire-input",
+    "passed": true,
+    "observed": "production journey rules on Android"
+  },
+  {
+    "id": "N03-aggregate-or-missing-day-not-started",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-formal-mixed-queue-kept",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-matching-start-resumes-not-resets",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-current-launch-fixed-package-and-no-progress",
+    "passed": true,
+    "observed": "intercepted ACTION_VIEW only; real external return remains UI validation"
+  },
+  {
+    "id": "N03-uninstalled-boundary-keeps-current-stop",
+    "passed": true,
+    "observed": "simulated ActivityNotFoundException; real A_HANDOFF UI pending"
+  },
+  {
+    "id": "N03-confirm-repeat-key-and-current-mode",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-wrong-day-never-advances-queue",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-skip-keeps-outcome-and-next-leg",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-last-stop-completes-no-repeat-overrun",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-old-journey-id-cannot-affect-restart",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-queue-never-writes-core",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-future-missing-coordinate-does-not-block-current",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-missing-current-node-kept-not-launched",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-transit-preference-not-silently-dropped",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-changed-reorder-requires-new-queue",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-changed-delete-requires-new-queue",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-changed-endpoint-requires-new-queue",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-changed-coordinate-requires-new-queue",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-changed-mode-requires-new-queue",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-names-and-time-window-keep-progress",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-prepare-save-failure-does-not-publish",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-advance-save-failure-keeps-current",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-end-save-failure-keeps-active",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-clear-failure-is-not-successful-reset",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-retry-persists-only-one-advance",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-replacement-clear-rejects-old-id-and-reopen",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-missing-trip-cannot-navigate-but-can-end-bound-queue",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-corrupt-progress-is-visible-not-auto-replaced",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  },
+  {
+    "id": "N03-wrong-type-progress-is-visible-not-auto-replaced",
+    "passed": true,
+    "observed": "isolated native queue/files; no external AMap"
+  }
+]

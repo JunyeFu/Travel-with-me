@@ -1,0 +1,218 @@
+[
+  {
+    "id": "A01-pure-date-groups-pin-once",
+    "passed": true
+  },
+  {
+    "id": "A01-pure-blank-search-clear",
+    "passed": true
+  },
+  {
+    "id": "A01-pure-reasoning-hidden",
+    "passed": true
+  },
+  {
+    "id": "A01-pure-explicit-global-valid-without-trip",
+    "passed": true
+  },
+  {
+    "id": "A01-pure-global-cannot-contain-day-event",
+    "passed": true
+  },
+  {
+    "id": "A01-pure-missing-bound-target-not-global",
+    "passed": true
+  },
+  {
+    "id": "A01-empty-is-real",
+    "passed": true
+  },
+  {
+    "id": "A01-create-empty-independent-name",
+    "passed": true
+  },
+  {
+    "id": "A01-rename-exact-text",
+    "passed": true
+  },
+  {
+    "id": "A01-current-pin-rename-reopen",
+    "passed": true
+  },
+  {
+    "id": "A01-cancel-delete-no-mutation",
+    "passed": true
+  },
+  {
+    "id": "A01-explicit-target",
+    "passed": true
+  },
+  {
+    "id": "A01-save-protocol-message",
+    "passed": true
+  },
+  {
+    "id": "A01-save-card",
+    "passed": true
+  },
+  {
+    "id": "A01-search-actual-content",
+    "passed": true
+  },
+  {
+    "id": "A01-switch-day-preserves-old-context",
+    "passed": true
+  },
+  {
+    "id": "A01-switch-trip-preserves-old-context",
+    "passed": true
+  },
+  {
+    "id": "A01-cross-trip-day-rejected",
+    "passed": true
+  },
+  {
+    "id": "A01-old-card-cannot-retarget",
+    "passed": true
+  },
+  {
+    "id": "A01-key-field-not-a-card",
+    "passed": true
+  },
+  {
+    "id": "A01-tool-start-persisted",
+    "passed": true
+  },
+  {
+    "id": "A01-reopen-executing-needs-verification",
+    "passed": true
+  },
+  {
+    "id": "A01-tool-result-persisted",
+    "passed": true
+  },
+  {
+    "id": "A01-same-call-result-not-overwritten",
+    "passed": true
+  },
+  {
+    "id": "A01-call-id-scoped-by-conversation-run",
+    "passed": true
+  },
+  {
+    "id": "A01-late-result-after-cancel-rejected",
+    "passed": true
+  },
+  {
+    "id": "A01-started-tool-cannot-mark-completed",
+    "passed": true
+  },
+  {
+    "id": "A01-cancelled-unconfirmed-tool-needs-verification",
+    "passed": true
+  },
+  {
+    "id": "A01-reopen-receiving-interrupted",
+    "passed": true
+  },
+  {
+    "id": "A01-core-not-changed-by-conversation-recovery",
+    "passed": true
+  },
+  {
+    "id": "A01-deleted-target-needs-choice",
+    "passed": true
+  },
+  {
+    "id": "A01-delete-selected-only",
+    "passed": true
+  },
+  {
+    "id": "A01-delete-current-clears-selection",
+    "passed": true
+  },
+  {
+    "id": "A01-save-failure-no-publication",
+    "passed": true
+  },
+  {
+    "id": "A01-corrupt-history-preserved",
+    "passed": true
+  },
+  {
+    "id": "A01-persisted-message-owner-validated",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-persisted-before-permission",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-started-not-granted-twice",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-reopen-unknown-needs-verification-no-reclaim",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-wrong-owner-run-call-effect-not-granted",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-stopped-run-not-granted",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-completed-unchanged-is-not-permission",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-failed-and-cancelled-tools-not-granted",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-concurrent-callbacks-exactly-one-permission",
+    "passed": true
+  },
+  {
+    "id": "A01-claim-save-failure-no-permission-or-publication",
+    "passed": true
+  },
+  {
+    "id": "A01-global-not-selected-is-not-global",
+    "passed": true
+  },
+  {
+    "id": "A01-global-explicit-empty-workspace-run",
+    "passed": true
+  },
+  {
+    "id": "A01-global-global-does-not-bypass-workspace-recovery",
+    "passed": true
+  },
+  {
+    "id": "A01-global-v2-global-all-contexts-roundtrip",
+    "passed": true
+  },
+  {
+    "id": "A01-global-select-global-does-not-retarget-old-run",
+    "passed": true
+  },
+  {
+    "id": "A01-global-deleted-target-does-not-become-global",
+    "passed": true
+  },
+  {
+    "id": "A01-global-v1-bound-history-remains-readable",
+    "passed": true
+  },
+  {
+    "id": "A01-global-ordinary-write-upgrades-v1-without-retargeting",
+    "passed": true
+  },
+  {
+    "id": "A01-global-malformed-legacy-or-global-never-inferred",
+    "passed": true
+  }
+]
