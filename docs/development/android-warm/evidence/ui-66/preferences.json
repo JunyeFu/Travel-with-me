@@ -1,0 +1,14 @@
+[
+  {
+    "id": "D04-active-observers-atomic",
+    "passed": true
+  },
+  {
+    "id": "D04-display-apply-keeps-navigation",
+    "passed": true
+  },
+  {
+    "id": "D04-save-failure-keeps-official-and-draft",
+    "passed": true
+  }
+]
