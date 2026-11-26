@@ -1,0 +1,56 @@
+{
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "androidApi": 30,
+  "widthDp": 360,
+  "systemFontScale": 1,
+  "roots": {
+    "itinerary": {
+      "day": 3,
+      "displayCancelReopenedDefault": true
+    },
+    "map": {
+      "day": 3,
+      "event": "亮马河漫步",
+      "topBackCancelledNameEdit": true,
+      "systemBackExitedAfterIme": true
+    },
+    "library": {
+      "returnedThroughAssistantAndTripSettings": true
+    },
+    "explore": {
+      "returnedFromAssistantToChat": true
+    }
+  },
+  "profiles": {
+    "twoRoleFieldBounds": {
+      "助手的名字": [
+        42,
+        252,
+        903,
+        431
+      ],
+      "我的名字": [
+        42,
+        452,
+        903,
+        631
+      ]
+    },
+    "systemBackFirstDismissedKeyboard": true,
+    "childNameCancelRestoresParent": true,
+    "serviceReturnPreservedUnsavedAssistant": true,
+    "parentCancelClearedDraft": true
+  },
+  "services": {
+    "deepSeekMissingCredentialOnlyOffersRecoveryAfterStart": true,
+    "deepSeekEditCancelKeepsTestError": true,
+    "actualSdkBinding": true,
+    "packageAndShaReadOnly": true,
+    "sdkCredentialSecureFlag": true,
+    "sdkDraftDiscardedAfterReopen": true,
+    "sdkValidationReturnsToBinding": true,
+    "networkRequestsPerformed": false,
+    "secretScreenshotsUploaded": false
+  },
+  "workspaceUnchanged": true
+}

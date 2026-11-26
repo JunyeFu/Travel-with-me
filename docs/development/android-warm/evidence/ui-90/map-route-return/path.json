@@ -1,0 +1,16 @@
+{
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "androidApi": 30,
+  "widthDp": 360,
+  "systemFontScale": 1,
+  "externalMapInstalled": false,
+  "incompleteQueueClickablePrimary": true,
+  "incompleteQueueDidNotWrite": true,
+  "recoveryReturnedToSameDay": true,
+  "arrangeBackViaSameDayOverview": true,
+  "mapSelectionRetained": true,
+  "fallbackKeptProgress": true,
+  "explicitArrivalAdvancedOne": true,
+  "explicitMapReturnKeptSelectionAndProgress": true,
+  "reopenedQueueIdentityPreserved": true
+}

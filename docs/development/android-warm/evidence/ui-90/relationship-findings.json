@@ -107,6 +107,107 @@
         "system-file-returns/01-system-documentsui.png",
         "system-file-returns/03-valid-json-replacement-preview.png"
       ]
+    },
+    {
+      "navigationId": "NAV-22",
+      "finding": "已保存行程的名称页第二次系统返回退出应用",
+      "status": "待修",
+      "runtime": "Android 11、360dp／100%、同一标准 APK、地图 Day 3 亮马河漫步",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/70",
+      "approved": "首次系统返回收键盘，下一次取消名称页并回原设置，保持同一行程和 Day。",
+      "observed": "首次返回后编辑页仍在。第二次系统返回使 Pixel Launcher 成为前台。重进同一链后顶部返回箭头可以回原设置和地图选中活动。",
+      "reproduction": [
+        "打开地图，选择 Day 3 和亮马河漫步",
+        "齿轮→行程名称，系统键盘自动打开",
+        "系统返回收键盘",
+        "再次系统返回观察前台"
+      ],
+      "acceptance": "保持 A_TEXT 共用样式，由独立行程路径控制返回。在地图、行程、时间评估和行程库设置实际验未提交草稿、完成、顶部返回、系统两次返回和上下文。任选不同宿主取一条共用编辑旁路，复验 320dp／200% 和新版 Android 手势。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-aux-pages/A_TEXT.md#L29",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/components/WarmNamePage.kt#L60"
+      ],
+      "runtimeEvidence": [
+        "settings-return/name-back.json",
+        "settings-return/03a-map-name-after-ime-back.png",
+        "settings-return/03b-second-back-exited-to-launcher.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-22",
+      "finding": "测试开始前缺少服务凭据恢复入口",
+      "status": "待修",
+      "runtime": "Android 11、360dp／100%、同 APK、空 DeepSeek 凭据",
+      "defectId": "UI-20261124-D53",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "approved": "缺前置配置时连接测试显示相应恢复入口，实际网络测试由主动点击触发。",
+      "observed": "打开 DeepSeek 连接测试不提供当前服务恢复，点击开始后的本地缺 Key 状态才出现配置入口。进入凭据取消再返回，原错误状态保持。",
+      "reproduction": [
+        "探索设置打开服务配置",
+        "测试 DeepSeek",
+        "对照测试前、点击后的本地状态和配置取消"
+      ],
+      "acceptance": "进入测试即以当前凭据和模型显示对应恢复动作。而后复验配置返回及主动测试，禁止把本地返回或格式状态视为真实连接。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L258"
+      ],
+      "runtimeEvidence": [
+        "settings-return/path.json",
+        "settings-return/06-connection-error-with-recovery.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-22",
+      "finding": "真实 SDK 绑定标识缺少复制动作",
+      "status": "待修",
+      "runtime": "Android 11、360dp／100%、同 APK、无地图 Key",
+      "defectId": "UI-20261124-D49",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "approved": "应用绑定信息提供复制实际包名与证书 SHA-1 的动作及反馈。",
+      "observed": "包名和 SHA-1 正常显示，证书与签名校验一致。两个值均为静态信息，无复制动作。",
+      "reproduction": [
+        "服务配置→绑定信息与地图验证",
+        "比对包名、签名与实际绑定画面",
+        "检查两个值的可点击与复制动作"
+      ],
+      "acceptance": "两个标识可独立复制，反馈区分成功和读取失败，进入 SDK Key 后安全窗口继续有效。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L272"
+      ],
+      "runtimeEvidence": [
+        "settings-return/path.json",
+        "settings-return/07-sdk-static-binding-identity.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-16",
+      "finding": "缺交通的队列仍可先点准备",
+      "status": "待修",
+      "runtime": "Android 11、360dp／100%、同 APK、无高德客户端",
+      "defectId": "UI-20261124-D52",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/39",
+      "approved": "缺关键路线信息时引导补齐地点或运输，完成后回同一 Day 再准备逐站队列。",
+      "observed": "逐站页将准备队列设为主按钮。点击才告知每段交通待补，没有写入队列。次按钮可回同一天的停留与交通。",
+      "reproduction": [
+        "地图 Day 3→路线→当天逐站导航",
+        "缺正式交通时点准备",
+        "核无队列数据，走补全支路并返回"
+      ],
+      "acceptance": "缺项时把能解决问题的动作置为主要入口。补全以后能回原 Day 开始队列，地图选点与旧进度保持规则另验。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/dayjourney/DayJourneyPage.kt#L97",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/application/DayJourneyActions.kt#L28"
+      ],
+      "runtimeEvidence": [
+        "map-route-return/path.json",
+        "map-route-return/01-missing-route-primary.png",
+        "map-route-return/02-incomplete-queue-error.png",
+        "map-route-return/03-recovery-same-day.png"
+      ]
     }
   ]
 }

@@ -307,8 +307,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/40-profile-settings.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -321,8 +338,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-services.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -389,8 +423,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/12-H01-settings.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -486,8 +537,17 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/11-L06-rename.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "实测失败",
+        "method": "Android 11 标准 APK，360dp／100%，地图 Day 3 已选择亮马河漫步",
+        "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。",
+        "remaining": "#70 复验其他行程设置来源、包含未保存草稿的系统回程及 Android 15 手势返回。",
+        "after": [
+          "settings-return/name-back.json",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png"
+        ],
+        "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
+        "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/70"
       }
     },
     {
@@ -698,8 +758,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-handoff.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
+        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "after": [
+          "map-route-return/path.json",
+          "map-route-return/01-missing-route-primary.png",
+          "map-route-return/02-incomplete-queue-error.png",
+          "map-route-return/03-recovery-same-day.png",
+          "map-route-return/03b-arrange-back-to-same-day-overview.png",
+          "map-route-return/04-first-stop-unavailable.png",
+          "map-route-return/05-return-same-stop.png",
+          "map-route-return/06-fallback-return-map-same-event.png",
+          "map-route-return/07-reopened-same-progress.png"
+        ]
       }
     },
     {
@@ -712,8 +785,21 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-daynav.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
+        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "after": [
+          "map-route-return/path.json",
+          "map-route-return/01-missing-route-primary.png",
+          "map-route-return/02-incomplete-queue-error.png",
+          "map-route-return/03-recovery-same-day.png",
+          "map-route-return/03b-arrange-back-to-same-day-overview.png",
+          "map-route-return/04-first-stop-unavailable.png",
+          "map-route-return/05-return-same-stop.png",
+          "map-route-return/06-fallback-return-map-same-event.png",
+          "map-route-return/07-reopened-same-progress.png"
+        ]
       }
     },
     {
@@ -876,8 +962,18 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/24-A_ADJUST-library.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，空凭据，普通界面的示例草稿",
+        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。",
+        "remaining": "网络提取成功、失败和迟到取消、采用新草稿、320dp／200% 待验。",
+        "after": [
+          "import-return/path.json",
+          "import-return/01-missing-model.png",
+          "import-return/02-explicit-model-option.png",
+          "import-return/03-missing-key-decision.png",
+          "import-return/04-draft-place-search.png",
+          "import-return/05-existing-draft-preview.png"
+        ]
       }
     },
     {
@@ -890,8 +986,23 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-attach.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
+        "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。",
+        "remaining": "选图确认与实际回调次数、320dp／200%、R08 长图预览保存和系统分享待补验。",
+        "after": [
+          "attachment-returns/paths.json",
+          "attachment-returns/360-R08-attachments.png",
+          "attachment-returns/360-R08-original.png",
+          "attachment-returns/360-R08-picker-cancel.png",
+          "attachment-returns/360-R08-text-entry.png",
+          "attachment-returns/360-R08-text-return.png",
+          "attachment-returns/360-C07-attachments.png",
+          "attachment-returns/360-C07-original.png",
+          "attachment-returns/360-C07-picker-cancel.png",
+          "attachment-returns/360-C07-text-entry.png",
+          "attachment-returns/360-C07-text-return.png"
+        ]
       }
     },
     {
@@ -974,8 +1085,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-name.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1002,8 +1130,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/credential-A_KEY.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1030,8 +1175,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-test.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1044,8 +1206,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/credential-A_SDK.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1190,8 +1369,25 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-display.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1577,8 +1773,25 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1610,8 +1823,25 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1811,8 +2041,25 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1822,8 +2069,17 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
       "contract": "由行程库或设置打开共用名称编辑器；取消保留草稿来源。",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "实测失败",
+        "method": "Android 11 标准 APK，360dp／100%，地图 Day 3 已选择亮马河漫步",
+        "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。",
+        "remaining": "#70 复验其他行程设置来源、包含未保存草稿的系统回程及 Android 15 手势返回。",
+        "after": [
+          "settings-return/name-back.json",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png"
+        ],
+        "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
+        "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/70"
       }
     },
     {
@@ -1855,8 +2111,21 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
+        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "after": [
+          "map-route-return/path.json",
+          "map-route-return/01-missing-route-primary.png",
+          "map-route-return/02-incomplete-queue-error.png",
+          "map-route-return/03-recovery-same-day.png",
+          "map-route-return/03b-arrange-back-to-same-day-overview.png",
+          "map-route-return/04-first-stop-unavailable.png",
+          "map-route-return/05-return-same-stop.png",
+          "map-route-return/06-fallback-return-map-same-event.png",
+          "map-route-return/07-reopened-same-progress.png"
+        ]
       }
     },
     {
@@ -1877,8 +2146,21 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5122",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
+        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "after": [
+          "map-route-return/path.json",
+          "map-route-return/01-missing-route-primary.png",
+          "map-route-return/02-incomplete-queue-error.png",
+          "map-route-return/03-recovery-same-day.png",
+          "map-route-return/03b-arrange-back-to-same-day-overview.png",
+          "map-route-return/04-first-stop-unavailable.png",
+          "map-route-return/05-return-same-stop.png",
+          "map-route-return/06-fallback-return-map-same-event.png",
+          "map-route-return/07-reopened-same-progress.png"
+        ]
       }
     },
     {
@@ -1910,8 +2192,25 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1921,8 +2220,25 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7138",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -1933,14 +2249,16 @@
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
         "result": "部分通过",
-        "method": "Android API 35 模拟器，360dp／100%，相同标准 APK 和真实 Android DocumentsUI",
-        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。",
-        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "method": "Android 11 标准 APK，360dp／100%，空凭据，普通界面的示例草稿",
+        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。",
+        "remaining": "网络提取成功、失败和迟到取消、采用新草稿、320dp／200% 待验。",
         "after": [
-          "system-file-returns/core-preview.json",
-          "system-file-returns/01-system-documentsui.png",
-          "system-file-returns/02-invalid-json-retains-source.png",
-          "system-file-returns/03-valid-json-replacement-preview.png"
+          "import-return/path.json",
+          "import-return/01-missing-model.png",
+          "import-return/02-explicit-model-option.png",
+          "import-return/03-missing-key-decision.png",
+          "import-return/04-draft-place-search.png",
+          "import-return/05-existing-draft-preview.png"
         ]
       }
     },
@@ -2512,8 +2830,21 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
+        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "after": [
+          "map-route-return/path.json",
+          "map-route-return/01-missing-route-primary.png",
+          "map-route-return/02-incomplete-queue-error.png",
+          "map-route-return/03-recovery-same-day.png",
+          "map-route-return/03b-arrange-back-to-same-day-overview.png",
+          "map-route-return/04-first-stop-unavailable.png",
+          "map-route-return/05-return-same-stop.png",
+          "map-route-return/06-fallback-return-map-same-event.png",
+          "map-route-return/07-reopened-same-progress.png"
+        ]
       }
     },
     {
@@ -2610,8 +2941,23 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
+        "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。",
+        "remaining": "选图确认与实际回调次数、320dp／200%、R08 长图预览保存和系统分享待补验。",
+        "after": [
+          "attachment-returns/paths.json",
+          "attachment-returns/360-R08-attachments.png",
+          "attachment-returns/360-R08-original.png",
+          "attachment-returns/360-R08-picker-cancel.png",
+          "attachment-returns/360-R08-text-entry.png",
+          "attachment-returns/360-R08-text-return.png",
+          "attachment-returns/360-C07-attachments.png",
+          "attachment-returns/360-C07-original.png",
+          "attachment-returns/360-C07-picker-cancel.png",
+          "attachment-returns/360-C07-text-entry.png",
+          "attachment-returns/360-C07-text-return.png"
+        ]
       }
     },
     {
@@ -2634,8 +2980,18 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，空凭据，普通界面的示例草稿",
+        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。",
+        "remaining": "网络提取成功、失败和迟到取消、采用新草稿、320dp／200% 待验。",
+        "after": [
+          "import-return/path.json",
+          "import-return/01-missing-model.png",
+          "import-return/02-explicit-model-option.png",
+          "import-return/03-missing-key-decision.png",
+          "import-return/04-draft-place-search.png",
+          "import-return/05-existing-draft-preview.png"
+        ]
       }
     },
     {
@@ -2698,8 +3054,25 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/D44-D48-pass-receipt.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
+        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/name-back.json",
+          "settings-return/01-itinerary-display-draft.png",
+          "settings-return/02-display-reopened-default.png",
+          "settings-return/03-map-return-same-event.png",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "settings-return/04-library-return.png",
+          "settings-return/05-names-keyboard-dismissed.png",
+          "settings-return/06-connection-error-with-recovery.png",
+          "settings-return/07-sdk-static-binding-identity.png",
+          "settings-return/08-sdk-map-validation-no-key.png",
+          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+        ]
       }
     },
     {
@@ -3262,8 +3635,17 @@
       ],
       "acceptance": "按目标和来源共用 A_TEXT 或明确批准的可配置同类变体；新建名称仍写草稿，活动、会话与行程分别写回。关闭和完成回来源。旧管理功能需要保留自己的入口。",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "实测失败",
+        "method": "Android 11 标准 APK，360dp／100%，地图 Day 3 已选择亮马河漫步",
+        "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。",
+        "remaining": "#70 复验其他行程设置来源、包含未保存草稿的系统回程及 Android 15 手势返回。",
+        "after": [
+          "settings-return/name-back.json",
+          "settings-return/03a-map-name-after-ime-back.png",
+          "settings-return/03b-second-back-exited-to-launcher.png"
+        ],
+        "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
+        "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/70"
       }
     },
     {
@@ -3786,9 +4168,12 @@
       ],
       "acceptance": "允许分别复制当前实际包名和完整 SHA-1，复制反馈清楚；未读到证书时提示原因。公开绑定信息与 API Key 输入隔离，验空白、测试包和普通包。",
       "runtime": {
-        "result": "源码确认为待修",
+        "result": "实测失败",
         "observation": "实际包名和 SHA-1 显示为静态值，无复制动作。",
-        "after": [],
+        "after": [
+          "settings-return/path.json",
+          "settings-return/07-sdk-static-binding-identity.png"
+        ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L272",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/45"
       }
@@ -3843,9 +4228,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
       },
       "runtime": {
-        "result": "源码确认为待修",
+        "result": "实测失败",
         "observation": "点位条件不齐时仍把准备队列作为主操作。",
-        "after": [],
+        "after": [
+          "map-route-return/path.json",
+          "map-route-return/01-missing-route-primary.png",
+          "map-route-return/02-incomplete-queue-error.png",
+          "map-route-return/03-recovery-same-day.png"
+        ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/dayjourney/DayJourneyPage.kt#L97",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/39"
       }
@@ -3867,9 +4257,12 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
-        "result": "源码确认为待修",
-        "observation": "缺模型或 Key 的入口要在点测试后才出现。",
-        "after": [],
+        "result": "实测失败",
+        "observation": "空 DeepSeek Key 的恢复动作在点击开始后才出现。缺模型的连接测试分支另验。",
+        "after": [
+          "settings-return/path.json",
+          "settings-return/06-connection-error-with-recovery.png"
+        ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L258",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/45"
       }
