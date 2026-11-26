@@ -30,19 +30,28 @@ sealed interface ExploreEntry {
     data class Card(val value: ConversationCard) : ExploreEntry { override val id = "card:" + value.id }
 }
 
+internal fun Conversation.photoAttachmentRuns(): Set<String> = messages.asSequence()
+    .filter { it.id == "native-action:${it.runId}" && it.toolCalls.any { call -> call.name == "requestPhotoSelection" } }
+    .map { it.runId }.toSet()
+
 /** Protocol-only messages/reasoning never become visible bubbles. Cards stay beside their originating call. */
 fun exploreEntries(conversation: Conversation): List<ExploreEntry> {
     val result = mutableListOf<ExploreEntry>()
     val emitted = mutableSetOf<String>()
-    conversation.messages.filter { it.role != ConversationRole.tool }.forEach { message ->
+    val attachmentRuns = conversation.photoAttachmentRuns()
+    val cancelled = conversation.runs.filter { it.id in attachmentRuns && it.state == ConversationRunState.cancelled }.map { it.id }.toSet()
+    val cards = conversation.cards.filter { it.runId !in cancelled }
+    conversation.messages.filter {
+        it.role != ConversationRole.tool && !(it.role == ConversationRole.user && it.runId in attachmentRuns)
+    }.forEach { message ->
         if (message.text.isNotBlank()) result += ExploreEntry.Message(message)
         if (message.role == ConversationRole.assistant) message.toolCalls.forEach { call ->
-            conversation.cards.filter { it.runId == message.runId && it.id == "${message.runId}:${call.id}" }.forEach {
+            cards.filter { it.runId == message.runId && it.id == "${message.runId}:${call.id}" }.forEach {
                 result += ExploreEntry.Card(it); emitted += it.id
             }
         }
     }
-    conversation.cards.filter { it.id !in emitted }.forEach { result += ExploreEntry.Card(it) }
+    cards.filter { it.id !in emitted }.forEach { result += ExploreEntry.Card(it) }
     return result
 }
 
@@ -116,7 +125,8 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
         "prepared" -> "已准备，待你确认"
         "cancelled" -> "已取消"
         "failed", "save_failed", "invalid_input" -> root.optString("message").ifBlank { "操作未完成" }
-        else -> root.optString("message").ifBlank { "已返回结果" }
+        else -> if (status == "completed" && name == "requestPhotoSelection" && text("assetId") != null) "已添加照片"
+            else root.optString("message").ifBlank { "已返回结果" }
     }
     if (status in setOf("started", "needs_verification", "cancelled")) {
         fields += ExploreField("状态", label)

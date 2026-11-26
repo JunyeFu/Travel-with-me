@@ -6,12 +6,16 @@ import android.view.ViewTreeObserver
 import android.view.ViewGroup
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,8 +35,10 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.ViewCompat
@@ -46,6 +52,7 @@ import me.travel.journal.application.*
 import me.travel.journal.data.*
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.explore.history.ConversationContextPanel
+import me.travel.journal.ui.library.LibraryIcons
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 import me.travel.journal.ui.theme.LocalReduceMotion
 import me.travel.journal.ui.itinerary.ItineraryIcons
@@ -71,7 +78,9 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
     val bubbleColors by preferences.chatBubbleColors.collectAsState(initial = ChatBubbleColors())
     val s = model.state
     val conversation = archive?.conversations?.firstOrNull { it.id == s.conversationId }
-    val currentProgress = progress[s.conversationId]
+    val currentProgress = progress[s.conversationId]?.takeUnless {
+        it.phase == AgentPhase.cancelled && it.runId in conversation?.photoAttachmentRuns().orEmpty()
+    }
     val running = conversation?.runs?.any { it.state in setOf(ConversationRunState.receiving, ConversationRunState.executing_tool, ConversationRunState.waiting_user) } == true
     val controlsLocked = workspaceBusy || s.busy || !s.ready
     val gaps = LocalDisplayPreferences.current
@@ -99,14 +108,15 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
     val positions = rememberSaveableStateHolder()
     val user = remember(profileRaw) { profiles.profile(ProfileRole.user) }
     val assistant = remember(profileRaw) { profiles.profile(ProfileRole.assistant) }
-    fun open(request: AgentSystemRequest) {
-        if (!latestGate) scope.launch {
+    suspend fun openRequest(request: AgentSystemRequest) {
+        if (!latestGate) {
             if (model.beginHost(request, modelId)) {
                 if (!latestGate) latestDispatch(request)
                 else model.completeHost(request, modelId, AgentNativeResult.Failed("工作区替换期间未启动此操作"))
             }
         }
     }
+    fun open(request: AgentSystemRequest) { scope.launch { openRequest(request) } }
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding().testTag("explore-chat")) {
         WarmTopBar("探索", onBack = onBack?.let { back -> { model.leavePresentation(); back() } }) {
             WarmIconButton(ChatIcons.history, "会话历史", { model.leavePresentation(); onHistory() })
@@ -181,14 +191,16 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
             else WarmActionButton("发送", { model.send(modelId) }, enabled = !controlsLocked && s.input.isNotBlank() && conversation != null)
         }
     }
-    if (s.sheet == ExploreSheet.attachments) ModalBottomSheet(onDismissRequest = { model.sheet(ExploreSheet.none) }) {
-        Text("添加内容", Modifier.padding(16.dp), style = MaterialTheme.typography.titleLarge)
-        WarmActionButton("照片", model::photoAttachment, Modifier.fillMaxWidth().padding(horizontal = 16.dp), enabled = !controlsLocked && !running && conversation != null)
-        WarmActionButton("行程文本", { model.sheet(ExploreSheet.compose) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            enabled = conversation != null, style = WarmActionStyle.tonal)
-        WarmActionButton("取消", { model.sheet(ExploreSheet.none) }, Modifier.fillMaxWidth().padding(16.dp), style = WarmActionStyle.text)
-    }
-    if (s.sheet == ExploreSheet.compose) androidx.compose.ui.window.Dialog(onDismissRequest = { model.sheet(ExploreSheet.none) },
+    if (s.sheet == ExploreSheet.attachments) ExploreAttachments(
+        photoEnabled = !controlsLocked && !running && conversation != null,
+        textEnabled = conversation != null && !workspaceBusy,
+        message = s.attachmentError,
+        onPhoto = { scope.launch { model.photoAttachment()?.let { openRequest(it) } } },
+        onText = { model.sheet(ExploreSheet.compose) },
+        onClose = { model.sheet(ExploreSheet.none) },
+    )
+    val closeText = { model.sheet(ExploreSheet.attachments) }
+    if (s.sheet == ExploreSheet.compose) androidx.compose.ui.window.Dialog(onDismissRequest = closeText,
         properties = androidx.compose.ui.window.DialogProperties(decorFitsSystemWindows = false)) {
         val dialogView = LocalView.current
         DisposableEffect(dialogView) {
@@ -197,9 +209,39 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
             window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
             onDispose { }
         }
-        WarmFormPage("行程文本", onBack = { model.sheet(ExploreSheet.none) }, actions = {
+        WarmFormPage("行程文本", onBack = closeText, actions = {
             WarmActionButton("放入消息", model::useComposedText, Modifier.fillMaxWidth(), enabled = s.compose.isNotBlank())
         }) { OutlinedTextField(s.compose, model::compose, Modifier.fillMaxWidth().heightIn(min = 240.dp), label = { Text("输入或粘贴行程文本") }) }
+    }
+}
+
+@Composable
+private fun ExploreAttachments(photoEnabled: Boolean, textEnabled: Boolean, message: String,
+    onPhoto: () -> Unit, onText: () -> Unit, onClose: () -> Unit) {
+    WarmSheet(onDismissRequest = onClose) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            Text("添加内容", style = MaterialTheme.typography.titleLarge)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                AttachmentChoice("照片", LibraryIcons.photo, photoEnabled, onPhoto, Modifier.weight(1f))
+                AttachmentChoice("行程文本", LibraryIcons.file, textEnabled, onText, Modifier.weight(1f))
+            }
+            if (message.isNotBlank()) Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+            WarmActionButton("取消", onClose, Modifier.fillMaxWidth(), style = WarmActionStyle.text)
+        }
+    }
+}
+
+@Composable
+private fun AttachmentChoice(label: String, icon: ImageVector, enabled: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier.heightIn(min = 166.dp).clip(RoundedCornerShape(16.dp)).background(colors.primaryContainer)
+        .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 8.dp, vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(30.dp, Alignment.CenterVertically)) {
+        Icon(icon, null, Modifier.size(44.dp), tint = if (enabled) colors.primary else colors.onSurface.copy(alpha = .38f))
+        Text(label, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleSmall,
+            color = if (enabled) colors.onSurface else colors.onSurface.copy(alpha = .38f))
     }
 }
 
