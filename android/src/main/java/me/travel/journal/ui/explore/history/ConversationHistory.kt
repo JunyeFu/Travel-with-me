@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import me.travel.journal.ui.components.warmPaperCardShadow
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -362,7 +363,8 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
 
 /** An actual target selector, independent of the changing RootHost navigation implementation. */
 @Composable
-fun ConversationContextPanel(conversationId: String, actions: ConversationActions, workspace: JSONObject?, modifier: Modifier = Modifier) {
+fun ConversationContextPanel(conversationId: String, actions: ConversationActions, workspace: JSONObject?,
+    modifier: Modifier = Modifier, compact: Boolean = false) {
     val archive by actions.store.state.collectAsState()
     val conversation = archive?.conversations?.firstOrNull { it.id == conversationId }
     var choosing by rememberSaveable(conversationId) { mutableStateOf(false) }
@@ -380,13 +382,30 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
     val days = trip?.getJSONArray("days")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty()
     val dayIndex = days.indexOfFirst { it.optString("id") == target?.dayId }
     val dayLabel = if (dayIndex >= 0) "Day ${dayIndex + 1}" else "全部日期"
-    WarmCard(modifier) {
-        WarmInfoRow("工作目标", when {
-            target == null -> "选择工作目标"
-            !valid -> "目标已失效，请重新选择"
-            target.isGlobal -> "全局任务"
-            else -> "${trip?.optString("title")} · $dayLabel"
-        }, onClick = { tripId = target?.tripId; dayId = target?.dayId; global = target?.isGlobal == true; error = null; choosing = true })
+    val value = when {
+        target == null -> "选择工作目标"
+        !valid -> "目标已失效，请重新选择"
+        target.isGlobal -> "全局任务"
+        else -> "${trip?.optString("title")} · $dayLabel"
+    }
+    val open = { tripId = target?.tripId; dayId = target?.dayId; global = target?.isGlobal == true; error = null; choosing = true }
+    if (compact) {
+        val radius = 12.dp
+        val text = if (valid) {
+            val label = if (dayIndex < 0 && target?.isGlobal == false) trip?.optString("title") else value
+            "正在协助 · $label"
+        } else value
+        Surface(onClick = open, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("explore-target")
+            .warmPaperCardShadow(blurRadius = 3.2.dp, cornerRadius = radius)
+            .semantics { contentDescription = "工作目标" },
+            shape = RoundedCornerShape(radius), color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+            Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
+                Text(text, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    } else WarmCard(modifier) {
+        WarmInfoRow("工作目标", value, onClick = open)
     }
     if (choosing) AlertDialog(onDismissRequest = { choosing = false }, title = { Text("工作目标") }, text = {
         Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {

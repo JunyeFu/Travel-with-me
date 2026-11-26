@@ -14,7 +14,7 @@ import org.json.JSONObject
 enum class ExploreCardKind { trip, draft, candidate, change, cover, detail, transport, assessment, file, navigation, settings, confirmation, status }
 data class ExploreField(val label: String, val value: String)
 data class ExploreCardContent(val kind: ExploreCardKind, val title: String, val fields: List<ExploreField>, val assetId: String? = null)
-fun exploreAvatar(profile: JSONObject?): String? = if (profile == null || profile.isNull("avatarAssetId")) null else profile.getString("avatarAssetId")
+fun exploreAvatar(profile: JSONObject?): String? = profile.profileAvatarAssetId()
 
 /** Re-read the same actual IDs; an old saved latest=true is not a current assessment. Archive data stays intact. */
 fun currentAssessmentCard(card: ConversationCard, service: DayPlanService): ConversationCard {

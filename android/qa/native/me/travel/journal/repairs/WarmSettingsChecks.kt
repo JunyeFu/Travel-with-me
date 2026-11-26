@@ -371,6 +371,30 @@ object WarmSettingsChecks {
         val f = withContext(Dispatchers.Main) { Fixture(root, preferences, http).also { it.model.open(it.source, SettingsEntry.Assistant) } }
         val model = f.model
         try {
+            check("bubble-legacy-defaults", preferences.chatBubbleColors.first() == ChatBubbleColors())
+            val noAvatar = f.profiles.update(ProfileRole.user, "未设置头像", null)
+            val renamedNoAvatar = f.profileActions.updateUserProfile("无头像也能保存名字")
+            check("profile-json-null-avatar-rename", noAvatar.accepted && renamedNoAvatar.accepted &&
+                f.profiles.profile(ProfileRole.user).profileAvatarAssetId() == null)
+            withContext(Dispatchers.Main) { model.chooseUserBubble(true) }
+            check("bubble-choice-is-preview-only", model.userBubbleBlue == true && preferences.chatBubbleColors.first() == ChatBubbleColors())
+            preferences.saveChatBubbleColors(null, true)
+            val bubbleSave = withContext(Dispatchers.Main) { model.saveAssistantSettings() }
+            check("bubble-draft-preserves-other-role", bubbleSave.accepted &&
+                preferences.chatBubbleColors.first() == ChatBubbleColors(userBlue = true, assistantGreen = true))
+            withContext(Dispatchers.Main) { model.resetBubbleColors(); model.back() }
+            check("bubble-cancel-reset-keeps-formal", model.userBubbleBlue == null && model.assistantBubbleGreen == null &&
+                preferences.chatBubbleColors.first() == ChatBubbleColors(userBlue = true, assistantGreen = true))
+            withContext(Dispatchers.Main) { model.open(f.source, SettingsEntry.Assistant); model.resetBubbleColors() }
+            val restoredBubbles = withContext(Dispatchers.Main) {
+                f.makeModel(preferences, SavedStateHandle(mapOf("settings" to Bundle(f.handle.get<Bundle>("settings")!!))))
+                    .also { f.owners.put("bubble-restored", it) }
+            }
+            val resetBubbleSave = withContext(Dispatchers.Main) { restoredBubbles.saveAssistantSettings() }
+            check("bubble-reset-draft-restores-and-saves", restoredBubbles.userBubbleBlue == false &&
+                restoredBubbles.assistantBubbleGreen == false && resetBubbleSave.accepted &&
+                preferences.chatBubbleColors.first() == ChatBubbleColors())
+            withContext(Dispatchers.Main) { model.open(f.source, SettingsEntry.Assistant) }
             val image = File(root, "avatar.png")
             Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888).apply {
                 eraseColor(Color.rgb(80, 130, 140)); image.outputStream().use { compress(Bitmap.CompressFormat.PNG, 100, it) }; recycle()
