@@ -125,7 +125,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | D_SHOW.add | 新增自定义信息 | A_ICONS | NAVIGATE；iconTarget=second；新增第二条自定义 |
 | E04.back | 返回不保存 | BACK | BACK； |
 | E04.icon | 活动图标 | A_ICONS | NAVIGATE；iconTarget=activity；仅修改活动图标 |
-| E04.name | 活动名称 | A_TEXT | NAVIGATE； |
+| E04.name | 活动名称 | A_TEXT | NAVIGATE，完成仅更新活动草稿，保存修改才写入工作区 |
 | E04.location | 更换地点 | A_SEARCH | NAVIGATE； |
 | E04.date | 日期与起止时间 | A_TIME | NAVIGATE； |
 | E04.stay30 | 30分钟 | SELF | STATE；stay=30分钟 |
@@ -240,7 +240,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | Y12.apply | 应用封面 | 原调用入口 | 应用成功后更新本次请求的封面并返回，导出照片保留独立图层 |
 | A_SETTINGS.back | 返回来源 | H01/M02/T05/L06 | CONDITIONAL；按settingsCaller返回，封面应用后仍回原根页。 |
 | A_SETTINGS.cover | 更换行程封面 | A_PHOTO | NAVIGATE； |
-| A_SETTINGS.name | 行程名称 | A_TEXT | NAVIGATE； |
+| A_SETTINGS.name | 行程名称 | A_TEXT | NAVIGATE，完成仅保存本行程的名称，回原设置与日期 |
+| A_SETTINGS.manageTrip | 管理当前行程 | trip-management | NAVIGATE，城市、封面、日期管理、工具、导出与删除各自操作 |
 | A_SETTINGS.day | 当天设置 | A_DAY | NAVIGATE；设置调用源并初始化当天边界草稿。 |
 | A_SETTINGS.share | 分享行程 | A_SHARE | NAVIGATE； |
 | A_SETTINGS.agent | 探索助手设置 | P09 | NAVIGATE； |
@@ -259,8 +260,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_CUSTOM.icon | 更换图标 | A_ICONS | NAVIGATE；按当前自定义行选择图标 |
 | A_CUSTOM.name | 名称输入框 | SELF | STATE；customDraftName=预约；仅修改当前草稿 |
 | A_CUSTOM.value | 内容输入框 | SELF | STATE；customDraftValue=无需预约；仅修改当前草稿 |
-| A_TEXT.back | 返回／取消 | BACK | BACK； |
-| A_TEXT.done | 完成输入 | BACK | BACK； |
+| A_TEXT.back | 返回／取消 | BACK | BACK，丢弃本次名称编辑，回调用页或原菜单 |
+| A_TEXT.done | 完成输入 | BACK | BACK，按来源保存名称或更新上一级草稿，再返回对应上下文 |
 | A_TEXT.sample | 活动名称输入框 | SELF | STATE；fieldText=亮马河漫步 |
 | A_SEARCH.back | 返回／取消 | BACK | BACK； |
 | A_SEARCH.query | 搜索亮马河 | SELF | STATE；searchQuery=亮马河 |

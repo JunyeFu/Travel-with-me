@@ -29,6 +29,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,7 +79,7 @@ import kotlin.math.max
 private const val BeijingExample = "demo-trip-bj-may"
 private val RiverExamplePoint = AmapCoordinate(116.4788, 39.949254)
 
-/** One feature host, eleven real states. The root owner supplies navigation and map rendering. */
+/** One feature host for the itinerary states. The root owner supplies navigation and map rendering. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ItineraryHost(
@@ -93,6 +94,10 @@ fun ItineraryHost(
 ) {
     val core by model.workspace.collectAsStateWithLifecycle()
     val extensions by model.extensions.collectAsStateWithLifecycle()
+    val formPageState = rememberSaveableStateHolder()
+    LaunchedEffect(model.form == null) {
+        if (model.form == null) formPageState.removeState(ItineraryPage.E04.name)
+    }
     val timelineState = rememberSaveable(tripId, dayId, saver = LazyListState.Saver) { LazyListState() }
     val shownTripId = when (model.page) {
         ItineraryPage.H01 -> tripId
@@ -185,7 +190,11 @@ fun ItineraryHost(
             topActions = { WarmActionButton("完成", { model.commitCustom() }, style = WarmActionStyle.text) }) {
             CustomFields(model, located!!.event); Feedback(model.message)
         }
-        ItineraryPage.E04 -> {
+        ItineraryPage.A_TEXT -> {
+            var name by rememberSaveable { mutableStateOf(model.form!!.title) }
+            WarmNamePage("活动名称", name, { name = it }, { model.finishActivityName(name) }, ::back, modifier)
+        }
+        ItineraryPage.E04 -> formPageState.SaveableStateProvider(ItineraryPage.E04.name) {
             val draft = model.form!!
             val preset = listOf(30, 60, 90).firstOrNull { minutes ->
                 draft.minimum.toDoubleOrNull() == minutes.toDouble() && draft.maximum.toDoubleOrNull() == minutes.toDouble()
@@ -196,7 +205,7 @@ fun ItineraryHost(
                 actions = { WarmActionButton("保存修改", { model.saveActivity() }, Modifier.fillMaxWidth()) }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     ActivityIconButton(ItineraryIcons.image(draft.icon), "选择活动图标") { model.openIcons(IconTarget.activity) }
-                    WarmInput(draft.title, { value -> model.updateForm { it.copy(title = value) } }, "活动名称", Modifier.weight(1f))
+                    WarmNameEntry("活动名称", draft.title, model::openActivityName, Modifier.weight(1f))
                 }
                 EditorInfoLink("地点", draft.placeName.ifBlank { "未匹配，点击搜索" }, WarmIcons.place) { model.openSearch() }
                 ItineraryDateField("${itineraryDay(trip, draft.dayId)} · ${formClock(draft)}") {

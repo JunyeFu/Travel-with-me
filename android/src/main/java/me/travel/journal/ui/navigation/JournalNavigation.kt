@@ -21,7 +21,7 @@ enum class JournalScreen(val pageId: String, val needsDay: Boolean = false) {
     TripSettings("A_SETTINGS"), DeleteTrip("delete-trip"), Guide("A_IMPORT"), Services("K10"),
     Share("A_SHARE"), Import("import-core"), History("A_HISTORY"), AssessmentResult("A_RESULT", true),
     DayBoundaries("A_DAY", true), DayArrange("S05", true), DayTransport("A_TRANSPORT", true),
-    Itinerary("D_SHOW"), Media("X11"), AssistantSettings("P09"), RenameTrip("trip-name"), DefaultNavigation("A_DEFAULTNAV"), ExploreHandoff("C07"),
+    Itinerary("D_SHOW"), Media("X11"), AssistantSettings("P09"), RenameTrip("A_TEXT"), TripManagement("trip-management"), DefaultNavigation("A_DEFAULTNAV"), ExploreHandoff("C07"),
     DayRoute("A_NAV"), SingleHandoff("A_HANDOFF"), DayJourney("A_DAYNAV"),
     AgentPreview("agent-preview"), AgentExportPreview("A_EXPORT"), DisplaySettings("A_DISPLAY"), ConnectionTest("A_TEST"),
     LibraryImportSource("A_IMPORT_SOURCE"), LibraryManageTrips("A_TRIP_MANAGE")

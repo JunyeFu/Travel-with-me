@@ -20,7 +20,7 @@ import org.json.JSONObject
 
 enum class DetailOrigin { H01, M02 }
 data class ActivityRef(val tripId: String, val dayId: String, val eventId: String, val detailOrigin: DetailOrigin = DetailOrigin.H01)
-enum class ItineraryPage { H01, D_SHOW, D_EDIT, E04, A_ICONS, A_CUSTOM, A_SEARCH, A_TIME, A_APPOINTMENT, A_MENU, A_ADD }
+enum class ItineraryPage { H01, D_SHOW, D_EDIT, E04, A_ICONS, A_CUSTOM, A_SEARCH, A_TIME, A_APPOINTMENT, A_MENU, A_ADD, A_TEXT }
 enum class IconTarget { activity, custom }
 enum class TimeCaller { activity, appointment }
 data class LocatedActivity(val dayId: String, val event: JSONObject)
@@ -137,6 +137,15 @@ class ItineraryViewModel(
         editorReturn = page; page = ItineraryPage.E04; message = ""; rememberState()
     }
     fun updateForm(change: (ActivityForm) -> ActivityForm) { form = form?.let(change); message = ""; rememberState() }
+    fun openActivityName() {
+        page = ItineraryPage.A_TEXT
+        rememberState()
+    }
+    fun finishActivityName(name: String) {
+        updateForm { it.copy(title = name) }
+        page = ItineraryPage.E04
+        rememberState()
+    }
     fun chooseFormDay(id: String) = updateForm { it.copy(dayId = id, anchorId = it.anchorId.takeIf { _ -> id == it.sourceDayId }) }
     fun saveActivity(): MutationResult {
         val draft = form ?: return MutationResult(MutationStatus.unchanged)
@@ -327,6 +336,7 @@ class ItineraryViewModel(
             ItineraryPage.A_SEARCH -> { cancelRequests(); page = searchReturn; if (searchReturn == ItineraryPage.A_ADD) form = null }
             ItineraryPage.A_TIME -> { page = if (time?.caller == TimeCaller.appointment) ItineraryPage.A_APPOINTMENT else ItineraryPage.E04; time = null }
             ItineraryPage.A_APPOINTMENT -> { appointment = null; page = ItineraryPage.E04 }
+            ItineraryPage.A_TEXT -> page = ItineraryPage.E04
             ItineraryPage.E04 -> { form = null; page = editorReturn }
             ItineraryPage.A_MENU -> page = menuReturn
             ItineraryPage.A_ADD -> { form = null; page = addReturn }

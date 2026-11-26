@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -20,9 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -37,16 +32,12 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -61,7 +52,6 @@ import me.travel.journal.ui.components.WarmCenteredTopBar
 import me.travel.journal.ui.components.WarmIcons
 import me.travel.journal.ui.components.WarmInlineInput
 import me.travel.journal.ui.components.WarmTopBar
-import me.travel.journal.ui.components.warmFieldFrame
 import org.json.JSONObject
 
 internal object LibraryIcons {
@@ -78,56 +68,9 @@ internal object LibraryIcons {
 }
 
 @Composable
-internal fun LibraryHeader(title: String, onBack: (() -> Unit)?, withDone: Boolean = false, action: @Composable RowScope.() -> Unit = {}) {
+internal fun LibraryHeader(title: String, onBack: (() -> Unit)?, action: @Composable RowScope.() -> Unit = {}) {
     if (onBack == null) WarmTopBar(title, actions = action)
-    else WarmCenteredTopBar(title, onBack, endSlotWidth = if (withDone) 88.dp else 48.dp, actions = action)
-}
-
-@Composable
-private fun NameOutline(modifier: Modifier = Modifier, focused: Boolean = false, enabled: Boolean, content: @Composable () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Box(modifier.fillMaxWidth().heightIn(min = 56.dp).warmFieldFrame(focused, enabled, 12.dp)
-            .padding(horizontal = 16.dp, vertical = 16.dp), contentAlignment = Alignment.CenterStart) {
-            content()
-        }
-        Text("行程名称", Modifier.offset(x = 11.dp, y = (-9).dp).background(colors.background).padding(horizontal = 4.dp),
-            style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-    }
-}
-
-@Composable
-internal fun NameEntry(name: String, onClick: () -> Unit, enabled: Boolean) {
-    NameOutline(Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick), enabled = enabled) {
-        Text(name.ifBlank { "填写名称" }, style = MaterialTheme.typography.bodyLarge,
-            color = if (name.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-            maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
-internal fun NameEditor(name: String, onName: (String) -> Unit, onDone: () -> Unit, enabled: Boolean) {
-    val focus = remember { FocusRequester() }
-    val keyboard = LocalSoftwareKeyboardController.current
-    var focused by remember { mutableStateOf(false) }
-    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(name, TextRange(name.length))) }
-    BasicTextField(field, { field = it; onName(it.text) },
-        Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { focused = it.isFocused }
-            .testTag("library-name").semantics { contentDescription = "行程名称" },
-        enabled = enabled, singleLine = true,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = {
-            if (enabled && field.text.isNotBlank()) { keyboard?.hide(); onDone() }
-        }),
-        decorationBox = { input -> NameOutline(focused = focused, enabled = enabled, content = input) })
-    LaunchedEffect(Unit) {
-        if (enabled) {
-            focus.requestFocus()
-            keyboard?.show()
-        }
-    }
+    else WarmCenteredTopBar(title, onBack, actions = action)
 }
 
 @Composable

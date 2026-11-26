@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -55,6 +56,7 @@ fun ConversationHistoryScreen(
     modifier: Modifier = Modifier,
 ) {
     val archive by actions.store.state.collectAsState()
+    val historyScroll = rememberLazyListState()
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -80,7 +82,7 @@ fun ConversationHistoryScreen(
     }
     fun back() {
         when {
-            selectedId != null && panel != "menu" -> panel = "menu"
+            selectedId != null && panel != "menu" -> if (!busy) { panel = "menu"; error = null }
             selectedId != null -> selectedId = null
             searching -> { searching = false; query = ""; keyboard?.hide() }
             else -> onBack()
@@ -95,6 +97,13 @@ fun ConversationHistoryScreen(
         }
     }
     LaunchedEffect(selectedId, selected?.id) { if (selectedId != null && selected == null) selectedId = null }
+
+    if (selected != null && panel == "rename") {
+        WarmNamePage("会话名称", name, { name = it; error = null }, onDone = {
+            perform({ actions.rename(selected.id, name) }) { selectedId = null }
+        }, onBack = ::back, modifier = modifier, enabled = !busy, errorMessage = error.orEmpty())
+        return
+    }
 
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
         .imePadding().testTag("conversation-history")) {
@@ -135,7 +144,7 @@ fun ConversationHistoryScreen(
         }
         val conversations = archive?.conversations.orEmpty()
         if (archive == null) Text("会话文件无法读取，原文件已保留", Modifier.padding(12.dp))
-        else LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(
+        else LazyColumn(Modifier.weight(1f), state = historyScroll, contentPadding = PaddingValues(
             start = 12.dp, end = 12.dp, top = preferences.verticalGapDp.dp, bottom = 12.dp,
         )) {
             if (searching) {
@@ -187,13 +196,6 @@ fun ConversationHistoryScreen(
                     style = WarmActionStyle.text)
             }
         }
-        "rename" -> AlertDialog(onDismissRequest = { panel = "menu" }, title = { Text("重命名") },
-            text = { Column {
-                WarmInput(name, { name = it }, "会话名称", Modifier.testTag("conversation-rename"))
-                if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error)
-            } }, confirmButton = {
-                TextButton({ perform({ actions.rename(selected.id, name) }) { selectedId = null } }, enabled = !busy && name.isNotBlank()) { Text("保存") }
-            }, dismissButton = { TextButton({ panel = "menu" }) { Text("取消") } })
         "delete" -> BasicAlertDialog(
             onDismissRequest = { panel = "menu"; error = null },
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 12.dp),
