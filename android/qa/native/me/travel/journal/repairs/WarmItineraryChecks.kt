@@ -486,39 +486,43 @@ object WarmItineraryChecks {
                 obj("file" to "$shot.png", "visibleFrame" to visibleFrame().toShortString(), "density" to density.get(), "label" to renderedLabel))
         }
         fun timeDialog(label: String, hour: String, minute: String, nextDay: Boolean? = null) {
-            val previous = main(instrumentation) { if (label == "结束时间") model.time?.end else model.time?.start }
-            val previousNextDay = previous != null && previous >= 1440
+            fun current() = main(instrumentation) { if (label == "结束时间") model.time?.end else model.time?.start }
+            val previousNextDay = (current() ?: 0.0) >= 1440
             val expected = hour.toInt() * 60 + minute.toInt() + if (nextDay ?: previousNextDay) 1440 else 0
             click(label)
-            await { nodes().any { it.viewIdResourceName == "android:id/toggle_mode" && it.isVisibleToUser } }
-            val toggle = checkNotNull(nodes().firstOrNull { it.viewIdResourceName == "android:id/toggle_mode" && it.isVisibleToUser })
-            val dialogWindow = toggle.windowId
-            tap(toggle)
-            val deadline = SystemClock.uptimeMillis() + 5_000
-            await(deadline) { nodes().count { it.windowId == dialogWindow && it.isEditable && it.isVisibleToUser } >= 2 }
-            for ((id, value) in listOf("input_hour" to hour, "input_minute" to minute)) {
-                val field = checkNotNull(nodes().firstOrNull { it.windowId == dialogWindow && it.viewIdResourceName == "android:id/$id" && it.isEditable && it.isVisibleToUser })
-                kotlin.check(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
-                    putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, value)
-                }))
+            await { find("选择$label") != null }
+            val sheetWindow = checkNotNull(find("选择$label")).windowId
+            fun pick(unit: String, value: String) {
+                val field = checkNotNull(nodes().firstOrNull {
+                    it.windowId == sheetWindow && it.isVisibleToUser && it.contentDescription?.startsWith("$unit ") == true
+                })
+                val current = field.contentDescription.toString().substringAfter(' ').toInt()
+                if (current == value.toInt()) return
+                val previousWindows = automation.windows.map { it.id }.toSet()
+                tap(field)
+                await { nodes().any { it.windowId !in previousWindows && it.isScrollable } }
+                val popupWindow = checkNotNull(nodes().firstOrNull { it.windowId !in previousWindows && it.isScrollable }).windowId
+                val scroll = if (value.toInt() > current) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+                for (attempt in 0..16) {
+                    val option = nodes().firstOrNull { it.windowId == popupWindow && it.isVisibleToUser && matches(it, value) }
+                    if (option != null) {
+                        val control = checkNotNull(controlAncestor(option))
+                        kotlin.check(control.performAction(AccessibilityNodeInfo.ACTION_CLICK)) { "$unit $value did not accept selection" }
+                        await { find("$unit $value") != null }
+                        return
+                    }
+                    val list = checkNotNull(nodes().firstOrNull { it.windowId == popupWindow && it.isScrollable })
+                    kotlin.check(list.performAction(scroll)) { "$unit $value could not be reached" }
+                    SystemClock.sleep(200)
+                }
+                error("$unit $value did not appear")
             }
-            if (nextDay != null && nextDay != previousNextDay) {
-                val target = if (previousNextDay) "改为当天" else "设为次日"
-                val toggleDay = checkNotNull(find(target)?.takeIf { it.windowId == dialogWindow })
-                kotlin.check(toggleDay.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                await(deadline) { find(if (nextDay) "改为当天" else "设为次日") != null }
-            }
-            lastTarget = "$label：确认时间"
-            val confirm = checkNotNull(nodes().firstOrNull {
-                it.windowId == dialogWindow && it.viewIdResourceName == "android:id/button1" && it.isVisibleToUser && it.isEnabled
-            })
-            kotlin.check(confirm.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-            await(deadline) {
-                val closed = automation.windows.none { it.id == dialogWindow }
-                val updated = main(instrumentation) { (if (label == "结束时间") model.time?.end else model.time?.start) == expected.toDouble() }
-                lastTap?.put("dialogClosed", closed)?.put("clockUpdated", updated)
-                closed && updated
-            }
+            pick("小时", hour)
+            pick("分钟", minute)
+            if (nextDay != null && nextDay != previousNextDay) click("次日")
+            val confirm = checkNotNull(nodes().firstOrNull { it.windowId == sheetWindow && it.isVisibleToUser && matches(it, "确认") })
+            tap(checkNotNull(controlAncestor(confirm)))
+            await { find("选择$label") == null && current() == expected.toDouble() }
         }
         try {
             main(instrumentation) {

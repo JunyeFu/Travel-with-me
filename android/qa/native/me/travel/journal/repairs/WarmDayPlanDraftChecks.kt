@@ -197,6 +197,18 @@ object WarmDayPlanDraftChecks {
         stored = snapshot(actions)
         val event = stored.day.getJSONArray("events").getJSONObject(0)
         check("B03-stay-exact-fields-one-commit", saved.accepted && event.getJSONObject("visit").getInt("min") == 45 && event.getJSONObject("visit").getInt("max") == 90 && event.isNull("fixedStart"))
+        val arrival = DayScheduleDraft(key).apply { appointment("a", "00:15", true) }
+        check("UI-92-enabled-arrival-stores-next-day-offset", actions.saveSchedule(arrival).accepted &&
+            snapshot(actions).day.getJSONArray("events").getJSONObject(0).getInt("fixedStart") == 1455)
+        val disabled = DayScheduleDraft(key).apply { appointment("a", "00:15", true, enabled = false) }
+        val formalBeforeDisable = workspace.raw.value
+        val disabledEvent = actions.project(snapshot(actions), disabled).day.getJSONArray("events").getJSONObject(0)
+        check("UI-92-disabled-appointment-retains-minute-in-draft", disabledEvent.getInt("fixedStart") == 1455 &&
+            disabled.eventEdits.getValue("a").values.getString("fixedText") == "00:15" &&
+            disabled.eventEdits.getValue("a").values.getBoolean("fixedNextDay") && workspace.raw.value == formalBeforeDisable)
+        check("UI-92-off-commit-clears-fixed-start-without-changing-visit", actions.saveSchedule(disabled).accepted &&
+            snapshot(actions).day.getJSONArray("events").getJSONObject(0).let { it.isNull("fixedStart") &&
+                it.getJSONObject("visit").getInt("min") == 45 && it.getJSONObject("visit").getInt("max") == 90 })
         val invalid = DayScheduleDraft(key).apply { visit("a", "min", "-1"); mode(DayLegKey("start", "a"), "driving") }
         val beforeInvalid = workspace.raw.value
         check("B03-invalid-no-half-save", actions.saveSchedule(invalid).status == MutationStatus.invalid_input && workspace.raw.value == beforeInvalid)
