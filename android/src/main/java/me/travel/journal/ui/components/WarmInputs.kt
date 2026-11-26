@@ -11,10 +11,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
@@ -22,16 +26,30 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 private val FieldOutline = Color(0xFF9B8A7A)
-private val FieldShape = RoundedCornerShape(13.dp)
+private val FieldRadius = 13.dp
+private val FieldShape = RoundedCornerShape(FieldRadius)
+
+private fun Modifier.fieldFocusRing(active: Boolean, color: Color, radius: Dp, topInset: Dp = 0.dp): Modifier =
+    if (!active) this else drawBehind {
+        val top = topInset.roundToPx().toFloat()
+        for ((width, alpha) in listOf(5.dp to .08f, 2.dp to .16f)) {
+            val spread = width.toPx()
+            drawRoundRect(color.copy(alpha = alpha), Offset(-spread / 2, top - spread / 2),
+                Size(size.width + spread, size.height - top + spread), CornerRadius(radius.toPx() + spread / 2),
+                style = Stroke(spread))
+        }
+    }
 
 @Composable
 internal fun Modifier.warmFieldFrame(
-    focused: Boolean, enabled: Boolean, shape: Shape = FieldShape,
+    focused: Boolean, enabled: Boolean, radius: Dp = FieldRadius,
     tinted: Boolean = false,
 ): Modifier {
     val colors = MaterialTheme.colorScheme
     val active = focused && enabled
-    return background(if (tinted || !enabled) colors.primaryContainer else colors.surface, shape)
+    val shape = RoundedCornerShape(radius)
+    return fieldFocusRing(active, colors.primary, radius)
+        .background(if (tinted || !enabled) colors.primaryContainer else colors.surface, shape)
         .border(if (active) 2.dp else 1.dp, if (active) colors.primary else FieldOutline, shape)
 }
 
@@ -46,8 +64,11 @@ fun WarmInput(
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
+    var focused by remember { mutableStateOf(false) }
+    val focusColor = if (isError) colors.error else colors.primary
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(value, onValueChange, Modifier.fillMaxWidth().heightIn(min = 64.dp),
+        OutlinedTextField(value, onValueChange, Modifier.fillMaxWidth().heightIn(min = 68.dp)
+            .onFocusChanged { focused = it.isFocused }.fieldFocusRing(focused && enabled, focusColor, FieldRadius, 8.dp),
             enabled = enabled, textStyle = MaterialTheme.typography.bodyLarge,
             label = { Text(label, style = MaterialTheme.typography.bodySmall) },
             isError = isError, singleLine = singleLine, minLines = minLines, maxLines = maxLines,
@@ -105,10 +126,11 @@ internal fun WarmSearchInput(
     query: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier,
     inputModifier: Modifier = Modifier, enabled: Boolean = true, placeholder: String = label,
     onClear: () -> Unit = { onChange("") }, onSearch: (() -> Unit)? = null, searchButtonLabel: String? = "搜索",
+    cornerRadius: Dp = 12.dp,
 ) {
     var focused by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(cornerRadius)
     SearchBar(inputField = {
         SearchBarDefaults.InputField(query, onChange, onSearch = { onSearch?.invoke() },
             expanded = false, onExpandedChange = {}, enabled = enabled,
@@ -126,7 +148,7 @@ internal fun WarmSearchInput(
                 }
             },
             colors = SearchBarDefaults.inputFieldColors(cursorColor = colors.primary))
-    }, expanded = false, onExpandedChange = {}, modifier = modifier.fillMaxWidth().warmFieldFrame(focused, enabled, shape, tinted = true),
+    }, expanded = false, onExpandedChange = {}, modifier = modifier.fillMaxWidth().warmFieldFrame(focused, enabled, cornerRadius, tinted = true),
         shape = shape, colors = SearchBarDefaults.colors(containerColor = Color.Transparent),
         tonalElevation = 0.dp, shadowElevation = 0.dp, windowInsets = WindowInsets(0, 0, 0, 0)) {}
 }

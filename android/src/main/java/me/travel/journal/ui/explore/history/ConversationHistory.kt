@@ -231,7 +231,7 @@ private fun ConversationSearchField(
     val keyboard = LocalSoftwareKeyboardController.current
     WarmSearchInput(query, onQueryChange, "会话搜索关键词", modifier,
         inputModifier = Modifier.focusRequester(focus).testTag("conversation-search"),
-        placeholder = "搜索会话", onSearch = { keyboard?.hide() }, searchButtonLabel = null)
+        placeholder = "搜索会话", onSearch = { keyboard?.hide() }, searchButtonLabel = null, cornerRadius = 18.dp)
 }
 
 @Composable

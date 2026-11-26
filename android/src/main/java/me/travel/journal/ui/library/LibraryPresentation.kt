@@ -85,10 +85,9 @@ internal fun LibraryHeader(title: String, onBack: (() -> Unit)?, withDone: Boole
 
 @Composable
 private fun NameOutline(modifier: Modifier = Modifier, focused: Boolean = false, enabled: Boolean, content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Box(modifier.fillMaxWidth().heightIn(min = 56.dp).warmFieldFrame(focused, enabled, shape)
+        Box(modifier.fillMaxWidth().heightIn(min = 56.dp).warmFieldFrame(focused, enabled, 12.dp)
             .padding(horizontal = 16.dp, vertical = 16.dp), contentAlignment = Alignment.CenterStart) {
             content()
         }
