@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import java.io.File
@@ -110,8 +111,10 @@ internal fun TripCover(
                 .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 2.dp),
                 verticalArrangement = Arrangement.SpaceBetween) {
                 Column(Modifier.padding(horizontal = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    if (title.isNotEmpty()) Text(title, color = textColor, style = MaterialTheme.typography.titleLarge)
-                    if (subtitle.isNotEmpty()) Text(subtitle, color = textColor, style = MaterialTheme.typography.bodySmall)
+                    if (title.isNotEmpty()) Text(title, color = textColor, style = MaterialTheme.typography.titleLarge,
+                        maxLines = 4, overflow = TextOverflow.Ellipsis)
+                    if (subtitle.isNotEmpty()) Text(subtitle, color = textColor, style = MaterialTheme.typography.bodySmall,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 if (actionLabel != null) {
                     Box(Modifier.padding(top = 4.dp).heightIn(min = 48.dp)
