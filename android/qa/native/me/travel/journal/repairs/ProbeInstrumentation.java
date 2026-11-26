@@ -87,6 +87,7 @@ public class ProbeInstrumentation extends Instrumentation {
                 case "capability-parity-draft-rework": selected=WarmCapabilityParityChecks.runDraftRework(getTargetContext());break;
                 case "capability-parity-sdk-root": selected=WarmCapabilityParityChecks.runSdkRoot(this);break;
                 case "explore": selected=WarmExploreChecks.run(getTargetContext());break;
+                case "explore-bubble-ui": selected=WarmExploreChecks.runBubbleUi(this);break;
                 case "explore-rework-seed": selected=WarmExploreReworkChecks.seedUi(getTargetContext());break;
                 case "explore-rework-place": selected=WarmExploreReworkChecks.placeUi(this);break;
                 case "explore-rework-restore-seed":

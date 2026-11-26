@@ -8,15 +8,18 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -28,7 +31,8 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.ViewCompat
@@ -64,13 +68,13 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
     val profileRaw by profiles.raw.collectAsState()
     val core by workspace.raw.collectAsState()
     val modelId by preferences.deepSeekModelId.collectAsState(initial = "")
+    val bubbleColors by preferences.chatBubbleColors.collectAsState(initial = ChatBubbleColors())
     val s = model.state
     val conversation = archive?.conversations?.firstOrNull { it.id == s.conversationId }
     val currentProgress = progress[s.conversationId]
     val running = conversation?.runs?.any { it.state in setOf(ConversationRunState.receiving, ConversationRunState.executing_tool, ConversationRunState.waiting_user) } == true
     val controlsLocked = workspaceBusy || s.busy || !s.ready
     val gaps = LocalDisplayPreferences.current
-    val reduced = LocalReduceMotion.current
     val view = LocalView.current
     val latestImeCallback by rememberUpdatedState(onImeVisible)
     val latestGate by rememberUpdatedState(workspaceBusy)
@@ -92,29 +96,7 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
     val scope = rememberCoroutineScope()
     val entries = remember(conversation) { conversation?.let(::exploreEntries).orEmpty() }
     val stream = conversation?.let { visibleStream(it, currentProgress) }.orEmpty()
-    val list = key(conversation?.id) { rememberLazyListState() }
-    var follow by key(conversation?.id) { rememberSaveable { mutableStateOf(true) } }
-    val scrollIntent = remember(list) { object : NestedScrollConnection {
-        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-            if (source == NestedScrollSource.UserInput && available.y > 0) follow = false
-            return Offset.Zero
-        }
-        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-            if (source == NestedScrollSource.UserInput && !list.canScrollForward) follow = true
-            return Offset.Zero
-        }
-    } }
-    LaunchedEffect(list) {
-        snapshotFlow { list.layoutInfo.totalItemsCount > 0 && !list.canScrollForward }
-            .collect { atBottom -> if (atBottom) follow = true }
-    }
-    LaunchedEffect(entries.size, stream.length, currentProgress?.phase, conversation?.id) {
-        withFrameNanos { }
-        if (follow && list.layoutInfo.totalItemsCount > 0) {
-            val last = list.layoutInfo.totalItemsCount - 1
-            if (reduced) list.scrollToItem(last) else list.animateScrollToItem(last)
-        }
-    }
+    val positions = rememberSaveableStateHolder()
     val user = remember(profileRaw) { profiles.profile(ProfileRole.user) }
     val assistant = remember(profileRaw) { profiles.profile(ProfileRole.assistant) }
     fun open(request: AgentSystemRequest) {
@@ -131,58 +113,70 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
             WarmIconButton(ItineraryIcons.settings, "助手设置", { model.leavePresentation(); onSettings() })
         }
         if (conversation != null) ConversationContextPanel(conversation.id, conversations,
-            remember(core) { workspace.snapshot() }, Modifier.padding(horizontal = 16.dp))
-        LazyColumn(Modifier.weight(1f).fillMaxWidth().nestedScroll(scrollIntent).testTag("explore-messages"), state = list,
-            contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
-            if (archive == null) item { Text("会话文件无法读取，原文件已保留", style = MaterialTheme.typography.bodyLarge) }
-            else if (conversation == null) item {
-                WarmActionButton("新建会话", model::newConversation, Modifier.fillMaxWidth(), enabled = !controlsLocked)
-            }
-            items(entries, key = { it.id }) { entry ->
-                when (entry) {
-                    is ExploreEntry.Message -> {
-                        val identity = if (entry.value.role == ConversationRole.user) user else assistant
-                        ExploreIdentity(identity?.optString("name")?.takeIf(String::isNotBlank)
-                            ?: if (entry.value.role == ConversationRole.user) "用户" else "助手",
-                            exploreAvatar(identity), assets)
-                        WarmCard { Text(entry.value.text, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph)) }
+            remember(core) { workspace.snapshot() }, Modifier.padding(horizontal = 16.dp), compact = true)
+        Box(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp, bottom = 8.dp).clipToBounds()) {
+            positions.SaveableStateProvider(conversation?.id.orEmpty()) {
+                ExploreMessageViewport(entries.size, stream.length, currentProgress?.phase) {
+                    if (archive == null) item { Text("会话文件无法读取，原文件已保留", style = MaterialTheme.typography.bodyLarge) }
+                    else if (conversation == null) item {
+                        WarmActionButton("新建会话", model::newConversation, Modifier.fillMaxWidth(), enabled = !controlsLocked)
                     }
-                    is ExploreEntry.Card -> ExploreCard(conversation!!, entry.value, model, assets, assessment, workspace,
-                        pending.filter { request -> runner.isPending(request) && conversations.tool(request.conversationId, request.runId, request.toolCallId)?.state == ConversationToolState.waiting_user },
-                        enabled = !controlsLocked, onTarget = { target ->
-                            if (!latestGate) { model.leavePresentation(); latestCardDispatch(target) }
-                        }, onRequest = ::open)
+                    itemsIndexed(entries, key = { _, entry -> entry.id }) { index, entry ->
+                        when (entry) {
+                            is ExploreEntry.Message -> {
+                                val isUser = entry.value.role == ConversationRole.user
+                                ExploreMessage(entry.value.text, if (isUser) user else assistant, isUser, bubbleColors, assets, selectable = true)
+                            }
+                            is ExploreEntry.Card -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                val previous = entries.getOrNull(index - 1)
+                                val assistantRun = when (previous) {
+                                    is ExploreEntry.Message -> previous.value.runId.takeIf { previous.value.role == ConversationRole.assistant }
+                                    is ExploreEntry.Card -> previous.value.runId
+                                    null -> null
+                                }
+                                if (assistantRun != entry.value.runId) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        MessageAvatar(exploreAvatar(assistant), false, assets)
+                                        MessageName(assistant, false)
+                                    }
+                                }
+                                ExploreCard(conversation!!, entry.value, model, assets, assessment, workspace,
+                                    pending.filter { request -> runner.isPending(request) && conversations.tool(request.conversationId, request.runId, request.toolCallId)?.state == ConversationToolState.waiting_user },
+                                    enabled = !controlsLocked, onTarget = { target ->
+                                        if (!latestGate) { model.leavePresentation(); latestCardDispatch(target) }
+                                    }, onRequest = ::open)
+                            }
+                        }
+                    }
+                    if (stream.isNotEmpty()) item(key = "stream") {
+                        ExploreMessage(stream, assistant, false, bubbleColors, assets, selectable = false)
+                    }
+                    currentProgress?.let { p -> item(key = "progress") {
+                        val label = when (p.phase) {
+                            AgentPhase.receiving -> "正在回复"
+                            AgentPhase.executing_tool -> "正在处理"
+                            AgentPhase.waiting_user -> "等待你的操作"
+                            AgentPhase.cancelled -> "已停止"
+                            AgentPhase.failed -> "本次未完成"
+                            AgentPhase.interrupted -> "回复已中断"
+                            AgentPhase.needs_verification -> "结果待核实"
+                            AgentPhase.completed -> ""
+                        }
+                        if (label.isNotEmpty()) Text(label, style = MaterialTheme.typography.bodyLarge)
+                        if (p.message.isNotBlank()) Text(p.message, style = MaterialTheme.typography.bodyLarge)
+                        if (p.canContinueSavedResult) WarmActionButton("继续已保存结果", { model.continueSaved(modelId, p.runId) },
+                            enabled = !controlsLocked, style = WarmActionStyle.tonal)
+                    } }
+                    if (s.message.isNotBlank()) item(key = "message") { Text(s.message, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error) }
+                    item(key = "tail") { Spacer(Modifier.height(1.dp)) }
                 }
             }
-            if (stream.isNotEmpty()) item(key = "stream") {
-                ExploreIdentity(assistant?.optString("name")?.takeIf(String::isNotBlank) ?: "助手",
-                    exploreAvatar(assistant), assets)
-                WarmCard { Text(stream, style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph)) }
-            }
-            currentProgress?.let { p -> item(key = "progress") {
-                val label = when (p.phase) {
-                    AgentPhase.receiving -> "正在回复"
-                    AgentPhase.executing_tool -> "正在处理"
-                    AgentPhase.waiting_user -> "等待你的操作"
-                    AgentPhase.cancelled -> "已停止"
-                    AgentPhase.failed -> "本次未完成"
-                    AgentPhase.interrupted -> "回复已中断"
-                    AgentPhase.needs_verification -> "结果待核实"
-                    AgentPhase.completed -> ""
-                }
-                if (label.isNotEmpty()) Text(label, style = MaterialTheme.typography.bodyLarge)
-                if (p.message.isNotBlank()) Text(p.message, style = MaterialTheme.typography.bodyLarge)
-                if (p.canContinueSavedResult) WarmActionButton("继续已保存结果", { model.continueSaved(modelId, p.runId) },
-                    enabled = !controlsLocked, style = WarmActionStyle.tonal)
-            } }
-            if (s.message.isNotBlank()) item(key = "message") { Text(s.message, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error) }
-            item(key = "tail") { Spacer(Modifier.height(1.dp)) }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
             WarmIconButton(ItineraryIcons.plus, "添加内容", { model.sheet(ExploreSheet.attachments) })
-            OutlinedTextField(s.input, model::input, Modifier.weight(1f).heightIn(min = 56.dp).testTag("explore-input"),
-                enabled = conversation != null && !workspaceBusy, maxLines = 5, label = { Text("输入消息") })
+            WarmInput(s.input, model::input, "输入消息", Modifier.weight(1f).testTag("explore-input"),
+                enabled = conversation != null && !workspaceBusy, maxLines = 3)
             if (running) WarmActionButton("停止", model::stop, enabled = !controlsLocked)
             else WarmActionButton("发送", { model.send(modelId) }, enabled = !controlsLocked && s.input.isNotBlank() && conversation != null)
         }
@@ -210,20 +204,86 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
 }
 
 @Composable
-private fun ExploreIdentity(name: String, avatar: String?, assets: AssetStore) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        ExploreAsset(avatar, assets, Modifier.size(32.dp).clip(CircleShape))
-        Text(name, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall)
+private fun ExploreMessageViewport(entryCount: Int, streamLength: Int, phase: AgentPhase?, content: LazyListScope.() -> Unit) {
+    val list = rememberLazyListState()
+    var follow by rememberSaveable { mutableStateOf(true) }
+    val reduced = LocalReduceMotion.current
+    val scrollIntent = remember(list) { object : NestedScrollConnection {
+        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+            if (source == NestedScrollSource.UserInput && available.y > 0) follow = false
+            return Offset.Zero
+        }
+        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+            if (source == NestedScrollSource.UserInput && !list.canScrollForward) follow = true
+            return Offset.Zero
+        }
+    } }
+    LaunchedEffect(list) {
+        snapshotFlow { list.layoutInfo.totalItemsCount > 0 && !list.canScrollForward }
+            .collect { atBottom -> if (atBottom) follow = true }
+    }
+    LaunchedEffect(entryCount, streamLength, phase) {
+        withFrameNanos { }
+        if (follow && list.layoutInfo.totalItemsCount > 0) {
+            val last = list.layoutInfo.totalItemsCount - 1
+            if (reduced) list.scrollToItem(last) else list.animateScrollToItem(last)
+        }
+    }
+    LazyColumn(Modifier.fillMaxSize().nestedScroll(scrollIntent).testTag("explore-messages"), state = list,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(LocalDisplayPreferences.current.verticalGapDp.dp), content = content)
+}
+
+@Composable
+private fun ExploreMessage(text: String, identity: org.json.JSONObject?, isUser: Boolean, colors: ChatBubbleColors,
+    assets: AssetStore, selectable: Boolean) {
+    val avatar = exploreAvatar(identity)
+    if (isUser) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            MessageName(identity, true, Modifier.padding(end = 40.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                    ExploreBubble(text, colors.background(true), selectable)
+                }
+                MessageAvatar(avatar, true, assets)
+            }
+        }
+    } else {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MessageAvatar(avatar, false, assets)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                MessageName(identity, false)
+                ExploreBubble(text, colors.background(false), selectable)
+            }
+        }
     }
 }
 
 @Composable
-internal fun ExploreAsset(assetId: String?, assets: AssetStore, modifier: Modifier) {
+private fun MessageName(identity: org.json.JSONObject?, isUser: Boolean, modifier: Modifier = Modifier) {
+    val role = if (isUser) "我的消息" else "助手消息"
+    val name = identity?.optString("name")?.takeIf(String::isNotBlank) ?: if (isUser) "我" else "助手"
+    Text(name, modifier.clearAndSetSemantics { contentDescription = "$name · $role" },
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun MessageAvatar(avatar: String?, isUser: Boolean, assets: AssetStore) {
+    val colors = MaterialTheme.colorScheme
+    Box(Modifier.size(32.dp).clip(CircleShape).background(if (isUser) colors.outlineVariant else colors.primaryContainer),
+        contentAlignment = Alignment.Center) {
+        ExploreAsset(avatar, assets, Modifier.fillMaxSize(), if (isUser) WarmIcons.walk else WarmIcons.explore)
+    }
+}
+
+@Composable
+internal fun ExploreAsset(assetId: String?, assets: AssetStore, modifier: Modifier, fallback: ImageVector? = null) {
     val bitmap by produceState<Bitmap?>(null, assetId) {
         value = if (assetId == null) null else withContext(Dispatchers.IO) { BitmapFactory.decodeFile(assets.file(assetId).path) }
     }
     val image = bitmap
-    if (image == null) Icon(WarmIcons.explore, null, modifier, tint = MaterialTheme.colorScheme.primary)
+    if (image == null && fallback != null) Icon(fallback, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    else if (image == null) Icon(WarmIcons.explore, null, modifier, tint = MaterialTheme.colorScheme.primary)
     else Image(image.asImageBitmap(), null, modifier, contentScale = ContentScale.Crop)
 }
 

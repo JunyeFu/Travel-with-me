@@ -1,0 +1,137 @@
+{
+  "default role layout and regions": {
+    "user": [
+      726,
+      368,
+      798,
+      421
+    ],
+    "assistant": [
+      147,
+      568,
+      219,
+      621
+    ],
+    "regions": {
+      "target": [
+        42,
+        210,
+        903,
+        336
+      ],
+      "messages": [
+        0,
+        357,
+        945,
+        1626
+      ],
+      "composer": [
+        168,
+        1668,
+        735,
+        1847
+      ]
+    },
+    "firstMessage": [
+      178,
+      458,
+      766,
+      521
+    ],
+    "selectionToolbarScreenshot": "360-copy-menu.png"
+  },
+  "target and history return": {
+    "contextPickerCancelled": true,
+    "historicalRoundTripAnchor": [
+      178,
+      458,
+      766,
+      521
+    ]
+  },
+  "settings preview save relaunch and reset": {
+    "separateDrafts": true,
+    "coldReopen": true,
+    "cancelResetKeepsFormal": true,
+    "confirmedReset": true
+  },
+  "structured result actions": {
+    "tripDestinationTitle": "五一北京行程",
+    "mapDestinationTitle": "五一北京行程",
+    "assessmentAndExportTitleBounds": [
+      [
+        74,
+        396,
+        242,
+        459
+      ],
+      [
+        74,
+        1027,
+        242,
+        1090
+      ]
+    ],
+    "filePreviewAndReturn": true,
+    "previewActionBefore": [
+      116,
+      1192,
+      200,
+      1255
+    ],
+    "previewActionAfter": [
+      116,
+      1192,
+      200,
+      1255
+    ]
+  },
+  "320dp 200% and keyboard": {
+    "regions": {
+      "target": [
+        42,
+        230,
+        798,
+        468
+      ],
+      "messages": [
+        0,
+        489,
+        840,
+        1288
+      ],
+      "composer": [
+        168,
+        1330,
+        568,
+        1567
+      ]
+    },
+    "withIme": {
+      "target": [
+        42,
+        230,
+        798,
+        468
+      ],
+      "messages": [
+        0,
+        489,
+        840,
+        836
+      ],
+      "composer": [
+        168,
+        878,
+        568,
+        1122
+      ]
+    },
+    "twoChoicesAndBack": true
+  },
+  "selected text copy and paste": {
+    "matchedSelection": true,
+    "pastedText": "时间，",
+    "screenshot": "360-copy-pasted.png"
+  }
+}

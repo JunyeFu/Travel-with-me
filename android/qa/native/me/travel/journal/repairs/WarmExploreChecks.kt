@@ -4,9 +4,15 @@ import android.content.Context
 import android.app.Instrumentation
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.Rect
 import android.net.Uri
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.Modifier
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelProvider
@@ -29,6 +35,7 @@ import me.travel.journal.ui.explore.chat.*
 import me.travel.journal.ui.library.ImportViewModel
 import me.travel.journal.ui.library.LibraryStage
 import me.travel.journal.ui.library.GuideState
+import me.travel.journal.ui.theme.WarmTheme
 import okhttp3.*
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -234,7 +241,10 @@ object WarmExploreChecks {
             preferenceScope.cancel()
         }
     }
-    @JvmStatic fun run(app: Context): JSONArray = runBlocking {
+    @JvmStatic fun run(app: Context): JSONArray = runChecks(app, null)
+    @JvmStatic fun runBubbleUi(instrumentation: Instrumentation): JSONArray = runChecks(instrumentation.targetContext, instrumentation)
+
+    private fun runChecks(app: Context, instrumentation: Instrumentation?): JSONArray = runBlocking {
         val result = pure()
         fun check(id: String, ok: Boolean) { result.put(obj("id" to "A04-" + id, "passed" to ok, "observed" to "private synthetic native state; no supplier/system UI")) }
         val g = Graph(app)
@@ -405,7 +415,7 @@ object WarmExploreChecks {
                     override fun read(sink: Buffer, byteCount: Long): Long {
                         if (part > 1) return -1
                         val value = if (part++ == 0) frame("受控流式分片") else {
-                            releaseStream.await(6, TimeUnit.SECONDS)
+                            releaseStream.await(15, TimeUnit.SECONDS)
                             if (chain.call().isCanceled()) throw IOException("controlled call cancelled")
                             frame("后续分片") + frame("", "stop") + "data: [DONE]\n\n"
                         }
@@ -421,14 +431,53 @@ object WarmExploreChecks {
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("synthetic").body(body).build()
         }.build()
         val streamed = Graph(app, streamingHttp)
+        var activity: ComponentActivity? = null
         try {
             streamed.credentials.writeCredential(Provider.DeepSeek, "synthetic-stream-only")
             streamed.bind()
             val id = streamed.conversations.create("真实Runner流式停止", ConversationContext.Global).entityId!!
             until { streamed.vm.state.conversationId == id }
+            if (instrumentation != null) {
+                streamed.preferences.saveChatBubbleColors(true, true)
+                val rendered = instrumentation.startActivitySync(Intent(app, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as ComponentActivity
+                activity = rendered
+                withContext(Dispatchers.Main) {
+                    rendered.setContent {
+                        WarmTheme(DisplayPreferences()) {
+                            ExploreChatPage(streamed.vm, streamed.conversations, streamed.runner, streamed.registry,
+                                streamed.profileStore, streamed.preferences, streamed.media, streamed.assets, streamed.workspace,
+                                streamed.assessment, onHistory = {}, onSettings = {}, onCardTarget = {},
+                                onNativeRequest = {}, onImeVisible = {}, workspaceBusy = false,
+                                modifier = Modifier.windowInsetsPadding(WindowInsets.systemBars))
+                        }
+                    }
+                }
+            }
             withContext(Dispatchers.Main) { streamed.vm.input("发送原文仍有记录"); streamed.vm.send("fixture-model") }
             until { streamed.runner.state.value[id]?.text == "受控流式分片" }
             check("real-runner-stream-reaches-visible-projection", visibleStream(streamed.conversation(), streamed.runner.state.value[id]) == "受控流式分片")
+            if (instrumentation != null) {
+                val automation = instrumentation.uiAutomation
+                fun visibleBounds(label: String): Rect? {
+                    fun find(node: AccessibilityNodeInfo): Rect? {
+                        if (node.isVisibleToUser && node.text?.toString() == label) return Rect().also(node::getBoundsInScreen)
+                        for (idx in 0 until node.childCount) node.getChild(idx)?.let { find(it)?.let { box -> return box } }
+                        return null
+                    }
+                    return automation.rootInActiveWindow?.let(::find)
+                }
+                until { visibleBounds("受控流式分片") != null && visibleBounds("发送原文仍有记录") != null && visibleBounds("停止") != null }
+                val incoming = requireNotNull(visibleBounds("受控流式分片"))
+                val outgoing = requireNotNull(visibleBounds("发送原文仍有记录"))
+                check("stream-actual-role-bubbles", incoming.centerX() < outgoing.centerX() && outgoing.top < incoming.top)
+                val screenshot = requireNotNull(automation.takeScreenshot())
+                try {
+                    File(app.filesDir, "qa-ui68-stream.png").outputStream().use { output ->
+                        kotlin.check(screenshot.compress(Bitmap.CompressFormat.PNG, 100, output))
+                    }
+                } finally { screenshot.recycle() }
+            }
             withContext(Dispatchers.Main) { streamed.vm.stop() }
             until { nativeCall?.isCanceled() == true }
             releaseStream.countDown()
@@ -437,6 +486,7 @@ object WarmExploreChecks {
                 streamed.conversation().messages.none { it.role == ConversationRole.assistant && it.text.contains("后续分片") } &&
                 visibleStream(streamed.conversation(), streamed.runner.state.value[id]).isEmpty())
         } finally {
+            activity?.let { rendered -> withContext(Dispatchers.Main) { rendered.finish() } }
             releaseStream.countDown(); streamed.close()
             streamingHttp.connectionPool.evictAll(); streamingHttp.dispatcher.executorService.shutdown()
         }
