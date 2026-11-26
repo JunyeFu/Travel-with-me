@@ -129,7 +129,8 @@ fun MapPage(
         }
 
         BoxWithConstraints(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-            val cardMaxHeight = maxHeight * .48f
+            // Keep room for the map viewport when the large-text card needs to scroll.
+            val cardMaxHeight = maxHeight * .40f
             val dates = listOf(null to "全部") + map.days.map { it.id to it.label } +
                 if (map.hasUnscheduled || selection.dayId == "") listOf("" to "未排期") else emptyList()
             Column(Modifier.fillMaxSize()) {
