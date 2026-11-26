@@ -134,14 +134,14 @@ fun LibraryPage(
     }
     s.replacement?.takeIf { ready }?.let { candidate ->
         val title = remember(candidate.json) { JSONObject(candidate.json).getString("title") }
-        LibraryImportDecision("替换当前草稿？", title,
+        LibraryImportDecision("替换草稿？", title,
             "确认后将使用新草稿。保留旧草稿可继续使用原有编辑、封面和攻略。",
             "确认替换", { model.resolveReplacement(true) }, "保留旧草稿", ::back, modifier)
         return
     }
     if (ready && needsGuideSetup) {
         val needsModel = s.guideState == GuideState.needs_model
-        LibraryImportDecision("导入文本或文件",
+        LibraryImportDecision("导入攻略",
             if (needsModel) "选择提取模型" else "缺少 DeepSeek 凭据",
             if (needsModel) "攻略与草稿已保留。选择模型后可继续提取。" else "攻略与草稿已保留。填写凭据后可回到导入。",
             if (needsModel) "打开导入参数" else "填写 DeepSeek 凭据", {
@@ -288,8 +288,10 @@ fun LibraryPage(
             }
         } }
         if (s.stage == LibraryStage.library) Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 22.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            WarmActionButton("新建行程", { model.enter(LibraryStage.new_trip) }, Modifier.weight(1f), enabled = !locked && workspace != null && !full)
-            WarmActionButton("导入行程", { model.enter(LibraryStage.import_trip) }, Modifier.weight(1f), enabled = !locked, style = WarmActionStyle.tonal)
+            WarmActionButton("新建行程", { model.enter(LibraryStage.new_trip) }, Modifier.weight(1f),
+                enabled = !locked && workspace != null && !full, horizontalPadding = 8.dp)
+            WarmActionButton("导入行程", { model.enter(LibraryStage.import_trip) }, Modifier.weight(1f),
+                enabled = !locked, style = WarmActionStyle.tonal, horizontalPadding = 8.dp)
         }
         if (s.stage == LibraryStage.new_trip) WarmActionButton("创建行程", model::create,
             Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 28.dp).heightIn(min = 44.dp),

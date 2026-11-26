@@ -326,7 +326,7 @@ object WarmLibraryFigmaChecks {
             pass("UI-94-capacity-and-management-cancel", 3)
             tap("导入行程")
             tap("导入示例行程")
-            ui.await("old draft ready") { ui.visible("确认创建") }
+            ui.await("old draft ready") { ui.visible("调整草稿") && ui.main { library.state.stage == LibraryStage.adjust && library.draft() != null } }
             val original = ui.main { requireNotNull(library.draft()) }
             val draftId = original.getString("id")
             val first = ImportActions.allEvents(original).first().getString("id")
@@ -350,7 +350,7 @@ object WarmLibraryFigmaChecks {
             tap("返回")
             tap("设置")
             tap("导入文本或文件")
-            ui.await("text import") { ui.visible("导入参数") }
+            ui.await("text import") { ui.hasEditor() && ui.main { library.state.stage == LibraryStage.import_source } }
             expectedContext = ui.main { library.state.entryId }
             ui.input(source)
             tap("导入参数")
