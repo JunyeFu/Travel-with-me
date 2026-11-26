@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -45,7 +46,9 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import me.travel.journal.application.ImportActions
 import me.travel.journal.data.AssetStore
+import me.travel.journal.ui.theme.LocalDisplayPreferences
 import me.travel.journal.objects
 import me.travel.journal.ui.components.WarmActionButton
 import me.travel.journal.ui.components.WarmCenteredTopBar
@@ -262,7 +265,24 @@ internal fun libraryArtwork(file: String): ImageBitmap? {
 }
 
 @Composable
-internal fun DraftHero(assetId: String?, assets: AssetStore, example: Boolean, onCover: () -> Unit, enabled: Boolean) {
+internal fun DraftOverview(draft: JSONObject, assets: AssetStore, assetId: String?, example: Boolean,
+    onCover: (() -> Unit)? = null, enabled: Boolean = true) {
+    val days = objects(draft.getJSONArray("days"))
+    val preferences = LocalDisplayPreferences.current
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp)) {
+        DraftHero(assetId, assets, example, onCover, enabled)
+        Text(draft.getString("title"), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+        val metadata = listOf(draft.optString("city"), "${days.size}天", "${ImportActions.allEvents(draft).size}个地点")
+        Text(metadata.filter(String::isNotBlank).joinToString(" · "),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        days.forEachIndexed { index, day ->
+            Text(daySummary(index, day), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+
+@Composable
+private fun DraftHero(assetId: String?, assets: AssetStore, example: Boolean, onCover: (() -> Unit)?, enabled: Boolean) {
     val custom by produceState<ImageBitmap?>(null, assetId) {
         value = assetId?.let { withContext(Dispatchers.IO) { BitmapFactory.decodeFile(assets.file(it).path)?.asImageBitmap() } }
     }
@@ -270,7 +290,7 @@ internal fun DraftHero(assetId: String?, assets: AssetStore, example: Boolean, o
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxWidth().aspectRatio(18f / 7f).clip(RoundedCornerShape(14.dp)).background(colors.secondaryContainer)) {
         if (art != null) Image(art, "草稿封面", Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-        IconButton(onCover, Modifier.align(Alignment.BottomEnd).padding(bottom = 5.dp), enabled = enabled) {
+        if (onCover != null) IconButton(onCover, Modifier.align(Alignment.BottomEnd).padding(bottom = 5.dp), enabled = enabled) {
             Icon(LibraryIcons.photo, "更换草稿封面", Modifier.size(24.dp), tint = if (art == null) colors.onSurface else colors.onPrimary)
         }
     }

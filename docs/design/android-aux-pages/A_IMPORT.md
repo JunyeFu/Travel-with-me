@@ -17,7 +17,7 @@
 
 ## 状态与交互
 
-- 对话创建携带当前导入意图进入探索；示例导入进入既定行程草稿流程。
+- 对话创建进入可输入的本地会话，携带导入来源。示例导入进入调整草稿，从草稿继续对话时传同一草稿、封面和休息偏好。
 - 当前原型转入既定草稿，实际剪贴板读取、文本解析与导入持久化待原生实现。
 
 ## 入口与返回
@@ -31,7 +31,7 @@ L06导入入口。对话到C07，示例草稿到A_ADJUST；取消回行程库。
 | 控件ID | 可见区域 | 设计动作与返回 | Figma触区 |
 | --- | --- | --- | --- |
 | A_IMPORT.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1984) |
-| A_IMPORT.chat | 对话创建 | 进入C07，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1993) |
+| A_IMPORT.chat | 对话创建 | 进入 C07。存在明确绑定的现有行程时沿用该目标，新建草稿会话使用全局。返回原导入页。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1993) |
 | A_IMPORT.paste | 导入示例行程 | 进入A_ADJUST草稿；实际读取剪贴板与解析待原生实现。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-2012) |
 
 ## 审图范围与复刻约束

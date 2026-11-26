@@ -55,13 +55,13 @@ fun LibraryPage(
     onExplore: (entryId: String, sourceRoute: String, draftId: String?, moreRest: Boolean, preferredTripId: String?) -> Unit, onFullBackup: () -> Unit,
     initialStage: LibraryStage = LibraryStage.library, initialCity: String = "", modelId: String = "",
     modifier: Modifier = Modifier,
-    replaceCore: suspend (JSONObject, Boolean) -> MutationResult,
+    replaceCore: suspend (JSONObject, Boolean) -> MutationResult, returningDraft: Boolean = false,
 ) {
     val openingStage = if (initialStage == LibraryStage.import_trip && sourceRoute == JournalScreen.Tools.pageId)
         LibraryStage.import_source else initialStage
     LaunchedEffect(entryId, actions) { model.bind(actions, deepSeek, amap, entryId, sourceRoute, openingStage, initialCity, modelId) }
     val s = model.state
-    val locked = s.busy || s.handoffPending
+    val locked = s.busy || s.handoffPending || returningDraft
     val current by actions.changes.collectAsState()
     val workspace = remember(current) { actions.workspace.store.snapshot() }
     val trips = workspace?.getJSONArray("trips")?.let(::objects).orEmpty()
@@ -149,6 +149,7 @@ fun LibraryPage(
             }
         }
         if (!ready) return@Column
+        if (returningDraft) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (s.message.isNotBlank()) Text(s.message, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         val contentTop = when {
@@ -225,23 +226,16 @@ fun LibraryPage(
                 }
                 LibraryStage.adjust -> draft?.let { draft ->
                     val draftId = draft.getString("id")
-                    val days = objects(draft.getJSONArray("days"))
-                    DraftHero(s.draftCoverAssetId, assets, s.exampleDraft, {
+                    DraftOverview(draft, assets, s.draftCoverAssetId, s.exampleDraft, onCover = {
                         scope.launch {
                             if (model.prepareHandoff(entryId, LibraryStage.adjust, draftId)) onDraftCover(entryId, draftId)
                         }
-                    }, !locked)
-                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp)) {
-                        Text(draft.getString("title"), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
-                        val metadata = listOf(draft.optString("city"), "${days.size}天", "${ImportActions.allEvents(draft).size}个地点")
-                        Text(metadata.filter(String::isNotBlank).joinToString(" · "),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    days.forEachIndexed { index, day -> Text(daySummary(index, day), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge) }
+                    }, enabled = !locked)
                     RestPreference(s.moreRest, model::moreRest, !locked)
                     if (s.createdTripId != null) {
-                        Text("行程已创建，封面待保存", style = MaterialTheme.typography.bodyLarge)
-                        WarmActionButton("重试保存封面", model::retryCover, Modifier.fillMaxWidth(), enabled = !locked)
+                        val coverPending = !s.adoptedInConversation
+                        Text(if (coverPending) "行程已创建，封面待保存" else "行程已创建", style = MaterialTheme.typography.bodyLarge)
+                        if (coverPending) WarmActionButton("重试保存封面", model::retryCover, Modifier.fillMaxWidth(), enabled = !locked)
                         WarmActionButton("打开已创建行程", { model.openTrip(s.createdTripId) }, Modifier.fillMaxWidth(), enabled = !locked, style = WarmActionStyle.tonal)
                     } else {
                         WarmActionButton("确认创建", model::adopt, Modifier.fillMaxWidth().padding(top = 2.dp).heightIn(min = 44.dp),
@@ -520,7 +514,7 @@ private fun DraftPlacePicker(s: LibraryState, model: ImportViewModel, onSettings
     if (s.message.isNotBlank()) WarmActionButton("配置高德Web", onSettings, Modifier.fillMaxWidth(), enabled = !locked, style = WarmActionStyle.text)
 }
 
-private fun daySummary(index: Int, day: JSONObject): String {
+internal fun daySummary(index: Int, day: JSONObject): String {
     val title = day.getString("title")
     val prefix = "Day ${index + 1}"
     return if (Regex("第\\s*\\d+\\s*天").matches(title)) prefix else "$prefix · $title"

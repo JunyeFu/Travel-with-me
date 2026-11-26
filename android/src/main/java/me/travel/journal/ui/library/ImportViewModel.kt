@@ -43,6 +43,7 @@ data class LibraryState(
     val nameBackMenu: Boolean = false,
     val draftBack: LibraryStage = LibraryStage.import_trip,
     val exampleDraft: Boolean = false,
+    val adoptedInConversation: Boolean = false,
 )
 
 /** One retained import flow. Saved data is local UI/draft state, never a navigation Workspace payload. */
@@ -221,7 +222,7 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
         update(state.copy(draftJson = draft.toString(), adoptedDurations = emptySet(), draftCoverAssetId = null,
             stage = if (back == LibraryStage.import_source) LibraryStage.adjust_details else LibraryStage.adjust,
             guideState = GuideState.ready, message = "", createdTripId = null,
-            moreRestTripId = null, draftBack = back, exampleDraft = example))
+            moreRestTripId = null, draftBack = back, exampleDraft = example, adoptedInConversation = false))
     }
 
     fun previewEditedDraft() { update(state.copy(stage = LibraryStage.adjust, draftBack = LibraryStage.adjust_details)) }
@@ -273,7 +274,7 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
                 if (!covered.accepted) { message = "行程已创建，封面保存失败"; coverFailed = true }
             }
             return@task {
-                if (result.accepted && coverFailed) update(state.copy(createdTripId = result.entityId, moreRestTripId = if (state.moreRest) result.entityId else null, message = message))
+                if (result.accepted && coverFailed) update(state.copy(createdTripId = result.entityId, adoptedInConversation = false, moreRestTripId = if (state.moreRest) result.entityId else null, message = message))
                 else if (result.accepted) navigateTo(result.entityId, message, consumeDraft = true)
                 else message(message.ifBlank { "草稿采用失败" })
             }
@@ -397,6 +398,13 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
         if (!valid && handoffToken == ticket) finishHandoff(entryId)
         return valid
     }
+    fun returnFromConversation(entryId: String, draftId: String, returned: JSONObject, coverAssetId: String?, adopted: Boolean, coverSaved: Boolean) {
+        if (!isEntry(entryId) || draft()?.optString("id") != draftId || returned.optString("id") != draftId) return
+        val keptEvents = ImportActions.allEvents(returned).map { it.getString("id") }.toSet()
+        update(state.copy(draftJson = returned.toString(), draftCoverAssetId = coverAssetId,
+            adoptedDurations = state.adoptedDurations.intersect(keptEvents),
+            createdTripId = draftId.takeIf { adopted } ?: state.createdTripId, adoptedInConversation = adopted && coverSaved))
+    }
     fun finishHandoff(entryId: String) {
         if (isEntry(entryId) && state.handoffPending) {
             handoffToken = null
@@ -413,7 +421,8 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
             "preview" to value.preview?.let { obj("label" to it.label, "candidateJson" to it.candidateJson, "tripNames" to JSONArray(it.tripNames), "activeTripId" to it.activeTripId) },
             "pickerTicket" to value.pickerTicket, "message" to value.message, "navigationPending" to value.navigationPending, "openTripId" to value.openTripId,
             "moreRest" to value.moreRest, "createdTripId" to value.createdTripId, "moreRestTripId" to value.moreRestTripId,
-            "nameBackMenu" to value.nameBackMenu, "draftBack" to value.draftBack.name, "exampleDraft" to value.exampleDraft).toString()
+            "nameBackMenu" to value.nameBackMenu, "draftBack" to value.draftBack.name, "exampleDraft" to value.exampleDraft,
+            "adoptedInConversation" to value.adoptedInConversation).toString()
     private fun restore(raw: String): LibraryState {
         return try {
             val o = JSONObject(raw)
@@ -435,7 +444,8 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
                 pickerTicket = text("pickerTicket"), message = if (phase == GuideState.receiving) "提取已中断，请手动重试" else o.optString("message"),
                 navigationPending = o.getBoolean("navigationPending"), openTripId = text("openTripId"), moreRest = o.getBoolean("moreRest"),
                 createdTripId = text("createdTripId"), moreRestTripId = text("moreRestTripId"), nameBackMenu = o.getBoolean("nameBackMenu"),
-                draftBack = LibraryStage.valueOf(o.optString("draftBack", legacyDraftBack.name)), exampleDraft = o.optBoolean("exampleDraft"))
+                draftBack = LibraryStage.valueOf(o.optString("draftBack", legacyDraftBack.name)), exampleDraft = o.optBoolean("exampleDraft"),
+                adoptedInConversation = o.optBoolean("adoptedInConversation"))
         } catch (_: JSONException) { LibraryState(message = "导入草稿无法恢复，请重新打开") }
           catch (_: IllegalArgumentException) { LibraryState(message = "导入草稿无法恢复，请重新打开") }
     }

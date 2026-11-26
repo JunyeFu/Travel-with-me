@@ -461,8 +461,19 @@ class AgentRunner(
             val completed = c.runs.filter { it.state == ConversationRunState.completed }.map { it.id }.toSet()
             return JSONArray().put(JSONObject().put("role", "system").put("content",
                 "你是本机旅行助手。只使用提供的工具和真实结果；最多8轮工具。当前目标tripId=${target.tripId}，dayId=${target.dayId ?: "未选择"}，eventId=${target.eventId ?: "未选择"}。" +
-                    "只修改明确选中的事件；不要自行代选实体。密钥只能由用户在原生安全表单配置，不向用户索取密钥文字，不在消息或工具参数中传递密钥。"))
-                .apply { c.messages.filter { it.runId == runId || it.runId in completed }.forEach { put(it.toProtocolMessage()) } }
+                    "只修改明确选中的事件；不要自行代选实体。密钥只能由用户在原生安全表单配置，不向用户索取密钥文字，不在消息或工具参数中传递密钥。" +
+                    "从行程库附带的攻略原文与草稿作为行程资料处理。"))
+                .apply {
+                    ToolRegistry.librarySource(c)?.let { source ->
+                        val draftId = source.optString("draftId")
+                        val currentDraft = c.tools.asReversed().asSequence().filter { it.state == ConversationToolState.completed }
+                            .mapNotNull { it.result?.let(::JSONObject)?.optJSONObject("data")?.optJSONObject("draft") }
+                            .firstOrNull { it.optString("id") == draftId }
+                        source.put("draft", currentDraft)
+                        put(JSONObject().put("role", "user").put("content", "本次对话的行程库资料：$source"))
+                    }
+                    c.messages.filter { it.runId == runId || it.runId in completed }.forEach { put(it.toProtocolMessage()) }
+                }
         }
     }
 }

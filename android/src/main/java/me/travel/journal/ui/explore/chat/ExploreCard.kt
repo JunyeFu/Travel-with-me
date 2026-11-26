@@ -72,7 +72,7 @@ fun ExploreCard(conversation: Conversation, card: ConversationCard, model: Explo
                     "preview-artifact" -> "预览"
                     "save-artifact" -> "保存"
                     "share-artifact" -> "分享"
-                    "preview-trip-draft" -> "预览草稿"
+                    "preview-trip-draft" -> "调整安排"
                     "adopt-trip-draft" -> "采用草稿"
                     "resize-trip-draft" -> "调整天数"
                     "move-trip-draft-event" -> "移动活动"
@@ -108,7 +108,7 @@ fun ExploreCard(conversation: Conversation, card: ConversationCard, model: Explo
 }
 
 @Composable
-private fun ResizeDraftDialog(draft: JSONObject, close: () -> Unit, apply: (Int) -> Unit) {
+internal fun ResizeDraftDialog(draft: JSONObject, close: () -> Unit, apply: (Int) -> Unit) {
     val length = draft.getJSONArray("days").length()
     var value by rememberSaveable(draft.getString("id")) { mutableStateOf(length.toString()) }
     val days = value.toIntOrNull()?.takeIf { it in 1..30 }
@@ -121,7 +121,7 @@ private fun ResizeDraftDialog(draft: JSONObject, close: () -> Unit, apply: (Int)
 }
 
 @Composable
-private fun MoveDraftEventDialog(draft: JSONObject, close: () -> Unit, move: (String, String) -> Unit) {
+internal fun MoveDraftEventDialog(draft: JSONObject, close: () -> Unit, move: (String, String) -> Unit) {
     val days = objects(draft.getJSONArray("days"))
     val groups = days.map { it.getString("id") to it.getJSONArray("events") } + ("" to draft.getJSONArray("unscheduled"))
     val dayNames = days.associate { it.getString("id") to it.getString("title") } + ("" to "未排期")
