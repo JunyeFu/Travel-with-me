@@ -30,6 +30,7 @@ import me.travel.journal.ui.components.*
 import me.travel.journal.ui.backup.BackupPage
 import me.travel.journal.ui.backup.BackupRestoreSource
 import me.travel.journal.ui.backup.FullBackupRecoveryPage
+import me.travel.journal.ui.theme.JournalLaunchScreen
 import me.travel.journal.application.BackupPhase
 import me.travel.journal.agent.AgentSystemRequest
 import me.travel.journal.agent.AgentWorkspaceOperation
@@ -63,15 +64,22 @@ val surface = WarmColors.card
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.Theme_TravelJournal)
         super.onCreate(savedInstanceState)
         val app = application as JournalApplication
         setContent {
             val recovery by app.startupRecovery.collectAsStateWithLifecycle()
             val currentRecovery = recovery
-            when {
-                currentRecovery == null -> WarmTheme(DisplayPreferences()) {
-                    Box(Modifier.fillMaxSize().background(paper), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            var showLaunchArtwork by remember { mutableStateOf(savedInstanceState == null) }
+            if (showLaunchArtwork) {
+                LaunchedEffect(Unit) {
+                    withFrameNanos { }
+                    delay(450)
+                    showLaunchArtwork = false
                 }
+            }
+            when {
+                showLaunchArtwork || currentRecovery == null -> JournalLaunchScreen(window)
                 !currentRecovery.ready -> WarmTheme(DisplayPreferences()) {
                     FullBackupRecoveryPage(filesDir, currentRecovery.message, app::recoveryCompleted)
                 }

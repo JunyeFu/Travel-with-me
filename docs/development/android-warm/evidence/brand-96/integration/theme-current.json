@@ -1,0 +1,24 @@
+{
+  "launcher": "Pixel Launcher",
+  "androidApi": 35,
+  "initialThemeEnabled": false,
+  "restored": true,
+  "themeOff": {
+    "bounds": [
+      824,
+      1897,
+      997,
+      2092
+    ],
+    "brandClayPixels": 1397
+  },
+  "themeOn": {
+    "bounds": [
+      824,
+      1897,
+      997,
+      2092
+    ],
+    "brandClayPixels": 0
+  }
+}
