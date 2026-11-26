@@ -1,0 +1,14 @@
+{
+  "day": "Day 3",
+  "badge": 6,
+  "target": [
+    32,
+    1441,
+    182,
+    1567
+  ],
+  "returnedSamePoint": true,
+  "point": "亮马河漫步",
+  "widthDp": 320,
+  "systemFontScale": 2
+}

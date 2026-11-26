@@ -1,0 +1,115 @@
+[
+  {
+    "test": "320dp / 200%",
+    "badge": 6,
+    "target": [
+      32,
+      1441,
+      182,
+      1567
+    ],
+    "deviceBack": true
+  },
+  {
+    "test": "全部",
+    "badge": 16,
+    "last": "大运河森林公园"
+  },
+  {
+    "test": "Day 1",
+    "order": [
+      "前往酒店放行李",
+      "吃寿司郎"
+    ],
+    "badge": 2,
+    "target": [
+      32,
+      1721,
+      182,
+      1847
+    ]
+  },
+  {
+    "test": "Day 2",
+    "order": [
+      "从酒店出发",
+      "紫光园吃午饭",
+      "春风在书店撸猫",
+      "人大通州校区转转",
+      "万象汇吃晚餐",
+      "回酒店休息"
+    ],
+    "badge": 6,
+    "target": [
+      32,
+      1721,
+      182,
+      1847
+    ]
+  },
+  {
+    "test": "Day 3",
+    "order": [
+      "从酒店出发",
+      "亮马河漫步",
+      "蓝色港湾午餐",
+      "逛商场 + 朝阳公园",
+      "蓝色港湾晚餐",
+      "回酒店休息"
+    ],
+    "badge": 6,
+    "target": [
+      32,
+      1721,
+      182,
+      1847
+    ]
+  },
+  {
+    "test": "Day 4",
+    "order": [
+      "从酒店出发",
+      "大运河森林公园"
+    ],
+    "badge": 2,
+    "target": [
+      32,
+      1721,
+      182,
+      1847
+    ]
+  },
+  {
+    "test": "Final layout: 360dp and 320dp / 200%",
+    "badge": 6,
+    "target": [
+      32,
+      1441,
+      182,
+      1567
+    ],
+    "detailsReachable": true,
+    "navigationReachable": true
+  },
+  {
+    "test": "real editor addition updates Day 5",
+    "badge": 1
+  },
+  {
+    "test": "real editor deletion updates Day 5",
+    "badge": 0
+  },
+  {
+    "test": "real navigation when AMap app is missing",
+    "returnsToMap": true
+  },
+  {
+    "test": "two schedule returns, detail and routes preserve point",
+    "point": "亮马河漫步"
+  },
+  {
+    "test": "zero and unscheduled",
+    "day5": 0,
+    "unscheduled": 1
+  }
+]
