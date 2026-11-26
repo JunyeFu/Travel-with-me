@@ -27,7 +27,8 @@ import org.json.JSONException
 import org.json.JSONObject
 
 enum class LibraryStage { library, new_trip, import_trip, edit_name, adjust, import_source, adjust_details, manage_trips }
-enum class GuideState { idle, receiving, ready, not_configured, cancelled, failed, interrupted }
+enum class GuideState { idle, receiving, ready, not_configured, cancelled, failed, interrupted, needs_model }
+data class DraftReplacement(val json: String, val source: String, val example: Boolean)
 data class LibraryState(
     val entryId: String = "", val sourceRoute: String = "", val stage: LibraryStage = LibraryStage.library,
     val selectedTripId: String? = null, val menu: Boolean = false, val deleting: Boolean = false,
@@ -44,6 +45,9 @@ data class LibraryState(
     val draftBack: LibraryStage = LibraryStage.import_trip,
     val exampleDraft: Boolean = false,
     val adoptedInConversation: Boolean = false,
+    val replacement: DraftReplacement? = null,
+    val draftGuide: String? = null,
+    val capacityReturn: LibraryStage? = null,
 )
 
 /** One retained import flow. Saved data is local UI/draft state, never a navigation Workspace payload. */
@@ -91,12 +95,13 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
     }
     fun isEntry(id: String) = state.entryId == id
     fun draft(): JSONObject? = state.draftJson?.let(::JSONObject)
-    fun enter(stage: LibraryStage) {
+    fun enter(stage: LibraryStage, capacityReturn: LibraryStage? = null) {
         stop()
         update(state.copy(stage = stage, menu = false, deleting = false, placeEventId = null, candidates = emptyList(), message = "", busy = false,
-            pickerTicket = null, preview = null,
+            pickerTicket = null, preview = null, replacement = null, capacityReturn = capacityReturn,
             guideState = if (state.guideState == GuideState.receiving) GuideState.cancelled else state.guideState))
     }
+    fun manageCapacity() = enter(LibraryStage.manage_trips, capacityReturn = state.stage)
     fun menu(id: String) { update(state.copy(selectedTripId = id, menu = true, deleting = false, message = "")) }
     fun dismissMenu() { update(state.copy(menu = false, deleting = false)) }
     fun deletePrompt(value: Boolean) { update(state.copy(deleting = value)) }
@@ -177,8 +182,9 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
     }
 
     fun extract() {
+        if (state.busy || state.replacement != null) return
         if (state.guide.isBlank()) { message("请粘贴或输入攻略原文"); return }
-        if (state.modelId.isBlank()) { update(state.copy(guideState = GuideState.not_configured, message = "请填写要使用的DeepSeek模型ID")); return }
+        if (state.modelId.isBlank()) { update(state.copy(guideState = GuideState.needs_model, message = "")); return }
         val client = deepSeek ?: return
         stop()
         val stamp = version
@@ -192,13 +198,13 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
                 client.extractGuide(modelId, source, city).collect { event ->
                     if (version != stamp) return@collect
                     when (event) {
-                        DeepSeekEvent.NotConfigured -> { terminal = true; update(state.copy(guideState = GuideState.not_configured, message = "请先配置DeepSeek凭据")) }
+                        DeepSeekEvent.NotConfigured -> { terminal = true; update(state.copy(guideState = GuideState.not_configured)) }
                         is DeepSeekEvent.Failed -> { terminal = true; update(state.copy(guideState = GuideState.failed, message = event.reason)) }
                         is DeepSeekEvent.Completed -> {
                             terminal = true
                             require(event.assistant.toolCalls.isEmpty()) { "提取返回了非预期工具调用" }
                             val draft = ImportActions.guideCandidate(JSONObject(event.assistant.content), source, city)
-                            showDraft(draft, state.stage, example = false)
+                            offerDraft(draft, source, example = false)
                         }
                         else -> Unit // Partial text/arguments are never a usable draft.
                     }
@@ -211,18 +217,33 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
         }
     }
     fun cancelExtraction() { stop(); update(state.copy(busy = false, guideState = GuideState.cancelled, message = "提取已取消，原文已保留")) }
+    fun dismissGuideRequirement() { update(state.copy(guideState = GuideState.idle, message = "")) }
 
     fun importExample() {
         if (state.exampleDraft && state.draftJson != null)
             update(state.copy(stage = LibraryStage.adjust, draftBack = LibraryStage.import_trip, message = ""))
-        else showDraft(ImportActions.exampleDraft(), LibraryStage.import_trip, example = true)
+        else offerDraft(ImportActions.exampleDraft(), "", example = true)
     }
 
-    private fun showDraft(draft: JSONObject, back: LibraryStage, example: Boolean) {
-        update(state.copy(draftJson = draft.toString(), adoptedDurations = emptySet(), draftCoverAssetId = null,
+    private fun offerDraft(draft: JSONObject, source: String, example: Boolean) {
+        val candidate = DraftReplacement(draft.toString(), source, example)
+        if (state.draftJson == null) showDraft(candidate)
+        else update(state.copy(replacement = candidate, guideState = GuideState.ready, message = ""))
+    }
+
+    fun resolveReplacement(replace: Boolean) {
+        val candidate = state.replacement ?: return
+        if (replace) showDraft(candidate)
+        else update(state.copy(replacement = null, guideState = GuideState.idle, message = ""))
+    }
+
+    private fun showDraft(candidate: DraftReplacement) {
+        val back = if (candidate.example) LibraryStage.import_trip else state.stage
+        update(state.copy(draftJson = candidate.json, draftGuide = candidate.source, replacement = null,
+            adoptedDurations = emptySet(), draftCoverAssetId = null,
             stage = if (back == LibraryStage.import_source) LibraryStage.adjust_details else LibraryStage.adjust,
             guideState = GuideState.ready, message = "", createdTripId = null,
-            moreRestTripId = null, draftBack = back, exampleDraft = example, adoptedInConversation = false))
+            moreRest = false, moreRestTripId = null, draftBack = back, exampleDraft = candidate.example, adoptedInConversation = false))
     }
 
     fun previewEditedDraft() { update(state.copy(stage = LibraryStage.adjust, draftBack = LibraryStage.adjust_details)) }
@@ -335,6 +356,7 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
     }
     private fun navigateTo(id: String?, message: String = state.message, consumeDraft: Boolean = false) { update(state.copy(navigationPending = true, openTripId = id,
         stage = LibraryStage.library, draftJson = if (consumeDraft) null else state.draftJson, preview = null,
+        draftGuide = state.draftGuide.takeUnless { consumeDraft },
         draftCoverAssetId = if (consumeDraft) null else state.draftCoverAssetId, createdTripId = if (consumeDraft) null else state.createdTripId,
         exampleDraft = !consumeDraft && state.exampleDraft,
         moreRestTripId = if (consumeDraft && state.moreRest) id else state.moreRestTripId, message = message)) }
@@ -422,7 +444,9 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
             "pickerTicket" to value.pickerTicket, "message" to value.message, "navigationPending" to value.navigationPending, "openTripId" to value.openTripId,
             "moreRest" to value.moreRest, "createdTripId" to value.createdTripId, "moreRestTripId" to value.moreRestTripId,
             "nameBackMenu" to value.nameBackMenu, "draftBack" to value.draftBack.name, "exampleDraft" to value.exampleDraft,
-            "adoptedInConversation" to value.adoptedInConversation).toString()
+            "adoptedInConversation" to value.adoptedInConversation, "draftGuide" to value.draftGuide,
+            "replacement" to value.replacement?.let { obj("json" to it.json, "source" to it.source, "example" to it.example) },
+            "capacityReturn" to value.capacityReturn?.name).toString()
     private fun restore(raw: String): LibraryState {
         return try {
             val o = JSONObject(raw)
@@ -430,7 +454,9 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
             val preview = o.optJSONObject("preview")?.let { p -> WorkspaceImportPreview(p.getString("label"), p.getString("candidateJson"),
                 (0 until p.getJSONArray("tripNames").length()).map { p.getJSONArray("tripNames").getString(it) },
                 if (p.isNull("activeTripId")) null else p.getString("activeTripId")) }
-            val phase = GuideState.valueOf(o.getString("guideState"))
+            val storedPhase = GuideState.valueOf(o.getString("guideState"))
+            val phase = if (storedPhase == GuideState.not_configured && o.optString("modelId").isBlank())
+                GuideState.needs_model else storedPhase
             val stage = LibraryStage.valueOf(o.getString("stage"))
             val hasExistingImport = o.getString("guide").isNotBlank() || preview != null || text("pickerTicket") != null
             val entryStage = if (!o.has("draftBack") && stage == LibraryStage.import_trip && hasExistingImport)
@@ -445,7 +471,10 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
                 navigationPending = o.getBoolean("navigationPending"), openTripId = text("openTripId"), moreRest = o.getBoolean("moreRest"),
                 createdTripId = text("createdTripId"), moreRestTripId = text("moreRestTripId"), nameBackMenu = o.getBoolean("nameBackMenu"),
                 draftBack = LibraryStage.valueOf(o.optString("draftBack", legacyDraftBack.name)), exampleDraft = o.optBoolean("exampleDraft"),
-                adoptedInConversation = o.optBoolean("adoptedInConversation"))
+                adoptedInConversation = o.optBoolean("adoptedInConversation"),
+                replacement = o.optJSONObject("replacement")?.let { DraftReplacement(it.getString("json"), it.getString("source"), it.getBoolean("example")) },
+                draftGuide = text("draftGuide") ?: if (o.optBoolean("exampleDraft")) "" else o.getString("guide").takeIf { text("draftJson") != null },
+                capacityReturn = text("capacityReturn")?.let(LibraryStage::valueOf))
         } catch (_: JSONException) { LibraryState(message = "导入草稿无法恢复，请重新打开") }
           catch (_: IllegalArgumentException) { LibraryState(message = "导入草稿无法恢复，请重新打开") }
     }

@@ -262,8 +262,8 @@ enum class WarmActionStyle { primary, tonal, text, destructive }
 
 @Composable
 fun WarmActionButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
-    enabled: Boolean = true, style: WarmActionStyle = WarmActionStyle.primary) {
-    val padding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+    enabled: Boolean = true, style: WarmActionStyle = WarmActionStyle.primary, horizontalPadding: Dp = 16.dp) {
+    val padding = PaddingValues(horizontal = horizontalPadding, vertical = 8.dp)
     val content: @Composable RowScope.() -> Unit = { Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center) }
     when (style) {
         WarmActionStyle.primary -> Button(onClick, modifier, enabled, contentPadding = padding, content = content)

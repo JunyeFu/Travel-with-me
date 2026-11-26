@@ -1,0 +1,170 @@
+[
+  {
+    "id": "A04-transcript-excludes-protocol-and-reasoning",
+    "passed": true
+  },
+  {
+    "id": "A04-card-after-originating-call-once",
+    "passed": true
+  },
+  {
+    "id": "A04-stream-only-receiving-no-duplicate",
+    "passed": true
+  },
+  {
+    "id": "A04-assessment-uses-actual-seconds-array",
+    "passed": true
+  },
+  {
+    "id": "A04-stale-assessment-hides-completion",
+    "passed": true
+  },
+  {
+    "id": "A04-assessment-failure-retains-reason",
+    "passed": true
+  },
+  {
+    "id": "A04-json-null-avatar-is-absent",
+    "passed": true
+  },
+  {
+    "id": "A04-finite-native-labels",
+    "passed": true
+  },
+  {
+    "id": "A04-draft-renders-actual-day-count",
+    "passed": true
+  },
+  {
+    "id": "A04-unverified-navigation-not-launched",
+    "passed": true
+  },
+  {
+    "id": "A04-custom-detail-keeps-actual-name-and-value",
+    "passed": true
+  },
+  {
+    "id": "A04-configuration-keeps-actual-provider-and-state",
+    "passed": true
+  },
+  {
+    "id": "A04-unknown-tool-is-not-displayed-as-waiting",
+    "passed": true
+  },
+  {
+    "id": "A04-bind-does-not-create-conversation",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-no-target-does-not-send-or-default-global",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-private-long-input-restored-not-a-bundle",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-send-does-not-erase-new-input",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-unconfigured-send-retains-real-failure",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-actual-prepared-card-does-not-create-trip",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-retained-receipt-blocks-host-reload-and-duplicate",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-actual-draft-adoption-updates-one-trip",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-adopted-card-cannot-replay",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-file-card-opens-real-core",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-save-card-uses-real-private-io-and-receipt",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-departed-page-does-not-launch-claimed-request",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-media-result-saved-before-close-failure",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-media-retry-only-closes-after-saved-receipt",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-attachment-tap-returns-only-its-own-photo-request",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-attachment-cancel-retains-panel-and-visible-conversation",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-attachment-early-dismissal-cancels-only-that-launch",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-old-card-cannot-act-in-another-conversation",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-failed-guide-receipt-closes-host-with-reason",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-controlled-c03-produces-real-candidate-not-core",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-assessment-card-from-real-service-without-write",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI",
+    "uiSeedDirectory": "/data/user/0/me.travel.journal/files/qa-explore-0304214c-9b2a-45ea-9a2d-06f40bd50849"
+  },
+  {
+    "id": "A04-real-runner-stream-reaches-visible-projection",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  },
+  {
+    "id": "A04-vm-stop-cancels-stream-and-keeps-saved-user-message",
+    "passed": true,
+    "observed": "private synthetic native state; no supplier/system UI"
+  }
+]

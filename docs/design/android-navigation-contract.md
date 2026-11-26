@@ -176,7 +176,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | L06.hangzhou | 杭州两天慢旅行 | H01 | NAVIGATE；载入杭州两日上下文，默认Day 1；隐藏Day 3／4 |
 | L06.more1 | 北京行程更多 | A_TRIPMENU | NAVIGATE； |
 | L06.more2 | 杭州行程更多 | A_TRIPMENU | NAVIGATE； |
-| L06.new | 新建行程 | A_NEW | NAVIGATE； |
+| L06.new | 新建行程 | A_NEW | 有名额时进入新建。满三条时显示原因并可打开管理行程。 |
 | L06.import | 导入行程 | A_IMPORT | NAVIGATE； |
 | L06.nav.trip | 行程 | H01 | NAVIGATE； |
 | L06.nav.map | 地图 | M02 | NAVIGATE； |
