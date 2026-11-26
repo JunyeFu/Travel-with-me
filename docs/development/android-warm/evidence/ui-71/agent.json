@@ -1,0 +1,284 @@
+[
+  {
+    "id": "A02-history-excludes-interrupted-tool-pairs",
+    "passed": true
+  },
+  {
+    "id": "A02-real-stay-and-assessment-chain",
+    "passed": true,
+    "observed": {
+      "before": {
+        "tripId": "trip",
+        "dayId": "day",
+        "availability": "available",
+        "tripTitle": "合成评估输入",
+        "dayTitle": "第一天",
+        "status": "within-window",
+        "latest": true,
+        "missing": [],
+        "summary": "预计完成 09:30–09:40 · 时间充足",
+        "departureSeconds": 32400,
+        "deadlineSeconds": 39600,
+        "startPlace": "出发地",
+        "endPlace": "结束地",
+        "completionSeconds": [
+          34200,
+          34800
+        ],
+        "marginSeconds": [
+          4800,
+          5400
+        ],
+        "conflicts": [],
+        "calculation": {
+          "status": "within-window",
+          "missing": [],
+          "completion": [
+            34200,
+            34800
+          ],
+          "conflicts": [],
+          "scenarios": [
+            {
+              "stops": [
+                {
+                  "eventId": "event",
+                  "arrival": 33000,
+                  "start": 33000,
+                  "departure": 33600,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 34200
+            },
+            {
+              "stops": [
+                {
+                  "eventId": "event",
+                  "arrival": 33000,
+                  "start": 33000,
+                  "departure": 34200,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 34800
+            }
+          ]
+        }
+      },
+      "after": {
+        "tripId": "trip",
+        "dayId": "day",
+        "availability": "available",
+        "tripTitle": "合成评估输入",
+        "dayTitle": "第一天",
+        "status": "within-window",
+        "latest": true,
+        "missing": [],
+        "summary": "预计完成 10:05–10:20 · 时间充足",
+        "departureSeconds": 32400,
+        "deadlineSeconds": 39600,
+        "startPlace": "出发地",
+        "endPlace": "结束地",
+        "completionSeconds": [
+          36300,
+          37200
+        ],
+        "marginSeconds": [
+          2400,
+          3300
+        ],
+        "conflicts": [],
+        "calculation": {
+          "status": "within-window",
+          "missing": [],
+          "completion": [
+            36300,
+            37200
+          ],
+          "conflicts": [],
+          "scenarios": [
+            {
+              "stops": [
+                {
+                  "eventId": "event",
+                  "arrival": 33000,
+                  "start": 33000,
+                  "departure": 35700,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 36300
+            },
+            {
+              "stops": [
+                {
+                  "eventId": "event",
+                  "arrival": 33000,
+                  "start": 33000,
+                  "departure": 36600,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 37200
+            }
+          ]
+        }
+      },
+      "runId": "9592566a-e113-483a-b886-3f785d313dcd"
+    }
+  },
+  {
+    "id": "A02-real-result-before-model-roundtrip",
+    "passed": true,
+    "observed": {
+      "requestCount": 3,
+      "toolIds": [
+        "stay",
+        "assessment"
+      ]
+    }
+  },
+  {
+    "id": "A02-no-credential-in-conversation",
+    "passed": true
+  },
+  {
+    "id": "A02-duplicate-id-reuses-saved-result",
+    "passed": true
+  },
+  {
+    "id": "A02-identical-text-is-new-run",
+    "passed": true
+  },
+  {
+    "id": "A02-photo-wait-has-real-owner-session",
+    "passed": true
+  },
+  {
+    "id": "A02-same-conversation-one-run",
+    "passed": true
+  },
+  {
+    "id": "A02-photo-no-result-no-resume",
+    "passed": true
+  },
+  {
+    "id": "A02-forged-system-owner-rejected",
+    "passed": true
+  },
+  {
+    "id": "A02-real-media-prepared-before-resume",
+    "passed": true
+  },
+  {
+    "id": "A02-valid-photo-resume-accepted",
+    "passed": true
+  },
+  {
+    "id": "A02-resume-finishes-batch-before-network",
+    "passed": true
+  },
+  {
+    "id": "A02-reopen-wait-display-only",
+    "passed": true
+  },
+  {
+    "id": "A02-cancel-preserves-save-rejects-late-callback",
+    "passed": true
+  },
+  {
+    "id": "A02-config-needs-real-native-save",
+    "passed": true
+  },
+  {
+    "id": "A02-config-result-status-only",
+    "passed": true
+  },
+  {
+    "id": "A02-claimed-before-result-stays-unknown",
+    "passed": true,
+    "observed": {
+      "reopenedPhase": "needs_verification",
+      "requestCount": 1
+    }
+  },
+  {
+    "id": "A02-provider-failure-keeps-confirmed-receipt",
+    "passed": true,
+    "observed": {
+      "runId": "c9e555ec-0ac1-483d-9382-623bfba83447",
+      "failure": "provider_authentication: DeepSeek鉴权失败，请检查服务凭据或权限",
+      "receipt": {
+        "status": "completed",
+        "data": {
+          "provider": "AMapWeb",
+          "configured": true
+        }
+      },
+      "requestCount": 2
+    }
+  },
+  {
+    "id": "A02-completed-wait-recovery-offers-explicit-continue",
+    "passed": true,
+    "observed": {
+      "runId": "c9e555ec-0ac1-483d-9382-623bfba83447",
+      "reopenedPhase": "waiting_user",
+      "requestCount": 0,
+      "durableArchive": "/data/user/0/me.travel.journal/files/qa-warm-agent/878cd62f-cdf8-4eed-b6d4-edae1fb37ec6/receipt-cut/conversations.json"
+    }
+  },
+  {
+    "id": "A02-explicit-recovery-uses-result-then-remaining-tools",
+    "passed": true
+  },
+  {
+    "id": "A02-native-cancel-reports-real-cleanup-failure",
+    "passed": true,
+    "observed": {
+      "status": "save_failed",
+      "toolState": "failed"
+    }
+  },
+  {
+    "id": "A02-model-id-required-before-begin",
+    "passed": true
+  },
+  {
+    "id": "A02-cancel-all-joins-two-http-runs",
+    "passed": true
+  },
+  {
+    "id": "A02-stop-during-start-record-blocks-unstarted-actions",
+    "passed": true
+  },
+  {
+    "id": "A02-write-before-result-gap-needs-verification",
+    "passed": true
+  },
+  {
+    "id": "A02-reopen-receiving-interrupted-no-network",
+    "passed": true
+  },
+  {
+    "id": "A02-provider-failure-no-business-success",
+    "passed": true
+  },
+  {
+    "id": "A02-invalid-parameters-actual-failed-result",
+    "passed": true
+  },
+  {
+    "id": "A02-incomplete-sse-never-executes-tool",
+    "passed": true
+  },
+  {
+    "id": "A02-eight-round-limit-before-ninth-action",
+    "passed": true
+  }
+]
