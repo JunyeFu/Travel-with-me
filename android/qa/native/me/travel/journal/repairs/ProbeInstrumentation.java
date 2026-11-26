@@ -106,6 +106,7 @@ public class ProbeInstrumentation extends Instrumentation {
                 case "dayjourney": selected=WarmDayJourneyChecks.run(getTargetContext());break;
                 case "dayjourney-reopen": selected=WarmDayJourneyChecks.reopen(getTargetContext());break;
                 case "settings": selected=WarmSettingsChecks.run(this);break;
+                case "warm-inputs": selected=WarmInputChecks.run(this);break;
                 case "settings-ui": selected=WarmSettingsChecks.runUi(this);break;
                 case "settings-reopen": selected=WarmSettingsChecks.reopen(getTargetContext());break;
                 case "service-setup":

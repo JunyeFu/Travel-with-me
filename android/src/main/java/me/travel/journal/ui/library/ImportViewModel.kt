@@ -292,7 +292,10 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
         stop()
         update(state.copy(placeEventId = eventId, placeQuery = name, candidates = emptyList(), message = "", busy = false))
     }
-    fun placeQuery(value: String) { stop(); update(state.copy(placeQuery = value, candidates = emptyList(), busy = false)) }
+    fun placeQuery(value: String) {
+        stop()
+        update(state.copy(placeQuery = value, candidates = emptyList(), busy = false, message = ""))
+    }
     fun closePlace() { stop(); update(state.copy(placeEventId = null, candidates = emptyList(), busy = false)) }
     fun searchPlaces() {
         val client = amap ?: return

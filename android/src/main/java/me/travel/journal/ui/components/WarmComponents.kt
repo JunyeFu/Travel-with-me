@@ -18,21 +18,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -42,12 +36,10 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 import me.travel.journal.ui.theme.LocalReduceMotion
-import me.travel.journal.ui.theme.WarmColors
 import kotlinx.coroutines.flow.first
 import kotlin.math.ceil
 import kotlin.math.sqrt
@@ -57,7 +49,6 @@ private fun Modifier.growContent(reduceMotion: Boolean) =
 
 val WarmPaperCardRadius = 18.dp
 private const val ActivityCardOpacity = .65f
-private val FieldLabelClearance = 8.dp
 
 fun Modifier.warmPaperCardShadow(
     opacity: Float = 1f,
@@ -246,47 +237,6 @@ fun WarmInfoRow(label: String, value: String, modifier: Modifier = Modifier,
             }
         }
         if (onClick != null) Icon(WarmIcons.chevron, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-@Composable
-fun WarmInput(
-    value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = Modifier,
-    singleLine: Boolean = false, minLines: Int = 1, maxLines: Int = Int.MAX_VALUE,
-    enabled: Boolean = true, isError: Boolean = false,
-    supportingText: String? = null, keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
-    trailingIcon: (@Composable () -> Unit)? = null,
-) {
-    var focused by remember { mutableStateOf(false) }
-    val focusColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(value, onValueChange,
-        Modifier.fillMaxWidth().heightIn(min = 60.dp + FieldLabelClearance).onFocusChanged { focused = it.isFocused }.drawBehind {
-            if (focused) {
-                // Material3 places its visual outline below the space reserved for the floating label.
-                val outlineTop = FieldLabelClearance.roundToPx().toFloat()
-                for ((spread, alpha) in listOf(5.dp to .08f, 2.dp to .16f)) {
-                    val radius = spread.toPx()
-                    drawRoundRect(focusColor.copy(alpha = alpha), Offset(-radius / 2, outlineTop - radius / 2),
-                        Size(size.width + radius, size.height - outlineTop + radius),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(12.dp.toPx() + radius / 2),
-                        style = Stroke(radius))
-                }
-            }
-        },
-        enabled = enabled, textStyle = MaterialTheme.typography.bodyLarge,
-        label = { Text(label, style = MaterialTheme.typography.bodySmall) },
-        isError = isError, singleLine = singleLine, minLines = minLines, maxLines = maxLines, keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions, visualTransformation = visualTransformation, trailingIcon = trailingIcon,
-        shape = RoundedCornerShape(12.dp),
-        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = MaterialTheme.colorScheme.primary,
-            focusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant, cursorColor = MaterialTheme.colorScheme.primary,
-            focusedContainerColor = MaterialTheme.colorScheme.surface, unfocusedContainerColor = MaterialTheme.colorScheme.surface))
-        if (supportingText != null) Text(supportingText, Modifier.padding(horizontal = 12.dp),
-            style = MaterialTheme.typography.bodySmall,
-            color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

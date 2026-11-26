@@ -561,15 +561,8 @@ private fun PlaceSearch(model: ItineraryViewModel, tripId: String, back: () -> U
     val search by model.suggestions.state.collectAsStateWithLifecycle()
     val resolve by model.resolution.state.collectAsStateWithLifecycle()
     ItineraryForm("搜索地点", modifier, onBack = back) {
-        val tint = MaterialTheme.colorScheme.primaryContainer
-        TextField(model.query, model::search, Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics { contentDescription = "地点名称" },
-            placeholder = { Text("地点名称") }, singleLine = true, textStyle = MaterialTheme.typography.bodyLarge,
-            leadingIcon = { WarmIconButton(WarmIcons.search, "搜索", { if (model.query.isNotBlank()) model.search(model.query) }) },
-            trailingIcon = { if (model.query.isNotEmpty()) WarmIconButton(ItineraryIcons.close, "清除", model::clearSearch) },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { if (model.query.isNotBlank()) model.search(model.query) }),
-            shape = CircleShape, colors = TextFieldDefaults.colors(focusedContainerColor = tint, unfocusedContainerColor = tint,
-                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
+        WarmSearchInput(model.query, model::search, "地点名称", placeholder = "搜索地点",
+            onClear = model::clearSearch, onSearch = { if (model.query.isNotBlank()) model.search(model.query) })
         if (search.result is AmapResult.Pending || resolve.result is AmapResult.Pending)
             WarmActionButton("取消请求", model::cancelPlaceRequest, style = WarmActionStyle.text)
         when (val result = search.result) {

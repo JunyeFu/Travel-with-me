@@ -6,13 +6,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -23,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -32,7 +28,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
@@ -485,24 +480,11 @@ private fun DraftEvent(event: JSONObject, location: JSONObject, s: LibraryState,
 
 @Composable
 private fun DraftField(label: String, value: String, placeholder: String, onChange: (String) -> Unit, enabled: Boolean, numeric: Boolean = false) {
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(10.dp)
-    BasicTextField(value, {
+    WarmInlineInput(value, {
         if (!numeric || it.isEmpty() || it.all { char -> char in '0'..'9' } && it.toIntOrNull() != null) onChange(it)
-    }, Modifier.fillMaxWidth().semantics { contentDescription = label }, enabled = enabled, singleLine = numeric,
+    }, label, placeholder = placeholder, enabled = enabled, singleLine = numeric,
         keyboardOptions = if (numeric) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default,
-        visualTransformation = if (numeric && value.isNotEmpty()) StayMinutesFormat else VisualTransformation.None,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface), cursorBrush = SolidColor(colors.primary),
-        decorationBox = { input ->
-            Column(Modifier.fillMaxWidth().heightIn(min = 54.dp).background(colors.background, shape).border(1.dp, colors.outline, shape)
-                .padding(horizontal = 10.dp, vertical = 5.dp)) {
-                Text(label, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                Box {
-                    if (value.isEmpty()) Text(placeholder, style = MaterialTheme.typography.bodyLarge)
-                    input()
-                }
-            }
-        })
+        transformation = if (numeric && value.isNotEmpty()) StayMinutesFormat else VisualTransformation.None)
 }
 
 private val StayMinutesFormat = VisualTransformation { input ->
@@ -516,16 +498,9 @@ private val StayMinutesFormat = VisualTransformation { input ->
 private fun DraftPlacePicker(s: LibraryState, model: ImportViewModel, onSettings: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val locked = s.busy || s.handoffPending
-    Row(Modifier.fillMaxWidth().padding(bottom = 7.dp).heightIn(min = 48.dp).background(colors.surface, RoundedCornerShape(14.dp)).padding(end = 12.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        IconButton(model::searchPlaces, enabled = !locked && s.placeQuery.isNotBlank()) {
-            Icon(WarmIcons.search, "查询", Modifier.offset(x = (-3).dp).size(10.dp), tint = colors.onSurface)
-        }
-        BasicTextField(s.placeQuery, model::placeQuery, Modifier.weight(1f).semantics { contentDescription = "地点关键词" },
-            enabled = !locked, singleLine = true, textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-            cursorBrush = SolidColor(colors.primary), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { if (!locked && s.placeQuery.isNotBlank()) model.searchPlaces() }))
-    }
+    WarmSearchInput(s.placeQuery, model::placeQuery, "地点关键词", Modifier.padding(bottom = 7.dp),
+        enabled = !locked, placeholder = "搜索地点", searchButtonLabel = "查询",
+        onSearch = { if (!locked && s.placeQuery.isNotBlank()) model.searchPlaces() })
     if (s.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
     s.candidates.forEach { candidate ->
         Surface(onClick = { model.resolvePlace(candidate) }, enabled = !locked, modifier = Modifier.fillMaxWidth(),
