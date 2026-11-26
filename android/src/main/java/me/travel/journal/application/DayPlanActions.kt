@@ -28,6 +28,10 @@ internal fun readBoundaryDate(text: String): LocalDate? = try {
     null
 }
 
+internal fun boundaryDateOffset(date: LocalDate?, days: Long): LocalDate? =
+    date?.toEpochDay()?.plus(days)?.takeIf { it in LocalDate.MIN.toEpochDay()..LocalDate.MAX.toEpochDay() }
+        ?.let(LocalDate::ofEpochDay)
+
 fun DayBoundaryInput.issues(): Map<DayBoundaryField, String> = buildMap {
     if (start == null) put(DayBoundaryField.start, "请选择起点")
     if (end == null) put(DayBoundaryField.end, "请选择终点")
@@ -40,6 +44,8 @@ fun DayBoundaryInput.issues(): Map<DayBoundaryField, String> = buildMap {
         val endDate = deadlineDate
         val days = if (startDate != null && endDate != null) endDate.toEpochDay() - startDate.toEpochDay() else null
         when {
+            days != null && days > 0 && departureNextDay ->
+                put(DayBoundaryField.deadline, "目标结束超出当天安排范围")
             days != null && days > 1 -> put(DayBoundaryField.deadline, "目标结束最晚可选出发次日")
             days != null && (days < 0 || days == 0L && deadlineMinute % 1440 <= departureMinute % 1440) ->
                 put(DayBoundaryField.deadline, "结束时间须晚于出发时间")
@@ -92,8 +98,8 @@ class DayPlanActions(val workspace: WorkspaceStore) {
         val dayDate = readBoundaryDate(plan?.optString("travelDate").orEmpty())
         return DayBoundaryInput(place("start"), departure?.let(::clockText).orEmpty(), (departure ?: 0) >= 1440,
             place("end"), deadline?.let(::clockText).orEmpty(), (deadline ?: 0) >= 1440,
-            departure?.let { dayDate?.plusDays((it / 1440).toLong()) },
-            deadline?.let { dayDate?.plusDays((it / 1440).toLong()) })
+            departure?.let { boundaryDateOffset(dayDate, (it / 1440).toLong()) },
+            deadline?.let { boundaryDateOffset(dayDate, (it / 1440).toLong()) })
     }
 
     fun locations(snapshot: DayPlanSnapshot): List<DayPlace> = snapshot.trip.getJSONObject("locations").let { locations ->
@@ -107,8 +113,10 @@ class DayPlanActions(val workspace: WorkspaceStore) {
         val departDateChanged = before.departureDate != after.departureDate
         val endDateChanged = before.deadlineDate != after.deadlineDate
         val dateChanged = departDateChanged || endDateChanged
-        val changeDepart = before.departure != after.departure || before.departureNextDay != after.departureNextDay
-        val changeEnd = before.deadline != after.deadline || before.deadlineNextDay != after.deadlineNextDay
+        val departClockChanged = before.departure != after.departure
+        val endClockChanged = before.deadline != after.deadline
+        val departOffsetChanged = before.departureNextDay != after.departureNextDay
+        val endOffsetChanged = before.deadlineNextDay != after.deadlineNextDay
         var error = ""
         val result = workspace.mutate { core ->
             val snapshot = find(core, key) ?: return@mutate MutationStatus.missing_entity
@@ -116,15 +124,21 @@ class DayPlanActions(val workspace: WorkspaceStore) {
             val merged = current.copy(
                 start = if (before.start?.id == after.start?.id) current.start else after.start,
                 end = if (before.end?.id == after.end?.id) current.end else after.end,
-                departure = if (changeDepart) after.departure else current.departure,
-                deadline = if (changeEnd) after.deadline else current.deadline,
-                departureNextDay = if (changeDepart) after.departureNextDay else current.departureNextDay,
-                deadlineNextDay = if (changeEnd) after.deadlineNextDay else current.deadlineNextDay,
+                departure = if (departClockChanged) after.departure else current.departure,
+                deadline = if (endClockChanged) after.deadline else current.deadline,
+                departureNextDay = if (departOffsetChanged) after.departureNextDay else current.departureNextDay,
+                deadlineNextDay = if (endOffsetChanged) after.deadlineNextDay else current.deadlineNextDay,
                 departureDate = if (departDateChanged) after.departureDate else current.departureDate,
                 deadlineDate = if (endDateChanged) after.deadlineDate else current.deadlineDate,
             )
-            val anchor = if (dateChanged) merged.departureDate
-                ?: merged.deadlineDate?.minusDays(if (merged.deadlineNextDay) 1 else 0) else null
+            val previousAnchor = readBoundaryDate(snapshot.day.optJSONObject("plan")?.optString("travelDate").orEmpty())
+            val anchor = when {
+                !dateChanged -> null
+                !departDateChanged && previousAnchor != null -> previousAnchor
+                else -> if (merged.departureDate != null)
+                    boundaryDateOffset(merged.departureDate, if (merged.departureNextDay) -1 else 0)
+                else boundaryDateOffset(merged.deadlineDate, if (merged.deadlineNextDay) -1 else 0)
+            }
             fun offset(date: LocalDate?, next: Boolean): Long =
                 if (anchor != null && date != null) date.toEpochDay() - anchor.toEpochDay() else if (next) 1 else 0
             val departOffset = offset(merged.departureDate, merged.departureNextDay)
@@ -136,7 +150,9 @@ class DayPlanActions(val workspace: WorkspaceStore) {
                 a == null -> "请选择出发时间"
                 merged.end == null -> "请选择终点"
                 b == null -> "请选择结束时间"
+                dateChanged && anchor == null -> "日期超出当天安排范围"
                 departOffset < 0 || endOffset < 0 -> "结束时间须晚于出发时间"
+                departOffset == 1L && endOffset > 1 -> "目标结束超出当天安排范围"
                 departOffset > 1 || endOffset > 1 -> "目标结束最晚可选出发次日"
                 b <= a -> "结束时间须晚于出发时间"
                 else -> ""
@@ -154,8 +170,8 @@ class DayPlanActions(val workspace: WorkspaceStore) {
                 return true
             }
             if (!point("start", before.start, after.start) || !point("end", before.end, after.end)) return@mutate MutationStatus.missing_entity
-            if (changeDepart || dateChanged) plan.getJSONObject("start").put("minute", a)
-            if (changeEnd || dateChanged) plan.getJSONObject("end").put("minute", b)
+            if (departClockChanged || departOffsetChanged || dateChanged) plan.getJSONObject("start").put("minute", a)
+            if (endClockChanged || endOffsetChanged || dateChanged) plan.getJSONObject("end").put("minute", b)
             if (anchor != null) plan.put("travelDate", anchor.toString())
             val storedStart = jsonNumber(plan.optJSONObject("start")?.opt("minute"))
             val storedEnd = jsonNumber(plan.optJSONObject("end")?.opt("minute"))

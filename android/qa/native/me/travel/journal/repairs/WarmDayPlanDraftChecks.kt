@@ -141,6 +141,34 @@ object WarmDayPlanDraftChecks {
         val outsideSave = calendar.saveBoundaries(key, DayBoundaryDraft(leapReadback, outside))
         check("B03-date-order-and-range-no-partial-write", invalidSave.message == "结束时间须晚于出发时间" &&
             outsideSave.message == "目标结束最晚可选出发次日" && calendarStore.raw.value == beforeInvalidDate)
+        calendarStore.mutate { core ->
+            core.getJSONArray("trips").getJSONObject(0).getJSONArray("days").getJSONObject(0).getJSONObject("plan")
+                .getJSONObject("end").put("minute", 1260)
+            MutationStatus.applied
+        }
+        val dateOnly = leapReadback.copy(deadlineDate = leap.plusDays(1), deadlineNextDay = true)
+        val savedDateOnly = calendar.saveBoundaries(key, DayBoundaryDraft(leapReadback, dateOnly))
+        val combined = calendar.boundaries(snapshot(calendar))
+        check("B03-date-only-preserves-concurrent-clock", savedDateOnly.accepted && combined.deadline == "21:00" &&
+            combined.deadlineDate == leap.plusDays(1))
+        calendarStore.mutate { core ->
+            val plan = core.getJSONArray("trips").getJSONObject(0).getJSONArray("days").getJSONObject(0).getJSONObject("plan")
+            plan.getJSONObject("start").put("minute", 1500)
+            plan.getJSONObject("end").put("minute", 1560)
+            MutationStatus.applied
+        }
+        val legacyNext = calendar.boundaries(snapshot(calendar))
+        val beforeLegacy = calendarStore.raw.value
+        val overflow = calendar.saveBoundaries(key, DayBoundaryDraft(legacyNext,
+            legacyNext.copy(deadlineDate = legacyNext.deadlineDate!!.plusDays(1))))
+        check("B03-date-end-only-preserves-legacy-next-day-anchor", overflow.status == MutationStatus.invalid_input &&
+            calendarStore.raw.value == beforeLegacy)
+        val movedNext = legacyNext.copy(departureDate = december.plusDays(1), deadlineDate = december.plusDays(1))
+        val moved = calendar.saveBoundaries(key, DayBoundaryDraft(legacyNext, movedNext))
+        val movedPlan = snapshot(calendar).day.getJSONObject("plan")
+        check("B03-date-reanchor-preserves-legacy-offset", moved.accepted && movedPlan.getString("travelDate") == "2026-12-31" &&
+            movedPlan.getJSONObject("start").getInt("minute") == 1500 &&
+            movedPlan.getJSONObject("end").getInt("minute") == 1560)
         var boundary = DayBoundaryDraft(original, original.copy(start = actions.locations(snapshot(actions)).first { it.id == "b" }))
         boundary = boundary.copy(value = boundary.value.copy(end = original.start))
         val beforeCancel = workspace.raw.value

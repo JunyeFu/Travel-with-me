@@ -79,11 +79,11 @@ internal fun BoundaryFields(model: DayPlanDraftModel, showErrors: Boolean) {
         }
         if (editTime == target) {
             val seed = date ?: if (start) {
-                input.deadlineDate?.minusDays(if (input.deadlineNextDay && !nextDay) 1 else 0) ?: LocalDate.now()
-            } else (input.departureDate ?: LocalDate.now()).plusDays(if (nextDay && !input.departureNextDay) 1 else 0)
+                boundaryDateOffset(input.deadlineDate, if (input.deadlineNextDay && !nextDay) -1 else 0) ?: LocalDate.now()
+            } else boundaryDateOffset(input.departureDate ?: LocalDate.now(), if (nextDay && !input.departureNextDay) 1 else 0)
+                ?: LocalDate.now()
             fun edit(selected: LocalDate, clock: String): DayBoundaryInput = if (start) {
-                input.copy(departure = clock, departureDate = selected,
-                    departureNextDay = nextDay && selected == date)
+                input.copy(departure = clock, departureDate = selected)
             } else {
                 input.copy(deadline = clock, deadlineDate = selected, deadlineNextDay =
                     if (selected == date) nextDay else input.departureDate?.let { selected > it } ?: nextDay)

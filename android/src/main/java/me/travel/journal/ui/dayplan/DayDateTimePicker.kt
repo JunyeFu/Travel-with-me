@@ -60,7 +60,7 @@ internal fun DayDateTimePicker(
     }
 
     WarmSheet(onDismissRequest = onDismiss, containerColor = CalendarIvory) {
-        Column(Modifier.fillMaxWidth().heightIn(max = maxHeight).padding(12.dp),
+        Column(Modifier.fillMaxWidth().heightIn(max = maxHeight).padding(horizontal = 11.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge)
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
