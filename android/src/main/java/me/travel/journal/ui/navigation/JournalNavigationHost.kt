@@ -44,7 +44,6 @@ import me.travel.journal.ui.dayplan.DayPlanOverviewHost
 import me.travel.journal.ui.assessment.AssessmentResultPage
 import me.travel.journal.ui.assessment.AssessmentSummary
 import me.travel.journal.application.DayPlanService
-import me.travel.journal.application.ImportActions
 import me.travel.journal.application.MediaTarget
 import me.travel.journal.application.MediaApplyResult
 import me.travel.journal.ui.media.MediaPage
@@ -756,11 +755,8 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     else -> null
                 }
                 if (cover == null) MediaPreviewLabels("") else {
-                    val dayCount = cover.getJSONArray("days").length()
-                    val placeCount = ImportActions.allEvents(cover).size
-                    val subtitle = listOf(cover.optString("city"), "${dayCount}天", "${placeCount}个地点")
-                        .filter(String::isNotBlank).joinToString(" · ")
-                    MediaPreviewLabels(cover.title(), subtitle, assessmentLabel = if (target is MediaTarget.TripCover) "时间评估" else null)
+                    MediaPreviewLabels(cover.title(), tripCoverSubtitle(cover),
+                        assessmentLabel = "时间评估".takeIf { target is MediaTarget.TripCover })
                 }
             }, onCancelled = { request ->
                 if (navigation.current?.entryId == mediaRoute.entryId && (request == null || request.id == mediaRoute.mediaSessionId)) {
@@ -840,7 +836,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             val planTripId = requireNotNull(planRoute.tripId)
             val extensions by model.presentation.raw.collectAsStateWithLifecycle()
             val cover = remember(extensions, planTripId) {
-                model.presentation.cover(planTripId)?.let(model.assets::file)?.takeIf(File::isFile)
+                model.presentation.cover(planTripId)?.let(model.assets::file)
             }
             fun openOverviewChild(screen: JournalScreen) {
                 if (workspaceBusy || navigation.current?.entryId != planRoute.entryId) return

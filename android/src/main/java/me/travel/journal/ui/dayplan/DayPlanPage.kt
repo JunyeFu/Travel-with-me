@@ -119,7 +119,8 @@ fun DayPlanPage(
                         when (page) {
                             DayPlanPageKind.overview -> {
                                 if (trip != null) {
-                                    DayPlanCover(trip, overviewHost?.cover, overviewHost?.let { { overviewAction(it.onSchedule) } })
+                                    TripCover(trip, overviewHost?.cover, "日程安排".takeIf { overviewHost != null },
+                                        onAction = overviewHost?.let { { overviewAction(it.onSchedule) } })
                                     DayPlanDates(trip, dayId, Modifier.padding(bottom = 4.dp)) {
                                         model.stopQueries()
                                         onSelectDay(it)
