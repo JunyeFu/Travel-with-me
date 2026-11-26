@@ -59,8 +59,12 @@ val WarmPaperCardRadius = 18.dp
 private const val ActivityCardOpacity = .65f
 private val FieldLabelClearance = 8.dp
 
-fun Modifier.warmPaperCardShadow(opacity: Float = 1f, blurRadius: Dp = 4.3.dp) = drawWithCache {
-    val radius = WarmPaperCardRadius.toPx()
+fun Modifier.warmPaperCardShadow(
+    opacity: Float = 1f,
+    blurRadius: Dp = 4.3.dp,
+    cornerRadius: Dp = WarmPaperCardRadius,
+) = drawWithCache {
+    val radius = cornerRadius.toPx()
     val blur = blurRadius.toPx()
     val offset = 1.7.dp.toPx()
     val inset = ceil(blur * 2 + offset).toInt()
