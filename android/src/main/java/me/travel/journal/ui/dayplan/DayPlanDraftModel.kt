@@ -172,15 +172,18 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         changed()
     }
     /** An explicit event transport slot selects its outgoing leg in the current projected day. */
-    fun focusTransportFromEvent(eventId: String): DayLegKey? {
+    fun focusTransportFromEvent(eventId: String): DayLegKey? = focusTransport { it.from == eventId }
+    fun focusTransportLeg(leg: DayLegKey): DayLegKey? = focusTransport { it == leg }
+
+    private fun focusTransport(matches: (DayLegKey) -> Boolean): DayLegKey? {
         refresh()
         val client = actions ?: return null
         val legs = snapshot?.let(client::legs).orEmpty()
-        val index = legs.indexOfFirst { it.getString("from") == eventId }
+        val index = legs.indexOfFirst { matches(client.legKey(it)) }
         session()?.legIndex = index
         navigate(DayPlanPageKind.transport)
         changed()
-        if (index < 0) message = "原活动对应的路段已不存在，请返回重新选择"
+        if (index < 0) message = "原路段已不存在，请返回重新选择"
         return legs.getOrNull(index)?.let(client::legKey)
     }
     fun visit(id: String, bound: String, text: String) { if (!busy) { draft()?.visit(id, bound, text); changed() } }
@@ -222,13 +225,14 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
             session()?.boundary = null; navigate(DayPlanPageKind.overview); done()
         }
     }
-    fun saveSchedule() {
+    fun saveSchedule(done: () -> Unit = {}) {
         val draft = draft() ?: return
         val client = actions ?: return
         stopQueries()
         save({ client.saveSchedule(draft) }) {
             session()?.let { sessions[draft.key] = DaySession(DayScheduleDraft(draft.key)) }
             navigate(DayPlanPageKind.overview)
+            done()
         }
     }
     private fun save(write: () -> MutationResult, done: () -> Unit) {

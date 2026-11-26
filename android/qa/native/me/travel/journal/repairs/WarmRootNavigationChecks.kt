@@ -31,6 +31,7 @@ import me.travel.journal.export
 import me.travel.journal.objects
 import me.travel.journal.uid
 import me.travel.journal.application.BackupPhase
+import me.travel.journal.application.DayLegKey
 import me.travel.journal.application.DayPlanKey
 import me.travel.journal.data.ConversationContext
 import me.travel.journal.ui.dayplan.DayPlanDraftModel
@@ -312,6 +313,14 @@ object WarmRootNavigationChecks {
             aggregate.stack.isEmpty() && aggregate.selection.dayId == "")
         aggregate.selectDay("day-b")
         check("U02-concrete-assessment-id", aggregate.open(JournalScreen.AssessmentResult) && aggregate.current?.dayId == "day-b")
+        val resultEntry = aggregate.current
+        val recoveryLeg = DayLegKey("start", "first-activity")
+        aggregate.open(JournalScreen.DayTransport, "trip-a", "day-b", transportLeg = recoveryLeg)
+        val recovery = JournalNavigation.restore(parcel(aggregate.save())).apply { reconcile(workspace) }
+        val recoveredTransport = recovery.pop()
+        check("UI-93-recovery-keeps-exact-leg-and-result-caller", recoveredTransport?.screen == JournalScreen.DayTransport &&
+            recoveredTransport.transportLeg == recoveryLeg && recoveredTransport.sourceRoute == "A_RESULT" &&
+            recoveredTransport.tripId == "trip-a" && recoveredTransport.dayId == "day-b" && recovery.current == resultEntry)
         val overview = JournalNavigation().apply { reconcile(workspace); selectDay(null); open(JournalScreen.Assessment) }
         val overviewId = overview.current!!.entryId
         overview.selectRouteDay("day-b")

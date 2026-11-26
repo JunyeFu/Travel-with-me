@@ -943,7 +943,8 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 onSelectRoot = ::selectOverviewRoot,
             )
             DayPlanPage(ctx, model.dayPlanActions, model.amap, planTripId, planRoute.dayId, planRoute.sourceRoute,
-                onBack = { close() }, onSelectDay = { selectedDay -> navigation.replacePlan(JournalScreen.Assessment, planTripId, selectedDay) },
+                onBack = { if (navigation.current?.entryId == planRoute.entryId) close() },
+                onSelectDay = { selectedDay -> navigation.replacePlan(JournalScreen.Assessment, planTripId, selectedDay) },
                 onAssess = { tripId, dayId, _ ->
                     navigation.replacePlan(JournalScreen.Assessment, tripId, dayId)
                     navigation.open(JournalScreen.AssessmentResult, tripId, dayId)
@@ -959,6 +960,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     JournalScreen.DayTransport -> DayPlanPageKind.transport
                     else -> DayPlanPageKind.overview
                 }, focusFromEventId = planRoute.eventId.takeIf { planRoute.screen == JournalScreen.DayTransport },
+                focusTransportLeg = planRoute.transportLeg,
                 overviewHost = overviewHost,
                 onSelectStayDay = { selectedDay -> navigation.replacePlan(JournalScreen.DayArrange, planTripId, selectedDay) })
         }
@@ -975,9 +977,20 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                         navigation.selectRoot(WarmRootDestination.trip)
                     }
                 },
-                onOverview = { _, _ -> close() },
+                onOverview = { tripId, dayId ->
+                    if (!workspaceBusy && navigation.current?.entryId == resultRoute.entryId) {
+                        close()
+                        val current = navigation.current
+                        if (current?.screen != JournalScreen.Assessment || current.tripId != tripId || current.dayId != dayId)
+                            navigation.open(JournalScreen.Assessment, tripId, dayId)
+                    }
+                },
                 onEditDay = { tripId, dayId -> close(); navigation.open(JournalScreen.DayBoundaries, tripId, dayId) },
                 onArrange = { tripId, dayId -> close(); navigation.replacePlan(JournalScreen.DayArrange, tripId, dayId) },
+                onUpdateTransport = { tripId, dayId, leg ->
+                    if (!workspaceBusy && navigation.current?.entryId == resultRoute.entryId)
+                        navigation.open(JournalScreen.DayTransport, tripId, dayId, transportLeg = leg)
+                },
                 modifier = Modifier.systemBarsPadding())
         }
         return

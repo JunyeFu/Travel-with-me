@@ -1,0 +1,130 @@
+[
+  {
+    "id": "A03-static-known-tools-no-recursive-send-save",
+    "passed": true
+  },
+  {
+    "id": "A03-event-fields-manual-tool-same-facts",
+    "passed": true
+  },
+  {
+    "id": "A03-move-event-order-and-reference-parity",
+    "passed": true
+  },
+  {
+    "id": "A03-leg-mode-manual-tool-parity",
+    "passed": true
+  },
+  {
+    "id": "A03-partial-day-boundary-parity",
+    "passed": true
+  },
+  {
+    "id": "A03-assessment-is-shared-program-result",
+    "passed": true
+  },
+  {
+    "id": "A03-profile-name-manual-tool-parity",
+    "passed": true
+  },
+  {
+    "id": "A03-display-five-fields-manual-tool-parity",
+    "passed": true
+  },
+  {
+    "id": "A03-wrong-scope-unknown-and-model-confirmation-no-write",
+    "passed": true
+  },
+  {
+    "id": "A03-external-preference-and-icon-rejected",
+    "passed": true
+  },
+  {
+    "id": "A03-delete-requires-native-confirmation",
+    "passed": true
+  },
+  {
+    "id": "A03-confirmed-delete-manual-tool-parity",
+    "passed": true
+  },
+  {
+    "id": "A03-export-real-file-and-native-parse",
+    "passed": true
+  },
+  {
+    "id": "A03-file-cancel-not-saved",
+    "passed": true
+  },
+  {
+    "id": "A03-delete-cancel-and-late-confirm-no-write",
+    "passed": true
+  },
+  {
+    "id": "A03-wrong-id-and-deleted-card-target-no-unrelated-write",
+    "passed": true
+  },
+  {
+    "id": "A03-verified-two-via-prepared-without-test-candidate",
+    "passed": true
+  },
+  {
+    "id": "A03-single-leg-launch-does-not-advance-with-whole-route-prepared",
+    "passed": true
+  },
+  {
+    "id": "A03-arrival-only-after-native-confirmation",
+    "passed": true
+  },
+  {
+    "id": "A03-old-journey-stop-does-not-advance-next",
+    "passed": true
+  },
+  {
+    "id": "A03-cover-waits-with-real-media-owner",
+    "passed": true
+  },
+  {
+    "id": "A03-cover-applied-is-actual-media-reference",
+    "passed": true
+  },
+  {
+    "id": "A03-explicit-global-empty-workspace-creates-first-trip",
+    "passed": true
+  },
+  {
+    "id": "A03-global-entity-tool-requires-explicit-target",
+    "passed": true
+  },
+  {
+    "id": "UI-71-local-import-persists-conversation-with-same-draft",
+    "passed": true
+  },
+  {
+    "id": "UI-71-library-source-and-rest-preference-in-explicit-send-context",
+    "passed": true
+  },
+  {
+    "id": "UI-71-plain-import-opens-writable-global-conversation",
+    "passed": true
+  },
+  {
+    "id": "A03-real-draft-prepared-preview-without-core-write",
+    "passed": true
+  },
+  {
+    "id": "A03-native-draft-adoption-shared-import-parity",
+    "passed": true
+  },
+  {
+    "id": "A03-old-adopted-card-cannot-recreate-deleted-trip",
+    "passed": true
+  },
+  {
+    "id": "A03-started-unknown-draft-adoption-not-replayed",
+    "passed": true
+  },
+  {
+    "id": "A03-guide-original-quote-duration-and-controlled-adoption",
+    "passed": true
+  }
+]

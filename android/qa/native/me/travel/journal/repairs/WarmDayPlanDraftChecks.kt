@@ -245,6 +245,9 @@ object WarmDayPlanDraftChecks {
             check("B03-event-transport-focus-middle-and-no-focus-retains-selection", middleSelected && model.legIndex() == 2 &&
                 workspace.raw.value == beforeFocus && keyReads.get() == 0)
             check("B03-event-transport-focus-last-to-end", model.focusTransportFromEvent("b") == DayLegKey("b", "end") && model.legIndex() == 2)
+            check("UI-93-recovery-focuses-start-and-exact-adjacency", model.focusTransportLeg(DayLegKey("start", "a")) == DayLegKey("start", "a") &&
+                model.legIndex() == 0 && model.focusTransportLeg(DayLegKey("a", "end")) == null && model.legIndex() == -1 &&
+                workspace.raw.value == beforeFocus && keyReads.get() == 0)
             check("B03-missing-event-focus-no-first-leg", model.focusTransportFromEvent("missing") == null && model.legIndex() == -1 &&
                 model.page == DayPlanPageKind.transport && workspace.raw.value == beforeFocus && keyReads.get() == 0)
             model.bind(actions, amap, key, DayPlanPageKind.boundaries)
