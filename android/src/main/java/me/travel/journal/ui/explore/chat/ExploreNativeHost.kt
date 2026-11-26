@@ -1,6 +1,7 @@
 package me.travel.journal.ui.explore.chat
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -144,7 +145,7 @@ internal fun ExploreDraftPage(card: ConversationCard, target: AgentCardTarget?, 
     val canEdit = !model.state.busy && request == null
     fun available(action: String) = canEdit && model.cardTarget(card, action) != null
     val preferences = LocalDisplayPreferences.current
-    Column(Modifier.fillMaxSize().systemBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding()) {
         WarmCenteredTopBar("调整草稿", onBack)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
             .padding(horizontal = 12.dp, vertical = 8.dp),
