@@ -2,14 +2,12 @@ package me.travel.journal.ui.explore.history
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,17 +15,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -237,49 +228,10 @@ fun ConversationHistoryScreen(
 private fun ConversationSearchField(
     query: String, onQueryChange: (String) -> Unit, focus: FocusRequester, modifier: Modifier,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(18.dp)
-    val style = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurfaceVariant)
-    val preferences = LocalDisplayPreferences.current
-    BasicTextField(
-        value = query,
-        onValueChange = onQueryChange,
-        modifier = modifier.focusRequester(focus).onFocusChanged { focused = it.isFocused }
-            .semantics { contentDescription = "会话搜索关键词" }.testTag("conversation-search"),
-        singleLine = true,
-        textStyle = style,
-        cursorBrush = SolidColor(colors.primary),
-        decorationBox = { field ->
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).drawBehind {
-                    if (focused) {
-                        for ((spread, alpha) in listOf(5.dp to .08f, 2.dp to .16f)) {
-                            val radius = spread.toPx()
-                            drawRoundRect(colors.primary.copy(alpha = alpha), Offset(-radius / 2, -radius / 2),
-                                Size(size.width + radius, size.height + radius),
-                                CornerRadius(18.dp.toPx() + radius / 2), style = Stroke(radius))
-                        }
-                    }
-                }.background(colors.surfaceVariant, shape)
-                    .then(if (focused) Modifier.border(2.dp, colors.primary, shape) else Modifier)
-                    .padding(start = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy((8 + preferences.horizontalGapDp).dp),
-            ) {
-                Icon(WarmIcons.search, null, Modifier.size(24.dp))
-                Box(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                    if (query.isEmpty()) Text("搜索会话", style = style)
-                    field()
-                }
-                if (query.isNotEmpty()) {
-                    IconButton({ onQueryChange("") }, Modifier.size(48.dp)) {
-                        Icon(WarmIcons.close, "清除", Modifier.size(20.dp), tint = colors.onSurfaceVariant)
-                    }
-                }
-            }
-        },
-    )
+    val keyboard = LocalSoftwareKeyboardController.current
+    WarmSearchInput(query, onQueryChange, "会话搜索关键词", modifier,
+        inputModifier = Modifier.focusRequester(focus).testTag("conversation-search"),
+        placeholder = "搜索会话", onSearch = { keyboard?.hide() }, searchButtonLabel = null)
 }
 
 @Composable

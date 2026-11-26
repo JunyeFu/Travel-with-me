@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
@@ -60,7 +59,9 @@ import me.travel.journal.objects
 import me.travel.journal.ui.components.WarmActionButton
 import me.travel.journal.ui.components.WarmCenteredTopBar
 import me.travel.journal.ui.components.WarmIcons
+import me.travel.journal.ui.components.WarmInlineInput
 import me.travel.journal.ui.components.WarmTopBar
+import me.travel.journal.ui.components.warmFieldFrame
 import org.json.JSONObject
 
 internal object LibraryIcons {
@@ -83,21 +84,11 @@ internal fun LibraryHeader(title: String, onBack: (() -> Unit)?, withDone: Boole
 }
 
 @Composable
-private fun NameOutline(modifier: Modifier = Modifier, focused: Boolean = false, content: @Composable () -> Unit) {
+private fun NameOutline(modifier: Modifier = Modifier, focused: Boolean = false, enabled: Boolean, content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Box(modifier.fillMaxWidth().heightIn(min = 56.dp).drawBehind {
-            if (focused) {
-                for ((width, alpha) in listOf(5.dp to .08f, 2.dp to .16f)) {
-                    val spread = width.toPx()
-                    drawRoundRect(colors.primary.copy(alpha = alpha), Offset(-spread / 2, -spread / 2),
-                        Size(size.width + spread, size.height + spread), CornerRadius(12.dp.toPx() + spread / 2),
-                        style = Stroke(spread))
-                }
-            }
-        }.background(colors.surface, shape)
-            .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outline, shape)
+        Box(modifier.fillMaxWidth().heightIn(min = 56.dp).warmFieldFrame(focused, enabled, shape)
             .padding(horizontal = 16.dp, vertical = 16.dp), contentAlignment = Alignment.CenterStart) {
             content()
         }
@@ -108,7 +99,7 @@ private fun NameOutline(modifier: Modifier = Modifier, focused: Boolean = false,
 
 @Composable
 internal fun NameEntry(name: String, onClick: () -> Unit, enabled: Boolean) {
-    NameOutline(Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)) {
+    NameOutline(Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick), enabled = enabled) {
         Text(name.ifBlank { "填写名称" }, style = MaterialTheme.typography.bodyLarge,
             color = if (name.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
             maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -131,7 +122,7 @@ internal fun NameEditor(name: String, onName: (String) -> Unit, onDone: () -> Un
         keyboardActions = KeyboardActions(onDone = {
             if (enabled && field.text.isNotBlank()) { keyboard?.hide(); onDone() }
         }),
-        decorationBox = { input -> NameOutline(focused = focused, content = input) })
+        decorationBox = { input -> NameOutline(focused = focused, enabled = enabled, content = input) })
     LaunchedEffect(Unit) {
         if (enabled) {
             focus.requestFocus()
@@ -142,42 +133,15 @@ internal fun NameEditor(name: String, onName: (String) -> Unit, onDone: () -> Un
 
 @Composable
 internal fun CityEntry(city: String, onChange: (String) -> Unit, enabled: Boolean) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Icon(WarmIcons.place, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        BasicTextField(city, onChange, Modifier.weight(1f).semantics { contentDescription = "目的地（可选）" },
-            enabled = enabled, singleLine = true,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
-            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-            decorationBox = { input ->
-                Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.TopStart) {
-                    if (city.isBlank()) Text("目的地（可选）", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    input()
-                }
-            })
-    }
+    WarmInlineInput(city, onChange, "目的地（可选）", Modifier.testTag("library-destination"),
+        enabled = enabled, singleLine = true,
+        leadingIcon = { Icon(WarmIcons.place, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) })
 }
 
 @Composable
 internal fun GuideTextEntry(guide: String, onChange: (String) -> Unit, enabled: Boolean) {
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(14.dp)
-    var focused by remember { mutableStateOf(false) }
-    BasicTextField(guide, onChange, Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }
-        .testTag("library-guide").semantics { contentDescription = "攻略文本" },
-        enabled = enabled, minLines = 3, maxLines = 12,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-        cursorBrush = SolidColor(colors.primary), decorationBox = { input ->
-            Column(Modifier.fillMaxWidth().heightIn(min = 114.dp).background(colors.surface, shape)
-                .then(if (focused) Modifier.border(2.dp, colors.primary, shape) else Modifier)
-                .padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("攻略文本", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                Box {
-                    if (guide.isEmpty()) Text("粘贴或输入攻略文本", style = MaterialTheme.typography.bodyLarge)
-                    input()
-                }
-            }
-        })
+    WarmInlineInput(guide, onChange, "攻略文本", Modifier.testTag("library-guide"),
+        placeholder = "粘贴或输入攻略文本", enabled = enabled, minLines = 3, maxLines = 12, minHeight = 114.dp)
 }
 
 @Composable
@@ -257,11 +221,8 @@ private fun LibraryOptionsPage(title: String, action: String, onBack: () -> Unit
 
 @Composable
 private fun OptionField(label: String, value: String, onChange: (String) -> Unit, numeric: Boolean = false) {
-    val colors = MaterialTheme.colorScheme
-    BasicTextField(value, onChange, Modifier.fillMaxWidth().semantics { contentDescription = label },
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface), cursorBrush = SolidColor(colors.primary),
-        singleLine = true, keyboardOptions = if (numeric) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default,
-        decorationBox = { editor -> OptionTile(label, content = editor) })
+    WarmInlineInput(value, onChange, label, singleLine = true,
+        keyboardOptions = if (numeric) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default)
 }
 
 @Composable

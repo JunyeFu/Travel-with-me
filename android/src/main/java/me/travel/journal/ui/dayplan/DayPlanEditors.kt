@@ -1,7 +1,6 @@
 package me.travel.journal.ui.dayplan
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -20,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -49,7 +47,6 @@ import me.travel.journal.services.*
 import me.travel.journal.title
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.theme.LocalDisplayPreferences
-import org.json.JSONObject
 
 @Composable
 internal fun BoundaryFields(model: DayPlanDraftModel, showErrors: Boolean) {
@@ -107,31 +104,17 @@ internal fun BoundaryError(message: String) {
     Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PlaceFields(snapshot: DayPlanSnapshot, actions: DayPlanActions, model: DayPlanDraftModel, configure: () -> Unit) {
     val requestFocus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
-    var focused by remember { mutableStateOf(false) }
-    val colors = MaterialTheme.colorScheme
     LaunchedEffect(model.target) {
         requestFocus.requestFocus()
         withFrameNanos { }
         keyboard?.show()
     }
-    val shape = RoundedCornerShape(18.dp)
-    SearchBar(inputField = {
-        SearchBarDefaults.InputField(model.query, model::searchText,
-            onSearch = { if (it.isNotBlank()) model.searchPlaces() }, expanded = false, onExpandedChange = {},
-            modifier = Modifier.fillMaxWidth().focusRequester(requestFocus).onFocusChanged { focused = it.hasFocus }
-                .border(if (focused) 2.dp else 1.dp, if (focused) colors.primary else colors.outlineVariant, shape),
-            placeholder = { Text("搜索地点", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge) },
-            leadingIcon = { Icon(WarmIcons.search, null, Modifier.size(24.dp)) },
-            trailingIcon = { PlanIconButton(WarmIcons.close, "清除") { model.searchText("") } },
-            colors = SearchBarDefaults.inputFieldColors(cursorColor = colors.primary))
-    }, expanded = false, onExpandedChange = {}, modifier = Modifier.fillMaxWidth(), shape = shape,
-        colors = SearchBarDefaults.colors(containerColor = colors.primaryContainer),
-        tonalElevation = 0.dp, shadowElevation = 0.dp, windowInsets = WindowInsets(0, 0, 0, 0)) {}
+    WarmSearchInput(model.query, model::searchText, "搜索地点", inputModifier = Modifier.focusRequester(requestFocus),
+        searchButtonLabel = null, onSearch = { if (model.query.isNotBlank()) model.searchPlaces() })
     val locations = remember(snapshot.trip) { actions.locations(snapshot) }
     val matches = remember(locations, model.query) {
         if (model.query.isBlank()) emptyList() else locations.filter {

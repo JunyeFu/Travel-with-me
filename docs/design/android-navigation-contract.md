@@ -321,6 +321,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_NEW.back | 返回／取消 | BACK | BACK； |
 | A_NEW.name | 行程名称输入框 | A_TEXT | NAVIGATE； |
 | A_NEW.days | 行程天数 | SELF | STATE；tripDays=4天 |
+| A_NEW.destination | 目的地（可选） | SELF | INPUT，原地编辑城市文本并随创建草稿提交 |
 | A_NEW.create | 创建行程 | H01 | NAVIGATE； |
 | A_IMPORT.back | 返回／取消 | BACK | BACK； |
 | A_IMPORT.chat | 对话创建 | C07 | NAVIGATE； |
