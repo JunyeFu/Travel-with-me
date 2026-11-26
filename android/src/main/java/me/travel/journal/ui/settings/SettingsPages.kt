@@ -234,7 +234,7 @@ fun SettingsHost(
                 topActions = { WarmActionButton("重置", model::resetDisplay, enabled = !model.busy, style = WarmActionStyle.text) }, actions = {
                     WarmActionButton("应用设置", { scope.launch { model.applyDisplay() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
                 }) {
-                WarmActivityCard("未定", null, "排版预览", "长内容按当前宽度自然换行", {}, {})
+                WarmActivityCard("未定", null, "排版预览", "汉庭酒店（通州会议中心店）")
                 DisplayChoices("文字大小", listOf(1f to "标准", 1.15f to "较大", 1.3f to "更大"), draft.fontScale, !model.busy) { value -> model.updateDisplay { it.copy(fontScale = value) } }
                 DisplayChoices("卡片宽度", listOf(.88f to "88%", .94f to "94%", 1f to "100%"), draft.cardWidthRatio, !model.busy) { value -> model.updateDisplay { it.copy(cardWidthRatio = value) } }
                 DisplayChoices("卡片高度", listOf(CardDensity.compact to "紧凑", CardDensity.comfortable to "舒适", CardDensity.roomy to "宽松"), draft.cardDensity, !model.busy) { value -> model.updateDisplay { it.copy(cardDensity = value) } }
@@ -289,8 +289,11 @@ private fun LibrarySettingsRow(label: String, icon: ImageVector, enabled: Boolea
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            choices.forEach { (value, label) -> FilterChip(selected == value, { choose(value) }, enabled = enabled,
-                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "$title：$label" }, label = { Text(label) }) }
+            choices.forEach { (value, label) ->
+                WarmSelectionPill(label, selected == value, { choose(value) },
+                    modifier = Modifier.widthIn(min = 48.dp).semantics { contentDescription = "$title：$label" },
+                    enabled = enabled)
+            }
         }
     }
 }

@@ -5,9 +5,7 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -63,49 +61,12 @@ internal fun DayPlanDates(
     trip: JSONObject,
     selected: String?,
     modifier: Modifier = Modifier,
-    revealSelection: Boolean = false,
     select: (String?) -> Unit,
 ) {
-    val dateIds = listOf(null) + objects(trip.getJSONArray("days")).map { it.getString("id") }
-    val density = LocalDensity.current
-    val scale = LocalDisplayPreferences.current.fontScale * density.fontScale
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val tabWidth = maxOf(maxWidth / dateIds.size, 60.dp * maxOf(1f, scale))
-        val tabWidthPx = with(density) { tabWidth.roundToPx() }
-        val viewportPx = with(density) { maxWidth.roundToPx() }
-        val selectedIndex = dateIds.indexOf(selected)
-        val selectedStart = selectedIndex * tabWidthPx
-        val selectedEnd = selectedStart + tabWidthPx
-        val rightAligned = minOf(selectedStart, selectedEnd - viewportPx).coerceAtLeast(0)
-        val scroll = rememberScrollState(initial = if (revealSelection) rightAligned else 0)
-
-        if (revealSelection && selectedIndex >= 0 && dateIds.size * tabWidthPx > viewportPx) {
-            LaunchedEffect(selectedIndex, tabWidthPx, viewportPx) {
-                snapshotFlow { scroll.viewportSize }.first { it == viewportPx }
-                val target = when {
-                    selectedStart < scroll.value -> selectedStart
-                    selectedEnd > scroll.value + viewportPx -> rightAligned
-                    else -> scroll.value
-                }
-                if (target != scroll.value) scroll.scrollTo(target)
-            }
-        }
-
-        Row(Modifier.horizontalScroll(scroll).selectableGroup()) {
-            dateIds.forEachIndexed { index, id ->
-                val active = selected == id
-                Box(Modifier.width(tabWidth).heightIn(min = 48.dp)
-                    .selectable(active, role = Role.Tab, onClick = { if (!active) select(id) }), contentAlignment = Alignment.Center) {
-                    Text(if (index == 0) "全部" else "Day $index",
-                        Modifier.padding(horizontal = 2.dp)
-                            .background(if (active) MaterialTheme.colorScheme.primary else Color.Transparent, CircleShape)
-                            .padding(horizontal = 12.dp, vertical = 5.dp),
-                        color = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.labelMedium)
-                }
-            }
-        }
+    val dates = listOf(null to "全部") + objects(trip.getJSONArray("days")).mapIndexed { index, day ->
+        day.getString("id") to "Day ${index + 1}"
     }
+    WarmDateStrip(dates, selected, modifier, onSelect = select)
 }
 
 @Composable
@@ -268,7 +229,7 @@ internal fun DayOverview(tripId: String, aggregate: Boolean, snapshot: DayPlanSn
 @Composable
 private fun OverviewCard(title: String, icon: ImageVector, enabled: Boolean, click: () -> Unit,
     content: @Composable ColumnScope.() -> Unit) {
-    PlanCard(Modifier.clickable(enabled = enabled, role = Role.Button, onClick = click)) {
+    PlanCard(Modifier.clickable(enabled = enabled, role = Role.Button, onClick = click), shadow = true) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             PlanIconBadge(icon)
             Column(Modifier.weight(1f)) {
