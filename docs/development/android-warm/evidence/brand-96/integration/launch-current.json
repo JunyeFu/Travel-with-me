@@ -1,0 +1,92 @@
+{
+  "device": "sdk_gphone64_x86_64",
+  "androidApi": 35,
+  "densityDpi": 420,
+  "installSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "coldActivityManager": "Starting: Intent { cmp=me.travel.journal/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: me.travel.journal/.MainActivity\r\nTotalTime: 1731\r\nWaitTime: 1737\r\nComplete",
+  "appSplashCaptureMs": 3129,
+  "platformBlankFrame": true,
+  "artAndWordmark": {
+    "artRowsWithColor": [
+      71,
+      97
+    ],
+    "inkBounds": [
+      344,
+      1312,
+      736,
+      1388
+    ],
+    "nativeWidthPx": 1080,
+    "nativeHeightPx": 2424,
+    "wordmarkCenterPx": 540.0
+  },
+  "expectedWidthDp": 150,
+  "viewportWidthPx": 393.75,
+  "wordmarkSourceInk": [
+    0,
+    0,
+    600,
+    120
+  ],
+  "wordmarkSourceSize": [
+    600,
+    120
+  ],
+  "coldHomeLabels": [
+    "行程",
+    "打开地图",
+    "行程设置",
+    "行程封面",
+    "五一北京行程",
+    "北京 · 4天 · 16个地点",
+    "时间评估",
+    "全部",
+    "Day 1",
+    "Day 2",
+    "Day 3",
+    "下午",
+    "前往酒店放行李",
+    "汉庭酒店(通州会议中心店)",
+    "前往酒店放行李，更多",
+    "交通待查询",
+    "晚上",
+    "吃寿司郎",
+    "首开通州万象汇",
+    "吃寿司郎，更多",
+    "添加活动",
+    "行程",
+    "地图",
+    "探索"
+  ],
+  "warmHomeLabels": [
+    "行程",
+    "打开地图",
+    "行程设置",
+    "行程封面",
+    "五一北京行程",
+    "北京 · 4天 · 16个地点",
+    "时间评估",
+    "全部",
+    "Day 1",
+    "Day 2",
+    "Day 3",
+    "下午",
+    "前往酒店放行李",
+    "汉庭酒店(通州会议中心店)",
+    "前往酒店放行李，更多",
+    "交通待查询",
+    "晚上",
+    "吃寿司郎",
+    "首开通州万象汇",
+    "吃寿司郎，更多",
+    "添加活动",
+    "行程",
+    "地图",
+    "探索"
+  ],
+  "sameProcessResumed": true,
+  "resumedVia": "Pixel Launcher (all apps)",
+  "launcherColdArtworkMs": 2615,
+  "launcherColdSource": "home"
+}

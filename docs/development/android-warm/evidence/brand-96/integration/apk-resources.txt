@@ -1,0 +1,44 @@
+AAPT2 resource inspection of integrated APK
+package: name='me.travel.journal' versionCode='1' versionName='0.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+minSdkVersion:'26'
+targetSdkVersion:'34'
+launchable-activity: name='me.travel.journal.MainActivity'  label='' icon=''
+    resource 0x7f020002 color/brand_launch_surface
+      () #fff5f7f6
+      () #fffff8eb
+      () #ffffd48f
+    resource 0x7f040002 drawable/brand_icon_monochrome
+      () (file) res/drawable/brand_icon_monochrome.xml type=XML
+      (nodpi) (file) res/drawable-nodpi-v4/brand_splash_art.png type=PNG
+      (nodpi) (file) res/drawable-nodpi-v4/brand_splash_wordmark.png type=PNG
+    resource 0x7f040003 drawable/brand_splash_art
+      (nodpi) (file) res/drawable-nodpi-v4/brand_splash_art.png type=PNG
+      (nodpi) (file) res/drawable-nodpi-v4/brand_splash_wordmark.png type=PNG
+      () (file) res/drawable/btn_moreinfo.xml type=XML
+    resource 0x7f040004 drawable/brand_splash_wordmark
+      (nodpi) (file) res/drawable-nodpi-v4/brand_splash_wordmark.png type=PNG
+      () (file) res/drawable/btn_moreinfo.xml type=XML
+      () (file) res/drawable/center.png type=PNG
+    resource 0x7f090000 mipmap/ic_launcher
+      (anydpi) (file) res/mipmap-anydpi-v26/ic_launcher.xml type=XML
+      (anydpi-v33) (file) res/mipmap-anydpi-v33/ic_launcher.xml type=XML
+      () "About"
+    resource 0x7f0b000b style/Theme.TravelJournal.LaunchBase
+      () (style) size=4 parent=style/Theme.TravelJournal (0x7f0b000a)
+        0x01010451=@color/brand_launch_surface
+        0x01010452=@color/brand_launch_surface
+        0x010104e0=true
+        0x0101056c=true
+    resource 0x7f0b000c style/Theme.TravelJournal.Starting
+      () (style) size=0 parent=style/Theme.TravelJournal.LaunchBase (0x7f0b000b)
+      (v31) (style) size=2 parent=style/Theme.TravelJournal.LaunchBase (0x7f0b000b)
+        0x0101062c=@color/brand_launch_surface
+        0x0101062d=@0x0106000d
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: adaptive-icon (line=2)
+      E: background (line=3)
+        A: http://schemas.android.com/apk/res/android:drawable(0x01010199)=@0x7f020003
+      E: foreground (line=4)
+        A: http://schemas.android.com/apk/res/android:drawable(0x01010199)=@0x7f040001
+      E: monochrome (line=5)
+        A: http://schemas.android.com/apk/res/android:drawable(0x01010199)=@0x7f040002
