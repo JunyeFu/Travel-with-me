@@ -38,7 +38,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_APPOINTMENT | 预约与固定时间 | [方案](android-aux-pages/A_APPOINTMENT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1652) |
 | A_DAY | 当天设置 | [方案](android-aux-pages/A_DAY.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1681) |
 | A_TRANSPORT | 停留与交通·路段交通 | [方案](android-aux-pages/A_TRANSPORT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1716) |
-| A_RESULT | 时间评估 | [方案](android-aux-pages/A_RESULT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1751) |
+| A_RESULT | 时间评估 | [方案](android-aux-pages/A_RESULT.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968) |
 | A_NAV | 高德路线 | [方案](android-aux-pages/A_NAV.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1786) |
 | A_HANDOFF | 打开高德地图 | [方案](android-aux-pages/A_HANDOFF.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1817) |
 | A_DAYNAV | 当天导航 | [方案](android-aux-pages/A_DAYNAV.md) | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1842) |
@@ -125,14 +125,14 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | D_SHOW.add | 新增自定义信息 | A_ICONS | NAVIGATE；iconTarget=second；新增第二条自定义 |
 | E04.back | 返回不保存 | BACK | BACK； |
 | E04.icon | 活动图标 | A_ICONS | NAVIGATE；iconTarget=activity；仅修改活动图标 |
-| E04.name | 活动名称 | A_TEXT | NAVIGATE； |
+| E04.name | 活动名称 | A_TEXT | NAVIGATE，完成仅更新活动草稿，保存修改才写入工作区 |
 | E04.location | 更换地点 | A_SEARCH | NAVIGATE； |
-| E04.date | 日期与起止时间 | A_TIME | NAVIGATE； |
+| E04.date | 日期与起止时间 | A_TIME | NAVIGATE，选择行程 Day，确认写活动草稿 |
 | E04.stay30 | 30分钟 | SELF | STATE；stay=30分钟 |
 | E04.stay60 | 60分钟 | SELF | STATE；stay=60分钟 |
 | E04.stay90 | 90分钟 | SELF | STATE；stay=90分钟 |
 | E04.stayCustom | 自定义时长 | A_TEXT | NAVIGATE； |
-| E04.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE； |
+| E04.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE，保存开关与候选分钟到活动草稿 |
 | E04.note | 备注输入 | A_TEXT | NAVIGATE； |
 | E04.save | 保存修改 | D_SHOW | NAVIGATE；保存当前名称与停留时长，返回同一地点详情 |
 | S05.back | 返回总览 | T05 | NAVIGATE；保留当前停留和交通选择。 |
@@ -148,8 +148,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | S05.stay60 | 60分钟 | SELF | STATE；stay=60分钟 |
 | S05.stay90 | 90分钟 | SELF | STATE；stay=90分钟 |
 | S05.stay120 | 120分钟 | SELF | STATE；stay=120分钟 |
-| S05.interval | 时间区间 | A_TIME | NAVIGATE； |
-| S05.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE； |
+| S05.interval | 时间区间 | A_TIME | NAVIGATE，固定当前 Day，确认写当天活动草稿 |
+| S05.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE，保存开关与候选分钟到当天草稿 |
 | S05.nextPlace | 下一站信息 | D_SHOW | NAVIGATE； |
 | S05.confirm | 继续确认交通 | A_TRANSPORT | NAVIGATE；保留时长，切至路段交通。 |
 | S05.tabStay | 停留时长页签 | S05 | STATE；保留时长与路段选择。 |
@@ -176,7 +176,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | L06.hangzhou | 杭州两天慢旅行 | H01 | NAVIGATE；载入杭州两日上下文，默认Day 1；隐藏Day 3／4 |
 | L06.more1 | 北京行程更多 | A_TRIPMENU | NAVIGATE； |
 | L06.more2 | 杭州行程更多 | A_TRIPMENU | NAVIGATE； |
-| L06.new | 新建行程 | A_NEW | NAVIGATE； |
+| L06.new | 新建行程 | A_NEW | 有名额时进入新建。满三条时显示原因并可打开管理行程。 |
 | L06.import | 导入行程 | A_IMPORT | NAVIGATE； |
 | L06.nav.trip | 行程 | H01 | NAVIGATE； |
 | L06.nav.map | 地图 | M02 | NAVIGATE； |
@@ -187,8 +187,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | C07.context | 当前行程 | H01 | NAVIGATE； |
 | C07.photo | 草稿封面照片 | A_PHOTO | NAVIGATE； |
 | C07.create | 创建行程 | H01 | NAVIGATE；创建示例行程；成功后可返回探索继续 |
-| C07.adjust | 调整安排 | A_ADJUST | NAVIGATE； |
-| C07.attach | 添加附件 | A_ATTACH | NAVIGATE； |
+| C07.adjust | 调整安排 | A_ADJUST | NAVIGATE，按同一会话草稿 ID 打开封面和概要，原生选封面及采用确认回此页 |
+| C07.attach | 添加附件 | A_ATTACH | 覆盖创建会话，保留输入与列表位置。 |
 | C07.input | 消息输入 | A_COMPOSE | NAVIGATE； |
 | C07.send | 发送评估与导出请求 | R08 | NAVIGATE； |
 | C07.nav.trip | 行程 | H01 | NAVIGATE； |
@@ -202,7 +202,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | R08.preview | 预览长图 | A_EXPORT | NAVIGATE； |
 | R08.save | 保存长图 | A_SAVED | NAVIGATE； |
 | R08.share | 分享长图 | A_SHARE | NAVIGATE； |
-| R08.attach | 添加附件 | A_ATTACH | NAVIGATE； |
+| R08.attach | 添加附件 | A_ATTACH | 覆盖结果会话，保留结果卡、输入与列表位置。 |
 | R08.input | 消息输入 | A_COMPOSE | NAVIGATE； |
 | R08.send | 发送新请求 | C07 | NAVIGATE； |
 | R08.nav.trip | 行程 | H01 | NAVIGATE； |
@@ -240,7 +240,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | Y12.apply | 应用封面 | 原调用入口 | 应用成功后更新本次请求的封面并返回，导出照片保留独立图层 |
 | A_SETTINGS.back | 返回来源 | H01/M02/T05/L06 | CONDITIONAL；按settingsCaller返回，封面应用后仍回原根页。 |
 | A_SETTINGS.cover | 更换行程封面 | A_PHOTO | NAVIGATE； |
-| A_SETTINGS.name | 行程名称 | A_TEXT | NAVIGATE； |
+| A_SETTINGS.name | 行程名称 | A_TEXT | NAVIGATE，完成仅保存本行程的名称，回原设置与日期 |
+| A_SETTINGS.manageTrip | 管理当前行程 | trip-management | NAVIGATE，城市、封面、日期管理、工具、导出与删除各自操作 |
 | A_SETTINGS.day | 当天设置 | A_DAY | NAVIGATE；设置调用源并初始化当天边界草稿。 |
 | A_SETTINGS.share | 分享行程 | A_SHARE | NAVIGATE； |
 | A_SETTINGS.agent | 探索助手设置 | P09 | NAVIGATE； |
@@ -259,8 +260,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_CUSTOM.icon | 更换图标 | A_ICONS | NAVIGATE；按当前自定义行选择图标 |
 | A_CUSTOM.name | 名称输入框 | SELF | STATE；customDraftName=预约；仅修改当前草稿 |
 | A_CUSTOM.value | 内容输入框 | SELF | STATE；customDraftValue=无需预约；仅修改当前草稿 |
-| A_TEXT.back | 返回／取消 | BACK | BACK； |
-| A_TEXT.done | 完成输入 | BACK | BACK； |
+| A_TEXT.back | 返回／取消 | BACK | BACK，丢弃本次名称编辑，回调用页或原菜单 |
+| A_TEXT.done | 完成输入 | BACK | BACK，按来源保存名称或更新上一级草稿，再返回对应上下文 |
 | A_TEXT.sample | 活动名称输入框 | SELF | STATE；fieldText=亮马河漫步 |
 | A_SEARCH.back | 返回／取消 | BACK | BACK； |
 | A_SEARCH.query | 搜索亮马河 | SELF | STATE；searchQuery=亮马河 |
@@ -293,7 +294,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_RESULT.schedule | 查看日程 | H01 | NAVIGATE； |
 | A_RESULT.agent | 优化安排 | R08 | NAVIGATE； |
 | A_RESULT.done | 返回评估总览 | T05 | NAVIGATE； |
-| A_RESULT.updateRoute | 返回停留与交通 | S05 | NAVIGATE；旧评估过期态，不把旧数字当新结果。 |
+| A_RESULT.editDay | 补齐当天设置 | A_DAY | 保留原补齐入口以及当前行程与日期。 |
+| A_RESULT.updateRoute | 更新受影响路段 | A_TRANSPORT | 打开同一行程、同一天及首个受影响路段。返回或确认后回到该结果。 |
 | A_NAV.amap | 完整路线预填（未就绪） | S05/AMAP_EXTERNAL | CONDITIONAL；当前酒店缺核实坐标，dayNavReady=false阻止旧三点URL；完整首尾点序/坐标核实并生成新URI后方可启用。 |
 | A_NAV.day | 当天逐站导航 | A_DAYNAV | NAVIGATE； |
 | A_NAV.back | 取消 | BACK | BACK； |
@@ -321,9 +323,10 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_NEW.back | 返回／取消 | BACK | BACK； |
 | A_NEW.name | 行程名称输入框 | A_TEXT | NAVIGATE； |
 | A_NEW.days | 行程天数 | SELF | STATE；tripDays=4天 |
+| A_NEW.destination | 目的地（可选） | SELF | INPUT，原地编辑城市文本并随创建草稿提交 |
 | A_NEW.create | 创建行程 | H01 | NAVIGATE； |
 | A_IMPORT.back | 返回／取消 | BACK | BACK； |
-| A_IMPORT.chat | 对话创建 | C07 | NAVIGATE； |
+| A_IMPORT.chat | 对话创建 | C07 | NAVIGATE，建立可输入的本地会话，保留导入来源，返回导入页 |
 | A_IMPORT.paste | 导入示例行程 | A_ADJUST | NAVIGATE； |
 | A_HISTORY.back | 返回／取消 | R08 | NAVIGATE； |
 | A_HISTORY.new | 新建会话 | A_COMPOSE | NAVIGATE； |
@@ -342,10 +345,10 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_ADJUST.cover | 更换草稿封面 | A_PHOTO | NAVIGATE； |
 | A_ADJUST.relax | 留出更多休息时间 | SELF | STATE；保存到当前草稿的休息偏好，沿实际采用流程使用。 |
 | A_ADJUST.apply | 确认创建 | H01 | NAVIGATE； |
-| A_ADJUST.chat | 继续对话 | C07 | NAVIGATE； |
-| A_ATTACH.photo | 照片 | A_PHOTO | NAVIGATE； |
-| A_ATTACH.text | 行程文本 | A_COMPOSE | NAVIGATE； |
-| A_ATTACH.back | 返回／取消 | BACK | BACK； |
+| A_ADJUST.chat | 继续对话 | C07 | NAVIGATE，传同一草稿、封面与休息偏好。库入口返回合并已保存变更，探索入口返回原会话 |
+| A_ATTACH.photo | 照片 | A_PHOTO | 点按后进入原生选择及裁剪，取消回附件，确认向原会话添加照片。 |
+| A_ATTACH.text | 行程文本 | A_COMPOSE | 取消编辑返回附件，放入消息追加到来源会话的草稿。 |
+| A_ATTACH.back | 返回／取消 | BACK | 关闭覆盖，回原会话的列表位置。 |
 | A_COMPOSE.back | 返回／取消 | BACK | BACK； |
 | A_COMPOSE.trip | 创建四日行程 | C07 | NAVIGATE； |
 | A_COMPOSE.assess | 评估并导出 | R08 | NAVIGATE； |

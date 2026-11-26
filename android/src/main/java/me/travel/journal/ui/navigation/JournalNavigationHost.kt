@@ -27,10 +27,10 @@ import kotlinx.coroutines.flow.Flow
 import java.io.File
 import java.io.IOException
 import me.travel.journal.*
+import me.travel.journal.data.ConversationRunState
 import me.travel.journal.data.MutationResult
 import me.travel.journal.data.MutationStatus
 import me.travel.journal.ui.components.*
-import me.travel.journal.ui.explore.history.ConversationContextPanel
 import me.travel.journal.ui.explore.history.ConversationHistoryScreen
 import me.travel.journal.ui.explore.chat.*
 import me.travel.journal.agent.*
@@ -44,7 +44,6 @@ import me.travel.journal.ui.dayplan.DayPlanOverviewHost
 import me.travel.journal.ui.assessment.AssessmentResultPage
 import me.travel.journal.ui.assessment.AssessmentSummary
 import me.travel.journal.application.DayPlanService
-import me.travel.journal.application.ImportActions
 import me.travel.journal.application.MediaTarget
 import me.travel.journal.application.MediaApplyResult
 import me.travel.journal.ui.media.MediaPage
@@ -106,6 +105,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     val actions = model.actions
     val raw by store.raw.collectAsStateWithLifecycle()
     val archive by model.conversations.state.collectAsStateWithLifecycle()
+    val draftRequests by model.agent.systemRequests.collectAsStateWithLifecycle()
     val workspace = remember(raw) {
         try { parse(raw) } catch (_: JSONException) { null } catch (_: IllegalArgumentException) { null }
     }
@@ -134,6 +134,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     val modelSelection: Flow<String?> = remember(model.preferences) { model.preferences.deepSeekModelId }
     val preferredModel by modelSelection.collectAsStateWithLifecycle(initialValue = null)
     var mediaOpening by remember { mutableStateOf(false) }
+    var pendingLibraryReturn by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
     var message by rememberSaveable { mutableStateOf("") }
     var importUri by rememberSaveable { mutableStateOf<String?>(null) }
     var importPickerEntry by rememberSaveable { mutableStateOf<String?>(null) }
@@ -167,6 +168,12 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         if (route.screen.usesArtifactEntry) invalidateArtifactEntry(ctx, entryKey)
         if (route.screen.isAgentPreview && agentHost.preview?.first == entryKey) agentHost.preview = null
     }
+    fun returnLibraryDraft(owner: String, draftId: String, conversationId: String) {
+        val returned = model.toolRegistry.libraryDraft(conversationId, draftId) ?: return
+        val adopted = store.snapshot()?.getJSONArray("trips")?.let(::objects)?.any { it.optString("id") == draftId } == true
+        val coverSaved = returned.coverAssetId == null || model.presentation.cover(draftId) == returned.coverAssetId
+        library.returnFromConversation(owner, draftId, returned.draft, returned.coverAssetId, adopted, coverSaved)
+    }
     fun close() {
         if (workspaceBusy) return
         navigation.pop()?.let { route ->
@@ -191,7 +198,15 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             releaseArtifactEntry(route)
             pages.removeState(route.entryId)
             if (route.screen == JournalScreen.EventEdit) drafts.clear()
-            if (route.screen == JournalScreen.ExploreHandoff) route.libraryEntryId?.let(library::finishHandoff)
+            if (route.screen == JournalScreen.AgentPreview) explore.leavePresentation()
+            if (route.screen == JournalScreen.ExploreHandoff) route.libraryEntryId?.let { owner ->
+                val draftId = route.libraryDraftId
+                val conversationId = route.libraryConversationId
+                if (draftId != null && conversationId != null) {
+                    pendingLibraryReturn = arrayListOf(owner, draftId, conversationId)
+                }
+                library.finishHandoff(owner)
+            }
         }
     }
     LaunchedEffect(raw) {
@@ -436,6 +451,19 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) { CircularProgressIndicator() }
             return
         }
+        val returned = pendingLibraryReturn?.takeIf { it.first() == entryId }
+        val returnedConversation = archive?.conversations?.firstOrNull { it.id == returned?.get(2) }
+        val runningDraftEdit = returnedConversation?.runs?.any {
+            it.state == ConversationRunState.receiving || it.state == ConversationRunState.executing_tool
+        } == true
+        val admittingEdit = explore.state.busy && explore.state.conversationId == returned?.get(2)
+        val readyToReturn = library.isEntry(entryId) && !library.state.busy && !runningDraftEdit && !admittingEdit
+        LaunchedEffect(returned, readyToReturn) {
+            if (readyToReturn && returned != null) {
+                returnLibraryDraft(entryId, returned[1], returned[2])
+                pendingLibraryReturn = null
+            }
+        }
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 LibraryPage(library, model.imports, model.deepSeek, model.amap, model.assets, entryId, sourceRoute,
@@ -460,10 +488,32 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     onShare = { id -> navigation.open(JournalScreen.Share, id, null, sourceRoute = "L06") },
                     onTripCover = { id -> startLibraryPhoto(entryId, null, id) },
                     onDraftCover = { owner, draft -> startLibraryPhoto(owner, draft, null) },
-                    onExplore = { owner, source, draft, _, _ -> navigation.open(JournalScreen.ExploreHandoff,
-                        conversationId = null, sourceRoute = source, libraryEntryId = owner, libraryDraftId = draft) },
+                    onExplore = { owner, _, draftId, moreRest, preferredTripId ->
+                        val source = if (draftId == null) "A_IMPORT" else "A_ADJUST"
+                        val snapshot = library.draft()?.takeIf { it.optString("id") == draftId }
+                        val state = library.state
+                        val sourceEntry = navigation.current?.entryId
+                        val sourceRoot = navigation.root
+                        scope.launch {
+                            val result = withContext(Dispatchers.IO) {
+                                model.toolRegistry.openLibraryConversation(source, snapshot, state.draftCoverAssetId,
+                                    moreRest, preferredTripId, if (snapshot == null) state.guide else state.draftGuide ?: state.guide, state.exampleDraft)
+                            }
+                            if (navigation.current?.entryId == sourceEntry && navigation.root == sourceRoot &&
+                                library.isEntry(owner) && library.state.handoffPending) {
+                                if (result.accepted && result.entityId != null) {
+                                    navigation.open(JournalScreen.ExploreHandoff, tripId = preferredTripId, dayId = null,
+                                        conversationId = result.entityId, sourceRoute = source, libraryEntryId = owner,
+                                        libraryDraftId = draftId, libraryConversationId = result.entityId)
+                                } else {
+                                    library.finishHandoff(owner)
+                                    library.message(result.message.ifBlank { "会话未打开，导入草稿已保留" })
+                                }
+                            }
+                        }
+                    },
                     onFullBackup = openBackup, initialStage = initialStage, modelId = preferredModel!!,
-                    modifier = Modifier.fillMaxSize().systemBarsPadding(), replaceCore = replaceCore)
+                    modifier = Modifier.fillMaxSize().systemBarsPadding(), replaceCore = replaceCore, returningDraft = returned != null)
             }
             if (!child && library.state.stage == LibraryStage.library) WarmRootBar(navigation.root, ::switchRoot)
         }
@@ -552,7 +602,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     }
     val nativeRequest = explore.state.host?.takeIf { it.effectId == agentHost.nativeEffectId }
     if (nativeRequest != null && agentHost.nativeEntryKey == navigation.current?.let(navigation::entryKey) &&
-        (navigation.current == null || isChatHandoff(navigation.current))) {
+        (navigation.current == null || isChatHandoff(navigation.current) || navigation.current?.screen == JournalScreen.AgentPreview)) {
         fun closeNative() {
             if (agentHost.nativeEffectId == nativeRequest.effectId) {
                 agentHost.nativeEntryKey = null; agentHost.nativeEffectId = null
@@ -582,6 +632,11 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     }
     val settingsRoute = navigation.current?.takeIf { it.screen in listOf(JournalScreen.Services, JournalScreen.TripSettings,
         JournalScreen.AssistantSettings, JournalScreen.DisplaySettings, JournalScreen.ConnectionTest) }
+    if (settingsRoute?.screen == JournalScreen.Services && settingsRoute.sourceRoute == "A_IMPORT" &&
+        settingsRoute.provider == Provider.DeepSeek.name) {
+        ServiceSettings(ctx, model.credentials, ::close, Provider.DeepSeek)
+        return
+    }
     if (settingsRoute != null) {
         pages.SaveableStateProvider(settingsRoute.entryId) {
         val entryKey = navigation.entryKey(settingsRoute)
@@ -619,6 +674,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             }
             SettingsHost(ctx, settings, model.assets, onReturn = { close() },
                 onRenameTrip = { source -> navigation.open(JournalScreen.RenameTrip, source.tripId, source.dayId, sourceRoute = "A_SETTINGS") },
+                onManageTrip = { source -> navigation.open(JournalScreen.TripManagement, source.tripId, source.dayId, sourceRoute = "A_SETTINGS") },
                 onDaySettings = { source ->
                     if (source.dayId == "") scope.launch { rootSnackbar.showSnackbar("请先选择具体日期，再设置当天安排") }
                     else navigation.open(if (source.dayId == null) JournalScreen.Assessment else JournalScreen.DayBoundaries,
@@ -707,22 +763,10 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         if (isChatHandoff(handoff)) {
             pages.SaveableStateProvider(handoff.entryId) { exploreContent(handoff) }
         } else {
-        Column(Modifier.fillMaxSize().systemBarsPadding()) {
-            WarmTopBar("探索", onBack = ::close)
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (library.isEntry(handoff.libraryEntryId.orEmpty())) {
-                    if (library.state.guide.isNotBlank()) { Text("导入原文", style = MaterialTheme.typography.titleSmall); Text(library.state.guide) }
-                    library.draft()?.takeIf { it.optString("id") == handoff.libraryDraftId }?.let { Text(it.optString("title"), style = MaterialTheme.typography.titleMedium) }
-                    if (library.state.moreRest) Text("希望安排更多休息")
-                    library.state.moreRestTripId?.let { id -> trips.find { it.getString("id") == id }?.let { Text(it.title()) } }
-                } else Text("导入草稿已变更，请返回导入页面")
-                val conversationId = navigation.selections.getValue(WarmRootDestination.explore).conversationId ?: archive?.currentId
-                Action("会话历史") { navigation.open(JournalScreen.History, conversationId = conversationId) }
-                if (conversationId != null) ConversationContextPanel(conversationId, model.conversationActions, workspace)
-                Action("助手设置") { navigation.open(JournalScreen.AssistantSettings, conversationId = conversationId) }
-                Action("返回导入") { close() }
+            WarmFormPage("探索", onBack = ::close) {
+                Text("请从导入页面重新打开会话")
+                WarmActionButton("返回导入", ::close)
             }
-        }
         }
         return
     }
@@ -756,11 +800,8 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     else -> null
                 }
                 if (cover == null) MediaPreviewLabels("") else {
-                    val dayCount = cover.getJSONArray("days").length()
-                    val placeCount = ImportActions.allEvents(cover).size
-                    val subtitle = listOf(cover.optString("city"), "${dayCount}天", "${placeCount}个地点")
-                        .filter(String::isNotBlank).joinToString(" · ")
-                    MediaPreviewLabels(cover.title(), subtitle, assessmentLabel = if (target is MediaTarget.TripCover) "时间评估" else null)
+                    MediaPreviewLabels(cover.title(), tripCoverSubtitle(cover),
+                        assessmentLabel = "时间评估".takeIf { target is MediaTarget.TripCover })
                 }
             }, onCancelled = { request ->
                 if (navigation.current?.entryId == mediaRoute.entryId && (request == null || request.id == mediaRoute.mediaSessionId)) {
@@ -812,7 +853,30 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 agentPreview.screen == JournalScreen.AgentExportPreview ->
                     WarmFormPage("预览已结束", onBack = ::close) { Text("请返回会话，再次打开原结果") }
                 target?.artifact != null -> JournalAgentArtifactPreview(ctx, target.artifact, ::close)
-                target?.draftJson != null -> TripDraftPreviewPage(target.draftJson, ::close, model.assets, target.draftCoverAssetId)
+                target?.draftCardId != null -> {
+                    val conversation = archive?.conversations?.firstOrNull { it.id == agentPreview.conversationId }
+                    val card = conversation?.cards?.firstOrNull { it.id == target.draftCardId }
+                    if (card == null) WarmFormPage("调整草稿", onBack = ::close) { Text("原草稿已不存在") }
+                    else {
+                        val draftId = JSONObject(requireNotNull(target.draftJson)).getString("id")
+                        val imported = ToolRegistry.librarySource(conversation)
+                        val example = imported?.optBoolean("exampleDraft") == true && imported.optString("draftId") == draftId
+                        val latest = model.toolRegistry.resolveCardAction(card, "preview-trip-draft")
+                        val request = draftRequests.firstOrNull { pending ->
+                            pending.conversationId == agentPreview.conversationId &&
+                                pending.kind in setOf(AgentSystemKind.photo, AgentSystemKind.confirmation) &&
+                                JSONObject(pending.payloadJson).optString("draftId") == draftId && model.agent.isPending(pending)
+                        }
+                        ExploreDraftPage(card, latest, explore, model.assets, example, request, onRequest = { pending ->
+                            if (!workspaceBusy) scope.launch {
+                                if (explore.beginHost(pending, preferredModel.orEmpty()) && navigation.current?.entryId == agentPreview.entryId) {
+                                    agentHost.nativeEntryKey = entryKey
+                                    agentHost.nativeEffectId = pending.effectId
+                                }
+                            }
+                        }, onBack = ::close)
+                    }
+                }
                 else -> WarmFormPage("预览已结束", onBack = ::close) { Text("请返回会话，再次打开原结果") }
             }
         }
@@ -833,6 +897,26 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         }
         return
     }
+    val nameRoute = navigation.current?.takeIf { it.screen == JournalScreen.RenameTrip }
+    if (nameRoute != null) {
+        val namedTrip = trips.find { it.getString("id") == nameRoute.tripId }
+        pages.SaveableStateProvider(nameRoute.entryId) {
+            if (namedTrip == null) {
+                WarmFormPage("编辑名称", onBack = ::close) { Text("行程已移除") }
+            } else {
+                val initialName = rememberSaveable { namedTrip.title() }
+                var name by rememberSaveable { mutableStateOf(initialName) }
+                var nameError by rememberSaveable { mutableStateOf("") }
+                WarmNamePage("行程名称", name, { name = it; nameError = "" }, onDone = {
+                    if (name == initialName) close() else {
+                        val result = actions.updateTrip(namedTrip.getString("id"), title = name)
+                        if (result.accepted) close() else nameError = result.message.ifBlank { "名称未保存" }
+                    }
+                }, onBack = ::close)
+            }
+        }
+        return
+    }
     val planRoute = navigation.current?.takeIf { it.screen in listOf(JournalScreen.Assessment,
         JournalScreen.DayBoundaries, JournalScreen.DayArrange, JournalScreen.DayTransport) }
     if (planRoute != null) {
@@ -840,7 +924,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             val planTripId = requireNotNull(planRoute.tripId)
             val extensions by model.presentation.raw.collectAsStateWithLifecycle()
             val cover = remember(extensions, planTripId) {
-                model.presentation.cover(planTripId)?.let(model.assets::file)?.takeIf(File::isFile)
+                model.presentation.cover(planTripId)?.let(model.assets::file)
             }
             fun openOverviewChild(screen: JournalScreen) {
                 if (workspaceBusy || navigation.current?.entryId != planRoute.entryId) return
@@ -864,7 +948,8 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 onSelectRoot = ::selectOverviewRoot,
             )
             DayPlanPage(ctx, model.dayPlanActions, model.amap, planTripId, planRoute.dayId, planRoute.sourceRoute,
-                onBack = { close() }, onSelectDay = { selectedDay -> navigation.replacePlan(JournalScreen.Assessment, planTripId, selectedDay) },
+                onBack = { if (navigation.current?.entryId == planRoute.entryId) close() },
+                onSelectDay = { selectedDay -> navigation.replacePlan(JournalScreen.Assessment, planTripId, selectedDay) },
                 onAssess = { tripId, dayId, _ ->
                     navigation.replacePlan(JournalScreen.Assessment, tripId, dayId)
                     navigation.open(JournalScreen.AssessmentResult, tripId, dayId)
@@ -880,6 +965,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     JournalScreen.DayTransport -> DayPlanPageKind.transport
                     else -> DayPlanPageKind.overview
                 }, focusFromEventId = planRoute.eventId.takeIf { planRoute.screen == JournalScreen.DayTransport },
+                focusTransportLeg = planRoute.transportLeg,
                 overviewHost = overviewHost,
                 onSelectStayDay = { selectedDay -> navigation.replacePlan(JournalScreen.DayArrange, planTripId, selectedDay) })
         }
@@ -896,9 +982,20 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                         navigation.selectRoot(WarmRootDestination.trip)
                     }
                 },
-                onOverview = { _, _ -> close() },
+                onOverview = { tripId, dayId ->
+                    if (!workspaceBusy && navigation.current?.entryId == resultRoute.entryId) {
+                        close()
+                        val current = navigation.current
+                        if (current?.screen != JournalScreen.Assessment || current.tripId != tripId || current.dayId != dayId)
+                            navigation.open(JournalScreen.Assessment, tripId, dayId)
+                    }
+                },
                 onEditDay = { tripId, dayId -> close(); navigation.open(JournalScreen.DayBoundaries, tripId, dayId) },
                 onArrange = { tripId, dayId -> close(); navigation.replacePlan(JournalScreen.DayArrange, tripId, dayId) },
+                onUpdateTransport = { tripId, dayId, leg ->
+                    if (!workspaceBusy && navigation.current?.entryId == resultRoute.entryId)
+                        navigation.open(JournalScreen.DayTransport, tripId, dayId, transportLeg = leg)
+                },
                 modifier = Modifier.systemBarsPadding())
         }
         return
@@ -977,7 +1074,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             JournalScreen.TripSettings, JournalScreen.AssistantSettings, JournalScreen.DefaultNavigation,
             JournalScreen.NewTrip, JournalScreen.Guide, JournalScreen.LibraryImportSource, JournalScreen.LibraryManageTrips, JournalScreen.ExploreHandoff,
             JournalScreen.DayRoute, JournalScreen.SingleHandoff, JournalScreen.DayJourney, JournalScreen.AgentPreview, JournalScreen.AgentExportPreview,
-            JournalScreen.DisplaySettings, JournalScreen.ConnectionTest -> Unit // Own their complete page above.
+            JournalScreen.DisplaySettings, JournalScreen.ConnectionTest, JournalScreen.RenameTrip -> Unit // Own their complete page above.
             JournalScreen.EventEdit -> if (target != null && (route.dayId == "" || targetDay != null)) {
                 val events = targetDay?.getJSONArray("events") ?: target.getJSONArray("unscheduled")
                 val event = objects(events).find { it.getString("id") == route.eventId }
@@ -989,16 +1086,15 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     remove = { finish(actions.removeEvent(route.tripId!!, route.dayId!!, route.eventId.orEmpty())) },
                     save = { finish(actions.saveEvent(route.tripId!!, it)) })
             }
-            JournalScreen.RenameTrip, JournalScreen.Days -> {
-                val initialName = rememberSaveable { target?.title().orEmpty() }
+            JournalScreen.TripManagement, JournalScreen.Days -> {
                 val initialCity = rememberSaveable { target?.optString("city").orEmpty() }
-                var name by rememberSaveable { mutableStateOf(if (route.screen == JournalScreen.RenameTrip) initialName else "") }
+                var name by rememberSaveable { mutableStateOf("") }
                 var city by rememberSaveable { mutableStateOf(initialCity) }
-                DialogPage(when (route.screen) { JournalScreen.NewTrip -> "新建路线"; JournalScreen.Days -> "管理日期"; else -> "行程设置" }, ::close) {
+                DialogPage(if (route.screen == JournalScreen.Days) "管理日期" else "管理当前行程", ::close) {
                     if (message.isNotEmpty()) Text(message, color = clay)
-                    Field(name, if (route.screen == JournalScreen.Days) "日期名称" else "路线名称") { name = it }
-                    if (route.screen != JournalScreen.Days) Field(city, "城市") { city = it }
+
                     if (route.screen == JournalScreen.Days && target != null) {
+                        Field(name, "日期名称") { name = it }
                         Action("添加一天") {
                             if (name.isNotBlank() && report(actions.addDay(target.getString("id"), name))) {
                                 val latest = objects(store.snapshot()!!.getJSONArray("trips")).first { it.getString("id") == target.getString("id") }
@@ -1011,11 +1107,12 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                             Action("重命名当天") { if (name.isNotBlank()) finish(actions.updateDay(target.getString("id"), targetDay.getString("id"), name)) }
                             if (targetDays.size > 1) Action("移除当天，地点转入未排期") { finish(actions.removeDay(target.getString("id"), targetDay.getString("id"))) }
                         }
-                    } else Action("保存路线") {
-                        if (name.isNotBlank() && target != null)
-                            finish(actions.updateTrip(target.getString("id"), name.takeIf { it != initialName }, city.takeIf { it != initialCity }))
                     }
-                    if (route.screen == JournalScreen.RenameTrip && target != null) {
+                    if (route.screen == JournalScreen.TripManagement && target != null) {
+                        WarmInput(city, { city = it }, "城市")
+                        Action("保存城市") {
+                            finish(actions.updateTrip(target.getString("id"), city = city.takeIf { it != initialCity }))
+                        }
                         Action("修改封面") {
                             if (!mediaOpening) {
                                 mediaOpening = true

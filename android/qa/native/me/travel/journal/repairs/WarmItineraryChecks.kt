@@ -486,39 +486,43 @@ object WarmItineraryChecks {
                 obj("file" to "$shot.png", "visibleFrame" to visibleFrame().toShortString(), "density" to density.get(), "label" to renderedLabel))
         }
         fun timeDialog(label: String, hour: String, minute: String, nextDay: Boolean? = null) {
-            val previous = main(instrumentation) { if (label == "结束时间") model.time?.end else model.time?.start }
-            val previousNextDay = previous != null && previous >= 1440
+            fun current() = main(instrumentation) { if (label == "结束时间") model.time?.end else model.time?.start }
+            val previousNextDay = (current() ?: 0.0) >= 1440
             val expected = hour.toInt() * 60 + minute.toInt() + if (nextDay ?: previousNextDay) 1440 else 0
             click(label)
-            await { nodes().any { it.viewIdResourceName == "android:id/toggle_mode" && it.isVisibleToUser } }
-            val toggle = checkNotNull(nodes().firstOrNull { it.viewIdResourceName == "android:id/toggle_mode" && it.isVisibleToUser })
-            val dialogWindow = toggle.windowId
-            tap(toggle)
-            val deadline = SystemClock.uptimeMillis() + 5_000
-            await(deadline) { nodes().count { it.windowId == dialogWindow && it.isEditable && it.isVisibleToUser } >= 2 }
-            for ((id, value) in listOf("input_hour" to hour, "input_minute" to minute)) {
-                val field = checkNotNull(nodes().firstOrNull { it.windowId == dialogWindow && it.viewIdResourceName == "android:id/$id" && it.isEditable && it.isVisibleToUser })
-                kotlin.check(field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
-                    putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, value)
-                }))
+            await { find("选择$label") != null }
+            val sheetWindow = checkNotNull(find("选择$label")).windowId
+            fun pick(unit: String, value: String) {
+                val field = checkNotNull(nodes().firstOrNull {
+                    it.windowId == sheetWindow && it.isVisibleToUser && it.contentDescription?.startsWith("$unit ") == true
+                })
+                val current = field.contentDescription.toString().substringAfter(' ').toInt()
+                if (current == value.toInt()) return
+                val previousWindows = automation.windows.map { it.id }.toSet()
+                tap(field)
+                await { nodes().any { it.windowId !in previousWindows && it.isScrollable } }
+                val popupWindow = checkNotNull(nodes().firstOrNull { it.windowId !in previousWindows && it.isScrollable }).windowId
+                val scroll = if (value.toInt() > current) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+                for (attempt in 0..16) {
+                    val option = nodes().firstOrNull { it.windowId == popupWindow && it.isVisibleToUser && matches(it, value) }
+                    if (option != null) {
+                        val control = checkNotNull(controlAncestor(option))
+                        kotlin.check(control.performAction(AccessibilityNodeInfo.ACTION_CLICK)) { "$unit $value did not accept selection" }
+                        await { find("$unit $value") != null }
+                        return
+                    }
+                    val list = checkNotNull(nodes().firstOrNull { it.windowId == popupWindow && it.isScrollable })
+                    kotlin.check(list.performAction(scroll)) { "$unit $value could not be reached" }
+                    SystemClock.sleep(200)
+                }
+                error("$unit $value did not appear")
             }
-            if (nextDay != null && nextDay != previousNextDay) {
-                val target = if (previousNextDay) "改为当天" else "设为次日"
-                val toggleDay = checkNotNull(find(target)?.takeIf { it.windowId == dialogWindow })
-                kotlin.check(toggleDay.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                await(deadline) { find(if (nextDay) "改为当天" else "设为次日") != null }
-            }
-            lastTarget = "$label：确认时间"
-            val confirm = checkNotNull(nodes().firstOrNull {
-                it.windowId == dialogWindow && it.viewIdResourceName == "android:id/button1" && it.isVisibleToUser && it.isEnabled
-            })
-            kotlin.check(confirm.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-            await(deadline) {
-                val closed = automation.windows.none { it.id == dialogWindow }
-                val updated = main(instrumentation) { (if (label == "结束时间") model.time?.end else model.time?.start) == expected.toDouble() }
-                lastTap?.put("dialogClosed", closed)?.put("clockUpdated", updated)
-                closed && updated
-            }
+            pick("小时", hour)
+            pick("分钟", minute)
+            if (nextDay != null && nextDay != previousNextDay) click("次日")
+            val confirm = checkNotNull(nodes().firstOrNull { it.windowId == sheetWindow && it.isVisibleToUser && matches(it, "确认") })
+            tap(checkNotNull(controlAncestor(confirm)))
+            await { find("选择$label") == null && current() == expected.toDouble() }
         }
         try {
             main(instrumentation) {
@@ -617,15 +621,18 @@ object WarmItineraryChecks {
             if (large) {
                 click("编辑", ItineraryPage.E04)
                 val long = "中文 English 长地点与活动内容完整保留。".repeat(18)
+                click("活动名称", ItineraryPage.A_TEXT)
                 input("活动名称", long)
                 await(condition = ::imeShown)
                 snapshot("e04-ime")
-                val save = reveal("保存修改")
+                val save = reveal("完成")
                 val aboveIme = main(instrumentation) {
                     val rootBox = Rect().also(activity.window.decorView::getWindowVisibleDisplayFrame)
                     bounds(save).bottom <= rootBox.bottom
                 }
                 check("ime-save-visible", aboveIme && imeShown(), bounds(save).toShortString())
+                click("完成", ItineraryPage.E04)
+                check("long-name-draft-before-save", model.form?.title == long && model.currentActivity()?.event?.title() != long)
                 click("保存修改", ItineraryPage.D_SHOW)
                 check("long-ime-input-saved", model.currentActivity()?.event?.title() == long)
                 completed = true
@@ -655,9 +662,12 @@ object WarmItineraryChecks {
             tap(reveal("地点详情")); page(ItineraryPage.D_SHOW); hideIme()
             click("编辑", ItineraryPage.E04)
             val name = "真实中文 English 活动标题".repeat(8)
+            click("活动名称", ItineraryPage.A_TEXT)
             input("活动名称", name)
             await(condition = ::imeShown); snapshot("e04-ime")
-            check("real-ime-input", imeShown() && model.form?.title == name)
+            check("real-ime-input-still-isolated", imeShown() && model.form?.title != name)
+            click("完成", ItineraryPage.E04)
+            check("name-draft-and-date-return", model.form?.title == name && model.form?.dayId == f.firstId && model.currentActivity()?.event?.title() != name)
             hideIme()
             click("地点", ItineraryPage.A_SEARCH)
             input("地点名称", "无Key原始名称"); snapshot("a-search")
@@ -695,7 +705,10 @@ object WarmItineraryChecks {
             click("保存修改", ItineraryPage.D_SHOW)
             check("save-id-cross-day-and-custom", model.target?.eventId == f.firstEvent && model.currentActivity()?.dayId == f.secondId &&
                 model.currentActivity()?.event?.title() == name && f.presentation.customInfo(f.tripId, f.firstEvent).size == 2)
-            click("编辑"); input("活动名称", "取消的活动内容"); hideIme(); click("返回", ItineraryPage.D_SHOW)
+            click("编辑", ItineraryPage.E04); click("活动名称", ItineraryPage.A_TEXT)
+            input("活动名称", "取消的活动内容"); hideIme(); click("返回", ItineraryPage.E04)
+            check("name-back-keeps-activity-draft", model.form?.title == name && model.form?.dayId == f.secondId)
+            click("返回", ItineraryPage.D_SHOW)
             check("event-cancel-keeps-committed-custom", model.currentActivity()?.event?.title() == name &&
                 f.presentation.customInfo(f.tripId, f.firstEvent).any { it.getString("value") == "已独立提交的预约信息" })
             click("返回", ItineraryPage.H01)
@@ -706,11 +719,13 @@ object WarmItineraryChecks {
             click("玉渊潭公园，更多", ItineraryPage.A_MENU); snapshot("a-menu-add")
             click("在后面添加活动", ItineraryPage.A_ADD); snapshot("a-menu-add")
             click("手动添加", ItineraryPage.E04)
-            input("活动名称", "UI锚点后的新增活动"); click("保存修改", ItineraryPage.D_SHOW); hideIme()
+            click("活动名称", ItineraryPage.A_TEXT); input("活动名称", "UI锚点后的新增活动")
+            click("完成", ItineraryPage.E04); click("保存修改", ItineraryPage.D_SHOW); hideIme()
             val newId = model.target!!.eventId
             val events = objects(model.trip(f.tripId)!!.getJSONArray("days").getJSONObject(0).getJSONArray("events"))
             check("add-after-id-anchor", events.zipWithNext().any { (left, right) -> left.title() == "玉渊潭公园" && right.getString("id") == newId })
-            click("编辑", ItineraryPage.E04); input("活动名称", "未保存的顺序草稿"); hideIme()
+            click("编辑", ItineraryPage.E04); click("活动名称", ItineraryPage.A_TEXT)
+            input("活动名称", "未保存的顺序草稿"); click("完成", ItineraryPage.E04); hideIme()
             click("其他操作"); click("立即上移", ItineraryPage.E04)
             val moved = objects(model.trip(f.tripId)!!.getJSONArray("days").getJSONObject(0).getJSONArray("events"))
             kotlin.check(moved.zipWithNext().any { (left, right) -> left.getString("id") == newId && right.title() == "玉渊潭公园" } &&
@@ -720,7 +735,7 @@ object WarmItineraryChecks {
             check("delete-dialog-cancel", model.locate(f.tripId, newId) != null && !model.deleteConfirmation)
             click("删除活动"); click("确认删除", ItineraryPage.H01)
             check("delete-dialog-confirm", model.locate(f.tripId, newId) == null)
-            check("eleven-states-observed", ItineraryPage.entries.all { it.name in seenPages }, JSONArray(seenPages.toList()))
+            check("all-itinerary-states-observed", ItineraryPage.entries.all { it.name in seenPages }, JSONArray(seenPages.toList()))
             completed = true
         } finally {
             File(evidence, "$mode-results.json").writeText(obj("checks" to results, "pages" to JSONArray(seenPages.toList()),

@@ -1,6 +1,7 @@
 package me.travel.journal.ui.explore.chat
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -16,6 +17,7 @@ import kotlinx.coroutines.launch
 import me.travel.journal.agent.*
 import me.travel.journal.application.*
 import me.travel.journal.data.AssetStore
+import me.travel.journal.data.ConversationCard
 import me.travel.journal.data.MutationResult
 import me.travel.journal.data.MutationStatus
 import me.travel.journal.services.DeepSeekClient
@@ -24,6 +26,8 @@ import me.travel.journal.ui.itinerary.ItineraryIcons
 import me.travel.journal.ui.media.MediaPage
 import me.travel.journal.ui.media.MediaPreviewLabels
 import me.travel.journal.numberText
+import me.travel.journal.ui.library.DraftOverview
+import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
 
 /** Native Root slot must use its existing secure/place/road/file/navigation pages for the remaining kinds. */
@@ -133,11 +137,42 @@ fun ExploreNativeHost(activity: ComponentActivity, model: ExploreViewModel, requ
 }
 
 @Composable
-fun TripDraftPreviewPage(draftJson: String, onBack: () -> Unit, assets: AssetStore? = null, coverAssetId: String? = null) {
-    val draft = remember(draftJson) { JSONObject(draftJson) }
-    WarmFormPage("行程草稿", onBack = onBack) {
-        DraftCoverPreview(coverAssetId, assets)
-        TripDraftContent(draft, emptySet(), null, false)
+internal fun ExploreDraftPage(card: ConversationCard, target: AgentCardTarget?, model: ExploreViewModel, assets: AssetStore,
+    example: Boolean, request: AgentSystemRequest?, onRequest: (AgentSystemRequest) -> Unit, onBack: () -> Unit) {
+    val draft = target?.draftJson?.let(::JSONObject)
+    var editing by rememberSaveable(card.id) { mutableStateOf<String?>(null) }
+    var showActivities by rememberSaveable(card.id) { mutableStateOf(false) }
+    val canEdit = !model.state.busy && request == null
+    fun available(action: String) = canEdit && model.cardTarget(card, action) != null
+    val preferences = LocalDisplayPreferences.current
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding()) {
+        WarmCenteredTopBar("调整草稿", onBack)
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp)) {
+            if (draft == null) Text("原草稿已不存在")
+            else {
+                DraftOverview(draft, assets, target?.draftCoverAssetId, example,
+                    onCover = if (available("choose-draft-cover")) ({ model.chooseDraftCover(card) }) else null)
+                if ("resize-trip-draft" in card.knownActions) WarmActionButton("调整天数", { editing = "days" },
+                    Modifier.fillMaxWidth(), enabled = available("resize-trip-draft"), style = WarmActionStyle.tonal)
+                if ("move-trip-draft-event" in card.knownActions) WarmActionButton("移动活动", { editing = "move" },
+                    Modifier.fillMaxWidth(), enabled = available("move-trip-draft-event"), style = WarmActionStyle.tonal)
+                WarmActionButton(if (showActivities) "收起活动" else "查看活动", { showActivities = !showActivities },
+                    Modifier.fillMaxWidth(), style = WarmActionStyle.text)
+                if (showActivities) TripDraftContent(draft, emptySet(), null, false, showTitle = false)
+                WarmActionButton("确认创建", { model.adoptDraft(card) }, Modifier.fillMaxWidth(),
+                    enabled = available("adopt-trip-draft"))
+                if (request != null) WarmActionButton(nativeRequestLabel(request.kind), { onRequest(request) }, Modifier.fillMaxWidth(),
+                    enabled = !model.state.busy, style = WarmActionStyle.tonal)
+                WarmActionButton("继续对话", onBack, Modifier.fillMaxWidth(), style = WarmActionStyle.text)
+                if (model.state.message.isNotBlank()) Text(model.state.message, color = MaterialTheme.colorScheme.error)
+            }
+        }
+    }
+    if (draft != null) when (editing) {
+        "days" -> ResizeDraftDialog(draft, { editing = null }) { days -> editing = null; model.resizeDraft(card, days) }
+        "move" -> MoveDraftEventDialog(draft, { editing = null }) { eventId, dayId -> editing = null; model.moveDraftEvent(card, eventId, dayId) }
     }
 }
 
@@ -150,8 +185,9 @@ private fun DraftCoverPreview(assetId: String?, assets: AssetStore?) {
 }
 
 @Composable
-private fun TripDraftContent(draft: JSONObject, durations: Set<String>, onDuration: ((String, Boolean) -> Unit)?, enabled: Boolean) {
-    Text(draft.getString("title"), style = MaterialTheme.typography.titleSmall)
+private fun TripDraftContent(draft: JSONObject, durations: Set<String>, onDuration: ((String, Boolean) -> Unit)?, enabled: Boolean,
+    showTitle: Boolean = true) {
+    if (showTitle) Text(draft.getString("title"), style = MaterialTheme.typography.titleSmall)
     val days = draft.getJSONArray("days")
     for (index in 0 until days.length()) {
         val day = days.getJSONObject(index)

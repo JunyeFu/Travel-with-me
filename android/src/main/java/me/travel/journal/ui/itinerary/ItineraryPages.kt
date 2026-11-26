@@ -1,8 +1,6 @@
 package me.travel.journal.ui.itinerary
 
 import android.app.DatePickerDialog
-import android.app.TimePickerDialog
-import android.content.DialogInterface
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
@@ -29,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,7 +36,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -60,7 +58,6 @@ import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.LocalDate
-import java.time.LocalTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.travel.journal.*
@@ -79,7 +76,7 @@ import kotlin.math.max
 private const val BeijingExample = "demo-trip-bj-may"
 private val RiverExamplePoint = AmapCoordinate(116.4788, 39.949254)
 
-/** One feature host, eleven real states. The root owner supplies navigation and map rendering. */
+/** One feature host for the itinerary states. The root owner supplies navigation and map rendering. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ItineraryHost(
@@ -94,6 +91,10 @@ fun ItineraryHost(
 ) {
     val core by model.workspace.collectAsStateWithLifecycle()
     val extensions by model.extensions.collectAsStateWithLifecycle()
+    val formPageState = rememberSaveableStateHolder()
+    LaunchedEffect(model.form == null) {
+        if (model.form == null) formPageState.removeState(ItineraryPage.E04.name)
+    }
     val timelineState = rememberSaveable(tripId, dayId, saver = LazyListState.Saver) { LazyListState() }
     val shownTripId = when (model.page) {
         ItineraryPage.H01 -> tripId
@@ -186,7 +187,11 @@ fun ItineraryHost(
             topActions = { WarmActionButton("完成", { model.commitCustom() }, style = WarmActionStyle.text) }) {
             CustomFields(model, located!!.event); Feedback(model.message)
         }
-        ItineraryPage.E04 -> {
+        ItineraryPage.A_TEXT -> {
+            var name by rememberSaveable { mutableStateOf(model.form!!.title) }
+            WarmNamePage("活动名称", name, { name = it }, { model.finishActivityName(name) }, ::back, modifier)
+        }
+        ItineraryPage.E04 -> formPageState.SaveableStateProvider(ItineraryPage.E04.name) {
             val draft = model.form!!
             val preset = listOf(30, 60, 90).firstOrNull { minutes ->
                 draft.minimum.toDoubleOrNull() == minutes.toDouble() && draft.maximum.toDoubleOrNull() == minutes.toDouble()
@@ -197,7 +202,7 @@ fun ItineraryHost(
                 actions = { WarmActionButton("保存修改", { model.saveActivity() }, Modifier.fillMaxWidth()) }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     ActivityIconButton(ItineraryIcons.image(draft.icon), "选择活动图标") { model.openIcons(IconTarget.activity) }
-                    WarmInput(draft.title, { value -> model.updateForm { it.copy(title = value) } }, "活动名称", Modifier.weight(1f))
+                    WarmNameEntry("活动名称", draft.title, model::openActivityName, Modifier.weight(1f))
                 }
                 EditorInfoLink("地点", draft.placeName.ifBlank { "未匹配，点击搜索" }, WarmIcons.place) { model.openSearch() }
                 ItineraryDateField("${itineraryDay(trip, draft.dayId)} · ${formClock(draft)}") {
@@ -270,49 +275,24 @@ fun ItineraryHost(
         ItineraryPage.A_TIME -> {
             val draft = model.time!!
             val activity = draft.caller == TimeCaller.activity
-            ItineraryForm("日期与时间", modifier, onBack = ::back, actions = {
-                WarmActionButton("确认", { model.applyTime() }, Modifier.fillMaxWidth().semantics {
-                    contentDescription = if (activity) "确认固定开始与停留" else "确认到达时间"
+            ActivityTimeEditor(draft.start, draft.end,
+                onStart = { minute -> model.updateTime { it.copy(start = minute) } },
+                onEnd = if (activity) ({ minute -> model.updateTime { it.copy(end = minute) } }) else null,
+                onBack = ::back, onConfirm = { model.applyTime() }, modifier = modifier,
+                date = { if (activity) DayChooser(trip, draft.dayId,
+                    { id -> model.updateTime { it.copy(dayId = id) } }, model::createDate, inCard = true) },
+                extra = {
+                    if (activity && draft.dayId != model.form?.dayId)
+                        WarmActionButton("仅保存日期", model::applyTimeDay, style = WarmActionStyle.text)
+                    Feedback(model.message)
                 })
-            }) {
-                if (activity) DayChooser(trip, draft.dayId,
-                    { id -> model.updateTime { it.copy(dayId = id) } }, model::createDate, inCard = true)
-                val start: @Composable () -> Unit = {
-                    TimeChoice(if (activity) "开始时间" else "到达时间", if (activity) "开始" else "到达", draft.start) {
-                        minute -> model.updateTime { it.copy(start = minute) }
-                    }
-                }
-                if (activity) {
-                    val end: @Composable () -> Unit = { TimeChoice("结束时间", "结束", draft.end) { minute -> model.updateTime { it.copy(end = minute) } } }
-                    BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        if (maxWidth >= 300.dp && LocalDensity.current.fontScale <= 1.3f) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Column(Modifier.weight(1f)) { start() }
-                                Column(Modifier.weight(1f)) { end() }
-                            }
-                        } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { start(); end() }
-                    }
-                    if (draft.dayId != model.form?.dayId) WarmActionButton("仅保存日期", model::applyTimeDay, style = WarmActionStyle.text)
-                } else start()
-                Feedback(model.message)
-            }
         }
         ItineraryPage.A_APPOINTMENT -> {
             val draft = model.appointment!!
-            ItineraryForm("预约与固定时间", modifier, onBack = ::back,
-                actions = { WarmActionButton("保存", { model.applyAppointment() }, Modifier.fillMaxWidth().semantics { contentDescription = "保存预约设置" }) }) {
-                Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(14.dp)) {
-                    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(draft.enabled, role = Role.Switch,
-                        onValueChange = { value -> model.updateAppointment { it.copy(enabled = value) } }).padding(horizontal = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Text("固定到达时间", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Switch(draft.enabled, null)
-                    }
-                }
-                ItineraryValueCard("到达时间", draft.minute?.let { dayClock(it * 60) } ?: "未选择") { model.openTime(TimeCaller.appointment) }
-                Feedback(model.message)
-            }
+            ActivityAppointmentEditor(draft.enabled, draft.minute,
+                onToggle = { value -> model.updateAppointment { it.copy(enabled = value) } },
+                onChoose = { model.openTime(TimeCaller.appointment) }, onBack = ::back,
+                onSave = { model.applyAppointment() }, modifier = modifier, feedback = { Feedback(model.message) })
         }
         ItineraryPage.A_MENU, ItineraryPage.A_ADD -> {
             timeline()
@@ -369,18 +349,15 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
             WarmIconButton(WarmIcons.map, "打开地图", onMap)
             WarmIconButton(WarmIcons.settings, "行程设置", onSettings)
         }
-        Cover(model, trip, coverId, Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-            onAssessment = dayId?.takeIf(String::isNotEmpty)?.let { id -> { onAssessment(id) } })
+        val assessmentDay = dayId?.takeIf(String::isNotEmpty)
+        TripCover(trip, coverId?.let(model.presentation.assets::file), "时间评估".takeIf { assessmentDay != null },
+            Modifier.padding(horizontal = (preferences.horizontalGapDp + 4).dp),
+            onAction = assessmentDay?.let { id -> { onAssessment(id) } })
         Spacer(Modifier.height(8.dp))
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(preferences.horizontalGapDp.dp)) {
-            ItineraryPill("全部", dayId == null, { onDaySelected(null) }, quiet = true)
-            days.forEachIndexed { index, day ->
-                val id = day.getString("id")
-                ItineraryPill("Day ${index + 1}", dayId == id, { onDaySelected(id) }, quiet = true)
-            }
-            ItineraryPill("未排期", dayId == "", { onDaySelected("") }, quiet = true)
-        }
+        val dates = listOf(null to "全部") + days.mapIndexed { index, day ->
+            day.getString("id") to "Day ${index + 1}"
+        } + ("" to "未排期")
+        WarmDateStrip(dates, dayId, Modifier.padding(horizontal = 12.dp), onSelect = onDaySelected)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             LazyColumn(Modifier.fillMaxSize(), state = listState,
                 contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 72.dp),
@@ -479,58 +456,6 @@ private fun TimelineActivity(start: String, end: String?, event: JSONObject, loc
 }
 
 @Composable
-private fun Cover(model: ItineraryViewModel, trip: JSONObject, assetId: String?, modifier: Modifier, onAssessment: (() -> Unit)?) {
-    val context = LocalContext.current
-    val demoCover = assetId == null && trip.getString("id") == BeijingExample
-    val image by produceState<Bitmap?>(null, assetId, demoCover) {
-        value = if (demoCover) withContext(Dispatchers.IO) {
-            context.assets.open("b01-itinerary/temple-photo.png").use { BitmapFactory.decodeStream(it) }
-        } else if (assetId != null) withContext(Dispatchers.IO) {
-            val path = model.presentation.assets.file(assetId).path
-            val dimensions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(path, dimensions)
-            BitmapFactory.decodeFile(path, BitmapFactory.Options().apply {
-                inSampleSize = max(dimensions.outWidth / 1080, dimensions.outHeight / 420).coerceAtLeast(1)
-            })
-        } else null
-    }
-    val coverColor = if (demoCover) Color(0xff558da8) else MaterialTheme.colorScheme.surfaceVariant
-    val hasPhoto = image != null || demoCover
-    val textColor = if (hasPhoto) Color.White else MaterialTheme.colorScheme.onSurface
-    val days = objects(trip.getJSONArray("days"))
-    val placeCount = days.sumOf { it.getJSONArray("events").length() } + trip.getJSONArray("unscheduled").length()
-    val subtitle = listOf(trip.optString("city"), "${days.size}天", "${placeCount}个地点").filter(String::isNotBlank).joinToString(" · ")
-    BoxWithConstraints(modifier.clip(RoundedCornerShape(14.dp)).background(coverColor)) {
-        val coverHeight = maxWidth * 7 / 18
-        image?.let { bitmap ->
-            Box(Modifier.matchParentSize()) {
-                Image(bitmap.asImageBitmap(), "行程封面", Modifier.align(Alignment.CenterEnd)
-                    .fillMaxWidth(if (demoCover) 7f / 12 else 1f).fillMaxHeight(), contentScale = ContentScale.Crop)
-            }
-            val shade = if (demoCover) Color(0xff386175) else Color.Black.copy(alpha = .72f)
-            val gradient = if (demoCover) Brush.horizontalGradient(0f to shade,
-                .40f to shade.copy(alpha = .98f), .70f to shade.copy(alpha = 0f))
-            else Brush.horizontalGradient(0f to shade, .40f to shade, 1f to Color.Transparent)
-            Box(Modifier.matchParentSize().background(gradient))
-        }
-        Column(Modifier.fillMaxWidth().heightIn(min = coverHeight).padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.SpaceBetween) {
-            Column {
-                Text(trip.title(), style = MaterialTheme.typography.titleLarge, color = textColor)
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = textColor)
-            }
-            if (onAssessment != null) Button(onAssessment,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = MaterialTheme.colorScheme.onSurface),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
-                Icon(WarmIcons.clock, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("时间评估", style = MaterialTheme.typography.labelLarge)
-            }
-        }
-    }
-}
-
-@Composable
 private fun ItineraryForm(title: String, modifier: Modifier, onBack: () -> Unit, centered: Boolean = true,
     horizontalPadding: Dp = 12.dp,
     topActions: @Composable RowScope.() -> Unit = {}, actions: (@Composable () -> Unit)? = null,
@@ -617,15 +542,8 @@ private fun PlaceSearch(model: ItineraryViewModel, tripId: String, back: () -> U
     val search by model.suggestions.state.collectAsStateWithLifecycle()
     val resolve by model.resolution.state.collectAsStateWithLifecycle()
     ItineraryForm("搜索地点", modifier, onBack = back) {
-        val tint = MaterialTheme.colorScheme.primaryContainer
-        TextField(model.query, model::search, Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics { contentDescription = "地点名称" },
-            placeholder = { Text("地点名称") }, singleLine = true, textStyle = MaterialTheme.typography.bodyLarge,
-            leadingIcon = { WarmIconButton(WarmIcons.search, "搜索", { if (model.query.isNotBlank()) model.search(model.query) }) },
-            trailingIcon = { if (model.query.isNotEmpty()) WarmIconButton(ItineraryIcons.close, "清除", model::clearSearch) },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { if (model.query.isNotBlank()) model.search(model.query) }),
-            shape = CircleShape, colors = TextFieldDefaults.colors(focusedContainerColor = tint, unfocusedContainerColor = tint,
-                focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
+        WarmSearchInput(model.query, model::search, "地点名称", placeholder = "搜索地点",
+            onClear = model::clearSearch, onSearch = { if (model.query.isNotBlank()) model.search(model.query) })
         if (search.result is AmapResult.Pending || resolve.result is AmapResult.Pending)
             WarmActionButton("取消请求", model::cancelPlaceRequest, style = WarmActionStyle.text)
         when (val result = search.result) {
@@ -686,18 +604,6 @@ private fun AmapFeedback(result: AmapResult<*>, requested: Boolean) {
     if (text.isNotEmpty()) Text(text, style = MaterialTheme.typography.bodySmall)
 }
 
-@Composable
-private fun ItineraryValueCard(label: String, value: String, showChevron: Boolean = true, onClick: () -> Unit) {
-    Surface(onClick = onClick, modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(14.dp)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            if (showChevron) Icon(WarmIcons.chevron, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
 
 @Composable
 private fun ItineraryDateField(value: String, onClick: () -> Unit) {
@@ -771,7 +677,7 @@ private fun DayChooser(trip: JSONObject, selected: String?, choose: (String) -> 
     val context = LocalContext.current
     val days = objects(trip.getJSONArray("days"))
     val label = if (selected == null) "请选择具体日期" else itineraryDay(trip, selected)
-    if (inCard) ItineraryValueCard("日期", itineraryDay(trip, selected), showChevron = false) { show = true }
+    if (inCard) TimeEditorValue("日期", itineraryDay(trip, selected), showChevron = false) { show = true }
     else WarmInfoRow("日期", label, onClick = { show = true })
     if (show) AlertDialog(onDismissRequest = { show = false }, title = { Text("选择日期") }, text = {
         Column {
@@ -800,60 +706,6 @@ private fun DayChooser(trip: JSONObject, selected: String?, choose: (String) -> 
     }, confirmButton = { WarmActionButton("取消", { show = false }, style = WarmActionStyle.text) })
 }
 
-@Composable
-private fun TimeChoice(label: String, heading: String, value: Double?, choose: (Double) -> Unit) {
-    val context = LocalContext.current
-    fun openClock() {
-        val initial = value?.toInt()?.rem(1440) ?: LocalTime.now().let { it.hour * 60 + it.minute }
-        var nextDay = value != null && value >= 1440
-        val dialog = TimePickerDialog(context,
-            { _, hour, minute -> choose((hour * 60 + minute + if (nextDay) 1440 else 0).toDouble()) },
-            initial / 60, initial % 60, true)
-        fun dayAction() = if (nextDay) "改为当天" else "设为次日"
-        dialog.setButton(DialogInterface.BUTTON_NEUTRAL, dayAction(), null as DialogInterface.OnClickListener?)
-        dialog.setOnShowListener {
-            dialog.getButton(DialogInterface.BUTTON_NEUTRAL).apply {
-                setOnClickListener {
-                    nextDay = !nextDay
-                    text = dayAction()
-                }
-            }
-        }
-        dialog.show()
-    }
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(heading, Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.titleSmall)
-        Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(18.dp)) {
-            Column {
-                @Composable fun nearby(delta: Int) {
-                    if (value == null) return
-                    val next = value + delta
-                    // Day changes are explicit in the time picker.
-                    if (next >= 0 && (next / 1440).toInt() == (value / 1440).toInt()) {
-                        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { choose(next) }.padding(8.dp),
-                            contentAlignment = Alignment.Center) {
-                            Text(dayClock(next * 60), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
-                nearby(-15)
-                Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primaryContainer)
-                    .semantics { contentDescription = label }.clickable(role = Role.Button, onClick = ::openClock).padding(8.dp),
-                    contentAlignment = Alignment.Center) {
-                    Text(value?.let { dayClock(it * 60) } ?: "未选择", style = MaterialTheme.typography.headlineMedium)
-                }
-                nearby(15)
-            }
-        }
-    }
-}
-
-private fun itineraryDay(trip: JSONObject, id: String?): String = when (id) {
-    null -> "请选择日期"
-    "" -> "未排期"
-    else -> objects(trip.getJSONArray("days")).indexOfFirst { it.getString("id") == id }
-        .takeIf { it >= 0 }?.let { "Day ${it + 1}" } ?: "原日期已移除"
-}
 
 @Composable private fun Feedback(message: String) {
     if (message.isNotBlank()) Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
@@ -883,4 +735,11 @@ private fun trafficText(leg: JSONObject?): String {
     val seconds = jsonNumber(estimate?.opt("seconds"))
     return if (estimate?.optString("status") == "real" && seconds != null && seconds >= 0)
         "$mode · 约${ceil(seconds / 60).toInt()}分钟" else "$mode · 待查询"
+}
+
+private fun itineraryDay(trip: JSONObject, id: String?): String = when (id) {
+    null -> "请选择日期"
+    "" -> "未排期"
+    else -> objects(trip.getJSONArray("days")).indexOfFirst { it.getString("id") == id }
+        .takeIf { it >= 0 }?.let { "Day ${it + 1}" } ?: "原日期已移除"
 }

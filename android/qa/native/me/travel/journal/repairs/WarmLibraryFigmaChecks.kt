@@ -12,12 +12,15 @@ import androidx.activity.ComponentActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelStore
 import java.io.File
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import me.travel.journal.application.ImportActions
+import me.travel.journal.data.Provider
 import me.travel.journal.JournalApplication
 import me.travel.journal.MainActivity
 import me.travel.journal.obj
@@ -253,6 +256,222 @@ object WarmLibraryFigmaChecks {
         result
     }
 
+    @JvmStatic fun runImportRecovery(instrumentation: Instrumentation): JSONArray = runBlocking {
+        val context = instrumentation.targetContext
+        check(context.packageName == "me.travel.journal.ui94qa") { "Use the isolated library acceptance package" }
+        val app = context.applicationContext as JournalApplication
+        val shared = app.journalModel
+        val ui = LibraryUi(instrumentation, context.packageName)
+        ui.await("workspace ready") { app.startupRecovery.value?.ready == true }
+        val workspace = shared.workspace
+        val seed = context.assets.open("beijing.json").bufferedReader().use { me.travel.journal.parse(it.readText()) }
+        check(shared.actions.replaceWorkspace(seed, saveRestorePoint = false).accepted)
+        check(shared.imports.create("杭州周末", "杭州", 2).accepted)
+        check(shared.imports.create("西安周末", "西安", 2).accepted)
+        check(!shared.imports.create("第四个行程", "上海", 1).accepted)
+        check(shared.credentials.clearCredential(Provider.DeepSeek).accepted)
+        val before = workspace.raw.value
+        val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) as ComponentActivity
+        val library = ui.main { ViewModelProvider(activity)[ImportViewModel::class.java] }
+        val evidence = File(context.filesDir, "qa-library-import-recovery").apply { mkdirs() }
+        val results = JSONArray()
+        fun pass(id: String, observed: Any = true) { results.put(obj("id" to id, "passed" to true, "observed" to observed)) }
+        suspend fun tap(label: String) { ui.reveal(label); ui.tap(label) }
+        suspend fun shot(id: String, label: String) {
+            ui.reveal(label)
+            ui.await(id) { ui.visible(label) }
+            ui.screenshot(File(evidence, "$id.png"))
+        }
+        val source = "上午在西湖码头游览，停留45分钟。"
+        val modelId = "fixture-guide"
+        var expectedContext = ""
+        val scenario = AtomicReference("success")
+        val models = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val started = java.util.concurrent.CountDownLatch(1)
+        val release = java.util.concurrent.CountDownLatch(1)
+        val http = OkHttpClient.Builder().addInterceptor { chain ->
+            val request = chain.request()
+            val encoded = okio.Buffer().also { request.body!!.writeTo(it) }.readUtf8()
+            models += org.json.JSONObject(encoded).getString("model")
+            check(encoded.contains(source))
+            if (scenario.get() == "held") {
+                started.countDown()
+                release.await(6, java.util.concurrent.TimeUnit.SECONDS)
+            }
+            val reply = obj("title_suggestion" to "西湖新行程", "events" to JSONArray().put(obj(
+                "place_name" to "西湖码头", "source_quote" to source, "day" to 1)))
+            val content = if (scenario.get() == "invalid") "无效响应" else reply.toString()
+            fun frame(delta: org.json.JSONObject, finish: Any) = "data: " + obj("model" to modelId,
+                "choices" to JSONArray().put(obj("index" to 0, "delta" to delta, "finish_reason" to finish))) + "\n\n"
+            val body = frame(obj("content" to content), org.json.JSONObject.NULL) + frame(obj(), "stop") + "data: [DONE]\n\n"
+            Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("Controlled reply")
+                .body(body.toResponseBody("text/event-stream".toMediaType())).build()
+        }.build()
+        fun bindFixture() = ui.main {
+            library.bind(shared.imports, me.travel.journal.services.DeepSeekClient(shared.credentials, http), shared.amap,
+                library.state.entryId, library.state.sourceRoute)
+        }
+        try {
+            tap("行程库")
+            shot("01-library-full", "已保存 3 条行程")
+            tap("管理行程")
+            shot("02-manage-from-full", "西安周末，删除")
+            tap("西安周末，删除")
+            shot("03-delete-confirm", "删除行程？")
+            tap("取消")
+            tap("返回")
+            shot("04-capacity-still-full", "已保存 3 条行程")
+            check(workspace.raw.value == before)
+            pass("UI-94-capacity-and-management-cancel", 3)
+            tap("导入行程")
+            tap("导入示例行程")
+            ui.await("old draft ready") { ui.visible("调整草稿") && ui.main { library.state.stage == LibraryStage.adjust && library.draft() != null } }
+            val original = ui.main { requireNotNull(library.draft()) }
+            val draftId = original.getString("id")
+            val first = ImportActions.allEvents(original).first().getString("id")
+            val cover = context.assets.open("b02-library/temple-cover.png").use(shared.assets::prepare)
+            ui.main {
+                library.editDraftOptions("保留的北京草稿", 4, first, 1)
+                library.eventNote(first, "原活动备注")
+                library.eventStay(first, 45)
+                library.adoptDuration(first, true)
+                library.moreRest(true)
+                library.acceptDraftCover(library.state.entryId, draftId, cover)
+            }
+            val oldDraft = ui.main { library.state.draftJson }
+            val oldDurations = ui.main { library.state.adoptedDurations }
+            fun preserved() = ui.main {
+                library.state.entryId == expectedContext && library.state.draftJson == oldDraft &&
+                    library.state.draftCoverAssetId == cover && library.state.adoptedDurations == oldDurations &&
+                    library.state.guide == source && library.state.draftGuide == "" && library.state.moreRest
+            } && workspace.raw.value == before
+            tap("返回")
+            tap("返回")
+            tap("设置")
+            tap("导入文本或文件")
+            ui.await("text import") { ui.hasEditor() && ui.main { library.state.stage == LibraryStage.import_source } }
+            expectedContext = ui.main { library.state.entryId }
+            ui.input(source)
+            tap("导入参数")
+            ui.input("杭州", "城市（可选）")
+            ui.input("", "DeepSeek 模型 ID")
+            tap("完成")
+            bindFixture()
+            tap("提取行程")
+            shot("05-no-model", "选择提取模型")
+            check(models.isEmpty() && preserved())
+            tap("打开导入参数")
+            shot("06-import-options", "DeepSeek 模型 ID")
+            ui.input(modelId, "DeepSeek 模型 ID")
+            tap("完成")
+            ui.await("parameters returned") { ui.visible(source) }
+            check(ui.main { library.state.modelId == modelId && library.state.city == "杭州" } && preserved())
+            tap("提取行程")
+            shot("07-no-key", "缺少 DeepSeek 凭据")
+            check(models.isEmpty() && preserved())
+            tap("填写 DeepSeek 凭据")
+            ui.await("actual credential editor") { ui.visible("保存凭据") }; pass("UI-94-direct-key-editor")
+            tap("返回")
+            ui.await("credentials returned") { ui.visible(source) && ui.visible("提取行程") }
+            check(models.isEmpty() && preserved())
+            pass("UI-94-missing-model-and-key-recover-to-same-entry-without-request")
+            bindFixture()
+            tap("提取行程")
+            tap("填写 DeepSeek 凭据")
+            ui.input("synthetic-import-only", "API Key")
+            tap("保存凭据")
+            ui.await("credential saved back to import") { ui.visible(source) && ui.visible("提取行程") }
+            check(models.isEmpty() && preserved() && shared.credentials.withCredential(Provider.DeepSeek) { it == "synthetic-import-only" } == true)
+            pass("UI-94-saving-key-returns-to-import-without-auto-request")
+            bindFixture()
+            scenario.set("invalid")
+            tap("提取行程")
+            shot("09-invalid-keeps-original", "提取结果不是完整行程JSON")
+            check(preserved() && ui.main { library.state.replacement == null })
+            scenario.set("held")
+            tap("提取行程")
+            check(started.await(5, java.util.concurrent.TimeUnit.SECONDS))
+            tap("停止提取")
+            release.countDown()
+            ui.await("cancel settles") { http.dispatcher.runningCallsCount() == 0 }
+            shot("10-cancel-keeps-original", "提取已取消，原文已保留")
+            check(preserved() && ui.main { library.state.replacement == null })
+            pass("UI-94-failure-and-cancel-keep-old-content")
+            scenario.set("success")
+            tap("提取行程")
+            shot("11-success-offers-replacement", "确认替换")
+            check(preserved() && ui.main { library.state.replacement != null })
+            val candidate = ui.main { requireNotNull(library.state.replacement) }
+            check(library.flushDraft())
+            val instance = ViewModelStore()
+            try {
+                val restored = ui.main {
+                    ImportViewModel(SavedStateHandle(mapOf("libraryEntryId" to expectedContext))).also {
+                        instance.put("library", it)
+                        it.bind(shared.imports, shared.deepSeek, shared.amap, expectedContext, library.state.sourceRoute)
+                    }
+                }
+                ui.await("original and offered draft restored separately") { ui.main { !restored.state.busy } }
+                check(ui.main {
+                    restored.state.draftJson == oldDraft && restored.state.draftCoverAssetId == cover &&
+                        restored.state.guide == source && restored.state.replacement == candidate && restored.state.moreRest
+                })
+                pass("UI-94-original-and-offered-candidate-persist-separately")
+            } finally { ui.main { instance.clear() } }
+            tap("保留旧草稿")
+            ui.await("back to exact input") { ui.visible(source) }
+            check(preserved() && ui.main { library.state.replacement == null })
+            tap("继续编辑草稿")
+            tap("查看草稿")
+            shot("12-old-cover-and-draft", "保留的北京草稿")
+            tap("管理行程")
+            ui.await("capacity manager from draft") { ui.visible("西安周末，删除") }
+            tap("返回")
+            ui.await("same draft after manager") { ui.visible("保留的北京草稿") }
+            check(preserved())
+            tap("返回")
+            tap("返回")
+            tap("提取行程")
+            ui.await("replacement again") { ui.visible("确认替换") }
+            ui.back()
+            ui.await("system back returns import") { ui.visible(source) }
+            check(preserved())
+            tap("提取行程")
+            tap("确认替换")
+            shot("13-new-editor", "西湖码头")
+            check(ui.main {
+                library.draft()?.getString("title") == "西湖新行程" && library.draft()?.getString("id") != draftId &&
+                    library.state.draftCoverAssetId == null && library.state.adoptedDurations.isEmpty() &&
+                    library.state.draftGuide == source && !library.state.moreRest
+            } && workspace.raw.value == before && models.toList() == List(5) { modelId })
+            pass("UI-94-keep-system-back-and-explicit-replacement", models.size)
+            tap("查看草稿")
+            shot("14-full-draft", "已保存 3 条行程")
+            tap("管理行程")
+            tap("西安周末，删除")
+            tap("删除")
+            ui.await("only selected trip deleted") { workspace.snapshot()!!.getJSONArray("trips").length() == 2 }
+            tap("返回")
+            shot("15-draft-after-capacity-freed", "西湖新行程")
+            ui.await("creation reenabled") { !ui.visible("已保存 3 条行程") }
+            check(ui.main { library.state.stage == LibraryStage.adjust && library.state.entryId == expectedContext })
+            tap("确认创建")
+            ui.await("only explicit adoption uses free slot") {
+                val trips = objects(workspace.snapshot()!!.getJSONArray("trips"))
+                trips.size == 3 && trips.any { it.getString("title") == "西湖新行程" } && trips.none { it.getString("title") == "西安周末" }
+            }
+            pass("UI-94-capacity-delete-back-resumes-same-draft-and-adopts")
+            pass("UI-94-device-profile", obj("fontScale" to context.resources.configuration.fontScale,
+                "densityDpi" to context.resources.displayMetrics.densityDpi))
+            results
+        } finally {
+            release.countDown()
+            http.connectionPool.evictAll()
+            http.dispatcher.executorService.shutdown()
+        }
+    }
+
     private class LibraryUi(private val instrumentation: Instrumentation, private val packageName: String) {
         private val automation = instrumentation.uiAutomation
 
@@ -287,6 +506,17 @@ object WarmLibraryFigmaChecks {
         fun visible(label: String) = nodes().any { name(it, label) }
         fun hasEditor() = nodes().any { it.isEditable && it.isEnabled }
         fun appHasFocus() = automation.rootInActiveWindow?.packageName?.toString() == packageName
+
+        suspend fun reveal(label: String) {
+            if (visible(label)) return
+            for (direction in listOf(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) {
+                for (attempt in 1..8) {
+                    if (visible(label)) return
+                    if (nodes().filter { it.isScrollable }.none { it.performAction(direction) }) break
+                    delay(200)
+                }
+            }
+        }
 
         suspend fun await(label: String, condition: () -> Boolean) {
             val reached = withTimeoutOrNull(10_000) {

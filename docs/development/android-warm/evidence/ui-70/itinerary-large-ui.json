@@ -1,0 +1,15 @@
+[
+  {
+    "id": "B01-ui-large-ime-save-visible",
+    "passed": true,
+    "observed": "[597,84][777,220]"
+  },
+  {
+    "id": "B01-ui-large-long-name-draft-before-save",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-large-long-ime-input-saved",
+    "passed": true
+  }
+]

@@ -12,6 +12,9 @@ import org.json.JSONObject
 
 enum class ProfileRole { user, assistant }
 
+internal fun JSONObject?.profileAvatarAssetId(): String? =
+    this?.takeUnless { it.isNull("avatarAssetId") }?.optString("avatarAssetId")?.takeIf(String::isNotBlank)
+
 class ProfileStore(directory: File, private val assets: AssetStore) {
     private val file = File(directory, "profiles.json")
     private val current = MutableStateFlow(try {

@@ -251,5 +251,11 @@ fun syncDayPlan(trip: JSONObject, day: JSONObject) {
         if (!matches) leg.put("queryState", "changed")
         leg
     }
+    if (old.any(::hasRealRoadEstimate) && legs.none(::hasRealRoadEstimate)) {
+        plan.put("hadRealRoadEstimate", true)
+    }
     plan.put("legs", JSONArray(legs))
 }
+
+internal fun hasRealRoadEstimate(leg: JSONObject): Boolean =
+    leg.optJSONObject("estimate")?.optString("status") == "real"

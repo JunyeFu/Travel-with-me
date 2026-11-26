@@ -31,7 +31,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -46,11 +45,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
@@ -427,67 +422,19 @@ private fun PhotoCropCanvas(photo: Bitmap, session: MediaSession, height: Dp, en
 
 @Composable
 private fun CropPreview(bitmap: Bitmap, request: MediaRequest, labels: MediaPreviewLabels) {
-    if (request.ratio == CropRatio.Avatar) {
-        Image(bitmap.asImageBitmap(), "头像预览", Modifier.fillMaxWidth(.75f).aspectRatio(1f).clip(CircleShape), contentScale = ContentScale.Fit)
-        if (labels.title.isNotEmpty()) Text(labels.title, style = MaterialTheme.typography.bodyLarge)
-    } else {
-        val measurer = rememberTextMeasurer()
-        val density = LocalDensity.current
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val photoHeight = with(density) { maxWidth.toPx() } / CropRatio.Cover.value
-            val textWidth = (constraints.maxWidth - with(density) { 34.dp.roundToPx() }).coerceAtLeast(1)
-            val fields = listOf(labels.title.takeIf { it.isNotEmpty() }, labels.subtitle.takeIf { it.isNotEmpty() }, labels.assessmentLabel).filterNotNull()
-            var required = with(density) { (22.dp + if (labels.title.isNotEmpty() && labels.subtitle.isNotEmpty()) 3.dp else 0.dp).toPx() }
-            if (labels.title.isNotEmpty()) required += measurer.measure(AnnotatedString(labels.title),
-                MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold), constraints = Constraints(maxWidth = textWidth)).size.height
-            if (labels.subtitle.isNotEmpty()) required += measurer.measure(AnnotatedString(labels.subtitle),
-                MaterialTheme.typography.bodySmall, constraints = Constraints(maxWidth = textWidth)).size.height
-            labels.assessmentLabel?.let { label ->
-                val height = measurer.measure(AnnotatedString(label), MaterialTheme.typography.bodySmall,
-                    constraints = Constraints(maxWidth = (textWidth - with(density) { 40.dp.roundToPx() }).coerceAtLeast(1))).size.height
-                required += with(density) { 20.dp.toPx() + maxOf(30.dp.toPx(), height + 8.dp.toPx()) }
-            }
-            val overlayFits = required <= photoHeight
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.fillMaxWidth().aspectRatio(CropRatio.Cover.value.toFloat()).clip(RoundedCornerShape(14.dp))) {
-                    Image(bitmap.asImageBitmap(), if (request.target is MediaTarget.Attachment) "照片预览" else "封面预览",
-                        Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                    if (overlayFits && fields.isNotEmpty()) {
-                        val shade = Color(0xff386175)
-                        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(
-                            0f to shade, .4f to shade.copy(alpha = .98f), .7f to shade.copy(alpha = 0f))))
-                        CoverText(labels, Color.White, Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = 22.dp, end = 16.dp))
-                        labels.assessmentLabel?.let {
-                            AssessmentPill(it, Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = 12.dp, end = 16.dp))
-                        }
-                    }
-                }
-                if (!overlayFits) {
-                    CoverText(labels, MaterialTheme.colorScheme.onBackground, Modifier.fillMaxWidth())
-                    labels.assessmentLabel?.let { AssessmentPill(it) }
-                }
-            }
+    when {
+        request.ratio == CropRatio.Avatar -> {
+            Image(bitmap.asImageBitmap(), "头像预览", Modifier.fillMaxWidth(.75f).aspectRatio(1f).clip(CircleShape),
+                contentScale = ContentScale.Fit)
+            if (labels.title.isNotEmpty()) Text(labels.title, style = MaterialTheme.typography.bodyLarge)
         }
-    }
-}
-
-@Composable
-private fun CoverText(labels: MediaPreviewLabels, color: Color, modifier: Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        if (labels.title.isNotEmpty()) Text(labels.title, color = color, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
-        if (labels.subtitle.isNotEmpty()) Text(labels.subtitle, color = color, style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-@Composable
-private fun AssessmentPill(label: String, modifier: Modifier = Modifier) {
-    Surface(modifier, color = Color.White, shape = CircleShape) {
-        Row(Modifier.heightIn(min = 30.dp).padding(horizontal = 9.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            val color = MaterialTheme.colorScheme.onBackground
-            Icon(WarmIcons.clock, null, Modifier.size(18.dp), tint = color)
-            Text(label, color = color, style = MaterialTheme.typography.bodySmall)
+        request.target is MediaTarget.Attachment -> {
+            Image(bitmap.asImageBitmap(), "照片预览", Modifier.fillMaxWidth().aspectRatio(CropRatio.Cover.value.toFloat())
+                .clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.Fit)
         }
+        else -> TripCover(labels.title, labels.subtitle, bitmap, labels.assessmentLabel,
+            modifier = Modifier.padding(horizontal = (LocalDisplayPreferences.current.horizontalGapDp - 8).dp),
+            imageDescription = "封面预览")
     }
 }
 

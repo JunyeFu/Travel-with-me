@@ -1,0 +1,182 @@
+{
+  "360-R08": {
+    "conversationId": "qa68-primary",
+    "oldCardIds": [
+      "r1:qa-assess",
+      "r1:qa-file",
+      "r1:qa-trip"
+    ],
+    "otherConversationUnchanged": true,
+    "appearance": {
+      "photo": [
+        42,
+        1334,
+        456,
+        1770
+      ],
+      "text": [
+        488,
+        1334,
+        903,
+        1770
+      ],
+      "cancel": [
+        42,
+        1880,
+        903,
+        2006
+      ]
+    },
+    "startPosition": [
+      179,
+      375,
+      871,
+      564
+    ],
+    "cancelledPhotoPosition": [
+      179,
+      375,
+      871,
+      564
+    ],
+    "exactAnchor": true,
+    "draftAppendOnly": true,
+    "systemPickerCancelled": true,
+    "selectedPhotoRun": "71d65369-9eec-4aad-a809-600b21d19fb0",
+    "photoAssetId": "3f820311-72ad-4e76-8d40-f7599334edc8"
+  },
+  "360-C07": {
+    "conversationId": "qa68-history",
+    "oldCardIds": [
+      "r1:qa-draft"
+    ],
+    "otherConversationUnchanged": true,
+    "appearance": {
+      "photo": [
+        42,
+        1334,
+        456,
+        1770
+      ],
+      "text": [
+        488,
+        1334,
+        903,
+        1770
+      ],
+      "cancel": [
+        42,
+        1880,
+        903,
+        2006
+      ]
+    },
+    "startPosition": [
+      74,
+      690,
+      766,
+      879
+    ],
+    "cancelledPhotoPosition": [
+      74,
+      690,
+      766,
+      879
+    ],
+    "exactAnchor": true,
+    "draftAppendOnly": true,
+    "systemPickerCancelled": true,
+    "selectedPhotoRun": "ad1d8f92-27a0-465f-beb3-e0440fe37a48",
+    "photoAssetId": "5daef13d-edac-4b56-9f4d-6b95aa5a3aa7"
+  },
+  "320-C07": {
+    "conversationId": "qa68-history",
+    "oldCardIds": [
+      "r1:qa-draft"
+    ],
+    "otherConversationUnchanged": true,
+    "appearance": {
+      "photo": [
+        42,
+        1072,
+        404,
+        1508
+      ],
+      "text": [
+        436,
+        1072,
+        798,
+        1508
+      ],
+      "cancel": [
+        42,
+        1617,
+        798,
+        1770
+      ]
+    },
+    "startPosition": [
+      74,
+      514,
+      661,
+      1069
+    ],
+    "cancelledPhotoPosition": [
+      74,
+      514,
+      661,
+      1059
+    ],
+    "exactAnchor": true,
+    "draftAppendOnly": true,
+    "systemPickerCancelled": true,
+    "selectedPhotoRun": "cac77b91-bdfd-4fc2-b3a5-16a7374a2036",
+    "photoAssetId": "299d6dae-0fc1-4e09-9ebf-1cd440941ab6"
+  },
+  "320-R08": {
+    "conversationId": "qa68-primary",
+    "oldCardIds": [
+      "r1:qa-assess",
+      "r1:qa-file",
+      "r1:qa-trip"
+    ],
+    "otherConversationUnchanged": true,
+    "appearance": {
+      "photo": [
+        42,
+        1072,
+        404,
+        1508
+      ],
+      "text": [
+        436,
+        1072,
+        798,
+        1508
+      ],
+      "cancel": [
+        42,
+        1617,
+        798,
+        1770
+      ]
+    },
+    "startPosition": [
+      74,
+      518,
+      661,
+      1073
+    ],
+    "cancelledPhotoPosition": [
+      74,
+      518,
+      661,
+      1059
+    ],
+    "exactAnchor": true,
+    "draftAppendOnly": true,
+    "systemPickerCancelled": true,
+    "selectedPhotoRun": "cafec502-401e-4780-b2af-507a728dd434",
+    "photoAssetId": "014c1218-a31d-488c-b24a-a8bde80d9066"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "screenshot": "360-roles-default.png",
+    "blueSamples": 0,
+    "greenSamples": 0,
+    "warmSamples": 2786,
+    "stride": 5,
+    "passed": true
+  },
+  {
+    "screenshot": "360-roles-custom.png",
+    "blueSamples": 2626,
+    "greenSamples": 7681,
+    "warmSamples": 159,
+    "stride": 5,
+    "passed": true
+  },
+  {
+    "screenshot": "360-restarted-custom.png",
+    "blueSamples": 2626,
+    "greenSamples": 7681,
+    "warmSamples": 159,
+    "stride": 5,
+    "passed": true
+  },
+  {
+    "screenshot": "360-reset-default.png",
+    "blueSamples": 0,
+    "greenSamples": 0,
+    "warmSamples": 2786,
+    "stride": 5,
+    "passed": true
+  },
+  {
+    "screenshot": "360-controlled-stream.png",
+    "blueSamples": 1569,
+    "greenSamples": 1258,
+    "warmSamples": 159,
+    "stride": 5,
+    "passed": true
+  }
+]

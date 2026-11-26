@@ -56,6 +56,9 @@ class SettingsViewModel(
     val display = preferences.display.stateIn(viewModelScope, SharingStarted.Eagerly, DisplayPreferences())
     val modelId = preferences.deepSeekModelId.stateIn(viewModelScope, SharingStarted.Eagerly, "")
     val navigationMode = preferences.navigationMode.stateIn(viewModelScope, SharingStarted.Eagerly, "driving")
+    val bubbleColors = preferences.chatBubbleColors.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    var userBubbleBlue by mutableStateOf<Boolean?>(null); private set
+    var assistantBubbleGreen by mutableStateOf<Boolean?>(null); private set
     var source by mutableStateOf(SettingsSource("")); private set
     var page by mutableStateOf(SettingsPage.P09); private set
     var names by mutableStateOf(emptyMap<ProfileRole, NameDraft>()); private set
@@ -113,6 +116,7 @@ class SettingsViewModel(
         if (entryKey != null && entryKey == entryToken) return
         entryToken = entryKey
         cancelTest(); source = context; names = freshNames(); displayDraft = null; mediaId = null
+        userBubbleBlue = null; assistantBubbleGreen = null
         profileReturn = null; serviceReturn = if (entry == SettingsEntry.Services) null else SettingsPage.P09
         page = when (entry) { SettingsEntry.Assistant -> SettingsPage.P09; SettingsEntry.Trip -> SettingsPage.A_SETTINGS; SettingsEntry.Services -> SettingsPage.K10 }
         message = ""; rememberState()
@@ -122,7 +126,22 @@ class SettingsViewModel(
         names = names + (role to names.getValue(role).copy(value = value)); message = ""; rememberState()
     }
     fun openNames() { if (busy) return; nameSnapshot = names.toMap(); page = SettingsPage.A_NAME; message = ""; rememberState() }
-    suspend fun saveNames(): MutationResult {
+    fun chooseUserBubble(blue: Boolean) {
+        if (busy) return
+        userBubbleBlue = blue; message = ""; rememberState()
+    }
+    fun chooseAssistantBubble(green: Boolean) {
+        if (busy) return
+        assistantBubbleGreen = green; message = ""; rememberState()
+    }
+    fun resetBubbleColors() {
+        if (busy) return
+        userBubbleBlue = false; assistantBubbleGreen = false; message = ""; rememberState()
+    }
+    suspend fun saveNames(): MutationResult = saveProfileSettings(includeBubbleColors = false)
+    suspend fun saveAssistantSettings(): MutationResult = saveProfileSettings(includeBubbleColors = true)
+
+    private suspend fun saveProfileSettings(includeBubbleColors: Boolean): MutationResult {
         if (busy) return MutationResult(MutationStatus.unchanged)
         val changes = names.filterValues { it.value != it.original.orEmpty() }
         busy = true
@@ -136,8 +155,14 @@ class SettingsViewModel(
                 names = names + (role to committed)
                 nameSnapshot = nameSnapshot + (role to committed)
             }
+            val bubbles = if (includeBubbleColors) preferences.saveChatBubbleColors(userBubbleBlue, assistantBubbleGreen)
+                else MutationResult(MutationStatus.unchanged)
+            if (!bubbles.accepted) {
+                message = bubbles.message; rememberState(); return bubbles
+            }
             message = ""; if (page == SettingsPage.A_NAME) page = SettingsPage.P09
-            rememberState(); return MutationResult(if (changes.isEmpty()) MutationStatus.unchanged else MutationStatus.applied)
+            rememberState()
+            return MutationResult(if (changes.isEmpty() && bubbles.status == MutationStatus.unchanged) MutationStatus.unchanged else MutationStatus.applied)
         } finally { busy = false }
     }
     fun openAvatar(role: ProfileRole) { if (busy) return; avatarRole = role; page = SettingsPage.A_AVATAR; message = ""; rememberState() }
@@ -275,7 +300,10 @@ class SettingsViewModel(
             SettingsPage.K10 -> { val parent = serviceReturn; if (parent == null) return source else page = parent }
             SettingsPage.P09 -> {
                 names = freshNames()
-                val parent = profileReturn; if (parent == null) return source else page = parent
+                userBubbleBlue = null; assistantBubbleGreen = null
+                val parent = profileReturn
+                if (parent == null) { rememberState(); return source }
+                page = parent
             }
             SettingsPage.A_SETTINGS -> return source
         }
@@ -294,6 +322,8 @@ class SettingsViewModel(
                 values.forEach { (role, draft) -> putBundle(role.name, Bundle().apply { putString("original", draft.original); putString("value", draft.value) }) }
             }) }
             putNames("names", names); putNames("nameSnapshot", nameSnapshot)
+            userBubbleBlue?.let { putBoolean("userBubbleBlue", it) }
+            assistantBubbleGreen?.let { putBoolean("assistantBubbleGreen", it) }
             displayDraft?.let { draft -> putBundle("display", Bundle().apply {
                 putFloat("font", draft.fontScale); putFloat("width", draft.cardWidthRatio); putString("density", draft.cardDensity.name)
                 putInt("horizontal", draft.horizontalGapDp); putInt("vertical", draft.verticalGapDp)
@@ -314,6 +344,8 @@ class SettingsViewModel(
             ProfileRole.entries.mapNotNull { role -> bundle.getBundle(role.name)?.let { role to NameDraft(it.getString("original"), it.getString("value")!!) } }.toMap()
         }
         names = readNames("names"); nameSnapshot = readNames("nameSnapshot")
+        userBubbleBlue = state.getBoolean("userBubbleBlue").takeIf { state.containsKey("userBubbleBlue") }
+        assistantBubbleGreen = state.getBoolean("assistantBubbleGreen").takeIf { state.containsKey("assistantBubbleGreen") }
         displayDraft = state.getBundle("display")?.let { DisplayPreferences(it.getFloat("font"), it.getFloat("width"), CardDensity.valueOf(it.getString("density")!!),
             it.getInt("horizontal"), it.getInt("vertical")) }
     }

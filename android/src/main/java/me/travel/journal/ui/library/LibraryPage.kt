@@ -6,13 +6,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -23,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -32,7 +28,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
@@ -60,16 +55,17 @@ fun LibraryPage(
     onExplore: (entryId: String, sourceRoute: String, draftId: String?, moreRest: Boolean, preferredTripId: String?) -> Unit, onFullBackup: () -> Unit,
     initialStage: LibraryStage = LibraryStage.library, initialCity: String = "", modelId: String = "",
     modifier: Modifier = Modifier,
-    replaceCore: suspend (JSONObject, Boolean) -> MutationResult,
+    replaceCore: suspend (JSONObject, Boolean) -> MutationResult, returningDraft: Boolean = false,
 ) {
     val openingStage = if (initialStage == LibraryStage.import_trip && sourceRoute == JournalScreen.Tools.pageId)
         LibraryStage.import_source else initialStage
     LaunchedEffect(entryId, actions) { model.bind(actions, deepSeek, amap, entryId, sourceRoute, openingStage, initialCity, modelId) }
     val s = model.state
-    val locked = s.busy || s.handoffPending
+    val locked = s.busy || s.handoffPending || returningDraft
     val current by actions.changes.collectAsState()
     val workspace = remember(current) { actions.workspace.store.snapshot() }
     val trips = workspace?.getJSONArray("trips")?.let(::objects).orEmpty()
+    val full = trips.size >= 3
     val selected = trips.firstOrNull { it.getString("id") == s.selectedTripId }
     val ready = model.isEntry(entryId)
     val preferences = LocalDisplayPreferences.current
@@ -78,7 +74,6 @@ fun LibraryPage(
     val scope = rememberCoroutineScope()
     var launchedEntry by rememberSaveable { mutableStateOf<String?>(null) }
     var launchedTicket by rememberSaveable { mutableStateOf<String?>(null) }
-    var replaceDraft by rememberSaveable(entryId) { mutableStateOf(false) }
     var importSettings by rememberSaveable(entryId) { mutableStateOf(false) }
     var draftSettings by rememberSaveable(entryId) { mutableStateOf(false) }
     val draft = remember(s.draftJson) { model.draft() }
@@ -88,6 +83,8 @@ fun LibraryPage(
         events.firstOrNull { it.getString("id") == selectedEventId } ?: events.firstOrNull()
     }
     val pickingPlace = s.stage == LibraryStage.adjust_details && s.placeEventId != null
+    val needsGuideSetup = s.stage == LibraryStage.import_source && !s.busy &&
+        s.guideState in setOf(GuideState.needs_model, GuideState.not_configured)
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         val owner = launchedEntry
         if (owner != null) model.fileResult(context, owner, launchedTicket, uri)
@@ -106,12 +103,15 @@ fun LibraryPage(
         if (s.handoffPending) model.cancelHandoff(entryId)
         if (s.busy) { if (s.guideState == GuideState.receiving) model.cancelExtraction(); return }
         when {
+            s.replacement != null -> model.resolveReplacement(false)
+            needsGuideSetup -> model.dismissGuideRequirement()
             s.preview != null -> model.cancelPreview()
             s.deleting -> model.deletePrompt(false)
             s.menu -> model.dismissMenu()
             s.stage == LibraryStage.edit_name -> model.cancelName()
             s.stage == LibraryStage.adjust_details -> model.enter(LibraryStage.import_source)
             s.stage == LibraryStage.adjust -> model.enter(s.draftBack)
+            s.capacityReturn != null && s.stage == LibraryStage.manage_trips -> model.enter(s.capacityReturn)
             s.stage == openingStage && openingStage != LibraryStage.library -> { model.enter(LibraryStage.library); onBack() }
             s.stage != LibraryStage.library -> model.enter(LibraryStage.library)
             else -> { model.leave(entryId); onBack() }
@@ -132,6 +132,29 @@ fun LibraryPage(
         }, modifier)
         return
     }
+    s.replacement?.takeIf { ready }?.let { candidate ->
+        val title = remember(candidate.json) { JSONObject(candidate.json).getString("title") }
+        LibraryImportDecision("替换草稿？", title,
+            "确认后将使用新草稿。保留旧草稿可继续使用原有编辑、封面和攻略。",
+            "确认替换", { model.resolveReplacement(true) }, "保留旧草稿", ::back, modifier)
+        return
+    }
+    if (ready && needsGuideSetup) {
+        val needsModel = s.guideState == GuideState.needs_model
+        LibraryImportDecision("导入攻略",
+            if (needsModel) "选择提取模型" else "缺少 DeepSeek 凭据",
+            if (needsModel) "攻略与草稿已保留。选择模型后可继续提取。" else "攻略与草稿已保留。填写凭据后可回到导入。",
+            if (needsModel) "打开导入参数" else "填写 DeepSeek 凭据", {
+                model.dismissGuideRequirement()
+                if (needsModel) importSettings = true else onServiceSettings(Provider.DeepSeek)
+            }, "返回导入", ::back, modifier)
+        return
+    }
+    if (ready && s.stage == LibraryStage.edit_name) {
+        WarmNamePage("行程名称", s.nameText, model::nameText, model::saveName, ::back, modifier,
+            enabled = !locked, errorMessage = s.message)
+        return
+    }
     val title = when (s.stage) {
         LibraryStage.library -> "行程库"
         LibraryStage.new_trip -> "新建行程"
@@ -143,15 +166,13 @@ fun LibraryPage(
         LibraryStage.manage_trips -> "管理行程"
     }
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("library-page")) {
-        LibraryHeader(title, if (s.stage == LibraryStage.library) null else ::back,
-            withDone = s.stage == LibraryStage.edit_name) {
+        LibraryHeader(title, if (s.stage == LibraryStage.library) null else ::back) {
             if (s.stage == LibraryStage.library) IconButton(onSettings) {
                 Icon(WarmIcons.settings, "设置", tint = MaterialTheme.colorScheme.onBackground)
             }
-            if (s.stage == LibraryStage.edit_name) WarmActionButton("完成", { model.saveName() },
-                enabled = !locked && s.nameText.isNotBlank(), style = WarmActionStyle.text)
         }
         if (!ready) return@Column
+        if (returningDraft) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (s.message.isNotBlank()) Text(s.message, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         val contentTop = when {
@@ -168,6 +189,7 @@ fun LibraryPage(
                 LibraryStage.library -> {
                     if (workspace == null) Text("请先恢复工作区", style = MaterialTheme.typography.bodyLarge)
                     else if (trips.isEmpty()) Text("还没有行程", style = MaterialTheme.typography.bodyLarge)
+                    if (full) LibraryCapacityCard(model::manageCapacity, !locked)
                     trips.forEach { trip ->
                         LibraryTripCard(trip, workspace?.optString("activeTripId") == trip.getString("id"),
                             { model.openTrip(trip.getString("id")) }, { model.menu(trip.getString("id")) }, !locked)
@@ -176,11 +198,12 @@ fun LibraryPage(
                         Modifier.fillMaxWidth(), enabled = !locked, style = WarmActionStyle.tonal)
                 }
                 LibraryStage.new_trip -> {
-                    NameEntry(s.newName, { model.openName("new", s.newName) }, !locked)
+                    WarmNameEntry("行程名称", s.newName, { model.openName("new", s.newName) }, enabled = !locked)
                     DayCount(s.dayCount, model::newDays, !locked)
                     CityEntry(s.city, model::city, !locked)
+                    if (full) LibraryCapacityCard(model::manageCapacity, !locked)
                 }
-                LibraryStage.edit_name -> NameEditor(s.nameText, model::nameText, model::saveName, !locked)
+                LibraryStage.edit_name -> Unit
                 LibraryStage.import_trip -> {
                     LibraryActionRow("对话创建", WarmIcons.explore, {
                         scope.launch {
@@ -188,9 +211,7 @@ fun LibraryPage(
                                 onExplore(entryId, sourceRoute, null, s.moreRest, s.moreRestTripId)
                         }
                     }, !locked)
-                    LibraryActionRow("导入示例行程", LibraryIcons.file, {
-                        if (!s.exampleDraft && s.draftJson != null) replaceDraft = true else model.importExample()
-                    }, !locked && s.createdTripId == null)
+                    LibraryActionRow("导入示例行程", LibraryIcons.file, model::importExample, !locked && s.createdTripId == null)
                 }
                 LibraryStage.import_source -> {
                     GuideTextEntry(s.guide, model::guide, !locked)
@@ -221,35 +242,24 @@ fun LibraryPage(
                         model.enter(if (s.createdTripId == null) LibraryStage.adjust_details else LibraryStage.adjust)
                     }, !locked && s.draftJson != null, showChevron = true)
                     LibraryTonalButton("导入参数", { importSettings = true }, Modifier.fillMaxWidth(), enabled = !locked)
-                    if (s.guideState == GuideState.not_configured) {
-                        WarmActionButton("配置DeepSeek", { onServiceSettings(Provider.DeepSeek) }, Modifier.fillMaxWidth(),
-                            enabled = !locked, style = WarmActionStyle.text)
-                    }
                 }
                 LibraryStage.adjust -> draft?.let { draft ->
                     val draftId = draft.getString("id")
-                    val days = objects(draft.getJSONArray("days"))
-                    DraftHero(s.draftCoverAssetId, assets, s.exampleDraft, {
+                    if (full && s.createdTripId == null) LibraryCapacityCard(model::manageCapacity, !locked)
+                    DraftOverview(draft, assets, s.draftCoverAssetId, s.exampleDraft, onCover = {
                         scope.launch {
                             if (model.prepareHandoff(entryId, LibraryStage.adjust, draftId)) onDraftCover(entryId, draftId)
                         }
-                    }, !locked)
-                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp)) {
-                        Text(draft.getString("title"), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
-                        val metadata = listOf(draft.optString("city"), "${days.size}天", "${ImportActions.allEvents(draft).size}个地点")
-                        Text(metadata.filter(String::isNotBlank).joinToString(" · "),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    days.forEachIndexed { index, day -> Text(daySummary(index, day), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge) }
+                    }, enabled = !locked)
                     RestPreference(s.moreRest, model::moreRest, !locked)
                     if (s.createdTripId != null) {
-                        Text("行程已创建，封面待保存", style = MaterialTheme.typography.bodyLarge)
-                        WarmActionButton("重试保存封面", model::retryCover, Modifier.fillMaxWidth(), enabled = !locked)
+                        val coverPending = !s.adoptedInConversation
+                        Text(if (coverPending) "行程已创建，封面待保存" else "行程已创建", style = MaterialTheme.typography.bodyLarge)
+                        if (coverPending) WarmActionButton("重试保存封面", model::retryCover, Modifier.fillMaxWidth(), enabled = !locked)
                         WarmActionButton("打开已创建行程", { model.openTrip(s.createdTripId) }, Modifier.fillMaxWidth(), enabled = !locked, style = WarmActionStyle.tonal)
                     } else {
                         WarmActionButton("确认创建", model::adopt, Modifier.fillMaxWidth().padding(top = 2.dp).heightIn(min = 44.dp),
-                            enabled = !locked && draft.getString("title").isNotBlank() && trips.size < 3)
-                        if (trips.size >= 3) Text("已有3条行程，请先整理行程库。", style = MaterialTheme.typography.bodySmall)
+                            enabled = !locked && draft.getString("title").isNotBlank() && !full)
                     }
                     WarmActionButton("继续对话", { scope.launch { if (model.prepareHandoff(entryId, LibraryStage.adjust, draftId)) onExplore(entryId, sourceRoute, draftId, s.moreRest, s.moreRestTripId) } }, Modifier.fillMaxWidth(),
                         enabled = !locked, style = WarmActionStyle.text)
@@ -278,12 +288,14 @@ fun LibraryPage(
             }
         } }
         if (s.stage == LibraryStage.library) Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 22.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            WarmActionButton("新建行程", { model.enter(LibraryStage.new_trip) }, Modifier.weight(1f), enabled = !locked && workspace != null && trips.size < 3)
-            WarmActionButton("导入行程", { model.enter(LibraryStage.import_trip) }, Modifier.weight(1f), enabled = !locked, style = WarmActionStyle.tonal)
+            WarmActionButton("新建行程", { model.enter(LibraryStage.new_trip) }, Modifier.weight(1f),
+                enabled = !locked && workspace != null && !full, horizontalPadding = 8.dp)
+            WarmActionButton("导入行程", { model.enter(LibraryStage.import_trip) }, Modifier.weight(1f),
+                enabled = !locked, style = WarmActionStyle.tonal, horizontalPadding = 8.dp)
         }
         if (s.stage == LibraryStage.new_trip) WarmActionButton("创建行程", model::create,
             Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 28.dp).heightIn(min = 44.dp),
-            enabled = !locked && s.newName.isNotBlank() && trips.size < 3)
+            enabled = !locked && s.newName.isNotBlank() && !full)
         if (s.stage == LibraryStage.adjust_details && !pickingPlace) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 80.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -312,10 +324,6 @@ fun LibraryPage(
             WarmActionButton("取消", model::dismissMenu, Modifier.fillMaxWidth().padding(top = 8.dp), style = WarmActionStyle.text)
         }
     }
-    if (replaceDraft) AlertDialog(onDismissRequest = { replaceDraft = false }, title = { Text("替换当前草稿？") },
-        text = { Text("导入示例行程会替换当前草稿。") },
-        confirmButton = { TextButton({ replaceDraft = false; model.importExample() }, enabled = !locked) { Text("导入示例行程") } },
-        dismissButton = { TextButton({ replaceDraft = false }) { Text("取消") } })
     if (s.deleting && selected != null) TripDeletion(selected.getString("title"), { model.deletePrompt(false) }, model::deleteSelected, !locked)
     s.preview?.let { preview -> AlertDialog(onDismissRequest = { if (!locked) model.cancelPreview() }, title = { Text("替换核心行程？") }, text = {
         Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -328,6 +336,34 @@ fun LibraryPage(
         }
     }, confirmButton = { TextButton({ model.confirmPreview(replaceCore) }, enabled = !locked) { Text("确认替换") } },
         dismissButton = { TextButton(model::cancelPreview, enabled = !locked) { Text("取消") } }) }
+}
+
+@Composable
+private fun LibraryImportDecision(
+    heading: String, label: String, body: String, primary: String, onPrimary: () -> Unit,
+    secondary: String, onBack: () -> Unit, modifier: Modifier,
+) {
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        LibraryHeader(heading, onBack)
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(LocalDisplayPreferences.current.verticalGapDp.dp)) {
+            WarmCard {
+                Text(label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                Text(body, style = MaterialTheme.typography.bodyLarge)
+            }
+            WarmActionButton(primary, onPrimary, Modifier.fillMaxWidth())
+            WarmActionButton(secondary, onBack, Modifier.fillMaxWidth(), style = WarmActionStyle.tonal)
+        }
+    }
+}
+
+@Composable
+private fun LibraryCapacityCard(onManage: () -> Unit, enabled: Boolean) {
+    WarmCard {
+        Text("已保存 3 条行程", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+        Text("删除一条旧行程后即可创建。", style = MaterialTheme.typography.bodyLarge)
+        WarmActionButton("管理行程", onManage, Modifier.fillMaxWidth(), enabled = enabled, style = WarmActionStyle.tonal)
+    }
 }
 
 @Composable
@@ -485,24 +521,11 @@ private fun DraftEvent(event: JSONObject, location: JSONObject, s: LibraryState,
 
 @Composable
 private fun DraftField(label: String, value: String, placeholder: String, onChange: (String) -> Unit, enabled: Boolean, numeric: Boolean = false) {
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(10.dp)
-    BasicTextField(value, {
+    WarmInlineInput(value, {
         if (!numeric || it.isEmpty() || it.all { char -> char in '0'..'9' } && it.toIntOrNull() != null) onChange(it)
-    }, Modifier.fillMaxWidth().semantics { contentDescription = label }, enabled = enabled, singleLine = numeric,
+    }, label, placeholder = placeholder, enabled = enabled, singleLine = numeric,
         keyboardOptions = if (numeric) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default,
-        visualTransformation = if (numeric && value.isNotEmpty()) StayMinutesFormat else VisualTransformation.None,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface), cursorBrush = SolidColor(colors.primary),
-        decorationBox = { input ->
-            Column(Modifier.fillMaxWidth().heightIn(min = 54.dp).background(colors.background, shape).border(1.dp, colors.outline, shape)
-                .padding(horizontal = 10.dp, vertical = 5.dp)) {
-                Text(label, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                Box {
-                    if (value.isEmpty()) Text(placeholder, style = MaterialTheme.typography.bodyLarge)
-                    input()
-                }
-            }
-        })
+        transformation = if (numeric && value.isNotEmpty()) StayMinutesFormat else VisualTransformation.None)
 }
 
 private val StayMinutesFormat = VisualTransformation { input ->
@@ -516,16 +539,9 @@ private val StayMinutesFormat = VisualTransformation { input ->
 private fun DraftPlacePicker(s: LibraryState, model: ImportViewModel, onSettings: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val locked = s.busy || s.handoffPending
-    Row(Modifier.fillMaxWidth().padding(bottom = 7.dp).heightIn(min = 48.dp).background(colors.surface, RoundedCornerShape(14.dp)).padding(end = 12.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        IconButton(model::searchPlaces, enabled = !locked && s.placeQuery.isNotBlank()) {
-            Icon(WarmIcons.search, "查询", Modifier.offset(x = (-3).dp).size(10.dp), tint = colors.onSurface)
-        }
-        BasicTextField(s.placeQuery, model::placeQuery, Modifier.weight(1f).semantics { contentDescription = "地点关键词" },
-            enabled = !locked, singleLine = true, textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-            cursorBrush = SolidColor(colors.primary), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { if (!locked && s.placeQuery.isNotBlank()) model.searchPlaces() }))
-    }
+    WarmSearchInput(s.placeQuery, model::placeQuery, "地点关键词", Modifier.padding(bottom = 7.dp),
+        enabled = !locked, placeholder = "搜索地点", searchButtonLabel = "查询",
+        onSearch = { if (!locked && s.placeQuery.isNotBlank()) model.searchPlaces() })
     if (s.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
     s.candidates.forEach { candidate ->
         Surface(onClick = { model.resolvePlace(candidate) }, enabled = !locked, modifier = Modifier.fillMaxWidth(),
@@ -543,7 +559,7 @@ private fun DraftPlacePicker(s: LibraryState, model: ImportViewModel, onSettings
     if (s.message.isNotBlank()) WarmActionButton("配置高德Web", onSettings, Modifier.fillMaxWidth(), enabled = !locked, style = WarmActionStyle.text)
 }
 
-private fun daySummary(index: Int, day: JSONObject): String {
+internal fun daySummary(index: Int, day: JSONObject): String {
     val title = day.getString("title")
     val prefix = "Day ${index + 1}"
     return if (Regex("第\\s*\\d+\\s*天").matches(title)) prefix else "$prefix · $title"

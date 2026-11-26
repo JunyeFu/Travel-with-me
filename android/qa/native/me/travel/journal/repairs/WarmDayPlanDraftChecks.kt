@@ -6,6 +6,7 @@ import android.os.Looper
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
 import java.io.File
+import java.time.LocalDate
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
@@ -110,6 +111,64 @@ object WarmDayPlanDraftChecks {
         val workspace = store(directory)
         val actions = DayPlanActions(workspace)
         val original = actions.boundaries(snapshot(actions))
+        check("B03-date-legacy-offset-readback", original.departureDate.toString() == "2026-11-17" &&
+            original.deadlineDate.toString() == "2026-11-18" && original.deadlineNextDay)
+        val undated = fixture().also { it.getJSONArray("trips").getJSONObject(0)
+            .getJSONArray("days").getJSONObject(0).getJSONObject("plan").remove("travelDate") }
+        val calendarStore = store(File(directory, "calendar").apply { mkdirs() }, undated)
+        val calendar = DayPlanActions(calendarStore)
+        val undatedBoundary = calendar.boundaries(snapshot(calendar))
+        check("B03-date-undated-legacy-readback", undatedBoundary.departureDate == null &&
+            undatedBoundary.deadlineDate == null && undatedBoundary.deadline == "04:00" && undatedBoundary.deadlineNextDay)
+        val december = LocalDate.of(2026, 12, 31)
+        val crossYear = undatedBoundary.copy(departureDate = december, deadlineDate = december.plusDays(1))
+        val savedYear = calendar.saveBoundaries(key, DayBoundaryDraft(undatedBoundary, crossYear))
+        val yearPlan = snapshot(calendar).day.getJSONObject("plan")
+        val reopened = calendar.boundaries(snapshot(calendar))
+        check("B03-date-cross-year-save", savedYear.accepted && yearPlan.getString("travelDate") == "2026-12-31" &&
+            yearPlan.getJSONObject("end").getInt("minute") == 1680 && reopened.deadlineDate == LocalDate.of(2027, 1, 1))
+        val leap = LocalDate.of(2028, 2, 29)
+        val leapDay = reopened.copy(departure = "08:30", departureDate = leap, deadline = "20:00",
+            deadlineNextDay = false, deadlineDate = leap)
+        val savedLeap = calendar.saveBoundaries(key, DayBoundaryDraft(reopened, leapDay))
+        val leapReadback = calendar.boundaries(snapshot(calendar))
+        check("B03-date-leap-same-day", savedLeap.accepted && leapReadback.departureDate == leap &&
+            leapReadback.deadlineDate == leap && !leapReadback.deadlineNextDay && leapReadback.departure == "08:30")
+        val beforeInvalidDate = calendarStore.raw.value
+        val invalidDate = leapReadback.copy(deadline = "08:00")
+        val invalidSave = calendar.saveBoundaries(key, DayBoundaryDraft(leapReadback, invalidDate))
+        val outside = leapReadback.copy(deadlineDate = leap.plusDays(2))
+        val outsideSave = calendar.saveBoundaries(key, DayBoundaryDraft(leapReadback, outside))
+        check("B03-date-order-and-range-no-partial-write", invalidSave.message == "结束时间须晚于出发时间" &&
+            outsideSave.message == "目标结束最晚可选出发次日" && calendarStore.raw.value == beforeInvalidDate)
+        calendarStore.mutate { core ->
+            core.getJSONArray("trips").getJSONObject(0).getJSONArray("days").getJSONObject(0).getJSONObject("plan")
+                .getJSONObject("end").put("minute", 1260)
+            MutationStatus.applied
+        }
+        val dateOnly = leapReadback.copy(deadlineDate = leap.plusDays(1), deadlineNextDay = true)
+        val savedDateOnly = calendar.saveBoundaries(key, DayBoundaryDraft(leapReadback, dateOnly))
+        val combined = calendar.boundaries(snapshot(calendar))
+        check("B03-date-only-preserves-concurrent-clock", savedDateOnly.accepted && combined.deadline == "21:00" &&
+            combined.deadlineDate == leap.plusDays(1))
+        calendarStore.mutate { core ->
+            val plan = core.getJSONArray("trips").getJSONObject(0).getJSONArray("days").getJSONObject(0).getJSONObject("plan")
+            plan.getJSONObject("start").put("minute", 1500)
+            plan.getJSONObject("end").put("minute", 1560)
+            MutationStatus.applied
+        }
+        val legacyNext = calendar.boundaries(snapshot(calendar))
+        val beforeLegacy = calendarStore.raw.value
+        val overflow = calendar.saveBoundaries(key, DayBoundaryDraft(legacyNext,
+            legacyNext.copy(deadlineDate = legacyNext.deadlineDate!!.plusDays(1))))
+        check("B03-date-end-only-preserves-legacy-next-day-anchor", overflow.status == MutationStatus.invalid_input &&
+            calendarStore.raw.value == beforeLegacy)
+        val movedNext = legacyNext.copy(departureDate = december.plusDays(1), deadlineDate = december.plusDays(1))
+        val moved = calendar.saveBoundaries(key, DayBoundaryDraft(legacyNext, movedNext))
+        val movedPlan = snapshot(calendar).day.getJSONObject("plan")
+        check("B03-date-reanchor-preserves-legacy-offset", moved.accepted && movedPlan.getString("travelDate") == "2026-12-31" &&
+            movedPlan.getJSONObject("start").getInt("minute") == 1500 &&
+            movedPlan.getJSONObject("end").getInt("minute") == 1560)
         var boundary = DayBoundaryDraft(original, original.copy(start = actions.locations(snapshot(actions)).first { it.id == "b" }))
         boundary = boundary.copy(value = boundary.value.copy(end = original.start))
         val beforeCancel = workspace.raw.value
@@ -138,6 +197,18 @@ object WarmDayPlanDraftChecks {
         stored = snapshot(actions)
         val event = stored.day.getJSONArray("events").getJSONObject(0)
         check("B03-stay-exact-fields-one-commit", saved.accepted && event.getJSONObject("visit").getInt("min") == 45 && event.getJSONObject("visit").getInt("max") == 90 && event.isNull("fixedStart"))
+        val arrival = DayScheduleDraft(key).apply { appointment("a", "00:15", true) }
+        check("UI-92-enabled-arrival-stores-next-day-offset", actions.saveSchedule(arrival).accepted &&
+            snapshot(actions).day.getJSONArray("events").getJSONObject(0).getInt("fixedStart") == 1455)
+        val disabled = DayScheduleDraft(key).apply { appointment("a", "00:15", true, enabled = false) }
+        val formalBeforeDisable = workspace.raw.value
+        val disabledEvent = actions.project(snapshot(actions), disabled).day.getJSONArray("events").getJSONObject(0)
+        check("UI-92-disabled-appointment-retains-minute-in-draft", disabledEvent.getInt("fixedStart") == 1455 &&
+            disabled.eventEdits.getValue("a").values.getString("fixedText") == "00:15" &&
+            disabled.eventEdits.getValue("a").values.getBoolean("fixedNextDay") && workspace.raw.value == formalBeforeDisable)
+        check("UI-92-off-commit-clears-fixed-start-without-changing-visit", actions.saveSchedule(disabled).accepted &&
+            snapshot(actions).day.getJSONArray("events").getJSONObject(0).let { it.isNull("fixedStart") &&
+                it.getJSONObject("visit").getInt("min") == 45 && it.getJSONObject("visit").getInt("max") == 90 })
         val invalid = DayScheduleDraft(key).apply { visit("a", "min", "-1"); mode(DayLegKey("start", "a"), "driving") }
         val beforeInvalid = workspace.raw.value
         check("B03-invalid-no-half-save", actions.saveSchedule(invalid).status == MutationStatus.invalid_input && workspace.raw.value == beforeInvalid)
@@ -174,6 +245,9 @@ object WarmDayPlanDraftChecks {
             check("B03-event-transport-focus-middle-and-no-focus-retains-selection", middleSelected && model.legIndex() == 2 &&
                 workspace.raw.value == beforeFocus && keyReads.get() == 0)
             check("B03-event-transport-focus-last-to-end", model.focusTransportFromEvent("b") == DayLegKey("b", "end") && model.legIndex() == 2)
+            check("UI-93-recovery-focuses-start-and-exact-adjacency", model.focusTransportLeg(DayLegKey("start", "a")) == DayLegKey("start", "a") &&
+                model.legIndex() == 0 && model.focusTransportLeg(DayLegKey("a", "end")) == null && model.legIndex() == -1 &&
+                workspace.raw.value == beforeFocus && keyReads.get() == 0)
             check("B03-missing-event-focus-no-first-leg", model.focusTransportFromEvent("missing") == null && model.legIndex() == -1 &&
                 model.page == DayPlanPageKind.transport && workspace.raw.value == beforeFocus && keyReads.get() == 0)
             model.bind(actions, amap, key, DayPlanPageKind.boundaries)

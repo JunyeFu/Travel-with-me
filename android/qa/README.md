@@ -62,6 +62,8 @@ Windows 下从仓库根目录运行 `.\android\qa\set-amap-android-sdk-key.ps1`�
 
 `library-live-poi`用于续验已有的B02真实隔离草稿。通过`-e runId`指定初次运行的私有目录ID，仅向上述高德Web管道送入凭据。验证原草稿恢复后才查候选和所选地点详情。结果写入`files/qa-library-live/poi-results.json`，初次结果保留。
 
+`library-import-recovery` 使用隔离安装 `me.travel.journal.ui94qa`。构建时同时加载 `-I qa/verify.init.gradle -I qa/library-recovery.init.gradle`，执行 `assembleDebug assembleDebugAndroidTest`，安装 `build/library-recovery/outputs/apk` 下的两个包。在对应测试包执行 `-e phase library-import-recovery`。它在真实界面点测满额管理、模型与凭据恢复、受控提取失败或取消、草稿保留和显式替换。结果与合成数据实拍写入 `files/qa-library-import-recovery`。凭据编辑页只检查可达性和实际回程。
+
 `capability-parity`检查F01–F30手动入口与注册工具的同权操作；`capability-parity-sdk-root`单独运行真实地图View/Root接线，须先隔离设备网络，结束测试进程后恢复原网络设置。后者不验证真实Key、地图加载或LIVE导航。
 
 `library-ui-seed`只检查实际行程库公开提取与未采用草稿保存。它使用受控传输，正式Core和App凭据不变，返回后Activity会结束；不代表真实供应商提取或后续UI交接通过，也不加入普通`explore`组。

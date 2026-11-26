@@ -522,6 +522,27 @@ object WarmAgentCapabilityChecks {
             val assessment = globalAgent.call("getDayAssessment", JSONObject())
             check("A03-global-entity-tool-requires-explicit-target", assessment.failed && assessment.json.getString("code") == "trip_required" && globalAgent.core() == before)
         } finally { globalManual.close(); globalAgent.close() }
+        val libraryDrafts = Graph(app, empty, ConversationContext.Global)
+        try {
+            val before = libraryDrafts.core()
+            val draft = ImportActions.exampleDraft()
+            val draftId = draft.getString("id")
+            val opened = libraryDrafts.registry.openLibraryConversation("A_ADJUST", draft, null,
+                moreRest = true, preferredTripId = null, guide = "测试攻略", exampleDraft = true)
+            val id = requireNotNull(opened.entityId)
+            val recovered = ConversationStore(libraryDrafts.directory).state.value!!.conversations.single { it.id == id }
+            check("UI-71-local-import-persists-conversation-with-same-draft", opened.accepted && recovered.target?.isGlobal == true &&
+                recovered.messages.isEmpty() && libraryDrafts.core() == before &&
+                libraryDrafts.registry.resolveCardAction(recovered.cards.single(), "preview-trip-draft")?.draftJson == draft.toString() &&
+                libraryDrafts.registry.libraryDraft(libraryDrafts.conversationId, draftId) == null)
+            val context = AgentRunner.history(recovered, "new-run", ConversationContext.Global).getJSONObject(1).getString("content")
+            check("UI-71-library-source-and-rest-preference-in-explicit-send-context", draftId in context && "测试攻略" in context &&
+                "\"moreRest\":true" in context)
+            val plain = libraryDrafts.registry.openLibraryConversation("A_IMPORT", null, null, false, "missing-trip", "", false)
+            val plainConversation = libraryDrafts.conversations.store.state.value!!.conversations.single { it.id == plain.entityId }
+            check("UI-71-plain-import-opens-writable-global-conversation", plainConversation.target?.isGlobal == true &&
+                plainConversation.cards.isEmpty() && plainConversation.messages.isEmpty() && libraryDrafts.core() == before)
+        } finally { libraryDrafts.close() }
         val drafts = Graph(app, empty, ConversationContext.Global)
         val draftManual = Graph(app, empty, ConversationContext.Global)
         try {

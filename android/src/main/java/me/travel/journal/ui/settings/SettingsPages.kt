@@ -70,6 +70,7 @@ fun SettingsHost(
     onLeaveTest: ((ServiceTest) -> Unit)? = null,
     onLibraryImport: (() -> Unit)? = null,
     onLibraryManage: (() -> Unit)? = null,
+    onManageTrip: ((SettingsSource) -> Unit)? = null,
 ) {
     val profiles by model.profileState.collectAsStateWithLifecycle()
     val workspace by model.workspace.store.raw.collectAsStateWithLifecycle()
@@ -77,6 +78,7 @@ fun SettingsHost(
     val revisions by model.credentials.revisions.collectAsStateWithLifecycle()
     val selectedModel by model.modelId.collectAsStateWithLifecycle()
     val mode by model.navigationMode.collectAsStateWithLifecycle()
+    val bubbleColors by model.bubbleColors.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     fun back() {
         if (model.page == SettingsPage.A_TEST && !model.busy) onLeaveTest?.invoke(model.test)
@@ -112,11 +114,11 @@ fun SettingsHost(
     }
     val trip = remember(workspace, model.source.tripId) { model.trip() }
     val profileValues = remember(profiles) { ProfileRole.entries.associateWith { model.profiles.store.profile(it) } }
-    fun avatar(role: ProfileRole) = profileValues[role]?.optString("avatarAssetId")?.takeIf(String::isNotBlank)
+    fun avatar(role: ProfileRole) = profileValues[role].profileAvatarAssetId()
     when (model.page) {
         SettingsPage.P09 -> WarmFormPage("助手设置", modifier, onBack = ::back, actions = {
             WarmActionButton("保存设置", modifier = Modifier.fillMaxWidth(), enabled = !model.busy, onClick = {
-                scope.launch { if (model.saveNames().accepted) back() }
+                scope.launch { if (model.saveAssistantSettings().accepted) back() }
             })
         }) {
             if (profiles == null) SettingsFeedback("资料暂时无法读取，原内容已保留")
@@ -129,6 +131,11 @@ fun SettingsHost(
                     }
                     WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字", enabled = !model.busy)
                 }
+            }
+            bubbleColors?.let {
+                ChatBubbleSettings(it.copy(userBlue = model.userBubbleBlue ?: it.userBlue,
+                    assistantGreen = model.assistantBubbleGreen ?: it.assistantGreen), !model.busy,
+                    model::chooseUserBubble, model::chooseAssistantBubble, model::resetBubbleColors)
             }
             WarmInfoRow("名字设置", "分别编辑两个身份", onClick = if (model.busy) null else model::openNames)
             WarmInfoRow("模型与地图服务", "DeepSeek · 高德Web · Android地图", onClick = if (model.busy) null else model::openServices)
@@ -156,6 +163,10 @@ fun SettingsHost(
                             LibrarySettingsRow("当天安排", WarmIcons.trip, enabled, day)
                             HorizontalDivider()
                             LibrarySettingsRow("分享行程", LibraryIcons.share, enabled, share)
+                            if (onManageTrip != null) {
+                                HorizontalDivider()
+                                LibrarySettingsRow("管理当前行程", WarmIcons.settings, enabled, { onManageTrip(model.source) })
+                            }
                         }
                     }
                 } else {
@@ -163,6 +174,7 @@ fun SettingsHost(
                     WarmInfoRow("行程名称", trip.title(), onClick = rename.takeIf { enabled })
                     WarmInfoRow("当天安排", "", onClick = day.takeIf { enabled })
                     WarmInfoRow("分享行程", "", onClick = share.takeIf { enabled })
+                    if (onManageTrip != null) WarmInfoRow("管理当前行程", "", onClick = if (enabled) ({ onManageTrip(model.source) }) else null)
                 }
             } else if (!librarySettings) {
                 Text("原行程已不存在，请返回来源页面")
@@ -234,7 +246,7 @@ fun SettingsHost(
                 topActions = { WarmActionButton("重置", model::resetDisplay, enabled = !model.busy, style = WarmActionStyle.text) }, actions = {
                     WarmActionButton("应用设置", { scope.launch { model.applyDisplay() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
                 }) {
-                WarmActivityCard("未定", null, "排版预览", "长内容按当前宽度自然换行", {}, {})
+                WarmActivityCard("未定", null, "排版预览", "汉庭酒店（通州会议中心店）")
                 DisplayChoices("文字大小", listOf(1f to "标准", 1.15f to "较大", 1.3f to "更大"), draft.fontScale, !model.busy) { value -> model.updateDisplay { it.copy(fontScale = value) } }
                 DisplayChoices("卡片宽度", listOf(.88f to "88%", .94f to "94%", 1f to "100%"), draft.cardWidthRatio, !model.busy) { value -> model.updateDisplay { it.copy(cardWidthRatio = value) } }
                 DisplayChoices("卡片高度", listOf(CardDensity.compact to "紧凑", CardDensity.comfortable to "舒适", CardDensity.roomy to "宽松"), draft.cardDensity, !model.busy) { value -> model.updateDisplay { it.copy(cardDensity = value) } }
@@ -289,8 +301,11 @@ private fun LibrarySettingsRow(label: String, icon: ImageVector, enabled: Boolea
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            choices.forEach { (value, label) -> FilterChip(selected == value, { choose(value) }, enabled = enabled,
-                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "$title：$label" }, label = { Text(label) }) }
+            choices.forEach { (value, label) ->
+                WarmSelectionPill(label, selected == value, { choose(value) },
+                    modifier = Modifier.widthIn(min = 48.dp).semantics { contentDescription = "$title：$label" },
+                    enabled = enabled)
+            }
         }
     }
 }

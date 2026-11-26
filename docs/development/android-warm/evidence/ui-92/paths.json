@@ -1,0 +1,124 @@
+{
+  "360 E04": {
+    "eventId": "d3-e1",
+    "parentDraftOnly": true,
+    "disabledDraftRetained": true,
+    "arrivalCancelRetained": true,
+    "finalFixedStart": 1380,
+    "crossMidnightVisit": 90,
+    "intervalFooter": [
+      32,
+      1912,
+      913,
+      2038
+    ],
+    "appointmentFooter": [
+      32,
+      1912,
+      913,
+      2038
+    ]
+  },
+  "360 S05": {
+    "eventId": "d3-e1",
+    "parentDraftOnly": true,
+    "disabledDraftRetained": true,
+    "arrivalCancelRetained": true,
+    "finalFixedStart": 1380,
+    "crossMidnightVisit": 90,
+    "intervalFooter": [
+      32,
+      1912,
+      913,
+      2038
+    ],
+    "appointmentFooter": [
+      32,
+      1912,
+      913,
+      2038
+    ]
+  },
+  "320 S05": {
+    "eventId": "d3-e1",
+    "parentDraftOnly": true,
+    "disabledDraftRetained": true,
+    "arrivalCancelRetained": true,
+    "finalFixedStart": 1380,
+    "crossMidnightVisit": 90,
+    "intervalFooter": [
+      32,
+      1648,
+      808,
+      1801
+    ],
+    "appointmentFooter": [
+      32,
+      1648,
+      808,
+      1801
+    ]
+  },
+  "320 E04": {
+    "eventId": "d3-e1",
+    "parentDraftOnly": true,
+    "disabledDraftRetained": true,
+    "arrivalCancelRetained": true,
+    "finalFixedStart": 1380,
+    "crossMidnightVisit": 90,
+    "intervalFooter": [
+      32,
+      1649,
+      808,
+      1802
+    ],
+    "appointmentFooter": [
+      32,
+      1649,
+      808,
+      1802
+    ]
+  },
+  "360 absolute date regression": {
+    "calendarAndSharedClock": true,
+    "cancelNoWrite": true
+  },
+  "320 S05 final appointment": {
+    "readableHeading": "预约与固定时间",
+    "openReturn": true,
+    "reopenedRetainedMinute": true,
+    "draftOnly": true,
+    "preseededFixedStart": 1380,
+    "titleBounds": [
+      147,
+      84,
+      693,
+      334
+    ],
+    "footerBounds": [
+      32,
+      1648,
+      808,
+      1801
+    ]
+  },
+  "320 E04 final appointment": {
+    "readableHeading": "预约与固定时间",
+    "openReturn": true,
+    "reopenedRetainedMinute": true,
+    "draftOnly": true,
+    "preseededFixedStart": 1380,
+    "titleBounds": [
+      147,
+      84,
+      693,
+      334
+    ],
+    "footerBounds": [
+      32,
+      1649,
+      808,
+      1802
+    ]
+  }
+}

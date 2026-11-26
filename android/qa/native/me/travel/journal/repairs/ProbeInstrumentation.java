@@ -69,6 +69,7 @@ public class ProbeInstrumentation extends Instrumentation {
                 case "library": selected=WarmLibraryChecks.run(getTargetContext());break;
                 case "library-figma-ui": selected=WarmLibraryFigmaChecks.run(this);break;
                 case "library-figma-supplement": selected=WarmLibraryFigmaChecks.runSupplement(this);break;
+                case "library-import-recovery": selected=WarmLibraryFigmaChecks.runImportRecovery(this);break;
                 case "library-live":
                     String deepSeekKey = readLiveKey(new File(dir, "qa-library-live/deepseek-key.pipe"));
                     String libraryWebKey = readLiveKey(new File(dir, "qa-library-live/web-key.pipe"));
@@ -87,6 +88,7 @@ public class ProbeInstrumentation extends Instrumentation {
                 case "capability-parity-draft-rework": selected=WarmCapabilityParityChecks.runDraftRework(getTargetContext());break;
                 case "capability-parity-sdk-root": selected=WarmCapabilityParityChecks.runSdkRoot(this);break;
                 case "explore": selected=WarmExploreChecks.run(getTargetContext());break;
+                case "explore-bubble-ui": selected=WarmExploreChecks.runBubbleUi(this);break;
                 case "explore-rework-seed": selected=WarmExploreReworkChecks.seedUi(getTargetContext());break;
                 case "explore-rework-place": selected=WarmExploreReworkChecks.placeUi(this);break;
                 case "explore-rework-restore-seed":
@@ -105,6 +107,7 @@ public class ProbeInstrumentation extends Instrumentation {
                 case "dayjourney": selected=WarmDayJourneyChecks.run(getTargetContext());break;
                 case "dayjourney-reopen": selected=WarmDayJourneyChecks.reopen(getTargetContext());break;
                 case "settings": selected=WarmSettingsChecks.run(this);break;
+                case "warm-inputs": selected=WarmInputChecks.run(this);break;
                 case "settings-ui": selected=WarmSettingsChecks.runUi(this);break;
                 case "settings-reopen": selected=WarmSettingsChecks.reopen(getTargetContext());break;
                 case "service-setup":
@@ -139,6 +142,7 @@ public class ProbeInstrumentation extends Instrumentation {
                     case "library-live-poi": resultName = "qa-library-live/poi-results.json"; break;
                     case "library-figma-ui": resultName = "qa-library-figma-ui/results.json"; break;
                     case "library-figma-supplement": resultName = "qa-library-figma-supplement/results.json"; break;
+                    case "library-import-recovery": resultName = "qa-library-import-recovery/results.json"; break;
                     case "capability-parity-draft-rework": resultName = "qa-capability-parity-draft-rework-results.json"; break;
                     case "dayroute-verified-capability": resultName = "qa-dayroute-verified-capability-results.json"; break;
                     case "theme-figma": resultName = "qa-theme-figma-results.json"; break;

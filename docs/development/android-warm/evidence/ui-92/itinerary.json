@@ -1,0 +1,90 @@
+[
+  {
+    "id": "B01-arbitrary-text-unmatched",
+    "passed": true
+  },
+  {
+    "id": "B01-two-custom-fields-persist",
+    "passed": true
+  },
+  {
+    "id": "B01-icon-cancel-keeps-both-inputs",
+    "passed": true
+  },
+  {
+    "id": "B01-event-cancel-keeps-committed-custom",
+    "passed": true
+  },
+  {
+    "id": "B01-patch-keeps-concurrent-title",
+    "passed": true
+  },
+  {
+    "id": "B01-note-patch-keeps-concurrent-default-icon-and-day",
+    "passed": true
+  },
+  {
+    "id": "B01-editor-cancel-returns-menu-caller",
+    "passed": true
+  },
+  {
+    "id": "B01-cross-day-order-identity",
+    "passed": true
+  },
+  {
+    "id": "B01-after-anchor-consumer",
+    "passed": true
+  },
+  {
+    "id": "B01-time-appointment-separate",
+    "passed": true
+  },
+  {
+    "id": "B01-overnight-needs-explicit-day",
+    "passed": true
+  },
+  {
+    "id": "B01-draft-restore-fields-and-ids",
+    "passed": true
+  },
+  {
+    "id": "B01-missing-target-does-not-write",
+    "passed": true
+  },
+  {
+    "id": "B01-core-io-failure-keeps-draft",
+    "passed": true
+  },
+  {
+    "id": "B01-custom-io-failure-keeps-input",
+    "passed": true
+  },
+  {
+    "id": "B01-no-key-preserves-unmatched",
+    "passed": true
+  },
+  {
+    "id": "B01-resolve-before-location-binding",
+    "passed": true
+  },
+  {
+    "id": "B01-late-resolve-cannot-fill-other-target",
+    "passed": true
+  },
+  {
+    "id": "B01-same-id-workspace-replacement-clears-owned-session",
+    "passed": true
+  },
+  {
+    "id": "B01-replacement-late-resolve-cannot-refill-same-id-draft",
+    "passed": true
+  },
+  {
+    "id": "B01-delete-cancel-no-write",
+    "passed": true
+  },
+  {
+    "id": "B01-delete-shares-actions-and-cleans-extension",
+    "passed": true
+  }
+]

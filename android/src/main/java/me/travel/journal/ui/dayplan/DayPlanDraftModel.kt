@@ -172,19 +172,24 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         changed()
     }
     /** An explicit event transport slot selects its outgoing leg in the current projected day. */
-    fun focusTransportFromEvent(eventId: String): DayLegKey? {
+    fun focusTransportFromEvent(eventId: String): DayLegKey? = focusTransport { it.from == eventId }
+    fun focusTransportLeg(leg: DayLegKey): DayLegKey? = focusTransport { it == leg }
+
+    private fun focusTransport(matches: (DayLegKey) -> Boolean): DayLegKey? {
         refresh()
         val client = actions ?: return null
         val legs = snapshot?.let(client::legs).orEmpty()
-        val index = legs.indexOfFirst { it.getString("from") == eventId }
+        val index = legs.indexOfFirst { matches(client.legKey(it)) }
         session()?.legIndex = index
         navigate(DayPlanPageKind.transport)
         changed()
-        if (index < 0) message = "原活动对应的路段已不存在，请返回重新选择"
+        if (index < 0) message = "原路段已不存在，请返回重新选择"
         return legs.getOrNull(index)?.let(client::legKey)
     }
     fun visit(id: String, bound: String, text: String) { if (!busy) { draft()?.visit(id, bound, text); changed() } }
-    fun appointment(id: String, text: String, nextDay: Boolean) { if (!busy) { draft()?.appointment(id, text, nextDay); changed() } }
+    fun appointment(id: String, text: String, nextDay: Boolean, enabled: Boolean = text.isNotBlank()) {
+        if (!busy) { draft()?.appointment(id, text, nextDay, enabled); changed() }
+    }
     fun mode(leg: DayLegKey, mode: String) { if (!busy) { draft()?.mode(leg, mode); refresh(); changed() } }
     fun preference(leg: DayLegKey, value: String) { if (!busy) { draft()?.preference(leg, value); refresh(); changed() } }
     fun confirmTransport(leg: DayLegKey) { if (!busy) { draft()?.confirmTransport(leg); refresh(); changed() } }
@@ -220,13 +225,14 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
             session()?.boundary = null; navigate(DayPlanPageKind.overview); done()
         }
     }
-    fun saveSchedule() {
+    fun saveSchedule(done: () -> Unit = {}) {
         val draft = draft() ?: return
         val client = actions ?: return
         stopQueries()
         save({ client.saveSchedule(draft) }) {
             session()?.let { sessions[draft.key] = DaySession(DayScheduleDraft(draft.key)) }
             navigate(DayPlanPageKind.overview)
+            done()
         }
     }
     private fun save(write: () -> MutationResult, done: () -> Unit) {
@@ -305,12 +311,14 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
     private fun boundaryJson(value: DayBoundaryInput): JSONObject {
         fun place(p: DayPlace?) = p?.let { obj("id" to it.id, "data" to it.data, "new" to it.isNew) }
         return obj("start" to place(value.start), "departure" to value.departure, "departureNextDay" to value.departureNextDay,
-            "end" to place(value.end), "deadline" to value.deadline, "deadlineNextDay" to value.deadlineNextDay)
+            "end" to place(value.end), "deadline" to value.deadline, "deadlineNextDay" to value.deadlineNextDay,
+            "departureDate" to value.departureDate?.toString(), "deadlineDate" to value.deadlineDate?.toString())
     }
     private fun boundaryValue(root: JSONObject): DayBoundaryInput {
         fun place(key: String) = root.optJSONObject(key)?.let { DayPlace(it.getString("id"), it.getString("data"), it.getBoolean("new")) }
         return DayBoundaryInput(place("start"), root.getString("departure"), root.getBoolean("departureNextDay"),
-            place("end"), root.getString("deadline"), root.getBoolean("deadlineNextDay"))
+            place("end"), root.getString("deadline"), root.getBoolean("deadlineNextDay"),
+            readBoundaryDate(root.optString("departureDate")), readBoundaryDate(root.optString("deadlineDate")))
     }
 }
 

@@ -27,6 +27,7 @@ fun ServiceSettings(ctx: ComponentActivity, credentials: CredentialStore, close:
     var secret by remember(provider) { mutableStateOf("") }
     var visible by remember(provider) { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
+    var inputError by remember(provider) { mutableStateOf<String?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -43,7 +44,8 @@ fun ServiceSettings(ctx: ComponentActivity, credentials: CredentialStore, close:
             busy = true
             scope.launch {
                 val result = withContext(Dispatchers.IO) { credentials.writeCredential(target, submitted) }
-                message = if (result.accepted) "凭据已保存" else result.message
+                inputError = result.message.takeIf { result.status == MutationStatus.invalid_input }
+                message = if (result.accepted) "凭据已保存" else if (inputError == null) result.message else ""
                 if (result.accepted) { secret = ""; editing = null; visible = false }
                 busy = false
                 if (result.accepted && provider != null) close()
@@ -59,12 +61,13 @@ fun ServiceSettings(ctx: ComponentActivity, credentials: CredentialStore, close:
                 else -> "未配置"
             })
             if (editing == target) {
-                WarmInput(secret, { secret = it }, "API Key", enabled = !busy, singleLine = true,
+                WarmInput(secret, { secret = it; inputError = null }, "API Key", enabled = !busy, singleLine = true,
+                    isError = inputError != null, supportingText = inputError,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
                     visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation())
                 WarmActionButton(if (visible) "隐藏" else "显示", { visible = !visible }, enabled = !busy, style = WarmActionStyle.text)
-                WarmActionButton("取消输入", { secret = ""; visible = false; if (provider != null) close() else editing = null }, enabled = !busy, style = WarmActionStyle.text)
-            } else WarmActionButton("填写或替换", { editing = target; secret = ""; visible = false }, enabled = !busy)
+                WarmActionButton("取消输入", { secret = ""; visible = false; inputError = null; if (provider != null) close() else editing = null }, enabled = !busy, style = WarmActionStyle.text)
+            } else WarmActionButton("填写或替换", { editing = target; secret = ""; visible = false; inputError = null }, enabled = !busy)
             if (states[target] != CredentialState.NotConfigured) WarmActionButton("清除${providerLabel(target)}凭据", enabled = !busy, style = WarmActionStyle.text, onClick = {
                 busy = true
                 scope.launch {

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "M02-empty-v6-json",
+    "passed": true
+  },
+  {
+    "id": "M02-json-core-only",
+    "passed": true
+  },
+  {
+    "id": "M02-real-png-open",
+    "passed": true
+  },
+  {
+    "id": "M02-cover-aspect-ratio",
+    "passed": true
+  },
+  {
+    "id": "M02-custom-details-rendered",
+    "passed": true
+  },
+  {
+    "id": "M02-day-scope",
+    "passed": true
+  },
+  {
+    "id": "M02-unscheduled-scope",
+    "passed": true
+  },
+  {
+    "id": "M02-long-title-wraps",
+    "passed": true
+  },
+  {
+    "id": "M02-saf-write-is-file-status",
+    "passed": true
+  },
+  {
+    "id": "M02-saf-cancel-distinct",
+    "passed": true
+  },
+  {
+    "id": "M02-share-content-read-grant",
+    "passed": true
+  },
+  {
+    "id": "M02-json-share-content-uri",
+    "passed": true
+  },
+  {
+    "id": "M02-new-entry-rebinds-real-trip",
+    "passed": true
+  },
+  {
+    "id": "M02-same-entry-keeps-file-and-pending",
+    "passed": true
+  },
+  {
+    "id": "M02-old-callback-cannot-take-new-pending",
+    "passed": true
+  },
+  {
+    "id": "M02-current-entry-cancel-delivered",
+    "passed": true
+  },
+  {
+    "id": "M02-saved-sheet-uses-written-file-name",
+    "passed": true
+  },
+  {
+    "id": "M02-share-returns-to-actual-saved-sheet",
+    "passed": true
+  },
+  {
+    "id": "M02-removing-old-entry-preserves-new",
+    "passed": true
+  },
+  {
+    "id": "M02-invalid-entry-ends-session",
+    "passed": true
+  },
+  {
+    "id": "M02-existing-artifact-returns-to-caller",
+    "passed": true
+  }
+]

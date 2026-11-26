@@ -1,0 +1,47 @@
+{
+  "360 draft edit and return": {
+    "exactDraftId": "4b257bfb-f796-456d-83c0-0769333fe865",
+    "sameSourcePreference": true,
+    "retainedFiveDays": true,
+    "movedFirstEvent": true,
+    "coreUnchanged": true
+  },
+  "360 draft native confirmation": {
+    "cancellationCoreUnchanged": true,
+    "actualAdoptedDraftId": "0a585fbc-aabc-4621-bd35-7f20911a46dc",
+    "tripCountAfter": 2,
+    "sameDraftReturn": true
+  },
+  "360 import-to-chat": {
+    "importContext": "A_IMPORT",
+    "nativeEditableComposer": true,
+    "globalTarget": true,
+    "sameImportOnReturn": true,
+    "coreUnchanged": true
+  },
+  "320 import-to-chat": {
+    "importContext": "A_IMPORT",
+    "nativeEditableComposer": true,
+    "globalTarget": true,
+    "sameImportOnReturn": true,
+    "coreUnchanged": true
+  },
+  "320 draft edit and return": {
+    "exactDraftId": "1746d10a-83e7-42d7-9604-e80ace583936",
+    "sameSourcePreference": true,
+    "retainedFiveDays": true,
+    "movedFirstEvent": false,
+    "coreUnchanged": true
+  },
+  "360 cover picker": {
+    "originalDraftId": "3b1b49f8-acd8-4dbd-a0f3-8bd84e1a6047",
+    "isolatedPhoto": true,
+    "restoredSharedDraft": true,
+    "savedCover": "6438dbb2-326f-441b-bd01-77d6ff9fb285",
+    "coreUnchanged": true,
+    "savedCoverPixels": [
+      414,
+      161
+    ]
+  }
+}

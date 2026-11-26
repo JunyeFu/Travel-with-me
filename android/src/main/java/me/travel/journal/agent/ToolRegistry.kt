@@ -13,7 +13,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 data class AgentCardTarget(val action: String, val tripId: String?, val dayId: String?, val eventId: String?, val artifact: ArtifactRef? = null,
-    val draftJson: String? = null, val draftCoverAssetId: String? = null)
+    val draftJson: String? = null, val draftCoverAssetId: String? = null, val draftCardId: String? = null)
 data class AgentTripDraft(val draft: JSONObject, val coverAssetId: String?)
 
 /** Static names -> existing application operations. All instances come from the one application graph. */
@@ -447,7 +447,8 @@ class ToolRegistry(
             val id = draft.getString("id")
             if (action != "preview-trip-draft" && draftUnavailable(c.id, id) != null) return null
             val actual = try { draftById(c.id, id) } catch (_: IllegalArgumentException) { return null }
-            return AgentCardTarget(action, null, null, null, draftJson = actual.draft.toString(), draftCoverAssetId = actual.coverAssetId)
+            return AgentCardTarget(action, null, null, null, draftJson = actual.draft.toString(), draftCoverAssetId = actual.coverAssetId,
+                draftCardId = stored.id)
         }
         val tripId = optional(data, "tripId") ?: optional(data, "id")?.takeIf { data.has("days") }
         val dayId = optional(data, "dayId"); val eventId = optional(data, "eventId")
@@ -518,6 +519,21 @@ class ToolRegistry(
             it.result?.let(::JSONObject)?.optJSONObject("data")?.optJSONObject("artifact")?.let(::readArtifact)
         }.firstOrNull { it.localId == id }) { "文件不属于当前会话的真实生成结果" }
     }
+    fun openLibraryConversation(sourceRoute: String, draft: JSONObject?, coverAssetId: String?,
+        moreRest: Boolean, preferredTripId: String?, guide: String, exampleDraft: Boolean): MutationResult {
+        val preferred = preferredTripId?.let { ConversationContext(it) }
+        val context = preferred?.takeIf { ConversationActions.validTarget(workspace.store.snapshot(), it) }
+            ?: ConversationContext.Global
+        val source = JSONObject().put("sourceRoute", sourceRoute).put("moreRest", moreRest)
+            .put("guide", guide).put("exampleDraft", exampleDraft).put("draft", draft).put("draftId", draft?.getString("id")).put("coverAssetId", coverAssetId)
+        return conversations.createFromLibrary(draft?.getString("title") ?: "对话创建", context, source, DRAFT_ACTIONS)
+    }
+
+    fun libraryDraft(conversationId: String, draftId: String): AgentTripDraft? {
+        val source = conversations.store.state.value?.conversations?.firstOrNull { it.id == conversationId }?.let(::librarySource)
+        return if (source?.optString("draftId") != draftId) null else draftById(conversationId, draftId)
+    }
+
     private fun draftById(conversationId: String, id: String): AgentTripDraft {
         val c = requireNotNull(conversations.store.state.value?.conversations?.firstOrNull { it.id == conversationId })
         val data = requireNotNull(c.tools.asReversed().asSequence().filter { it.state == ConversationToolState.completed }.mapNotNull {
@@ -576,6 +592,10 @@ class ToolRegistry(
     } }
 
     companion object {
+        internal fun librarySource(conversation: Conversation): JSONObject? = conversation.tools.firstOrNull {
+            it.call.name == "importLibraryDraft" && it.state == ConversationToolState.completed
+        }?.result?.let(::JSONObject)?.optJSONObject("data")
+
         private val DRAFT_ACTIONS = listOf("preview-trip-draft", "adopt-trip-draft", "resize-trip-draft", "move-trip-draft-event", "choose-draft-cover")
         private fun fields(vararg names: String) = names.associateWith { "string" }
         private fun journeyFields() = fields("tripId", "dayId", "journeyId", "expectedStopId")

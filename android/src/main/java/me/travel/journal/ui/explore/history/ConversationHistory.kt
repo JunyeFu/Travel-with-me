@@ -2,14 +2,13 @@ package me.travel.journal.ui.explore.history
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,17 +16,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -42,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import me.travel.journal.ui.components.warmPaperCardShadow
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -63,6 +56,7 @@ fun ConversationHistoryScreen(
     modifier: Modifier = Modifier,
 ) {
     val archive by actions.store.state.collectAsState()
+    val historyScroll = rememberLazyListState()
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -88,7 +82,7 @@ fun ConversationHistoryScreen(
     }
     fun back() {
         when {
-            selectedId != null && panel != "menu" -> panel = "menu"
+            selectedId != null && panel != "menu" -> if (!busy) { panel = "menu"; error = null }
             selectedId != null -> selectedId = null
             searching -> { searching = false; query = ""; keyboard?.hide() }
             else -> onBack()
@@ -103,6 +97,13 @@ fun ConversationHistoryScreen(
         }
     }
     LaunchedEffect(selectedId, selected?.id) { if (selectedId != null && selected == null) selectedId = null }
+
+    if (selected != null && panel == "rename") {
+        WarmNamePage("会话名称", name, { name = it; error = null }, onDone = {
+            perform({ actions.rename(selected.id, name) }) { selectedId = null }
+        }, onBack = ::back, modifier = modifier, enabled = !busy, errorMessage = error.orEmpty())
+        return
+    }
 
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
         .imePadding().testTag("conversation-history")) {
@@ -143,7 +144,7 @@ fun ConversationHistoryScreen(
         }
         val conversations = archive?.conversations.orEmpty()
         if (archive == null) Text("会话文件无法读取，原文件已保留", Modifier.padding(12.dp))
-        else LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(
+        else LazyColumn(Modifier.weight(1f), state = historyScroll, contentPadding = PaddingValues(
             start = 12.dp, end = 12.dp, top = preferences.verticalGapDp.dp, bottom = 12.dp,
         )) {
             if (searching) {
@@ -195,13 +196,6 @@ fun ConversationHistoryScreen(
                     style = WarmActionStyle.text)
             }
         }
-        "rename" -> AlertDialog(onDismissRequest = { panel = "menu" }, title = { Text("重命名") },
-            text = { Column {
-                WarmInput(name, { name = it }, "会话名称", Modifier.testTag("conversation-rename"))
-                if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error)
-            } }, confirmButton = {
-                TextButton({ perform({ actions.rename(selected.id, name) }) { selectedId = null } }, enabled = !busy && name.isNotBlank()) { Text("保存") }
-            }, dismissButton = { TextButton({ panel = "menu" }) { Text("取消") } })
         "delete" -> BasicAlertDialog(
             onDismissRequest = { panel = "menu"; error = null },
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = 12.dp),
@@ -236,49 +230,10 @@ fun ConversationHistoryScreen(
 private fun ConversationSearchField(
     query: String, onQueryChange: (String) -> Unit, focus: FocusRequester, modifier: Modifier,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(18.dp)
-    val style = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurfaceVariant)
-    val preferences = LocalDisplayPreferences.current
-    BasicTextField(
-        value = query,
-        onValueChange = onQueryChange,
-        modifier = modifier.focusRequester(focus).onFocusChanged { focused = it.isFocused }
-            .semantics { contentDescription = "会话搜索关键词" }.testTag("conversation-search"),
-        singleLine = true,
-        textStyle = style,
-        cursorBrush = SolidColor(colors.primary),
-        decorationBox = { field ->
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).drawBehind {
-                    if (focused) {
-                        for ((spread, alpha) in listOf(5.dp to .08f, 2.dp to .16f)) {
-                            val radius = spread.toPx()
-                            drawRoundRect(colors.primary.copy(alpha = alpha), Offset(-radius / 2, -radius / 2),
-                                Size(size.width + radius, size.height + radius),
-                                CornerRadius(18.dp.toPx() + radius / 2), style = Stroke(radius))
-                        }
-                    }
-                }.background(colors.surfaceVariant, shape)
-                    .then(if (focused) Modifier.border(2.dp, colors.primary, shape) else Modifier)
-                    .padding(start = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy((8 + preferences.horizontalGapDp).dp),
-            ) {
-                Icon(WarmIcons.search, null, Modifier.size(24.dp))
-                Box(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                    if (query.isEmpty()) Text("搜索会话", style = style)
-                    field()
-                }
-                if (query.isNotEmpty()) {
-                    IconButton({ onQueryChange("") }, Modifier.size(48.dp)) {
-                        Icon(WarmIcons.close, "清除", Modifier.size(20.dp), tint = colors.onSurfaceVariant)
-                    }
-                }
-            }
-        },
-    )
+    val keyboard = LocalSoftwareKeyboardController.current
+    WarmSearchInput(query, onQueryChange, "会话搜索关键词", modifier,
+        inputModifier = Modifier.focusRequester(focus).testTag("conversation-search"),
+        placeholder = "搜索会话", onSearch = { keyboard?.hide() }, searchButtonLabel = null, cornerRadius = 18.dp)
 }
 
 @Composable
@@ -362,7 +317,8 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
 
 /** An actual target selector, independent of the changing RootHost navigation implementation. */
 @Composable
-fun ConversationContextPanel(conversationId: String, actions: ConversationActions, workspace: JSONObject?, modifier: Modifier = Modifier) {
+fun ConversationContextPanel(conversationId: String, actions: ConversationActions, workspace: JSONObject?,
+    modifier: Modifier = Modifier, compact: Boolean = false) {
     val archive by actions.store.state.collectAsState()
     val conversation = archive?.conversations?.firstOrNull { it.id == conversationId }
     var choosing by rememberSaveable(conversationId) { mutableStateOf(false) }
@@ -380,13 +336,30 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
     val days = trip?.getJSONArray("days")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty()
     val dayIndex = days.indexOfFirst { it.optString("id") == target?.dayId }
     val dayLabel = if (dayIndex >= 0) "Day ${dayIndex + 1}" else "全部日期"
-    WarmCard(modifier) {
-        WarmInfoRow("工作目标", when {
-            target == null -> "选择工作目标"
-            !valid -> "目标已失效，请重新选择"
-            target.isGlobal -> "全局任务"
-            else -> "${trip?.optString("title")} · $dayLabel"
-        }, onClick = { tripId = target?.tripId; dayId = target?.dayId; global = target?.isGlobal == true; error = null; choosing = true })
+    val value = when {
+        target == null -> "选择工作目标"
+        !valid -> "目标已失效，请重新选择"
+        target.isGlobal -> "全局任务"
+        else -> "${trip?.optString("title")} · $dayLabel"
+    }
+    val open = { tripId = target?.tripId; dayId = target?.dayId; global = target?.isGlobal == true; error = null; choosing = true }
+    if (compact) {
+        val radius = 12.dp
+        val text = if (valid) {
+            val label = if (dayIndex < 0 && target?.isGlobal == false) trip?.optString("title") else value
+            "正在协助 · $label"
+        } else value
+        Surface(onClick = open, modifier = modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("explore-target")
+            .warmPaperCardShadow(blurRadius = 3.2.dp, cornerRadius = radius)
+            .semantics { contentDescription = "工作目标" },
+            shape = RoundedCornerShape(radius), color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+            Box(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
+                Text(text, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    } else WarmCard(modifier) {
+        WarmInfoRow("工作目标", value, onClick = open)
     }
     if (choosing) AlertDialog(onDismissRequest = { choosing = false }, title = { Text("工作目标") }, text = {
         Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {

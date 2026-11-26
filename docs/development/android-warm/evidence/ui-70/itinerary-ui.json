@@ -1,0 +1,120 @@
+[
+  {
+    "id": "B01-ui-default-three-cards-fit",
+    "passed": true,
+    "observed": [
+      "[766,711][892,837]",
+      "[766,1005][892,1131]",
+      "[766,1299][892,1425]"
+    ]
+  },
+  {
+    "id": "B01-ui-default-traffic-more-touch-targets",
+    "passed": true,
+    "observed": {
+      "more": [
+        "[766,711][892,837]",
+        "[766,1005][892,1131]",
+        "[766,1299][892,1425]"
+      ],
+      "traffic": [
+        "[232,858][913,984]",
+        "[232,1152][913,1278]"
+      ]
+    }
+  },
+  {
+    "id": "B01-ui-default-cover-has-no-replacement-control",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-name-to-value-does-not-commit",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-blank-tap-commits-both-fields",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-done-adds-second-custom",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-icon-cancel-keeps-fields",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-real-ime-input-still-isolated",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-name-draft-and-date-return",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-search-clear-cancels",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-native-time-controls",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-appointment-does-not-rewrite-duration",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-native-date-creates-real-day",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-save-id-cross-day-and-custom",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-name-back-keeps-activity-draft",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-event-cancel-keeps-committed-custom",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-itinerary-origin-return",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-map-origin-return-callback",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-add-after-id-anchor",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-delete-dialog-cancel",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-delete-dialog-confirm",
+    "passed": true
+  },
+  {
+    "id": "B01-ui-default-all-itinerary-states-observed",
+    "passed": true,
+    "observed": [
+      "H01",
+      "D_SHOW",
+      "A_ICONS",
+      "D_EDIT",
+      "A_CUSTOM",
+      "E04",
+      "A_TEXT",
+      "A_SEARCH",
+      "A_TIME",
+      "A_APPOINTMENT",
+      "A_MENU",
+      "A_ADD"
+    ]
+  }
+]

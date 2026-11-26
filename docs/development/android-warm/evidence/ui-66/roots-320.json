@@ -1,0 +1,256 @@
+{
+  "widthDp": 320,
+  "systemFontScale": 2,
+  "rootTabs": {
+    "行程": {
+      "行程": {
+        "selected": true,
+        "labelPixels": [
+          83,
+          1704,
+          218,
+          1802
+        ],
+        "targetPixels": [
+          72,
+          1588,
+          229,
+          1823
+        ]
+      },
+      "地图": {
+        "selected": false,
+        "labelPixels": [
+          240,
+          1704,
+          375,
+          1802
+        ],
+        "targetPixels": [
+          229,
+          1588,
+          386,
+          1823
+        ]
+      },
+      "探索": {
+        "selected": false,
+        "labelPixels": [
+          397,
+          1704,
+          532,
+          1802
+        ],
+        "targetPixels": [
+          386,
+          1588,
+          543,
+          1823
+        ]
+      },
+      "行程库": {
+        "selected": false,
+        "labelPixels": [
+          554,
+          1704,
+          757,
+          1802
+        ],
+        "targetPixels": [
+          543,
+          1588,
+          768,
+          1823
+        ]
+      }
+    },
+    "地图": {
+      "行程": {
+        "selected": false,
+        "labelPixels": [
+          83,
+          1704,
+          218,
+          1802
+        ],
+        "targetPixels": [
+          72,
+          1588,
+          229,
+          1823
+        ]
+      },
+      "地图": {
+        "selected": true,
+        "labelPixels": [
+          240,
+          1704,
+          375,
+          1802
+        ],
+        "targetPixels": [
+          229,
+          1588,
+          386,
+          1823
+        ]
+      },
+      "探索": {
+        "selected": false,
+        "labelPixels": [
+          397,
+          1704,
+          532,
+          1802
+        ],
+        "targetPixels": [
+          386,
+          1588,
+          543,
+          1823
+        ]
+      },
+      "行程库": {
+        "selected": false,
+        "labelPixels": [
+          554,
+          1704,
+          757,
+          1802
+        ],
+        "targetPixels": [
+          543,
+          1588,
+          768,
+          1823
+        ]
+      }
+    },
+    "探索": {
+      "行程": {
+        "selected": false,
+        "labelPixels": [
+          83,
+          1704,
+          218,
+          1802
+        ],
+        "targetPixels": [
+          72,
+          1588,
+          229,
+          1823
+        ]
+      },
+      "地图": {
+        "selected": false,
+        "labelPixels": [
+          240,
+          1704,
+          375,
+          1802
+        ],
+        "targetPixels": [
+          229,
+          1588,
+          386,
+          1823
+        ]
+      },
+      "探索": {
+        "selected": true,
+        "labelPixels": [
+          397,
+          1704,
+          532,
+          1802
+        ],
+        "targetPixels": [
+          386,
+          1588,
+          543,
+          1823
+        ]
+      },
+      "行程库": {
+        "selected": false,
+        "labelPixels": [
+          554,
+          1704,
+          757,
+          1802
+        ],
+        "targetPixels": [
+          543,
+          1588,
+          768,
+          1823
+        ]
+      }
+    },
+    "行程库": {
+      "行程": {
+        "selected": false,
+        "labelPixels": [
+          83,
+          1704,
+          218,
+          1802
+        ],
+        "targetPixels": [
+          72,
+          1588,
+          229,
+          1823
+        ]
+      },
+      "地图": {
+        "selected": false,
+        "labelPixels": [
+          240,
+          1704,
+          375,
+          1802
+        ],
+        "targetPixels": [
+          229,
+          1588,
+          386,
+          1823
+        ]
+      },
+      "探索": {
+        "selected": false,
+        "labelPixels": [
+          397,
+          1704,
+          532,
+          1802
+        ],
+        "targetPixels": [
+          386,
+          1588,
+          543,
+          1823
+        ]
+      },
+      "行程库": {
+        "selected": true,
+        "labelPixels": [
+          554,
+          1704,
+          757,
+          1802
+        ],
+        "targetPixels": [
+          543,
+          1588,
+          768,
+          1823
+        ]
+      }
+    }
+  },
+  "assessmentReturn": true,
+  "twiceActivityMenuReturn": true
+}
