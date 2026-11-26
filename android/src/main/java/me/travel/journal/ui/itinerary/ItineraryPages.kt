@@ -37,7 +37,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -369,8 +368,10 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
             WarmIconButton(WarmIcons.map, "打开地图", onMap)
             WarmIconButton(WarmIcons.settings, "行程设置", onSettings)
         }
-        Cover(model, trip, coverId, Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-            onAssessment = dayId?.takeIf(String::isNotEmpty)?.let { id -> { onAssessment(id) } })
+        val assessmentDay = dayId?.takeIf(String::isNotEmpty)
+        TripCover(trip, coverId?.let(model.presentation.assets::file), "时间评估".takeIf { assessmentDay != null },
+            Modifier.padding(horizontal = (preferences.horizontalGapDp + 4).dp),
+            onAction = assessmentDay?.let { id -> { onAssessment(id) } })
         Spacer(Modifier.height(8.dp))
         val dates = listOf(null to "全部") + days.mapIndexed { index, day ->
             day.getString("id") to "Day ${index + 1}"
@@ -468,58 +469,6 @@ private fun TimelineActivity(start: String, end: String?, event: JSONObject, loc
                     drawLine(line, Offset(x, 0f), Offset(x, size.height + verticalGap.toPx()), 1.dp.toPx())
                 }.padding(start = timeWidth + gap) else Modifier
                 WarmTrafficSlot(trafficText(leg), onTransport, trafficModifier, icon = ItineraryIcons.traffic(leg?.optString("mode")))
-            }
-        }
-    }
-}
-
-@Composable
-private fun Cover(model: ItineraryViewModel, trip: JSONObject, assetId: String?, modifier: Modifier, onAssessment: (() -> Unit)?) {
-    val context = LocalContext.current
-    val demoCover = assetId == null && trip.getString("id") == BeijingExample
-    val image by produceState<Bitmap?>(null, assetId, demoCover) {
-        value = if (demoCover) withContext(Dispatchers.IO) {
-            context.assets.open("b01-itinerary/temple-photo.png").use { BitmapFactory.decodeStream(it) }
-        } else if (assetId != null) withContext(Dispatchers.IO) {
-            val path = model.presentation.assets.file(assetId).path
-            val dimensions = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(path, dimensions)
-            BitmapFactory.decodeFile(path, BitmapFactory.Options().apply {
-                inSampleSize = max(dimensions.outWidth / 1080, dimensions.outHeight / 420).coerceAtLeast(1)
-            })
-        } else null
-    }
-    val coverColor = if (demoCover) Color(0xff558da8) else MaterialTheme.colorScheme.surfaceVariant
-    val hasPhoto = image != null || demoCover
-    val textColor = if (hasPhoto) Color.White else MaterialTheme.colorScheme.onSurface
-    val days = objects(trip.getJSONArray("days"))
-    val placeCount = days.sumOf { it.getJSONArray("events").length() } + trip.getJSONArray("unscheduled").length()
-    val subtitle = listOf(trip.optString("city"), "${days.size}天", "${placeCount}个地点").filter(String::isNotBlank).joinToString(" · ")
-    BoxWithConstraints(modifier.clip(RoundedCornerShape(14.dp)).background(coverColor)) {
-        val coverHeight = maxWidth * 7 / 18
-        image?.let { bitmap ->
-            Box(Modifier.matchParentSize()) {
-                Image(bitmap.asImageBitmap(), "行程封面", Modifier.align(Alignment.CenterEnd)
-                    .fillMaxWidth(if (demoCover) 7f / 12 else 1f).fillMaxHeight(), contentScale = ContentScale.Crop)
-            }
-            val shade = if (demoCover) Color(0xff386175) else Color.Black.copy(alpha = .72f)
-            val gradient = if (demoCover) Brush.horizontalGradient(0f to shade,
-                .40f to shade.copy(alpha = .98f), .70f to shade.copy(alpha = 0f))
-            else Brush.horizontalGradient(0f to shade, .40f to shade, 1f to Color.Transparent)
-            Box(Modifier.matchParentSize().background(gradient))
-        }
-        Column(Modifier.fillMaxWidth().heightIn(min = coverHeight).padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.SpaceBetween) {
-            Column {
-                Text(trip.title(), style = MaterialTheme.typography.titleLarge, color = textColor)
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = textColor)
-            }
-            if (onAssessment != null) Button(onAssessment,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = MaterialTheme.colorScheme.onSurface),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)) {
-                Icon(WarmIcons.clock, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("时间评估", style = MaterialTheme.typography.labelLarge)
             }
         }
     }

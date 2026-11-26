@@ -1,8 +1,5 @@
 package me.travel.journal.ui.dayplan
 
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -14,30 +11,19 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import java.io.File
 import kotlin.math.abs
 import kotlin.math.ceil
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withContext
 import me.travel.journal.application.AssessmentRange
 import me.travel.journal.application.DayAssessment
 import me.travel.journal.application.DayPlanSnapshot
 import me.travel.journal.dayClock
 import me.travel.journal.objects
-import me.travel.journal.title
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
@@ -95,57 +81,6 @@ internal fun DayPlanTabs(page: DayPlanPageKind, enabled: Boolean, select: (DayPl
                 Tab(page == destination, { if (page != destination) select(destination) }, Modifier.width(width),
                     enabled = enabled, selectedContentColor = colors.primary, unselectedContentColor = colors.onSurfaceVariant,
                     text = { Text(label, style = MaterialTheme.typography.labelLarge) })
-            }
-        }
-    }
-}
-
-@Composable
-internal fun DayPlanCover(trip: JSONObject, cover: File?, schedule: (() -> Unit)?) {
-    val photo by produceState<Bitmap?>(null, cover) {
-        value = cover?.let { file ->
-            withContext(Dispatchers.IO) {
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeFile(file.path, bounds)
-                BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply {
-                    inSampleSize = maxOf(1, bounds.outWidth / 1080, bounds.outHeight / 420)
-                })
-            }
-        }
-    }
-    val coverBlue = Color(0xFF558DA8)
-    val coverShade = Color(0xFF386175)
-    val days = objects(trip.getJSONArray("days"))
-    val count = days.sumOf { it.getJSONArray("events").length() }
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(coverBlue)) {
-        Box {
-            Box(Modifier.matchParentSize()) {
-                photo?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxWidth(7f / 12f).fillMaxHeight()
-                    .align(Alignment.CenterEnd), contentScale = ContentScale.Crop) }
-                Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(
-                    0f to coverShade, .4f to coverShade.copy(alpha = .98f), .7f to coverShade.copy(alpha = 0f))))
-            }
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                Column(Modifier.fillMaxWidth().heightIn(min = maxWidth * (7f / 18f))
-                    .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 2.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(trip.title(), Modifier.padding(start = 2.dp, top = 4.dp), color = Color.White,
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-                    Text("${trip.optString("city")} · ${days.size}天 · ${count}个地点",
-                        Modifier.padding(start = 2.dp), color = Color.White, style = MaterialTheme.typography.bodySmall)
-                    if (schedule != null) {
-                        Spacer(Modifier.weight(1f))
-                        Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = schedule),
-                            contentAlignment = Alignment.CenterStart) {
-                            Row(Modifier.widthIn(min = 105.dp).background(MaterialTheme.colorScheme.surface, CircleShape)
-                                .padding(horizontal = 8.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                                Icon(WarmIcons.clock, null, Modifier.size(18.dp))
-                                Text("日程安排", style = MaterialTheme.typography.labelMedium)
-                            }
-                        }
-                    }
-                }
             }
         }
     }
