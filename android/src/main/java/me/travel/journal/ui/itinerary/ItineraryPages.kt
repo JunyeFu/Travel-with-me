@@ -372,15 +372,10 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
         Cover(model, trip, coverId, Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             onAssessment = dayId?.takeIf(String::isNotEmpty)?.let { id -> { onAssessment(id) } })
         Spacer(Modifier.height(8.dp))
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(preferences.horizontalGapDp.dp)) {
-            ItineraryPill("全部", dayId == null, { onDaySelected(null) }, quiet = true)
-            days.forEachIndexed { index, day ->
-                val id = day.getString("id")
-                ItineraryPill("Day ${index + 1}", dayId == id, { onDaySelected(id) }, quiet = true)
-            }
-            ItineraryPill("未排期", dayId == "", { onDaySelected("") }, quiet = true)
-        }
+        val dates = listOf(null to "全部") + days.mapIndexed { index, day ->
+            day.getString("id") to "Day ${index + 1}"
+        } + ("" to "未排期")
+        WarmDateStrip(dates, dayId, Modifier.padding(horizontal = 12.dp), onSelect = onDaySelected)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             LazyColumn(Modifier.fillMaxSize(), state = listState,
                 contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 72.dp),

@@ -7,9 +7,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -27,7 +24,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.first
 import me.travel.journal.application.*
 import me.travel.journal.data.CredentialStore
 import me.travel.journal.data.Provider
@@ -119,43 +115,17 @@ fun MapPage(
 
         BoxWithConstraints(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             val cardMaxHeight = maxHeight * .48f
-            val dateFilters = rememberLazyListState()
-            val activeFilter = when (selection.dayId) {
-                null -> 0
-                "" -> if (map.hasUnscheduled) map.days.size + 1 else null
-                else -> map.days.indexOfFirst { it.id == selection.dayId } + 1
-            }
-            val fontScale = LocalDensity.current.fontScale
-            LaunchedEffect(activeFilter, maxWidth, fontScale, gaps.fontScale, gaps.horizontalGapDp) {
-                if (activeFilter != null) {
-                    val layout = snapshotFlow { dateFilters.layoutInfo }.first { it.totalItemsCount > activeFilter }
-                    val item = layout.visibleItemsInfo.firstOrNull { it.index == activeFilter }
-                    if (item == null || item.offset < layout.viewportStartOffset ||
-                        item.offset + item.size > layout.viewportEndOffset) {
-                        dateFilters.scrollToItem(activeFilter)
-                    }
-                }
-            }
+            val dates = listOf(null to "全部") + map.days.map { it.id to it.label } +
+                if (map.hasUnscheduled) listOf("" to "未排期") else emptyList()
             Column(Modifier.fillMaxSize()) {
                 WarmTopBar(map.title, onBack = back) {
                     WarmActionButton("路线", { leave { onRoutes(selection.tripId, selection.dayId) } }, style = WarmActionStyle.text)
                     WarmActionButton("设置", { leave { onSettings(selection.tripId) } }, style = WarmActionStyle.text)
                 }
-                LazyRow(Modifier.fillMaxWidth(), state = dateFilters, contentPadding = PaddingValues(horizontal = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
-                    item {
-                        FilterChip(selection.dayId == null, { changeSelection(selection.copy(dayId = null, eventId = null)) },
-                            { Text("全部") }, Modifier.heightIn(min = 48.dp))
-                    }
-                    items(map.days) { day ->
-                        FilterChip(selection.dayId == day.id, { changeSelection(selection.copy(dayId = day.id, eventId = null)) },
-                            { Text(day.label) }, Modifier.heightIn(min = 48.dp))
-                    }
-                    if (map.hasUnscheduled) item {
-                        FilterChip(selection.dayId == "", { changeSelection(selection.copy(dayId = "", eventId = null)) },
-                            { Text("未排期") }, Modifier.heightIn(min = 48.dp))
-                    }
+                WarmDateStrip(dates, selection.dayId, Modifier.padding(horizontal = 12.dp)) { dayId ->
+                    changeSelection(selection.copy(dayId = dayId, eventId = null))
                 }
+                HorizontalDivider(Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
                 Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)
                     .clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.primaryContainer)) {
                     AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
