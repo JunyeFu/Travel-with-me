@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -81,6 +80,7 @@ fun MapPage(
         WarmFormPage("地图无法打开", modifier, onBack = back) { Text("该行程或日期已不存在，请返回后重新选择。") }
     } else {
         val map = snapshot
+        var scheduleOpen by rememberSaveable { mutableStateOf(false) }
         fun changeSelection(next: MapSelection) {
             navigationJob?.cancel()
             message = ""
@@ -116,11 +116,11 @@ fun MapPage(
         BoxWithConstraints(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             val cardMaxHeight = maxHeight * .48f
             val dates = listOf(null to "全部") + map.days.map { it.id to it.label } +
-                if (map.hasUnscheduled) listOf("" to "未排期") else emptyList()
+                if (map.hasUnscheduled || selection.dayId == "") listOf("" to "未排期") else emptyList()
             Column(Modifier.fillMaxSize()) {
                 WarmTopBar(map.title, onBack = back) {
                     WarmActionButton("路线", { leave { onRoutes(selection.tripId, selection.dayId) } }, style = WarmActionStyle.text)
-                    WarmActionButton("设置", { leave { onSettings(selection.tripId) } }, style = WarmActionStyle.text)
+                    WarmIconButton(WarmIcons.settings, "设置", { leave { onSettings(selection.tripId) } })
                 }
                 WarmDateStrip(dates, selection.dayId, Modifier.padding(horizontal = 12.dp)) { dayId ->
                     changeSelection(selection.copy(dayId = dayId, eventId = null))
@@ -166,13 +166,6 @@ fun MapPage(
                         Text("当前日期还没有已核实坐标的地点", Modifier.align(Alignment.TopCenter).padding(12.dp), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                if (map.places.isNotEmpty()) {
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
-                        map.places.forEach { place -> FilterChip(map.selected?.ref?.eventId == place.ref.eventId, { select(place) },
-                            { Text(place.title) }, Modifier.heightIn(min = 48.dp)) }
-                    }
-                }
                 Column(Modifier.fillMaxWidth().heightIn(max = cardMaxHeight).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
                     val selected = map.selected
@@ -181,7 +174,23 @@ fun MapPage(
                     if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(4.dp))
                 }
+                MapScheduleButton(
+                    count = map.places.size,
+                    onClick = { leave { scheduleOpen = true } },
+                    modifier = Modifier.padding(start = 12.dp, bottom = 8.dp),
+                )
                 bottomBar()
+            }
+            if (scheduleOpen) {
+                MapSchedulePage(
+                    dateLabel = dates.first { it.first == selection.dayId }.second,
+                    places = map.places,
+                    onBack = { scheduleOpen = false },
+                    onSelect = { place ->
+                        scheduleOpen = false
+                        if (map.selected != place) select(place)
+                    },
+                )
             }
         }
     }
