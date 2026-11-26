@@ -1,0 +1,63 @@
+{
+  "360 destination persisted": {
+    "uiLabel": "目的地（可选）",
+    "emptyBounds": [
+      32,
+      593,
+      913,
+      762
+    ],
+    "createdCity": "Hangzhou"
+  },
+  "360 guide and options": {
+    "twoLines": true,
+    "retainedOnReturn": true
+  },
+  "360 draft search": {
+    "filledClearAndReturn": true,
+    "oldResultFeedbackCleared": true,
+    "sameSpotEditor": true
+  },
+  "360 chat/history": {
+    "multilineDraftRestored": true,
+    "keyboard": true,
+    "clear": true
+  },
+  "320 destination long and cancel": {
+    "ime": true,
+    "sameWorkspace": true
+  },
+  "320 guide and options": {
+    "twoLines": true,
+    "retainedOnReturn": true
+  },
+  "320 chat/history": {
+    "multilineDraftRestored": true,
+    "keyboard": true,
+    "clear": true
+  },
+  "360 day search": {
+    "pickerReturnsSelectedLocation": true,
+    "defaultFocus": true
+  },
+  "320 day search": {
+    "pickerReturnsSelectedLocation": true,
+    "defaultFocus": true
+  },
+  "320 activity search": {
+    "activitySearchClearAndReturn": true
+  },
+  "320 draft search": {
+    "filledClearAndReturn": true,
+    "oldResultFeedbackCleared": true,
+    "sameSpotEditor": true
+  },
+  "360 detail custom fields": {
+    "separateEditableFields": 2,
+    "iconSelected": true
+  },
+  "360 activity search": {
+    "activitySearchClearAndReturn": true,
+    "customNativeEditors": 2
+  }
+}
