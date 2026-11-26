@@ -184,7 +184,9 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         return legs.getOrNull(index)?.let(client::legKey)
     }
     fun visit(id: String, bound: String, text: String) { if (!busy) { draft()?.visit(id, bound, text); changed() } }
-    fun appointment(id: String, text: String, nextDay: Boolean) { if (!busy) { draft()?.appointment(id, text, nextDay); changed() } }
+    fun appointment(id: String, text: String, nextDay: Boolean, enabled: Boolean = text.isNotBlank()) {
+        if (!busy) { draft()?.appointment(id, text, nextDay, enabled); changed() }
+    }
     fun mode(leg: DayLegKey, mode: String) { if (!busy) { draft()?.mode(leg, mode); refresh(); changed() } }
     fun preference(leg: DayLegKey, value: String) { if (!busy) { draft()?.preference(leg, value); refresh(); changed() } }
     fun confirmTransport(leg: DayLegKey) { if (!busy) { draft()?.confirmTransport(leg); refresh(); changed() } }

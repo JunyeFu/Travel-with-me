@@ -127,12 +127,12 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | E04.icon | 活动图标 | A_ICONS | NAVIGATE；iconTarget=activity；仅修改活动图标 |
 | E04.name | 活动名称 | A_TEXT | NAVIGATE，完成仅更新活动草稿，保存修改才写入工作区 |
 | E04.location | 更换地点 | A_SEARCH | NAVIGATE； |
-| E04.date | 日期与起止时间 | A_TIME | NAVIGATE； |
+| E04.date | 日期与起止时间 | A_TIME | NAVIGATE，选择行程 Day，确认写活动草稿 |
 | E04.stay30 | 30分钟 | SELF | STATE；stay=30分钟 |
 | E04.stay60 | 60分钟 | SELF | STATE；stay=60分钟 |
 | E04.stay90 | 90分钟 | SELF | STATE；stay=90分钟 |
 | E04.stayCustom | 自定义时长 | A_TEXT | NAVIGATE； |
-| E04.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE； |
+| E04.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE，保存开关与候选分钟到活动草稿 |
 | E04.note | 备注输入 | A_TEXT | NAVIGATE； |
 | E04.save | 保存修改 | D_SHOW | NAVIGATE；保存当前名称与停留时长，返回同一地点详情 |
 | S05.back | 返回总览 | T05 | NAVIGATE；保留当前停留和交通选择。 |
@@ -148,8 +148,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | S05.stay60 | 60分钟 | SELF | STATE；stay=60分钟 |
 | S05.stay90 | 90分钟 | SELF | STATE；stay=90分钟 |
 | S05.stay120 | 120分钟 | SELF | STATE；stay=120分钟 |
-| S05.interval | 时间区间 | A_TIME | NAVIGATE； |
-| S05.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE； |
+| S05.interval | 时间区间 | A_TIME | NAVIGATE，固定当前 Day，确认写当天活动草稿 |
+| S05.appointment | 预约与固定时间 | A_APPOINTMENT | NAVIGATE，保存开关与候选分钟到当天草稿 |
 | S05.nextPlace | 下一站信息 | D_SHOW | NAVIGATE； |
 | S05.confirm | 继续确认交通 | A_TRANSPORT | NAVIGATE；保留时长，切至路段交通。 |
 | S05.tabStay | 停留时长页签 | S05 | STATE；保留时长与路段选择。 |

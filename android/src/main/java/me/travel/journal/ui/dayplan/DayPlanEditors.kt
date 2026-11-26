@@ -172,7 +172,7 @@ private fun PlanPlaceRow(label: String, description: String, icon: ImageVector, 
     }
 }
 
-private enum class StayEditor { duration, interval, appointment }
+private enum class StayEditor { duration, interval, appointment, arrival }
 
 @Composable
 internal fun StayFields(snapshot: DayPlanSnapshot, model: DayPlanDraftModel, viewEvent: (String, String, String) -> Unit) {
@@ -192,7 +192,11 @@ internal fun StayFields(snapshot: DayPlanSnapshot, model: DayPlanDraftModel, vie
     val fixed = jsonNumber(event.opt("fixedStart"))?.toInt()
     val fixedText = if (edit?.values?.has("fixedText") == true) edit.values.getString("fixedText") else fixed?.let(::clockText).orEmpty()
     val nextDay = if (edit?.values?.has("fixedNextDay") == true) edit.values.getBoolean("fixedNextDay") else (fixed ?: 0) >= 1440
-    val start = parseDayMinute(fixedText, nextDay)
+    val selectedMinute = parseDayMinute(fixedText, nextDay)?.toDouble()
+    val fixedEnabled = edit?.values?.optBoolean("fixedEnabled", fixedText.isNotBlank()) ?: fixedText.isNotBlank()
+    val start = selectedMinute.takeIf { fixedEnabled }
+    var appointmentMinute by rememberSaveable(id) { mutableStateOf<Double?>(null) }
+    var appointmentEnabled by rememberSaveable(id) { mutableStateOf(false) }
     val exact = minimum.toDoubleOrNull()?.takeIf { minimum == maximum && it >= 0 }
     val end = if (start == null || exact == null) null else (start + exact).takeIf { it < 2880 }
     val rangeText = when {
@@ -243,7 +247,11 @@ internal fun StayFields(snapshot: DayPlanSnapshot, model: DayPlanDraftModel, vie
     }
     val window = if (start != null && end != null) "${dayClock(start * 60.0)}—${dayClock(end * 60.0)}" else "设置时间区间"
     PlanValueRow("时间区间", window, WarmIcons.clock, enabled = !model.busy) { editor = StayEditor.interval }
-    PlanValueRow("预约", "预约与固定时间", WarmIcons.trip, enabled = !model.busy) { editor = StayEditor.appointment }
+    PlanValueRow("预约", "预约与固定时间", WarmIcons.trip, enabled = !model.busy) {
+        appointmentMinute = selectedMinute
+        appointmentEnabled = fixedEnabled
+        editor = StayEditor.appointment
+    }
     events.getOrNull(index + 1)?.let { next ->
         PlanValueRow("下一站", next.title(), WarmIcons.food, enabled = !model.busy) {
             model.stopQueries()
@@ -265,38 +273,36 @@ internal fun StayFields(snapshot: DayPlanSnapshot, model: DayPlanDraftModel, vie
                     close()
                 }, Modifier.fillMaxWidth())
             }
-            StayEditor.interval -> DraftEditorPage("日期与时间", close) {
-                var starts by rememberSaveable { mutableStateOf(fixedText) }
-                var startTomorrow by rememberSaveable { mutableStateOf(nextDay) }
-                var ends by rememberSaveable { mutableStateOf(end?.let { clockText(it.toInt()) }.orEmpty()) }
-                var endTomorrow by rememberSaveable { mutableStateOf((end ?: 0.0) >= 1440) }
-                val startMinute = parseDayMinute(starts, startTomorrow)
-                val endMinute = parseDayMinute(ends, endTomorrow)
-                WarmInput(starts, { starts = it }, "开始时间", singleLine = true)
-                DayToggle("次日开始", startTomorrow) { startTomorrow = it }
-                WarmInput(ends, { ends = it }, "结束时间", singleLine = true)
-                DayToggle("次日结束", endTomorrow) { endTomorrow = it }
-                WarmActionButton("确认", {
-                    val duration = (requireNotNull(endMinute) - requireNotNull(startMinute)).toString()
-                    model.appointment(id, starts, startTomorrow)
+            StayEditor.interval -> ScheduleDialog(close) {
+                var starts by rememberSaveable { mutableStateOf(start) }
+                var ends by rememberSaveable { mutableStateOf(end) }
+                val dayIndex = objects(snapshot.trip.getJSONArray("days")).indexOfFirst { it.getString("id") == snapshot.key.dayId }
+                ActivityTimeEditor(starts, ends, { starts = it }, { ends = it }, close, onConfirm = {
+                    val first = requireNotNull(starts)
+                    val duration = numberText(requireNotNull(ends) - first)
+                    model.appointment(id, clockText(first.toInt()), first >= 1440)
                     model.visit(id, "min", duration)
                     model.visit(id, "max", duration)
                     close()
-                }, Modifier.fillMaxWidth(), enabled = startMinute != null && endMinute != null && endMinute > startMinute)
+                }, date = { TimeEditorValue("日期", "Day ${dayIndex + 1}") })
             }
-            StayEditor.appointment -> DraftEditorPage("预约与固定时间", close) {
-                var text by rememberSaveable { mutableStateOf(fixedText) }
-                var tomorrow by rememberSaveable { mutableStateOf(nextDay) }
-                var fixedArrival by rememberSaveable { mutableStateOf(fixedText.isNotBlank()) }
-                DayToggle("固定到达时间", fixedArrival) { fixedArrival = it }
-                if (fixedArrival) {
-                    WarmInput(text, { text = it }, "到达时间", singleLine = true)
-                    DayToggle("次日预约", tomorrow) { tomorrow = it }
+            StayEditor.appointment, StayEditor.arrival -> {
+                val back = { if (editor == StayEditor.arrival) editor = StayEditor.appointment else close() }
+                ScheduleDialog(back) {
+                    if (editor == StayEditor.arrival) {
+                        var candidate by rememberSaveable { mutableStateOf(appointmentMinute) }
+                        ActivityTimeEditor(candidate, null, { candidate = it }, null, back, onConfirm = {
+                            appointmentMinute = candidate
+                            back()
+                        })
+                    } else ActivityAppointmentEditor(appointmentEnabled, appointmentMinute,
+                        onToggle = { appointmentEnabled = it }, onChoose = { editor = StayEditor.arrival },
+                        onBack = close, onSave = {
+                            val minute = appointmentMinute?.toInt()
+                            model.appointment(id, minute?.let(::clockText).orEmpty(), minute != null && minute >= 1440, appointmentEnabled)
+                            close()
+                        })
                 }
-                WarmActionButton("保存预约设置", {
-                    model.appointment(id, if (fixedArrival) text else "", fixedArrival && tomorrow)
-                    close()
-                }, Modifier.fillMaxWidth(), enabled = !fixedArrival || parseDayMinute(text, tomorrow) != null)
             }
         }
     }
@@ -449,12 +455,9 @@ private fun DraftEditorPage(title: String, close: () -> Unit, fields: @Composabl
 }
 
 @Composable
-private fun DayToggle(label: String, checked: Boolean, change: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically) {
-        PlanSecondary(label)
-        Switch(checked, change)
-    }
+private fun ScheduleDialog(close: () -> Unit, content: @Composable () -> Unit) {
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        content = content)
 }
 
 private fun formattedTime(text: String, nextDay: Boolean) = if (nextDay && text.isNotBlank()) "次日 $text" else text

@@ -34,7 +34,7 @@ import me.travel.journal.ui.components.WarmIcons
 import me.travel.journal.ui.components.WarmSheet
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 
-private val CalendarIvory = Color(0xFFFFF9ED)
+internal val CalendarIvory = Color(0xFFFFF9ED)
 private val PickerFieldShape = RoundedCornerShape(10.dp)
 
 /** The sheet owns its selection until Confirm; closing it leaves the parent draft unchanged. */
@@ -48,10 +48,9 @@ internal fun DayDateTimePicker(
     onConfirm: (LocalDate, String) -> Unit,
 ) {
     var isoDate by rememberSaveable { mutableStateOf(seed.toString()) }
-    var hour by rememberSaveable { mutableIntStateOf(clockMinute / 60) }
-    var minute by rememberSaveable { mutableIntStateOf(clockMinute % 60) }
+    var selectedMinute by rememberSaveable { mutableIntStateOf(clockMinute) }
     val selected = LocalDate.parse(isoDate)
-    val clock = clockText(hour * 60 + minute)
+    val clock = clockText(selectedMinute)
     val years = remember(seed.year) { ((1900..2100).toList() + seed.year).distinct().sorted() }
     val maxHeight = (LocalConfiguration.current.screenHeightDp - 24).dp
     fun chooseMonth(year: Int, month: Int) {
@@ -72,10 +71,7 @@ internal fun DayDateTimePicker(
                         Modifier.weight(1f)) { chooseMonth(selected.year, it + 1) }
                 }
                 CalendarDays(selected) { isoDate = it.toString() }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PickerNumber("小时", twoDigits(hour), (0..23).map(::twoDigits), hour, Modifier.weight(1f)) { hour = it }
-                    PickerNumber("分钟", twoDigits(minute), (0..59).map(::twoDigits), minute, Modifier.weight(1f)) { minute = it }
-                }
+                DayClockFields(selectedMinute) { selectedMinute = it }
                 warning(selected, clock)?.let { BoundaryError(it) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -87,6 +83,16 @@ internal fun DayDateTimePicker(
                 }
             }
         }
+    }
+}
+
+@Composable
+internal fun DayClockFields(clockMinute: Int, onChange: (Int) -> Unit) {
+    val hour = clockMinute / 60 % 24
+    val minute = clockMinute % 60
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        PickerNumber("小时", twoDigits(hour), (0..23).map(::twoDigits), hour, Modifier.weight(1f)) { onChange(it * 60 + minute) }
+        PickerNumber("分钟", twoDigits(minute), (0..59).map(::twoDigits), minute, Modifier.weight(1f)) { onChange(hour * 60 + it) }
     }
 }
 

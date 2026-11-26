@@ -69,9 +69,9 @@ class DayScheduleDraft(val key: DayPlanKey) {
         require(bound == "min" || bound == "max")
         eventEdits.getOrPut(eventId) { DayEventTimeEdit() }.visit.put(bound, text)
     }
-    fun appointment(eventId: String, text: String, nextDay: Boolean) {
+    fun appointment(eventId: String, text: String, nextDay: Boolean, enabled: Boolean = text.isNotBlank()) {
         eventEdits.getOrPut(eventId) { DayEventTimeEdit() }.values
-            .put("fixedText", text).put("fixedNextDay", nextDay)
+            .put("fixedText", text).put("fixedNextDay", nextDay).put("fixedEnabled", enabled)
     }
     fun mode(leg: DayLegKey, mode: String) {
         require(mode in modes)
@@ -245,8 +245,9 @@ class DayPlanActions(val workspace: WorkspaceStore) {
             }
             if (edit.values.has("fixedText")) {
                 val text = edit.values.getString("fixedText")
-                if (text.isBlank()) event.remove("fixedStart") else event.put("fixedStart",
-                    parseDayMinute(text, edit.values.getBoolean("fixedNextDay")) ?: throw IllegalArgumentException("预约时间请填HH:mm"))
+                if (!edit.values.optBoolean("fixedEnabled", text.isNotBlank())) event.remove("fixedStart")
+                else event.put("fixedStart", parseDayMinute(text, edit.values.getBoolean("fixedNextDay"))
+                    ?: throw IllegalArgumentException("请选择固定到达时间"))
             }
             validateEventTime(event)
         } }
