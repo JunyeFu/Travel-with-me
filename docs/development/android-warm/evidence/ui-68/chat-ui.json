@@ -128,5 +128,10 @@
       ]
     },
     "twoChoicesAndBack": true
+  },
+  "selected text copy and paste": {
+    "matchedSelection": true,
+    "pastedText": "时间，",
+    "screenshot": "360-copy-pasted.png"
   }
 }

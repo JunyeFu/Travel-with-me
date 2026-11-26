@@ -23,13 +23,13 @@ Pixel_9a 使用内置北京行程、合成会话和样例 PNG。流式截图由�
 
 | 场景 | 截图 |
 | --- | --- |
-| #64 候选修前 | [两侧角色靠左](before-chat.png) · [滚动边缘](before-scroll-edge.png) · [助手设置](before-profile.png) · [设置下半部](before-settings-lower.png) |
-| 360dp 聊天 | [默认颜色和多行](360-roles-default.png) · [长按复制](360-copy-menu.png) · [流式](360-controlled-stream.png) · [中断](360-interrupted-and-file.png) · [历史会话](360-history-other.png) |
+| #64 候选修前 | [两种角色靠左](before-chat.png) · [滚动边缘](before-scroll-edge.png) · [助手设置](before-profile.png) |
+| 360dp 聊天 | [默认颜色和多行](360-roles-default.png) · [长按选择](360-copy-menu.png) · [所选文字复制并粘贴](360-copy-pasted.png) · [流式](360-controlled-stream.png) · [中断](360-interrupted-and-file.png) · [历史会话](360-history-other.png) |
 | 设置与持久化 | [选色预览](360-settings-preview.png) · [保存后](360-roles-custom.png) · [冷启动读回](360-restarted-custom.png) · [恢复默认](360-reset-default.png) |
 | 工作目标与工具卡 | [工作目标](360-target-picker.png) · [工具卡](360-trip-card.png) · [行程](360-trip-destination.png) · [地图](360-map-destination.png) · [评估和导出](360-assessment-and-export.png) · [长图预览](360-export-preview.png) |
 | 320dp／系统字号 200% | [两侧角色](320-roles.png) · [输入法展开](320-ime.png) · [选色预览](320-settings-preview.png) |
 
-360dp 实测工作目标和消息视口之间为 21px（8dp），消息视口与输入控件之间为 42px（16dp）。A → B → A 后首条消息的矩形坐标一致。行程和地图入口到达原行程，评估与文件回执标题在同一视口可见。打开样例 PNG 再返回后，「预览」按钮的矩形坐标一致。颜色像素取样核验了默认、保存、冷启动、再次恢复默认和流式截图。
+360dp 实测工作目标和消息视口之间为 21px（8dp），消息视口与输入控件之间为 42px（16dp）。A → B → A 后首条消息的矩形坐标一致。长按选中的文字通过系统快捷键复制，粘贴回输入框后逐字核对。行程和地图入口到达原行程，评估与文件回执标题在同一视口可见。打开样例 PNG 再返回后，「预览」按钮的矩形坐标一致。颜色像素取样核验了默认、保存、冷启动、再次恢复默认和流式截图。
 
 320dp／200% 下，两项配色均可点选。键盘展开后消息视口仍高 347px，工作目标、消息、输入控件互不重叠。测试结束恢复模拟器的显示尺寸、字号及原有本地文件。
 
