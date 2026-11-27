@@ -2947,6 +2947,137 @@
           "Kotlin 同场景回归与必要实现"
         ]
       }
+    },
+    {
+      "id": "UI-20261124-D58",
+      "task": "UI-20261128-23",
+      "title": "行程设置的管理当前行程分支在 Figma 中缺席",
+      "state": "正式入口点测与原型节点对照确认",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:707",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:1133",
+        "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt:1208"
+      ],
+      "observed": "Android 行程主页经行程设置可管理当前行程，实测管理日期、删除取消、工具、新建路线、AI 攻略及返回。Figma 普通行程设置只含封面、名称、当天安排、分享、助手和显示，未建同一路径。库内删除已有独立入口。",
+      "acceptance": "Figma 补齐有行程来源和具体 Day 的管理及工具路径；Kotlin 用同一套控件规范覆盖行程和行程库来源，验证明确删除和取消、编辑和返回后上下文，保留两个入口。",
+      "proof": {
+        "route": "H01 → A_SETTINGS → TripManagement → Days／Tools／DeleteTrip",
+        "captures": [
+          "evidence/ui-69-current/01-days.png",
+          "evidence/ui-69-current/02-delete-cancel.png",
+          "evidence/ui-69-current/03-tools.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5504",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5526",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8535"
+        ],
+        "evidence": [
+          "https://github.com/JunyeFu/Travel-with-me/blob/47d6f74c1b5d7693049ca726bb30a43b3559fb6e/docs/development/android-warm/defects/evidence/ui-69-current/README.md"
+        ]
+      },
+      "maturityReview": {
+        "page": "H01 → A_SETTINGS → TripManagement → Days／Tools／DeleteTrip",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/119",
+        "marked": [
+          {
+            "capture": "evidence/ui-69-current/01-days.png",
+            "rectPx": [
+              50,
+              615,
+              845,
+              895
+            ],
+            "role": "Android 日期管理证据"
+          },
+          {
+            "capture": "evidence/ui-69-current/02-delete-cancel.png",
+            "rectPx": [
+              50,
+              860,
+              845,
+              400
+            ],
+            "role": "Android 绑定行程的删除确认"
+          },
+          {
+            "capture": "evidence/ui-69-current/03-tools.png",
+            "rectPx": [
+              50,
+              240,
+              845,
+              1640
+            ],
+            "role": "Android 工具与实际下级入口"
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面组件和多层状态",
+          "Kotlin 同场景回归与必要实现"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D59",
+      "task": "UI-20261128-24",
+      "title": "两类头像的原型用固定样图跳过选图和取消",
+      "state": "两个正常入口均已点测 Figma 与 Android",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:140",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt:225",
+        "android/src/main/java/me/travel/journal/ui/settings/SettingsModel.kt:203"
+      ],
+      "observed": "Figma 两个身份均见同一张天坛样图，点设为对应头像直接应用并回 P09。Android 默认占位随角色不同，角色按钮进入真实系统照片选择器，两方取消原资料字节一致。",
+      "acceptance": "Figma 同组件分别反馈当前角色、选图、裁剪预览、确认和取消。Kotlin 逐角色验证只替换明确选择的头像，取消原数据不变，确认后冷启动保留。",
+      "proof": {
+        "route": "P09 → A_AVATAR → 系统选图 → 预览、取消或应用",
+        "captures": [
+          "evidence/ui-69-current/avatar-assistant-role.png",
+          "evidence/ui-69-current/avatar-user-role.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6903"
+        ],
+        "evidence": [
+          "https://github.com/JunyeFu/Travel-with-me/blob/47d6f74c1b5d7693049ca726bb30a43b3559fb6e/docs/development/android-warm/defects/evidence/ui-69-current/README.md"
+        ]
+      },
+      "maturityReview": {
+        "page": "P09 → A_AVATAR → 系统选图 → 预览、取消或应用",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/120",
+        "marked": [
+          {
+            "capture": "evidence/ui-69-current/avatar-assistant-role.png",
+            "rectPx": [
+              42,
+              243,
+              865,
+              1170
+            ],
+            "role": "助手当前头像和选图入口"
+          },
+          {
+            "capture": "evidence/ui-69-current/avatar-user-role.png",
+            "rectPx": [
+              42,
+              243,
+              865,
+              1170
+            ],
+            "role": "个人当前头像和选图入口"
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面组件和多层状态",
+          "Kotlin 同场景回归与必要实现"
+        ]
+      }
     }
   ],
   "audit": {
@@ -3037,7 +3168,9 @@
     "W-N03": "https://github.com/JunyeFu/Travel-with-me/issues/39",
     "UI-20261128-21": "https://github.com/JunyeFu/Travel-with-me/issues/117",
     "UI-20261128-22": "https://github.com/JunyeFu/Travel-with-me/issues/118",
-    "UI-20261127-18": "https://github.com/JunyeFu/Travel-with-me/issues/113"
+    "UI-20261127-18": "https://github.com/JunyeFu/Travel-with-me/issues/113",
+    "UI-20261128-23": "https://github.com/JunyeFu/Travel-with-me/issues/119",
+    "UI-20261128-24": "https://github.com/JunyeFu/Travel-with-me/issues/120"
   },
   "relationshipControls": [
     {

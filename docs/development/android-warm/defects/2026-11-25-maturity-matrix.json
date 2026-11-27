@@ -1408,12 +1408,21 @@
       "D54": 117,
       "D55": 118,
       "D56": 22,
-      "D57": 113
+      "D57": 113,
+      "D58": 119,
+      "D59": 120
+    },
+    "sameApkRecheck": {
+      "source": "e2f859dc58cc887c7b5667be2934d6717f1a7c0f",
+      "androidRoutesCheckedForOpenAndBack": ["Tools", "Days", "NewTrip", "DeleteTrip", "Guide"],
+      "avatarRoleCancellation": ["assistant", "user"],
+      "composer": "C07 keyboard back keeps unsent draft",
+      "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/47d6f74c1b5d7693049ca726bb30a43b3559fb6e/docs/development/android-warm/defects/evidence/ui-69-current/README.md"
     },
     "openChecks": [
       "current candidate checks for listed partial and unverified states",
       "C07 and R08 attachment and composer return",
-      "both avatar roles and normal entry points",
+      "apply and read back new avatars for both roles",
       "NAV-19 licensed basemap in the formal candidate"
     ]
   }

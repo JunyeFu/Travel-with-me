@@ -44,3 +44,5 @@
 D54 活动图标和 D55 停留数据分别交 #117 与 #118。D56 照片取消回程、D28 输入层差异回填 #22。D57 重复备份结果沿用 #113 修复和证据。[原型和 Android 复现](https://github.com/JunyeFu/Travel-with-me/blob/cebc3a7e4a10150a85f824256d6f5f58243933a1/docs/development/android-warm/defects/evidence/ui-69-current/README.md)
 
 67 个设计状态仍有 17 项未验，32 条运行路由有 10 项未验。部分通过项和 NAV-19 的正式导出底图继续按证据入口复验。
+
+同一 Android 15 候选补点日期、工具、新建、删除取消和攻略五条路由。Figma 缺普通行程设置的管理分支，交 #119。两类头像实际系统选图取消和 C07 输入草稿回程验证通过，头像原型缺选图及取消交 #120。以上结果限定正常入口和已测回程，确认写入及其它状态继续复验。[本批证据](https://github.com/JunyeFu/Travel-with-me/blob/47d6f74c1b5d7693049ca726bb30a43b3559fb6e/docs/development/android-warm/defects/evidence/ui-69-current/README.md)。
