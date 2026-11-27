@@ -21,3 +21,7 @@ Android 15 使用同一标准 APK，360dp／100%。测试从实际按钮进入�
 | C07 → 聚焦输入 → Android 系统返回 | 新建会话后[输入测试草稿](06-composer-draft-ime.png)，系统返回关闭键盘且[同一会话和草稿仍在](07-composer-draft-after-ime.png)。 | 从 [C07](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984) 输入跳独立 [A_COMPOSE](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785)。左上返回恢复原会话。 |
 
 [运行检查 JSON](checks.json)。本组侧重回程与职责。未实点删除确认、日期写入、攻略请求或照片确认。
+
+同一 APK 另从行程库导入示例草稿，继续对话，在 C07 连续两次打开「调整安排」。Android 两次返回同一会话，原草稿仍为同一 ID，正式工作区无变化。Figma 从 C07 实点同一操作，两次打开 [调整草稿](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667)并返回 C07。[Android 草稿](agent-preview-from-c07.png) · [原会话](agent-preview-return-c07.png) · [核对回执](agent-preview-check.json)
+
+复点 R08 也进入全屏输入，退出恢复 R08。R08 照片覆盖层、系统选图示意和取消实点路径为「选择封面 → 选择封面入口 → 添加内容 → 原 R08 文件卡」。继续按 #22/D56 跟踪额外层和错误文案。
