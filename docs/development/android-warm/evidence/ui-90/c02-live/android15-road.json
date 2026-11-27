@@ -1,0 +1,337 @@
+{
+  "apkSha256": "4af13f50e5c3f737bb97b8dc718cd0bf6cdf083f4f4896e473b37594b101c122",
+  "assertions": {
+    "amap": [
+      {
+        "id": "C02-no-key",
+        "passed": true
+      },
+      {
+        "id": "C02-empty-input-offline",
+        "passed": true
+      },
+      {
+        "id": "C02-missing-point",
+        "passed": true
+      },
+      {
+        "id": "C02-transit-city-required",
+        "passed": true
+      },
+      {
+        "id": "C02-subway-not-bus",
+        "passed": true
+      },
+      {
+        "id": "C02-late-input-rejected",
+        "passed": true
+      },
+      {
+        "id": "C02-clear-invalidates",
+        "passed": true
+      },
+      {
+        "id": "C02-repeat-input-generation",
+        "passed": true
+      },
+      {
+        "id": "C02-cancel-clears-ready",
+        "passed": true
+      },
+      {
+        "id": "C02-http-cancel-and-query",
+        "passed": true
+      },
+      {
+        "id": "C02-branches-zero-and-unresolved",
+        "passed": true
+      },
+      {
+        "id": "C02-unresolved-cannot-bind",
+        "passed": true
+      },
+      {
+        "id": "C02-poi-resolve-by-id",
+        "passed": true
+      },
+      {
+        "id": "C02-poi-id-mismatch",
+        "passed": true
+      },
+      {
+        "id": "C02-v6-road-facts",
+        "passed": true
+      },
+      {
+        "id": "C02-cycling-v4-envelope",
+        "passed": true
+      },
+      {
+        "id": "C02-incomplete-road-rejected",
+        "passed": true
+      },
+      {
+        "id": "C02-negative-duration-rejected",
+        "passed": true
+      },
+      {
+        "id": "C02-no-raw-provider-secret",
+        "passed": true
+      },
+      {
+        "id": "C02-map-current-locations",
+        "passed": true
+      }
+    ],
+    "dayplan-draft": [
+      {
+        "id": "B03-mode-invalidates-only-affected-leg",
+        "passed": true
+      },
+      {
+        "id": "B03-late-road-cannot-cross-day",
+        "passed": true
+      }
+    ],
+    "dayplan-closure": [
+      {
+        "id": "B03-controller-queries-including-first-and-last",
+        "passed": true,
+        "observed": {
+          "inputs": [
+            {
+              "origin": "0.0,0.0",
+              "destination": "1.0,1.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "1.0,1.0",
+              "destination": "2.0,2.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "2.0,2.0",
+              "destination": "3.0,3.0",
+              "mode": "walking"
+            }
+          ],
+          "formalUnchanged": true
+        },
+        "provider": "controlled-synthetic"
+      },
+      {
+        "id": "B03-controller-mode-rejects-late-then-saves-current",
+        "passed": true,
+        "observed": {
+          "refusedOldInput": true,
+          "inputs": [
+            {
+              "origin": "0.0,0.0",
+              "destination": "1.0,1.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "1.0,1.0",
+              "destination": "2.0,2.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "2.0,2.0",
+              "destination": "3.0,3.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "0.0,0.0",
+              "destination": "1.0,1.0",
+              "mode": "driving"
+            }
+          ],
+          "formalLegs": [
+            {
+              "from": "start",
+              "to": "a",
+              "mode": "driving",
+              "fromLocationId": "s",
+              "toLocationId": "a",
+              "modeSource": "user",
+              "estimate": {
+                "status": "real",
+                "seconds": 120,
+                "distance": 100,
+                "paths": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "query": {
+                  "mode": "driving",
+                  "from": [
+                    0,
+                    0
+                  ],
+                  "to": [
+                    1,
+                    1
+                  ],
+                  "fromCity": "测试城",
+                  "toCity": "测试城",
+                  "transitPreference": ""
+                }
+              },
+              "transitPreference": ""
+            },
+            {
+              "from": "a",
+              "to": "b",
+              "mode": "walking",
+              "fromLocationId": "a",
+              "toLocationId": "b",
+              "modeSource": "user",
+              "estimate": {
+                "status": "real",
+                "seconds": 120,
+                "distance": 100,
+                "paths": [
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ]
+                ],
+                "query": {
+                  "mode": "walking",
+                  "from": [
+                    1,
+                    1
+                  ],
+                  "to": [
+                    2,
+                    2
+                  ],
+                  "fromCity": "测试城",
+                  "toCity": "测试城",
+                  "transitPreference": ""
+                }
+              }
+            },
+            {
+              "from": "b",
+              "to": "end",
+              "mode": "walking",
+              "fromLocationId": "b",
+              "toLocationId": "e",
+              "modeSource": "user",
+              "estimate": {
+                "status": "real",
+                "seconds": 120,
+                "distance": 100,
+                "paths": [
+                  [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      3,
+                      3
+                    ]
+                  ]
+                ],
+                "query": {
+                  "mode": "walking",
+                  "from": [
+                    2,
+                    2
+                  ],
+                  "to": [
+                    3,
+                    3
+                  ],
+                  "fromCity": "测试城",
+                  "toCity": "测试城",
+                  "transitPreference": ""
+                }
+              }
+            }
+          ],
+          "originalFirstCallCancelled": true
+        },
+        "provider": "controlled-synthetic"
+      },
+      {
+        "id": "B03-controller-day-rejects-late-no-auto-replay",
+        "passed": true,
+        "observed": {
+          "dayId": "other",
+          "page": "transport",
+          "readyFacts": 0,
+          "originalDayReadyFacts": 0,
+          "formalUnchanged": true,
+          "inputs": [
+            {
+              "origin": "0.0,0.0",
+              "destination": "1.0,1.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "1.0,1.0",
+              "destination": "2.0,2.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "2.0,2.0",
+              "destination": "3.0,3.0",
+              "mode": "walking"
+            }
+          ],
+          "cancelledCalls": 3
+        },
+        "provider": "controlled-synthetic"
+      },
+      {
+        "id": "B03-controller-back-rejects-late-no-auto-replay",
+        "passed": true,
+        "observed": {
+          "dayId": "day",
+          "page": "overview",
+          "readyFacts": 0,
+          "originalDayReadyFacts": 0,
+          "formalUnchanged": true,
+          "inputs": [
+            {
+              "origin": "0.0,0.0",
+              "destination": "1.0,1.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "1.0,1.0",
+              "destination": "2.0,2.0",
+              "mode": "walking"
+            },
+            {
+              "origin": "2.0,2.0",
+              "destination": "3.0,3.0",
+              "mode": "walking"
+            }
+          ],
+          "cancelledCalls": 3
+        },
+        "provider": "controlled-synthetic"
+      }
+    ]
+  },
+  "device": "TravelQa90Api35",
+  "source": "2067e06b635e1449ecb679415190ac4b8c96e4bc"
+}
