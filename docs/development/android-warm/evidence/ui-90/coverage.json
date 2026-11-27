@@ -533,8 +533,8 @@
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
         "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
-        "latestObservation": "91cd83b 修复 D32。两处主保存写相册，显式另存走系统文件选择器。回执原位更新原文件卡，旧系统拒绝写入时保留原数据。Android 15 冷启动保留回执且未重复保存，vivo 通过相册读回与系统分享回程。",
-        "remaining": "受控制的重复回调、外部操作进行中的进程中断、真机照片裁剪和真实授权底图待验。",
+        "latestObservation": "vivo C07/R08 在真实系统选图、裁剪、确认和原会话回程各产生一条照片结果。同一修复候选 20ee388 再验 C07 通过。",
+        "remaining": "探索照片选择器打开时的进程中断及原草稿恢复待验。",
         "after": [
           "attachment-photo-apply/paths.json",
           "attachment-photo-apply/320-R08-01-selected-photo-editor.png",
@@ -547,7 +547,16 @@
           "nav19-save-current/android15/observations.json",
           "nav19-save-current/vivo/observations.json",
           "nav19-save-current/api26/observations.json",
-          "nav19-save-current/file-confirm/observations.json"
+          "nav19-save-current/file-confirm/observations.json",
+          "nav19-process-current/README.md",
+          "nav19-process-current/before/observations.json",
+          "nav19-process-current/confirmed/observations.json",
+          "nav19-process-current/cancelled/observations.json",
+          "nav19-process-current/manual/observations.json",
+          "nav19-process-current/artifact.json",
+          "nav19-process-current/vivo-c07/observations.json",
+          "nav19-process-current/vivo-r08/observations.json",
+          "nav19-process-current/vivo-c07-candidate/observations.json"
         ]
       }
     },
@@ -3337,7 +3346,8 @@
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
         "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
-        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "latestObservation": "91cd83b 真机 C07/R08 已验系统选图裁剪。20ee388 复验手动导出与 R08 的实际文件选择器中断，确认只写一份同字节 PNG 并更新原文件卡，取消零写入，过期与重复票据检查通过。同包真机 C07 回归通过。",
+        "remaining": "探索照片选择器打开时的进程中断及原草稿恢复、真实授权底图待验。",
         "after": [
           "attachment-returns/paths.json",
           "attachment-returns/360-R08-attachments.png",
@@ -3376,7 +3386,16 @@
           "attachment-photo-apply/320-R08-03-photo-receipt.png",
           "attachment-photo-apply/360-C07-01-selected-photo-editor.png",
           "attachment-photo-apply/360-C07-02-exact-chat-return.png",
-          "attachment-photo-apply/360-C07-03-photo-receipt.png"
+          "attachment-photo-apply/360-C07-03-photo-receipt.png",
+          "nav19-save-current/README.md",
+          "nav19-process-current/README.md",
+          "nav19-process-current/confirmed/observations.json",
+          "nav19-process-current/cancelled/observations.json",
+          "nav19-process-current/manual/observations.json",
+          "nav19-process-current/artifact.json",
+          "nav19-process-current/vivo-r08/observations.json",
+          "nav19-process-current/vivo-c07/observations.json",
+          "nav19-process-current/vivo-c07-candidate/observations.json"
         ]
       }
     },

@@ -1,0 +1,15 @@
+{
+  "source": "20ee388aa32acba6c605853bac05f073808282de",
+  "apkSha256": "8b1bb9865ed820f251fb83c2f9beb653a7be07fb1a8a02a503d1e2f1cee44186",
+  "picker": "topResumedActivity=ActivityRecord{65fde95 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t37}",
+  "realSystemProvider": true,
+  "hostPidChanged": true,
+  "expectedBytes": 111303,
+  "copiedFiles": {},
+  "originalCardDestination": null,
+  "visibleControls": [
+    "长图预览",
+    "更多文件操作"
+  ],
+  "originalSessionRetained": true
+}
