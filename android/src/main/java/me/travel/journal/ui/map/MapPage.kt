@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -94,12 +96,17 @@ fun MapPage(
         var sharedMarkerId by rememberSaveable(selection.dayId) { mutableStateOf<String?>(null) }
         val markerPlace = map.places.find { it.ref.eventId == sharedMarkerId }
         if (markerPlace != null) WarmSheet(onDismissRequest = { sharedMarkerId = null }) {
-            Text("选择活动", style = MaterialTheme.typography.titleSmall)
-            map.places.filter { it.coordinate == markerPlace.coordinate }.forEach { place ->
-                WarmSheetAction(place.title, ItineraryIcons.image(place.icon), {
-                    sharedMarkerId = null
-                    select(place)
-                })
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                Text("选择活动",
+                    Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 4.dp)
+                        .semantics { heading() },
+                    style = MaterialTheme.typography.titleSmall)
+                map.places.filter { it.coordinate == markerPlace.coordinate }.forEach { place ->
+                    WarmSheetAction(place.title, ItineraryIcons.image(place.icon), {
+                        sharedMarkerId = null
+                        select(place)
+                    })
+                }
             }
         }
         fun navigate(place: MapPlace) {

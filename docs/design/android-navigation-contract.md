@@ -100,7 +100,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | M02.day2 | Day 2 | SELF | STATE；selectedDay=Day 2；保持当前页面并同步所选日期标题 |
 | M02.day3 | Day 3 | SELF | STATE；selectedDay=Day 3；保持当前页面并同步所选日期标题 |
 | M02.day4 | Day 4 | SELF | STATE；selectedDay=Day 4；保持当前页面并同步所选日期标题 |
-| M02.marker | 亮马河标记 | SELF | STATE；selectedPlace=亮马河 |
+| M02.marker | 地图活动标记 | SELF 或选择活动弹层 | 单活动直接选中。同坐标多活动打开弹层，选中后关闭并更新地点卡。 |
+| M02.sameCoordinate.dismiss | 背景或系统返回 | M02 | 关闭覆盖层，保留原选点、日期和镜头。 |
 | M02.schedule | 地图左下角日程背包 | 地图日程 | OVERLAY；在高德署名上方，不占地点卡布局；返回保留日期、点位与镜头。 |
 | M02.nav | 打开导航 | AMAP_EXTERNAL | EXTERNAL；直接高德外链，预填当前目的地和出行方式；原生Intent待实现 |
 | M02.detail | 地点详情 | D_SHOW | NAVIGATE； |
