@@ -156,7 +156,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | S05.tabStay | 停留时长页签 | S05 | STATE；保留时长与路段选择。 |
 | S05.tabTransport | 路段交通页签 | A_TRANSPORT | NAVIGATE；保留时长与路段选择。 |
 | T05.back | 返回行程库 | L06 | NAVIGATE； |
-| T05.map | 顶部地图 | M02 | NAVIGATE；打开评估行程和日期的子地图，返回原评估总览。 |
+| T05.map | 顶部地图 | M02 子地图 | NAVIGATE；按评估行程与日期开图。左上角返回原评估日期，底栏隐藏，子图切日和选点不写入独立地图。缺 SDK 时从服务配置返回缺凭据状态，再回原评估。 |
 | T05.settings | 设置 | A_SETTINGS | NAVIGATE； |
 | T05.schedule | 日程安排 | H01 | NAVIGATE； |
 | T05.day0 | 全部 | SELF | STATE；selectedDay=全部；保持当前页面并同步所选日期标题 |
