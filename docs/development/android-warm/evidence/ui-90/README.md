@@ -20,12 +20,14 @@
 
 标准候选 `9d4abe3` 恢复第一条自定义信息从内联字段进入独立编辑，以及取消回内联的路径。两档点测区分第一条内联入口和第二条直接入口。 [自定义信息回执](custom-detail-current/README.md)
 
+标准候选 `cb0416b` 补齐搜索命中行的「更多」，并恢复原查询、键盘和阅读位置。R08 修前结果卡上移 190px，修后 R08 和 C07 两档均为 0px。 [会话历史回执](history-current/README.md)
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
 - 运行原生用例使用配对的 `me.travel.journal.test`，测试 APK SHA-256 `7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8`。Android 15 Pixel 9a 在 420dpi、360dp／100% 运行本轮 13 组原生检查，369 项均通过。独立 Android 15 的文件确认批次另运行 70 项配对检查。 [原生测试回执](native/) · [独立 AVD 配对回执](file-apply/native-summary.json)
 - 对照表保留 67 个设计状态、32 条 Compose 路由、6 项平台表面、26 条导航场景、53 个缺陷的原始 ID。现有修前截图、批准设计和阶段实测分别关联到对应行。未执行的分支标记为未验。原型点测证据链接固定到批准提交。
-- 26 条导航均有设备回执。16 条在所列候选与条件下通过，10 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
+- 26 条导航均有设备回执。17 条在所列候选与条件下通过，9 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
 
 ## 从正常入口复验
 
@@ -37,7 +39,7 @@
 | NAV-15 | Android 15 模拟器两档。行程和地图打开同一亮马河漫步。原批通过添加时两输入失焦提交、关闭重开、跨入口读回和活动图标取消/保存。`9d4abe3` 通过第一条字段进入独立编辑、取消回原内联、确认只写当前字段，以及第二条直接进入再退回只读的 6 例回归。两个来源各保持滚动或非默认地图地点。 [原添加路径](detail-return/path.json) · [双档修复回执](custom-detail-current/README.md) |
 | NAV-16、D52 | Android 11 验过缺项、未安装高德回退及明确到达只推进一站。缺项时仍突出显示准备队列。另在 Android 15 从正常界面把同 Day 首段步行改为打车，旧队列保留进度并停止发起及推进。过期提示的补齐入口进入同 Day，逐层返回保留地图选点。明确重新准备才使用新方式和新进度。 [缺项与回退](map-route-return/path.json) · [过期队列回执](map-context/route-360.json) |
 | NAV-17、D37／D38 | Android 15 模拟器，360dp／100% 和 320dp／200%。在行程库切换北京和杭州，核对跨年日期归属、Day 2 补齐设置入口、Day 3 过期中段、系统返回和确认回同一结果。旧数字仍隐藏。使用固定估时夹具。 [路径回执](assessment/paths.json) · [320dp 过期结果](assessment/320-04-stale.png) · [320dp 确认回程](assessment/320-07-save-back-to-result.png) |
-| NAV-18 | Android 15 模拟器，360dp／100%。从 R08 进入历史，搜索命中行缺「更多」。普通列表的重命名和删除取消保留会话、草稿和工作区数据，两次回原会话时同一结果动作均上移 190px。第二次复验记录一致的消息视口、输入条和键盘关闭状态。 [搜索命中](history-return/02-search-result-no-menu.png) · [普通同一行](history-return/02b-ordinary-result-has-menu.png) · [位置回执](history-return/path.json) |
+| NAV-18 | Android 15 的 R08 360dp／100% 与 C07 320dp／200% 实点搜索结果的「更多」。两档依次取消重命名、删除确认和菜单，保留查询、结果位置和原键盘状态。常规档实输后缀从原光标续写。两档返回原会话的锚点位移均为 0px，草稿、会话文件和工作区数据保持。 [修前回执](history-current/before-360/observations.json) · [双档修复回执](history-current/README.md) |
 | NAV-19 附件 | Android 15 模拟器。两个会话都验过附件取消、行程文本返回与追加、系统相册取消。R08 在 320dp／200%、C07 在 360dp／100% 进一步从实际 Photo Picker 选中同一合成图片，经裁剪确认使用，各生成一条结果。原工作目标、卡片、草稿与滚动锚点保持。 [取消和文本](attachment-returns/paths.json) · [两会话确认回执](attachment-photo-apply/paths.json) · [R08 照片结果](attachment-photo-apply/320-R08-03-photo-receipt.png) |
 | NAV-19 长图、D32 | Android 15 模拟器，360dp／100% 和 320dp／200%。用普通入口生成 900×2080 的 Day 3 PNG，合成 R08 挂接同一文件。预览主保存写相册，源卡保存打开 DocumentsUI，取消零写入，确认后文件与相册副本和原 PNG 字节相同。预览与源卡分享实际打开和关闭系统面板，预览返回保留原卡位置及草稿。预览保存反馈未写回原文件卡，保存目的地分歧归 #35。窄屏下动作换行贴合及扩展名断行归 #22。进程中断、特殊回调、旧系统权限、实体设备和授权底图待验。 [实际出图](r08-artifact/generated-source.png) · [常规长图回执](r08-artifact/path.json) · [大字长图回执](r08-artifact/narrow.json) · [标记位置](r08-artifact/narrow-layout.json) |
 | NAV-20 | Android 11 模拟器，360dp／100%，用普通界面生成示例草稿并输入攻略。缺模型进参数页，取消保留数据，保存模型后需主动再次提取。缺 Key 进入受保护的输入页，取消回原导入。进入旧草稿地点搜索试输及取消，预览逐层退回，保留旧稿、攻略、已选模型及工作区。网络提取和新稿采用另验。 [导入回执](import-return/path.json) · [缺模型](import-return/01-missing-model.png) · [缺 Key](import-return/03-missing-key-decision.png) · [旧稿预览](import-return/05-existing-draft-preview.png) |

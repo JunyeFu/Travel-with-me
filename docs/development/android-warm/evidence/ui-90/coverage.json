@@ -1009,8 +1009,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，探索结果会话 R08 合成数据",
-        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。",
-        "remaining": "结果行内重命名与删除取消、查询和键盘回程以及两来源的完整链待 #20 修复后复验。 普通历史退回同一原会话时的滚动锚点也待修。",
+        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。 标准 APK cb0416b 两档从 R08 和 C07 实点搜索命中行的更多，取消更名与删除，关闭菜单恢复查询、行位置和原键盘状态。返回后原会话、草稿和阅读锚点保持，像素偏移均为 0。",
+        "remaining": "最终集成 APK 回归。",
         "after": [
           "history-return/filter.json",
           "history-return/01-live-result-before.png",
@@ -1019,7 +1019,10 @@
           "history-return/path.json",
           "history-return/03-name-before-cancel.png",
           "history-return/04-delete-before-cancel.png",
-          "history-return/05-original-result-after.png"
+          "history-return/05-original-result-after.png",
+          "history-current/before-360/observations.json",
+          "history-current/after-360/observations.json",
+          "history-current/after-320/observations.json"
         ]
       }
     },
@@ -1435,8 +1438,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，探索结果会话 R08 合成数据",
-        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。",
-        "remaining": "结果行内重命名与删除取消、查询和键盘回程以及两来源的完整链待 #20 修复后复验。 普通历史退回同一原会话时的滚动锚点也待修。",
+        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。 标准 APK cb0416b 两档从 R08 和 C07 实点搜索命中行的更多，取消更名与删除，关闭菜单恢复查询、行位置和原键盘状态。返回后原会话、草稿和阅读锚点保持，像素偏移均为 0。",
+        "remaining": "最终集成 APK 回归。",
         "after": [
           "history-return/filter.json",
           "history-return/01-live-result-before.png",
@@ -1445,7 +1448,10 @@
           "history-return/path.json",
           "history-return/03-name-before-cancel.png",
           "history-return/04-delete-before-cancel.png",
-          "history-return/05-original-result-after.png"
+          "history-return/05-original-result-after.png",
+          "history-current/before-360/observations.json",
+          "history-current/after-360/observations.json",
+          "history-current/after-320/observations.json"
         ]
       }
     },
@@ -1461,8 +1467,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，探索结果会话 R08 合成数据",
-        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。",
-        "remaining": "结果行内重命名与删除取消、查询和键盘回程以及两来源的完整链待 #20 修复后复验。 普通历史退回同一原会话时的滚动锚点也待修。",
+        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。 标准 APK cb0416b 两档从 R08 和 C07 实点搜索命中行的更多，取消更名与删除，关闭菜单恢复查询、行位置和原键盘状态。返回后原会话、草稿和阅读锚点保持，像素偏移均为 0。",
+        "remaining": "最终集成 APK 回归。",
         "after": [
           "history-return/filter.json",
           "history-return/01-live-result-before.png",
@@ -1471,7 +1477,10 @@
           "history-return/path.json",
           "history-return/03-name-before-cancel.png",
           "history-return/04-delete-before-cancel.png",
-          "history-return/05-original-result-after.png"
+          "history-return/05-original-result-after.png",
+          "history-current/before-360/observations.json",
+          "history-current/after-360/observations.json",
+          "history-current/after-320/observations.json"
         ]
       }
     },
@@ -1487,8 +1496,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，探索结果会话 R08 合成数据",
-        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。",
-        "remaining": "结果行内重命名与删除取消、查询和键盘回程以及两来源的完整链待 #20 修复后复验。 普通历史退回同一原会话时的滚动锚点也待修。",
+        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。 标准 APK cb0416b 两档从 R08 和 C07 实点搜索命中行的更多，取消更名与删除，关闭菜单恢复查询、行位置和原键盘状态。返回后原会话、草稿和阅读锚点保持，像素偏移均为 0。",
+        "remaining": "最终集成 APK 回归。",
         "after": [
           "history-return/filter.json",
           "history-return/01-live-result-before.png",
@@ -1497,7 +1506,10 @@
           "history-return/path.json",
           "history-return/03-name-before-cancel.png",
           "history-return/04-delete-before-cancel.png",
-          "history-return/05-original-result-after.png"
+          "history-return/05-original-result-after.png",
+          "history-current/before-360/observations.json",
+          "history-current/after-360/observations.json",
+          "history-current/after-320/observations.json"
         ]
       }
     },
@@ -2058,8 +2070,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，探索结果会话 R08 合成数据",
-        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。",
-        "remaining": "结果行内重命名与删除取消、查询和键盘回程以及两来源的完整链待 #20 修复后复验。 普通历史退回同一原会话时的滚动锚点也待修。",
+        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。 标准 APK cb0416b 两档从 R08 和 C07 实点搜索命中行的更多，取消更名与删除，关闭菜单恢复查询、行位置和原键盘状态。返回后原会话、草稿和阅读锚点保持，像素偏移均为 0。",
+        "remaining": "最终集成 APK 回归。",
         "after": [
           "history-return/filter.json",
           "history-return/01-live-result-before.png",
@@ -2068,7 +2080,10 @@
           "history-return/path.json",
           "history-return/03-name-before-cancel.png",
           "history-return/04-delete-before-cancel.png",
-          "history-return/05-original-result-after.png"
+          "history-return/05-original-result-after.png",
+          "history-current/before-360/observations.json",
+          "history-current/after-360/observations.json",
+          "history-current/after-320/observations.json"
         ]
       }
     },
@@ -3218,10 +3233,10 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 15 标准 APK，360dp／100%，探索结果会话 R08 合成数据",
-        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。",
-        "remaining": "结果行内重命名与删除取消、查询和键盘回程以及两来源的完整链待 #20 修复后复验。 普通历史退回同一原会话时的滚动锚点也待修。",
+        "observation": "从 R08 实际进入历史搜索，输入非空词并命中会话。系统返回先收键盘并保留查询。搜索结果缺普通列表已有的「更多」。退出搜索后普通列表可点菜单，重命名和删除取消均回该菜单，返回原 R08 保留会话、卡片数据和未发送草稿。前后消息视口和输入条边界相同，原卡片动作垂直位移 -190px。 标准 APK cb0416b 两档从 R08 和 C07 实点搜索命中行的更多，取消更名与删除，关闭菜单恢复查询、行位置和原键盘状态。返回后原会话、草稿和阅读锚点保持，像素偏移均为 0。",
+        "remaining": "最终集成 APK 回归。",
         "after": [
           "history-return/filter.json",
           "history-return/01-live-result-before.png",
@@ -3230,7 +3245,10 @@
           "history-return/path.json",
           "history-return/03-name-before-cancel.png",
           "history-return/04-delete-before-cancel.png",
-          "history-return/05-original-result-after.png"
+          "history-return/05-original-result-after.png",
+          "history-current/before-360/observations.json",
+          "history-current/after-360/observations.json",
+          "history-current/after-320/observations.json"
         ]
       }
     },

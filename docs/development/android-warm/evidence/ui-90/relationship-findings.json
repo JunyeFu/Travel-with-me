@@ -34,11 +34,12 @@
     {
       "navigationId": "NAV-18",
       "finding": "搜索命中行缺更多",
-      "status": "待修",
+      "status": "修后同候选已验",
       "runtime": "Android 15、360dp／100%、同一标准 APK、合成 R08",
       "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/20",
       "approved": "R08 回到历史，非空查询命中结果后从该行进入更多，再进入重命名或删除确认。取消退回结果，查询和相应键盘层保留。",
       "observed": "相同会话在普通历史有更多，在非空搜索命中时仅可打开会话。系统返回先收键盘，查询还在，但只能离开搜索后使用菜单。",
+      "retest": "cb0416b 修后结果行可打开同一菜单。两档从搜索中逐层取消重命名和删除，查询、搜索结果位置和原键盘状态保持。",
       "reproduction": [
         "探索结果会话进入会话历史",
         "搜索已存会话名",
@@ -54,18 +55,22 @@
       "runtimeEvidence": [
         "history-return/filter.json",
         "history-return/02-search-result-no-menu.png",
-        "history-return/02b-ordinary-result-has-menu.png"
+        "history-return/02b-ordinary-result-has-menu.png",
+        "history-current/before-360/observations.json",
+        "history-current/after-360/observations.json",
+        "history-current/after-320/observations.json"
       ]
     },
     {
       "navigationId": "NAV-18",
       "finding": "退回原结果卡位置漂移",
-      "status": "待修",
+      "status": "修后同候选已验",
       "runtime": "Android 15、360dp／100%、同一标准 APK、合成 R08",
       "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/20",
       "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
       "approved": "从历史退回原 R08，保留同一会话、结果卡、滚动和当前输入。",
       "observed": "普通历史菜单取消后回同一会话。草稿、会话数据及工作区未写；消息视口和输入条边界一致、键盘关闭，结果卡动作垂直位移 -190px。",
+      "retest": "cb0416b 修前重新复现 -190px。修后 R08 结果卡和 C07 原消息均为 0px，当前输入、视口和工作区读回一致。",
       "reproduction": [
         "在 R08 输入草稿并收起键盘",
         "记录原卡片位置与消息视口",
@@ -81,7 +86,10 @@
       "runtimeEvidence": [
         "history-return/path.json",
         "history-return/01-live-result-before.png",
-        "history-return/05-original-result-after.png"
+        "history-return/05-original-result-after.png",
+        "history-current/before-360/observations.json",
+        "history-current/after-360/observations.json",
+        "history-current/after-320/observations.json"
       ]
     },
     {

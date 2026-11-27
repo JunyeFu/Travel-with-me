@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "cb0416b5158b1ed313e09adfe04450809f2ead15",
+  "apkSha256": "3bd6680609d52b9efa507d958b520661a40274ccf616979d61370561352c6ca7",
+  "widthDp": 360,
+  "fontScale": 1,
+  "result": {
+    "source": "R08",
+    "searchMore": true,
+    "searchImeAtOpen": true,
+    "searchImeRestored": true,
+    "searchAnchor": [
+      32,
+      231,
+      913,
+      378
+    ],
+    "searchAnchorRestored": true,
+    "typingContinuedAtCaret": true,
+    "ordinaryMenuReopenedAndClosed": true,
+    "listSource": "filtered",
+    "before": {
+      "anchor": [
+        116,
+        940,
+        368,
+        1003
+      ],
+      "viewport": [
+        0,
+        357,
+        945,
+        1626
+      ],
+      "input": [
+        168,
+        1668,
+        735,
+        1847
+      ],
+      "draft": "KeepDraft90",
+      "imeVisible": false
+    },
+    "after": {
+      "anchor": [
+        116,
+        940,
+        368,
+        1003
+      ],
+      "viewport": [
+        0,
+        357,
+        945,
+        1626
+      ],
+      "input": [
+        168,
+        1668,
+        735,
+        1847
+      ],
+      "draft": "KeepDraft90",
+      "imeVisible": false
+    },
+    "anchorShiftPx": 0,
+    "renameDeleteCancelledWithoutWrites": true
+  }
+}
