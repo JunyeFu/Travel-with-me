@@ -34,7 +34,9 @@ object WarmAmapChecks {
         val resolved = client("""{"status":"1","pois":[{"id":"west","name":"同名店","address":"西路2号","cityname":"测试城","location":"116.3,39.9"}]}""")
             .resolvePlace(unresolved)
         check("C02-poi-resolve-by-id", (resolved as? AmapResult.Ready)?.value?.let {
-            it.id == "west" && it.location().getJSONArray("lnglat").getDouble(0) == 116.3
+            val stored = it.location()
+            it.id == "west" && stored.getJSONArray("lnglat").getDouble(0) == 116.3 &&
+                stored.getString("source") == "amap-web-service"
         } == true)
         check("C02-poi-id-mismatch", client("""{"status":"1","pois":[{"id":"east","name":"同名店","location":"116,39"}]}""")
             .resolvePlace(unresolved) is AmapResult.Failed)
@@ -44,7 +46,10 @@ object WarmAmapChecks {
         val estimate = (road as? AmapResult.Ready)?.value?.estimate()
         check("C02-v6-road-facts", estimate?.getInt("seconds") == 120 && estimate.getInt("distance") == 150 &&
             estimate.getJSONArray("paths").getJSONArray(0).getJSONArray(0).getDouble(0) == 116.0 &&
-            estimate.getJSONObject("query").getString("mode") == "walking")
+            estimate.getJSONObject("query").getString("mode") == "walking" &&
+            estimate.getString("source") == "amap-web-service")
+        val samePoint = client("{}").queryRoad(input.copy(to = input.from))
+        check("C02-local-zero-geometry-has-no-provider-source", (samePoint as? AmapResult.Ready)?.value?.estimate()?.has("source") == false)
         check("C02-cycling-v4-envelope", client("""{"errcode":0,"data":$route}""").queryRoad(input.copy(mode = "riding")) is AmapResult.Ready)
         check("C02-incomplete-road-rejected", client("""{"status":"1","route":{"paths":[{"duration":"120","distance":"150","steps":[{"polyline":"116,39"}]}]}}""")
             .queryRoad(input) is AmapResult.Failed)
