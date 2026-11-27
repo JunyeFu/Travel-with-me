@@ -208,6 +208,88 @@
         "map-route-return/02-incomplete-queue-error.png",
         "map-route-return/03-recovery-same-day.png"
       ]
+    },
+    {
+      "navigationId": "NAV-19",
+      "finding": "预览保存成功后原文件卡未反映相册结果",
+      "status": "待修",
+      "runtime": "Android 15，同 APK，实际生成长图绑定的合成 R08",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "approved": "原型从同一长图保存并返回原 R08，原文件卡显示已保存；分享取消保持该状态。",
+      "observed": "相册写入真实成功，PNG 原文件与相册读回字节一致。回原会话后，存储的同一文件卡内容与保存前完全相同，保存反馈仅留在预览状态。",
+      "reproduction": [
+        "生成 Day 3 长图并在 R08 打开同一文件卡",
+        "预览主按钮保存图片",
+        "核对相册读回与成功面板",
+        "返回 R08 对照原文件卡"
+      ],
+      "acceptance": "保持文件身份及入口上下文。相册实际写入成功后反映准确的来源和结果，取消或失败不显示已保存。重开与两个回程层次按批准状态复核。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L757",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/export/ArtifactUiModel.kt#L130"
+      ],
+      "runtimeEvidence": [
+        "r08-artifact/path.json",
+        "r08-artifact/02-source-before-preview.png",
+        "r08-artifact/07-preview-album-receipt.png",
+        "r08-artifact/narrow.json",
+        "r08-artifact/17-narrow-album-return-source-card.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-19",
+      "finding": "同一文件卡的两种默认保存目的地不同",
+      "status": "待修",
+      "runtime": "Android 15、360dp／100%、同 APK、同一真实 Day 3 PNG 与系统 DocumentsUI",
+      "defectId": "UI-20261124-D32",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "approved": "R08 源卡保存和 A_EXPORT 的保存图片均接到已存相册反馈，独立动作提供另存文件。",
+      "observed": "预览主按钮实际写入相册。源卡「保存」通过文件操作进入系统保存位置选择，取消不写文件，明确保存后只产生一份同字节的文件。",
+      "reproduction": [
+        "使用同一 R08 长图",
+        "从预览主按钮保存并验证相册",
+        "从源卡保存，观察实际 DocumentsUI",
+        "分别取消和写入后比对文件及回执"
+      ],
+      "acceptance": "同一 PNG 的主要保存动作遵循标明的目标和权限；另存文件的独立功能可识别，两个出口各自准确反馈并保留原会话。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-navigation-contract.md#L203",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt#L192",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt#L100"
+      ],
+      "runtimeEvidence": [
+        "r08-artifact/path.json",
+        "r08-artifact/07-preview-album-receipt.png",
+        "r08-artifact/09-actual-saf-save.png",
+        "r08-artifact/11-direct-card-file-receipt.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-19",
+      "finding": "大字下文件卡按钮换行后紧贴，长文件扩展名断行",
+      "status": "待修",
+      "runtime": "Android 15、320dp／200%、同 APK、合成长文件名",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "approved": "结果卡动作保持可辨识且可点击，卡片在窄屏和大字下有清晰的操作分组及文件信息。",
+      "observed": "「分享」换至第二行后与「预览」按钮填色直接相接。受支持的长 PNG 名称换行后仅剩字母 g 独占末行。预览页的两个主动作和保存后的返回按钮能点击。",
+      "reproduction": [
+        "用 320dp／200% 打开长文件名的 R08 文件卡",
+        "预览后保存到相册再返回，查看原文件卡",
+        "对照两个标记区和测得的填色"
+      ],
+      "acceptance": "使用共享间距规范区分换行后的操作区；完整文件名可读可辨，扩展名与文件类型不被截成孤字。用默认和大字核对原卡及可触达按钮。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-pages/R08.md",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreCard.kt#L66"
+      ],
+      "runtimeEvidence": [
+        "r08-artifact/narrow-layout.json",
+        "r08-artifact/17-narrow-album-return-source-card.png"
+      ]
     }
   ]
 }

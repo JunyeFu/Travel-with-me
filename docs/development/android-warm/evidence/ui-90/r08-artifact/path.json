@@ -1,0 +1,243 @@
+{
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "api": 35,
+  "widthDp": 360,
+  "fontScale": 1.0,
+  "realAppGeneratedFrom": "北京 Day 3 普通导出入口",
+  "conversationId": "qa68-primary",
+  "cardId": "r1:qa-file",
+  "artifactId": "c5dc8a3a-a974-4c44-85e3-388004dbdc68",
+  "displayName": "QA90-R08-Day3-1795736838.png",
+  "source": {
+    "byteCount": 111303,
+    "sha256": "3161cc04500e2b9da1667039012120a2d6d7662c1d4df07e3a5f9d784d12f8fb",
+    "dimensions": [
+      900,
+      2080
+    ]
+  },
+  "paths": {
+    "previewBack": {
+      "before": {
+        "actions": {
+          "预览": [
+            116,
+            1455,
+            200,
+            1518
+          ],
+          "保存": [
+            305,
+            1455,
+            389,
+            1518
+          ],
+          "分享": [
+            494,
+            1455,
+            578,
+            1518
+          ]
+        },
+        "viewport": [
+          0,
+          357,
+          945,
+          1626
+        ]
+      },
+      "after": {
+        "actions": {
+          "预览": [
+            116,
+            1455,
+            200,
+            1518
+          ],
+          "保存": [
+            305,
+            1455,
+            389,
+            1518
+          ],
+          "分享": [
+            494,
+            1455,
+            578,
+            1518
+          ]
+        },
+        "viewport": [
+          0,
+          357,
+          945,
+          1626
+        ]
+      },
+      "exactAnchor": true,
+      "draftPreserved": true,
+      "keyboardHidden": true,
+      "sourceCardPreserved": true
+    },
+    "previewShareBack": {
+      "before": {
+        "actions": {
+          "预览": [
+            116,
+            1455,
+            200,
+            1518
+          ],
+          "保存": [
+            305,
+            1455,
+            389,
+            1518
+          ],
+          "分享": [
+            494,
+            1455,
+            578,
+            1518
+          ]
+        },
+        "viewport": [
+          0,
+          357,
+          945,
+          1626
+        ]
+      },
+      "after": {
+        "actions": {
+          "预览": [
+            116,
+            1455,
+            200,
+            1518
+          ],
+          "保存": [
+            305,
+            1455,
+            389,
+            1518
+          ],
+          "分享": [
+            494,
+            1455,
+            578,
+            1518
+          ]
+        },
+        "viewport": [
+          0,
+          357,
+          945,
+          1626
+        ]
+      },
+      "exactAnchor": true,
+      "draftPreserved": true,
+      "keyboardHidden": true,
+      "sourceCardPreserved": true
+    },
+    "previewAlbumReturn": {
+      "before": {
+        "actions": {
+          "预览": [
+            116,
+            1455,
+            200,
+            1518
+          ],
+          "保存": [
+            305,
+            1455,
+            389,
+            1518
+          ],
+          "分享": [
+            494,
+            1455,
+            578,
+            1518
+          ]
+        },
+        "viewport": [
+          0,
+          357,
+          945,
+          1626
+        ]
+      },
+      "after": {
+        "actions": {
+          "预览": [
+            116,
+            1455,
+            200,
+            1518
+          ],
+          "保存": [
+            305,
+            1455,
+            389,
+            1518
+          ],
+          "分享": [
+            494,
+            1455,
+            578,
+            1518
+          ]
+        },
+        "viewport": [
+          0,
+          357,
+          945,
+          1626
+        ]
+      },
+      "exactAnchor": true,
+      "draftPreserved": true,
+      "keyboardHidden": true,
+      "sourceCardPreserved": true
+    }
+  },
+  "chooserComponent": "com.android.intentresolver/.ChooserActivity",
+  "album": {
+    "byteCount": 111303,
+    "sha256": "3161cc04500e2b9da1667039012120a2d6d7662c1d4df07e3a5f9d784d12f8fb"
+  },
+  "directSaveReceipts": [
+    {
+      "runId": "98778323-f4ff-41ec-9eb6-fe1f0b9071fa",
+      "callId": "c786fde2-f9f9-4ce4-982f-dc0bea477da1",
+      "status": "cancelled",
+      "message": "已取消选择文件位置"
+    },
+    {
+      "runId": "c921e57c-f739-430b-8a03-223dfacc7dd0",
+      "callId": "cc84b0d9-15bd-4ad6-a0c6-56894a2d5ddc",
+      "status": "savedToFile",
+      "message": "已保存到文件位置"
+    }
+  ],
+  "directSaf": {
+    "byteCount": 111303,
+    "sha256": "3161cc04500e2b9da1667039012120a2d6d7662c1d4df07e3a5f9d784d12f8fb"
+  },
+  "directSaveCancelWroteNothing": true,
+  "directSaveBackSteps": 2,
+  "albumAndDirectShareSourceCardRetained": "r1:qa-file",
+  "directShare": {
+    "launchReceipt": {
+      "status": "launched",
+      "message": "已打开系统分享"
+    },
+    "closedChooserWithoutSending": true,
+    "sameSourceCardAndDraft": true,
+    "fileStillByteEqual": true,
+    "chooserComponent": "com.android.intentresolver/.ChooserActivity"
+  }
+}

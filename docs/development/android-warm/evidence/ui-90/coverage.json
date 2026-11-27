@@ -454,20 +454,18 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-photo.png",
       "runtime": {
-        "result": "所列场景通过",
-        "method": "Android 15 标准 APK，360dp／100%，实际系统 Photo Picker 和合成相片",
-        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。",
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
+        "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
         "after": [
-          "cover-return/path.json",
-          "cover-return/apply.json",
-          "cover-return/01-system-picker.png",
-          "cover-return/02-rotated-crop.png",
-          "cover-return/03-preview.png",
-          "cover-return/04-adjust-again.png",
-          "cover-return/05-revised-preview.png",
-          "cover-return/06-original-itinerary.png",
-          "cover-return/07-apply-preview.png",
-          "cover-return/08-applied-itinerary.png"
+          "attachment-photo-apply/paths.json",
+          "attachment-photo-apply/320-R08-01-selected-photo-editor.png",
+          "attachment-photo-apply/320-R08-02-exact-chat-return.png",
+          "attachment-photo-apply/320-R08-03-photo-receipt.png",
+          "attachment-photo-apply/360-C07-01-selected-photo-editor.png",
+          "attachment-photo-apply/360-C07-02-exact-chat-return.png",
+          "attachment-photo-apply/360-C07-03-photo-receipt.png"
         ]
       }
     },
@@ -988,20 +986,16 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
-        "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。",
-        "remaining": "选图确认与实际回调次数、320dp／200%、R08 长图预览保存和系统分享待补验。",
+        "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
         "after": [
-          "attachment-returns/paths.json",
-          "attachment-returns/360-R08-attachments.png",
-          "attachment-returns/360-R08-original.png",
-          "attachment-returns/360-R08-picker-cancel.png",
-          "attachment-returns/360-R08-text-entry.png",
-          "attachment-returns/360-R08-text-return.png",
-          "attachment-returns/360-C07-attachments.png",
-          "attachment-returns/360-C07-original.png",
-          "attachment-returns/360-C07-picker-cancel.png",
-          "attachment-returns/360-C07-text-entry.png",
-          "attachment-returns/360-C07-text-return.png"
+          "attachment-photo-apply/paths.json",
+          "attachment-photo-apply/320-R08-01-selected-photo-editor.png",
+          "attachment-photo-apply/320-R08-02-exact-chat-return.png",
+          "attachment-photo-apply/320-R08-03-photo-receipt.png",
+          "attachment-photo-apply/360-C07-01-selected-photo-editor.png",
+          "attachment-photo-apply/360-C07-02-exact-chat-return.png",
+          "attachment-photo-apply/360-C07-03-photo-receipt.png"
         ]
       }
     },
@@ -1029,8 +1023,32 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-export-generated.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%、320dp／200%，正常入口生成 Day 3 PNG，合成 R08 绑定该文件",
+        "observation": "预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "after": [
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json"
+        ]
       }
     },
     {
@@ -1043,8 +1061,32 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-save-preview.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%、320dp／200%，正常入口生成 Day 3 PNG，合成 R08 绑定该文件",
+        "observation": "预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "after": [
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json"
+        ]
       }
     },
     {
@@ -1057,8 +1099,32 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-share-sheet.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%、320dp／200%，正常入口生成 Day 3 PNG，合成 R08 绑定该文件",
+        "observation": "预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "after": [
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json"
+        ]
       }
     },
     {
@@ -1851,8 +1917,32 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%、320dp／200%，正常入口生成 Day 3 PNG，合成 R08 绑定该文件",
+        "observation": "从原行程设置进入导出选项，实际生成同一长图。R08 的预览分享及其系统面板回程另有截图。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "after": [
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json"
+        ]
       }
     },
     {
@@ -2181,8 +2271,32 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6730",
       "contract": "与设计/截图矩阵关联并沿实际入口核对",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%、320dp／200%，正常入口生成 Day 3 PNG，合成 R08 绑定该文件",
+        "observation": "预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "after": [
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json"
+        ]
       }
     },
     {
@@ -2335,7 +2449,7 @@
       "runtime": {
         "result": "部分通过",
         "method": "标准 APK 的 Android 15 系统相册与 Android API 35 文件选择",
-        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。 行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。 行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 R08 长图真实 SAF 取消及保存读回通过。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
         "after": [
           "cover-return/path.json",
           "cover-return/apply.json",
@@ -2350,7 +2464,17 @@
           "system-file-returns/core-preview.json",
           "system-file-returns/01-system-documentsui.png",
           "system-file-returns/02-invalid-json-retains-source.png",
-          "system-file-returns/03-valid-json-replacement-preview.png"
+          "system-file-returns/03-valid-json-replacement-preview.png",
+          "r08-artifact/path.json",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "attachment-photo-apply/paths.json",
+          "attachment-photo-apply/320-R08-01-selected-photo-editor.png",
+          "attachment-photo-apply/320-R08-02-exact-chat-return.png",
+          "attachment-photo-apply/320-R08-03-photo-receipt.png",
+          "attachment-photo-apply/360-C07-01-selected-photo-editor.png",
+          "attachment-photo-apply/360-C07-02-exact-chat-return.png",
+          "attachment-photo-apply/360-C07-03-photo-receipt.png"
         ],
         "remaining": "头像、探索来源、凭据/权限和回调重放条件另验。"
       }
@@ -2360,8 +2484,32 @@
       "figma": null,
       "contract": "系统分享完成或取消后回调用页；保留生成文件和会话滚动，避免重复回执。",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "部分通过",
+        "method": "Android 15 标准 APK，360dp／100%、320dp／200%，正常入口生成 Day 3 PNG，合成 R08 绑定该文件",
+        "observation": "预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "after": [
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json"
+        ]
       }
     },
     {
@@ -2943,8 +3091,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
-        "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。",
-        "remaining": "选图确认与实际回调次数、320dp／200%、R08 长图预览保存和系统分享待补验。",
+        "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
+        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
         "after": [
           "attachment-returns/paths.json",
           "attachment-returns/360-R08-attachments.png",
@@ -2956,7 +3104,34 @@
           "attachment-returns/360-C07-original.png",
           "attachment-returns/360-C07-picker-cancel.png",
           "attachment-returns/360-C07-text-entry.png",
-          "attachment-returns/360-C07-text-return.png"
+          "attachment-returns/360-C07-text-return.png",
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json",
+          "attachment-photo-apply/paths.json",
+          "attachment-photo-apply/320-R08-01-selected-photo-editor.png",
+          "attachment-photo-apply/320-R08-02-exact-chat-return.png",
+          "attachment-photo-apply/320-R08-03-photo-receipt.png",
+          "attachment-photo-apply/360-C07-01-selected-photo-editor.png",
+          "attachment-photo-apply/360-C07-02-exact-chat-return.png",
+          "attachment-photo-apply/360-C07-03-photo-receipt.png"
         ]
       }
     },
@@ -3774,10 +3949,30 @@
       ],
       "acceptance": "原型、按钮文案和实际目的地一致；用同一 PNG 校验相册/文件路径及成功、拒绝、取消、返回来源。",
       "runtime": {
-        "result": "源码确认为待修",
-        "observation": "会话保存仍走 SAF 文件。正式预览主保存走相册，同一 PNG 的目标未统一。",
-        "after": [],
-        "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt#L195",
+        "result": "实测失败",
+        "observation": "批准设计把两种主要保存都接相册反馈。实测预览主按钮写相册，R08 直接保存写系统文件。",
+        "after": [
+          "r08-artifact/path.json",
+          "r08-artifact/01-real-export-options.png",
+          "r08-artifact/02-source-before-preview.png",
+          "r08-artifact/03-same-png-preview.png",
+          "r08-artifact/04-preview-back-to-chat.png",
+          "r08-artifact/06-chooser-back-to-share-layer.png",
+          "r08-artifact/07-preview-album-receipt.png",
+          "r08-artifact/08-direct-card-file-action.png",
+          "r08-artifact/09-actual-saf-save.png",
+          "r08-artifact/10-direct-card-canceled.png",
+          "r08-artifact/11-direct-card-file-receipt.png",
+          "r08-artifact/12-direct-card-system-chooser.png",
+          "r08-artifact/13-direct-chooser-back-to-chat.png",
+          "r08-artifact/14-narrow-preview-action-bounds.png",
+          "r08-artifact/15-rendered-narrow-system-chooser.png",
+          "r08-artifact/16-narrow-saved-sheet.png",
+          "r08-artifact/17-narrow-album-return-source-card.png",
+          "r08-artifact/generated-source.png",
+          "r08-artifact/narrow.json",
+          "r08-artifact/narrow-layout.json"
+        ],
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/35"
       }
     },

@@ -1,0 +1,43 @@
+{
+  "widthDp": 320,
+  "systemFontScale": 2.0,
+  "image": "17-narrow-album-return-source-card.png",
+  "imageSha256": "e60aebb8e49f89ce425347333362c52957fd0bb610928fba5cc818b43040f301",
+  "observations": [
+    {
+      "target": "R08 source card Preview and Share actions",
+      "regionPx": [
+        65,
+        751,
+        315,
+        1060
+      ],
+      "observed": "Wrap to second row with no visible vertical gap where the two buttons meet.",
+      "centerColumnPx": 189,
+      "ySampleInclusive": [
+        906,
+        923
+      ],
+      "continuousTonalRGB": [
+        244,
+        231,
+        223
+      ],
+      "outsideSampleRGB": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "target": "R08 source card long filename",
+      "regionPx": [
+        74,
+        489,
+        766,
+        718
+      ],
+      "observed": "For the captured supported long name, .png splits across lines and g occupies the last line."
+    }
+  ]
+}
