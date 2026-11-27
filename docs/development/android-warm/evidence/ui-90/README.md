@@ -6,6 +6,8 @@
 
 文件回调复验已在合成候选完成修前和修后对照。完整 ZIP 与根导航的核心 JSON 按请求接收一次结果，原文件身份、明确确认和正常重选均有设备证据。 [NAV-24 回调复验](picker-replay/README.md)
 
+合成候选 `3f4dc0d` 的标准 APK 已在 API 26–30 经桌面图标冷启动并进入行程，Android 11 复验圆角方形遮罩。五个系统均完成长图相册写入及字节读回，并比较了 API 28 与 29 的权限分界。 [旧系统同候选回执](legacy-current/README.md)
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
@@ -38,7 +40,7 @@
 | D30、NAV-17 时间编辑支路 | Android 15 模拟器，320dp／200%。同一活动从 E04 编辑和 S05 停留各进入一次，均点选 23:00 至次日 00:30。核对预约关闭重开、取消保留草稿、底部按钮触区和父页确认后实际保存 90 分钟。 [两入口数据](activity-clock/paths.json) · [活动编辑](activity-clock/320-E04-interval.png) · [停留安排](activity-clock/320-S05-interval.png) |
 | 启动和 Launcher | Android 11 模拟器启动视口为 1080×2280、440dpi，根导航测试为 990×2220、440dpi。已复验应用从冷启动到行程首页。水彩画铺至两侧，字标实测 411px，150dp 对应 412.5px。启用系统圆角方形遮罩后实拍 Pixel Launcher 并从网格点开，结束后恢复遮罩设置。Android 15 的圆形与主题单色在同一 SHA 下已实拍。 [旧系统启动](android-11/launch.json) · [圆角方形 Launcher](android-11/launcher-rounded-rectangle.png) · [Android 15 同包实拍](../brand-96/integration/README.md) |
 
-Android 8（API 26）镜像已准备。首次模拟器启动日志报告系统已启动，ADB 未列出该设备；另一版本模拟器在初始化阶段退出。该次未安装 APK。Android 8 至 10 的启动窗口和实体设备圆角方形 Launcher 验证仍待完成。
+首次 Android 8 虚拟设备未进入 ADB，后续已用另一个 API 26 官方镜像和独立 AVD 完成复验。Android 8 至 11 的合成候选回执见[旧系统同候选回执](legacy-current/README.md)。实体设备的圆角方形 Launcher 待核对。
 
 新增路径差异的预期、实测、截图位置和复验条件逐项登记。地点详情归 #23，独立行程更名系统返回归 #70，会话历史归 #20，返回结果卡的锚点与探索 #22 关联。样例草稿与核心 v6 文件的入口规格归 #24 对齐，核心替换保持现有显式确认。 [差异记录](relationship-findings.json)
 

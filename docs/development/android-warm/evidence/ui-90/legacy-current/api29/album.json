@@ -1,0 +1,21 @@
+{
+  "api": 29,
+  "android": "10",
+  "installedSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+  "casesPassed": [
+    "generate",
+    "no-legacy-permission-required",
+    "album-byte-exact"
+  ],
+  "legacyPermissionGrantedAfterSave": false,
+  "generatedPng": {
+    "width": 900,
+    "height": 2080,
+    "bytes": 107281,
+    "sha256": "afa5f01bbae429416e7c569819c41e295777fd37d7d68f05caaca9be2bbe56d7"
+  },
+  "albumReadbackByteIdentical": true,
+  "screenshots": [
+    "07-album-saved.png"
+  ]
+}

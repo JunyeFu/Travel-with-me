@@ -16,6 +16,17 @@
     "testPackage": "me.travel.journal.test",
     "testSha256": "7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8"
   },
+  "legacyStartupAndAlbum": {
+    "sourceCommit": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+    "standardApkSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+    "androidApis": [26, 27, 28, 29, 30],
+    "verifiedColdLaunch": [26, 27, 28, 29, 30],
+    "verifiedRuntimePermissionCancelDenyAndAllow": [26, 27, 28],
+    "verifiedScopedAlbumWriteWithoutLegacyStoragePermission": [29, 30],
+    "verifiedByteExactAlbumReadback": [26, 27, 28, 29, 30],
+    "verifiedRoundedIconMaskApi": 30,
+    "evidence": "legacy-current/README.md"
+  },
   "android15": {
     "device": "Pixel_9a AVD",
     "api": 35,
