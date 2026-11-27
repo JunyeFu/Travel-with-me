@@ -54,8 +54,10 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import me.travel.journal.application.ConversationActions
 import me.travel.journal.data.*
 import me.travel.journal.ui.components.*
@@ -63,7 +65,7 @@ import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
 
 /** Owns the four history states. Root navigation receives only an actually selected ID. */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ConversationHistoryScreen(
     actions: ConversationActions, onBack: () -> Unit, onOpenConversation: (String) -> Unit,
@@ -80,6 +82,7 @@ fun ConversationHistoryScreen(
     var showSearchKeyboard by rememberSaveable { mutableStateOf(false) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var panel by rememberSaveable { mutableStateOf("menu") }
+    var menuPosition by rememberSaveable { mutableStateOf<IntArray?>(null) }
     var name by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -88,6 +91,9 @@ fun ConversationHistoryScreen(
     val focusManager = LocalFocusManager.current
     val hostView = LocalView.current
     val windowFocused = LocalWindowInfo.current.isWindowFocused
+    val density = LocalDensity.current
+    val imeInsets = WindowInsets.ime
+    val imeTarget = WindowInsets.imeAnimationTarget
     val focus = remember { FocusRequester() }
     val preferences = LocalDisplayPreferences.current
     val selected = archive?.conversations?.firstOrNull { it.id == selectedId }
@@ -106,13 +112,22 @@ fun ConversationHistoryScreen(
         when {
             selectedId != null && panel != "menu" -> if (!busy) { panel = "menu"; error = null }
             selectedId != null -> selectedId = null
-            searching -> { searching = false; search = TextFieldValue(); showSearchKeyboard = false; keyboard?.hide() }
+            searching -> {
+                menuPosition = null
+                searching = false
+                search = TextFieldValue()
+                showSearchKeyboard = false
+                keyboard?.hide()
+            }
             else -> onBack()
         }
     }
     fun openMenu(id: String) {
         showSearchKeyboard = searching && ViewCompat.getRootWindowInsets(hostView)
             ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        if (showSearchKeyboard) {
+            menuPosition = intArrayOf(searchScroll.firstVisibleItemIndex, searchScroll.firstVisibleItemScrollOffset)
+        }
         if (searching) {
             focusManager.clearFocus()
             keyboard?.hide()
@@ -123,18 +138,34 @@ fun ConversationHistoryScreen(
     }
     BackHandler { back() }
     LaunchedEffect(searching, selectedId, windowFocused) {
-        if (searching && selectedId == null && windowFocused && showSearchKeyboard) {
+        if (selectedId != null || !windowFocused) return@LaunchedEffect
+        if (searching && showSearchKeyboard) {
             focus.requestFocus()
             withFrameNanos { }
             keyboard?.show()
+            if (menuPosition != null) {
+                // Hiding the keyboard can move the list away from its previous position near the end.
+                withTimeoutOrNull(1_500) {
+                    snapshotFlow {
+                        val bottom = imeInsets.getBottom(density)
+                        bottom > 0 && bottom == imeTarget.getBottom(density)
+                    }.first { it }
+                }
+            }
             showSearchKeyboard = false
         }
+        menuPosition?.let { position ->
+            searchScroll.requestScrollToItem(position[0], position[1])
+            menuPosition = null
+        }
     }
-    LaunchedEffect(selectedId, selected?.id) { if (selectedId != null && selected == null) selectedId = null }
+    LaunchedEffect(selectedId, selected?.id, busy) {
+        if (!busy && selectedId != null && selected == null) selectedId = null
+    }
 
     if (selected != null && panel == "rename") {
         WarmNamePage("会话名称", name, { name = it; error = null }, onDone = {
-            perform({ actions.rename(selected.id, name) }) { selectedId = null }
+            perform({ actions.rename(selected.id, name) }) { menuPosition = null; selectedId = null }
         }, onBack = ::back, modifier = modifier, enabled = !busy, errorMessage = error.orEmpty())
         return
     }
@@ -161,7 +192,10 @@ fun ConversationHistoryScreen(
         val searchModifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
         if (searching) {
             ConversationSearchField(search, {
-                if (query != it.text) searchScroll.requestScrollToItem(0)
+                if (query != it.text) {
+                    menuPosition = null
+                    searchScroll.requestScrollToItem(0)
+                }
                 search = it
             }, focus, searchModifier)
         } else {
@@ -216,7 +250,7 @@ fun ConversationHistoryScreen(
                 Text(selected.name, Modifier.padding(bottom = preferences.verticalGapDp.dp),
                     style = MaterialTheme.typography.titleSmall.copy(lineBreak = LineBreak.Heading))
                 ConversationMenuAction(if (selected.pinned) "取消置顶" else "置顶会话", WarmIcons.pin, !busy, {
-                    perform({ actions.pin(selected.id, !selected.pinned) }) { selectedId = null }
+                    perform({ actions.pin(selected.id, !selected.pinned) }) { menuPosition = null; selectedId = null }
                 })
                 ConversationMenuAction("重命名", WarmIcons.edit, !busy, {
                     name = selected.name
@@ -255,7 +289,7 @@ fun ConversationHistoryScreen(
                     WarmActionButton("取消", { panel = "menu"; error = null },
                         Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 44.dp), style = WarmActionStyle.tonal)
                     WarmActionButton("删除", {
-                        perform({ actions.delete(selected.id, confirmed = true) }) { selectedId = null }
+                        perform({ actions.delete(selected.id, confirmed = true) }) { menuPosition = null; selectedId = null }
                     }, Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 44.dp), enabled = !busy)
                 }
             }

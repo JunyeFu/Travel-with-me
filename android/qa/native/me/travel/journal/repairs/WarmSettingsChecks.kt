@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
@@ -91,7 +92,14 @@ object WarmSettingsChecks {
         val model = f.model
         val returned = AtomicReference<SettingsSource?>()
         val openedMap = AtomicReference<SettingsSource?>()
+        var sdkLookupMissing by mutableStateOf(false)
         val activity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as ComponentActivity
+        val missingBindingContext = main {
+            object : ComponentActivity() {
+                override fun getPackageName() = "me.travel.journal.qa.missing"
+                override fun getPackageManager() = context.packageManager
+            }
+        }
         val scale = context.resources.configuration.fontScale
         val evidence = File(context.filesDir, "qa-settings/ui").apply { mkdirs() }
         val results = JSONArray()
@@ -135,7 +143,9 @@ object WarmSettingsChecks {
             var accepted = true
             for (action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
                 val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, box.exactCenterX(), box.exactCenterY(), 0)
+                event.source = InputDevice.SOURCE_TOUCHSCREEN
                 accepted = automation.injectInputEvent(event, true) && accepted; event.recycle()
+                if (action == MotionEvent.ACTION_DOWN) SystemClock.sleep(40)
             }
             lastTap?.put("injected", accepted)
             instrumentation.waitForIdleSync()
@@ -211,6 +221,7 @@ object WarmSettingsChecks {
             var sampled = 0
             var previous: Pair<Rect, Rect>? = null
             var ready: Rect? = null
+            var stableSince = 0L
             val dp = context.resources.displayMetrics.density
             nextFrame()
             waitFor(deadline) {
@@ -223,7 +234,9 @@ object WarmSettingsChecks {
                     val valid = fresh && node.isVisibleToUser && view?.contains(box) == true &&
                         box.width() >= 48 * dp - 1 && box.height() >= 48 * dp - 1
                     val geometry = view?.let { box to it }
-                    val stable = valid && geometry == previous
+                    val now = SystemClock.uptimeMillis()
+                    if (!valid || geometry != previous) stableSince = now
+                    val stable = valid && now - stableSince >= 150
                     lastTap = obj("target" to lastTarget, "bounds" to box.toShortString(), "viewport" to view?.toShortString(),
                         "shown" to shown, "stable" to stable, "frame" to frame, "imeVisible" to ime())
                     previous = if (valid) geometry else null
@@ -271,7 +284,8 @@ object WarmSettingsChecks {
                 val display by model.display.collectAsStateWithLifecycle()
                 val renderingPage = model.page
                 WarmTheme(display, reduceMotion = true) {
-                    SettingsHost(activity, model, f.assets, { returned.set(it) }, {}, {}, {}, {}, { openedMap.set(it) }, Modifier.fillMaxSize())
+                    val bindingContext = if (sdkLookupMissing && renderingPage == SettingsPage.A_SDK) missingBindingContext else activity
+                    SettingsHost(bindingContext, model, f.assets, { returned.set(it) }, {}, {}, {}, {}, { openedMap.set(it) }, Modifier.fillMaxSize())
                     SideEffect { renderedPage.set(renderingPage) }
                 }
             } }
@@ -297,10 +311,10 @@ object WarmSettingsChecks {
             check("model-id-persists-independently", runBlocking { preferences.deepSeekModelId.first() } == "explicit-ui-model-id")
             click("测试DeepSeek", SettingsPage.A_TEST)
             check("test-page-no-auto-network", networkCalls.get() == 0 && model.test.phase == TestPhase.Idle)
-            click("开始测试")
-            check("unconfigured-is-not-connected", model.test.phase == TestPhase.NotConfigured && networkCalls.get() == 0)
+            waitFor { find("连接前需配置凭据") != null }
+            check("unconfigured-is-not-connected", find("开始测试") == null && networkCalls.get() == 0)
             val secureBeforeKey = main { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 }
-            click("配置当前服务", SettingsPage.A_KEY)
+            click("配置此服务", SettingsPage.A_KEY)
             waitFor { find("API Key") != null }
             input("API Key", "synthetic-ui-cancelled-secret", password = true)
             check("secure-password-native-input", main { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 } &&
@@ -316,7 +330,46 @@ object WarmSettingsChecks {
             check("actual-installed-binding", binding.packageName == context.packageName && binding.sha1.isNotEmpty())
             click("打开地图验证")
             check("map-verification-callback-source", openedMap.get() == f.source && networkCalls.get() == 0)
-            click("返回服务配置", SettingsPage.K10); click("完成配置", SettingsPage.P09)
+            main { sdkLookupMissing = true }
+            waitFor { find("无法读取签名证书") != null }
+            click("复制包名")
+            waitFor { find("已复制包名") != null }
+            val signatureLabel = nodes().firstOrNull { matches(it, "复制 SHA-1") }
+            check("sdk-unreadable-disables-only-certificate-copy",
+                signatureLabel != null && generateSequence(signatureLabel) { it.parent }.any { !it.isEnabled })
+            screenshot("sdk-signature-missing")
+            click("配置Android SDK Key", SettingsPage.A_KEY)
+            click("取消输入", SettingsPage.A_SDK)
+            waitFor { find("无法读取签名证书") != null }
+            openedMap.set(null)
+            click("打开地图验证")
+            check("sdk-unreadable-keeps-map-and-settings-routes", openedMap.get() == f.source)
+            click("返回服务配置", SettingsPage.K10)
+            main { sdkLookupMissing = false }
+            val expectedCredentials = mutableMapOf<Provider, String>()
+            fun verifyCredentials() = Provider.entries.all { provider ->
+                f.credentials.withCredential(provider) { it } == expectedCredentials[provider]
+            }
+            fun saveCredential(provider: Provider, value: String) {
+                click("配置${providerLabel(provider)} Key", SettingsPage.A_KEY)
+                input("API Key", value, password = true)
+                hideIme()
+                click("保存凭据", SettingsPage.K10)
+                expectedCredentials[provider] = value
+                check("key-save-${provider.name}-${value.substringAfterLast('-')}", verifyCredentials())
+            }
+            Provider.entries.forEach { provider -> saveCredential(provider, "fixture-${provider.name}-initial") }
+            Provider.entries.forEach { provider ->
+                saveCredential(provider, "fixture-${provider.name}-replacement")
+                click("配置${providerLabel(provider)} Key", SettingsPage.A_KEY)
+                click("清除${providerLabel(provider)}凭据")
+                waitFor { f.credentials.states.value[provider] == CredentialState.NotConfigured }
+                expectedCredentials.remove(provider)
+                check("key-clear-isolated-${provider.name}", verifyCredentials())
+                click("取消输入", SettingsPage.K10)
+            }
+            check("key-changes-did-not-start-network", networkCalls.get() == 0)
+            click("完成配置", SettingsPage.P09)
             click("显示与排版", SettingsPage.A_DISPLAY)
             click("文字大小：更大"); click("卡片宽度：88%")
             screenshot("display-preview")
