@@ -4,6 +4,8 @@
 
 地图返修已另外合成到当前主线基线，并在隔离包完成模拟器回归。标准与隔离 APK 的校验、D39 修后对照及真实高德待验项见[合成候选回执](map-integration-candidate/README.md)。下方矩阵继续对应原标准 APK。
 
+候选 `caf893b` 完成 NAV-16 和 D52。同日补齐后才允许准备，窄屏验证过期队列。vivo 实测高德预填、原队列返回、显式推进和地图镜头。 [修前修后实拍与原生回执](nav16-current/README.md)
+
 候选 `e085bbf` 已通过 vivo 核心 JSON 和完整 ZIP 真机确认与取消、两类恢复点、200% 字号行程库与探索来源。实际中断恢复的进程后也重新读回原核心和扩展。 [真机实拍与各入口回执](nav24-live-sources/README.md)
 
 候选 `e085bbf` 已复验完整 ZIP 恢复。常规和 200% 字号均只有一条恢复结果，可查看恢复点并返回，失败提示仍可达。[修前／修后实拍和回执](restore-result-current/README.md)
@@ -39,7 +41,7 @@
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
 - 运行原生用例使用配对的 `me.travel.journal.test`，测试 APK SHA-256 `7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8`。Android 15 Pixel 9a 在 420dpi、360dp／100% 运行本轮 13 组原生检查，369 项均通过。独立 Android 15 的文件确认批次另运行 70 项配对检查。 [原生测试回执](native/) · [独立 AVD 配对回执](file-apply/native-summary.json)
 - 对照表保留 67 个设计状态、32 条 Compose 路由、6 项平台表面、26 条导航场景、53 个缺陷的原始 ID。现有修前截图、批准设计和阶段实测分别关联到对应行。未执行的分支标记为未验。原型点测证据链接固定到批准提交。
-- 26 条导航均有设备回执。20 条在所列候选与条件下通过，6 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
+- 26 条导航均有设备回执。21 条在所列候选与条件下通过，5 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
 
 ## 从正常入口复验
 
@@ -49,7 +51,7 @@
 | NAV-13、系统相册 | Android 15 模拟器，360dp／100%。从 Day 3 设置走实际系统选择器。相册取消回原设置。选带方向的合成图旋转、预览、重调与取消保留原封面。另一次确认新增一份资产，预览和保存 PNG 哈希一致，重启后仍为同一引用。 [系统相册](cover-return/01-system-picker.png) · [重调](cover-return/04-adjust-again.png) · [取消回程](cover-return/path.json) · [应用核对](cover-return/apply.json) |
 | NAV-14、NAV-26 键盘支路 | Android 15 模拟器，360dp／100% 和 320dp／200%。两档各执行两轮，从已滚动的 Day 3 活动菜单进入后插搜索，真实输入并用系统返回收键盘。两轮分别用顶部、系统返回退出搜索，再取消添加。目标活动位置和工作区数据保持。运行于未配置高德 Web Key 的场景。 [已滚动位置](activity-append/01-scroll-anchor.png) · [输入及键盘](activity-append/04-filled-keyboard.png) · [回程](activity-append/06-restored-activity-list.png) · [常规回执](activity-append/path.json) · [大字回执](activity-append-narrow/path.json) · [大字回程](activity-append-narrow/06-restored-activity-list.png) |
 | NAV-15 | Android 15 模拟器两档。行程和地图打开同一亮马河漫步。原批通过添加时两输入失焦提交、关闭重开、跨入口读回和活动图标取消/保存。`9d4abe3` 通过第一条字段进入独立编辑、取消回原内联、确认只写当前字段，以及第二条直接进入再退回只读的 6 例回归。两个来源各保持滚动或非默认地图地点。 [原添加路径](detail-return/path.json) · [双档修复回执](custom-detail-current/README.md) |
-| NAV-16、D52 | Android 11 验过缺项、未安装高德回退及明确到达只推进一站。缺项时仍突出显示准备队列。另在 Android 15 从正常界面把同 Day 首段步行改为打车，旧队列保留进度并停止发起及推进。过期提示的补齐入口进入同 Day，逐层返回保留地图选点。明确重新准备才使用新方式和新进度。 [缺项与回退](map-route-return/path.json) · [过期队列回执](map-context/route-360.json) |
+| NAV-16、D52 | Android 11 验过缺项、未安装高德回退及明确到达只推进一站。修前缺项仍突出显示准备队列，caf893b 已修复。另在 Android 15 从正常界面把同 Day 首段步行改为打车，旧队列保留进度并停止发起及推进。过期提示的补齐入口进入同 Day，逐层返回保留地图选点。明确重新准备才使用新方式和新进度。 [缺项与回退](map-route-return/path.json) · [过期队列回执](map-context/route-360.json) |
 | NAV-17、D37／D38 | Android 15 模拟器，360dp／100% 和 320dp／200%。在行程库切换北京和杭州，核对跨年日期归属、Day 2 补齐设置入口、Day 3 过期中段、系统返回和确认回同一结果。旧数字仍隐藏。使用固定估时夹具。 [路径回执](assessment/paths.json) · [320dp 过期结果](assessment/320-04-stale.png) · [320dp 确认回程](assessment/320-07-save-back-to-result.png) |
 | NAV-18 | Android 15 的 R08 360dp／100% 与 C07 320dp／200% 实点搜索结果的「更多」。两档依次取消重命名、删除确认和菜单，保留查询、结果位置和原键盘状态。常规档实输后缀从原光标续写。两档返回原会话的锚点位移均为 0px，草稿、会话文件和工作区数据保持。 [修前回执](history-current/before-360/observations.json) · [双档修复回执](history-current/README.md) |
 | NAV-19 附件 | Android 15 模拟器。两个会话都验过附件取消、行程文本返回与追加、系统相册取消。R08 在 320dp／200%、C07 在 360dp／100% 进一步从实际 Photo Picker 选中同一合成图片，经裁剪确认使用，各生成一条结果。原工作目标、卡片、草稿与滚动锚点保持。 [取消和文本](attachment-returns/paths.json) · [两会话确认回执](attachment-photo-apply/paths.json) · [R08 照片结果](attachment-photo-apply/320-R08-03-photo-receipt.png) |

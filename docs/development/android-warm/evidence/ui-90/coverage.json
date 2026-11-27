@@ -844,11 +844,12 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-handoff.png",
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
-        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
-        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。caf893b 补验了 320dp／200% 的缺项、过期和未安装回退，以及 vivo 的预填、返回及地图镜头。",
+        "remaining": "随 #90 最终集成 APK 统一回归。",
         "after": [
+          "nav16-current/README.md",
           "map-route-return/path.json",
           "map-route-return/01-missing-route-primary.png",
           "map-route-return/02-incomplete-queue-error.png",
@@ -871,11 +872,12 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-daynav.png",
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
-        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
-        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。caf893b 补验了 320dp／200% 的缺项、过期和未安装回退，以及 vivo 的预填、返回及地图镜头。",
+        "remaining": "随 #90 最终集成 APK 统一回归。",
         "after": [
+          "nav16-current/README.md",
           "map-route-return/path.json",
           "map-route-return/01-missing-route-primary.png",
           "map-route-return/02-incomplete-queue-error.png",
@@ -3192,11 +3194,12 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具。另用 Android 15 标准 APK，360dp／100%，从正常界面保存正式交通变更",
-        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。 同 Day 正式交通由步行改为打车后，旧队列保留进度但禁止发起导航或推进。过期后进入同 Day 的停留与交通，返回时原点保持。显式重新准备后才替换队列，新的首段方式为驾车。",
-        "remaining": "D52 缺项主操作仍需返修。真机高德预填和返回、地图镜头与大字复验。",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。 同 Day 正式交通由步行改为打车后，旧队列保留进度但禁止发起导航或推进。过期后进入同 Day 的停留与交通，返回时原点保持。显式重新准备后才替换队列，新的首段方式为驾车。caf893b 按 Figma 修复 D52，320dp／200% 从同日补齐正式交通后才可准备，未装回退、过期队列和重准备通过。vivo 真实预填 SOLANA 蓝色港湾、步行、回原队列不推进、显式到达推进一站并保留地图 Day、活动及拖动后的镜头。",
+        "remaining": "随 #90 最终集成 APK 统一回归。",
         "after": [
+          "nav16-current/README.md",
           "map-route-return/path.json",
           "map-route-return/01-missing-route-primary.png",
           "map-route-return/02-incomplete-queue-error.png",
@@ -4756,7 +4759,7 @@
       "id": "UI-20261124-D52",
       "title": "地点未齐时仍把准备队列作为主操作",
       "owner": "https://github.com/JunyeFu/Travel-with-me/issues/39",
-      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "disposition": "候选按已批准缺项状态返修并复验",
       "figma": [
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5883"
       ],
@@ -4768,9 +4771,10 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json"
       },
       "runtime": {
-        "result": "实测失败",
-        "observation": "点位条件不齐时仍把准备队列作为主操作。",
+        "result": "所列场景通过",
+        "observation": "修前把准备当作主操作。修后展示原因卡与补齐主操作，同日完成交通安排后才出现准备队列。",
         "after": [
+          "nav16-current/README.md",
           "map-route-return/path.json",
           "map-route-return/01-missing-route-primary.png",
           "map-route-return/02-incomplete-queue-error.png",
