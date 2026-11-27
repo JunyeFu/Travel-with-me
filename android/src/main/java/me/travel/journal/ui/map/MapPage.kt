@@ -161,7 +161,7 @@ fun MapPage(
                                 }
                             }, logoBottomInset = cardOverlap + 4.dp)
                         if (sdkState != AmapSdkState.Initialized) {
-                            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                            Column(Modifier.fillMaxSize().padding(bottom = 56.dp).verticalScroll(rememberScrollState())
                                 .padding(horizontal = 16.dp, vertical = if (compactSetup) 8.dp else 16.dp),
                                 verticalArrangement = Arrangement.spacedBy(
                                     if (compactSetup) 6.dp else gaps.verticalGapDp.dp, Alignment.CenterVertically),
@@ -196,6 +196,13 @@ fun MapPage(
                         } else if (map.content.markers.isEmpty() && map.places.isNotEmpty()) {
                             Text("当前日期还没有已核实坐标的地点", Modifier.align(Alignment.TopCenter).padding(12.dp), style = MaterialTheme.typography.bodySmall)
                         }
+                        // The SDK attribution stays below the overlay and above the place card.
+                        val scheduleInset = if (sdkState == AmapSdkState.Initialized) cardOverlap + 36.dp else 8.dp
+                        MapScheduleButton(
+                            count = map.places.size,
+                            onClick = { leave { scheduleOpen = true } },
+                            modifier = Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = scheduleInset),
+                        )
                     }
                     Column(Modifier.fillMaxWidth().heightIn(max = cardMaxHeight).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
@@ -205,11 +212,6 @@ fun MapPage(
                         Spacer(Modifier.height(4.dp))
                     }
                 }
-                MapScheduleButton(
-                    count = map.places.size,
-                    onClick = { leave { scheduleOpen = true } },
-                    modifier = Modifier.padding(start = 12.dp, bottom = 8.dp),
-                )
                 bottomBar()
             }
             if (scheduleOpen) {

@@ -101,6 +101,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | M02.day3 | Day 3 | SELF | STATE；selectedDay=Day 3；保持当前页面并同步所选日期标题 |
 | M02.day4 | Day 4 | SELF | STATE；selectedDay=Day 4；保持当前页面并同步所选日期标题 |
 | M02.marker | 亮马河标记 | SELF | STATE；selectedPlace=亮马河 |
+| M02.schedule | 地图左下角日程背包 | 地图日程 | OVERLAY；在高德署名上方，不占地点卡布局；返回保留日期、点位与镜头。 |
 | M02.nav | 打开导航 | AMAP_EXTERNAL | EXTERNAL；直接高德外链，预填当前目的地和出行方式；原生Intent待实现 |
 | M02.detail | 地点详情 | D_SHOW | NAVIGATE； |
 | M02.next | 下一站 | SELF | STATE；selectedPlace=蓝色港湾午餐 |
