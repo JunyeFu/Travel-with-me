@@ -1,21 +1,21 @@
 {
-  "source": "5b9212f773740099e4bafbdb09d4a7637f153c2c",
-  "apkSha256": "62670ed168d6834b6575fdf77cce695eed47e4276619b45ac95637991f4bef57",
+  "source": "dac5cb1053b7f1b7352f37cbc8ba3899682f987b",
+  "apkSha256": "6ebff402e007c965d8563d471c5dc7667911ab322c2d17c18ba3ec2db76dc078",
   "android": "15",
   "viewport": "840x1886",
   "fontScale": 2.0,
   "day1Bounds": {
     "backpack": [
       53,
-      825,
+      931,
       203,
-      951
+      1057
     ],
     "placeTitle": [
       148,
-      993,
+      1099,
       659,
-      1104
+      1210
     ],
     "bottomNav": [
       240,
@@ -28,7 +28,8 @@
     "backpackAbovePlaceCard": true,
     "day1Count2AndTopBack": true,
     "day2Count6AndPickSecond": true,
-    "androidBackRetainsSelection": true
+    "androidBackRetainsSelection": true,
+    "missingKeyRecoveryOpenedSdkCredentialAndCancelledBackToSameDay": true
   },
   "missingKeyActionSeparateFromBackpack": true
 }

@@ -1,6 +1,6 @@
 {
-  "source": "5b9212f773740099e4bafbdb09d4a7637f153c2c",
-  "apkSha256": "62670ed168d6834b6575fdf77cce695eed47e4276619b45ac95637991f4bef57",
+  "source": "dac5cb1053b7f1b7352f37cbc8ba3899682f987b",
+  "apkSha256": "6ebff402e007c965d8563d471c5dc7667911ab322c2d17c18ba3ec2db76dc078",
   "android": "14",
   "viewport": "1080x2400",
   "fontScale": 1.0,
@@ -30,24 +30,24 @@
     "day2Count6AndPickSecond": true,
     "androidBackRetainsSelection": true
   },
-  "mapPixelsBeforeAfterSchedule": {
-    "identical": true,
-    "hashes": [
-      "36fcfa21ffa611d9ee8e733aa3d5ab3df338582ee6b85f4b68d95257eb9504e5",
-      "36fcfa21ffa611d9ee8e733aa3d5ab3df338582ee6b85f4b68d95257eb9504e5"
-    ],
-    "region": [
-      36,
-      423,
-      1044,
-      1373
-    ]
-  },
   "externalMap": {
     "app": "com.autonavi.minimap",
     "destination": "紫光园(全国总店)",
     "origin": "我的位置",
     "retainedDay2SelectionAfterBack": true,
     "activeTurnByTurnTested": false
+  },
+  "mapPixelsBeforeAfterSchedule": {
+    "region": [
+      36,
+      423,
+      1044,
+      1373
+    ],
+    "hashes": [
+      "36fcfa21ffa611d9ee8e733aa3d5ab3df338582ee6b85f4b68d95257eb9504e5",
+      "36fcfa21ffa611d9ee8e733aa3d5ab3df338582ee6b85f4b68d95257eb9504e5"
+    ],
+    "identical": true
   }
 }
