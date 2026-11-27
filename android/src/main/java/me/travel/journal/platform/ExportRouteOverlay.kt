@@ -8,7 +8,6 @@ import android.graphics.Path
 import android.graphics.PathMeasure
 import android.graphics.PointF
 import android.graphics.RectF
-import kotlin.math.cos
 import kotlin.math.hypot
 import me.travel.journal.jsonNumber
 import me.travel.journal.modes
@@ -31,18 +30,12 @@ internal fun exportMapRoutes(sections: List<JSONObject>, locations: JSONObject, 
             if (from.getDouble(0) == to.getDouble(0) && from.getDouble(1) == to.getDouble(1)) return@mapNotNull null
             val route = event.optJSONObject("routeToNext")
             val leg = legs.firstOrNull { it.optString("from") == event.optString("id") && it.optString("to") == next.optString("id") }
-            val mode = if (plan == null) route?.optString("mode").orEmpty() else leg?.optString("mode").orEmpty()
+            val mode = leg?.optString("mode") ?: route?.optString("mode").orEmpty()
             if (mode !in modes) return@mapNotNull null
-            val roads = if (!includeRoads) emptyList() else if (plan != null && leg != null) {
+            // Legacy routeToNext.geometry has no bound query or destination activity ID.
+            val roads = if (includeRoads && leg != null) {
                 plannedRoads(leg, mode, fromLoc, toLoc, city)
-            } else {
-                val geometry = route?.optJSONObject("geometry")
-                if (geometry?.optString("mode") == mode && geometry.optString("source") in setOf("amap-web-service", "amap-sdk")) {
-                    readPaths(geometry.optJSONArray("paths")).takeIf { paths ->
-                        paths.isNotEmpty() && near(paths.first().first(), from) && near(paths.last().last(), to)
-                    }.orEmpty()
-                } else emptyList()
-            }
+            } else emptyList()
             ExportMapRoute(from, to, routeColor(event), roads)
         }
     }
@@ -65,12 +58,6 @@ private fun readPaths(paths: JSONArray?): List<List<JSONArray>> = (0 until (path
     val path = paths?.optJSONArray(index) ?: return@mapNotNull null
     val points = (0 until path.length()).map { path.optJSONArray(it) }
     if (points.size >= 2 && points.all { it != null && validCoordinates(it) }) points.filterNotNull() else null
-}
-
-private fun near(a: JSONArray, b: JSONArray): Boolean {
-    val lat = b.getDouble(1)
-    val x = (a.getDouble(0) - b.getDouble(0)) * cos(Math.toRadians(lat))
-    return hypot(x, a.getDouble(1) - lat) * 111_200 < 175 // Legacy paths can snap POIs to nearby roads.
 }
 
 // Web route-guidance.js daylight colors and time-slots.js representative hours.
