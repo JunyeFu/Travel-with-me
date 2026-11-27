@@ -1,0 +1,15 @@
+{
+  "source": "f078e211de97fe9a18df72e77ddea3d080abbfe0",
+  "apkSha256": "529996c30c1fa0e654ee93941c09b20798153e03232d48b1b41cd1f2ee2b20c1",
+  "widthDp": 320,
+  "systemFontScale": 2.0,
+  "createdThirdByUi": true,
+  "createdId": "c5949308-12df-4648-a7cf-e09e85d766e4",
+  "newIsCurrent": true,
+  "disabledAtThree": true,
+  "cancelKeptThree": true,
+  "confirmedOnlyThird": true,
+  "originalTwoRowsPreserved": true,
+  "activeFallback": "demo-trip-bj-may",
+  "createAvailableAgain": true
+}

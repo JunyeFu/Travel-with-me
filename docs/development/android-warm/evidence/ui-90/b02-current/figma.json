@@ -1,0 +1,24 @@
+{
+  "file": "p0ZtgkFgjlkdpqworzqkjr",
+  "page": "264:2806",
+  "source": "279:8485",
+  "corePreview": "558:6581",
+  "pickerSample": "335:6089",
+  "pickerCancel": "335:6093",
+  "pickerInvalid": "335:6091",
+  "restoreEntry": "279:8501",
+  "coreConfirm": "558:6650",
+  "coreCancel": "558:6648",
+  "sourceFeedback": "558:6656",
+  "zipPreview": "513:6306",
+  "presentationVerified": [
+    "核心 v6 样例打开替换核心行程确认，取消返回导入页",
+    "确认后行程与行程库显示同一导入结果",
+    "从行程库设置再次进入导入页，核心恢复点可预览、取消和确认",
+    "恢复后行程库重新显示旧标题；下一次恢复点预览显示替换前的标题",
+    "损坏 JSON 返回导入并提示",
+    "取消文件选择返回导入并提示",
+    "没有恢复点展示原页反馈",
+    "完整 ZIP 样例进入原完整备份预览"
+  ]
+}
