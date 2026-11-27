@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "540f38f3859a50719991506e4c46ec90469ebe64",
+  "apkSha256": "ba190e38e14e8d1b2754e45dbc78642b6557570251663769c6480babec6ae72b",
+  "widthDp": 320,
+  "fontScale": 2,
+  "tests": [
+    {
+      "source": "timeline",
+      "field": "内容",
+      "independentEditor": true,
+      "initialFieldFocused": true,
+      "cancelledToInline": true,
+      "sameDay": true,
+      "timelineAnchor": [
+        693,
+        1384,
+        756,
+        1440
+      ],
+      "mapCardScrollsToReadTitle": null,
+      "workspaceUnchanged": true
+    },
+    {
+      "source": "map",
+      "field": "名称",
+      "independentEditor": true,
+      "initialFieldFocused": true,
+      "confirmedOnlyTarget": true,
+      "sameDay": true,
+      "timelineAnchor": null,
+      "mapCardScrollsToReadTitle": 1,
+      "workspaceUnchanged": true
+    },
+    {
+      "source": "map",
+      "secondReadOnlyRow": true,
+      "cancelledToReadOnly": true,
+      "mapCardScrollsToReadTitle": 1,
+      "presentationUnchanged": true
+    }
+  ]
+}
