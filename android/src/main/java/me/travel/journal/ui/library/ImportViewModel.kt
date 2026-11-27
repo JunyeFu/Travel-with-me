@@ -439,6 +439,7 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
             "nameTarget" to value.nameTarget, "nameText" to value.nameText, "nameBack" to value.nameBack.name,
             "newName" to value.newName, "city" to value.city, "dayCount" to value.dayCount, "guide" to value.guide,
             "modelId" to value.modelId, "guideState" to value.guideState.name, "draftJson" to value.draftJson,
+            "placeEventId" to value.placeEventId, "placeQuery" to value.placeQuery.takeIf { value.placeEventId != null },
             "adoptedDurations" to JSONArray(value.adoptedDurations.toList()), "draftCoverAssetId" to value.draftCoverAssetId,
             "preview" to value.preview?.let { obj("label" to it.label, "candidateJson" to it.candidateJson, "tripNames" to JSONArray(it.tripNames), "activeTripId" to it.activeTripId) },
             "pickerTicket" to value.pickerTicket, "message" to value.message, "navigationPending" to value.navigationPending, "openTripId" to value.openTripId,
@@ -462,11 +463,14 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
             val entryStage = if (!o.has("draftBack") && stage == LibraryStage.import_trip && hasExistingImport)
                 LibraryStage.import_source else stage
             val legacyDraftBack = if (hasExistingImport) LibraryStage.import_source else LibraryStage.import_trip
+            val draftJson = text("draftJson")
+            val placeEventId = text("placeEventId").takeIf { entryStage == LibraryStage.adjust_details && draftJson != null }
             LibraryState(o.getString("entryId"), o.getString("sourceRoute"), entryStage, text("selectedTripId"),
                 o.getBoolean("menu"), o.getBoolean("deleting"), o.getString("nameTarget"), o.getString("nameText"), LibraryStage.valueOf(o.getString("nameBack")),
                 o.getString("newName"), o.getString("city"), o.getInt("dayCount"), o.getString("guide"), o.getString("modelId"),
-                if (phase == GuideState.receiving) GuideState.interrupted else phase, text("draftJson"),
+                if (phase == GuideState.receiving) GuideState.interrupted else phase, draftJson,
                 o.getJSONArray("adoptedDurations").let { a -> (0 until a.length()).map { a.getString(it) }.toSet() }, text("draftCoverAssetId"), preview,
+                placeEventId = placeEventId, placeQuery = if (placeEventId != null) text("placeQuery").orEmpty() else "",
                 pickerTicket = text("pickerTicket"), message = if (phase == GuideState.receiving) "提取已中断，请手动重试" else o.optString("message"),
                 navigationPending = o.getBoolean("navigationPending"), openTripId = text("openTripId"), moreRest = o.getBoolean("moreRest"),
                 createdTripId = text("createdTripId"), moreRestTripId = text("moreRestTripId"), nameBackMenu = o.getBoolean("nameBackMenu"),
