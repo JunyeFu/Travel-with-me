@@ -46,6 +46,18 @@
     "remaining": "在线地点结果和最终 APK",
     "evidence": "dayplan-current/README.md"
   },
+  "layerVerification": {
+    "beforeSource": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+    "afterSource": "d442b64ff2b90958bc218c1c373debc7bcc9cde6",
+    "standardApkSha256": "8755c49382bf1f89c602e477814d34af80eaf84586c87329d449f0358516ad0d",
+    "navigation": ["NAV-20", "NAV-23", "NAV-26"],
+    "libraryCancelCycles": 4,
+    "timelineRotateRecreations": 2,
+    "chatPhotoPickerCancelled": true,
+    "relatedIssue": 24,
+    "remaining": "系统回收进程、其余适用返修和真机",
+    "evidence": "layer-current/README.md"
+  },
   "android15": {
     "device": "Pixel_9a AVD",
     "api": 35,

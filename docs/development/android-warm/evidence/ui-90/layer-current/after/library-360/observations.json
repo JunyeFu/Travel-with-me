@@ -1,0 +1,51 @@
+{
+  "sourceCommit": "d442b64ff2b90958bc218c1c373debc7bcc9cde6",
+  "device": "TravelQa90Api35",
+  "apkSha256": "8755c49382bf1f89c602e477814d34af80eaf84586c87329d449f0358516ad0d",
+  "widthDp": 360,
+  "fontScale": 1,
+  "details": {
+    "selectedDraftRow": "祈年殿",
+    "selectedDraftEventId": "173005ad-30a0-4359-aaf1-8dfdad1d53cc",
+    "cycles": [
+      {
+        "cycle": 1,
+        "before": [
+          650,
+          307,
+          818,
+          370
+        ],
+        "after": [
+          650,
+          307,
+          818,
+          370
+        ],
+        "sameAnchor": true,
+        "searchPrefillMatchedSelectedEvent": true,
+        "draftNoWrite": true,
+        "workspaceNoWrite": true
+      },
+      {
+        "cycle": 2,
+        "before": [
+          650,
+          307,
+          818,
+          370
+        ],
+        "after": [
+          650,
+          307,
+          818,
+          370
+        ],
+        "sameAnchor": true,
+        "searchPrefillMatchedSelectedEvent": true,
+        "draftNoWrite": true,
+        "workspaceNoWrite": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "d442b64ff2b90958bc218c1c373debc7bcc9cde6",
+  "device": "TravelQa90Api35",
+  "apkSha256": "8755c49382bf1f89c602e477814d34af80eaf84586c87329d449f0358516ad0d",
+  "widthDp": 360,
+  "fontScale": 1,
+  "details": {
+    "startAnchor": "北城天坛第04站，更多",
+    "startBounds": [
+      798,
+      962,
+      861,
+      1025
+    ],
+    "observations": [
+      {
+        "afterRotation": "TimelineLayer1",
+        "expected": "TimelineLayer1",
+        "activityRecreated": 2
+      },
+      {
+        "cycle": 1,
+        "keyboardClosedOneLayer": false,
+        "anchor": [
+          798,
+          962,
+          861,
+          1025
+        ],
+        "sameAnchor": true,
+        "workspaceNoWrite": true
+      },
+      {
+        "cycle": 2,
+        "keyboardClosedOneLayer": true,
+        "anchor": [
+          798,
+          962,
+          861,
+          1025
+        ],
+        "sameAnchor": true,
+        "workspaceNoWrite": true
+      }
+    ]
+  }
+}
