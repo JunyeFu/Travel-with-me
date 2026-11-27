@@ -75,7 +75,7 @@
 | [W-A02 原生Agent执行器、取消与系统等待](cards/W-A02.md) | P2 | [W-A01](cards/W-A01.md)、[W-C03](cards/W-C03.md)、[W-D02](cards/W-D02.md)、[W-B04](cards/W-B04.md)、[W-M01](cards/W-M01.md) | 完成（原验收 3/3，原生 31/31，独立终审通过） |
 | [W-A03 F01—F30工具注册与同权行为](cards/W-A03.md) | P2/P3收口 | [W-A02](cards/W-A02.md)、[W-B01](cards/W-B01.md)、[W-B02](cards/W-B02.md)、[W-B04](cards/W-B04.md)、[W-U03](cards/W-U03.md)、[W-M02](cards/W-M02.md)、[W-M03](cards/W-M03.md)、[W-N03](cards/W-N03.md) | 完成（新增工具层 7/7、原能力回归 29/29，W-A04 接线接口已交付） |
 | [W-A04 探索聊天、结构化卡片与卡片动作](cards/W-A04.md) | P2/P3收口 | [W-A01](cards/W-A01.md)、[W-A02](cards/W-A02.md)、[W-A03](cards/W-A03.md)、[W-U03](cards/W-U03.md)、[W-B04](cards/W-B04.md)、[W-M02](cards/W-M02.md) | Figma 返工待验。原验收：完成（原验收与四项返工实测全勾，导入提示修后通过，终审通过） |
-| [W-N01 地图页面与高德单点交接](cards/W-N01.md) | P1/P3 | [W-V04](cards/W-V04.md)、[W-C02](cards/W-C02.md)、[W-U02](cards/W-U02.md)、[W-D04](cards/W-D04.md) | 原验收 4/4，日期条已修。待地图空态大字断行及三页 Figma 对照 |
+| [W-N01 地图页面与高德单点交接](cards/W-N01.md) | P1/P3 | [W-V04](cards/W-V04.md)、[W-C02](cards/W-C02.md)、[W-U02](cards/W-U02.md)、[W-D04](cards/W-D04.md) | 历史联合候选完成原生返工和模拟器验收，当前合成候选待复验及 vivo 交接 |
 | [W-N02 完整当天路线预填与就绪门槛](cards/W-N02.md) | P3 | [W-N01](cards/W-N01.md)、[W-B03](cards/W-B03.md) | A_NAV 摘要待补日期序号，正常及过期态待视觉验收。原卡 3/3、vivo 5/5 |
 | [W-N03 当天逐站队列、进度与外部返回](cards/W-N03.md) | P3 | [W-D01](cards/W-D01.md)、[W-N01](cards/W-N01.md)、[W-N02](cards/W-N02.md) | Figma 返工待验。原验收：完成（原卡 3/3，vivo 真机返回保持当前站，确认后只推进一站） |
 | [W-Q01 全能力同权与既有回归对照](cards/W-Q01.md) | P4 | [W-A04](cards/W-A04.md)、[W-N03](cards/W-N03.md)、[W-M03](cards/W-M03.md) | 完成（八项增量逐项核对，同输入草稿和封面实测 1/1，原基线按各自候选留存） |
