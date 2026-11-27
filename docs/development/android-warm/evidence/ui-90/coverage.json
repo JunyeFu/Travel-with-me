@@ -175,8 +175,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -187,7 +187,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },
@@ -203,8 +205,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -215,7 +217,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },
@@ -231,8 +235,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -243,7 +247,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },
@@ -542,8 +548,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -554,7 +560,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },
@@ -570,8 +578,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -582,7 +590,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },
@@ -1816,8 +1826,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -1828,7 +1838,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },
@@ -2164,8 +2176,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -2176,7 +2188,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },
@@ -3076,10 +3090,10 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-independent-review.md"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 15 标准 APK，360dp／100%，北京同一活动，无高德 SDK Key",
-        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。",
-        "remaining": "批准原型的 D_EDIT→A_CUSTOM→D_EDIT 返回层与当前第二条自定义页直接退回 D_SHOW 有差异，归 #23。窄屏大字、原生地图标记和镜头待验。",
+        "observation": "H01 和 M02 共享亮马河漫步两条自定义信息。点空白提交并收起，重开显示同一内容，活动图标取消或确认作用于同一活动。H01 返回原滚动，M02 返回 Day 3 所选活动。 原第二条直接取消回 D_SHOW 符合原型。9d4abe3 双档通过第一条经 D_EDIT 字段独立编辑并正确取消、确认，第二条取消回只读，同时保留 Day 3 和来源对象。",
+        "remaining": "真实高德地图标记和镜头，以及最终候选回归待验。",
         "after": [
           "detail-return/path.json",
           "detail-return/00-icon-library.png",
@@ -3090,7 +3104,9 @@
           "detail-return/05-map-two-readonly.png",
           "detail-return/06-full-editor.png",
           "detail-return/06b-cancelled-to-readonly.png",
-          "detail-return/07-map-return.png"
+          "detail-return/07-map-return.png",
+          "custom-detail-current/after-360/observations.json",
+          "custom-detail-current/after-320/observations.json"
         ]
       }
     },

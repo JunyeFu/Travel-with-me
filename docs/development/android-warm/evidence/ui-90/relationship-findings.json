@@ -4,29 +4,31 @@
     {
       "navigationId": "NAV-15",
       "finding": "自定义编辑父层",
-      "status": "待修",
-      "runtime": "Android 15、360dp／100%、同一标准 APK、无高德 SDK Key",
+      "status": "修后应用回程已验",
+      "runtime": "Android 15、360dp／100% 和 320dp／200%、标准 APK，使用无高德 SDK Key 的合成数据",
       "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/23",
-      "approved": "地图进入同一地点。D_SHOW → D_EDIT → A_CUSTOM。取消回 D_EDIT，重开确认到 D_SHOW。",
-      "observed": "在地图入口打开同一地点后，已存第二条自定义行直接打开 A_CUSTOM。修改后取消回 D_SHOW，两条已存数据不动，页面没有内联编辑框。",
+      "approved": "第一条从 D_SHOW 进入 D_EDIT，点名称或内容打开 A_CUSTOM，取消回 D_EDIT。第二条可从 D_SHOW 直接打开 A_CUSTOM，取消回 D_SHOW。完成统一回 D_SHOW。",
+      "observed": "原记录从第二条直接进入并回 D_SHOW，符合该入口。d34f180 实际缺失第一条 D_EDIT 字段打开 A_CUSTOM 的动作。9d4abe3 修后共 6 个分支通过。",
       "reproduction": [
-        "地图选择 Day 3",
-        "点日程背包选亮马河漫步并打开详情",
-        "准备两条有效自定义信息",
-        "点第二条进入独立面板并改动内容",
-        "顶部返回后检查父编辑层和已存两条记录"
+        "在行程 Day 3 打开亮马河漫步",
+        "点已存第一条进入内联状态",
+        "点内容，核对是否进入独立编辑并聚焦相应字段",
+        "在独立编辑中修改后逐层返回，核对已存数据和来源"
       ],
       "acceptance": "独立面板由编辑行进入，取消时只丢本层未提交修改并回到原行的编辑层，保留目的活动、原稿和进入来源。确认、再开及两根返回分别实测。",
       "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-nav14-15-23.json",
       "kotlin": [
-        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt#L174",
-        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryModel.kt#L335"
+        "https://github.com/JunyeFu/Travel-with-me/blob/9d4abe34d2ed91b5faa1b473cbe1e817783f6f2e/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt",
+        "https://github.com/JunyeFu/Travel-with-me/blob/9d4abe34d2ed91b5faa1b473cbe1e817783f6f2e/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryModel.kt"
       ],
       "runtimeEvidence": [
         "detail-return/path.json",
         "detail-return/05-map-two-readonly.png",
         "detail-return/06-full-editor.png",
-        "detail-return/06b-cancelled-to-readonly.png"
+        "detail-return/06b-cancelled-to-readonly.png",
+        "custom-detail-current/before-360/observations.json",
+        "custom-detail-current/after-360/observations.json",
+        "custom-detail-current/after-320/observations.json"
       ]
     },
     {

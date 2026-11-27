@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "d34f18038ae1fbd60a6625292a83ed2aaafd8249",
+  "apkSha256": "d437fb92b33c68f350588bb3d6fed602de395161ab75fe4af12fc6b9f80c05da",
+  "widthDp": 360,
+  "fontScale": 1,
+  "tests": [
+    {
+      "source": "timeline",
+      "field": "内容",
+      "independentEditor": false,
+      "workspaceUnchanged": true
+    }
+  ]
+}

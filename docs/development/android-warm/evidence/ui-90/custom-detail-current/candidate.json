@@ -1,0 +1,32 @@
+{
+  "androidApi": 35,
+  "standardPackage": "me.travel.journal",
+  "equalManifestAssetsNativeLibraries": 188,
+  "profiles": {
+    "before-360": {
+      "sourceCommit": "d34f18038ae1fbd60a6625292a83ed2aaafd8249",
+      "apkSha256": "d437fb92b33c68f350588bb3d6fed602de395161ab75fe4af12fc6b9f80c05da",
+      "widthDp": 360,
+      "fontScale": 1,
+      "cases": 1,
+      "screenshots": 2
+    },
+    "after-360": {
+      "sourceCommit": "9d4abe34d2ed91b5faa1b473cbe1e817783f6f2e",
+      "apkSha256": "49a94a58f3adb74a5a91cb9a52076f431b505c3e25e43039fe2526340aeab76a",
+      "widthDp": 360,
+      "fontScale": 1,
+      "cases": 3,
+      "screenshots": 9
+    },
+    "after-320": {
+      "sourceCommit": "9d4abe34d2ed91b5faa1b473cbe1e817783f6f2e",
+      "apkSha256": "49a94a58f3adb74a5a91cb9a52076f431b505c3e25e43039fe2526340aeab76a",
+      "widthDp": 320,
+      "fontScale": 2,
+      "cases": 3,
+      "screenshots": 9
+    }
+  },
+  "newRowRegression": "new-360/observations.json"
+}
