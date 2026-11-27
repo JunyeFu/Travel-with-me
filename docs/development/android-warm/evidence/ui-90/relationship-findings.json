@@ -364,6 +364,20 @@
     },
     {
       "navigationId": "NAV-25",
+      "finding": "共用坐标的选择活动弹层标题被顶部左圆角裁切，原型缺对应状态",
+      "status": "已定位，待修",
+      "runtime": "vivo Android 14、360dp／100%、标准候选 d356cd5 的高德原生地图",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+      "observed": "两条同坐标测试活动均可选，取消和第二条详情回程正确。弹层标题未设内边距，1080×2400 的实图左下角第一个字被圆角裁切。Figma 暖色主页面未找到对应选择层，默认地图标记交互没有弹层目标。",
+      "approved": "共用坐标点击标记后选择具体活动，关闭弹层和详情返回保留原地图上下文。标题在圆角内清晰完整。",
+      "reproduction": ["为同一天两条测试活动设同坐标", "点击真机高德同坐标标记", "观察标题左侧并实点第二条", "进入详情并逐层返回"],
+      "acceptance": "复用标准弹层标题安全间距，正常与 320dp／200% 的实拍标题均完整。Figma 同步覆盖层、取消、择活动和返回。保留当前已验收的按日、点位与真实地图回程。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2960",
+      "kotlin": ["https://github.com/JunyeFu/Travel-with-me/blob/d356cd509a33603f02f02fc03ad9df3d5ac8eec1/android/src/main/java/me/travel/journal/ui/map/MapPage.kt#L96"],
+      "runtimeEvidence": ["assessment-map-current/live-vivo/02-same-coordinate-chooser.png", "assessment-map-current/live-vivo/04-return-to-selected-place.png", "assessment-map-current/live-vivo/observations.json"]
+    },
+    {
+      "navigationId": "NAV-25",
       "finding": "大字号缺 SDK 首屏隐藏服务配置",
       "status": "待修",
       "defectId": "UI-20261124-D39",

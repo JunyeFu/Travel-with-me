@@ -3616,8 +3616,12 @@
         "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。 Android 15 320dp／200%、360dp／100% 用两个非空行程和非默认点位复验。切换行程清除另一行程点位，地图详情返回保持原点。同行程底栏保留地图独立 Day 和点，顶部地图按行程页 Day 切换。 行程及日期一致时，顶部地图保留原点。 从同日 T05 的底栏地图返回时，选中活动重置为首项。经 H01 底栏的配对对照保留第二项。此差异归 #111。",
         "mapOverlayRetest": "vivo Android 14 同包通过真实底图、背包选第二站及日程系统返回。返回前后同一地图区域像素一致；320dp／200% 同包通过无 SDK 配置入口、取消逐层回地图及日程回程。",
         "assessmentMapRetest": "d356cd5 的 T05 底栏与 H01 共用地图上下文。Android 15 双档通过同日、独立日期、跨行程及顶部子地图回程；原生验收覆盖已删除点位。Figma 实点顶部子地图、日程和详情逐层返回、缺凭据恢复及独立地图保留原日和原点；北京切杭州同步目标行程。",
-        "remaining": "用最终候选复验真实高德同坐标活动、跨行程切换。",
+        "liveAssessmentMapRetest": "d356cd5 在 vivo 360dp／100% 的真实高德地图点同坐标标记，验证取消、第二条活动详情回程、评估子地图、独立底栏以及北京切杭州。临时行程未改，原工作区已恢复。",
+        "remaining": "同坐标选择弹层标题裁切，Figma 缺交互态，归 #37。最终候选需复验修后弹层及大字真机。",
         "after": [
+          "assessment-map-current/live-vivo/observations.json",
+          "assessment-map-current/live-vivo/02-same-coordinate-chooser.png",
+          "assessment-map-current/live-vivo/06-cross-trip-hangzhou.png",
           "assessment-map-current/after-360/observations.json",
           "assessment-map-current/after-320/observations.json",
           "assessment-map-current/native.json",

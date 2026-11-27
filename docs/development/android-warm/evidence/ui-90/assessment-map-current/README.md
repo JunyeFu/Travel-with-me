@@ -12,4 +12,10 @@ Figma 修前的顶部入口进入普通地图。修后从 T05 Day 2 打开带左
 
 地点详情的回程通过。详情中仍有一处固定的 Day 3 日期标签，归 #23 跟踪。Kotlin 从活动自己的日期与时段生成标签。 [Figma 日期层](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3627) · [地点详情修复卡](https://github.com/JunyeFu/Travel-with-me/issues/23)
 
-两档装同一标准 APK；此处使用无 Android 地图 SDK Key 的隔离设备，实际地图底图在此前 vivo 阶段有独立证据。 [360dp 回执](after-360/observations.json) · [320dp 回执](after-320/observations.json) · [vivo 底图阶段](../backpack-overlay/README.md)
+两个模拟器档使用同一标准 APK 和无 SDK Key 的隔离设备。 [360dp 回执](after-360/observations.json) · [320dp 回执](after-320/observations.json) · [vivo 底图阶段](../backpack-overlay/README.md)
+
+## vivo 真实地图
+
+同一候选在 vivo 原生高德地图点北京 Day 2 的共用标记，弹出两条活动。系统返回取消后仍在 Day 2。再次打开择第二条并往返详情，仍保留第二条。从评估 Day 1 打开子地图返回后，底栏地图仍是独立 Day 2 和第二条。再经评估切到杭州 Day 1，原生底图与地点卡均转到杭州，清除北京点位。测试使用临时合成行程，原工作区已恢复。 [活动选择](live-vivo/02-same-coordinate-chooser.png) · [第二条详情](live-vivo/03-second-activity-detail.png) · [返回原选](live-vivo/04-return-to-selected-place.png) · [评估子地图](live-vivo/05-assessment-child.png) · [杭州底图](live-vivo/06-cross-trip-hangzhou.png) · [实机回执](live-vivo/observations.json)
+
+同坐标弹层标题贴左顶圆角，有裁切。暖色 Figma 主页面没有对应弹层和标记动作。归地图返修卡跟踪。 [#37](https://github.com/JunyeFu/Travel-with-me/issues/37)
