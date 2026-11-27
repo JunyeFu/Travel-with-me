@@ -54,7 +54,6 @@ import me.travel.journal.ui.itinerary.*
 import me.travel.journal.ui.settings.*
 import me.travel.journal.ui.map.MapPage
 import me.travel.journal.ui.map.AmapPrivacyConsent
-import me.travel.journal.ui.map.AmapSdkState
 import me.travel.journal.ui.map.AmapSdkView
 import me.travel.journal.ui.map.DefaultNavigationPage
 import me.travel.journal.ui.map.SingleHandoffPage
@@ -158,7 +157,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     }
     fun connectionOutcome(test: ServiceTest, leaving: Boolean = false): AgentConnectionOutcome? = when (test.phase) {
         TestPhase.Idle, TestPhase.Running -> if (leaving) AgentConnectionOutcome.cancelled else null
-        TestPhase.Ready -> if (test.provider == Provider.AMapSdk) AgentConnectionOutcome.initialized else AgentConnectionOutcome.connected
+        TestPhase.Ready -> if (test.provider == Provider.AMapSdk) AgentConnectionOutcome.authorized else AgentConnectionOutcome.connected
         TestPhase.Cancelled -> AgentConnectionOutcome.cancelled
         TestPhase.NotConfigured -> AgentConnectionOutcome.notConfigured
         TestPhase.NeedsInput -> AgentConnectionOutcome.needsInput
@@ -290,13 +289,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     }
     @Composable fun mapContent(tripId: String?, dayId: String?, eventId: String?, childRoute: JournalRoute?) {
         val child = childRoute != null
-        val sdkTestEntry = if (childRoute?.sourceRoute == "A_SDK") navigation.stack.dropLast(1).lastOrNull()
-            ?.takeIf { it.screen == JournalScreen.ConnectionTest && it.provider == Provider.AMapSdk.name }
-            ?.let(navigation::entryKey) else null
         if (tripId == null) {
-            LaunchedEffect(sdkTestEntry) {
-                sdkTestEntry?.let { finishConnection(it, Provider.AMapSdk, AgentConnectionOutcome.needsInput) }
-            }
             WarmFormPage("地图", Modifier.fillMaxSize(), onBack = if (child) ({ close() }) else null) { Text("还没有可查看的行程") }
         }
         else MapPage(ctx, model.navigationActions, model.amapSdk, model.credentials, MapSelection(tripId, dayId, eventId),
@@ -314,16 +307,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             modifier = Modifier.fillMaxSize().systemBarsPadding(),
             sourceRoute = childRoute?.sourceRoute ?: "M02", onBack = if (child) ({ close() }) else null,
             bottomBar = { if (!child) WarmRootBar(navigation.root, ::switchRoot) },
-            privacyAgreed = amapPrivacyAgreed,
-            onSdkState = sdkTestEntry?.let { entryKey -> { state ->
-                val outcome = when (state) {
-                    AmapSdkState.Initialized -> AgentConnectionOutcome.initialized
-                    AmapSdkState.NotConfigured, AmapSdkState.RequiresConfiguration -> AgentConnectionOutcome.notConfigured
-                    AmapSdkState.InitializationFailed, AmapSdkState.RestartRequired -> AgentConnectionOutcome.failed
-                    AmapSdkState.PrivacyRequired -> null
-                }
-                outcome?.let { finishConnection(entryKey, Provider.AMapSdk, it) }
-            } })
+            privacyAgreed = amapPrivacyAgreed)
     }
     @Composable fun dayRoutePanel(route: JournalRoute) {
         pages.SaveableStateProvider(route.entryId) {
@@ -713,7 +697,8 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             val testProvider = settingsRoute.provider?.takeIf { settingsRoute.screen == JournalScreen.ConnectionTest }?.let(Provider::valueOf)
             val test = settings.test
             LaunchedEffect(entryKey, test, settings.page) {
-                if (testProvider == test.provider && settings.page == SettingsPage.A_TEST) {
+                val testPage = if (testProvider == Provider.AMapSdk) SettingsPage.A_SDK else SettingsPage.A_TEST
+                if (testProvider == test.provider && settings.page == testPage) {
                     connectionOutcome(test)?.let { finishConnection(entryKey, test.provider, it) }
                 }
             }
@@ -729,6 +714,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 onNavigationSettings = { _ -> navigation.open(JournalScreen.DefaultNavigation, sourceRoute = "P09") },
                 onOpenMap = { source -> navigation.open(JournalScreen.EventMap, source.tripId ?: navigation.selections.getValue(WarmRootDestination.map).tripId,
                     source.dayId, sourceRoute = "A_SDK") }, modifier = Modifier.fillMaxSize().systemBarsPadding(),
+                sdkSession = model.amapSdk, amapPrivacyAgreed = amapPrivacyAgreed,
                 onLeaveTest = { leaving ->
                     if (leaving.provider == testProvider) connectionOutcome(leaving, leaving = true)?.let {
                         finishConnection(entryKey, leaving.provider, it)

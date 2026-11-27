@@ -55,7 +55,6 @@ fun MapPage(
     sourceRoute: String = "M02",
     onBack: (() -> Unit)? = null,
     bottomBar: @Composable () -> Unit = {},
-    onSdkState: ((AmapSdkState) -> Unit)? = null,
     privacyAgreed: MutableState<Boolean> = rememberSaveable { mutableStateOf(false) },
 ) = key(selection.tripId) {
     val core by actions.workspace.collectAsStateWithLifecycle()
@@ -160,7 +159,6 @@ fun MapPage(
                         AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
                             onState = { state ->
                                 sdkState = state
-                                onSdkState?.invoke(state)
                             }, onPickEvent = { id ->
                                 map.places.find { it.ref.eventId == id }?.let { place ->
                                     if (map.places.count { it.coordinate == place.coordinate } > 1) sharedMarkerId = id

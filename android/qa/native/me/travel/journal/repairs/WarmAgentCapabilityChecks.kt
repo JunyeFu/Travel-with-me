@@ -263,11 +263,18 @@ object WarmAgentCapabilityChecks {
                 val failed = g.openHandoff("testConnection", obj("provider" to provider.name))
                 check(connection.suggestPlaces(AmapPlaceInput("失败对照")) is AmapResult.Failed)
                 val didFail = finish(failed, success.copy(outcome = AgentConnectionOutcome.failed), "failed")
+                val sdk = g.openHandoff("testConnection", obj("provider" to Provider.AMapSdk.name))
+                val sdkAuthorized = AgentHandoffReceipt.ConnectionTestFinished(Provider.AMapSdk, AgentConnectionOutcome.authorized)
+                val sdkRecorded = finish(sdk, sdkAuthorized, "tested")
+                val afterSdk = g.conversations.store.state.value
+                val sdkDuplicateRejected = !g.runner.completeNativeHandoff(sdk, sdkAuthorized).accepted &&
+                    afterSdk == g.conversations.store.state.value
                 record("A03-F24-native-test-receipts-safe-owned-and-durable",
-                    recorded && didCancel && didFail && wrong && duplicate && g.core() == before &&
+                    recorded && didCancel && didFail && wrong && duplicate && sdkRecorded && sdkDuplicateRejected && g.core() == before &&
                         !g.conversations.store.file.readText().contains(keyFixture),
                     obj("completed" to recorded, "cancelled" to didCancel, "failed" to didFail,
-                        "wrongOwnerRejected" to wrong, "duplicateRejected" to duplicate))
+                        "wrongOwnerRejected" to wrong, "duplicateRejected" to duplicate,
+                        "sdkAuthorizationRecorded" to sdkRecorded, "sdkDuplicateRejected" to sdkDuplicateRejected))
             } finally { nativeTest.dispatcher.executorService.shutdown() }
 
             val importArgs = obj("operation" to "importJson")

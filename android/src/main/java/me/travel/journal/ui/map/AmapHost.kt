@@ -31,29 +31,35 @@ enum class AmapSdkState { NotConfigured, RequiresConfiguration, PrivacyRequired,
 
 /** One instance per process, owned with the clients. Key never enters map content or saved UI state. */
 class AmapSdkSession(private val sdkKey: () -> String?) {
-    private var initializedKey: String? = null
-    private var initializedRevision: Int? = null
+    private var activeKey: String? = null
+    private var activeRevision: Int? = null
+    private var mapInitialized = false
     private var changed = false
 
-    fun prepare(privacy: AmapPrivacyConsent, initialize: (String) -> Unit): AmapSdkState = prepareCurrent(privacy, null, initialize)
+    fun prepare(privacy: AmapPrivacyConsent, initialize: (String) -> Unit): AmapSdkState = prepareMap(privacy, null, initialize)
 
     fun prepare(privacy: AmapPrivacyConsent, credentialRevision: Int, initialize: (String) -> Unit): AmapSdkState =
-        prepareCurrent(privacy, credentialRevision, initialize)
+        prepareMap(privacy, credentialRevision, initialize)
 
-    private fun prepareCurrent(privacy: AmapPrivacyConsent, revision: Int?, initialize: (String) -> Unit): AmapSdkState {
+    private fun prepareMap(privacy: AmapPrivacyConsent, revision: Int?, initialize: (String) -> Unit): AmapSdkState =
+        withKey(privacy, revision) { key ->
+            if (!mapInitialized) {
+                initialize(key)
+                mapInitialized = true
+            }
+        }
+
+    internal fun withKey(privacy: AmapPrivacyConsent, revision: Int?, use: (String) -> Unit): AmapSdkState {
         val secret = try { sdkKey()?.takeIf(String::isNotBlank) }
             catch (_: IOException) { return AmapSdkState.RequiresConfiguration }
-        if (initializedKey != null && secret != initializedKey) changed = true
-        if (initializedRevision != null && revision != null && initializedRevision != revision) changed = true
+        if (activeKey != null && secret != activeKey) changed = true
+        if (activeRevision != null && revision != null && activeRevision != revision) changed = true
         if (secret == null) return AmapSdkState.NotConfigured
         if (changed) return AmapSdkState.RestartRequired
         if (!privacy.accepted) return AmapSdkState.PrivacyRequired
-        if (initializedKey == null) {
-            initialize(secret)
-            initializedKey = secret
-            initializedRevision = revision
-        }
-        if (initializedRevision == null && revision != null) initializedRevision = revision
+        use(secret)
+        activeKey = secret
+        if (activeRevision == null) activeRevision = revision
         return AmapSdkState.Initialized
     }
 }

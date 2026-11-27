@@ -14,12 +14,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -41,6 +43,8 @@ import me.travel.journal.title
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.library.LibraryIcons
 import me.travel.journal.ui.map.AmapSdkState
+import me.travel.journal.ui.map.AmapSdkSession
+import me.travel.journal.ui.map.AmapPrivacyConsent
 import me.travel.journal.ui.media.AssetPhoto
 import me.travel.journal.ui.media.MediaPage
 import me.travel.journal.ui.media.MediaPreviewLabels
@@ -73,6 +77,7 @@ fun SettingsHost(
     onOpenMap: (SettingsSource) -> Unit,
     modifier: Modifier = Modifier,
     sdkState: AmapSdkState? = null, sdkCredentialRevision: Int? = null,
+    sdkSession: AmapSdkSession? = null, amapPrivacyAgreed: MutableState<Boolean>? = null,
     onLeaveTest: ((ServiceTest) -> Unit)? = null,
     onLibraryImport: (() -> Unit)? = null,
     onLibraryManage: (() -> Unit)? = null,
@@ -87,7 +92,7 @@ fun SettingsHost(
     val bubbleColors by model.bubbleColors.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     fun back() {
-        if (model.page == SettingsPage.A_TEST && !model.busy) onLeaveTest?.invoke(model.test)
+        if ((model.page == SettingsPage.A_TEST || model.page == SettingsPage.A_SDK) && !model.busy) onLeaveTest?.invoke(model.test)
         model.back()?.let(onReturn)
     }
     val mediaId = model.mediaId
@@ -281,7 +286,7 @@ fun SettingsHost(
                     else WarmActionButton("选择模型", { scope.launch { model.openModel() } }, Modifier.fillMaxWidth())
                 } else {
                     if (shown.provider == Provider.AMapWeb) WarmInput(model.webQuery, model::updateWebQuery, "地点查询词", enabled = shown.phase != TestPhase.Running)
-                    else WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" })
+                    else if (shown.provider == Provider.DeepSeek) WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" })
                     Text(shown.message, style = MaterialTheme.typography.bodyLarge,
                         color = if (shown.phase == TestPhase.Failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
                     shown.modelId?.let { WarmInfoRow("本次模型", it) }
@@ -290,18 +295,41 @@ fun SettingsHost(
         }
         SettingsPage.A_SDK -> SdkBindingPage(ctx, modifier,
             sdkText(states[Provider.AMapSdk], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)),
-            onBack = ::back, onConfigure = { model.openKey(Provider.AMapSdk) }, onValidate = { onOpenMap(model.source) })
+            onBack = ::back, onConfigure = { model.openKey(Provider.AMapSdk) }, onValidate = { onOpenMap(model.source) },
+            test = model.test.takeIf { it.provider == Provider.AMapSdk },
+            canVerify = sdkSession != null && amapPrivacyAgreed != null && states[Provider.AMapSdk] == CredentialState.Configured,
+            needsPrivacy = amapPrivacyAgreed?.value != true,
+            onVerify = {
+                if (sdkSession != null && amapPrivacyAgreed != null) {
+                    amapPrivacyAgreed.value = true
+                    model.runSdkTest(ctx, sdkSession, AmapPrivacyConsent(shown = true, includesAmapPolicy = true, agreed = true))
+                }
+            }, onCancel = { model.cancelTest() })
     }
 }
 
 @Composable
 private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
     onBack: () -> Unit, onConfigure: () -> Unit, onValidate: () -> Unit,
+    test: ServiceTest?, canVerify: Boolean, needsPrivacy: Boolean, onVerify: () -> Unit, onCancel: () -> Unit,
 ) {
     val binding by produceState<InstalledBinding?>(null, ctx.packageName) {
         value = withContext(Dispatchers.IO) { InstalledBinding.read(ctx) }
     }
     val clipboard = LocalClipboardManager.current
+    val uriHandler = LocalUriHandler.current
+    var showPrivacy by rememberSaveable { mutableStateOf(false) }
+    val verifying = test?.phase == TestPhase.Running
+    if (showPrivacy) AlertDialog(onDismissRequest = { showPrivacy = false },
+        title = { Text("高德地图隐私说明") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("高德地图 Android SDK 由北京高德图强科技有限公司提供。验证 Key 会向高德发送固定测试地名。SDK 按其政策处理应用、设备及网络信息。")
+                WarmActionButton("高德地图开放平台隐私权政策", { uriHandler.openUri("https://lbs.amap.com/pages/privacy/") },
+                    style = WarmActionStyle.text)
+            }
+        }, confirmButton = { WarmActionButton("同意并验证", { showPrivacy = false; onVerify() }) },
+        dismissButton = { WarmActionButton("取消", { showPrivacy = false }, style = WarmActionStyle.text) })
     val packageName = binding?.packageName ?: ctx.packageName
     val fingerprints = binding?.sha1.orEmpty()
     val codeStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace)
@@ -342,9 +370,13 @@ private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
             if (copyFeedback.isNotEmpty()) Text(copyFeedback, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 style = MaterialTheme.typography.bodySmall)
         }
-        Text(status, style = MaterialTheme.typography.bodySmall)
-        WarmActionButton("配置Android SDK Key", onConfigure, style = WarmActionStyle.tonal)
-        WarmActionButton("打开地图验证", onValidate)
+        Text(test?.takeIf { it.phase != TestPhase.Idle }?.message ?: status,
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium,
+            color = if (test?.phase == TestPhase.Failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+        WarmActionButton("配置Android SDK Key", onConfigure, style = WarmActionStyle.tonal, enabled = !verifying)
+        if (verifying) WarmActionButton("取消测试", onCancel, style = WarmActionStyle.tonal)
+        else WarmActionButton("验证 SDK Key", { if (needsPrivacy) showPrivacy = true else onVerify() }, enabled = canVerify)
+        WarmActionButton("打开地图验证", onValidate, enabled = !verifying)
     }
 }
 
@@ -392,7 +424,7 @@ private fun credentialText(state: CredentialState?) = when (state) {
 }
 private fun sdkText(credential: CredentialState?, state: AmapSdkState?, reportedRevision: Int?, currentRevision: Int): String {
     if (credential != CredentialState.Configured) return credentialText(credential)
-    if (reportedRevision != currentRevision) return "当前SDK配置尚未验证，请打开地图"
+    if (reportedRevision != currentRevision) return "Android SDK Key 已配置，等待验证"
     return when (state) {
         AmapSdkState.NotConfigured -> "Android SDK未配置"
         AmapSdkState.RequiresConfiguration -> "Android SDK凭据无法读取"

@@ -365,10 +365,12 @@ class ToolRegistry(
                 require(request.kind == AgentSystemKind.connectionTest && args.getString("provider") == receipt.provider.name)
                 require(receipt.outcome != AgentConnectionOutcome.connected || receipt.provider != Provider.AMapSdk)
                 require(receipt.outcome != AgentConnectionOutcome.initialized || receipt.provider == Provider.AMapSdk)
+                require(receipt.outcome != AgentConnectionOutcome.authorized || receipt.provider == Provider.AMapSdk)
                 detail.put("provider", receipt.provider.name).put("outcome", receipt.outcome.name)
                 when (receipt.outcome) {
                     AgentConnectionOutcome.connected -> "tested" to "连接测试成功"
                     AgentConnectionOutcome.initialized -> "initialized" to "地图 SDK 已初始化"
+                    AgentConnectionOutcome.authorized -> "tested" to "Android SDK Key 鉴权通过"
                     AgentConnectionOutcome.cancelled -> "cancelled" to "连接测试已取消"
                     AgentConnectionOutcome.notConfigured -> "failed" to "服务尚未配置，请在原生页面填写"
                     AgentConnectionOutcome.needsInput -> "failed" to "连接测试缺少必要输入"
