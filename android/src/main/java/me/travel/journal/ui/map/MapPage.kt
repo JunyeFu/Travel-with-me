@@ -132,7 +132,7 @@ fun MapPage(
             // Keep room for the map viewport when the large-text card needs to scroll.
             val needsConfiguration = sdkState == AmapSdkState.NotConfigured || sdkState == AmapSdkState.RequiresConfiguration
             val compactSetup = needsConfiguration && (maxWidth <= 320.dp || LocalDensity.current.fontScale * gaps.fontScale >= 1.6f)
-            val cardMaxHeight = maxHeight * if (compactSetup) .35f else .40f
+            val cardMaxHeight = maxHeight * if (compactSetup) .29f else .40f
             val dates = listOf(null to "全部") + map.days.map { it.id to it.label } +
                 if (map.hasUnscheduled || selection.dayId == "") listOf("" to "未排期") else emptyList()
             Column(Modifier.fillMaxSize()) {
