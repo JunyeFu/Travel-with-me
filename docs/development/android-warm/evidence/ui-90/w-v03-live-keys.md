@@ -16,3 +16,5 @@
 在同一标准 APK 的 Android 15 专用模拟器上，在启动 SDK 前先写入合成无效 SDK Key，再冷启动。过滤后的供应商日志包含 `INVALID_USER_KEY`，地图区实际为黑屏。Web 端已有用户可见的 `10001` 回执，SDK 分支目前还缺用户可见的恢复反馈。
 
 试验构建以已公开的地图加载监听和截图回调的渲染状态尝试触发恢复提示。两个候选均通过构建，实际无效 SDK Key 场景仍为黑屏，提示未出现。相关实现保存在本地诊断分支 `codex/v03-sdk-load-observation`，标准集成源码和设备恢复至 `4a28d91` 对应版本。 [SDK 地图渲染状态接口](https://a.amap.com/lbs/static/unzip/Android_Map_Doc/3D/com/amap/api/maps/AMap.OnMapScreenShotListener.html)
+
+第三次使用本地诊断构建 `5a76fb3` 注册 SDK `ExceptionLogger`。同一 Android 15 AVD 使用另一个合成无效 SDK Key。记录到注册和八次不匹配已知鉴权错误的异常，这次观察窗口内供应商日志未再出现可确认的拒绝码。已恢复原 AVD 凭据和标准安装包。该试验未建立可直接用于生产的鉴权状态信号。
