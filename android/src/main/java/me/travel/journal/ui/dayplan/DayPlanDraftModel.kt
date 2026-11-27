@@ -51,7 +51,7 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
     var target by mutableStateOf<DayPointTarget?>(null); private set
     var query by mutableStateOf(""); private set
     var suggestions by mutableStateOf<AmapResult<List<AmapPlace>>>(AmapResult.Ready(emptyList())); private set
-    var resolved by mutableStateOf<AmapResult<AmapPlace>?>(null); private set
+    var selectionStatus by mutableStateOf<Pair<AmapPlace, AmapResult<AmapPlace>>?>(null); private set
 
     init {
         viewModelScope.launch { search.state.collect { state ->
@@ -60,7 +60,12 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         } }
         viewModelScope.launch { resolve.state.collect { state ->
             val input = state.input
-            if (input != null && input.key == current && input.target == target) resolved = state.result
+            if (input != null && input.key == current && input.target == target) {
+                when (val result = state.result) {
+                    is AmapResult.Ready -> actions?.let { acceptPoint(it.newPlace(result.value)) }
+                    else -> selectionStatus = input.candidate to result
+                }
+            }
         } }
     }
     private fun session() = current?.let { sessions[it] }
@@ -129,7 +134,7 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         message = ""; changed()
     }
     fun choosePoint(value: DayPointTarget) {
-        navigate(DayPlanPageKind.place); target = value
+        navigate(DayPlanPageKind.place); target = value; query = ""
     }
     fun cancelPoint() { cancelSearch(); target = null; navigate(DayPlanPageKind.boundaries) }
     fun acceptPoint(place: DayPlace) {
@@ -142,7 +147,7 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         cancelPoint()
     }
     fun searchText(value: String) {
-        cancelSearch(); query = value; suggestions = AmapResult.Ready(emptyList()); resolved = null
+        cancelSearch(); query = value
     }
     fun searchPlaces() {
         val key = current ?: return
@@ -156,10 +161,6 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         val target = target ?: return
         val client = amap ?: return
         resolve.submit(PlaceResolve(key, target, place)) { client.resolvePlace(it.candidate) }
-    }
-    fun acceptResolved() {
-        val place = (resolved as? AmapResult.Ready)?.value ?: return
-        acceptPoint(actions!!.newPlace(place))
     }
     fun moveEvent(delta: Int) {
         val session = session() ?: return
@@ -280,7 +281,7 @@ class DayPlanDraftModel(private val saved: SavedStateHandle) : ViewModel() {
         saved.keys().filter { it.startsWith("day-draft:") }.forEach { saved.remove<Any?>(it) }
         actions = null; amap = null; busy = false; message = ""; target = null; query = ""
     }
-    private fun cancelSearch() { search.clear(); resolve.clear(); suggestions = AmapResult.Ready(emptyList()); resolved = null }
+    private fun cancelSearch() { search.clear(); resolve.clear(); suggestions = AmapResult.Ready(emptyList()); selectionStatus = null }
     private fun changed() { revision++; persist() }
     private fun savedKey(key: DayPlanKey) = "day-draft:" + JSONArray(listOf(key.tripId, key.dayId)).toString()
     private fun persist() {

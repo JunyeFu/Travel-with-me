@@ -143,13 +143,9 @@ internal fun PlaceFields(snapshot: DayPlanSnapshot, actions: DayPlanActions, mod
         is AmapResult.Ready -> providerResults.value.forEach { candidate ->
             PlanPlaceRow(candidate.name, listOf(candidate.district, candidate.address).filter(String::isNotBlank)
                 .joinToString(" · "), WarmIcons.place) { model.resolvePlace(candidate) }
+            model.selectionStatus?.takeIf { it.first == candidate }?.let { (_, result) -> ProviderState(result, configure) }
         }
         else -> ProviderState(providerResults, configure)
-    }
-    when (val result = model.resolved) {
-        is AmapResult.Ready -> PlanPlaceRow(result.value.name, result.value.address, WarmIcons.place, model::acceptResolved)
-        null -> Unit
-        else -> ProviderState(result, configure)
     }
 }
 

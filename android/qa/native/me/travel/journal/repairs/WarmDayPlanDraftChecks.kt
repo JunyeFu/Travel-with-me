@@ -297,7 +297,68 @@ object WarmDayPlanDraftChecks {
                 keyReads.get() == 0)
             owner.clear()
         }
+        verifyPlaceSelection(directory).forEach { (id, passed) -> check(id, passed) }
         results
+    }
+
+    private suspend fun verifyPlaceSelection(directory: File): List<Pair<String, Boolean>> {
+        val workspace = store(File(directory, "online-place"))
+        val actions = DayPlanActions(workspace)
+        val before = workspace.raw.value
+        val owner = ViewModelStore()
+        val candidate = AmapPlace("current", "线上起点", "测试路", "测试区", "测试城", null)
+        val lateCall = AtomicReference<Call>()
+        val lateReleased = AtomicInteger()
+        val gate = CountDownLatch(1)
+        val http = OkHttpClient.Builder().addInterceptor { chain ->
+            val id = requireNotNull(chain.request().url.queryParameter("id"))
+            if (id == "late") {
+                lateCall.set(chain.call())
+                gate.await()
+                lateReleased.incrementAndGet()
+            }
+            val body = obj("status" to "1", "pois" to JSONArray().put(obj(
+                "id" to id, "name" to candidate.name, "address" to candidate.address, "location" to "116.3,39.9"
+            )))
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("Test POI")
+                .body(body.toString().toResponseBody("application/json".toMediaType())).build()
+        }.build()
+        val model = mainValue { DayPlanDraftModel(SavedStateHandle()).also { owner.put("places", it) } }
+        return try {
+            withContext(Dispatchers.Main) {
+                model.bind(actions, AmapClient({ "local-poi-test" }, http), key, DayPlanPageKind.boundaries)
+                model.choosePoint(DayPointTarget.start)
+                model.searchText(candidate.name)
+                model.resolvePlace(candidate)
+            }
+            awaitClosure { mainValue { model.page == DayPlanPageKind.boundaries } }
+            val selected = mainValue {
+                model.boundary()?.value?.start?.name == candidate.name &&
+                    model.boundary()?.value?.end?.id == "e" && workspace.raw.value == before
+            }
+            val queryCleared = mainValue {
+                model.choosePoint(DayPointTarget.end)
+                model.resolvePlace(candidate.copy(id = "late"))
+                model.query.isEmpty()
+            }
+            awaitClosure { lateCall.get() != null }
+            withContext(Dispatchers.Main) { model.cancelPoint() }
+            gate.countDown()
+            awaitClosure { lateReleased.get() == 1 }
+            val unchanged = mainValue {
+                lateCall.get().isCanceled() && model.page == DayPlanPageKind.boundaries &&
+                    model.boundary()?.value?.start?.name == candidate.name &&
+                    model.boundary()?.value?.end?.id == "e" && workspace.raw.value == before
+            }
+            listOf(
+                "B03-online-candidate-returns-and-only-fills-target-draft" to selected,
+                "B03-start-and-end-search-inputs-are-independent" to queryCleared,
+                "B03-cancelled-poi-never-fills-the-target" to unchanged
+            )
+        } finally {
+            gate.countDown()
+            withContext(Dispatchers.Main) { owner.clear() }
+        }
     }
 
     /** Only the previously unverified B03 combinations. Existing 34 checks remain unchanged. */

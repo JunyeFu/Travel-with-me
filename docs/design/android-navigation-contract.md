@@ -411,10 +411,11 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_HISTORY_DELETE.back | 取消 | A_HISTORY_MENU | NAVIGATE； |
 | A_HISTORY_DELETE.confirm | 删除 | A_HISTORY | NAVIGATE；仅隐藏原型中的所选会话；未删除真实用户数据 |
 | A_DAYPLACE.back | 取消选点 | A_DAY | NAVIGATE；不写入草稿。 |
-| A_DAYPLACE.query | 地点搜索输入 | A_DAYPLACE | STATE；原型预置朝阳公园查询；真实高德联想待原生。 |
+| A_DAYPLACE.query | 地点搜索输入 | A_DAYPLACE | STATE；起点和终点独立开启空查询，按行程城市搜索高德候选。 |
 | A_DAYPLACE.clear | 清除查询 | A_DAYPLACE | STATE；恢复常用地点，不修改起终点。 |
 | A_DAYPLACE.hotel | 选择汉庭酒店 | A_DAY | CONDITIONAL；根据target只写独立起点或终点草稿。 |
 | A_DAYPLACE.park | 选择朝阳公园 | A_DAY | CONDITIONAL；根据target只写独立起点或终点草稿。 |
+| A_DAYPLACE.online | 选择高德候选 | A_DAY | CONDITIONAL；核实 POI 后返回对应草稿，失败在该候选旁反馈。 |
 
 ## 验证范围
 
