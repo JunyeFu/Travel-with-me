@@ -3352,8 +3352,11 @@
         "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
         "latestObservation": "91cd83b 真机 C07/R08 已验系统选图裁剪。20ee388 复验手动导出与 R08 的实际文件选择器中断，确认只写一份同字节 PNG 并更新原文件卡，取消零写入，过期与重复票据检查通过。同包真机 C07 回归通过。",
         "photoProcessRecovery": "1f01bf7 Android 15 与 vivo 重建后恢复 R08 原裁剪草稿，明确确认后一条附件。两台设备的 C07 取消均回原面板、零新增图片。",
-        "remaining": "真实授权地理底图待验，数据源及分发授权归 #35。",
+        "remaining": "带真实河岸底图的 PNG 仍需可用于生成、保存和分享的来源及许可。归 #35。",
+        "finalCandidateRetest": "95f8532 的 Android 15 同一长图的原卡和预览相册字节一致，文件位置取消、系统分享逐层返回和冷启动防重复通过。vivo 实际系统相册进程重建后，C07 取消零资产，R08 恢复原取景且只确认一条。",
         "after": [
+          "final-four/README.md",
+          "final-four/nav19-map-source.md",
           "attachment-returns/paths.json",
           "attachment-returns/360-R08-attachments.png",
           "attachment-returns/360-R08-original.png",
@@ -3508,11 +3511,13 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/D44-D48-pass-receipt.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。 标准 APK d34f180 在 Android 15 双档通过地图、行程、时间评估及行程库的更名返回。先关闭键盘，再回同一设置，恢复调用来源，取消无工作区写入。",
-        "remaining": "四根设置逐层回程在最终 APK 复验。SDK 证书读取失败态和服务配置的全部编辑／清除操作仍在各自验收范围。",
+        "finalCandidateRetest": "95f8532 的 vivo 四根均返回原页、日期、地图活动和会话草稿。配对 Android 15 两档各 29 项通过，真机实际签名正常，受控签名读取失败时只禁用证书复制，配置、验证及返回仍可达。三项服务凭据新增、替换、清除均不影响其他服务。",
         "after": [
+          "final-four/README.md",
+          "final-four/nav22/final-candidate.json",
           "settings-return/path.json",
           "settings-return/name-back.json",
           "settings-return/01-itinerary-display-draft.png",
@@ -3557,11 +3562,13 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，合成行程",
         "observation": "活动菜单、会话历史搜索、行程库导入参数各两轮开合与返回。 d442b64 双档验证草稿地点搜索取消，时间线重复唤起后按同一位置返回，探索附件输入与遮罩逐层退出。",
-        "remaining": "会话历史长列表、搜索结果菜单、其余适用折叠与最终包回归继续验收。",
+        "finalCandidateRetest": "95f8532 修复长结果列表的键盘恢复漂移。两档分别滚动普通历史及 25 条结果，逐层取消后保持查询、键盘、位置和会话输入，两轮原会话锚点均为 0px。vivo 实点编辑地点、草稿活动及交通方式的两轮开合，并确认附件遮罩关闭不透传。Android 15 行程库两档、时间线和探索覆盖层实点通过。",
         "after": [
+          "final-four/README.md",
+          "final-four/nav23/history-current-360.json",
           "roots/matrix/06-activity-sheets-after-two-cycles.png",
           "roots/matrix/06-activity-sheets-after-two-cycles.json",
           "roots/matrix/07-explore-multilevel-return.png",
@@ -3728,10 +3735,13 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，固定北京示例",
         "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。 d442b64 实际转屏重建、系统相册取消与前后台已验；f2a4718 在设备确认旧 PID 消失后保留同一任务，并核对草稿搜索、时间线与探索。",
+        "finalCandidateRetest": "95f8532 的 Android 15 时间线实际转屏重建并按顶部或系统返回回原活动。vivo 探索文本在 IME 开启时 Home 再回同进程、横竖切换、边缘手势先收键盘，附加层逐层退出并保留原输入和锚点。系统相册前台进程恢复的取消及确认在 vivo 同包验收。",
         "after": [
+          "final-four/README.md",
+          "final-four/nav26/attachment-vivo-current.json",
           "activity-append/path.json",
           "activity-append/01-scroll-anchor.png",
           "activity-append/02-from-activity-menu.png",
@@ -3749,7 +3759,6 @@
           "layer-current/README.md",
           "process-current/README.md"
         ],
-        "remaining": "其他适用底层页与系统/外部组合、最终候选与 vivo 待验。"
       }
     }
   ],

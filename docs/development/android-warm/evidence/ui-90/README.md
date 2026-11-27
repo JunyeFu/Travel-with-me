@@ -36,12 +36,14 @@
 
 同一候选双档验证 SDK 包名与指纹复制粘贴、缺凭据返回及缺模型引导。vivo 通过 DeepSeek 实际响应和高德 Web 地点联想。 [NAV-22 修前／修后及真机回执](service-current/README.md)
 
+候选 `95f8532` 通过 NAV-22、23、26。本轮复验双档设置、长会话历史滚动、真实键盘／系统选择器和深层回程。NAV-19 文件链路复验通过，带真实底图的 PNG 保持开放。 [本轮验收](final-four/README.md)
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
 - 运行原生用例使用配对的 `me.travel.journal.test`，测试 APK SHA-256 `7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8`。Android 15 Pixel 9a 在 420dpi、360dp／100% 运行本轮 13 组原生检查，369 项均通过。独立 Android 15 的文件确认批次另运行 70 项配对检查。 [原生测试回执](native/) · [独立 AVD 配对回执](file-apply/native-summary.json)
 - 对照表保留 67 个设计状态、32 条 Compose 路由、6 项平台表面、26 条导航场景、53 个缺陷的原始 ID。现有修前截图、批准设计和阶段实测分别关联到对应行。未执行的分支标记为未验。原型点测证据链接固定到批准提交。
-- 26 条导航均有设备回执。22 条在所列候选与条件下通过，4 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
+- 26 条导航均有设备回执。25 条在所列候选与条件下通过，NAV-19 的授权真实底图仍待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
 
 ## 从正常入口复验
 

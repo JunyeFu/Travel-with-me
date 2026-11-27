@@ -1,0 +1,77 @@
+{
+  "sourceCommit": "b654d5280f948a12ce4fae15710e616bd59eb994",
+  "device": "TravelQa90Api35",
+  "apkSha256": "4dd1fb9e5458bfb94ce4c6a43bfefbffac8f8d3a1fca262eaf18597b2ee3b021",
+  "widthDp": 320,
+  "fontScale": 2,
+  "details": {
+    "owner": "qa90-root-anchored",
+    "originalAnchor": [
+      [
+        "根导航会话第24条，考虑步行、午饭和休息的时间。",
+        [
+          179,
+          572,
+          766,
+          905
+        ]
+      ],
+      [
+        "根导航会话第25条，考虑步行、午饭和休息的时间。",
+        [
+          74,
+          1087,
+          661,
+          1170
+        ]
+      ]
+    ],
+    "afterTextAnchor": [
+      [
+        "根导航会话第24条，考虑步行、午饭和休息的时间。",
+        [
+          179,
+          572,
+          766,
+          905
+        ]
+      ],
+      [
+        "根导航会话第25条，考虑步行、午饭和休息的时间。",
+        [
+          74,
+          1087,
+          661,
+          1170
+        ]
+      ]
+    ],
+    "afterPickerAnchor": [
+      [
+        "根导航会话第24条，考虑步行、午饭和休息的时间。",
+        [
+          179,
+          572,
+          766,
+          905
+        ]
+      ],
+      [
+        "根导航会话第25条，考虑步行、午饭和休息的时间。",
+        [
+          74,
+          1087,
+          661,
+          1170
+        ]
+      ]
+    ],
+    "sameConversationAnchor": true,
+    "sameInputDraft": true,
+    "homeResumeSameProcess": true,
+    "externalPhotoCancelled": true,
+    "originalConversationContentPreserved": true,
+    "workspaceNoWrite": true,
+    "nativePhotoCancelReceipts": 1
+  }
+}

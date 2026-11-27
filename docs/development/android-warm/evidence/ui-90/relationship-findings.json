@@ -53,6 +53,7 @@
     {
       "navigationId": "NAV-18",
       "finding": "搜索命中行缺更多",
+      "longListFinalRetest": "在 b654d52 发现键盘恢复后深处目标滚出视口。95f8532 修复，实际普通历史及 25 个匹配结果两档各两轮取消返回。同会话锚点偏移为 0px。",
       "status": "修后同候选已验",
       "runtime": "Android 15、360dp／100%、同一标准 APK、合成 R08",
       "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/20",
