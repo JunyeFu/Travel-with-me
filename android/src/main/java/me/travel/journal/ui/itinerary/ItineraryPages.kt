@@ -168,7 +168,7 @@ fun ItineraryHost(
                     WarmInfoRow("地址", location?.optString("addr")?.takeIf(String::isNotBlank) ?: "未填写", icon = WarmIcons.map)
                     if (actual.event.optString("note").isNotEmpty()) WarmInfoRow("备注", actual.event.optString("note"), icon = ItineraryIcons.image("note"))
                     info.forEachIndexed { index, row ->
-                        if (model.custom?.id == row.getString("id")) CustomFields(model)
+                        if (model.custom?.id == row.getString("id")) CustomFields(model, inlineEntry = true)
                         else WarmInfoRow(row.getString("name"), row.optString("value"),
                             Modifier.clickable(role = Role.Button) {
                                 model.openCustom(row.getString("id"), fullPage = index > 0)
@@ -483,20 +483,27 @@ private fun ActivityIconButton(icon: ImageVector, label: String, colored: Boolea
 }
 
 @Composable
-private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null) {
+private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null, inlineEntry: Boolean = false) {
     val draft = model.custom ?: return
     var groupFocused by remember(draft.id) { mutableStateOf(false) }
     var hasBeenFocused by remember(draft.id) { mutableStateOf(false) }
     val focus = remember(draft.id) { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val owningPage = model.page
+    val focusField = model.customEditorField ?: if (inlineEntry) CustomEditField.CONTENT else CustomEditField.NAME
     LaunchedEffect(groupFocused, hasBeenFocused, draft.id) {
         if (!groupFocused && hasBeenFocused) {
             withFrameNanos { }
             if (!groupFocused && model.custom?.id == draft.id && model.page == owningPage) model.commitCustom()
         }
     }
-    LaunchedEffect(draft.id) { focus.requestFocus() }
+    LaunchedEffect(draft.id) {
+        focus.requestFocus()
+        if (model.customEditorField != null) {
+            withFrameNanos { }
+            keyboard?.show()
+        }
+    }
     Column(Modifier.fillMaxWidth().onFocusChanged { state ->
         groupFocused = state.hasFocus; if (state.hasFocus) hasBeenFocused = true
     }.focusGroup(), verticalArrangement = Arrangement.spacedBy(if (event != null) 0.dp else 8.dp)) {
@@ -506,10 +513,14 @@ private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null) {
             }
         }
         val name: @Composable (Modifier) -> Unit = { field ->
-            WarmInput(draft.name, { value -> model.updateCustom { it.copy(name = value) } }, "名称", field.focusRequester(focus))
+            WarmInput(draft.name, { value -> model.updateCustom { it.copy(name = value) } }, "名称",
+                if (focusField == CustomEditField.NAME) field.focusRequester(focus) else field,
+                onOpen = if (inlineEntry) ({ model.openCustomEditor(CustomEditField.NAME) }) else null)
         }
         val content: @Composable (Modifier) -> Unit = { field ->
-            WarmInput(draft.value, { value -> model.updateCustom { it.copy(value = value) } }, "内容", field,
+            WarmInput(draft.value, { value -> model.updateCustom { it.copy(value = value) } }, "内容",
+                if (focusField == CustomEditField.CONTENT) field.focusRequester(focus) else field,
+                onOpen = if (inlineEntry) ({ model.openCustomEditor(CustomEditField.CONTENT) }) else null,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = {
                     if (model.commitCustom().accepted) keyboard?.hide()
