@@ -1,0 +1,25 @@
+{
+  "source": "f078e211de97fe9a18df72e77ddea3d080abbfe0",
+  "apkSha256": "529996c30c1fa0e654ee93941c09b20798153e03232d48b1b41cd1f2ee2b20c1",
+  "checks": [
+    {
+      "widthDp": 360,
+      "fontScale": 1.0,
+      "missingKeyFeedback": true,
+      "credentialsReturnSameDay": true,
+      "missingAmapKeepsOriginalSelection": true,
+      "chosenDefault": "步行",
+      "reopenedDefaultPreserved": true
+    },
+    {
+      "widthDp": 320,
+      "fontScale": 2.0,
+      "missingKeyFeedback": true,
+      "credentialsReturnSameDay": true,
+      "missingAmapKeepsOriginalSelection": true,
+      "chosenDefault": "骑行",
+      "reopenedDefaultPreserved": true
+    }
+  ],
+  "deviceRestored": true
+}
