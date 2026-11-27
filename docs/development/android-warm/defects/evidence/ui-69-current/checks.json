@@ -1,0 +1,33 @@
+{
+  "source": "e2f859dc58cc887c7b5667be2934d6717f1a7c0f",
+  "apkSha256": "7856db622006c3ea378b106ce589c81b6647304d4698fc404a5da8c7b2424d28",
+  "avd": "TravelQa90Api35",
+  "profile": "360dp/100%",
+  "paths": {
+    "tools-depth": {
+      "status": "passed",
+      "checks": [
+        "Days returns to trip management",
+        "Delete cancels and preserves active trip",
+        "NewTrip and Guide return to Tools",
+        "Tools returns to correct source"
+      ]
+    },
+    "avatar-roles": {
+      "status": "passed",
+      "checks": [
+        "Both role sources match picker",
+        "Actual system cancellation keeps profile bytes",
+        "Each returns through own avatar page to P09 then C07"
+      ]
+    },
+    "composer": {
+      "status": "passed",
+      "checks": [
+        "Input stays in C07",
+        "Android Back dismisses the IME and retains unsent draft"
+      ]
+    }
+  },
+  "originalFilesRestored": true
+}
