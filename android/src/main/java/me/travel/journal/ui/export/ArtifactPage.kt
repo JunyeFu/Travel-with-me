@@ -11,7 +11,6 @@ import android.graphics.BitmapRegionDecoder
 import android.graphics.Rect
 import android.net.Uri
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -70,7 +69,7 @@ internal fun ExistingArtifactPreviewPage(ctx: ComponentActivity, entryId: String
     saveOnOpen: Boolean = false, recordSave: ((ArtifactSystemStatus) -> MutationResult)? = null) {
     val model = remember(ctx) { ViewModelProvider(ctx)[ArtifactUiModel::class.java] }
     key(entryId) {
-        ArtifactEntry(ctx, model, entryId, "返回会话", onBack, saveOnOpen) { model.openPreview(entryId, artifact, recordSave) }
+        ArtifactEntry(ctx, model, entryId, "返回会话", onBack, saveOnOpen, recordSave) { model.openPreview(entryId, artifact, recordSave) }
     }
 }
 
@@ -79,34 +78,47 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
 }
 
 @Composable private fun ArtifactEntry(ctx: ComponentActivity, model: ArtifactUiModel,
-    entryId: String, doneLabel: String, close: () -> Unit, saveOnOpen: Boolean = false, open: () -> Unit) {
+    entryId: String, doneLabel: String, close: () -> Unit, saveOnOpen: Boolean = false,
+    recordSave: ((ArtifactSystemStatus) -> MutationResult)? = null, open: () -> Unit) {
     val state = model.state
     var explainPermission by rememberSaveable { mutableStateOf(false) }
-    val pngPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { model.documentResult(ctx, entryId, it) }
-    val jsonPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { model.documentResult(ctx, entryId, it) }
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { model.permissionResult(ctx, entryId, it) }
     fun saveAlbum() {
         if (ArtifactFiles.needsAlbumPermission(ctx)) {
-            if (model.beginSystem(entryId) != null) explainPermission = true
-        } else model.saveAlbum(ctx, entryId)
+            if (model.isEntry(entryId) && !model.locked()) explainPermission = true
+        } else model.saveAlbum(ctx, entryId, recorder = recordSave)
     }
     LaunchedEffect(model, entryId) {
         val firstOpen = !model.isEntry(entryId)
         open()
         if (firstOpen && saveOnOpen) saveAlbum()
     }
-    if (state.entryId != entryId) {
-        Dialog(onDismissRequest = {}, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
-            Surface { Box(Modifier.padding(24.dp)) { CircularProgressIndicator() } }
-        }
-        return
-    }
+    val ready = state.entryId == entryId
     fun leave() { if (model.back(entryId)) close() }
     fun finish() { if (model.close(entryId)) close() }
-    fun saveFile() {
-        val artifact = model.beginSystem(entryId) ?: return
-        try { if (artifact.mimeType == "image/png") pngPicker.launch(artifact.displayName) else jsonPicker.launch(artifact.displayName) }
-        catch (_: ActivityNotFoundException) { model.systemLaunchFailed(entryId) }
+    val request = model.systemRequest(entryId)
+    val file = state.artifact
+    val recorder by rememberUpdatedState(recordSave)
+    if (request != null && file != null) {
+        DisposableEffect(ctx, request) {
+            val registry = ctx.activityResultRegistry
+            val launcher = when (request.operation) {
+                ArtifactSystemOperation.document -> registry.register(request.ticket,
+                    ActivityResultContracts.CreateDocument(file.mimeType)) {
+                    model.documentResult(ctx, entryId, it, request.ticket, recorder)
+                }
+                ArtifactSystemOperation.permission -> registry.register(request.ticket,
+                    ActivityResultContracts.RequestPermission()) {
+                    model.permissionResult(ctx, entryId, it, request.ticket, recorder)
+                }
+            }
+            if (model.claimLaunch(request)) {
+                val input = if (request.operation == ArtifactSystemOperation.document) file.displayName else Manifest.permission.WRITE_EXTERNAL_STORAGE
+                try { launcher.launch(input) }
+                catch (_: ActivityNotFoundException) { model.systemLaunchFailed(entryId) }
+                catch (_: SecurityException) { model.systemLaunchFailed(entryId) }
+            }
+            onDispose { launcher.unregister() }
+        }
     }
     fun share() {
         if (!model.isEntry(entryId)) return
@@ -116,26 +128,28 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
         catch (_: SecurityException) { model.systemLaunchFailed(entryId) }
     }
     Dialog(onDismissRequest = ::leave, properties = DialogProperties(usePlatformDefaultWidth = false,
-        decorFitsSystemWindows = false, dismissOnBackPress = !model.locked(), dismissOnClickOutside = false)) {
+        decorFitsSystemWindows = false, dismissOnBackPress = ready && !model.locked(), dismissOnClickOutside = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            if (state.stage == ArtifactPageStage.options) {
+            if (!ready) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            } else if (state.stage == ArtifactPageStage.options) {
                 ArtifactOptions(state, model, entryId, ::leave, Modifier.systemBarsPadding())
             } else {
                 state.artifact?.let { artifact ->
                     ArtifactPreviewPage(ctx, artifact, state.busy, !model.locked(),
                         state.message.takeIf { state.stage == ArtifactPageStage.preview }.orEmpty(),
-                        ::leave, ::saveAlbum, ::saveFile, model::showShare, Modifier.systemBarsPadding())
+                        ::leave, ::saveAlbum, { model.beginSystem(entryId) }, model::showShare, Modifier.systemBarsPadding())
                 }
             }
         }
         val artifact = state.artifact
         val saved = model.savedResult
-        if (artifact != null && saved != null && state.stage == ArtifactPageStage.saved) {
+        if (ready && artifact != null && saved != null && state.stage == ArtifactPageStage.saved) {
             ArtifactSavedSheet(artifact, saved, doneLabel, state.savedDisplayName,
                 onBack = ::leave, onDone = ::finish, onShare = model::showShare,
                 receiptMessage = state.message.takeIf { it != saved.message }.orEmpty())
         }
-        if (artifact != null && state.stage == ArtifactPageStage.share) {
+        if (ready && artifact != null && state.stage == ArtifactPageStage.share) {
             ArtifactShareSheet(ctx, artifact, state.message, ::leave, ::share)
         }
     }
@@ -144,7 +158,7 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
         title = { Text("保存到相册") }, text = { Text("允许写入照片，才能把这张长图保存到相册。也可以取消，改存到文件位置。") },
         confirmButton = { TextButton(onClick = {
             explainPermission = false
-            if (model.isEntry(entryId)) permission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            model.beginSystem(entryId, ArtifactSystemOperation.permission)
         }) { Text("授权并保存") } },
         dismissButton = { TextButton(onClick = { explainPermission = false; model.cancelSystem(entryId) }) { Text("取消") } },
     )

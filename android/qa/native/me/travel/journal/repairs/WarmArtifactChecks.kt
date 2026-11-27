@@ -108,27 +108,36 @@ object WarmArtifactChecks {
         val generated = model.state.artifact!!
         val callbackTarget = File(context.cacheDir, "shared/old-callback-${uid()}.png")
         val callbackUri = FileProvider.getUriForFile(context, context.packageName + ".files", callbackTarget)
+        var cancelledTicket: String? = null
         withContext(Dispatchers.Main) {
             model.beginSystem("entry-B")
+            cancelledTicket = model.systemRequest("entry-B")?.ticket
             model.open(actions, "entry-B", trip.getString("id"), "ignored-on-rotation")
             check("M02-same-entry-keeps-file-and-pending", model.state.artifact == generated && model.state.waitingSystem && model.state.choices.tripTitle == "第二条行程")
-            model.documentResult(context, "entry-A", callbackUri)
-            model.permissionResult(context, "entry-A", true)
+            model.documentResult(context, "entry-A", callbackUri, cancelledTicket)
+            model.permissionResult(context, "entry-A", true, cancelledTicket)
             model.shareLaunched("entry-A"); model.systemLaunchFailed("entry-A")
             check("M02-old-callback-cannot-take-new-pending", model.state.waitingSystem && model.state.result == null && !callbackTarget.exists())
-            model.documentResult(context, "entry-B", null)
+            model.documentResult(context, "entry-B", null, cancelledTicket)
         }
         idle()
         check("M02-current-entry-cancel-delivered", model.state.result?.status == ArtifactSystemStatus.cancelled && !model.state.waitingSystem)
         val renamed = File(context.cacheDir, "shared/renamed-${uid()}.png")
         val renamedUri = FileProvider.getUriForFile(context, context.packageName + ".files", renamed)
+        var savedTicket: String? = null
         withContext(Dispatchers.Main) {
             model.beginSystem("entry-B")
-            model.documentResult(context, "entry-B", renamedUri)
+            savedTicket = model.systemRequest("entry-B")?.ticket
+            model.documentResult(context, "entry-B", callbackUri, cancelledTicket)
+            check("M02-duplicate-cancelled-ticket-cannot-consume-next-attempt", cancelledTicket != null &&
+                savedTicket != cancelledTicket && model.state.waitingSystem && !callbackTarget.exists())
+            model.documentResult(context, "entry-B", renamedUri, savedTicket)
         }
         idle()
         withContext(Dispatchers.Main) {
             val savedResult = model.savedResult
+            model.documentResult(context, "entry-B", callbackUri, savedTicket)
+            check("M02-saved-ticket-is-consumed-once", model.savedResult == savedResult && !callbackTarget.exists())
             check("M02-saved-sheet-uses-written-file-name", savedResult?.status == ArtifactSystemStatus.savedToFile &&
                 model.state.stage == ArtifactPageStage.saved && model.state.savedDisplayName == renamed.name)
             model.showShare()
@@ -143,7 +152,7 @@ object WarmArtifactChecks {
             model.invalidate("entry-A")
             check("M02-removing-old-entry-preserves-new", model.state.entryId == "entry-B" && model.state.artifact == generated)
             model.invalidate("entry-B")
-            model.documentResult(context, "entry-B", callbackUri)
+            model.documentResult(context, "entry-B", callbackUri, savedTicket)
             check("M02-invalid-entry-ends-session", model.state.entryId == null && model.state.artifact == null && !model.state.busy && !callbackTarget.exists())
             model.openPreview("conversation-artifact", generated)
             val openedExisting = model.state.stage == ArtifactPageStage.preview && model.state.artifact == generated && !model.state.busy

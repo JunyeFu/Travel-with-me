@@ -2,13 +2,16 @@ package me.travel.journal.ui.export
 
 import android.content.Context
 import android.net.Uri
+import android.os.Bundle
 import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import java.io.IOException
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -21,6 +24,13 @@ import me.travel.journal.platform.*
 import org.json.JSONException
 
 enum class ArtifactPageStage { options, preview, saved, share }
+internal enum class ArtifactSystemOperation { document, permission }
+internal data class ArtifactSystemRequest(val ticket: String, val operation: ArtifactSystemOperation)
+
+internal fun ArtifactRef.savedValues() = arrayListOf(localId, contentUri, mimeType, displayName)
+internal fun Bundle.restoredArtifact(key: String): ArtifactRef? =
+    getStringArrayList(key)?.takeIf { it.size == 4 }?.let { ArtifactRef(it[0], it[1], it[2], it[3]) }
+
 data class ArtifactUiState(
     val entryId: String? = null,
     val stage: ArtifactPageStage = ArtifactPageStage.options,
@@ -36,17 +46,70 @@ data class ArtifactUiState(
     val message: String = "",
 )
 
-/** Activity ViewModel retains work/results through rotation; it never launches a system effect. */
-class ArtifactUiModel : ViewModel() {
-    var state by mutableStateOf(ArtifactUiState()); private set
+/** Saves the active file and request so an already-open system panel can return to the same entry. */
+class ArtifactUiModel(saved: SavedStateHandle = SavedStateHandle()) : ViewModel() {
+    private val restored = saved.get<Bundle>("export")
+    private var pending by mutableStateOf(restored?.getString("ticket")?.let { ticket ->
+        restored.getString("operation")?.let { ArtifactSystemRequest(ticket, ArtifactSystemOperation.valueOf(it)) }
+    })
+    private var launchTicket: String? = null
+    var state by mutableStateOf(restoreState()); private set
     private var taskVersion = 0
     private var tripId: String? = null
     private var actions: ArtifactActions? = null
     private var recordSave: ((ArtifactSystemStatus) -> MutationResult)? = null
     private var job: Job? = null
-    private var pending: Pair<String, ArtifactRef>? = null
-    private var shareSource = ArtifactPageStage.preview
-    private var shareResult: ArtifactSystemResult? = null
+    private var shareSource = restored?.getString("shareSource")?.let(ArtifactPageStage::valueOf) ?: ArtifactPageStage.preview
+    private var shareResult = restored?.readResult("shareResult")
+
+    init {
+        saved.setSavedStateProvider("export") {
+            Bundle().apply {
+                putString("entry", state.entryId)
+                putString("stage", state.stage.name)
+                putString("day", state.options.dayId)
+                putBoolean("notes", state.options.notes)
+                putBoolean("transport", state.options.transport)
+                putBoolean("unscheduled", state.options.unscheduled)
+                putBoolean("json", state.json)
+                putBoolean("busy", state.busy)
+                putBoolean("generating", state.generating)
+                putString("message", state.message)
+                putString("name", state.savedDisplayName)
+                putStringArrayList("artifact", state.artifact?.savedValues())
+                putString("ticket", pending?.ticket)
+                putString("operation", pending?.operation?.name)
+                putResult("result", state.result)
+                putString("shareSource", shareSource.name)
+                putResult("shareResult", shareResult)
+            }
+        }
+    }
+
+    private fun restoreState(): ArtifactUiState {
+        val data = restored ?: return ArtifactUiState()
+        val entry = data.getString("entry") ?: return ArtifactUiState()
+        val artifact = data.restoredArtifact("artifact")
+        if (artifact == null) pending = null
+        return ArtifactUiState(entryId = entry,
+            stage = data.getString("stage")?.let(ArtifactPageStage::valueOf) ?: ArtifactPageStage.options,
+            options = LongImageOptions(data.getString("day"), data.getBoolean("notes", true),
+                data.getBoolean("transport"), data.getBoolean("unscheduled")),
+            json = data.getBoolean("json"), waitingSystem = pending != null, artifact = artifact,
+            result = data.readResult("result"), savedDisplayName = data.getString("name"),
+            message = when {
+                data.getBoolean("generating") -> "生成已中断，请重新生成"
+                data.getBoolean("busy") && artifact != null -> "保存已中断，请检查保存位置后重试"
+                else -> data.getString("message").orEmpty()
+            })
+    }
+
+    private fun Bundle.putResult(key: String, result: ArtifactSystemResult?) {
+        if (result != null) putStringArrayList(key, arrayListOf(result.status.name, result.message, result.uri.orEmpty()))
+    }
+
+    private fun Bundle.readResult(key: String): ArtifactSystemResult? =
+        getStringArrayList(key)?.let { ArtifactSystemResult(ArtifactSystemStatus.valueOf(it[0]), it[1], it[2].ifEmpty { null }) }
 
     val savedResult: ArtifactSystemResult?
         get() = when (state.stage) {
@@ -56,17 +119,25 @@ class ArtifactUiModel : ViewModel() {
         }
 
     fun open(value: ArtifactActions, entryId: String, selectedTripId: String?, initialDayId: String?) {
-        if (isEntry(entryId)) return
-        reset()
+        if (isEntry(entryId) && actions != null) return
+        if (!isEntry(entryId)) {
+            reset()
+            state = ArtifactUiState(entryId = entryId, options = LongImageOptions(dayId = initialDayId))
+        }
         actions = value; tripId = selectedTripId
-        state = ArtifactUiState(entryId = entryId, options = LongImageOptions(dayId = initialDayId))
+        if (state.stage == ArtifactPageStage.options && !locked()) loadChoices(value, selectedTripId)
+    }
+    private fun loadChoices(value: ArtifactActions, selectedTripId: String?) {
         task {
             val choices = withContext(Dispatchers.IO) { value.choices(selectedTripId) }
             return@task { state = state.copy(choices = choices) }
         }
     }
     fun openPreview(entryId: String, artifact: ArtifactRef, recordSave: ((ArtifactSystemStatus) -> MutationResult)? = null) {
-        if (isEntry(entryId)) return
+        if (isEntry(entryId) && state.artifact == artifact) {
+            this.recordSave = recordSave
+            return
+        }
         reset()
         this.recordSave = recordSave
         state = ArtifactUiState(entryId = entryId, stage = ArtifactPageStage.preview, artifact = artifact)
@@ -74,7 +145,10 @@ class ArtifactUiModel : ViewModel() {
     fun isEntry(entryId: String) = state.entryId == entryId
     fun options(value: LongImageOptions) { if (!locked()) state = state.copy(options = value, message = "") }
     fun format(json: Boolean) { if (!locked()) state = state.copy(json = json, message = "") }
-    fun adjust() { if (!locked()) state = state.copy(stage = ArtifactPageStage.options, result = null, message = "") }
+    fun adjust() { if (!locked()) {
+        state = state.copy(stage = ArtifactPageStage.options, result = null, message = "")
+        if (state.choices.tripTitle.isEmpty()) actions?.let { loadChoices(it, tripId) }
+    } }
     fun showShare() { if (!locked() && state.artifact != null) {
         shareSource = state.stage
         shareResult = state.result
@@ -102,23 +176,34 @@ class ArtifactUiModel : ViewModel() {
     } }
 
     /** Explicit button only. The returned file snapshot is retained while the picker/permission UI is away. */
-    fun beginSystem(entryId: String): ArtifactRef? {
+    fun beginSystem(entryId: String): ArtifactRef? = beginSystem(entryId, ArtifactSystemOperation.document)
+    internal fun beginSystem(entryId: String, operation: ArtifactSystemOperation): ArtifactRef? {
         if (!isEntry(entryId) || locked()) return null
         val artifact = state.artifact ?: return null
-        pending = entryId to artifact
+        val request = ArtifactSystemRequest("export:${UUID.randomUUID()}", operation)
+        pending = request
+        launchTicket = request.ticket
         state = state.copy(waitingSystem = true, message = "")
         return artifact
     }
-    fun documentResult(context: Context, entryId: String, uri: Uri?) {
-        val artifact = takePending(entryId) ?: return
-        val app = context.applicationContext
-        task { saveReceipt(app, ArtifactFiles.saveDocument(app, artifact, uri)) }
+    internal fun systemRequest(entryId: String) = pending.takeIf { isEntry(entryId) }
+    internal fun claimLaunch(request: ArtifactSystemRequest): Boolean {
+        if (launchTicket != request.ticket) return false
+        launchTicket = null
+        return true
     }
-    fun permissionResult(context: Context, entryId: String, granted: Boolean) {
-        val artifact = takePending(entryId) ?: return
+    fun documentResult(context: Context, entryId: String, uri: Uri?, ticket: String?,
+        recorder: ((ArtifactSystemStatus) -> MutationResult)? = recordSave) {
+        val artifact = takePending(entryId, ticket, ArtifactSystemOperation.document) ?: return
+        val app = context.applicationContext
+        task { saveReceipt(app, ArtifactFiles.saveDocument(app, artifact, uri), recorder) }
+    }
+    fun permissionResult(context: Context, entryId: String, granted: Boolean, ticket: String?,
+        recorder: ((ArtifactSystemStatus) -> MutationResult)? = recordSave) {
+        val artifact = takePending(entryId, ticket, ArtifactSystemOperation.permission) ?: return
         if (!granted) {
             publish(ArtifactSystemResult(ArtifactSystemStatus.permissionDenied, "未获相册写入权限，可改存到文件位置"))
-        } else saveAlbum(context, entryId, artifact)
+        } else saveAlbum(context, entryId, artifact, recorder)
     }
     fun cancelSystem(entryId: String) {
         if (!isEntry(entryId)) return
@@ -130,13 +215,14 @@ class ArtifactUiModel : ViewModel() {
         takePending(entryId)
         publish(ArtifactSystemResult(ArtifactSystemStatus.failed, "无法打开系统面板，请重试"))
     }
-    fun saveAlbum(context: Context, entryId: String, artifact: ArtifactRef? = state.artifact) {
+    fun saveAlbum(context: Context, entryId: String, artifact: ArtifactRef? = state.artifact,
+        recorder: ((ArtifactSystemStatus) -> MutationResult)? = recordSave) {
         if (!isEntry(entryId) || locked() || artifact == null) return
         val app = context.applicationContext
-        task { saveReceipt(app, ArtifactFiles.saveAlbum(app, artifact)) }
+        task { saveReceipt(app, ArtifactFiles.saveAlbum(app, artifact), recorder) }
     }
-    private suspend fun saveReceipt(context: Context, result: ArtifactSystemResult): () -> Unit {
-        val record = recordSave
+    private suspend fun saveReceipt(context: Context, result: ArtifactSystemResult,
+        record: ((ArtifactSystemStatus) -> MutationResult)?): () -> Unit {
         val recorded = if (record != null &&
             result.status in setOf(ArtifactSystemStatus.savedToAlbum, ArtifactSystemStatus.savedToFile))
             withContext(Dispatchers.IO) { record(result.status).accepted } else true
@@ -175,13 +261,14 @@ class ArtifactUiModel : ViewModel() {
     fun invalidate(entryId: String) { if (isEntry(entryId)) reset() }
     private fun reset() {
         taskVersion++; job?.cancel(); job = null
-        actions = null; recordSave = null; pending = null; shareResult = null; tripId = null; state = ArtifactUiState()
+        actions = null; recordSave = null; pending = null; launchTicket = null; shareResult = null; tripId = null; state = ArtifactUiState()
     }
-    private fun takePending(entryId: String): ArtifactRef? {
-        if (!isEntry(entryId) || pending?.first != entryId) return null
-        val artifact = pending?.second
-        pending = null; state = state.copy(waitingSystem = false)
-        return artifact
+    private fun takePending(entryId: String, ticket: String? = pending?.ticket,
+        operation: ArtifactSystemOperation? = pending?.operation): ArtifactRef? {
+        val request = pending ?: return null
+        if (!isEntry(entryId) || request.ticket != ticket || request.operation != operation) return null
+        pending = null; launchTicket = null; state = state.copy(waitingSystem = false)
+        return state.artifact
     }
     private fun publish(result: ArtifactSystemResult, savedName: String? = state.savedDisplayName) {
         state = state.copy(result = result, message = result.message,
