@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.io.IOException
@@ -115,7 +116,9 @@ fun MapPage(
 
         BoxWithConstraints(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             // Keep room for the map viewport when the large-text card needs to scroll.
-            val cardMaxHeight = maxHeight * .40f
+            val needsConfiguration = sdkState == AmapSdkState.NotConfigured || sdkState == AmapSdkState.RequiresConfiguration
+            val compactSetup = needsConfiguration && (maxWidth <= 320.dp || LocalDensity.current.fontScale * gaps.fontScale >= 1.6f)
+            val cardMaxHeight = maxHeight * if (compactSetup) .29f else .40f
             val dates = listOf(null to "全部") + map.days.map { it.id to it.label } +
                 if (map.hasUnscheduled || selection.dayId == "") listOf("" to "未排期") else emptyList()
             Column(Modifier.fillMaxSize()) {
@@ -135,13 +138,17 @@ fun MapPage(
                             onSdkState?.invoke(state)
                         }, onPickEvent = { id -> map.places.find { it.ref.eventId == id }?.let(::select) })
                     if (sdkState != AmapSdkState.Initialized) {
-                        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp, Alignment.CenterVertically),
+                        Column(Modifier.fillMaxSize().padding(bottom = 56.dp).verticalScroll(rememberScrollState())
+                            .padding(horizontal = 16.dp, vertical = if (compactSetup) 8.dp else 16.dp),
+                            verticalArrangement = Arrangement.spacedBy(
+                                if (compactSetup) 6.dp else gaps.verticalGapDp.dp, Alignment.CenterVertically),
                             horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(WarmIcons.map, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
+                            if (!compactSetup) Icon(WarmIcons.map, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
                             when (sdkState) {
                                 AmapSdkState.NotConfigured, AmapSdkState.RequiresConfiguration -> {
-                                    Text("配置高德地图服务后显示地图", style = MaterialTheme.typography.bodyLarge)
+                                    Text("配置高德地图服务后显示地图",
+                                        style = if (compactSetup) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
+                                        textAlign = TextAlign.Center)
                                     WarmActionButton("服务配置", { leave(onConfigureServices) })
                                 }
                                 AmapSdkState.PrivacyRequired -> {
@@ -166,6 +173,13 @@ fun MapPage(
                     } else if (map.content.markers.isEmpty()) {
                         Text("当前日期还没有已核实坐标的地点", Modifier.align(Alignment.TopCenter).padding(12.dp), style = MaterialTheme.typography.bodySmall)
                     }
+                    // Keep the badge above the SDK attribution and outside the place card's layout.
+                    val scheduleInset = if (sdkState == AmapSdkState.Initialized) 36.dp else 8.dp
+                    MapScheduleButton(
+                        count = map.places.size,
+                        onClick = { leave { scheduleOpen = true } },
+                        modifier = Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = scheduleInset),
+                    )
                 }
                 Column(Modifier.fillMaxWidth().heightIn(max = cardMaxHeight).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(gaps.verticalGapDp.dp)) {
@@ -175,11 +189,6 @@ fun MapPage(
                     if (message.isNotEmpty()) Text(message, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(4.dp))
                 }
-                MapScheduleButton(
-                    count = map.places.size,
-                    onClick = { leave { scheduleOpen = true } },
-                    modifier = Modifier.padding(start = 12.dp, bottom = 8.dp),
-                )
                 bottomBar()
             }
             if (scheduleOpen) {
