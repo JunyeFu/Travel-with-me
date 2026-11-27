@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "f2a471863354c4547be1a850fc9e5d077c1799e4",
+  "apkSha256": "943ec0aea395039ac6b9eafff14074f7a5910bb7e8271ba9b0805a1fab05c967",
+  "scenario": "timeline",
+  "widthDp": 360,
+  "fontScale": 1,
+  "result": {
+    "lifecycle": {
+      "taskId": 20,
+      "pidBefore": "12050",
+      "pidAfter": "12424",
+      "noProcessBeforeReopen": true,
+      "oldTaskRetained": true,
+      "command": "am kill --user current"
+    },
+    "queryRestored": true,
+    "observed": {
+      "visible": [
+        "返回",
+        "搜索地点",
+        "输入名称或点击搜索",
+        "使用此名称（未匹配）",
+        "ProcessTimelineDraft",
+        "地点名称",
+        "搜索",
+        "清除"
+      ],
+      "fields": [
+        "ProcessTimelineDraft"
+      ],
+      "ime": false
+    },
+    "sourceAnchor": [
+      798,
+      965,
+      861,
+      1028
+    ],
+    "returnedAnchor": [
+      798,
+      965,
+      861,
+      1028
+    ],
+    "sameAnchor": true,
+    "workspaceNoWrite": true
+  }
+}

@@ -58,6 +58,16 @@
     "remaining": "系统回收进程、其余适用返修和真机",
     "evidence": "layer-current/README.md"
   },
+  "processVerification": {
+    "beforeSource": "d442b64ff2b90958bc218c1c373debc7bcc9cde6",
+    "afterSource": "f2a471863354c4547be1a850fc9e5d077c1799e4",
+    "standardApkSha256": "943ec0aea395039ac6b9eafff14074f7a5910bb7e8271ba9b0805a1fab05c967",
+    "navigation": ["NAV-20", "NAV-26"],
+    "scenariosPassed": 4,
+    "libraryProfilePasses": 2,
+    "realBackgroundProcessKilledAndTaskRetained": true,
+    "evidence": "process-current/README.md"
+  },
   "android15": {
     "device": "Pixel_9a AVD",
     "api": 35,

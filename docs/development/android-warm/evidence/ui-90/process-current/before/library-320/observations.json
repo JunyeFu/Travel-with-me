@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "d442b64ff2b90958bc218c1c373debc7bcc9cde6",
+  "apkSha256": "8755c49382bf1f89c602e477814d34af80eaf84586c87329d449f0358516ad0d",
+  "scenario": "library",
+  "widthDp": 320,
+  "fontScale": 2,
+  "result": {
+    "lifecycle": {
+      "taskId": 14,
+      "pidBefore": "5693",
+      "pidAfter": "6907",
+      "noProcessBeforeReopen": true,
+      "oldTaskRetained": true,
+      "command": "am kill --user current"
+    },
+    "selectedPlace": "祈年殿",
+    "selectedPlaceRestored": false,
+    "prefill": [
+      "天坛"
+    ],
+    "defaultPlace": "天坛",
+    "searchRestored": false,
+    "sourceAnchor": [
+      421,
+      355,
+      713,
+      438
+    ],
+    "returnedAnchor": [
+      421,
+      595,
+      713,
+      706
+    ],
+    "sameAnchor": false,
+    "draftNoWrite": true,
+    "workspaceNoWrite": true,
+    "observed": {
+      "visible": [
+        "返回",
+        "编辑地点与停留",
+        "Day 1 · 天坛与老城",
+        "天坛",
+        "更换地点",
+        "备注",
+        "备注",
+        "未填写",
+        "预计停留",
+        "预计停留",
+        "未填写",
+        "草稿设置",
+        "查看草稿"
+      ],
+      "fields": [
+        "",
+        ""
+      ],
+      "ime": false
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "回收进程后草稿搜索与选中项丢失、原列表跳顶",
+  "ownerIssue": 24,
+  "validationIssue": 90,
+  "paths": [
+    "NAV-20",
+    "NAV-26"
+  ],
+  "status": "候选已修复及复验",
+  "measurements": {
+    "before/library-320": {
+      "fromPx": 355,
+      "toPx": 595,
+      "restoredSearch": false,
+      "restoredSelection": "天坛"
+    },
+    "before/library-360": {
+      "fromPx": 309,
+      "toPx": 413,
+      "restoredSearch": false,
+      "restoredSelection": "天坛"
+    },
+    "after/library-320": {
+      "fromPx": 355,
+      "toPx": 355,
+      "restoredSearch": true,
+      "restoredSelection": "祈年殿"
+    },
+    "after/library-360": {
+      "fromPx": 309,
+      "toPx": 309,
+      "restoredSearch": true,
+      "restoredSelection": "祈年殿"
+    }
+  }
+}
