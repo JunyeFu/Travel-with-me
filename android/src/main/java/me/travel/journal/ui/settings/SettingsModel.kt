@@ -236,21 +236,25 @@ class SettingsViewModel(
         page = SettingsPage.A_TEST; message = ""; rememberState()
     }
     fun updateWebQuery(value: String) { webQuery = value; rememberState() }
+    internal fun testPrerequisite(credential: CredentialState?, selectedModel: String): ServiceTest? {
+        val provider = test.provider
+        return when {
+            credential != CredentialState.Configured ->
+                ServiceTest(provider, TestPhase.NotConfigured, "${providerLabel(provider)}未配置或无法读取，请先填写凭据")
+            provider == Provider.DeepSeek && selectedModel.isBlank() ->
+                ServiceTest(provider, TestPhase.NeedsInput, "选择 DeepSeek 模型后回到这里，再手动发起测试。")
+            provider == Provider.AMapWeb && webQuery.isBlank() ->
+                ServiceTest(provider, TestPhase.NeedsInput, "请输入用于实际地点联想的查询词")
+            else -> null
+        }
+    }
     fun runTest() {
         cancelTest()
         val provider = test.provider
         if (provider == Provider.AMapSdk) { openSdk(); return }
-        if (credentials.states.value[provider] != CredentialState.Configured) {
-            test = ServiceTest(provider, TestPhase.NotConfigured, "${providerLabel(provider)}未配置或无法读取，请先填写凭据"); return
-        }
         val selectedModel = modelId.value
-        if (provider == Provider.DeepSeek && selectedModel.isBlank()) {
-            test = ServiceTest(provider, TestPhase.NeedsInput, "请先输入模型ID"); return
-        }
+        testPrerequisite(credentials.states.value[provider], selectedModel)?.let { test = it; return }
         val query = webQuery
-        if (provider == Provider.AMapWeb && query.isBlank()) {
-            test = ServiceTest(provider, TestPhase.NeedsInput, "请输入用于实际地点联想的查询词"); return
-        }
         val revision = credentials.revisions.value.getValue(provider)
         testedRevision = revision
         test = ServiceTest(provider, TestPhase.Running, "正在测试${providerLabel(provider)}", selectedModel.takeIf { provider == Provider.DeepSeek })

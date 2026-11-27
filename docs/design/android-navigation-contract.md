@@ -378,8 +378,12 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_MODEL.select | deepseek-flash | K10 | NAVIGATE； |
 | A_TEST.back | 返回／取消 | BACK | BACK； |
 | A_TEST.done | 完成 | K10 | NAVIGATE； |
+| A_TEST.recoverKey | 配置此服务 | A_KEY | NAVIGATE；绑定当前服务，从安全配置返回原测试 |
+| A_TEST.recoverModel | 选择模型 | A_MODEL | NAVIGATE；恢复后等待用户主动刷新测试 |
 | A_SDK.back | 返回／取消 | BACK | BACK； |
 | A_SDK.done | 返回服务配置 | K10 | NAVIGATE； |
+| A_SDK.copy0 | 复制包名 | SELF | STATE；复制当前安装包名并反馈 |
+| A_SDK.copy1 | 复制 SHA-1 | SELF | STATE；证书可读时复制当前证书指纹并反馈 |
 | A_ROTATED.back | 返回／取消 | 原调用入口 | 按本次请求的调用入口返回并保留旧封面 |
 | A_ROTATED.reset | 重置 | X11 | NAVIGATE； |
 | A_ROTATED.pan | 拖动取景 | A_ADJUSTED | DRAG； |
