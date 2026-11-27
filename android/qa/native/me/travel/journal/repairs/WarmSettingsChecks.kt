@@ -308,7 +308,7 @@ object WarmSettingsChecks {
             check("profile-save-source", returned.get() == f.source && f.profiles.profile(ProfileRole.assistant)?.getString("name") == assistant &&
                 f.profiles.profile(ProfileRole.user)?.getString("name") == "用户独立名字 User")
             click("名字设置", SettingsPage.A_NAME)
-            input("助手的名字", "取消的名字"); hideIme(); click("返回", SettingsPage.P09)
+            input("助手名字", "取消的名字"); hideIme(); click("返回", SettingsPage.P09)
             check("name-cancel", model.names[ProfileRole.assistant]?.value == assistant)
             click("更换我的头像", SettingsPage.A_AVATAR)
             check("avatar-target-selection-state", model.avatarRole == ProfileRole.user && model.mediaId == null)
