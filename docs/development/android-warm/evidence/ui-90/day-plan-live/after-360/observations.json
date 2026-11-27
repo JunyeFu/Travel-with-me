@@ -1,0 +1,16 @@
+{
+  "source": "fdb8af706188c5aa87ce15cbc422a451bb1659d4",
+  "apkSha256": "728cbcb4de35e8fa21c10432637d7ff4ef32b465948e166bc713679d5ecb66cc",
+  "widthDp": 360,
+  "viewport": "1080x2400",
+  "fontScale": 1.0,
+  "android": "14",
+  "startSelectedFromLiveAmap": "北京大学",
+  "endSelectedFromLiveAmap": "清华大学",
+  "endPickerDidNotInheritStartQuery": true,
+  "singleTapOnlineResolution": true,
+  "endPickerCancelledWithoutMutation": false,
+  "parentCancelledWithoutWrite": true,
+  "persistedFormalStateUnchanged": true,
+  "seedWorkspaceUsed": true
+}

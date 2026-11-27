@@ -2,6 +2,25 @@
   "status": "待修",
   "findings": [
     {
+      "navigationId": "NAV-17",
+      "finding": "在线选点需要滚到底二次确认，终点沿用起点查询",
+      "status": "修后同候选已验",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/90",
+      "approved": "从当天设置打开独立起点或终点。点选只填对应草稿字段并返回，取消保留正式行程。",
+      "observed": "vivo 修前点击北京大学后，核实结果被加到列表末尾，出现同名确认项。再打开终点时保留起点的查询文字。",
+      "retest": "修后 vivo 两档在线点选一次返回，常规档分别写北京大学与清华大学。新开终点保持空查询。取消后设备工作区没有写入。",
+      "approvedEvidence": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/commit/fdb8af706188c5aa87ce15cbc422a451bb1659d4"
+      ],
+      "runtimeEvidence": [
+        "day-plan-live/before/duplicate-after-scroll.png",
+        "day-plan-live/after-360/end-draft.png",
+        "day-plan-live/after-320/observations.json",
+        "day-plan-live/native.json"
+      ]
+    },
+    {
       "navigationId": "NAV-15",
       "finding": "自定义编辑父层",
       "status": "修后应用回程已验",

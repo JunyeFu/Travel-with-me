@@ -755,8 +755,13 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/37-A_DAYPLACE.png",
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "修后同候选已验",
+        "observation": "vivo 双档实际点选高德候选，一次返回并只写当前草稿，另一个地点输入保持独立。取消当天设置，重开仍为原正式边界。",
+        "after": [
+          "day-plan-live/after-360/observations.json",
+          "day-plan-live/after-320/observations.json",
+          "day-plan-live/native.json"
+        ]
       }
     },
     {
@@ -3249,9 +3254,13 @@
           "assessment/360-08-same-day-overview.png",
           "assessment/320-05-focused-transport.png",
           "assessment/320-07-save-back-to-result.png",
-          "dayplan-current/README.md"
+          "dayplan-current/README.md",
+          "day-plan-live/after-360/observations.json",
+          "day-plan-live/after-320/observations.json",
+          "day-plan-live/native.json"
         ],
-        "remaining": "在线高德选点与回程待 #41。汇入其余返修后重跑含过期交通完整支路。"
+        "livePlaceRetest": "vivo 常规和大字实测在线核实地点并只填当前起终点草稿。合成回执确认取消后迟到 POI 不写入。",
+        "remaining": "汇入其余返修后重跑含过期交通的完整支路。"
       }
     },
     {
