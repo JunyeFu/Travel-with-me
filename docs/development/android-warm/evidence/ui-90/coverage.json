@@ -377,7 +377,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -391,7 +391,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -408,7 +411,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -422,7 +425,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -493,7 +499,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -507,7 +513,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -609,13 +618,14 @@
         "result": "修后系统返回已验",
         "method": "Android 11 标准 APK，360dp／100%，地图 Day 3 已选择亮马河漫步",
         "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。 标准 APK d34f180 在 Android 15 双档通过地图、行程、时间评估及行程库的更名返回。先关闭键盘，再回同一设置，恢复调用来源，取消无工作区写入。",
-        "remaining": "vivo 边缘返回手势和最终 APK 复验。",
+        "remaining": "最终 APK 复验。vivo 地图入口的两次边缘返回已通过。",
         "after": [
           "settings-return/name-back.json",
           "settings-return/03a-map-name-after-ime-back.png",
           "settings-return/03b-second-back-exited-to-launcher.png",
           "name-back-current/after-360/observations.json",
-          "name-back-current/after-320/observations.json"
+          "name-back-current/after-320/observations.json",
+          "service-current/vivo-edge/observations.json"
         ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/70"
@@ -1233,7 +1243,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -1247,7 +1257,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -1278,7 +1291,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -1292,7 +1305,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -1323,7 +1339,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -1337,7 +1353,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -1354,7 +1373,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -1368,7 +1387,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -1526,7 +1548,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -1540,7 +1562,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -1947,7 +1972,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -1961,7 +1986,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -1997,7 +2025,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -2011,7 +2039,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -2244,7 +2275,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -2258,7 +2289,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -2419,7 +2453,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -2433,7 +2467,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -2447,7 +2484,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "remaining": "最终候选按各宿主复验资料、显示与配置写入状态。更名返回、测试前置和公开绑定信息已在 NAV-22 补验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -2461,7 +2498,10 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "service-current/candidate.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
         ]
       }
     },
@@ -3419,7 +3459,7 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
         "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。 标准 APK d34f180 在 Android 15 双档通过地图、行程、时间评估及行程库的更名返回。先关闭键盘，再回同一设置，恢复调用来源，取消无工作区写入。",
-        "remaining": "vivo 边缘返回手势和最终 APK 复验。 #45 SDK 绑定复制、缺凭据引导、其余供应商和实际保存待验。",
+        "remaining": "四根设置逐层回程在最终 APK 复验。SDK 证书读取失败态和服务配置的全部编辑／清除操作仍在各自验收范围。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -3435,8 +3475,14 @@
           "settings-return/08-sdk-map-validation-no-key.png",
           "settings-return/09-service-back-to-unsubmitted-assistant.png",
           "name-back-current/after-360/observations.json",
-          "name-back-current/after-320/observations.json"
-        ]
+          "name-back-current/after-320/observations.json",
+          "service-current/candidate.json",
+          "service-current/after-320/observations.json",
+          "service-current/after-360/observations.json",
+          "service-current/vivo-edge/observations.json",
+          "service-current/vivo-live/observations.json"
+        ],
+        "currentRetest": "双档复制实际包名和证书、缺凭据取消、缺模型选择均有回执。vivo 收到 DeepSeek 完整回复和高德 Web 10 条地点候选。 vivo 地图入口更名先收键盘，第二次侧滑回到设置，原地图点位保留。"
       }
     },
     {
@@ -4053,13 +4099,14 @@
         "result": "修后系统返回已验",
         "method": "Android 11 标准 APK，360dp／100%，地图 Day 3 已选择亮马河漫步",
         "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。 标准 APK d34f180 在 Android 15 双档通过地图、行程、时间评估及行程库的更名返回。先关闭键盘，再回同一设置，恢复调用来源，取消无工作区写入。",
-        "remaining": "vivo 边缘返回手势和最终 APK 复验。",
+        "remaining": "最终 APK 复验。vivo 地图入口的两次边缘返回已通过。",
         "after": [
           "settings-return/name-back.json",
           "settings-return/03a-map-name-after-ime-back.png",
           "settings-return/03b-second-back-exited-to-launcher.png",
           "name-back-current/after-360/observations.json",
-          "name-back-current/after-320/observations.json"
+          "name-back-current/after-320/observations.json",
+          "service-current/vivo-edge/observations.json"
         ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/70"
@@ -4628,14 +4675,18 @@
       ],
       "acceptance": "允许分别复制当前实际包名和完整 SHA-1，复制反馈清楚；未读到证书时提示原因。公开绑定信息与 API Key 输入隔离，验空白、测试包和普通包。",
       "runtime": {
-        "result": "实测失败",
+        "result": "修后同候选已验",
         "observation": "实际包名和 SHA-1 显示为静态值，无复制动作。",
         "after": [
           "settings-return/path.json",
-          "settings-return/07-sdk-static-binding-identity.png"
+          "settings-return/07-sdk-static-binding-identity.png",
+          "service-current/after-320/paste-sha.png",
+          "service-current/after-360/binding-copied-sha.png"
         ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L272",
-        "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/45"
+        "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+        "retest": "实贴包名与 SHA-1 的双档文字都与安装 APK 一致，并完成 SDK Key 取消和地图验证回程。",
+        "remaining": "证书不可读时的运行分支另验。"
       }
     },
     {
@@ -4717,14 +4768,19 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
-        "result": "实测失败",
+        "result": "修后同候选已验",
         "observation": "空 DeepSeek Key 的恢复动作在点击开始后才出现。缺模型的连接测试分支另验。",
         "after": [
           "settings-return/path.json",
-          "settings-return/06-connection-error-with-recovery.png"
+          "settings-return/06-connection-error-with-recovery.png",
+          "service-current/after-320/amap-web-preflight.png",
+          "service-current/after-360/model-missing.png",
+          "service-current/vivo-live/observations.json"
         ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L258",
-        "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/45"
+        "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+        "retest": "两档初进空凭据状态直接恢复到本服务。360dp 缺模型重新选择后仍待主动测试。vivo 两项真实服务请求均成功。",
+        "remaining": "最终 APK 复验。"
       }
     }
   ]

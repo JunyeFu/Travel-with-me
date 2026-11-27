@@ -147,7 +147,7 @@
     {
       "navigationId": "NAV-22",
       "finding": "测试开始前缺少服务凭据恢复入口",
-      "status": "待修",
+      "status": "修后同候选已验",
       "runtime": "Android 11、360dp／100%、同 APK、空 DeepSeek 凭据",
       "defectId": "UI-20261124-D53",
       "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
@@ -165,13 +165,17 @@
       ],
       "runtimeEvidence": [
         "settings-return/path.json",
-        "settings-return/06-connection-error-with-recovery.png"
-      ]
+        "settings-return/06-connection-error-with-recovery.png",
+        "service-current/after-320/amap-web-preflight.png",
+        "service-current/after-360/model-missing.png",
+        "service-current/vivo-live/observations.json"
+      ],
+      "retest": "两档初进空凭据状态直接恢复到本服务。360dp 缺模型重新选择后仍待主动测试。vivo 两项真实服务请求均成功。"
     },
     {
       "navigationId": "NAV-22",
       "finding": "真实 SDK 绑定标识缺少复制动作",
-      "status": "待修",
+      "status": "修后同候选已验",
       "runtime": "Android 11、360dp／100%、同 APK、无地图 Key",
       "defectId": "UI-20261124-D49",
       "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
@@ -189,8 +193,11 @@
       ],
       "runtimeEvidence": [
         "settings-return/path.json",
-        "settings-return/07-sdk-static-binding-identity.png"
-      ]
+        "settings-return/07-sdk-static-binding-identity.png",
+        "service-current/after-320/paste-sha.png",
+        "service-current/after-360/binding-copied-sha.png"
+      ],
+      "retest": "实贴包名与 SHA-1 的双档文字都与安装 APK 一致，并完成 SDK Key 取消和地图验证回程。"
     },
     {
       "navigationId": "NAV-16",

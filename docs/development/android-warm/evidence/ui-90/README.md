@@ -16,13 +16,15 @@
 
 标准候选 `f2a4718` 在 Android 15 的同一任务换进程后恢复草稿地点搜索。两档字号均保留所选活动和搜索词，取消后列表位置一致。同一 APK 通过时间线后插和探索附件草稿回归。 [后台进程回收回执](process-current/README.md)
 
-标准候选 `d34f180` 修复已有行程更名页第二次系统返回退出应用的问题。地图、行程、时间评估及行程库两档共 8 次验收通过，均回到原调用者。边缘返回手势留待 vivo 复验。 [更名返回回执](name-back-current/README.md)
+标准候选 `d34f180` 修复已有行程更名页第二次系统返回退出应用的问题。地图、行程、时间评估及行程库两档共 8 次验收通过，均回到原调用者。vivo 已复验地图齿轮入口的两次边缘返回。 [双档更名返回](name-back-current/README.md) · [vivo 回执](service-current/vivo-edge/observations.json)
 
 标准候选 `9d4abe3` 恢复第一条自定义信息从内联字段进入独立编辑，以及取消回内联的路径。两档点测区分第一条内联入口和第二条直接入口。 [自定义信息回执](custom-detail-current/README.md)
 
 标准候选 `cb0416b` 补齐搜索命中行的「更多」，并恢复原查询、键盘和阅读位置。R08 修前结果卡上移 190px，修后 R08 和 C07 两档均为 0px。 [会话历史回执](history-current/README.md)
 
 标准候选 `dac5cb1` 将背包移入地图左下角，导航卡回到底栏上方。vivo 实机核对高德署名、计数、选点与镜头回程，Android 15 在 320dp／200% 核对完整的服务配置入口及两种日程返回。 [Figma、修前／修后实拍及回执](backpack-overlay/README.md)
+
+同一候选双档验证 SDK 包名与指纹复制粘贴、缺凭据返回及缺模型引导。vivo 通过 DeepSeek 实际响应和高德 Web 地点联想。 [NAV-22 修前／修后及真机回执](service-current/README.md)
 
 ## 候选与证据口径
 
