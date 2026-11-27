@@ -1,0 +1,25 @@
+{
+  "api": 35,
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "avd": "TravelQa90Api35",
+  "widthDp": 360,
+  "fontScale": 1.0,
+  "pickerComponent": "com.google.android.documentsui/com.android.documentsui.picker.PickActivity",
+  "originalCoreAndPresentationKeptUntilConfirm": true,
+  "singleStagingIdentityThroughRotation": true,
+  "activityCreateEventsInPreviewToSuccessWindow": 2,
+  "selectedZipSha256": "53e1a3d196d36f9f56255c5ba7cfa0ba9f2ef2e4da169225c8da74fd122978f6",
+  "newTripTitles": [
+    "源行程1",
+    "源行程2"
+  ],
+  "installedCoreCompared": true,
+  "installedEventDetailAndCoverBytesCompared": true,
+  "installedDetailsVisibleInNormalRoute": true,
+  "rollbackPointRetainsPriorCorePresentationAndReferencedAsset": true,
+  "oldCoreRecoveryPointKept": true,
+  "profileConversationAndModelPreferencesRetained": true,
+  "newRootAndColdRestartStable": true,
+  "markerCleared": true,
+  "restorePointSha256": "a9df390ce672c7bea933bf5d24c407a1dd8e45266bd43c19f4a2457f56f75c05"
+}

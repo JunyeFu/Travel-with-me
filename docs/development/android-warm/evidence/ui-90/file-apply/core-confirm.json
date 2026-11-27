@@ -1,0 +1,37 @@
+{
+  "api": 35,
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "avd": "TravelQa90Api35",
+  "widthDp": 360,
+  "fontScale": 1.0,
+  "pickerComponent": "topResumedActivity=ActivityRecord{c348b1f u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t8}",
+  "externalPickerRotated": true,
+  "previewPreservedAcrossRotation": true,
+  "pickerLandscapeBounds": [
+    0,
+    0,
+    2121,
+    945
+  ],
+  "returnPortraitBounds": [
+    52,
+    550,
+    892,
+    1571
+  ],
+  "activityCreateEventsObserved": 2,
+  "originalGuideAndDraftKeptUntilConfirm": true,
+  "noFormalChangesUntilConfirm": true,
+  "installedCoreMatchesJson": true,
+  "unchangedIdPresentationKept": true,
+  "removedTripPresentationPruned": true,
+  "oldCoreRestorePointExact": true,
+  "archiveAndPreferencesRetained": true,
+  "coldRestartSameCoreAndRestorePoint": true,
+  "newTripIds": [
+    "demo-trip-bj-may",
+    "qa90-new-extra"
+  ],
+  "beforeCoreSha256": "90e5d7a8c0898c7948b97ae86b2157cf7506d3a966afa7140c3747358c3ac7ff",
+  "savedRestorePointSha256": "90e5d7a8c0898c7948b97ae86b2157cf7506d3a966afa7140c3747358c3ac7ff"
+}

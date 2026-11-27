@@ -66,6 +66,15 @@
     "launcher": "android-11/launcher.json",
     "runtimeMatrixInput": "#44 北京/杭州、独立本机会话种子。APK 为标准 Debug。"
   },
+  "android15FileApply": {
+    "device": "TravelQa90Api35 Pixel 9a-based isolated AVD",
+    "api": 35,
+    "densityDpi": 420,
+    "widthDp": 360,
+    "systemFontScale": 1.0,
+    "nativeChecks": 70,
+    "nativeEvidence": "file-apply/native-summary.json"
+  },
   "states": [
     {
       "id": "H01",
@@ -970,7 +979,10 @@
           "import-return/02-explicit-model-option.png",
           "import-return/03-missing-key-decision.png",
           "import-return/04-draft-place-search.png",
-          "import-return/05-existing-draft-preview.png"
+          "import-return/05-existing-draft-preview.png",
+          "file-apply/core-confirm.json",
+          "file-apply/02-core-preview-portrait.png",
+          "file-apply/04-core-library-reconciled.png"
         ]
       }
     },
@@ -2364,7 +2376,7 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，空凭据，普通界面的示例草稿",
-        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。",
+        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。 系统文件核心替换经原入口正向确认并冷启动复验。",
         "remaining": "网络提取成功、失败和迟到取消、采用新草稿、320dp／200% 待验。",
         "after": [
           "import-return/path.json",
@@ -2372,7 +2384,10 @@
           "import-return/02-explicit-model-option.png",
           "import-return/03-missing-key-decision.png",
           "import-return/04-draft-place-search.png",
-          "import-return/05-existing-draft-preview.png"
+          "import-return/05-existing-draft-preview.png",
+          "file-apply/core-confirm.json",
+          "file-apply/02-core-preview-portrait.png",
+          "file-apply/04-core-library-reconciled.png"
         ]
       }
     },
@@ -2414,13 +2429,33 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android API 35 模拟器，360dp／100%，相同标准 APK 和真实 Android DocumentsUI",
-        "observation": "完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。",
-        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "observation": "完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。 已实际确认完整 ZIP，封面字节、详情和完整旧点均读回，普通界面可见恢复出的自定义信息。",
+        "remaining": "系统异常重复回调、其他调用源、窄屏和实体设备。",
         "after": [
           "system-file-returns/backup-preview.json",
           "system-file-returns/05-broken-zip-retry.png",
           "system-file-returns/06-full-backup-preview.png",
-          "system-file-returns/07-backup-return-to-import.png"
+          "system-file-returns/07-backup-return-to-import.png",
+          "file-apply/01-core-preview-landscape.png",
+          "file-apply/02-core-preview-portrait.png",
+          "file-apply/03-core-new-workspace.png",
+          "file-apply/04-core-library-reconciled.png",
+          "file-apply/05-core-cold-boot.png",
+          "file-apply/06-full-confirm-preview.png",
+          "file-apply/07-full-preview-rotated.png",
+          "file-apply/08-full-restore-success.png",
+          "file-apply/09-full-return-to-new-workspace.png",
+          "file-apply/10-installed-custom-detail.png",
+          "file-apply/11-full-restore-cold-library.png",
+          "file-apply/12-core-recovery-point-preview.png",
+          "file-apply/13-core-recovery-point-restored.png",
+          "file-apply/backup-confirm.json",
+          "file-apply/core-confirm.json",
+          "file-apply/core-recovery-point.json",
+          "file-apply/native-backup-crash-reopen.json",
+          "file-apply/native-backup.json",
+          "file-apply/native-library.json",
+          "file-apply/native-summary.json"
         ]
       }
     },
@@ -2430,15 +2465,17 @@
       "contract": "重试读取留在当前层；备份恢复分开入口并要求明确确认。",
       "runtime": {
         "result": "部分通过",
-        "method": "Android 11 独立 AVD，同一标准 APK 与中断恢复夹具",
-        "observation": "标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。",
+        "method": "Android 11 正常 APK 的构造恢复门禁及 Android 15 配对原生进程中断",
+        "observation": "标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。 配对原生用例在独立合成目录实停正在提交的进程。新进程从真实半写状态恢复旧核心、封面与详情，清除待处理标记。",
         "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
         "after": [
           "system-file-returns/startup-recovery.json",
           "system-file-returns/10-startup-editing-gate.png",
           "system-file-returns/11-failed-retry-stays-locked.png",
           "system-file-returns/12-back-and-relaunch-still-gated.png",
-          "system-file-returns/13-startup-retry-recovered.png"
+          "system-file-returns/13-startup-retry-recovered.png",
+          "file-apply/native-summary.json",
+          "file-apply/native-backup-crash-reopen.json"
         ]
       }
     },
@@ -2449,7 +2486,7 @@
       "runtime": {
         "result": "部分通过",
         "method": "标准 APK 的 Android 15 系统相册与 Android API 35 文件选择",
-        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。 行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 R08 长图真实 SAF 取消及保存读回通过。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
+        "observation": "从北京 Day 3 进入行程设置。相册取消回原设置；选图、旋转、预览、重新调整保留源图与旋转；两层返回后封面及工作区不变。另一次确认只产生一份封面资产，与预览字节一致，重启仍保留。 行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 R08 长图真实 SAF 取消及保存读回通过。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。 独立 Android 15 的 JSON 和 ZIP 经真实文件选择及显式确认，常规旋转重建未触发重复预览。",
         "after": [
           "cover-return/path.json",
           "cover-return/apply.json",
@@ -2474,7 +2511,11 @@
           "attachment-photo-apply/320-R08-03-photo-receipt.png",
           "attachment-photo-apply/360-C07-01-selected-photo-editor.png",
           "attachment-photo-apply/360-C07-02-exact-chat-return.png",
-          "attachment-photo-apply/360-C07-03-photo-receipt.png"
+          "attachment-photo-apply/360-C07-03-photo-receipt.png",
+          "file-apply/core-confirm.json",
+          "file-apply/backup-confirm.json",
+          "file-apply/02-core-preview-portrait.png",
+          "file-apply/06-full-confirm-preview.png"
         ],
         "remaining": "头像、探索来源、凭据/权限和回调重放条件另验。"
       }
@@ -3157,7 +3198,7 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，空凭据，普通界面的示例草稿",
-        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。",
+        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。 系统文件核心替换经原入口正向确认并冷启动复验。",
         "remaining": "网络提取成功、失败和迟到取消、采用新草稿、320dp／200% 待验。",
         "after": [
           "import-return/path.json",
@@ -3165,7 +3206,10 @@
           "import-return/02-explicit-model-option.png",
           "import-return/03-missing-key-decision.png",
           "import-return/04-draft-place-search.png",
-          "import-return/05-existing-draft-preview.png"
+          "import-return/05-existing-draft-preview.png",
+          "file-apply/core-confirm.json",
+          "file-apply/02-core-preview-portrait.png",
+          "file-apply/04-core-library-reconciled.png"
         ]
       }
     },
@@ -3303,9 +3347,9 @@
       },
       "runtime": {
         "result": "部分通过",
-        "method": "Android API 35 模拟器，360dp／100%，相同标准 APK 和真实 Android DocumentsUI",
-        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。 标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。",
-        "remaining": "保持核心替换显式确认；对齐 Figma 的样例稿和核心工作区文件语义。返回时的系统回调重放、其余调用来源和实体设备另验。",
+        "method": "Android 15 真实 DocumentsUI 与独立候选验收，另有 Android 11 恢复门禁证据",
+        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。 标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。 Android 15 独立 AVD 从真实 DocumentsUI 正向确认核心 v6 和完整 ZIP。旋转重建保持同一预览。核心确认保留原恢复点、同 ID 扩展及本机资料，移除实体扩展已清理。ZIP 确认后行程、详情和封面与备份读回一致，完整回滚点保留替换前核心、扩展及图，冷启动两次正式安装结果均稳定。 从行程库实际打开「恢复上次工作区」，取消留在原导入，确认恢复旧核心。两个恢复点分别读回。",
+        "remaining": "保留核心显式确认，对齐 Figma 样例文件格式和回程。人为重复交付回调、其余调用来源、窄屏大字与实体设备另验。",
         "after": [
           "system-file-returns/core-preview.json",
           "system-file-returns/01-system-documentsui.png",
@@ -3319,7 +3363,27 @@
           "system-file-returns/10-startup-editing-gate.png",
           "system-file-returns/11-failed-retry-stays-locked.png",
           "system-file-returns/12-back-and-relaunch-still-gated.png",
-          "system-file-returns/13-startup-retry-recovered.png"
+          "system-file-returns/13-startup-retry-recovered.png",
+          "file-apply/01-core-preview-landscape.png",
+          "file-apply/02-core-preview-portrait.png",
+          "file-apply/03-core-new-workspace.png",
+          "file-apply/04-core-library-reconciled.png",
+          "file-apply/05-core-cold-boot.png",
+          "file-apply/06-full-confirm-preview.png",
+          "file-apply/07-full-preview-rotated.png",
+          "file-apply/08-full-restore-success.png",
+          "file-apply/09-full-return-to-new-workspace.png",
+          "file-apply/10-installed-custom-detail.png",
+          "file-apply/11-full-restore-cold-library.png",
+          "file-apply/12-core-recovery-point-preview.png",
+          "file-apply/13-core-recovery-point-restored.png",
+          "file-apply/backup-confirm.json",
+          "file-apply/core-confirm.json",
+          "file-apply/core-recovery-point.json",
+          "file-apply/native-backup-crash-reopen.json",
+          "file-apply/native-backup.json",
+          "file-apply/native-library.json",
+          "file-apply/native-summary.json"
         ]
       }
     },

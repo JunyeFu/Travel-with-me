@@ -1,0 +1,14 @@
+{
+  "api": 35,
+  "avd": "TravelQa90Api35",
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "previewDidNotWrite": true,
+  "cancelReturnedToOriginalImport": true,
+  "restoredPreviousCore": true,
+  "priorCurrentCoreStoredAsNewUndoPoint": true,
+  "separateFullRollbackPointPreserved": true,
+  "profileConversationAndModelPreferencesRetained": true,
+  "coldRestartPreservedRestoredCore": true,
+  "restoredFromSha256": "90e5d7a8c0898c7948b97ae86b2157cf7506d3a966afa7140c3747358c3ac7ff",
+  "separateFullRollbackSha256": "a9df390ce672c7bea933bf5d24c407a1dd8e45266bd43c19f4a2457f56f75c05"
+}

@@ -1,0 +1,190 @@
+[
+  {
+    "id": "B02-duration-candidate-kept-before-confirm",
+    "passed": true
+  },
+  {
+    "id": "B02-duration-confirm-uses-existing-helper",
+    "passed": true
+  },
+  {
+    "id": "B02-confirm-keeps-user-visit",
+    "passed": true
+  },
+  {
+    "id": "B02-unknown-stays-unscheduled-unresolved",
+    "passed": true
+  },
+  {
+    "id": "B02-invalid-duration-not-filled",
+    "passed": true
+  },
+  {
+    "id": "B02-invented-quote-rejected",
+    "passed": true
+  },
+  {
+    "id": "B02-shrinking-days-keeps-events",
+    "passed": true
+  },
+  {
+    "id": "B02-new-current-name-day-count",
+    "passed": true
+  },
+  {
+    "id": "B02-figma-example-four-days-and-sixteen-locations",
+    "passed": true
+  },
+  {
+    "id": "B02-parse-preview-no-formal-write",
+    "passed": true
+  },
+  {
+    "id": "B02-invalid-json-does-not-change-workspace",
+    "passed": true
+  },
+  {
+    "id": "B02-preview-cancel-keeps-formal",
+    "passed": true
+  },
+  {
+    "id": "B02-confirm-and-reopen-json",
+    "passed": true
+  },
+  {
+    "id": "B02-restore-point-preview",
+    "passed": true
+  },
+  {
+    "id": "B02-restore-confirm",
+    "passed": true
+  },
+  {
+    "id": "B02-trip-rename-not-conversation",
+    "passed": true
+  },
+  {
+    "id": "B02-latest-three-limit",
+    "passed": true
+  },
+  {
+    "id": "B02-delete-last-real-empty",
+    "passed": true
+  },
+  {
+    "id": "B02-unselected-duration-not-formal-visit",
+    "passed": true
+  },
+  {
+    "id": "B02-selected-duration-only-after-adopt",
+    "passed": true
+  },
+  {
+    "id": "B02-replacement-io-failure-keeps-formal",
+    "passed": true
+  },
+  {
+    "id": "B02-replacement-delegates-once-and-awaits-host",
+    "passed": true
+  },
+  {
+    "id": "B02-host-failure-keeps-preview-and-workspace",
+    "passed": true
+  },
+  {
+    "id": "B02-host-success-does-not-navigate-or-reset-root",
+    "passed": true
+  },
+  {
+    "id": "B02-late-host-result-does-not-enter-new-library-flow",
+    "passed": true
+  },
+  {
+    "id": "B02-vm-completed-makes-draft-not-trip",
+    "passed": true
+  },
+  {
+    "id": "B02-stale-note-event-keeps-current-draft",
+    "passed": true
+  },
+  {
+    "id": "B02-saved-state-holds-only-small-reference",
+    "passed": true
+  },
+  {
+    "id": "B02-draft-reopen-keeps-duration-choice-rest-text",
+    "passed": true
+  },
+  {
+    "id": "B02-single-handoff-ticket",
+    "passed": true
+  },
+  {
+    "id": "B02-old-stage-cannot-launch-handoff",
+    "passed": true
+  },
+  {
+    "id": "B02-late-cover-ignores-other-entry",
+    "passed": true
+  },
+  {
+    "id": "B02-cover-failure-retains-created-id-and-asset",
+    "passed": true
+  },
+  {
+    "id": "B02-cover-retry-does-not-readopt",
+    "passed": true
+  },
+  {
+    "id": "B02-name-editor-returns-to-selected-menu",
+    "passed": true
+  },
+  {
+    "id": "B02-no-key-no-request-no-fixed-draft",
+    "passed": true
+  },
+  {
+    "id": "B02-vm-invalid-never-adopted",
+    "passed": true
+  },
+  {
+    "id": "B02-vm-truncated-never-adopted",
+    "passed": true
+  },
+  {
+    "id": "B02-vm-cancel-rejects-late-draft",
+    "passed": true
+  },
+  {
+    "id": "B02-vm-edit-rejects-late-draft",
+    "passed": true
+  },
+  {
+    "id": "B02-restored-receiving-interrupted-no-auto-request",
+    "passed": true
+  },
+  {
+    "id": "B02-figma-example-opens-draft-without-network-or-formal-write",
+    "passed": true
+  },
+  {
+    "id": "B02-figma-example-back-keeps-draft-and-formal-unchanged",
+    "passed": true
+  },
+  {
+    "id": "B02-figma-example-create-uses-same-draft-and-only-confirmation",
+    "passed": true
+  },
+  {
+    "id": "B02-figma-real-source-opens-editor-reusing-control-transport",
+    "passed": true
+  },
+  {
+    "id": "B02-figma-preview-returns-to-editor-and-manual-stay-wins",
+    "passed": true
+  },
+  {
+    "id": "B02-figma-cancel-place-leaves-selection-and-draft-unchanged",
+    "passed": true
+  }
+]
