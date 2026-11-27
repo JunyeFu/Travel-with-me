@@ -140,7 +140,9 @@ fun SettingsHost(
                         ProfileAvatar(assets, avatar(role), role, Modifier.size(72.dp))
                         WarmActionButton("更换${roleLabel(role)}的头像", { model.openAvatar(role) }, enabled = !model.busy, style = WarmActionStyle.text)
                     }
-                    WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字", enabled = !model.busy)
+                    val invalidName = role in model.invalidNames
+                    WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字",
+                        enabled = !model.busy, isError = invalidName, supportingText = "请填写名字".takeIf { invalidName })
                 }
             }
             bubbleColors?.let {
@@ -209,11 +211,14 @@ fun SettingsHost(
             }
             SettingsFeedback(model.message)
         }
-        SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, actions = {
-            WarmActionButton("保存名字", { scope.launch { model.saveNames() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
+        SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, topActions = {
+            WarmActionButton("保存", { scope.launch { model.saveNames() } }, style = WarmActionStyle.text, enabled = !model.busy)
         }) {
-            ProfileRole.entries.reversed().forEach { role -> WarmInput(model.names.getValue(role).value,
-                { model.updateName(role, it) }, "${roleLabel(role)}的名字", enabled = !model.busy) }
+            ProfileRole.entries.reversed().forEach { role ->
+                val invalidName = role in model.invalidNames
+                WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字",
+                    enabled = !model.busy, isError = invalidName, supportingText = "请填写名字".takeIf { invalidName })
+            }
             SettingsFeedback(model.message)
         }
         SettingsPage.A_AVATAR -> WarmFormPage("更换头像", modifier, onBack = ::back) {

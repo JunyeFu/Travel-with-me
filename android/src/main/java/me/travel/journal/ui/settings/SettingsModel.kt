@@ -104,6 +104,7 @@ class SettingsViewModel(
     var test by mutableStateOf(ServiceTest(Provider.DeepSeek, TestPhase.Idle, "尚未测试")); private set
     var webQuery by mutableStateOf(""); private set
     var message by mutableStateOf(""); private set
+    var invalidNames by mutableStateOf(emptySet<ProfileRole>()); private set
     var busy by mutableStateOf(false); private set
     private var profileReturn: SettingsPage? = null
     private var serviceReturn: SettingsPage? = SettingsPage.P09
@@ -153,13 +154,14 @@ class SettingsViewModel(
         userBubbleBlue = null; assistantBubbleGreen = null
         profileReturn = null; serviceReturn = if (entry == SettingsEntry.Services) null else SettingsPage.P09
         page = when (entry) { SettingsEntry.Assistant -> SettingsPage.P09; SettingsEntry.Trip -> SettingsPage.A_SETTINGS; SettingsEntry.Services -> SettingsPage.K10 }
-        message = ""; rememberState()
+        message = ""; invalidNames = emptySet(); rememberState()
     }
-    fun openAssistant() { if (busy) return; profileReturn = page; page = SettingsPage.P09; names = freshNames(); message = ""; rememberState() }
+    fun openAssistant() { if (busy) return; profileReturn = page; page = SettingsPage.P09; names = freshNames(); message = ""; invalidNames = emptySet(); rememberState() }
     fun updateName(role: ProfileRole, value: String) {
+        if (value.isNotBlank()) invalidNames = invalidNames - role
         names = names + (role to names.getValue(role).copy(value = value)); message = ""; rememberState()
     }
-    fun openNames() { if (busy) return; nameSnapshot = names.toMap(); page = SettingsPage.A_NAME; message = ""; rememberState() }
+    fun openNames() { if (busy) return; nameSnapshot = names.toMap(); page = SettingsPage.A_NAME; message = ""; invalidNames = emptySet(); rememberState() }
     fun chooseUserBubble(blue: Boolean) {
         if (busy) return
         userBubbleBlue = blue; message = ""; rememberState()
@@ -178,17 +180,15 @@ class SettingsViewModel(
     private suspend fun saveProfileSettings(includeBubbleColors: Boolean): MutationResult {
         if (busy) return MutationResult(MutationStatus.unchanged)
         val changes = names.filterValues { it.value != it.original.orEmpty() }
+        invalidNames = changes.filterValues { it.value.isBlank() }.keys
+        if (invalidNames.isNotEmpty()) return MutationResult(MutationStatus.invalid_input)
         busy = true
         try {
-            for ((role, draft) in changes) {
-                val result = withContext(Dispatchers.IO) {
-                    if (role == ProfileRole.assistant) profiles.updateAgentProfile(draft.value) else profiles.updateUserProfile(draft.value)
-                }
-                if (!result.accepted) { message = "${roleLabel(role)}：${result.message}"; rememberState(); return result }
-                val committed = NameDraft(draft.value, draft.value)
-                names = names + (role to committed)
-                nameSnapshot = nameSnapshot + (role to committed)
-            }
+            val result = withContext(Dispatchers.IO) { profiles.updateNames(changes.mapValues { it.value.value }) }
+            if (!result.accepted) { message = result.message; rememberState(); return result }
+            val committed = changes.mapValues { (_, draft) -> NameDraft(draft.value, draft.value) }
+            names = names + committed
+            nameSnapshot = nameSnapshot + committed
             val bubbles = if (includeBubbleColors) preferences.saveChatBubbleColors(userBubbleBlue, assistantBubbleGreen)
                 else MutationResult(MutationStatus.unchanged)
             if (!bubbles.accepted) {
@@ -367,7 +367,7 @@ class SettingsViewModel(
             }
             SettingsPage.A_SETTINGS -> return source
         }
-        message = ""; rememberState(); return null
+        message = ""; invalidNames = emptySet(); rememberState(); return null
     }
     private fun rememberState() {
         saved["settings"] = Bundle().apply {

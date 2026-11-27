@@ -135,6 +135,14 @@ object WarmSettingsChecks {
         fun matches(node: AccessibilityNodeInfo, text: String) =
             node.text?.toString() == text || node.contentDescription?.toString() == text || node.hintText?.toString() == text
         fun find(text: String) = nodes().firstOrNull { matches(it, text) && it.refresh() && it.isVisibleToUser && matches(it, text) }
+        fun revealSignatureError() {
+            waitFor {
+                if (find("无法读取签名证书") != null) return@waitFor true
+                nodes().firstOrNull { it.isScrollable }?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                instrumentation.waitForIdleSync()
+                false
+            }
+        }
         fun tap(node: AccessibilityNodeInfo, expectedBox: Rect? = null): Rect {
             kotlin.check(node.refresh())
             val box = bounds(node); val start = SystemClock.uptimeMillis()
@@ -331,7 +339,7 @@ object WarmSettingsChecks {
             click("打开地图验证")
             check("map-verification-callback-source", openedMap.get() == f.source && networkCalls.get() == 0)
             main { sdkLookupMissing = true }
-            waitFor { find("无法读取签名证书") != null }
+            revealSignatureError()
             click("复制包名")
             waitFor { find("已复制包名") != null }
             val signatureLabel = nodes().firstOrNull { matches(it, "复制 SHA-1") }
@@ -340,7 +348,7 @@ object WarmSettingsChecks {
             screenshot("sdk-signature-missing")
             click("配置Android SDK Key", SettingsPage.A_KEY)
             click("取消输入", SettingsPage.A_SDK)
-            waitFor { find("无法读取签名证书") != null }
+            revealSignatureError()
             openedMap.set(null)
             click("打开地图验证")
             check("sdk-unreadable-keeps-map-and-settings-routes", openedMap.get() == f.source)
@@ -467,14 +475,26 @@ object WarmSettingsChecks {
             check("rename-keeps-latest-media", f.profiles.profile(ProfileRole.assistant)?.getString("avatarAssetId") == newAvatar)
             withContext(Dispatchers.Main) { model.open(f.source, SettingsEntry.Assistant); model.openNames(); model.updateName(ProfileRole.user, "未保存用户名字"); model.back() }
             check("name-cancel-keeps-original", model.names[ProfileRole.user]?.value == "用户原名" && f.profiles.profile(ProfileRole.user)?.getString("name") == "用户原名")
-            val partial = withContext(Dispatchers.Main) {
+            val profileBefore = f.profiles.raw.value
+            val rejected = withContext(Dispatchers.Main) {
                 model.updateName(ProfileRole.user, "旧P09用户草稿"); model.openNames()
                 model.updateName(ProfileRole.user, "本次实际保存的用户名字"); model.updateName(ProfileRole.assistant, "")
-                model.saveNames().also { model.back() }
+                model.saveNames()
             }
-            check("partial-name-save-back-keeps-committed-value", !partial.accepted && model.names[ProfileRole.user]?.value == "本次实际保存的用户名字" &&
-                f.profiles.profile(ProfileRole.user)?.getString("name") == "本次实际保存的用户名字")
-            f.profileActions.updateUserProfile("用户原名")
+            check("invalid-role-keeps-both-profiles-and-drafts", !rejected.accepted && f.profiles.raw.value == profileBefore &&
+                model.invalidNames == setOf(ProfileRole.assistant) &&
+                model.names[ProfileRole.user]?.value == "本次实际保存的用户名字" && model.names[ProfileRole.assistant]?.value == "")
+            val accepted = withContext(Dispatchers.Main) {
+                model.updateName(ProfileRole.assistant, "本次实际保存的助手名字")
+                model.saveNames()
+            }
+            val reopened = ProfileStore(root, f.assets)
+            check("both-names-persist-together-with-their-avatars", accepted.accepted &&
+                reopened.profile(ProfileRole.user)?.getString("name") == "本次实际保存的用户名字" &&
+                reopened.profile(ProfileRole.user).profileAvatarAssetId() == avatar &&
+                reopened.profile(ProfileRole.assistant)?.getString("name") == "本次实际保存的助手名字" &&
+                reopened.profile(ProfileRole.assistant).profileAvatarAssetId() == newAvatar)
+            f.profileActions.updateNames(mapOf(ProfileRole.user to "用户原名", ProfileRole.assistant to "改名保留最新头像"))
             withContext(Dispatchers.Main) { model.open(f.source, SettingsEntry.Assistant) }
 
             val mediaId = withContext(Dispatchers.Main) { model.openAvatar(ProfileRole.user); model.beginAvatar(ProfileRole.user) }!!
