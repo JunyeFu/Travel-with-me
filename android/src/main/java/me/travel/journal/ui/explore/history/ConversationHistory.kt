@@ -4,12 +4,17 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -21,6 +26,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -34,6 +40,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
@@ -64,7 +73,10 @@ fun ConversationHistoryScreen(
     val historyScroll = rememberLazyListState()
     val searchScroll = rememberLazyListState()
     var searching by rememberSaveable { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
+    var search by key("history-search-field") {
+        rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    }
+    val query = search.text
     var showSearchKeyboard by rememberSaveable { mutableStateOf(false) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var panel by rememberSaveable { mutableStateOf("menu") }
@@ -94,7 +106,7 @@ fun ConversationHistoryScreen(
         when {
             selectedId != null && panel != "menu" -> if (!busy) { panel = "menu"; error = null }
             selectedId != null -> selectedId = null
-            searching -> { searching = false; query = ""; showSearchKeyboard = false; keyboard?.hide() }
+            searching -> { searching = false; search = TextFieldValue(); showSearchKeyboard = false; keyboard?.hide() }
             else -> onBack()
         }
     }
@@ -148,9 +160,9 @@ fun ConversationHistoryScreen(
         Spacer(Modifier.height(preferences.verticalGapDp.dp))
         val searchModifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
         if (searching) {
-            ConversationSearchField(query, {
-                if (query != it) searchScroll.requestScrollToItem(0)
-                query = it
+            ConversationSearchField(search, {
+                if (query != it.text) searchScroll.requestScrollToItem(0)
+                search = it
             }, focus, searchModifier)
         } else {
             Row(
@@ -251,14 +263,32 @@ fun ConversationHistoryScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ConversationSearchField(
-    query: String, onQueryChange: (String) -> Unit, focus: FocusRequester, modifier: Modifier,
+    query: TextFieldValue, onQueryChange: (TextFieldValue) -> Unit, focus: FocusRequester, modifier: Modifier,
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
-    WarmSearchInput(query, onQueryChange, "会话搜索关键词", modifier,
-        inputModifier = Modifier.focusRequester(focus).testTag("conversation-search"),
-        placeholder = "搜索会话", onSearch = { keyboard?.hide() }, searchButtonLabel = null, cornerRadius = 18.dp)
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    BasicTextField(query, onQueryChange,
+        modifier.heightIn(min = SearchBarDefaults.InputFieldHeight).warmFieldFrame(focused, true, 18.dp, tinted = true)
+            .focusRequester(focus).testTag("conversation-search").semantics { contentDescription = "会话搜索关键词" },
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
+        singleLine = true, interactionSource = interaction, cursorBrush = SolidColor(colors.primary),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+        decorationBox = { editor ->
+            TextFieldDefaults.DecorationBox(query.text, editor, enabled = true, singleLine = true,
+                visualTransformation = VisualTransformation.None, interactionSource = interaction,
+                placeholder = { Text("搜索会话", style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) },
+                leadingIcon = { Icon(WarmIcons.search, null, Modifier.size(24.dp)) },
+                trailingIcon = if (query.text.isNotEmpty()) ({
+                    IconButton({ onQueryChange(TextFieldValue()) }) { Icon(WarmIcons.close, "清除", Modifier.size(24.dp)) }
+                }) else null,
+                colors = SearchBarDefaults.inputFieldColors(cursorColor = colors.primary), container = {})
+        })
 }
 
 @Composable
