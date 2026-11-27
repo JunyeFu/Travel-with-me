@@ -1,0 +1,17 @@
+{
+  "apkSha256": "3966476395c069fccde73866b6b8e204b5da26beeebc689a3716d238b77ef8ac",
+  "api": 35,
+  "widthDp": 360,
+  "systemFileChooser": true,
+  "rotatedDuringChooser": true,
+  "recreatedMainActivity": 2,
+  "singleStagingThroughout": true,
+  "preservedBeforeConfirm": true,
+  "explicitConfirmReadsExpectedCore": true,
+  "rollbackReadsOriginalCore": true,
+  "images": [
+    "system-zip-preview-landscape.png",
+    "system-zip-preview-portrait.png",
+    "system-zip-confirmed.png"
+  ]
+}

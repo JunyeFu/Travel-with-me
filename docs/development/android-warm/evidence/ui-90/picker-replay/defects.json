@@ -1,0 +1,34 @@
+{
+  "issue": 90,
+  "navigation": "NAV-24",
+  "sourceBefore": "0a2c4dd5b04970e74e343b1c0bc1a0635647300e",
+  "sourceAfter": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+  "findings": [
+    {
+      "surface": "完整 ZIP 恢复",
+      "issue": 36,
+      "status": "合成候选已修",
+      "expected": "当前请求只接收一次。确认只应用首次选中的备份，主动发起新请求可以重选同一文件。",
+      "before": "Registry 重建后接收第二个结果。重复同文件重建暂存，替代 URI 换掉首个预览，重复取消触发取消回调。",
+      "after": "消耗等待中的选择状态后保留首份及暂存身份。确认写入首份，取消原预览并重选仍可用。",
+      "evidence": ["before/alternate.json", "before/same.json", "before/cancel.json", "after/alternate.json", "after/same.json", "after/cancel.json"]
+    },
+    {
+      "surface": "根导航导入核心 JSON",
+      "issue": 24,
+      "status": "合成候选已修",
+      "expected": "一次系统选择进入一层导入确认，返回一步回原来源，工作区在确认前保持。",
+      "before": "一次真实选择后，在恢复 Registry 时加了一层导入。系统返回一步仍有导入对话框。",
+      "after": "消耗并核对来源后保持一层。系统返回一步离开预览，原工作区内容保持相同。",
+      "evidence": ["before/core.json", "after/core.json"]
+    },
+    {
+      "surface": "完整备份恢复完成页",
+      "issue": 113,
+      "status": "待修",
+      "expected": "同一次恢复有一条结果，并提供返回行程及查看恢复点。",
+      "observed": "恢复成功时，同一条有关两条行程、封面和详情的消息同时出现在结果卡和底部。",
+      "evidence": ["after/system-zip-confirmed.png"]
+    }
+  ]
+}

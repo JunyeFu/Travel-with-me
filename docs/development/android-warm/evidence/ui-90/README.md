@@ -4,6 +4,8 @@
 
 地图返修已另外合成到当前主线基线，并在隔离包完成模拟器回归。标准与隔离 APK 的校验、D39 修后对照及真实高德待验项见[合成候选回执](map-integration-candidate/README.md)。下方矩阵继续对应原标准 APK。
 
+文件回调复验已在合成候选完成修前和修后对照。完整 ZIP 与根导航的核心 JSON 按请求接收一次结果，原文件身份、明确确认和正常重选均有设备证据。 [NAV-24 回调复验](picker-replay/README.md)
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
