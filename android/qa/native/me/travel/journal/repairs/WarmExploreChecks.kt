@@ -359,6 +359,19 @@ object WarmExploreChecks {
                 selectedPhoto.kind == AgentSystemKind.photo && selectedPhoto.runId != attachment.runId &&
                 g.runner.isPending(selectedPhoto) && g.vm.state.sheet == ExploreSheet.attachments)
             kotlin.check(withContext(Dispatchers.Main) { g.vm.beginHost(selectedPhoto, "") })
+            val reopened = requireNotNull(ConversationStore(g.directory).state.value).conversations.single { it.id == first }
+            check("attachment-host-leaves-picker-request-recoverable", reopened.runs.single { it.id == selectedPhoto.runId }.state ==
+                ConversationRunState.waiting_user &&
+                reopened.tools.single { it.call.id == selectedPhoto.toolCallId && it.runId == selectedPhoto.runId }.let {
+                    it.state == ConversationToolState.waiting_user && it.effectId == selectedPhoto.effectId && !it.result.isNullOrBlank()
+                })
+            g.bind()
+            val reattached = withContext(Dispatchers.Main) {
+                !g.vm.restorePhotoAttachment(selectedPhoto.copy(effectId = "wrong-effect")) &&
+                    g.vm.restorePhotoAttachment(selectedPhoto)
+            }
+            check("attachment-restores-only-original-request", reattached && g.vm.state.host == selectedPhoto &&
+                g.vm.state.sheet == ExploreSheet.attachments && g.vm.state.input == originalInput)
             val photoCancelled = g.vm.completeHost(selectedPhoto, "", AgentNativeResult.Cancelled)
             check("attachment-cancel-retains-panel-and-visible-conversation", photoCancelled.accepted && g.vm.state.host == null &&
                 g.vm.state.sheet == ExploreSheet.attachments && g.vm.state.input == originalInput &&

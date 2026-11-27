@@ -4,9 +4,9 @@ import android.content.ActivityNotFoundException
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,6 +66,7 @@ import me.travel.journal.application.*
 import me.travel.journal.data.MutationResult
 import me.travel.journal.data.AssetStore
 import me.travel.journal.platform.*
+import me.travel.journal.uid
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 
@@ -138,7 +140,9 @@ private fun MediaSessionPage(
             } finally { busy = false }
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+    var pickerTicket by rememberSaveable { mutableStateOf<String?>(null) }
+    var launchTicket by remember { mutableStateOf<String?>(null) }
+    val pickerResult by rememberUpdatedState<(Uri?) -> Unit>({ uri ->
         busy = true
         scope.launch {
             try {
@@ -146,6 +150,25 @@ private fun MediaSessionPage(
                 else show(withContext(NonCancellable + Dispatchers.IO) { actions.acceptPickedPhoto(id, ctx.contentResolver, uri) })
             } catch (_: IOException) { message = "图片流程暂时无法读取，请返回后重新选择。" }
             finally { busy = false }
+        }
+    })
+    pickerTicket?.let { ticket ->
+        DisposableEffect(ctx, ticket) {
+            val picker = ctx.activityResultRegistry.register(ticket, ActivityResultContracts.PickVisualMedia()) { uri ->
+                if (pickerTicket == ticket) {
+                    pickerTicket = null
+                    pickerResult(uri)
+                }
+            }
+            if (launchTicket == ticket) {
+                launchTicket = null
+                try { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                catch (_: ActivityNotFoundException) {
+                    pickerTicket = null
+                    message = "当前设备无法打开照片选择器，请返回后重试。"
+                }
+            }
+            onDispose { picker.unregister() }
         }
     }
     LaunchedEffect(id) {
@@ -228,12 +251,16 @@ private fun MediaSessionPage(
                             scope.launch {
                                 try {
                                     val result = withContext(Dispatchers.IO) { actions.markPickerLaunched(id) }
-                                    if (result.accepted) picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) else show(result)
-                                } catch (_: ActivityNotFoundException) { message = "当前设备无法打开照片选择器，请返回后重试。" }
+                                    if (result.accepted) {
+                                        val ticket = "photo:" + uid()
+                                        launchTicket = ticket
+                                        pickerTicket = ticket
+                                    } else show(result)
+                                }
                                 finally { busy = false }
                             }
                         }
-                    }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !locked)
+                    }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !locked && pickerTicket == null)
                 }
                 current.phase in setOf(MediaPhase.Applied, MediaPhase.Prepared) -> {
                     Text(if (current.phase == MediaPhase.Applied) "图片已应用，可以返回原页面。" else "图片已准备好，确认后带回原流程。")

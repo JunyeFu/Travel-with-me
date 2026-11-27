@@ -25,6 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import java.io.File
 import java.io.IOException
 import me.travel.journal.*
@@ -426,6 +427,10 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 if (explore.state.host == request && !workspaceBusy && currentKey == callerKey) {
                     agentHost.nativeEntryKey = callerKey
                     agentHost.nativeEffectId = request.effectId
+                    agentHost.photoAttachment = if (request.kind == AgentSystemKind.photo && request.payloadJson == "{}" &&
+                        explore.state.sheet == ExploreSheet.attachments)
+                        PhotoAttachmentEntry(callerKey ?: navigation.rootEntryKey(WarmRootDestination.explore),
+                            request.conversationId, request.effectId) else null
                 }
             }, onImeVisible = { exploreImeVisible = it }, workspaceBusy = workspaceBusy,
             modifier = Modifier.fillMaxSize().systemBarsPadding(), onBack = if (caller == null) null else ({ close() }))
@@ -614,12 +619,38 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) { CircularProgressIndicator() }
         return
     }
+    val attachmentToRestore = agentHost.photoAttachment.takeIf { agentHost.nativeEffectId == null && !workspaceBusy && archive != null }
+    if (attachmentToRestore != null) {
+        val caller = navigation.current
+        val sourceKey = when {
+            caller == null && navigation.root == WarmRootDestination.explore -> navigation.rootEntryKey(WarmRootDestination.explore)
+            caller != null && isChatHandoff(caller) -> navigation.entryKey(caller)
+            else -> null
+        }
+        LaunchedEffect(attachmentToRestore, sourceKey, archive?.currentId) {
+            val request = model.agent.systemRequests.value.firstOrNull { it.effectId == attachmentToRestore.effectId &&
+                it.conversationId == archive?.currentId && it.conversationId == attachmentToRestore.conversationId }
+            if (sourceKey == attachmentToRestore.sourceKey && request != null) {
+                explore.bind(model.conversationActions, model.agent, model.toolRegistry, model.media)
+                snapshotFlow { explore.state.ready }.first { it }
+                if (explore.restorePhotoAttachment(request)) {
+                    agentHost.nativeEntryKey = caller?.let(navigation::entryKey)
+                    agentHost.nativeEffectId = request.effectId
+                    return@LaunchedEffect
+                }
+            }
+            agentHost.photoAttachment = null
+        }
+        Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) { CircularProgressIndicator() }
+        return
+    }
     val nativeRequest = explore.state.host?.takeIf { it.effectId == agentHost.nativeEffectId }
     if (nativeRequest != null && agentHost.nativeEntryKey == navigation.current?.let(navigation::entryKey) &&
         (navigation.current == null || isChatHandoff(navigation.current) || navigation.current?.screen == JournalScreen.AgentPreview)) {
         fun closeNative() {
             if (agentHost.nativeEffectId == nativeRequest.effectId) {
                 agentHost.nativeEntryKey = null; agentHost.nativeEffectId = null
+                agentHost.photoAttachment = null
             }
         }
         BackHandler {

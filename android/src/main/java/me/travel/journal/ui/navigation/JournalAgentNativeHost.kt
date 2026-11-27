@@ -50,10 +50,14 @@ fun resetJournalAgentUi(activity: ComponentActivity, graph: JournalModel) {
     ViewModelProvider(activity)["warm-explore-chat", ExploreViewModel::class.java].workspaceReplaced()
 }
 
-/** UI-only ownership survives rotation; a new process must explicitly continue the Runner request. */
+internal data class PhotoAttachmentEntry(val sourceKey: String, val conversationId: String, val effectId: String)
+
+/** Restored UI ownership can reattach to an already-open attachment picker. Other tools require an explicit action. */
 class JournalAgentHostModel(saved: SavedStateHandle) : ViewModel() {
     var nativeEffectId by mutableStateOf<String?>(null)
     var nativeEntryKey: String? = null
+    internal var photoAttachment by mutableStateOf(saved.get<Bundle>("photoAttachmentState")?.getStringArrayList("entry")
+        ?.takeIf { it.size == 3 }?.let { PhotoAttachmentEntry(it[0], it[1], it[2]) })
     var preview by mutableStateOf(saved.get<Bundle>("exportPreview")?.let { data ->
         val key = data.getString("entry") ?: return@let null
         val file = data.restoredArtifact("file") ?: return@let null
@@ -76,6 +80,13 @@ class JournalAgentHostModel(saved: SavedStateHandle) : ViewModel() {
     private var operation: Job? = null
 
     init {
+        saved.setSavedStateProvider("photoAttachmentState") {
+            Bundle().apply {
+                photoAttachment?.let { entry ->
+                    putStringArrayList("entry", arrayListOf(entry.sourceKey, entry.conversationId, entry.effectId))
+                }
+            }
+        }
         saved.setSavedStateProvider("exportPreview") {
             Bundle().apply {
                 val (key, target) = preview ?: return@apply
@@ -123,6 +134,7 @@ class JournalAgentHostModel(saved: SavedStateHandle) : ViewModel() {
 
     fun workspaceReplaced() {
         operation?.cancel(); nativeEffectId = null; nativeEntryKey = null; preview = null; handoff = null; handoffEntryKey = null
+        photoAttachment = null
         effectId = ""; pendingReceipt = null; pickerPending = false; busy = false
     }
 }
