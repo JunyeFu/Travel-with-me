@@ -27,6 +27,16 @@
     "verifiedRoundedIconMaskApi": 30,
     "evidence": "legacy-current/README.md"
   },
+  "rootStateVerification": {
+    "sourceCommit": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+    "standardApkSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+    "api": 35,
+    "navigation": "NAV-01–12",
+    "standardViewportsPassed": 24,
+    "shortViewportLibraryDirectionsPassed": 3,
+    "mapScope": "无配置的地图根页保留 Day 与非默认地点",
+    "evidence": "root-retention/results.json"
+  },
   "android15": {
     "device": "Pixel_9a AVD",
     "api": 35,

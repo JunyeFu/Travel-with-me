@@ -1,0 +1,845 @@
+{
+  "sourceCommit": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+  "installedSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+  "api": 35,
+  "size": "840x1886",
+  "width": 320,
+  "scale": 2.0,
+  "harnessSha256": "6caead82885d8c6fa9e142d7b677d239f8f29433a7a1b37b3dc075a522cdb1be",
+  "routes": [
+    {
+      "id": "NAV-01",
+      "source": "H01",
+      "target": "M02",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "北城天坛第01站",
+            [
+              348,
+              1002,
+              787,
+              1175
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1357,
+              661,
+              1579
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1579,
+              787,
+              1588
+            ]
+          ]
+        ],
+        "chosenDay": true
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "北城天坛第01站",
+            [
+              348,
+              1002,
+              787,
+              1175
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1357,
+              661,
+              1579
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1579,
+              787,
+              1588
+            ]
+          ]
+        ],
+        "chosenDay": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-01",
+      "images": [
+        "NAV-01-before.png",
+        "NAV-01-after.png"
+      ]
+    },
+    {
+      "id": "NAV-02",
+      "source": "H01",
+      "target": "C07",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "北城天坛第01站",
+            [
+              348,
+              1002,
+              787,
+              1175
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1357,
+              661,
+              1579
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1579,
+              787,
+              1588
+            ]
+          ]
+        ],
+        "chosenDay": true
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "北城天坛第01站",
+            [
+              348,
+              1002,
+              787,
+              1175
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1357,
+              661,
+              1579
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1579,
+              787,
+              1588
+            ]
+          ]
+        ],
+        "chosenDay": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-01",
+      "images": [
+        "NAV-01-before.png",
+        "NAV-01-after.png"
+      ]
+    },
+    {
+      "id": "NAV-03",
+      "source": "H01",
+      "target": "L06",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "北城天坛第01站",
+            [
+              348,
+              1002,
+              787,
+              1175
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1357,
+              661,
+              1579
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1579,
+              787,
+              1588
+            ]
+          ]
+        ],
+        "chosenDay": true
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "北城天坛第01站",
+            [
+              348,
+              1002,
+              787,
+              1175
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1357,
+              661,
+              1579
+            ]
+          ],
+          [
+            "北城天坛第02站",
+            [
+              348,
+              1579,
+              787,
+              1588
+            ]
+          ]
+        ],
+        "chosenDay": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-01",
+      "images": [
+        "NAV-01-before.png",
+        "NAV-01-after.png"
+      ]
+    },
+    {
+      "id": "NAV-04",
+      "source": "M02",
+      "target": "H01",
+      "moved": true,
+      "before": {
+        "chosenDay": true,
+        "chosenEvent": true,
+        "trip": true
+      },
+      "after": {
+        "chosenDay": true,
+        "chosenEvent": true,
+        "trip": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-04",
+      "images": [
+        "NAV-04-before.png",
+        "NAV-04-after.png"
+      ]
+    },
+    {
+      "id": "NAV-05",
+      "source": "M02",
+      "target": "C07",
+      "moved": true,
+      "before": {
+        "chosenDay": true,
+        "chosenEvent": true,
+        "trip": true
+      },
+      "after": {
+        "chosenDay": true,
+        "chosenEvent": true,
+        "trip": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-04",
+      "images": [
+        "NAV-04-before.png",
+        "NAV-04-after.png"
+      ]
+    },
+    {
+      "id": "NAV-06",
+      "source": "M02",
+      "target": "L06",
+      "moved": true,
+      "before": {
+        "chosenDay": true,
+        "chosenEvent": true,
+        "trip": true
+      },
+      "after": {
+        "chosenDay": true,
+        "chosenEvent": true,
+        "trip": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-04",
+      "images": [
+        "NAV-04-before.png",
+        "NAV-04-after.png"
+      ]
+    },
+    {
+      "id": "NAV-07",
+      "source": "C07",
+      "target": "H01",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "根导航会话第24条，考虑步行、午饭和休息的时间。",
+            [
+              179,
+              577,
+              766,
+              910
+            ]
+          ],
+          [
+            "根导航会话第25条，考虑步行、午饭和休息的时间。",
+            [
+              74,
+              1092,
+              661,
+              1170
+            ]
+          ]
+        ],
+        "draftInInput": true
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "根导航会话第24条，考虑步行、午饭和休息的时间。",
+            [
+              179,
+              577,
+              766,
+              910
+            ]
+          ],
+          [
+            "根导航会话第25条，考虑步行、午饭和休息的时间。",
+            [
+              74,
+              1092,
+              661,
+              1170
+            ]
+          ]
+        ],
+        "draftInInput": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-07",
+      "images": [
+        "NAV-07-before.png",
+        "NAV-07-after.png"
+      ]
+    },
+    {
+      "id": "NAV-08",
+      "source": "C07",
+      "target": "M02",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "根导航会话第24条，考虑步行、午饭和休息的时间。",
+            [
+              179,
+              577,
+              766,
+              910
+            ]
+          ],
+          [
+            "根导航会话第25条，考虑步行、午饭和休息的时间。",
+            [
+              74,
+              1092,
+              661,
+              1170
+            ]
+          ]
+        ],
+        "draftInInput": true
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "根导航会话第24条，考虑步行、午饭和休息的时间。",
+            [
+              179,
+              577,
+              766,
+              910
+            ]
+          ],
+          [
+            "根导航会话第25条，考虑步行、午饭和休息的时间。",
+            [
+              74,
+              1092,
+              661,
+              1170
+            ]
+          ]
+        ],
+        "draftInInput": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-07",
+      "images": [
+        "NAV-07-before.png",
+        "NAV-07-after.png"
+      ]
+    },
+    {
+      "id": "NAV-09",
+      "source": "C07",
+      "target": "L06",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "根导航会话第24条，考虑步行、午饭和休息的时间。",
+            [
+              179,
+              577,
+              766,
+              910
+            ]
+          ],
+          [
+            "根导航会话第25条，考虑步行、午饭和休息的时间。",
+            [
+              74,
+              1092,
+              661,
+              1170
+            ]
+          ]
+        ],
+        "draftInInput": true
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "根导航会话第24条，考虑步行、午饭和休息的时间。",
+            [
+              179,
+              577,
+              766,
+              910
+            ]
+          ],
+          [
+            "根导航会话第25条，考虑步行、午饭和休息的时间。",
+            [
+              74,
+              1092,
+              661,
+              1170
+            ]
+          ]
+        ],
+        "draftInInput": true
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-07",
+      "images": [
+        "NAV-07-before.png",
+        "NAV-07-after.png"
+      ]
+    },
+    {
+      "id": "NAV-10",
+      "source": "L06",
+      "target": "H01",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "城市漫步北京北城",
+            [
+              368,
+              302,
+              682,
+              524
+            ]
+          ],
+          [
+            "城市漫步北京北城，更多",
+            [
+              714,
+              529,
+              777,
+              592
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔",
+            [
+              326,
+              881,
+              682,
+              1103
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔，更多",
+            [
+              714,
+              1010,
+              777,
+              1073
+            ]
+          ],
+          [
+            "城市漫步南京城墙",
+            [
+              326,
+              1264,
+              682,
+              1377
+            ]
+          ]
+        ],
+        "activeTripMore": true,
+        "continuedDraftVisible": false
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "城市漫步北京北城",
+            [
+              368,
+              302,
+              682,
+              524
+            ]
+          ],
+          [
+            "城市漫步北京北城，更多",
+            [
+              714,
+              529,
+              777,
+              592
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔",
+            [
+              326,
+              881,
+              682,
+              1103
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔，更多",
+            [
+              714,
+              1010,
+              777,
+              1073
+            ]
+          ],
+          [
+            "城市漫步南京城墙",
+            [
+              326,
+              1264,
+              682,
+              1377
+            ]
+          ]
+        ],
+        "activeTripMore": true,
+        "continuedDraftVisible": false
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-10",
+      "images": [
+        "NAV-10-before.png",
+        "NAV-10-after.png"
+      ]
+    },
+    {
+      "id": "NAV-11",
+      "source": "L06",
+      "target": "M02",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "城市漫步北京北城",
+            [
+              368,
+              302,
+              682,
+              524
+            ]
+          ],
+          [
+            "城市漫步北京北城，更多",
+            [
+              714,
+              529,
+              777,
+              592
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔",
+            [
+              326,
+              881,
+              682,
+              1103
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔，更多",
+            [
+              714,
+              1010,
+              777,
+              1073
+            ]
+          ],
+          [
+            "城市漫步南京城墙",
+            [
+              326,
+              1264,
+              682,
+              1377
+            ]
+          ]
+        ],
+        "activeTripMore": true,
+        "continuedDraftVisible": false
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "城市漫步北京北城",
+            [
+              368,
+              302,
+              682,
+              524
+            ]
+          ],
+          [
+            "城市漫步北京北城，更多",
+            [
+              714,
+              529,
+              777,
+              592
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔",
+            [
+              326,
+              881,
+              682,
+              1103
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔，更多",
+            [
+              714,
+              1010,
+              777,
+              1073
+            ]
+          ],
+          [
+            "城市漫步南京城墙",
+            [
+              326,
+              1264,
+              682,
+              1377
+            ]
+          ]
+        ],
+        "activeTripMore": true,
+        "continuedDraftVisible": false
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-10",
+      "images": [
+        "NAV-10-before.png",
+        "NAV-10-after.png"
+      ]
+    },
+    {
+      "id": "NAV-12",
+      "source": "L06",
+      "target": "C07",
+      "moved": true,
+      "before": {
+        "visibleRows": [
+          [
+            "城市漫步北京北城",
+            [
+              368,
+              302,
+              682,
+              524
+            ]
+          ],
+          [
+            "城市漫步北京北城，更多",
+            [
+              714,
+              529,
+              777,
+              592
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔",
+            [
+              326,
+              881,
+              682,
+              1103
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔，更多",
+            [
+              714,
+              1010,
+              777,
+              1073
+            ]
+          ],
+          [
+            "城市漫步南京城墙",
+            [
+              326,
+              1264,
+              682,
+              1377
+            ]
+          ]
+        ],
+        "activeTripMore": true,
+        "continuedDraftVisible": false
+      },
+      "after": {
+        "visibleRows": [
+          [
+            "城市漫步北京北城",
+            [
+              368,
+              302,
+              682,
+              524
+            ]
+          ],
+          [
+            "城市漫步北京北城，更多",
+            [
+              714,
+              529,
+              777,
+              592
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔",
+            [
+              326,
+              881,
+              682,
+              1103
+            ]
+          ],
+          [
+            "城市漫步杭州湖畔，更多",
+            [
+              714,
+              1010,
+              777,
+              1073
+            ]
+          ],
+          [
+            "城市漫步南京城墙",
+            [
+              326,
+              1264,
+              682,
+              1377
+            ]
+          ]
+        ],
+        "activeTripMore": true,
+        "continuedDraftVisible": false
+      },
+      "passed": true,
+      "appAreaPixelsEqual": true,
+      "appAreaDifferenceBounds": null,
+      "imageCase": "NAV-10",
+      "images": [
+        "NAV-10-before.png",
+        "NAV-10-after.png"
+      ]
+    }
+  ]
+}

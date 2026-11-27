@@ -8,6 +8,8 @@
 
 合成候选 `3f4dc0d` 的标准 APK 已在 API 26–30 经桌面图标冷启动并进入行程，Android 11 复验圆角方形遮罩。五个系统均完成长图相册写入及字节读回，并比较了 API 28 与 29 的权限分界。 [旧系统同候选回执](legacy-current/README.md)
 
+同一标准 APK 的 NAV-01–12 在常规及大字档 24/24 通过，包含 Day、非默认地图地点、探索滚动和草稿。常规档行程库满库仍可一屏显示，另用同宽短屏补测三个滚动往返并全部通过。 [四根回程回执](root-retention/README.md)
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
