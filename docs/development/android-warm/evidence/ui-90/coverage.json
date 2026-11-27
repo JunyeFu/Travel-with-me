@@ -533,7 +533,8 @@
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
         "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
-        "remaining": "受控制的回调重复与进程中断、带真实授权底图及实体设备待验。",
+        "latestObservation": "91cd83b 修复 D32。两处主保存写相册，显式另存走系统文件选择器。回执原位更新原文件卡，旧系统拒绝写入时保留原数据。Android 15 冷启动保留回执且未重复保存，vivo 通过相册读回与系统分享回程。",
+        "remaining": "受控制的重复回调、外部操作进行中的进程中断、真机照片裁剪和真实授权底图待验。",
         "after": [
           "attachment-photo-apply/paths.json",
           "attachment-photo-apply/320-R08-01-selected-photo-editor.png",
@@ -541,7 +542,12 @@
           "attachment-photo-apply/320-R08-03-photo-receipt.png",
           "attachment-photo-apply/360-C07-01-selected-photo-editor.png",
           "attachment-photo-apply/360-C07-02-exact-chat-return.png",
-          "attachment-photo-apply/360-C07-03-photo-receipt.png"
+          "attachment-photo-apply/360-C07-03-photo-receipt.png",
+          "nav19-save-current/README.md",
+          "nav19-save-current/android15/observations.json",
+          "nav19-save-current/vivo/observations.json",
+          "nav19-save-current/api26/observations.json",
+          "nav19-save-current/file-confirm/observations.json"
         ]
       }
     },
@@ -4270,9 +4276,14 @@
       ],
       "acceptance": "原型、按钮文案和实际目的地一致；用同一 PNG 校验相册/文件路径及成功、拒绝、取消、返回来源。",
       "runtime": {
-        "result": "实测失败",
-        "observation": "批准设计把两种主要保存都接相册反馈。实测预览主按钮写相册，R08 直接保存写系统文件。",
+        "result": "所列场景通过",
+        "observation": "修前预览主按钮写相册，R08 直接保存写系统文件。91cd83b 两处主保存统一写相册并原位更新同一文件卡。另存在系统文件选择器确认后读回字节一致，取消保留已有回执。Android 8 真实拒绝未写文件，vivo 相册写入与系统分享回程通过。",
         "after": [
+          "nav19-save-current/README.md",
+          "nav19-save-current/android15/observations.json",
+          "nav19-save-current/vivo/observations.json",
+          "nav19-save-current/api26/observations.json",
+          "nav19-save-current/file-confirm/observations.json",
           "r08-artifact/path.json",
           "r08-artifact/01-real-export-options.png",
           "r08-artifact/02-source-before-preview.png",

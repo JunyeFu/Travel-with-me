@@ -1,0 +1,9 @@
+{
+  "source": "91cd83b39756fcf102d19a73301645e4d6e07588",
+  "apkSha256": "b5c9d2091d2752b7c6e9879246fd1458f3bb57731f08fe0368aefc5c6b0fbddf",
+  "api": 26,
+  "actualSystemPermissionDenied": true,
+  "noAlbumWrite": true,
+  "noFalseReceipt": true,
+  "originalConversationAndDraftRestored": true
+}
