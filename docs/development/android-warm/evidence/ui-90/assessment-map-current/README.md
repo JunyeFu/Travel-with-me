@@ -18,4 +18,4 @@ Figma 修前的顶部入口进入普通地图。修后从 T05 Day 2 打开带左
 
 同一候选在 vivo 原生高德地图点北京 Day 2 的共用标记，弹出两条活动。系统返回取消后仍在 Day 2。再次打开择第二条并往返详情，仍保留第二条。从评估 Day 1 打开子地图返回后，底栏地图仍是独立 Day 2 和第二条。再经评估切到杭州 Day 1，原生底图与地点卡均转到杭州，清除北京点位。测试使用临时合成行程，原工作区已恢复。 [活动选择](live-vivo/02-same-coordinate-chooser.png) · [第二条详情](live-vivo/03-second-activity-detail.png) · [返回原选](live-vivo/04-return-to-selected-place.png) · [评估子地图](live-vivo/05-assessment-child.png) · [杭州底图](live-vivo/06-cross-trip-hangzhou.png) · [实机回执](live-vivo/observations.json)
 
-同坐标弹层标题贴左顶圆角，有裁切。暖色 Figma 主页面没有对应弹层和标记动作。归地图返修卡跟踪。 [#37](https://github.com/JunyeFu/Travel-with-me/issues/37)
+此候选复现标题贴左顶圆角裁切和 Figma 缺少交互态。两项在后续候选修复并通过 vivo 双档。 [修后验收](../shared-marker-current/README.md) · [#37](https://github.com/JunyeFu/Travel-with-me/issues/37)

@@ -365,7 +365,9 @@
     {
       "navigationId": "NAV-25",
       "finding": "共用坐标的选择活动弹层标题被顶部左圆角裁切，原型缺对应状态",
-      "status": "已定位，待修",
+      "status": "vivo 两档和 Figma 点测通过",
+      "retest": "4ce0bc7 复用暖色弹层、标题内距和可滚动长列表。双档真机通过真实标记、取消和详情回程，14 项通过屏外末项选择。Figma 保持普通标记原动作，通过示例的两条选择和遮罩取消。",
+      "retestEvidence": ["shared-marker-current/360-100/observations.json", "shared-marker-current/320-200/observations.json", "shared-marker-current/cross-trip/observations.json", "shared-marker-current/figma.json"],
       "runtime": "vivo Android 14、360dp／100%、标准候选 d356cd5 的高德原生地图",
       "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
       "observed": "两条同坐标测试活动均可选，取消和第二条详情回程正确。弹层标题未设内边距，1080×2400 的实图左下角第一个字被圆角裁切。Figma 暖色主页面未找到对应选择层，默认地图标记交互没有弹层目标。",
@@ -375,6 +377,17 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2960",
       "kotlin": ["https://github.com/JunyeFu/Travel-with-me/blob/d356cd509a33603f02f02fc03ad9df3d5ac8eec1/android/src/main/java/me/travel/journal/ui/map/MapPage.kt#L96"],
       "runtimeEvidence": ["assessment-map-current/live-vivo/02-same-coordinate-chooser.png", "assessment-map-current/live-vivo/04-return-to-selected-place.png", "assessment-map-current/live-vivo/observations.json"]
+    },
+    {
+      "navigationId": "NAV-25",
+      "finding": "Figma 地图地点卡的时间与停留摘要不随活动切换",
+      "status": "设计待修",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+      "observed": "在原型状态验收打开同坐标标记。从亮马河漫步选择蓝色港湾午餐后，标题与地址已变更，时间／停留仍显示首站的 09:15—10:45 · 停留90分钟。摘要层无文字变量绑定。",
+      "acceptance": "设计摘要以选中活动的时间和停留为来源。按多日期、上下站、已安排或未安排，以及详情返回验证。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2974",
+      "kotlin": ["https://github.com/JunyeFu/Travel-with-me/blob/4ce0bc759c431aa743e07a5c90d42ec6e9759175/android/src/main/java/me/travel/journal/ui/map/MapPage.kt"],
+      "runtimeEvidence": ["shared-marker-current/figma.json"]
     },
     {
       "navigationId": "NAV-25",
