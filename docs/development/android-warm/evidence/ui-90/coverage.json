@@ -3556,8 +3556,12 @@
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具，无高德 Key。另用 Android 15 标准 APK 的双行程非空夹具",
         "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。 Android 15 320dp／200%、360dp／100% 用两个非空行程和非默认点位复验。切换行程清除另一行程点位，地图详情返回保持原点。同行程底栏保留地图独立 Day 和点，顶部地图按行程页 Day 切换。 行程及日期一致时，顶部地图保留原点。 从同日 T05 的底栏地图返回时，选中活动重置为首项。经 H01 底栏的配对对照保留第二项。此差异归 #111。",
-        "remaining": "真实高德底图、同坐标活动、镜头及合成候选复验。 #111 的 T05 入口上下文复验。",
+        "mapOverlayRetest": "vivo Android 14 同包通过真实底图、背包选第二站及日程系统返回。返回前后同一地图区域像素一致；320dp／200% 同包通过无 SDK 配置占位、背包及日程回程。",
+        "remaining": "真实高德同坐标活动及跨行程切换。#111 的 T05 入口上下文复验。",
         "after": [
+          "backpack-overlay/vivo.json",
+          "backpack-overlay/android15-320.json",
+          "backpack-overlay/after-vivo.png",
           "roots/after/01-beijing-map.png",
           "roots/after/01-beijing-map.json",
           "roots/after/02-hangzhou-itinerary.png",
@@ -3705,12 +3709,15 @@
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5903",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5981"
       ],
-      "acceptance": "在整机左下、底栏上增加背包，点击进入按日期范围展示的日程条目页。移除旧的同层横排日程入口，保留正常 Day 筛选；把旧未排期和地点的可达能力写清并保留。",
+      "acceptance": "背包悬浮在地图左下角和高德署名上方，地点卡锚定底栏上方。点击背包进入按日期范围展示的日程条目页，保留正常 Day 筛选、未排期和地点选取。",
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，无高德 Key 的两行程夹具",
         "observation": "北京 Day 3 背包 3 项，分别用系统返回和顶部返回保持 Day。清单可选点，详情返回仍是同一地点。杭州 Day 1 背包显示 0。",
+        "layoutRetest": "vivo 360dp／100% 与 Android 15 320dp／200% 同候选均通过地图悬浮、Day 1 两项和 Day 2 六项、顶部及系统返回。",
         "after": [
+          "backpack-overlay/after-vivo.png",
+          "backpack-overlay/after-320.png",
           "roots/after/00-beijing-schedule.png",
           "roots/after/00-beijing-schedule.json",
           "roots/after/01-beijing-map.png",

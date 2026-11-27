@@ -1,0 +1,53 @@
+{
+  "source": "5b9212f773740099e4bafbdb09d4a7637f153c2c",
+  "apkSha256": "62670ed168d6834b6575fdf77cce695eed47e4276619b45ac95637991f4bef57",
+  "android": "14",
+  "viewport": "1080x2400",
+  "fontScale": 1.0,
+  "day1Bounds": {
+    "backpack": [
+      60,
+      1296,
+      231,
+      1440
+    ],
+    "placeTitle": [
+      168,
+      1572,
+      504,
+      1644
+    ],
+    "bottomNav": [
+      397,
+      2316,
+      481,
+      2376
+    ]
+  },
+  "cases": {
+    "backpackAbovePlaceCard": true,
+    "day1Count2AndTopBack": true,
+    "day2Count6AndPickSecond": true,
+    "androidBackRetainsSelection": true
+  },
+  "mapPixelsBeforeAfterSchedule": {
+    "identical": true,
+    "hashes": [
+      "36fcfa21ffa611d9ee8e733aa3d5ab3df338582ee6b85f4b68d95257eb9504e5",
+      "36fcfa21ffa611d9ee8e733aa3d5ab3df338582ee6b85f4b68d95257eb9504e5"
+    ],
+    "region": [
+      36,
+      423,
+      1044,
+      1373
+    ]
+  },
+  "externalMap": {
+    "app": "com.autonavi.minimap",
+    "destination": "紫光园(全国总店)",
+    "origin": "我的位置",
+    "retainedDay2SelectionAfterBack": true,
+    "activeTurnByTurnTested": false
+  }
+}

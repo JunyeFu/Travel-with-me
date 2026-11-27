@@ -2,7 +2,9 @@
 
 [任务卡 #67](https://github.com/JunyeFu/Travel-with-me/issues/67) · [地图定稿](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930) · [背包组件](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5903) · [日程页定稿](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=283-5981)
 
-地图底栏上方的背包和清单直接读取同一份活动列表。当前 Day 统计当天活动，「全部」统计所有活动及未排期，「未排期」只统计未排期。无坐标仍可在清单选中，数量包含零。两个返回入口保持当前行程、日期和点位。点清单中的活动可主动切换地图选点。清单打开期间原地图视图继续挂载。
+布局复验将背包悬浮于地图左下角、高德署名上方，地点卡恢复靠近底栏。 [vivo 与大字档实拍及 Figma](../ui-90/backpack-overlay/README.md)
+
+背包和清单直接读取同一份活动列表。当前 Day 统计当天活动，「全部」统计所有活动及未排期，「未排期」只统计未排期。无坐标仍可在清单选中，数量包含零。两个返回入口保持当前行程、日期和点位。点清单中的活动可主动切换地图选点。清单打开期间原地图视图继续挂载。
 
 | 验收项 | Pixel_9a 结果 |
 | --- | --- |

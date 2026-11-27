@@ -22,6 +22,8 @@
 
 标准候选 `cb0416b` 补齐搜索命中行的「更多」，并恢复原查询、键盘和阅读位置。R08 修前结果卡上移 190px，修后 R08 和 C07 两档均为 0px。 [会话历史回执](history-current/README.md)
 
+标准候选 `5b9212f` 将背包移入地图左下角，导航卡回到底栏上方。vivo 实机核对高德署名、计数、选点与镜头回程，Android 15 在 320dp／200% 核对地图设置占位与两种日程返回。 [Figma、修前／修后实拍及回执](backpack-overlay/README.md)
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
