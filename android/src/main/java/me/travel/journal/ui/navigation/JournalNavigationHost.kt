@@ -913,6 +913,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     }
     val nameRoute = navigation.current?.takeIf { it.screen == JournalScreen.RenameTrip }
     if (nameRoute != null) {
+        BackHandler { close() }
         val namedTrip = trips.find { it.getString("id") == nameRoute.tripId }
         pages.SaveableStateProvider(nameRoute.entryId) {
             if (namedTrip == null) {
