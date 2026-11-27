@@ -1,0 +1,12 @@
+{
+  "apkSha256": "3a60bb99486fb70dae90eb5d505d565e35fe1e688e58f48f632dd7de1b4b675e",
+  "testPackageSha256": "2562ca51b04c43f90a66199355e83ed89f68eb333fadd247590d58cc1ebe49e2",
+  "counts": {
+    "map": 34,
+    "map-reopen": 2,
+    "root-navigation": 35,
+    "dayroute": 24,
+    "dayjourney": 39,
+    "dayjourney-reopen": 4
+  }
+}

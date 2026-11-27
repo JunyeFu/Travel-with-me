@@ -1,0 +1,13 @@
+{
+  "apkSha256": "3a60bb99486fb70dae90eb5d505d565e35fe1e688e58f48f632dd7de1b4b675e",
+  "api": 35,
+  "widthDp": 320,
+  "systemFontScale": 2,
+  "selectedWalkingSurvivedColdRestart": true,
+  "threeModesIndividuallySelected": true,
+  "firstReturnKeptMapPoint": true,
+  "images": [
+    "320-default-navigation-walking.png",
+    "320-default-navigation-reopened.png"
+  ]
+}

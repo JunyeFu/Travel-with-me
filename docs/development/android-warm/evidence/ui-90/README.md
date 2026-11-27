@@ -2,6 +2,8 @@
 
 [验收卡 #90](https://github.com/JunyeFu/Travel-with-me/issues/90) · [修前画面库](https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/README.md) · [批准设计和 Figma 演示回执](https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/figma-62-coverage.json) · [逐项对照](coverage.json)
 
+地图返修已另外合成到当前主线基线，并在隔离包完成模拟器回归。标准与隔离 APK 的校验、D39 修后对照及真实高德待验项见[合成候选回执](map-integration-candidate/README.md)。下方矩阵继续对应原标准 APK。
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
@@ -46,7 +48,7 @@ Android 8（API 26）镜像已准备。首次模拟器启动日志报告系统�
 | [#45](https://github.com/JunyeFu/Travel-with-me/issues/45) | D42 双名称原子保存、D45 凭据校验与清除确认、D49 复制 SDK 绑定信息、D53 连接测试前置配置。 |
 | [#23](https://github.com/JunyeFu/Travel-with-me/issues/23)、[#35](https://github.com/JunyeFu/Travel-with-me/issues/35)、[#39](https://github.com/JunyeFu/Travel-with-me/issues/39) | D47 已匹配地点更换提示、D32 探索长图保存目的地、D52 逐站导航未就绪主操作。 |
 | [#111](https://github.com/JunyeFu/Travel-with-me/issues/111) | T05 底栏的同日选点丢失，修复后对照 H01 底栏和两个顶部入口。 |
-| [#37](https://github.com/JunyeFu/Travel-with-me/issues/37) | 地图返修 PR #58 的提交 `1c3f8c8` 仍以旧 U02 分支为目标。与当前主线 `3b4faa5` 实际三路比对，清单和地图页共四块冲突。早期联合候选可供对照。合成后复验真实底图、同坐标选点、镜头和高德外跳。 [合入核对](map-context/map-integration.json) · [返修 PR](https://github.com/JunyeFu/Travel-with-me/pull/58) |
+| [#37](https://github.com/JunyeFu/Travel-with-me/issues/37) | 原地图返修 PR #58 与当前主线的四块冲突已在独立合成分支解决。合成候选还有真实底图、同坐标选点、镜头和高德外跳待验。 [历史冲突](map-context/map-integration.json) · [合成 PR #112](https://github.com/JunyeFu/Travel-with-me/pull/112) |
 | [#41](https://github.com/JunyeFu/Travel-with-me/issues/41)、[#59](https://github.com/JunyeFu/Travel-with-me/issues/59) | 此批 ADB 只有模拟器。真实供应商请求、实体设备的导航返回和权限顺序仍待验。 |
 
 源码待修项的文件和行号已写入对照表。复验状态保留进行中，当前冻结包用于复现与分阶段对比。后续修复合并后需要重新固定候选并按矩阵复验。
