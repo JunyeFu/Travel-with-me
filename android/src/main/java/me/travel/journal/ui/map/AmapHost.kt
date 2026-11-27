@@ -6,7 +6,8 @@ import me.travel.journal.services.AmapCoordinate
 import org.json.JSONObject
 
 data class AmapMarker(val eventId: String, val title: String, val coordinate: AmapCoordinate)
-data class AmapMapContent(val markers: List<AmapMarker>, val paths: List<List<AmapCoordinate>>, val focus: AmapCoordinate?,
+data class AmapRoutePath(val points: List<AmapCoordinate>, val color: Int, val schematic: Boolean = false)
+data class AmapMapContent(val markers: List<AmapMarker>, val paths: List<AmapRoutePath>, val focus: AmapCoordinate?,
     val selectedEventId: String? = null)
 
 /** Derived only from the caller's current workspace facts; never creates a second location store. */
@@ -18,7 +19,7 @@ fun amapMapContent(trip: JSONObject, events: List<JSONObject>, roads: List<Road>
         }
     }
     return AmapMapContent(markers, roads.flatMap { road -> road.geometry.map { path ->
-        path.map { AmapCoordinate(it.longitude, it.latitude) }
+        AmapRoutePath(path.map { AmapCoordinate(it.longitude, it.latitude) }, 0xff6e6a63.toInt())
     } }, markers.firstOrNull { it.eventId == focusEventId }?.coordinate, focusEventId)
 }
 

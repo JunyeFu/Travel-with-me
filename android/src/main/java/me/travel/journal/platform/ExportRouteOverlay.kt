@@ -13,6 +13,7 @@ import me.travel.journal.jsonNumber
 import me.travel.journal.modes
 import me.travel.journal.objects
 import me.travel.journal.validCoordinates
+import me.travel.journal.webMapRouteColor
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -36,7 +37,7 @@ internal fun exportMapRoutes(sections: List<JSONObject>, locations: JSONObject, 
             val roads = if (includeRoads && leg != null) {
                 plannedRoads(leg, mode, fromLoc, toLoc, city)
             } else emptyList()
-            ExportMapRoute(from, to, routeColor(event), roads)
+            ExportMapRoute(from, to, webMapRouteColor(event), roads)
         }
     }
 
@@ -58,17 +59,6 @@ private fun readPaths(paths: JSONArray?): List<List<JSONArray>> = (0 until (path
     val path = paths?.optJSONArray(index) ?: return@mapNotNull null
     val points = (0 until path.length()).map { path.optJSONArray(it) }
     if (points.size >= 2 && points.all { it != null && validCoordinates(it) }) points.filterNotNull() else null
-}
-
-// Web route-guidance.js daylight colors and time-slots.js representative hours.
-private val hourColors = intArrayOf(0xff31566b.toInt(), 0xff3b657b.toInt(), 0xff47768c.toInt(), 0xff53879b.toInt(), 0xff6196a8.toInt())
-private val hourBands = intArrayOf(0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 3, 3, 2, 1, 0, 0, 0, 0, 0, 0)
-private val slotHours = mapOf("morning" to 9, "noon" to 12, "afternoon" to 15, "evening" to 20)
-
-private fun routeColor(event: JSONObject): Int {
-    val minute = jsonNumber(event.opt("fixedStart")) ?: jsonNumber(event.optJSONObject("sourceFacts")?.opt("arrival"))
-    val hour = minute?.let { Math.floorMod(kotlin.math.floor(it / 60).toInt(), 24) } ?: slotHours[event.optString("timeSlot")]
-    return if (hour == null) 0xff6e6a63.toInt() else hourColors[hourBands[hour]]
 }
 
 internal fun drawExportRouteOverlay(canvas: Canvas, frame: RectF, routes: List<ExportMapRoute>, project: (JSONArray) -> PointF) {
