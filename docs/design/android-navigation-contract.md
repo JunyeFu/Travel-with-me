@@ -156,7 +156,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | S05.tabStay | 停留时长页签 | S05 | STATE；保留时长与路段选择。 |
 | S05.tabTransport | 路段交通页签 | A_TRANSPORT | NAVIGATE；保留时长与路段选择。 |
 | T05.back | 返回行程库 | L06 | NAVIGATE； |
-| T05.map | 顶部地图 | M02 | NAVIGATE； |
+| T05.map | 顶部地图 | M02 | NAVIGATE；打开评估行程和日期的子地图，返回原评估总览。 |
 | T05.settings | 设置 | A_SETTINGS | NAVIGATE； |
 | T05.schedule | 日程安排 | H01 | NAVIGATE； |
 | T05.day0 | 全部 | SELF | STATE；selectedDay=全部；保持当前页面并同步所选日期标题 |
@@ -169,7 +169,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | T05.step4 | 查看评估 | A_RESULT | NAVIGATE； |
 | T05.confirm | 重新评估 | A_RESULT | NAVIGATE；边界过期时显示需更新路线，不显示旧余量为当前结果。 |
 | T05.nav.trip | 行程 | H01 | NAVIGATE； |
-| T05.nav.map | 地图 | M02 | NAVIGATE； |
+| T05.nav.map | 地图 | M02 | NAVIGATE；复用 H01 底栏地图规则。同一行程保留地图日期和有效选点，跨行程同步当前评估行程和日期并清除旧点。 |
 | T05.nav.explore | 探索 | C07 | NAVIGATE； |
 | T05.nav.library | 行程库 | L06 | NAVIGATE； |
 | L06.settings | 设置 | A_SETTINGS_LIBRARY | NAVIGATE；A_SETTINGS 的行程库来源状态，按原来源返回 L06。参见[补充状态与入口](android-aux-pages/A_LIBRARY_SUPPLEMENT.md)。 |

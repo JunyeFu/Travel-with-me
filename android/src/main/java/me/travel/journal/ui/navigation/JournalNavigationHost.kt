@@ -949,10 +949,14 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             fun selectOverviewRoot(destination: WarmRootDestination) {
                 if (workspaceBusy || navigation.current?.entryId != planRoute.entryId) return
                 while (navigation.current != null) close()
-                if (destination == WarmRootDestination.trip || destination == WarmRootDestination.map) {
-                    navigation.select(RootSelection(planTripId, planRoute.dayId), destination)
+                when (destination) {
+                    WarmRootDestination.trip -> {
+                        navigation.select(RootSelection(planTripId, planRoute.dayId), destination)
+                        if (itinerary.page != ItineraryPage.H01) itinerary.dismissMissing()
+                    }
+                    WarmRootDestination.map -> navigation.syncMapTabFromTrip(planTripId, planRoute.dayId)
+                    else -> Unit
                 }
-                if (destination == WarmRootDestination.trip && itinerary.page != ItineraryPage.H01) itinerary.dismissMissing()
                 switchRoot(destination)
             }
             val overviewHost = DayPlanOverviewHost(
@@ -1024,9 +1028,9 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                         bottomBar = {
                             WarmRootBar(navigation.root, onSelect = { destination ->
                                 if (destination == WarmRootDestination.map && !workspaceBusy) {
-                                    navigation.openMapTabFromItinerary(trip.getString("id"), navigation.selection.dayId)
-                                    message = ""
-                                } else switchRoot(destination)
+                                    navigation.syncMapTabFromTrip(trip.getString("id"), navigation.selection.dayId)
+                                }
+                                switchRoot(destination)
                             })
                         })
                 } else if (navigation.root == WarmRootDestination.map && trip != null) {
