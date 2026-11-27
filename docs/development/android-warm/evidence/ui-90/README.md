@@ -4,6 +4,8 @@
 
 地图返修已另外合成到当前主线基线，并在隔离包完成模拟器回归。标准与隔离 APK 的校验、D39 修后对照及真实高德待验项见[合成候选回执](map-integration-candidate/README.md)。下方矩阵继续对应原标准 APK。
 
+候选 `e085bbf` 已通过 vivo 核心 JSON 和完整 ZIP 真机确认与取消、两类恢复点、200% 字号行程库与探索来源。实际中断恢复的进程后也重新读回原核心和扩展。 [真机实拍与各入口回执](nav24-live-sources/README.md)
+
 候选 `e085bbf` 已复验完整 ZIP 恢复。常规和 200% 字号均只有一条恢复结果，可查看恢复点并返回，失败提示仍可达。[修前／修后实拍和回执](restore-result-current/README.md)
 
 文件回调复验已在合成候选完成修前和修后对照。完整 ZIP 与根导航的核心 JSON 按请求接收一次结果，原文件身份、明确确认和正常重选均有设备证据。 [NAV-24 回调复验](picker-replay/README.md)
@@ -37,7 +39,7 @@
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
 - 运行原生用例使用配对的 `me.travel.journal.test`，测试 APK SHA-256 `7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8`。Android 15 Pixel 9a 在 420dpi、360dp／100% 运行本轮 13 组原生检查，369 项均通过。独立 Android 15 的文件确认批次另运行 70 项配对检查。 [原生测试回执](native/) · [独立 AVD 配对回执](file-apply/native-summary.json)
 - 对照表保留 67 个设计状态、32 条 Compose 路由、6 项平台表面、26 条导航场景、53 个缺陷的原始 ID。现有修前截图、批准设计和阶段实测分别关联到对应行。未执行的分支标记为未验。原型点测证据链接固定到批准提交。
-- 26 条导航均有设备回执。17 条在所列候选与条件下通过，9 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
+- 26 条导航均有设备回执。20 条在所列候选与条件下通过，6 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
 
 ## 从正常入口复验
 
@@ -57,7 +59,7 @@
 | NAV-22、D25／D49／D53 | Android 11 专用 AVD，360dp／100%。四根各进设置子页并回原根。双方名称字段试输入、系统返回收键盘、子页取消和服务回程，原资料保持。SDK 绑定签名与 APK 相符，空 Key 地图验证回原绑定页。凭据窗口维持安全标志，合成输入切换显隐并取消，重开清空。地图的独立行程名称页第二次系统返回退到桌面，顶部箭头可回同一设置及点位。绑定信息缺复制，DeepSeek 缺 Key 的恢复动作到点测试之后才出现。 [设置回执](settings-return/path.json) · [更名系统返回](settings-return/name-back.json) · [绑定信息](settings-return/07-sdk-static-binding-identity.png) |
 | NAV-23 | Android 11 模拟器，360dp／100%。活动菜单、会话历史搜索和行程库导入参数各开合两轮并逐层返回。长列表、草稿与输入区的折叠要另复验。 [活动](roots/matrix/06-activity-sheets-after-two-cycles.png) · [探索](roots/matrix/07-explore-multilevel-return.png) · [行程库](roots/matrix/08-library-multilevel-return.png) |
 | NAV-24 文件选择与取消 | Android 15 真实 DocumentsUI。核心 JSON 和完整 ZIP 分别验证选择取消、坏文件、有效预览取消及返回原导入。核心、旧攻略和旧草稿及适用扩展保持。标准核心 v6 进入显式替换确认，Figma 未注明格式的样例进入编辑草稿。 [核心取消](system-file-returns/core-preview.json) · [ZIP 取消](system-file-returns/backup-preview.json) |
-| NAV-24 确认及恢复点 | 独立 Android 15 标准 APK，360dp／100%。实际选 JSON 后旋转进入一份预览，再转回并确认。核心精确替换，保留同 ID 本机扩展和原恢复点。完整 ZIP 的同一预览跨旋转重建，确认后读回封面字节、自定义详情及替换前完整回滚点。从行程库实点恢复上次核心，取消留原导入，确认装回旧核心并保留独立的完整回滚点。正式结果经冷启动复验。人为重复交付的回调、其他来源和实体设备待验。 [核心确认](file-apply/core-confirm.json) · [ZIP 确认](file-apply/backup-confirm.json) · [恢复出的详情](file-apply/10-installed-custom-detail.png) · [上次工作区](file-apply/core-recovery-point.json) |
+| NAV-24 确认及恢复点 | 独立 Android 15 标准 APK，360dp／100%。实际选 JSON 后旋转进入一份预览，再转回并确认。核心精确替换，保留同 ID 本机扩展和原恢复点。完整 ZIP 的同一预览跨旋转重建，确认后读回封面字节、自定义详情及替换前完整回滚点。从行程库实点恢复上次核心，取消留原导入，确认装回旧核心并保留独立的完整回滚点。正式结果经冷启动复验。文件重建、探索入口及 vivo 已有后续回执。 [后续复验](nav24-live-sources/README.md) [核心确认](file-apply/core-confirm.json) · [ZIP 确认](file-apply/backup-confirm.json) · [恢复出的详情](file-apply/10-installed-custom-detail.png) · [上次工作区](file-apply/core-recovery-point.json) |
 | NAV-24 启动恢复 | 独立 Android 11 正常 APK 在构造损坏恢复点下持续锁定编辑，修好后重试能恢复。独立 Android 15 配对用例在核心已写而扩展仍旧时实际停止进程，新进程恢复旧核心、详情和封面，待处理标记清除。 [启动门禁](system-file-returns/startup-recovery.json) · [进程中断回执](file-apply/native-summary.json) |
 | NAV-25、D05／D06／D07、D46 | Android 11 验过从非空北京切换到空杭州。Android 15 在 360dp／100% 和 320dp／200% 补两个非空行程。切换到杭州清掉北京旧点，点龙井茶园并往返详情保持原选。同行程底栏仍用地图独立日期和点位，行程页顶部地图按行程日期定位，同日保留活动。再切回北京无杭州旧点。vivo 补验真实底图、同坐标活动和跨行程。 [同坐标修后验收](shared-marker-current/README.md) · [空杭州回程](roots/after/03-bottom-map.png) · [常规回执](map-context/map-360.json) · [大字回执](map-context/map-320.json) |
 | T05 地图入口 | 修前 T05 底栏把北京 Day 2 的选点重置为第一站。Kotlin 修后双档保留原日期和选点，跨行程同步目标。顶部地图及回程与底栏分开。Figma 同步顶部子地图及原评估回程，且保留底栏独立选点。 [修前与修后](assessment-map-current/README.md) · [修复卡 #111](https://github.com/JunyeFu/Travel-with-me/issues/111) |

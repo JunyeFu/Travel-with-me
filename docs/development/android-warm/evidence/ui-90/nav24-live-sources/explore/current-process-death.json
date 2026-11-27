@@ -1,0 +1,15 @@
+{
+  "apkSha256": "3be7667d82afab47522142bc3a36623f92460c9ec19aeb5e97f0b92b88c87298",
+  "pausedAfterCoreWrite": true,
+  "crashProvedInNewProcess": true,
+  "checks": [
+    {
+      "id": "M03-process-death-pending-observed",
+      "passed": true
+    },
+    {
+      "id": "M03-process-death-old-consistency",
+      "passed": true
+    }
+  ]
+}

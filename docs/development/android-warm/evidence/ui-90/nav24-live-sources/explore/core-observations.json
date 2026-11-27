@@ -1,0 +1,29 @@
+{
+  "source": "e085bbf08465e47666e1227dbc442b55acf15a70",
+  "apkSha256": "3be7667d82afab47522142bc3a36623f92460c9ec19aeb5e97f0b92b88c87298",
+  "api": 35,
+  "viewportDp": 320,
+  "fontScale": 2,
+  "picker": "topResumedActivity=ActivityRecord{83b71d7 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t17}",
+  "requestSource": "A04 synthetic Agent system request through production Explore/native host",
+  "corePreviewDidNotApply": true,
+  "coreImportedExactWorkspace": true,
+  "coreImportReceipt": {
+    "status": "imported",
+    "message": "JSON 导入完成",
+    "data": {
+      "operation": "importJson",
+      "outcome": "applied"
+    }
+  },
+  "pointPreviewDidNotApply": true,
+  "pointRestoredOriginalWorkspace": true,
+  "pointReceipt": {
+    "status": "restored",
+    "message": "工作区恢复完成",
+    "data": {
+      "operation": "restoreCore",
+      "outcome": "applied"
+    }
+  }
+}

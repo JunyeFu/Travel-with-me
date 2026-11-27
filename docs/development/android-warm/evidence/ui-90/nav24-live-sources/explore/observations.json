@@ -1,0 +1,40 @@
+{
+  "source": "e085bbf08465e47666e1227dbc442b55acf15a70",
+  "apkSha256": "3be7667d82afab47522142bc3a36623f92460c9ec19aeb5e97f0b92b88c87298",
+  "api": 35,
+  "viewportDp": 320,
+  "fontScale": 2,
+  "picker": "com.google.android.documentsui/com.android.documentsui.picker.PickActivity",
+  "requestSource": "A04 synthetic Agent system request through production Explore/native host",
+  "zipPreviewDidNotApply": true,
+  "zipResultSingle": true,
+  "zipReturnedToRestoredTrip": true,
+  "zipReceipt": {
+    "status": "restored",
+    "message": "工作区恢复完成",
+    "data": {
+      "operation": "fullRestore",
+      "outcome": "applied"
+    }
+  },
+  "pointPreviewDidNotApply": true,
+  "pointResultSingle": true,
+  "pointRestoredOriginal": true,
+  "pointReceipt": {
+    "status": "restored",
+    "message": "工作区恢复完成",
+    "data": {
+      "operation": "recoverFull",
+      "outcome": "applied"
+    }
+  },
+  "cancellationPreservedWorkspaceAndReturnedToChat": true,
+  "cancelReceipt": {
+    "status": "cancelled",
+    "message": "已取消工作区恢复",
+    "data": {
+      "operation": "fullRestore",
+      "outcome": "cancelled"
+    }
+  }
+}

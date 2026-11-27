@@ -1,0 +1,11 @@
+{
+  "source": "e085bbf08465e47666e1227dbc442b55acf15a70",
+  "apkSha256": "3be7667d82afab47522142bc3a36623f92460c9ec19aeb5e97f0b92b88c87298",
+  "api": 35,
+  "viewportDp": 320,
+  "fontScale": 2,
+  "picker": "topResumedActivity=ActivityRecord{dc1cada u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t18}",
+  "invalidJsonFeedbackAndNoWrite": true,
+  "previewCancellationPreservesCore": true,
+  "confirmedExactIncoming": true
+}
