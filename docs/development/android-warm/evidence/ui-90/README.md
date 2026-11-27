@@ -21,12 +21,13 @@
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
 - 运行原生用例使用配对的 `me.travel.journal.test`，测试 APK SHA-256 `7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8`。Android 15 Pixel 9a 在 420dpi、360dp／100% 运行本轮 13 组原生检查，369 项均通过。独立 Android 15 的文件确认批次另运行 70 项配对检查。 [原生测试回执](native/) · [独立 AVD 配对回执](file-apply/native-summary.json)
 - 对照表保留 67 个设计状态、32 条 Compose 路由、6 项平台表面、26 条导航场景、53 个缺陷的原始 ID。现有修前截图、批准设计和阶段实测分别关联到对应行。未执行的分支标记为未验。原型点测证据链接固定到批准提交。
+- 26 条导航均有设备回执。15 条在所列候选与条件下通过，11 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
 
 ## 从正常入口复验
 
 | 范围 | 测试与结果 |
 | --- | --- |
-| NAV-01–12 | Android 11 模拟器，360dp／100%，实点四根导航的 12 个往返方向。使用北京、杭州和本机会话夹具检查根页面身份与底栏选中态，北京夹具中的行程与地图各保留 Day 3，探索与行程库核对页面身份。逐根滚动、非默认点位和会话锚点待补。 [回执](roots/matrix/root-pairs.json) |
+| NAV-01–12 | Android 11 常规档先验四根身份和底栏选中态。Android 15 标准 APK `3f4dc0d` 再验双档 24 次往返及常规短屏 3 次。保留原行程、日期、地图非默认点、非默认长会话、草稿和列表位置。真实高德镜头随 NAV-16、25 复验。 [初次回执](roots/matrix/root-pairs.json) · [双档及短屏回执](root-retention/README.md) |
 | NAV-13、系统相册 | Android 15 模拟器，360dp／100%。从 Day 3 设置走实际系统选择器。相册取消回原设置。选带方向的合成图旋转、预览、重调与取消保留原封面。另一次确认新增一份资产，预览和保存 PNG 哈希一致，重启后仍为同一引用。 [系统相册](cover-return/01-system-picker.png) · [重调](cover-return/04-adjust-again.png) · [取消回程](cover-return/path.json) · [应用核对](cover-return/apply.json) |
 | NAV-14、NAV-26 键盘支路 | Android 15 模拟器，360dp／100% 和 320dp／200%。两档各执行两轮，从已滚动的 Day 3 活动菜单进入后插搜索，真实输入并用系统返回收键盘。两轮分别用顶部、系统返回退出搜索，再取消添加。目标活动位置和工作区数据保持。运行于未配置高德 Web Key 的场景。 [已滚动位置](activity-append/01-scroll-anchor.png) · [输入及键盘](activity-append/04-filled-keyboard.png) · [回程](activity-append/06-restored-activity-list.png) · [常规回执](activity-append/path.json) · [大字回执](activity-append-narrow/path.json) · [大字回程](activity-append-narrow/06-restored-activity-list.png) |
 | NAV-15 | Android 15 模拟器，360dp／100%。行程和地图打开同一亮马河漫步。自定义行两输入失焦提交、关闭重开及跨入口读回，活动图标取消与保存、原行程滚动和地图选中卡恢复都已核验。第二条自定义的独立编辑取消直接退到只读详情，批准原型应恢复内联编辑。 [输入态](detail-return/01-inline.png) · [两条只读](detail-return/05-map-two-readonly.png) · [实际取消](detail-return/06b-cancelled-to-readonly.png) · [路径回执](detail-return/path.json) |

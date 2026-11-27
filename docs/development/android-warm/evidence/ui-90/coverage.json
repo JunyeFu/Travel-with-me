@@ -2657,12 +2657,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。Day 2 与原时间线活动位置保持。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2683,12 +2685,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。Day 2 与原时间线活动位置保持。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2709,12 +2713,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。Day 2 与原时间线活动位置保持。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2735,12 +2741,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/markers-persistence-map-return.png"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。Day 4 与所选第二站保持。",
+        "remaining": "最终集成包重跑。真实底图镜头与高德预填见 NAV-16、25。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2761,12 +2769,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。Day 4 与所选第二站保持。",
+        "remaining": "最终集成包重跑。真实底图镜头与高德预填见 NAV-16、25。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2787,12 +2797,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/markers-persistence-map-return.png"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。Day 4 与所选第二站保持。",
+        "remaining": "最终集成包重跑。真实底图镜头与高德预填见 NAV-16、25。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2813,12 +2825,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。非默认会话、可见消息位置与草稿保持。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2839,12 +2853,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。非默认会话、可见消息位置与草稿保持。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2865,12 +2881,14 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/scroll-present.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。非默认会话、可见消息位置与草稿保持。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json"
         ]
       }
     },
@@ -2891,12 +2909,15 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。满库与可滚动列表位置保持，另验常规短屏。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json",
+          "root-retention/360-short/results.json"
         ]
       }
     },
@@ -2917,12 +2938,15 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。满库与可滚动列表位置保持，另验常规短屏。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json",
+          "root-retention/360-short/results.json"
         ]
       }
     },
@@ -2943,12 +2967,15 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/NAV-01-12.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州及本机会话夹具",
-        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。",
-        "remaining": "逐根滚动、非默认点位与会话锚点，按各自条件补验。",
+        "observation": "实点根标签进入目标再回来源。断言底栏选中、根页面身份以及北京夹具的行程与地图各保持 Day 3。探索和行程库核对根页面身份。 标准 APK 3f4dc0d 在 Android 15 的 360dp／100% 和 320dp／200% 均通过本方向。满库与可滚动列表位置保持，另验常规短屏。",
+        "remaining": "最终集成包重跑。",
         "after": [
-          "roots/matrix/root-pairs.json"
+          "roots/matrix/root-pairs.json",
+          "root-retention/360-100/results.json",
+          "root-retention/320-200/results.json",
+          "root-retention/360-short/results.json"
         ]
       }
     },
@@ -3136,7 +3163,7 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK 正常入口，固定北京/杭州行程与过期交通夹具",
-        "observation": "360dp／100% 和 320dp／200%：切换行程后核日期、Day 和受影响路段。系统返回与确认留在同一结果，过期数字不显示。",
+        "observation": "360dp／100% 和 320dp／200%：切换行程后核日期、Day 和受影响路段。系统返回与确认留在同一结果，过期数字不显示。 标准 APK 3f4dc0d 已核跨年与闰日、按日隔离、本地选点、缺高德提示，以及跨午夜停留和预约。",
         "after": [
           "assessment/paths.json",
           "assessment/360-01-normal.png",
@@ -3148,9 +3175,10 @@
           "assessment/360-07-save-back-to-result.png",
           "assessment/360-08-same-day-overview.png",
           "assessment/320-05-focused-transport.png",
-          "assessment/320-07-save-back-to-result.png"
+          "assessment/320-07-save-back-to-result.png",
+          "dayplan-current/README.md"
         ],
-        "remaining": "地点搜索、年月日跨年选择及停留预约支路需另点测。"
+        "remaining": "在线高德选点与回程待 #41。汇入其余返修后重跑含过期交通完整支路。"
       }
     },
     {
@@ -3276,8 +3304,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，空凭据，普通界面的示例草稿",
-        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。 系统文件核心替换经原入口正向确认并冷启动复验。",
-        "remaining": "网络提取成功、失败和迟到取消、采用新草稿、320dp／200% 待验。",
+        "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。 系统文件核心替换经原入口正向确认并冷启动复验。 Android 15 双档在 f2a4718 上结束后台进程并恢复同一任务，原草稿、地点搜索词、选中活动与取消后的锚点保持。",
+        "remaining": "真实攻略提取的成功、失败、迟到取消及新草稿采用继续与 #24 同验。",
         "after": [
           "import-return/path.json",
           "import-return/01-missing-model.png",
@@ -3287,7 +3315,8 @@
           "import-return/05-existing-draft-preview.png",
           "file-apply/core-confirm.json",
           "file-apply/02-core-preview-portrait.png",
-          "file-apply/04-core-library-reconciled.png"
+          "file-apply/04-core-library-reconciled.png",
+          "process-current/README.md"
         ]
       }
     },
@@ -3394,15 +3423,16 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，合成行程",
-        "observation": "活动菜单、会话历史搜索、行程库导入参数各两轮开合与返回。",
-        "remaining": "各可折叠的长列表、草稿及输入区需补验。",
+        "observation": "活动菜单、会话历史搜索、行程库导入参数各两轮开合与返回。 d442b64 双档验证草稿地点搜索取消，时间线重复唤起后按同一位置返回，探索附件输入与遮罩逐层退出。",
+        "remaining": "会话历史长列表、搜索结果菜单、其余适用折叠与最终包回归继续验收。",
         "after": [
           "roots/matrix/06-activity-sheets-after-two-cycles.png",
           "roots/matrix/06-activity-sheets-after-two-cycles.json",
           "roots/matrix/07-explore-multilevel-return.png",
           "roots/matrix/07-explore-multilevel-return.json",
           "roots/matrix/08-library-multilevel-return.png",
-          "roots/matrix/08-library-multilevel-return.json"
+          "roots/matrix/08-library-multilevel-return.json",
+          "layer-current/README.md"
         ]
       }
     },
@@ -3426,8 +3456,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 真实 DocumentsUI 与独立候选验收，另有 Android 11 恢复门禁证据",
-        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。 标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。 Android 15 独立 AVD 从真实 DocumentsUI 正向确认核心 v6 和完整 ZIP。旋转重建保持同一预览。核心确认保留原恢复点、同 ID 扩展及本机资料，移除实体扩展已清理。ZIP 确认后行程、详情和封面与备份读回一致，完整回滚点保留替换前核心、扩展及图，冷启动两次正式安装结果均稳定。 从行程库实际打开「恢复上次工作区」，取消留在原导入，确认恢复旧核心。两个恢复点分别读回。",
-        "remaining": "保留核心显式确认，对齐 Figma 样例文件格式和回程。人为重复交付回调、其余调用来源、窄屏大字与实体设备另验。",
+        "observation": "行程库设置的 JSON 文件选择器，取消选取、坏文件、取消有效预览均保留工作区、原攻略与旧示例草稿。有效核心文件会进入替换确认，批准原型样例文件进入草稿。 完整备份实点 ZIP 选择取消、损坏后重选、有效预览取消，原核心及扩展均保持，关闭后到同一导入页。 标准包冷启命中构造的损坏恢复点及待处理事务。重试失败和退出重进都维持编辑门禁，恢复点修好后点重试，原全量数据读回，待处理标记清除。 Android 15 独立 AVD 从真实 DocumentsUI 正向确认核心 v6 和完整 ZIP。旋转重建保持同一预览。核心确认保留原恢复点、同 ID 扩展及本机资料，移除实体扩展已清理。ZIP 确认后行程、详情和封面与备份读回一致，完整回滚点保留替换前核心、扩展及图，冷启动两次正式安装结果均稳定。 从行程库实际打开「恢复上次工作区」，取消留在原导入，确认恢复旧核心。两个恢复点分别读回。 3f4dc0d 已复验核心 JSON 与完整 ZIP 的重复回调，实际旋转 DocumentsUI 后预览与暂存只有一份。",
+        "remaining": "备份恢复成功后重复结果归 #113；其余调用来源、大字和实体设备仍需验收。",
         "after": [
           "system-file-returns/core-preview.json",
           "system-file-returns/01-system-documentsui.png",
@@ -3461,7 +3491,8 @@
           "file-apply/native-backup-crash-reopen.json",
           "file-apply/native-backup.json",
           "file-apply/native-library.json",
-          "file-apply/native-summary.json"
+          "file-apply/native-summary.json",
+          "picker-replay/README.md"
         ]
       }
     },
@@ -3543,7 +3574,7 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 15 标准 APK，360dp／100% 与 320dp／200%，固定北京示例",
-        "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。",
+        "observation": "从 Day 3 已滚动的活动点击后插，输入地点关键词。系统返回先收键盘并保留输入。两次分别用顶部、系统返回退出搜索，取消添加返回同一锚点，活动和工作区不变。 d442b64 实际转屏重建、系统相册取消与前后台已验；f2a4718 在设备确认旧 PID 消失后保留同一任务，并核对草稿搜索、时间线与探索。",
         "after": [
           "activity-append/path.json",
           "activity-append/01-scroll-anchor.png",
@@ -3558,9 +3589,11 @@
           "activity-append-narrow/03-add-layer.png",
           "activity-append-narrow/04-filled-keyboard.png",
           "activity-append-narrow/05-ime-dismissed.png",
-          "activity-append-narrow/06-restored-activity-list.png"
+          "activity-append-narrow/06-restored-activity-list.png",
+          "layer-current/README.md",
+          "process-current/README.md"
         ],
-        "remaining": "转屏和进程恢复，其他底层页、外部取消和返回组合待验。"
+        "remaining": "其他适用底层页与系统/外部组合、最终候选与 vivo 待验。"
       }
     }
   ],
