@@ -1,0 +1,42 @@
+{
+  "source": "d356cd509a33603f02f02fc03ad9df3d5ac8eec1",
+  "apkSha256": "90993a14fd99b9b64c0d63df6a99cce69b6791401d187b4a223948a95438b64c",
+  "device": "vivo V2055A",
+  "android": "14",
+  "viewport": "1080x2400",
+  "fontScale": 1.0,
+  "day1": {
+    "backpackBounds": [
+      60,
+      1296,
+      231,
+      1440
+    ],
+    "placeTitleBounds": [
+      168,
+      1572,
+      504,
+      1644
+    ],
+    "navigateBounds": [
+      204,
+      2016,
+      396,
+      2088
+    ],
+    "bottomMapBounds": [
+      397,
+      2316,
+      481,
+      2376
+    ]
+  },
+  "day2SelectedActivity": "紫光园吃午饭",
+  "checks": {
+    "day1Count2": true,
+    "day1TopBackKeepsActivity": true,
+    "day2Count6": true,
+    "day2SelectSecond": true,
+    "day2SystemBackKeepsSelectedActivity": true
+  }
+}

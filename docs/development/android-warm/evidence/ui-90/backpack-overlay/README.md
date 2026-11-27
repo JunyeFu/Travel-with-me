@@ -11,3 +11,7 @@
 同包在 vivo 从 Day 2 第二站打开外部高德，外部路线页预填终点「紫光园(全国总店)」。返回后仍选中第二站。本例验证外跳与返回。
 
 APK 为标准 Debug，包名 `me.travel.journal`，SHA-256 `6ebff402e007c965d8563d471c5dc7667911ab322c2d17c18ba3ec2db76dc078`。修前实图来自同一台 vivo，APK SHA-256 `3fadf313d110374360ed161f9df7b4ec528ec97b2929e0c048d68665d01aedd4`。 [背包悬浮提交](https://github.com/JunyeFu/Travel-with-me/commit/5b9212f773740099e4bafbdb09d4a7637f153c2c) · [大字配置入口提交](https://github.com/JunyeFu/Travel-with-me/commit/dac5cb1053b7f1b7352f37cbc8ba3899682f987b) · [候选 PR](https://github.com/JunyeFu/Travel-with-me/pull/112)
+
+## 最新候选真机复验
+
+vivo 安装候选 d356cd5 后，Day 1 背包仍在地图左下角，高德署名完整，地点卡靠近底栏。地点卡标题比修前下移 168px。Day 1 角标为 2，点日程左上角返回仍在原活动。Day 2 角标为 6，打开日程点第二站，再次打开后按系统返回仍保留所选活动。 [地图实拍](vivo-current-day1.png) · [日程实拍](vivo-current-schedule.png) · [设备回执](vivo-current.json)
