@@ -25,3 +25,5 @@ Android 15 使用同一标准 APK，360dp／100%。测试从实际按钮进入�
 同一 APK 另从行程库导入示例草稿，继续对话，在 C07 连续两次打开「调整安排」。Android 两次返回同一会话，原草稿仍为同一 ID，正式工作区无变化。Figma 从 C07 实点同一操作，两次打开 [调整草稿](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667)并返回 C07。[Android 草稿](agent-preview-from-c07.png) · [原会话](agent-preview-return-c07.png) · [核对回执](agent-preview-check.json)
 
 复点 R08 也进入全屏输入，退出恢复 R08。R08 照片覆盖层、系统选图示意和取消实点路径为「选择封面 → 选择封面入口 → 添加内容 → 原 R08 文件卡」。继续按 #22/D56 跟踪额外层和错误文案。
+
+行程库正常路径补测三态。Figma 从行程库点「更多」，菜单压暗原库，可取消。再以「导入示例行程」进入草稿，打开逐地点编辑，切至前门和大栅栏，草稿设置把该站目标选为未排期。取消回同一站，重开仍为 Day 1。Android 同一候选从行程库普通入口点同一行程菜单两次，从内置草稿经「继续编辑草稿」切到祈年殿，确认当前站独立备注和停留输入；草稿设置切未排期后取消，保持同一站和原草稿，正式工作区无变化。地点名字来自各端的示例。 [Android 行程菜单](08-library-trip-menu.png) · [第二站](09-draft-next-location.png) · [草稿设置](10-draft-options.png) · [运行回执](checks.json)

@@ -27,6 +27,14 @@
         "Input stays in C07",
         "Android Back dismisses the IME and retains unsent draft"
       ]
+    },
+    "draft-options": {
+      "status": "passed",
+      "checks": [
+        "Trip menu opens and closes twice",
+        "Second place opens with independent fields",
+        "Draft settings retains second place and cancellation does not write draft or current trip"
+      ]
     }
   },
   "originalFilesRestored": true
