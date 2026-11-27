@@ -249,6 +249,7 @@ private fun AttachmentChoice(label: String, icon: ImageVector, enabled: Boolean,
 private fun ExploreMessageViewport(entryCount: Int, streamLength: Int, phase: AgentPhase?, content: LazyListScope.() -> Unit) {
     val list = rememberLazyListState()
     var follow by rememberSaveable { mutableStateOf(true) }
+    var lastContentRevision by rememberSaveable { mutableStateOf<String?>(null) }
     val reduced = LocalReduceMotion.current
     val scrollIntent = remember(list) { object : NestedScrollConnection {
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -264,9 +265,13 @@ private fun ExploreMessageViewport(entryCount: Int, streamLength: Int, phase: Ag
         snapshotFlow { list.layoutInfo.totalItemsCount > 0 && !list.canScrollForward }
             .collect { atBottom -> if (atBottom) follow = true }
     }
-    LaunchedEffect(entryCount, streamLength, phase) {
+    val contentRevision = "$entryCount:$streamLength:${phase?.name.orEmpty()}"
+    LaunchedEffect(contentRevision) {
         withFrameNanos { }
-        if (follow && list.layoutInfo.totalItemsCount > 0) {
+        if (contentRevision == lastContentRevision || list.layoutInfo.totalItemsCount == 0) return@LaunchedEffect
+        // An unchanged conversation can keep the viewport restored by LazyListState.
+        lastContentRevision = contentRevision
+        if (follow) {
             val last = list.layoutInfo.totalItemsCount - 1
             if (reduced) list.scrollToItem(last) else list.animateScrollToItem(last)
         }

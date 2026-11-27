@@ -398,10 +398,11 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_HISTORY_SEARCH.query | 搜索会话 | SELF | STATE； |
 | A_HISTORY_SEARCH.clear | 清空会话搜索 | SELF | STATE；historyQuery为空且隐藏结果 |
 | A_HISTORY_SEARCH.result | 北京四日慢旅行 | C07 | NAVIGATE； |
-| A_HISTORY_MENU.pin | 置顶会话 | A_HISTORY | NAVIGATE；仅切换当前所选会话置顶状态，并更新分组 |
+| A_HISTORY_SEARCH.more | 更多 | A_HISTORY_MENU | NAVIGATE；绑定命中会话，关闭后恢复查询和原位置 |
+| A_HISTORY_MENU.pin | 置顶会话 | A_HISTORY／A_HISTORY_SEARCH | BACK；仅切换当前所选会话置顶状态，并更新分组 |
 | A_HISTORY_MENU.rename | 重命名 | A_TEXT | NAVIGATE；会话名称独立写回，不修改行程／地点名称 |
 | A_HISTORY_MENU.delete | 删除会话 | A_HISTORY_DELETE | NAVIGATE； |
-| A_HISTORY_MENU.back | 取消 | A_HISTORY | NAVIGATE； |
+| A_HISTORY_MENU.back | 取消 | A_HISTORY／A_HISTORY_SEARCH | BACK；返回实际调用列表，保留筛选词、位置及原键盘状态 |
 | A_HISTORY_DELETE.back | 取消 | A_HISTORY_MENU | NAVIGATE； |
 | A_HISTORY_DELETE.confirm | 删除 | A_HISTORY | NAVIGATE；仅隐藏原型中的所选会话；未删除真实用户数据 |
 | A_DAYPLACE.back | 取消选点 | A_DAY | NAVIGATE；不写入草稿。 |

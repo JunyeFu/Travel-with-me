@@ -16,7 +16,7 @@
 
 ## 入口与返回
 
-A_HISTORY任一更多按钮。置顶回历史，重命名到A_TEXT会话上下文，删除到A_HISTORY_DELETE；取消回历史。
+A_HISTORY 或 A_HISTORY_SEARCH 的「更多」。置顶后回原列表，重命名到 A_TEXT，删除到 A_HISTORY_DELETE；取消回原列表。从搜索结果进入时恢复同一查询、位置和原键盘状态。
 
 ## 按钮与可交互区域
 

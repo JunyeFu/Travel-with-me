@@ -1,6 +1,7 @@
 package me.travel.journal.ui.explore.history
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,8 +23,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -34,6 +37,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import me.travel.journal.ui.components.warmPaperCardShadow
 import java.time.Instant
 import java.time.LocalDate
@@ -57,8 +62,10 @@ fun ConversationHistoryScreen(
 ) {
     val archive by actions.store.state.collectAsState()
     val historyScroll = rememberLazyListState()
+    val searchScroll = rememberLazyListState()
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
+    var showSearchKeyboard by rememberSaveable { mutableStateOf(false) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var panel by rememberSaveable { mutableStateOf("menu") }
     var name by rememberSaveable { mutableStateOf("") }
@@ -66,6 +73,9 @@ fun ConversationHistoryScreen(
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val hostView = LocalView.current
+    val windowFocused = LocalWindowInfo.current.isWindowFocused
     val focus = remember { FocusRequester() }
     val preferences = LocalDisplayPreferences.current
     val selected = archive?.conversations?.firstOrNull { it.id == selectedId }
@@ -84,16 +94,28 @@ fun ConversationHistoryScreen(
         when {
             selectedId != null && panel != "menu" -> if (!busy) { panel = "menu"; error = null }
             selectedId != null -> selectedId = null
-            searching -> { searching = false; query = ""; keyboard?.hide() }
+            searching -> { searching = false; query = ""; showSearchKeyboard = false; keyboard?.hide() }
             else -> onBack()
         }
     }
-    BackHandler { back() }
-    LaunchedEffect(searching) {
+    fun openMenu(id: String) {
+        showSearchKeyboard = searching && ViewCompat.getRootWindowInsets(hostView)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) == true
         if (searching) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+        }
+        selectedId = id
+        panel = "menu"
+        error = null
+    }
+    BackHandler { back() }
+    LaunchedEffect(searching, selectedId, windowFocused) {
+        if (searching && selectedId == null && windowFocused && showSearchKeyboard) {
             focus.requestFocus()
             withFrameNanos { }
             keyboard?.show()
+            showSearchKeyboard = false
         }
     }
     LaunchedEffect(selectedId, selected?.id) { if (selectedId != null && selected == null) selectedId = null }
@@ -126,11 +148,14 @@ fun ConversationHistoryScreen(
         Spacer(Modifier.height(preferences.verticalGapDp.dp))
         val searchModifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
         if (searching) {
-            ConversationSearchField(query, { query = it }, focus, searchModifier)
+            ConversationSearchField(query, {
+                if (query != it) searchScroll.requestScrollToItem(0)
+                query = it
+            }, focus, searchModifier)
         } else {
             Row(
                 searchModifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)
-                    .clickable(role = Role.Button) { searching = true }.heightIn(min = 56.dp)
+                    .clickable(role = Role.Button) { showSearchKeyboard = true; searching = true }.heightIn(min = 56.dp)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy((8 + preferences.horizontalGapDp).dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -144,7 +169,7 @@ fun ConversationHistoryScreen(
         }
         val conversations = archive?.conversations.orEmpty()
         if (archive == null) Text("会话文件无法读取，原文件已保留", Modifier.padding(12.dp))
-        else LazyColumn(Modifier.weight(1f), state = historyScroll, contentPadding = PaddingValues(
+        else LazyColumn(Modifier.weight(1f), state = if (searching) searchScroll else historyScroll, contentPadding = PaddingValues(
             start = 12.dp, end = 12.dp, top = preferences.verticalGapDp.dp, bottom = 12.dp,
         )) {
             if (searching) {
@@ -154,7 +179,7 @@ fun ConversationHistoryScreen(
                 items(matches, key = { it.id }) { c ->
                     ConversationRow(c, onOpen = {
                         perform({ actions.select(c.id) }) { keyboard?.hide(); onOpenConversation(c.id) }
-                    })
+                    }, onMore = { openMenu(c.id) }, searchResult = true)
                 }
             } else {
                 if (conversations.isEmpty()) item { ConversationSectionLabel("还没有会话") }
@@ -166,7 +191,7 @@ fun ConversationHistoryScreen(
                     items(group.conversations, key = { it.id }) { c ->
                         ConversationRow(c, onOpen = {
                             perform({ actions.select(c.id) }) { onOpenConversation(c.id) }
-                        }, onMore = { selectedId = c.id; panel = "menu"; error = null })
+                        }, onMore = { openMenu(c.id) })
                         HorizontalDivider(thickness = .6.dp)
                     }
                 }
@@ -260,7 +285,7 @@ private fun ConversationMenuAction(
 }
 
 @Composable
-private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMore: (() -> Unit)? = null) {
+private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMore: () -> Unit, searchResult: Boolean = false) {
     val preferences = LocalDisplayPreferences.current
     val rowHeight = preferences.cardDensity.minHeightDp.dp
     val colors = MaterialTheme.colorScheme
@@ -300,7 +325,15 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
                 if (recovery != null) Text(recovery, style = style, color = colors.onSurfaceVariant)
             }
         }
-        if (onMore != null) {
+        if (searchResult) {
+            OutlinedButton(onMore, Modifier.widthIn(min = 80.dp).heightIn(min = 52.dp)
+                .semantics { contentDescription = "${conversation.name}，更多" },
+                shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, colors.primary),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = colors.surface, contentColor = colors.onSurface),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+                Text("更多", style = MaterialTheme.typography.bodyLarge)
+            }
+        } else {
             val stackHeight = with(LocalDensity.current) { style.lineHeight.toDp() + 44.dp }
             Box(Modifier.heightIn(min = maxOf(rowHeight, stackHeight)).align(Alignment.Top)) {
                 Text(time, Modifier.align(Alignment.TopEnd), style = style, color = colors.onSurfaceVariant)
@@ -309,8 +342,6 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
                         tint = colors.onSurfaceVariant)
                 }
             }
-        } else {
-            Text(time, Modifier.widthIn(min = 68.dp), style = style, color = colors.onSurfaceVariant)
         }
     }
 }
