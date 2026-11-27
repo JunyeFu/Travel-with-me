@@ -1,0 +1,58 @@
+{
+  "apkSha256": "4af13f50e5c3f737bb97b8dc718cd0bf6cdf083f4f4896e473b37594b101c122",
+  "agentReceipt": {
+    "id": "A03-F24-native-test-receipts-safe-owned-and-durable",
+    "passed": true,
+    "observed": {
+      "completed": true,
+      "cancelled": true,
+      "failed": true,
+      "wrongOwnerRejected": true,
+      "duplicateRejected": true,
+      "sdkAuthorizationRecorded": true,
+      "sdkDuplicateRejected": true
+    }
+  },
+  "phases": [
+    {
+      "Phase": "agent-capability-rework",
+      "Total": 7,
+      "Passed": 7
+    },
+    {
+      "Phase": "map",
+      "Total": 35,
+      "Passed": 35
+    },
+    {
+      "Phase": "credentials",
+      "Total": 23,
+      "Passed": 23
+    },
+    {
+      "Phase": "settings-ui",
+      "Total": 29,
+      "Passed": 29
+    },
+    {
+      "Phase": "capability-parity-sdk-root",
+      "Total": 8,
+      "Passed": 8
+    },
+    {
+      "Phase": "amap",
+      "Total": 25,
+      "Passed": 25
+    },
+    {
+      "Phase": "dayplan-draft",
+      "Total": 49,
+      "Passed": 49
+    },
+    {
+      "Phase": "root-navigation",
+      "Total": 36,
+      "Passed": 36
+    }
+  ]
+}
