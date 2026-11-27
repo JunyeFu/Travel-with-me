@@ -1,0 +1,26 @@
+{
+  "source": "de0a2f57216b93b3fa497ab5fe0f56d04323bd3f",
+  "apkSha256": "9071c28e6136abddc5730aaba8119e41b1102eec8358456aaabc48348508ce4b",
+  "device": "sdk_gphone64_x86_64",
+  "display": "Physical size: 1080x2424\r\nOverride size: 840x1886",
+  "fontScale": "2.0",
+  "day1Count": 2,
+  "day2Count": 6,
+  "topBackPreservesPlace": true,
+  "systemBackPreservesSelectedPlace": true,
+  "originalDataRestored": true,
+  "layout": {
+    "schedule": [
+      53,
+      931,
+      203,
+      1057
+    ],
+    "bottomMapLabel": [
+      240,
+      1704,
+      375,
+      1802
+    ]
+  }
+}
