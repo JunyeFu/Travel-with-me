@@ -1,0 +1,434 @@
+[
+  {
+    "id": "B03-cutoff-recomputes-preserves-matching-road-navigation",
+    "passed": true,
+    "observed": {
+      "beforeAssessment": {
+        "tripId": "trip",
+        "dayId": "day",
+        "availability": "available",
+        "tripTitle": "原标题",
+        "dayTitle": "第一天",
+        "status": "within-window",
+        "latest": true,
+        "missing": [],
+        "summary": "预计完成 次日 02:34–次日 02:54 · 时间充足",
+        "departureSeconds": 82800,
+        "deadlineSeconds": 100800,
+        "startPlace": "s",
+        "endPlace": "e",
+        "completionSeconds": [
+          95640,
+          96840
+        ],
+        "marginSeconds": [
+          3960,
+          5160
+        ],
+        "conflicts": [],
+        "calculation": {
+          "status": "within-window",
+          "missing": [],
+          "completion": [
+            95640,
+            96840
+          ],
+          "conflicts": [],
+          "scenarios": [
+            {
+              "stops": [
+                {
+                  "eventId": "a",
+                  "arrival": 82920,
+                  "start": 91800,
+                  "departure": 93600,
+                  "wait": 8880,
+                  "late": 0
+                },
+                {
+                  "eventId": "b",
+                  "arrival": 93720,
+                  "start": 93720,
+                  "departure": 95520,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 95640
+            },
+            {
+              "stops": [
+                {
+                  "eventId": "a",
+                  "arrival": 82920,
+                  "start": 91800,
+                  "departure": 94200,
+                  "wait": 8880,
+                  "late": 0
+                },
+                {
+                  "eventId": "b",
+                  "arrival": 94320,
+                  "start": 94320,
+                  "departure": 96720,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 96840
+            }
+          ]
+        }
+      },
+      "afterAssessment": {
+        "tripId": "trip",
+        "dayId": "day",
+        "availability": "available",
+        "tripTitle": "原标题",
+        "dayTitle": "第一天",
+        "status": "overrun",
+        "latest": true,
+        "missing": [],
+        "summary": "预计完成 次日 02:34–次日 02:54 · 超时",
+        "departureSeconds": 82800,
+        "deadlineSeconds": 91800,
+        "startPlace": "s",
+        "endPlace": "e",
+        "completionSeconds": [
+          95640,
+          96840
+        ],
+        "marginSeconds": [
+          -5040,
+          -3840
+        ],
+        "conflicts": [],
+        "calculation": {
+          "status": "overrun",
+          "missing": [],
+          "completion": [
+            95640,
+            96840
+          ],
+          "conflicts": [],
+          "scenarios": [
+            {
+              "stops": [
+                {
+                  "eventId": "a",
+                  "arrival": 82920,
+                  "start": 91800,
+                  "departure": 93600,
+                  "wait": 8880,
+                  "late": 0
+                },
+                {
+                  "eventId": "b",
+                  "arrival": 93720,
+                  "start": 93720,
+                  "departure": 95520,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 95640
+            },
+            {
+              "stops": [
+                {
+                  "eventId": "a",
+                  "arrival": 82920,
+                  "start": 91800,
+                  "departure": 94200,
+                  "wait": 8880,
+                  "late": 0
+                },
+                {
+                  "eventId": "b",
+                  "arrival": 94320,
+                  "start": 94320,
+                  "departure": 96720,
+                  "wait": 0,
+                  "late": 0
+                }
+              ],
+              "completion": 96840
+            }
+          ]
+        }
+      },
+      "roadsStillCurrent": true,
+      "navigationInputSame": true,
+      "navigationBefore": "Ready(request=AmapNavigationRequest(input=NavigationInput(orderedStops=[NavigationStop(stopId=start, locationId=s, name=s, coordinate=Gcj02Coordinate(longitude=0.0, latitude=0.0)), NavigationStop(stopId=a, locationId=a, name=a, coordinate=Gcj02Coordinate(longitude=1.0, latitude=1.0)), NavigationStop(stopId=b, locationId=b, name=b, coordinate=Gcj02Coordinate(longitude=2.0, latitude=2.0)), NavigationStop(stopId=end, locationId=e, name=e, coordinate=Gcj02Coordinate(longitude=3.0, latitude=3.0))], legs=[NavigationLeg(mode=walking, transitPreference=), NavigationLeg(mode=walking, transitPreference=), NavigationLeg(mode=walking, transitPreference=)]), parameters={sourceApplication=Travel With Me, dlat=3.0, dlon=3.0, dname=e, dev=0, t=2, slat=0.0, slon=0.0, sname=s, vian=2, vialons=1.0|2.0, vialats=1.0|2.0, vianames=a|b}))",
+      "navigationAfter": "Ready(request=AmapNavigationRequest(input=NavigationInput(orderedStops=[NavigationStop(stopId=start, locationId=s, name=s, coordinate=Gcj02Coordinate(longitude=0.0, latitude=0.0)), NavigationStop(stopId=a, locationId=a, name=a, coordinate=Gcj02Coordinate(longitude=1.0, latitude=1.0)), NavigationStop(stopId=b, locationId=b, name=b, coordinate=Gcj02Coordinate(longitude=2.0, latitude=2.0)), NavigationStop(stopId=end, locationId=e, name=e, coordinate=Gcj02Coordinate(longitude=3.0, latitude=3.0))], legs=[NavigationLeg(mode=walking, transitPreference=), NavigationLeg(mode=walking, transitPreference=), NavigationLeg(mode=walking, transitPreference=)]), parameters={sourceApplication=Travel With Me, dlat=3.0, dlon=3.0, dname=e, dev=0, t=2, slat=0.0, slon=0.0, sname=s, vian=2, vialons=1.0|2.0, vialats=1.0|2.0, vianames=a|b}))"
+    },
+    "provider": "controlled-synthetic",
+    "uiFixturePath": "\/data\/user\/0\/me.travel.journal.qa90map\/files\/qa-dayplan-closure\/ui-workspace.json"
+  },
+  {
+    "id": "B03-start-change-invalidates-only-own-road-and-old-navigation",
+    "passed": true,
+    "observed": {
+      "roadCurrent": [
+        false,
+        true,
+        true
+      ],
+      "affectedIndex": 0,
+      "navigationState": "Stale",
+      "confirmationDidNotRevive": true
+    },
+    "provider": "controlled-synthetic"
+  },
+  {
+    "id": "B03-end-change-invalidates-only-own-road-and-old-navigation",
+    "passed": true,
+    "observed": {
+      "roadCurrent": [
+        true,
+        true,
+        false
+      ],
+      "affectedIndex": 2,
+      "navigationState": "Stale",
+      "confirmationDidNotRevive": true
+    },
+    "provider": "controlled-synthetic"
+  },
+  {
+    "id": "B03-controller-queries-including-first-and-last",
+    "passed": true,
+    "observed": {
+      "inputs": [
+        {
+          "origin": "0.0,0.0",
+          "destination": "1.0,1.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "1.0,1.0",
+          "destination": "2.0,2.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "2.0,2.0",
+          "destination": "3.0,3.0",
+          "mode": "walking"
+        }
+      ],
+      "formalUnchanged": true
+    },
+    "provider": "controlled-synthetic"
+  },
+  {
+    "id": "B03-controller-mode-rejects-late-then-saves-current",
+    "passed": true,
+    "observed": {
+      "refusedOldInput": true,
+      "inputs": [
+        {
+          "origin": "0.0,0.0",
+          "destination": "1.0,1.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "1.0,1.0",
+          "destination": "2.0,2.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "2.0,2.0",
+          "destination": "3.0,3.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "0.0,0.0",
+          "destination": "1.0,1.0",
+          "mode": "driving"
+        }
+      ],
+      "formalLegs": [
+        {
+          "from": "start",
+          "to": "a",
+          "mode": "driving",
+          "fromLocationId": "s",
+          "toLocationId": "a",
+          "modeSource": "user",
+          "estimate": {
+            "status": "real",
+            "seconds": 120,
+            "distance": 100,
+            "paths": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "query": {
+              "mode": "driving",
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "fromCity": "测试城",
+              "toCity": "测试城",
+              "transitPreference": ""
+            }
+          },
+          "transitPreference": ""
+        },
+        {
+          "from": "a",
+          "to": "b",
+          "mode": "walking",
+          "fromLocationId": "a",
+          "toLocationId": "b",
+          "modeSource": "user",
+          "estimate": {
+            "status": "real",
+            "seconds": 120,
+            "distance": 100,
+            "paths": [
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ],
+            "query": {
+              "mode": "walking",
+              "from": [
+                1,
+                1
+              ],
+              "to": [
+                2,
+                2
+              ],
+              "fromCity": "测试城",
+              "toCity": "测试城",
+              "transitPreference": ""
+            }
+          }
+        },
+        {
+          "from": "b",
+          "to": "end",
+          "mode": "walking",
+          "fromLocationId": "b",
+          "toLocationId": "e",
+          "modeSource": "user",
+          "estimate": {
+            "status": "real",
+            "seconds": 120,
+            "distance": 100,
+            "paths": [
+              [
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "query": {
+              "mode": "walking",
+              "from": [
+                2,
+                2
+              ],
+              "to": [
+                3,
+                3
+              ],
+              "fromCity": "测试城",
+              "toCity": "测试城",
+              "transitPreference": ""
+            }
+          }
+        }
+      ],
+      "originalFirstCallCancelled": true
+    },
+    "provider": "controlled-synthetic"
+  },
+  {
+    "id": "B03-controller-day-rejects-late-no-auto-replay",
+    "passed": true,
+    "observed": {
+      "dayId": "other",
+      "page": "transport",
+      "readyFacts": 0,
+      "originalDayReadyFacts": 0,
+      "formalUnchanged": true,
+      "inputs": [
+        {
+          "origin": "0.0,0.0",
+          "destination": "1.0,1.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "1.0,1.0",
+          "destination": "2.0,2.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "2.0,2.0",
+          "destination": "3.0,3.0",
+          "mode": "walking"
+        }
+      ],
+      "cancelledCalls": 3
+    },
+    "provider": "controlled-synthetic"
+  },
+  {
+    "id": "B03-controller-back-rejects-late-no-auto-replay",
+    "passed": true,
+    "observed": {
+      "dayId": "day",
+      "page": "overview",
+      "readyFacts": 0,
+      "originalDayReadyFacts": 0,
+      "formalUnchanged": true,
+      "inputs": [
+        {
+          "origin": "0.0,0.0",
+          "destination": "1.0,1.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "1.0,1.0",
+          "destination": "2.0,2.0",
+          "mode": "walking"
+        },
+        {
+          "origin": "2.0,2.0",
+          "destination": "3.0,3.0",
+          "mode": "walking"
+        }
+      ],
+      "cancelledCalls": 3
+    },
+    "provider": "controlled-synthetic"
+  }
+]

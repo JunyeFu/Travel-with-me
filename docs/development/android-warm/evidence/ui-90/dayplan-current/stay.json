@@ -1,0 +1,26 @@
+{
+  "installedSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+  "select": "Day 3",
+  "rows": {
+    "320 S05": {
+      "eventId": "d3-e1",
+      "parentDraftOnly": true,
+      "disabledDraftRetained": true,
+      "arrivalCancelRetained": true,
+      "finalFixedStart": 1380,
+      "crossMidnightVisit": 90,
+      "intervalFooter": [
+        32,
+        1648,
+        808,
+        1801
+      ],
+      "appointmentFooter": [
+        32,
+        1648,
+        808,
+        1801
+      ]
+    }
+  }
+}
