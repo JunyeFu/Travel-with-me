@@ -15,3 +15,10 @@ APK 为标准 Debug，包名 `me.travel.journal`，SHA-256 `6ebff402e007c965d856
 ## 最新候选真机复验
 
 vivo 安装候选 d356cd5 后，Day 1 背包仍在地图左下角，高德署名完整，地点卡靠近底栏。地点卡标题比修前下移 168px。Day 1 角标为 2，点日程左上角返回仍在原活动。Day 2 角标为 6，打开日程点第二站，再次打开后按系统返回仍保留所选活动。 [地图实拍](vivo-current-day1.png) · [日程实拍](vivo-current-schedule.png) · [设备回执](vivo-current.json)
+
+
+## 4ce0bc7 真机复查
+
+vivo Android 14 使用设备上已经安装的候选 `4ce0bc7`，比对了安装件与构建件的 SHA-256。Day 1 的背包浮在高德底图左下角，位于完整的高德署名及地点卡上方。「打开导航」卡片靠近底栏，标题比修前下移 168px。Day 1 和 Day 2 的角标分别为 2 和 6。日程左上角和系统返回均保留地图选点，两种返回分别在 Day 1 与 Day 2 实测。Figma M02 的背包及地点卡位置已复查。
+
+[最新真机实拍](vivo-4ce0bc7-day1.png) · [设备检验回执](vivo-4ce0bc7.json) · [集成候选 PR](https://github.com/JunyeFu/Travel-with-me/pull/112)
