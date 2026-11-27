@@ -49,6 +49,7 @@ import me.travel.journal.objects
 import me.travel.journal.services.*
 import me.travel.journal.title
 import me.travel.journal.ui.components.*
+import me.travel.journal.ui.itinerary.ItineraryIcons
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 
 @Composable
@@ -252,7 +253,7 @@ internal fun StayFields(snapshot: DayPlanSnapshot, model: DayPlanDraftModel, vie
         editor = StayEditor.appointment
     }
     events.getOrNull(index + 1)?.let { next ->
-        PlanValueRow("下一站", next.title(), WarmIcons.food, enabled = !model.busy) {
+        PlanValueRow("下一站", next.title(), ItineraryIcons.image(next.optString("icon")), enabled = !model.busy) {
             model.stopQueries()
             viewEvent(snapshot.key.tripId, snapshot.key.dayId, next.getString("id"))
         }
