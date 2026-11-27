@@ -1,0 +1,17 @@
+{
+  "source": "d356cd509a33603f02f02fc03ad9df3d5ac8eec1",
+  "apkSha256": "90993a14fd99b9b64c0d63df6a99cce69b6791401d187b4a223948a95438b64c",
+  "phase": "after",
+  "widthDp": 360,
+  "fontScale": 1,
+  "androidApi": 35,
+  "device": "TravelQa90Api35",
+  "cases": {
+    "sameDaySecondRetained": true,
+    "independentMapDayRetained": true,
+    "toolbarOpensAssessmentDateAndBackRetainsAssessment": true,
+    "itineraryBottomEquivalent": true,
+    "crossTripUsesAssessmentDateAndDropsOldPoint": true,
+    "itinerariesUnchanged": true
+  }
+}

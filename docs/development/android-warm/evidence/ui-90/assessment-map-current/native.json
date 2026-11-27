@@ -1,0 +1,153 @@
+{
+  "source": "d356cd509a33603f02f02fc03ad9df3d5ac8eec1",
+  "apkSha256": "90993a14fd99b9b64c0d63df6a99cce69b6791401d187b4a223948a95438b64c",
+  "testApkSha256": "4441215ae8115a61228a3f9c2d8e804e98bf8e0df75ef8f1c2d39143cd56d617",
+  "androidApi": 35,
+  "phase": "root-navigation",
+  "checks": [
+    {
+      "id": "U02-default-context",
+      "passed": true
+    },
+    {
+      "id": "U02-four-root-selection-roundtrip",
+      "passed": true
+    },
+    {
+      "id": "U02-h01-changed-day-sync-keeps-same-map-point",
+      "passed": true
+    },
+    {
+      "id": "U02-h01-map-all-and-unscheduled-stay-distinct",
+      "passed": true
+    },
+    {
+      "id": "U02-map-tab-follows-a-different-itinerary-trip",
+      "passed": true
+    },
+    {
+      "id": "U02-map-tab-keeps-day-and-drops-deleted-point",
+      "passed": true
+    },
+    {
+      "id": "U02-nested-source",
+      "passed": true
+    },
+    {
+      "id": "U02-parent-return-roundtrip",
+      "passed": true
+    },
+    {
+      "id": "U02-return-root-context",
+      "passed": true
+    },
+    {
+      "id": "U02-conversation-id-not-trip-name",
+      "passed": true
+    },
+    {
+      "id": "UI-71-library-return-binding-survives-history-and-parcel",
+      "passed": true
+    },
+    {
+      "id": "U02-history-independent-of-trip",
+      "passed": true
+    },
+    {
+      "id": "U02-agent-pages-original-caller",
+      "passed": true
+    },
+    {
+      "id": "U02-import-history-chat-return",
+      "passed": true
+    },
+    {
+      "id": "U02-media-session-source-return",
+      "passed": true
+    },
+    {
+      "id": "U02-library-draft-media-return",
+      "passed": true
+    },
+    {
+      "id": "U02-library-settings-import-return",
+      "passed": true
+    },
+    {
+      "id": "U02-library-settings-manage-delete-return",
+      "passed": true
+    },
+    {
+      "id": "U02-itinerary-map-detail-return",
+      "passed": true
+    },
+    {
+      "id": "U02-services-provider-roundtrip",
+      "passed": true
+    },
+    {
+      "id": "U02-day-route-panel-return",
+      "passed": true
+    },
+    {
+      "id": "U02-day-route-all-keeps-null",
+      "passed": true
+    },
+    {
+      "id": "U02-day-journey-return-context",
+      "passed": true
+    },
+    {
+      "id": "U02-empty-workspace-export-return",
+      "passed": true
+    },
+    {
+      "id": "U02-artifact-entry-recreation-isolation",
+      "passed": true
+    },
+    {
+      "id": "U02-all-cannot-evaluate",
+      "passed": true
+    },
+    {
+      "id": "U02-unscheduled-cannot-evaluate",
+      "passed": true
+    },
+    {
+      "id": "U02-concrete-assessment-id",
+      "passed": true
+    },
+    {
+      "id": "UI-93-recovery-keeps-exact-leg-and-result-caller",
+      "passed": true
+    },
+    {
+      "id": "U02-overview-result-day-return",
+      "passed": true
+    },
+    {
+      "id": "U02-child-map-return-context",
+      "passed": true
+    },
+    {
+      "id": "U02-deleted-event-closes-target",
+      "passed": true
+    },
+    {
+      "id": "U02-deleted-day-valid-context",
+      "passed": true
+    },
+    {
+      "id": "U02-empty-workspace-valid-context",
+      "passed": true
+    },
+    {
+      "id": "U02-event-draft-roundtrip-patch",
+      "passed": true
+    },
+    {
+      "id": "U02-new-event-day-isolation",
+      "passed": true
+    }
+  ]
+}

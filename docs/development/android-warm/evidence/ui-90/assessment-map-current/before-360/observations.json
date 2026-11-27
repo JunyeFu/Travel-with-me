@@ -1,0 +1,13 @@
+{
+  "source": "fdb8af706188c5aa87ce15cbc422a451bb1659d4",
+  "apkSha256": "728cbcb4de35e8fa21c10432637d7ff4ef32b465948e166bc713679d5ecb66cc",
+  "phase": "before",
+  "widthDp": 360,
+  "fontScale": 1,
+  "androidApi": 35,
+  "device": "TravelQa90Api35",
+  "cases": {
+    "sameDaySecondRetained": false,
+    "firstActivityShown": "亮马河漫步"
+  }
+}
