@@ -340,7 +340,7 @@ fun LibraryPage(
             trips.forEach { Text(it.getString("title"), style = MaterialTheme.typography.bodySmall) }
             Text("${preview.label}包含${preview.tripNames.size}条行程：")
             preview.tripNames.forEach { Text(it) }
-            Text("确认前保留核心恢复点。此JSON不恢复封面、媒体或个人资料。", style = MaterialTheme.typography.bodySmall)
+            Text("本次仅恢复行程核心数据。原行程将保存到核心恢复点。", style = MaterialTheme.typography.bodySmall)
             if (s.message.isNotBlank()) Text(s.message, color = MaterialTheme.colorScheme.error)
         }
     }, confirmButton = { TextButton({ model.confirmPreview(replaceCore) }, enabled = !locked) { Text("确认替换") } },
