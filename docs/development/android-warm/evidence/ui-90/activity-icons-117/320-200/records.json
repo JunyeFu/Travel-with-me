@@ -1,0 +1,134 @@
+{
+  "profile": "320-200",
+  "source": "5f833b0a8652857c0d886c8afb931637ac98adf0",
+  "apkSha256": "dbae7439e2f0c0f5491c4d7e1b76c8f7dc676cda4d352ba3eced04964625a6a1",
+  "day4DetailReturnsToSameNextActivity": true,
+  "rows": [
+    {
+      "capture": "stay-day1-food.png",
+      "title": "吃寿司郎",
+      "category": "food",
+      "rowMidY": 1458,
+      "titleBounds": [
+        116,
+        1507,
+        408,
+        1618
+      ],
+      "labelBounds": [
+        116,
+        1409,
+        320,
+        1507
+      ]
+    },
+    {
+      "capture": "stay-day3-food.png",
+      "title": "蓝色港湾午餐",
+      "category": "food",
+      "rowMidY": 1458,
+      "titleBounds": [
+        116,
+        1507,
+        554,
+        1618
+      ],
+      "labelBounds": [
+        116,
+        1409,
+        320,
+        1507
+      ]
+    },
+    {
+      "capture": "stay-day3-park.png",
+      "title": "逛商场 + 朝阳公园",
+      "category": "park",
+      "rowMidY": 1458,
+      "titleBounds": [
+        116,
+        1507,
+        701,
+        1618
+      ],
+      "labelBounds": [
+        116,
+        1409,
+        320,
+        1507
+      ]
+    },
+    {
+      "capture": "stay-day3-hotel.png",
+      "title": "回酒店休息",
+      "category": "hotel",
+      "rowMidY": 1458,
+      "titleBounds": [
+        116,
+        1507,
+        481,
+        1618
+      ],
+      "labelBounds": [
+        116,
+        1409,
+        320,
+        1507
+      ]
+    },
+    {
+      "capture": "stay-day4-park.png",
+      "title": "大运河森林公园",
+      "category": "park",
+      "rowMidY": 1458,
+      "titleBounds": [
+        116,
+        1507,
+        627,
+        1618
+      ],
+      "labelBounds": [
+        116,
+        1409,
+        320,
+        1507
+      ]
+    },
+    {
+      "capture": "stay-day4-after-detail.png",
+      "title": "大运河森林公园",
+      "category": "park",
+      "rowMidY": 1458,
+      "titleBounds": [
+        116,
+        1507,
+        627,
+        1618
+      ],
+      "labelBounds": [
+        116,
+        1409,
+        320,
+        1507
+      ]
+    },
+    {
+      "capture": "stay-day2-default.png",
+      "title": "春风在书店撸猫",
+      "category": "place",
+      "rowMidY": 1458,
+      "titleBounds": [
+        116,
+        1507,
+        627,
+        1618
+      ],
+      "labelBounds": [
+        116,
+        1409,
+        320,
+        1507
+      ]
+    }
+  ]
+}
