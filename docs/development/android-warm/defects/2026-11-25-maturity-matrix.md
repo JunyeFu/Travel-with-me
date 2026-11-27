@@ -46,3 +46,5 @@ D54 活动图标和 D55 停留数据分别交 #117 与 #118。D56 照片取消�
 67 个设计状态仍有 17 项未验，32 条运行路由有 10 项未验。部分通过项和 NAV-19 的正式导出底图继续按证据入口复验。
 
 同一 Android 15 候选补点日期、工具、新建、删除取消和攻略五条路由。Figma 缺普通行程设置的管理分支，交 #119。两类头像实际系统选图取消和 C07 输入草稿回程验证通过，头像原型缺选图及取消交 #120。以上结果限定正常入口和已测回程，确认写入及其它状态继续复验。[本批证据](https://github.com/JunyeFu/Travel-with-me/blob/47d6f74c1b5d7693049ca726bb30a43b3559fb6e/docs/development/android-warm/defects/evidence/ui-69-current/README.md)。
+
+原索引的 17 个未验设计状态、10 条未验原生路由和 2 个未验平台界面均有了可定位的后续分场景证据。当前候选补测的行程菜单、第二地点字段和草稿设置取消，从两端的正常行程库入口均已点测。后续证据明确标出候选和限制。局部通过及仍需组合覆盖的状态，进入 #90 的同一正式候选复验。[最新实拍和运行检查](https://github.com/JunyeFu/Travel-with-me/blob/8c2d95379f64d5ced375c59506d035d8a1ca3184/docs/development/android-warm/defects/evidence/ui-69-current/README.md)。

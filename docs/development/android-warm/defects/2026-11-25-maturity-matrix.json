@@ -1414,16 +1414,188 @@
     },
     "sameApkRecheck": {
       "source": "e2f859dc58cc887c7b5667be2934d6717f1a7c0f",
-      "androidRoutesCheckedForOpenAndBack": ["Tools", "Days", "NewTrip", "DeleteTrip", "Guide"],
-      "avatarRoleCancellation": ["assistant", "user"],
+      "androidRoutesCheckedForOpenAndBack": [
+        "Tools",
+        "Days",
+        "NewTrip",
+        "DeleteTrip",
+        "Guide",
+        "AgentPreview"
+      ],
+      "avatarRoleCancellation": [
+        "assistant",
+        "user"
+      ],
       "composer": "C07 keyboard back keeps unsent draft",
-      "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/47d6f74c1b5d7693049ca726bb30a43b3559fb6e/docs/development/android-warm/defects/evidence/ui-69-current/README.md"
+      "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/8c2d95379f64d5ced375c59506d035d8a1ca3184/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+      "libraryStatesCheckedForSelectionAndBack": [
+        "A_TRIPMENU",
+        "A_DRAFT_EDIT_NEXT",
+        "A_DRAFT_OPTIONS"
+      ]
     },
     "openChecks": [
-      "current candidate checks for listed partial and unverified states",
-      "C07 and R08 attachment and composer return",
-      "apply and read back new avatars for both roles",
-      "NAV-19 licensed basemap in the formal candidate"
-    ]
+      "Same release candidate recheck for conditional and partial states (#90)",
+      "C07 and R08 attachment confirmation and scoped composer contract (#22)",
+      "New UI repair cards D54-D59 where applicable (#117-120 and #22)",
+      "NAV-19 licensed basemap in the formal candidate (#35)"
+    ],
+    "laterEvidence": {
+      "states": [
+        {
+          "keys": [
+            "H01/files"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/b01-current/README.md",
+          "verifiedScope": "双档活动后插、回滚、日期和详情；H01 其它条件按矩阵"
+        },
+        {
+          "keys": [
+            "C07/files"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/f78740d14fb5ecfbb465179babef296eec97ebb0/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+          "verifiedScope": "新会话草稿收键盘及示例草稿两次开合；真实模型和其它卡片看各自证据"
+        },
+        {
+          "keys": [
+            "R08/files"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/nav19-save-current/README.md",
+          "verifiedScope": "合成会话承载原生 PNG，预览、保存、分享回程；正式底图 NAV-19 尚开"
+        },
+        {
+          "keys": [
+            "A_NAV/files",
+            "A_NAV/conditionalStates"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/nav02-current/README.md",
+          "verifiedScope": "可规划及缺坐标阻断，Figma 返回和实际 vivo 外跳；逐站另见 #39"
+        },
+        {
+          "keys": [
+            "A_COMPOSE/files"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/f78740d14fb5ecfbb465179babef296eec97ebb0/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+          "verifiedScope": "Figma 两源跳全屏，原生 C07 现有会话正常聚焦和退出；D28 开"
+        },
+        {
+          "keys": [
+            "A_AVATAR/files"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/f78740d14fb5ecfbb465179babef296eec97ebb0/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+          "verifiedScope": "两源正常系统取消，Figma 缺选图；D59 开，确认和重开另验"
+        },
+        {
+          "keys": [
+            "A_IMPORT/files",
+            "A_SETTINGS_LIBRARY/supplementalStates",
+            "A_IMPORT_OPTIONS/supplementalStates"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/b02-current/README.md",
+          "verifiedScope": "行程库设置实际入口、核心文件和 ZIP 明确发起与回程；普通攻略入口另见 #69"
+        },
+        {
+          "keys": [
+            "A_DEFAULTNAV/files"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/nav01-current/README.md",
+          "verifiedScope": "双档改变默认方式后冷启动读回，Figma 点测步行及返回"
+        },
+        {
+          "keys": [
+            "A_MODEL/files"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/u03-final/README.md",
+          "verifiedScope": "模型选择、取消、本服务恢复，双档检查"
+        },
+        {
+          "keys": [
+            "A_DRAFT_EDIT/supplementalStates",
+            "A_DRAFT_PICK_PLACE/supplementalStates"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/nav20-live-adoption/README.md",
+          "verifiedScope": "同一攻略草稿从高德候选选点及预览回原地点"
+        },
+        {
+          "keys": [
+            "A_TRIPMENU/files",
+            "A_DRAFT_EDIT_NEXT/supplementalStates",
+            "A_DRAFT_OPTIONS/supplementalStates"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/8c2d95379f64d5ced375c59506d035d8a1ca3184/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+          "verifiedScope": "两端从普通行程库进入并点测菜单、第二地点字段、草稿设置改目标后取消，回同一地点且未应用。两端示例实体不同。"
+        }
+      ],
+      "runtimeRoutes": [
+        {
+          "keys": [
+            "Tools",
+            "Days",
+            "NewTrip",
+            "DeleteTrip",
+            "Guide"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/f78740d14fb5ecfbb465179babef296eec97ebb0/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+          "verifiedScope": "五个 Android 正常入口和回程。日期、删除写入和大字尚需单独覆盖。管理分支 Figma 缺失已归 #119"
+        },
+        {
+          "keys": [
+            "AgentPreview"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/f78740d14fb5ecfbb465179babef296eec97ebb0/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+          "verifiedScope": "C07 两轮打开与退出，保持同草稿 ID。Figma 同回程，现有候选保持工作区"
+        },
+        {
+          "keys": [
+            "Import"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/nav24-live-sources/README.md",
+          "verifiedScope": "探索触发的模拟 Agent 请求实际用 DocumentsUI 选择核心文件、预览确认、回执和恢复"
+        },
+        {
+          "keys": [
+            "DefaultNavigation",
+            "SingleHandoff"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/nav01-current/README.md",
+          "verifiedScope": "实际设置、重启，vivo 高德单点外跳及回同地点，Android 15 无外部应用分支"
+        },
+        {
+          "keys": [
+            "ExploreHandoff"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/b02-current/README.md",
+          "verifiedScope": "示例草稿进入探索调整、只采用一次、返回同一草稿并打开同一行程"
+        }
+      ],
+      "additionalSurfaces": [
+        {
+          "keys": [
+            "PLATFORM_AMAP"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/nav01-current/README.md",
+          "verifiedScope": "vivo 实际高德路线的预填和返回；整天和逐站另见 #38 与 #39"
+        },
+        {
+          "keys": [
+            "A_CREDENTIAL_OVERVIEW"
+          ],
+          "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/u03-final/README.md",
+          "verifiedScope": "两档新增、替换、取消和分服务清除，Android SDK 独立鉴权另见 #48。最终候选复验待 #59"
+        }
+      ]
+    },
+    "auditCloseout": {
+      "baselineReviewed": 122,
+      "statesIndexed": 67,
+      "runtimeRoutesIndexed": 32,
+      "platformSurfacesIndexed": 6,
+      "navScenariosIndexed": 26,
+      "previouslyUnverifiedStatesWithScopedEvidence": 17,
+      "previouslyUnverifiedRoutesWithScopedEvidence": 10,
+      "previouslyUnverifiedPlatformSurfacesWithScopedEvidence": 2,
+      "confirmedDefectsRegistered": 59,
+      "integrationRetestIssue": 90
+    }
   }
 }
