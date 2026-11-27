@@ -250,7 +250,7 @@ fun BackupPage(
                                                 beforeRestore()
                                                 withContext(NonCancellable + Dispatchers.IO) { actions.confirmFullRestore(data.id) }
                                             }
-                                            message = outcome.message
+                                            message = if (outcome.restored) "" else outcome.message
                                             if (!outcome.recoveryRequired) {
                                                 if (!outcome.restored) withContext(Dispatchers.IO) { actions.cancelPreview(data.id) }
                                                 previewId = null; preview = null; loadPoint()
