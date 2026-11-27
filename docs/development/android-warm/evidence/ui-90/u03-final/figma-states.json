@@ -1,0 +1,322 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "pageId": "264:2806",
+  "nodes": [
+    [
+      "P09",
+      [
+        [
+          "279:3932",
+          "P09 · 探索·助手设置"
+        ]
+      ]
+    ],
+    [
+      "K10",
+      [
+        [
+          "279:3983",
+          "K10 · 探索·服务配置"
+        ]
+      ]
+    ],
+    [
+      "A_SETTINGS",
+      [
+        [
+          "264:3137",
+          "A_SETTINGS · 行程设置"
+        ]
+      ]
+    ],
+    [
+      "A_DISPLAY",
+      [
+        [
+          "279:8400",
+          "A_DISPLAY · 显示与排版"
+        ]
+      ]
+    ],
+    [
+      "A_AVATAR",
+      [
+        [
+          "279:6903",
+          "A_AVATAR · 更换头像"
+        ]
+      ]
+    ],
+    [
+      "A_NAME",
+      [
+        [
+          "279:6913",
+          "A_NAME · 名字"
+        ],
+        [
+          "530:6313",
+          "A_NAME · D42 · 助手名字为空"
+        ],
+        [
+          "530:6448",
+          "A_NAME · D42 · 我的名字为空"
+        ],
+        [
+          "530:6587",
+          "A_NAME · D42 · 两个名字为空"
+        ]
+      ]
+    ],
+    [
+      "A_KEY",
+      [
+        [
+          "279:7035",
+          "A_KEY · API Key"
+        ]
+      ]
+    ],
+    [
+      "A_MODEL",
+      [
+        [
+          "279:7127",
+          "A_MODEL · 模型"
+        ]
+      ]
+    ],
+    [
+      "A_TEST",
+      [
+        [
+          "279:7138",
+          "A_TEST · 连接测试"
+        ]
+      ]
+    ],
+    [
+      "A_SDK",
+      [
+        [
+          "279:7149",
+          "A_SDK · 应用绑定信息"
+        ],
+        [
+          "525:6321",
+          "A_SDK · SDK Key 验证结果 · #48"
+        ]
+      ]
+    ]
+  ],
+  "editorOutcomes": [
+    {
+      "id": "279:6913",
+      "actions": [
+        "530:6313",
+        "530:6448",
+        "530:6587",
+        "279:3932"
+      ],
+      "errors": [],
+      "fields": [
+        [
+          "Action/A_NAME.agent",
+          []
+        ],
+        [
+          "Action/A_NAME.user",
+          []
+        ]
+      ],
+      "back": "279:3932"
+    },
+    {
+      "id": "530:6313",
+      "actions": [
+        "530:6448",
+        "530:6587",
+        "279:3932"
+      ],
+      "errors": [
+        [
+          "Action/A_NAME.agent",
+          "请填写名字"
+        ]
+      ],
+      "fields": [
+        [
+          "Action/A_NAME.agent",
+          [
+            "279:6913"
+          ]
+        ],
+        [
+          "Action/A_NAME.user",
+          []
+        ]
+      ],
+      "back": "279:3932"
+    },
+    {
+      "id": "530:6448",
+      "actions": [
+        "530:6313",
+        "530:6587",
+        "279:3932"
+      ],
+      "errors": [
+        [
+          "Action/A_NAME.user",
+          "请填写名字"
+        ]
+      ],
+      "fields": [
+        [
+          "Action/A_NAME.agent",
+          []
+        ],
+        [
+          "Action/A_NAME.user",
+          [
+            "279:6913"
+          ]
+        ]
+      ],
+      "back": "279:3932"
+    },
+    {
+      "id": "530:6587",
+      "actions": [
+        "530:6313",
+        "530:6448",
+        "279:3932"
+      ],
+      "errors": [
+        [
+          "Action/A_NAME.agent",
+          "请填写名字"
+        ],
+        [
+          "Action/A_NAME.user",
+          "请填写名字"
+        ]
+      ],
+      "fields": [
+        [
+          "Action/A_NAME.agent",
+          [
+            "530:6448"
+          ]
+        ],
+        [
+          "Action/A_NAME.user",
+          [
+            "530:6313"
+          ]
+        ]
+      ],
+      "back": "279:3932"
+    }
+  ],
+  "validatedTransitions": [
+    {
+      "id": "279:6913",
+      "branchOutcomes": [
+        [
+          "530:6313"
+        ],
+        [
+          "530:6448"
+        ],
+        [
+          "530:6587"
+        ],
+        [
+          "VariableID:5:33",
+          "VariableID:5:34",
+          "279:3932"
+        ]
+      ],
+      "keyboardTargets": [
+        "VariableID:325:6079",
+        "VariableID:325:6080"
+      ],
+      "helpers": [],
+      "hiddenDemoControls": true
+    },
+    {
+      "id": "530:6313",
+      "branchOutcomes": [
+        [
+          "530:6448"
+        ],
+        [
+          "530:6587"
+        ],
+        [
+          "VariableID:5:33",
+          "VariableID:5:34",
+          "279:3932"
+        ]
+      ],
+      "keyboardTargets": [
+        "VariableID:325:6079",
+        "VariableID:325:6080"
+      ],
+      "helpers": [
+        "Action/A_NAME.agent"
+      ],
+      "hiddenDemoControls": true
+    },
+    {
+      "id": "530:6448",
+      "branchOutcomes": [
+        [
+          "530:6313"
+        ],
+        [
+          "530:6587"
+        ],
+        [
+          "VariableID:5:33",
+          "VariableID:5:34",
+          "279:3932"
+        ]
+      ],
+      "keyboardTargets": [
+        "VariableID:325:6079",
+        "VariableID:325:6080"
+      ],
+      "helpers": [
+        "Action/A_NAME.user"
+      ],
+      "hiddenDemoControls": true
+    },
+    {
+      "id": "530:6587",
+      "branchOutcomes": [
+        [
+          "530:6313"
+        ],
+        [
+          "530:6448"
+        ],
+        [
+          "VariableID:5:33",
+          "VariableID:5:34",
+          "279:3932"
+        ]
+      ],
+      "keyboardTargets": [
+        "VariableID:325:6079",
+        "VariableID:325:6080"
+      ],
+      "helpers": [
+        "Action/A_NAME.agent",
+        "Action/A_NAME.user"
+      ],
+      "hiddenDemoControls": true
+    }
+  ]
+}

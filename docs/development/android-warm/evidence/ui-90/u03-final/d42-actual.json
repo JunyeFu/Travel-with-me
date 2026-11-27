@@ -1,0 +1,11 @@
+{
+  "source": "cf54267c2675abeb002bd993ddbb0c1ac2340568",
+  "apkSha256": "1351abfa8f9191eee369f12e86d0763c8b60e6f1e5c140b97c98d8939043019f",
+  "testApkSha256": "4572a8165e8bfe9c6ab2596bebd90113025eec8e75545e24b3e1448c76b6cae1",
+  "invalidAssistantRetainsUserDraft": true,
+  "originalProfileFileBytesUnchanged": true,
+  "processReopenRestoresBothOriginalNames": true,
+  "validPairSavedAndReturnsToAssistantSettings": true,
+  "validPairPresentAfterProcessReopen": true,
+  "originalProfileFilesRestored": true
+}
