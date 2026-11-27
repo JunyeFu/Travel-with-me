@@ -110,6 +110,20 @@ object WarmDayJourneyChecks {
         val coreBefore = main.workspace.snapshot().toString()
         record("aggregate-or-missing-day-not-started", !main.actions.startDayJourney("journey-trip", null).accepted &&
             !main.actions.startDayJourney("journey-trip", "missing").accepted && main.journeys.state.value == null)
+        val incomplete = fixture(File(root, "incomplete"), inputTrip().also {
+            it.getJSONArray("days").getJSONObject(0).getJSONObject("plan").remove("start")
+        })
+        val endpointIssue = incomplete.actions.current("journey-trip", "journey-day").preparationIssue
+        record("unselected-endpoint-explained-and-no-queue", endpointIssue?.contains("起点") == true &&
+            incomplete.actions.startDayJourney("journey-trip", "journey-day").message == endpointIssue &&
+            incomplete.journeys.state.value == null)
+        mutate(incomplete) { _, day ->
+            day.getJSONObject("plan").put("start", obj("locationId" to "origin")).remove("legs")
+        }
+        val transportIssue = incomplete.actions.current("journey-trip", "journey-day").preparationIssue
+        record("missing-transport-explained-and-no-queue", transportIssue?.contains("交通方式") == true &&
+            incomplete.actions.startDayJourney("journey-trip", "journey-day").message == transportIssue &&
+            incomplete.journeys.state.value == null)
         val journey = start(main)
         record("formal-mixed-queue-kept", journey.input == main.routes.prepareDayRoute("journey-trip", "journey-day", drivingOverride = true)!!.formalInput &&
             journey.input.legs.map { it.mode } == listOf("walking", "driving", "riding") && journey.input.orderedStops.map { it.stopId } == listOf("start", "one", "again", "end"))

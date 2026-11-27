@@ -65,9 +65,11 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
     val leg = if (active && journey != null && stop != null)
         actions.nextLeg(tripId, journey.dayId, journey.id, stop.stopId) else null
     val route = view.route
+    val preparationIssue = view.preparationIssue.takeUnless { active }
     val displayedInput = if (view.availability in listOf(DayJourneyAvailability.Stale, DayJourneyAvailability.Missing)) journey?.input
         else route?.formalInput
     fun back() { if (!busy) onBack() }
+    fun arrange() { if (!busy && route != null) onArrange(tripId, route.key.dayId) }
     fun perform(operation: () -> MutationResult, after: () -> Unit = {}) {
         if (busy) return
         busy = true
@@ -94,9 +96,13 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
                 perform({ actions.markStopVisited(tripId, journey.dayId, journey.id, stop.stopId) })
             }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.tonal)
         }
-        if (!active && route != null) WarmActionButton(if (view.journey == null) "准备当天队列" else "重新准备当天队列", {
-            perform({ actions.startDayJourney(tripId, route.key.dayId, view.journey?.id) })
-        }, Modifier.fillMaxWidth(), enabled = !busy)
+        if (!active && route != null) {
+            if (preparationIssue != null) {
+                WarmActionButton("补全地点与交通", ::arrange, Modifier.fillMaxWidth(), enabled = !busy)
+            } else WarmActionButton(if (view.journey == null) "准备当天队列" else "重新准备当天队列", {
+                perform({ actions.startDayJourney(tripId, route.key.dayId, view.journey?.id) })
+            }, Modifier.fillMaxWidth(), enabled = !busy)
+        }
         if (journey?.status == JourneyStatus.Active && stop != null) WarmActionButton("结束导航", {
             perform({ actions.endDayJourney(tripId, journey.dayId, journey.id, stop.stopId) }, { onMap(tripId, dayId) })
         }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.text)
@@ -108,7 +114,10 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
                 Modifier.testTag("day-journey-progress"), style = MaterialTheme.typography.bodyLarge)
             LinearProgressIndicator(progress = { journey.outcomes.size.toFloat() / journey.total }, modifier = Modifier.fillMaxWidth())
         }
-        if (view.message.isNotEmpty()) Text(view.message, style = MaterialTheme.typography.bodyLarge)
+        val status = if (view.availability == DayJourneyAvailability.NotStarted) preparationIssue ?: view.message else view.message
+        if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodyLarge)
+        if (preparationIssue != null && preparationIssue != status)
+            Text(preparationIssue, style = MaterialTheme.typography.bodyLarge)
         if (leg != null) {
             Text("当前方式：${navigationModeLabel(leg.mode)}", style = MaterialTheme.typography.bodyLarge)
             when (val prepared = leg.prepared) {
@@ -121,8 +130,9 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
         if (active && journey != null && stop != null) WarmActionButton("跳过当前站", {
             perform({ actions.skipStop(tripId, journey.dayId, journey.id, stop.stopId) })
         }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.text)
-        if (route != null && (leg?.prepared is PreparedNavigation.NeedsCoordinates || leg?.prepared is PreparedNavigation.Unsupported || !active))
-            WarmActionButton("补全地点与交通", { if (!busy) onArrange(tripId, route.key.dayId) }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.tonal)
+        if (route != null && preparationIssue == null &&
+            (leg?.prepared is PreparedNavigation.NeedsCoordinates || leg?.prepared is PreparedNavigation.Unsupported || !active))
+            WarmActionButton("补全地点与交通", ::arrange, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.tonal)
         displayedInput?.orderedStops?.forEachIndexed { index, node ->
             val current = active && index == journey?.targetIndex
             val outcome = if (index > 0) journey?.outcomes?.getOrNull(index - 1) else null
