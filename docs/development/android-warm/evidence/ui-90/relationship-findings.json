@@ -290,6 +290,61 @@
         "r08-artifact/narrow-layout.json",
         "r08-artifact/17-narrow-album-return-source-card.png"
       ]
+    },
+    {
+      "navigationId": "NAV-25",
+      "finding": "时间评估的地图底栏丢失同日已选地点",
+      "status": "待修",
+      "runtime": "Android 15、360dp／100%、同一 APK、合成北京 Day 2",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/111",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/44",
+      "approved": "H01 的底栏在同行程保留独立地图日期和点位。T05 的同一底栏入口没有明确相应的上下文规则。",
+      "observed": "从 T05 点底栏地图回北京 Day 2 时，点位由蓝色港湾午餐重置为亮马河漫步。返回 H01 后由其底栏重开，同一 Day 及第二个地点保持。T05 顶部另开带返回箭头的子地图。",
+      "reproduction": [
+        "地图 Day 2 从日程清单选蓝色港湾午餐",
+        "通过行程打开同日时间评估",
+        "用底栏地图开原日期并核对地点",
+        "重新选第二地点，用 H01 底栏作为对照"
+      ],
+      "acceptance": "Figma 与 Kotlin 明确两个地图入口。同行程底栏遵循共同日期和点位规则，实测独立日期、点位、删除和跨行程。顶部及返回路径分别验收。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-navigation-contract.md#L94",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L933",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L1012"
+      ],
+      "runtimeEvidence": [
+        "map-context/queue-02b-assessment-map-source.png",
+        "map-context/queue-02c-assessment-bottom-resets-map-point.png",
+        "map-context/queue-02d-h01-bottom-control-retains-point.png",
+        "map-context/queue-02top-assessment-opens-child-map.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-25",
+      "finding": "大字号缺 SDK 首屏隐藏服务配置",
+      "status": "待修",
+      "defectId": "UI-20261124-D39",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+      "runtime": "Android 15、320dp／200%、同一 APK、无高德 SDK Key",
+      "approved": "地图缺服务配置时，首屏显示原因和可直接点按的配置入口，取消配置保持原日期和活动。",
+      "observed": "杭州 Day 1 龙井茶园选中时，缺 SDK 提示第二行仅部分显示，服务配置按钮在占位区域下方。滚动后可打开 SDK Key，取消后仍是原点。",
+      "reproduction": [
+        "320dp 和系统字号 200% 打开有两项活动的杭州 Day 1",
+        "从日程清单选龙井茶园",
+        "核首屏提示与按钮",
+        "滚动占位区域后进入 Key 页并系统返回"
+      ],
+      "acceptance": "窄屏大字首屏同时显示说明和可操作入口，打开并取消后保留原日期和地点。用最终集成候选同场景复验。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/figma-62-coverage.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/map/MapPage.kt#L133"
+      ],
+      "runtimeEvidence": [
+        "map-context/service-320.json",
+        "map-context/320-service-01-no-key-first-viewport.png",
+        "map-context/320-service-02-config-after-scrolling.png",
+        "map-context/320-service-03-cancel-reopens-same-map-point.png"
+      ]
     }
   ]
 }

@@ -1787,14 +1787,29 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，无高德 Key 的两行程夹具",
-        "observation": "北京 Day 3 背包 3 项，分别用系统返回和顶部返回保持 Day。清单可选点，详情返回仍是同一地点。杭州 Day 1 背包显示 0。",
+        "observation": "北京 Day 3 背包 3 项，分别用系统返回和顶部返回保持 Day。清单可选点，详情返回仍是同一地点。杭州 Day 1 背包显示 0。 Android 15 320dp／200%、360dp／100% 用两个非空行程和非默认点位复验。切换行程清除另一行程点位，地图详情返回保持原点。同行程底栏保留地图独立 Day 和点，顶部地图按行程页 Day 切换。 行程及日期一致时，顶部地图保留原点。",
         "after": [
           "roots/after/00-beijing-schedule.png",
           "roots/after/00-beijing-schedule.json",
           "roots/after/01-beijing-map.png",
-          "roots/after/03-bottom-map.png"
+          "roots/after/03-bottom-map.png",
+          "map-context/map-320.json",
+          "map-context/320-01-beijing-second.png",
+          "map-context/320-02-hangzhou-picked-bottom.png",
+          "map-context/320-03-hangzhou-map-detail-return.png",
+          "map-context/320-04-hangzhou-bottom-context.png",
+          "map-context/320-05-hangzhou-itinerary-top-map.png",
+          "map-context/320-05b-top-map-same-day-holds-second-point.png",
+          "map-context/320-06-beijing-return-no-hangzhou.png",
+          "map-context/map-360.json",
+          "map-context/360-01-beijing-second.png",
+          "map-context/360-02-hangzhou-picked-bottom.png",
+          "map-context/360-03-hangzhou-map-detail-return.png",
+          "map-context/360-04-hangzhou-bottom-context.png",
+          "map-context/360-05-hangzhou-itinerary-top-map.png",
+          "map-context/360-06-beijing-return-no-hangzhou.png"
         ],
-        "remaining": "非空杭州、真实底图与镜头。"
+        "remaining": "真实高德底图与镜头。"
       }
     },
     {
@@ -3020,9 +3035,9 @@
       },
       "runtime": {
         "result": "部分通过",
-        "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具",
-        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。",
-        "remaining": "真机高德预填和返回、地图镜头、过期路线更新与大字复验。",
+        "method": "Android 11 标准 APK，360dp／100%，北京 Day 3 缺项及正式路线夹具。另用 Android 15 标准 APK，360dp／100%，从正常界面保存正式交通变更",
+        "observation": "路线进入逐站页。地点和交通缺项时仍把准备队列放在主操作，点击报错但不写队列。补齐入口进入同一 Day，退回地图保留亮马河漫步。 已准备的路线在未安装高德的本机实际触发回退页。返回同一站不自动前进，明确到达只推进一站，回原地图选点并重开仍保留进度。 同 Day 正式交通由步行改为打车后，旧队列保留进度但禁止发起导航或推进。过期后进入同 Day 的停留与交通，返回时原点保持。显式重新准备后才替换队列，新的首段方式为驾车。",
+        "remaining": "D52 缺项主操作仍需返修。真机高德预填和返回、地图镜头与大字复验。",
         "after": [
           "map-route-return/path.json",
           "map-route-return/01-missing-route-primary.png",
@@ -3032,7 +3047,18 @@
           "map-route-return/04-first-stop-unavailable.png",
           "map-route-return/05-return-same-stop.png",
           "map-route-return/06-fallback-return-map-same-event.png",
-          "map-route-return/07-reopened-same-progress.png"
+          "map-route-return/07-reopened-same-progress.png",
+          "map-context/route-360.json",
+          "map-context/queue-01-active-before-edit.png",
+          "map-context/queue-02-same-day-formal-leg-edit.png",
+          "map-context/queue-02b-assessment-map-source.png",
+          "map-context/queue-02top-assessment-opens-child-map.png",
+          "map-context/queue-02c-assessment-bottom-resets-map-point.png",
+          "map-context/queue-02d-h01-bottom-control-retains-point.png",
+          "map-context/queue-03-stale-old-progress-not-reused.png",
+          "map-context/queue-04-stale-edit-correct-day.png",
+          "map-context/queue-05-back-map-point-holds.png",
+          "map-context/queue-06-explicit-rebuild-new-route.png"
         ]
       }
     },
@@ -3407,9 +3433,9 @@
       },
       "runtime": {
         "result": "部分通过",
-        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具，无高德 Key",
-        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。",
-        "remaining": "非空杭州的非默认点位、两处地图入口及镜头返回。真实底图和镜头另按高德条件验。",
+        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具，无高德 Key。另用 Android 15 标准 APK 的双行程非空夹具",
+        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。 Android 15 320dp／200%、360dp／100% 用两个非空行程和非默认点位复验。切换行程清除另一行程点位，地图详情返回保持原点。同行程底栏保留地图独立 Day 和点，顶部地图按行程页 Day 切换。 行程及日期一致时，顶部地图保留原点。 从同日 T05 的底栏地图返回时，选中活动重置为首项。经 H01 底栏的配对对照保留第二项。此差异归 #111。",
+        "remaining": "真实高德底图、同坐标活动、镜头及合成候选复验。 #111 的 T05 入口上下文复验。",
         "after": [
           "roots/after/01-beijing-map.png",
           "roots/after/01-beijing-map.json",
@@ -3420,8 +3446,28 @@
           "roots/after/04-top-map.png",
           "roots/after/04-top-map.json",
           "roots/after/05-beijing-after-returning.png",
-          "roots/after/05-beijing-after-returning.json"
-        ]
+          "roots/after/05-beijing-after-returning.json",
+          "map-context/map-320.json",
+          "map-context/320-01-beijing-second.png",
+          "map-context/320-02-hangzhou-picked-bottom.png",
+          "map-context/320-03-hangzhou-map-detail-return.png",
+          "map-context/320-04-hangzhou-bottom-context.png",
+          "map-context/320-05-hangzhou-itinerary-top-map.png",
+          "map-context/320-05b-top-map-same-day-holds-second-point.png",
+          "map-context/320-06-beijing-return-no-hangzhou.png",
+          "map-context/map-360.json",
+          "map-context/360-01-beijing-second.png",
+          "map-context/360-02-hangzhou-picked-bottom.png",
+          "map-context/360-03-hangzhou-map-detail-return.png",
+          "map-context/360-04-hangzhou-bottom-context.png",
+          "map-context/360-05-hangzhou-itinerary-top-map.png",
+          "map-context/360-06-beijing-return-no-hangzhou.png",
+          "map-context/queue-02b-assessment-map-source.png",
+          "map-context/queue-02c-assessment-bottom-resets-map-point.png",
+          "map-context/queue-02d-h01-bottom-control-retains-point.png",
+          "map-context/queue-02top-assessment-opens-child-map.png"
+        ],
+        "followUpIssue": "https://github.com/JunyeFu/Travel-with-me/issues/111"
       }
     },
     {
@@ -4182,8 +4228,16 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-D39-D52-business-recovery.json"
       },
       "runtime": {
-        "result": "未验",
-        "after": []
+        "result": "实测失败",
+        "method": "Android 15 标准 APK，320dp／200%，未配置高德 SDK",
+        "observation": "首屏未配置提示第二行被裁切，服务配置按钮需滚动地图空态区域才出现。进 SDK Key 页面，用系统返回退出后保持同杭州 Day 1 和龙井茶园。",
+        "after": [
+          "map-context/service-320.json",
+          "map-context/320-service-01-no-key-first-viewport.png",
+          "map-context/320-service-02-config-after-scrolling.png",
+          "map-context/320-service-03-cancel-reopens-same-map-point.png"
+        ],
+        "remaining": "#37 的修复合入后，在同候选复验首屏原因与动作同时可见及原点返回。"
       }
     },
     {
@@ -4359,9 +4413,9 @@
       },
       "runtime": {
         "result": "部分通过",
-        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具，无高德 Key",
-        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。",
-        "remaining": "非空杭州的非默认点位、两处地图入口及镜头返回。真实底图和镜头另按高德条件验。",
+        "method": "Android 11 标准 APK，360dp／100%，#44 北京/杭州夹具，无高德 Key。另用 Android 15 标准 APK 的双行程非空夹具",
+        "observation": "北京 Day 3 从日程背包定位活动，经行程库切到有 0 个地点的杭州，两处地图入口均显示杭州 Day 1 空态，没有北京旧点。再切回北京，地图为北京 Day 1。 Android 15 320dp／200%、360dp／100% 用两个非空行程和非默认点位复验。切换行程清除另一行程点位，地图详情返回保持原点。同行程底栏保留地图独立 Day 和点，顶部地图按行程页 Day 切换。 行程及日期一致时，顶部地图保留原点。",
+        "remaining": "真实高德底图、同坐标活动、镜头及合成候选复验。",
         "after": [
           "roots/after/01-beijing-map.png",
           "roots/after/01-beijing-map.json",
@@ -4372,7 +4426,22 @@
           "roots/after/04-top-map.png",
           "roots/after/04-top-map.json",
           "roots/after/05-beijing-after-returning.png",
-          "roots/after/05-beijing-after-returning.json"
+          "roots/after/05-beijing-after-returning.json",
+          "map-context/map-320.json",
+          "map-context/320-01-beijing-second.png",
+          "map-context/320-02-hangzhou-picked-bottom.png",
+          "map-context/320-03-hangzhou-map-detail-return.png",
+          "map-context/320-04-hangzhou-bottom-context.png",
+          "map-context/320-05-hangzhou-itinerary-top-map.png",
+          "map-context/320-05b-top-map-same-day-holds-second-point.png",
+          "map-context/320-06-beijing-return-no-hangzhou.png",
+          "map-context/map-360.json",
+          "map-context/360-01-beijing-second.png",
+          "map-context/360-02-hangzhou-picked-bottom.png",
+          "map-context/360-03-hangzhou-map-detail-return.png",
+          "map-context/360-04-hangzhou-bottom-context.png",
+          "map-context/360-05-hangzhou-itinerary-top-map.png",
+          "map-context/360-06-beijing-return-no-hangzhou.png"
         ]
       }
     },

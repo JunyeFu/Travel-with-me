@@ -1,0 +1,35 @@
+{
+  "pullRequest": "https://github.com/JunyeFu/Travel-with-me/pull/58",
+  "ownerCard": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+  "draft": true,
+  "draftHead": "1c3f8c85bc05589529233883154a52323f47b917",
+  "githubMergeTarget": "codex/w-u02-detail-map-local",
+  "githubMergeableAgainstDraftTarget": true,
+  "integrationTarget": "3b4faa515f63ab0ebd6abc34d81df5011a1718dd",
+  "commonAncestor": "274c75231dfd249ff47d67f592992d158df2be68",
+  "mergeTreeExitCode": 1,
+  "conflicts": [
+    {
+      "file": "android/src/main/AndroidManifest.xml",
+      "blocks": 1,
+      "reconcile": "保留当前启动主题和应用图标，核对高德客户端包可见性声明。"
+    },
+    {
+      "file": "android/src/main/java/me/travel/journal/ui/map/MapPage.kt",
+      "blocks": 3,
+      "reconcile": "保留集成日期条、日程背包及大字布局，衔接同坐标活动选择、地图署名和高德回退。"
+    }
+  ],
+  "previousCombinedCandidate": {
+    "commit": "a6f582f965b7286b7cd62b5d2362876f936b80cb",
+    "apkSha256": "bd1b5fb3eeb3e405980e4ed4e2124d3e1d0bed548dadc5e957c79427dc10b4bd",
+    "evidence": "../../ui-67/README.md",
+    "verified": "无 SDK 的 320dp／200% 下日程背包、角标和原点回程"
+  },
+  "pendingOnIntegratedApk": [
+    "同坐标活动选择和地图署名在已加载高德地图时可用",
+    "定位镜头、真实底图、地点详情和地图返回的上下文",
+    "高德单点、整天与逐站在客户端的实际预填和返回",
+    "权限与隐私入口的设备验收"
+  ]
+}

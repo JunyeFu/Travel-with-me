@@ -1,0 +1,21 @@
+{
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "androidApi": 35,
+  "widthDp": 360,
+  "systemFontScale": 1,
+  "source": "synthetic Beijing/Hangzhou workspace, nonempty dates and second activities",
+  "oldNondefaultPointDoesNotCrossTrip": true,
+  "detailBackRetainsNondefaultPoint": true,
+  "topMapUsesItineraryDay": true,
+  "bottomMapRestoresIndependentDayAndPoint": true,
+  "switchingBackResetsOtherTripPoint": true,
+  "realAmapCameraChecked": false,
+  "images": [
+    "360-01-beijing-second.png",
+    "360-02-hangzhou-picked-bottom.png",
+    "360-03-hangzhou-map-detail-return.png",
+    "360-04-hangzhou-bottom-context.png",
+    "360-05-hangzhou-itinerary-top-map.png",
+    "360-06-beijing-return-no-hangzhou.png"
+  ]
+}
