@@ -1361,5 +1361,60 @@
         "status": "当前普通 Debug 候选的 #44 定向验证通过，完整场景与集成验收仍归 #90。"
       }
     }
-  ]
+  ],
+  "reconciliation20261128": {
+    "issue": 69,
+    "runtimeCoverage": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/coverage.json",
+    "newFindings": "https://github.com/JunyeFu/Travel-with-me/blob/cebc3a7e4a10150a85f824256d6f5f58243933a1/docs/development/android-warm/defects/evidence/ui-69-current/README.md",
+    "stateKey": [
+      "id",
+      "state"
+    ],
+    "historicalRuntimeCounts": {
+      "states": {
+        "未验": 17,
+        "所列场景通过": 12,
+        "部分通过": 36,
+        "修后系统返回已验": 1,
+        "修后同候选已验": 1
+      },
+      "runtimeRoutes": {
+        "未验": 10,
+        "部分通过": 20,
+        "实测失败": 1,
+        "所列场景通过": 1
+      },
+      "additionalSurfaces": {
+        "所列场景通过": 1,
+        "部分通过": 3,
+        "未验": 2
+      },
+      "navigationScenarios": {
+        "所列场景通过": 25,
+        "部分通过": 1
+      }
+    },
+    "originalScreenshots": {
+      "total": 122,
+      "reusedPreviousReview": 8,
+      "independentlyReviewed": 114,
+      "existingFindings": 67,
+      "noNewFinding": 34,
+      "newFindings": 7,
+      "limited": 5,
+      "indexMismatch": 1
+    },
+    "defectDisposition": {
+      "D54": 117,
+      "D55": 118,
+      "D56": 22,
+      "D57": 113
+    },
+    "openChecks": [
+      "current candidate checks for listed partial and unverified states",
+      "C07 and R08 attachment and composer return",
+      "both avatar roles and normal entry points",
+      "NAV-19 licensed basemap in the formal candidate"
+    ]
+  }
 }

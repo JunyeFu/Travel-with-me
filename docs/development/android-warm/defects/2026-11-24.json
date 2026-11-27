@@ -1498,6 +1498,11 @@
         ],
         "issue": "https://github.com/JunyeFu/Travel-with-me/issues/70",
         "qualification": "原图待核区域；现有用户附件标注保留。"
+      },
+      "laterVerification": {
+        "observation": "修后四来源双档系统返回已有实测。vivo 另有旧候选手势证据，验证退键盘、退编辑层和丢弃未提交值。",
+        "vivoGestureEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/service-current/vivo-edge/observations.json",
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/8872633591328da6b07c849b87c08cc690dfa3dc/docs/development/android-warm/evidence/ui-90/name-back-current/README.md"
       }
     },
     {
@@ -1609,7 +1614,7 @@
         "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:197",
         "docs/design/android-aux-pages/A_COMPOSE.md:11"
       ],
-      "observed": "Figma A_COMPOSE 实际有「创建四日行程」「评估并导出」，当前 Compose 点输入只显示系统键盘与普通聊天输入。附件菜单的「行程文本」是独立的文本对话框，目标和行为都不同。",
+      "observed": "Figma A_COMPOSE 实际有「创建四日行程」「评估并导出」，当前 Compose 点输入只显示系统键盘与普通聊天输入。附件菜单的「行程文本」是独立的文本对话框，目标和行为都不同。还存在输入层级差异。Figma 把 A_COMPOSE 做成独立全屏，原生从 C07／R08 通过常驻输入框聚焦键盘。同步核对输入建议、草稿、键盘返回和滚动位置，以一次清楚的入口为准。",
       "acceptance": "按已定的 A_COMPOSE 对话输入状态复核两条入口与焦点，建议的动作保留当前会话。归现有 W-A04 #22，不拆第二张相同功能卡。",
       "proof": {
         "route": "探索聊天 → 点击消息输入 → 键盘显示，核两条建议",
@@ -1617,7 +1622,8 @@
           "30-C07-keyboard"
         ],
         "figma": [
-          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2133"
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2133",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785"
         ]
       },
       "relationshipReview": {
@@ -2142,6 +2148,10 @@
           "Figma 页面、组件或状态流",
           "Kotlin 实现和同场景复验"
         ]
+      },
+      "laterVerification": {
+        "observation": "#37 已通过 Figma、Android 15 双档与对应回程，保留原缺陷的基线事实。",
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/5467d1b25bea3c2f6b0766a1b0719f5700e01678/docs/development/android-warm/evidence/ui-90/nav01-current/README.md"
       }
     },
     {
@@ -2710,6 +2720,10 @@
           "Figma 页面与状态",
           "Kotlin 实现与同场景复验"
         ]
+      },
+      "laterVerification": {
+        "observation": "#39 已通过补齐、原日返回和重准备，Figma 状态与同候选设备复验已记录。",
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/8872633591328da6b07c849b87c08cc690dfa3dc/docs/development/android-warm/evidence/ui-90/nav03-current/README.md"
       }
     },
     {
@@ -2753,6 +2767,184 @@
         "requiredDeliverables": [
           "Figma 页面与状态",
           "Kotlin 实现与同场景复验"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D54",
+      "task": "UI-20261128-21",
+      "title": "活动分类图标随地点错误保留",
+      "state": "Figma 演示复现。Kotlin 地图现有映射通过，Kotlin S05 下一站图标复现。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:250",
+        "android/src/main/java/me/travel/journal/ui/map/MapPage.kt:257",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:255"
+      ],
+      "observed": "Figma 地图 Day 1 已显示酒店标题，左侧仍为水波。Kotlin 地图同活动显示床图标。Kotlin Day 4 停留页的森林公园下一站显示餐具，源码固定 WarmIcons.food。",
+      "acceptance": "Figma 地图当前、下一站和停留页下一站按实际活动类别辨识。Kotlin 停留下一站复用活动图标映射。切换活动、日期和回复原点后，住宿、餐饮、公园及默认图标与当前实体一致。",
+      "proof": {
+        "route": "M02、S05 下一站",
+        "captures": [
+          "evidence/ui-69-current/01-kotlin-day1-hotel-icon.png",
+          "evidence/ui-69-current/02-kotlin-day4-stay.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2971",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3818"
+        ],
+        "evidence": [
+          "https://github.com/JunyeFu/Travel-with-me/blob/cebc3a7e4a10150a85f824256d6f5f58243933a1/docs/development/android-warm/defects/evidence/ui-69-current/README.md"
+        ]
+      },
+      "maturityReview": {
+        "page": "M02、S05 下一站",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/117",
+        "marked": [
+          {
+            "capture": "evidence/ui-69-current/01-kotlin-day1-hotel-icon.png",
+            "rectPx": [
+              64,
+              1330,
+              391,
+              72
+            ],
+            "role": "Kotlin 同活动床图标对照"
+          },
+          {
+            "capture": "evidence/ui-69-current/02-kotlin-day4-stay.png",
+            "rectPx": [
+              29,
+              1325,
+              652,
+              83
+            ],
+            "role": "Kotlin 公园右侧文本和左侧餐具的失配"
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 同场景回归与必要实现"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D55",
+      "task": "UI-20261128-22",
+      "title": "停留与交通换 Day 后正文引用旧活动",
+      "state": "Figma 普通入口复现。同 APK Kotlin 对照使用正确 Day 4 的活动和默认时间。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanPage.kt:153",
+        "android/src/main/java/me/travel/journal/ui/dayplan/DayPlanEditors.kt:177"
+      ],
+      "observed": "Figma Day 4 进入停留页后，活动仍是 Day 3 的亮马河、2/6、90 分钟、09:15—10:45 及蓝色港湾午餐。Kotlin 同入口显示从酒店出发、1/2、待填和大运河森林公园。",
+      "acceptance": "停留名称、序号、时长、时间区间和下一站与实际 Day 和活动绑定。点路线、评估和逐站缺项三入口并验证北京 Day 3、Day 4、杭州 Day 1 与两种字号的隔离和返回。Kotlin 同样点测保存和取消。",
+      "proof": {
+        "route": "M02 → A_NAV → S05",
+        "captures": [
+          "evidence/ui-69-current/02-kotlin-day4-stay.png"
+        ],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3775",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3776",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3810",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3820"
+        ],
+        "evidence": [
+          "https://github.com/JunyeFu/Travel-with-me/blob/cebc3a7e4a10150a85f824256d6f5f58243933a1/docs/development/android-warm/defects/evidence/ui-69-current/README.md"
+        ]
+      },
+      "maturityReview": {
+        "page": "M02 → A_NAV → S05",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/118",
+        "marked": [
+          {
+            "capture": "evidence/ui-69-current/02-kotlin-day4-stay.png",
+            "rectPx": [
+              31,
+              232,
+              880,
+              1156
+            ],
+            "role": "Kotlin 正确日期与正文对照"
+          }
+        ],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 同场景回归与必要实现"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D56",
+      "task": "W-A04",
+      "title": "聊天照片取消回到不同层并借用封面文案",
+      "state": "#62 演示和 Android 正常入口路径均可核，#69 独立复核确认。归现有 #22。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt:198"
+      ],
+      "observed": "Figma 照片走名为选择封面的独立层，从原型系统选图示意取消先回该层。Android 从 R08 取消实际系统选图直接回添加内容，也在 vivo 验了 C07 取消后的原附件和会话。封面文案容易误导在聊天中上传照片的用途。",
+      "acceptance": "以聊天附件语义统一 Figma 和 Kotlin 的选择、使用、取消和来源回程。明确每次返回消耗的层级，保持 C07／R08 工作目标、会话草稿和未发送内容。使用照片只产生一次回执。",
+      "proof": {
+        "route": "C07／R08 → A_ATTACH → 照片",
+        "captures": [],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5776",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4134",
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8685"
+        ],
+        "evidence": [
+          "https://github.com/JunyeFu/Travel-with-me/blob/8872633591328da6b07c849b87c08cc690dfa3dc/docs/development/android-warm/evidence/ui-90/attachment-returns/360-R08-picker-cancel.png",
+          "https://github.com/JunyeFu/Travel-with-me/blob/8872633591328da6b07c849b87c08cc690dfa3dc/docs/development/android-warm/evidence/ui-90/final-four/nav19/photo-c07-cancel-vivo.json",
+          "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-nav19-20-26.json"
+        ]
+      },
+      "maturityReview": {
+        "page": "C07／R08 → A_ATTACH → 照片",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+        "marked": [],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 同场景回归与必要实现"
+        ]
+      }
+    },
+    {
+      "id": "UI-20261124-D57",
+      "task": "UI-20261127-18",
+      "title": "完整备份恢复的同一成功信息出现两次",
+      "state": "原卡实施及复验已完成，补录追溯。Android 双档和 vivo 有修后同场景回执。",
+      "marks": [],
+      "source": [
+        "android/src/main/java/me/travel/journal/ui/backup/BackupPage.kt"
+      ],
+      "observed": "在 Android 15 标准候选从行程库实际确认完整 ZIP 后，结果卡和底部回执重复同一次成功消息。",
+      "acceptance": "成功页保留一个结果，查看恢复点和返回行程可用。取消、失败和确认分支分别实际核对。",
+      "proof": {
+        "route": "A_BACKUP → 确认完整 ZIP → 恢复结果",
+        "captures": [],
+        "figma": [
+          "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=335-6102"
+        ],
+        "evidence": [
+          "https://github.com/JunyeFu/Travel-with-me/blob/8872633591328da6b07c849b87c08cc690dfa3dc/docs/development/android-warm/evidence/ui-90/restore-result-current/README.md",
+          "https://github.com/JunyeFu/Travel-with-me/blob/8872633591328da6b07c849b87c08cc690dfa3dc/docs/development/android-warm/evidence/ui-90/nav24-live-sources/README.md"
+        ]
+      },
+      "maturityReview": {
+        "page": "A_BACKUP → 确认完整 ZIP → 恢复结果",
+        "severity": "中",
+        "issue": "https://github.com/JunyeFu/Travel-with-me/issues/113",
+        "marked": [],
+        "requiredDeliverables": [
+          "Figma 页面与状态",
+          "Kotlin 同场景回归与必要实现"
         ]
       }
     }
@@ -2842,7 +3034,10 @@
     "UI-20261124-14": "https://github.com/JunyeFu/Travel-with-me/issues/93",
     "UI-20261124-15": "https://github.com/JunyeFu/Travel-with-me/issues/94",
     "W-B01": "https://github.com/JunyeFu/Travel-with-me/issues/23",
-    "W-N03": "https://github.com/JunyeFu/Travel-with-me/issues/39"
+    "W-N03": "https://github.com/JunyeFu/Travel-with-me/issues/39",
+    "UI-20261128-21": "https://github.com/JunyeFu/Travel-with-me/issues/117",
+    "UI-20261128-22": "https://github.com/JunyeFu/Travel-with-me/issues/118",
+    "UI-20261127-18": "https://github.com/JunyeFu/Travel-with-me/issues/113"
   },
   "relationshipControls": [
     {

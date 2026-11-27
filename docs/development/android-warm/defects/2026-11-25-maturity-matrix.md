@@ -36,3 +36,11 @@
 新缺陷沿稳定 ID 记录 Figma 节点、Kotlin 锚点、修前与修后证据。关闭 #90 前需完成逐页、跨根和多层回程验收。
 
 #44 普通 Debug 候选验证了四根 12 个跳转、D46、重点多层开合和深层回程。全页面与系统外部场景仍由 #90 跟踪。 [实测证据](https://github.com/JunyeFu/Travel-with-me/blob/eebb9d19a3975236b7b5185518d9f2ba789f78ab/docs/development/android-warm/evidence/w-u02-upgrade/README.md) · [实现 PR](https://github.com/JunyeFu/Travel-with-me/pull/95)
+
+## 2026-11-28 · #69 复核
+
+图库 122 张，沿用首批 8 张记录，独立复核余下 114 张。逐状态、运行路由、补充界面和回程场景按键对齐到 [#90 运行证据](https://github.com/JunyeFu/Travel-with-me/blob/fe6a7907dfecb65a1ac0499ff0a69e1973179c30/docs/development/android-warm/evidence/ui-90/coverage.json)。T05、A_RESULT 和 A_NAV 有多组状态，同一页按状态识别。证据保留原候选和限制。
+
+D54 活动图标和 D55 停留数据分别交 #117 与 #118。D56 照片取消回程、D28 输入层差异回填 #22。D57 重复备份结果沿用 #113 修复和证据。[原型和 Android 复现](https://github.com/JunyeFu/Travel-with-me/blob/cebc3a7e4a10150a85f824256d6f5f58243933a1/docs/development/android-warm/defects/evidence/ui-69-current/README.md)
+
+67 个设计状态仍有 17 项未验，32 条运行路由有 10 项未验。部分通过项和 NAV-19 的正式导出底图继续按证据入口复验。
