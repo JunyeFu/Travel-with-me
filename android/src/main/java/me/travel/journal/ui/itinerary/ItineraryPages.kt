@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -204,7 +205,9 @@ fun ItineraryHost(
                     ActivityIconButton(ItineraryIcons.image(draft.icon), "选择活动图标") { model.openIcons(IconTarget.activity) }
                     WarmNameEntry("活动名称", draft.title, model::openActivityName, Modifier.weight(1f))
                 }
-                EditorInfoLink("地点", draft.placeName.ifBlank { "未匹配，点击搜索" }, WarmIcons.place) { model.openSearch() }
+                val placeAction = if (draft.placeName.isBlank()) "地点" else "更换地点"
+                EditorInfoLink(placeAction, draft.placeName.ifBlank { "未匹配，点击搜索" }, WarmIcons.place,
+                    chevron = true) { model.openSearch() }
                 ItineraryDateField("${itineraryDay(trip, draft.dayId)} · ${formClock(draft)}") {
                     model.openTime(TimeCaller.activity)
                 }
@@ -340,6 +343,18 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
     val preferences = LocalDisplayPreferences.current
     val days = objects(trip.getJSONArray("days"))
     val tripId = trip.getString("id")
+    val dockAdd = LocalConfiguration.current.screenWidthDp <= 360 &&
+        LocalDensity.current.fontScale * preferences.fontScale > 1.3f
+    @Composable fun addActivity(modifier: Modifier) {
+        Box(modifier.size(48.dp).clip(CircleShape)
+            .semantics { contentDescription = "添加活动" }
+            .clickable(role = Role.Button) { model.beginAdd(tripId, dayId) },
+            contentAlignment = Alignment.Center) {
+            Box(Modifier.size(40.dp).background(MaterialTheme.colorScheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(ItineraryIcons.plus, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onPrimary)
+            }
+        }
+    }
     val displayed = if (dayId == "") listOf("" to trip.getJSONArray("unscheduled")) else
         days.filter { dayId == null || it.getString("id") == dayId }.map { it.getString("id") to it.getJSONArray("events") }
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).windowInsetsPadding(WindowInsets.systemBars)) {
@@ -360,7 +375,7 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
         WarmDateStrip(dates, dayId, Modifier.padding(horizontal = 12.dp), onSelect = onDaySelected)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             LazyColumn(Modifier.fillMaxSize(), state = listState,
-                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 72.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = if (dockAdd) 8.dp else 72.dp),
                 verticalArrangement = Arrangement.spacedBy((preferences.verticalGapDp - 8).dp)) {
                 displayed.forEach { (actualDay, events) ->
                     val day = days.find { it.getString("id") == actualDay }
@@ -386,13 +401,10 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
                 }
                 if (displayed.all { it.second.length() == 0 }) item { Text("这一天还没有活动", style = MaterialTheme.typography.bodyLarge) }
             }
-            Box(Modifier.align(Alignment.BottomEnd).padding(16.dp).size(48.dp).clip(CircleShape)
-                .semantics { contentDescription = "添加活动" }.clickable(role = Role.Button) { model.beginAdd(tripId, dayId) },
-                contentAlignment = Alignment.Center) {
-                Box(Modifier.size(40.dp).background(MaterialTheme.colorScheme.primary, CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(ItineraryIcons.plus, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onPrimary)
-                }
-            }
+            if (!dockAdd) addActivity(Modifier.align(Alignment.BottomEnd).padding(16.dp))
+        }
+        if (dockAdd) Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), contentAlignment = Alignment.CenterEnd) {
+            addActivity(Modifier)
         }
         bottomBar()
     }
