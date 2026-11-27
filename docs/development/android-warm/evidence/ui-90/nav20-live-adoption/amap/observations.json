@@ -1,0 +1,19 @@
+{
+  "source": "93b6b300b8e5b7bac8cfacc4ee1e95cde5feccae",
+  "apkSha256": "4dd1fb9e5458bfb94ce4c6a43bfefbffac8f8d3a1fca262eaf18597b2ee3b021",
+  "device": "vivo V2055A Android 14",
+  "realAmapWebResultAdopted": true,
+  "realPlace": {
+    "name": "天坛公园",
+    "addr": "天坛东里甲1号",
+    "city": "北京市",
+    "poiId": "B000A81CB2",
+    "lnglat": [
+      116.410829,
+      39.881913
+    ],
+    "resolved": true
+  },
+  "previewBackKeptPlace": true,
+  "workspaceUnchanged": true
+}

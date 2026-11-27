@@ -1,0 +1,36 @@
+{
+  "source": "93b6b300b8e5b7bac8cfacc4ee1e95cde5feccae",
+  "apkSha256": "4dd1fb9e5458bfb94ce4c6a43bfefbffac8f8d3a1fca262eaf18597b2ee3b021",
+  "modelId": "deepseek-flash",
+  "importedCover": {
+    "validatedAspectRatio": "18:7",
+    "sha256": "9bf8b12e945a8412f8fc560b1c6954df26ecf022e92441de60135b39269b5a3e"
+  },
+  "networkFailure": {
+    "modelWasIntentionallyInvalid": true,
+    "message": "DeepSeek请求失败（HTTP 400）",
+    "coreAndOldDraftPreserved": true
+  },
+  "cancel": {
+    "receivingBeforeStop": true,
+    "oldDraftInputAndCorePreserved": true,
+    "lateCandidateObserved": false
+  },
+  "keptOldAfterRealSuccess": {
+    "newTitle": "Reed Lantern Beijing",
+    "oldDraftAndCorePreserved": true,
+    "uploadedCoverBytesPreserved": true
+  },
+  "acceptedNewDraft": {
+    "title": "NAV20 Reed Lantern Beijing",
+    "oldTripPreserved": true,
+    "noCoreWriteBeforeExplicitCreation": true,
+    "reviewBackKeptNewDraft": true,
+    "exactlyOneNewTrip": true,
+    "sourceLocations": [
+      "Temple of Heaven",
+      "Jingshan Park"
+    ]
+  },
+  "originalFixtureFilesRestored": true
+}

@@ -3428,11 +3428,13 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
-        "result": "部分通过",
+        "result": "所列场景通过",
         "method": "Android 11 标准 APK，360dp／100%，空凭据，普通界面的示例草稿",
         "observation": "行程库设置进入导入，输入攻略，分别触发缺模型和缺凭据。参数取消不写入，模型确认只保存参数。这之后需要再点提取。安全凭据取消后攻略、已选模型和旧草稿仍在。工作区未写。 旧草稿从地点搜索取消到预览，再逐层退回原导入。 系统文件核心替换经原入口正向确认并冷启动复验。 Android 15 双档在 f2a4718 上结束后台进程并恢复同一任务，原草稿、地点搜索词、选中活动与取消后的锚点保持。",
-        "remaining": "真实攻略提取的成功、失败、迟到取消及新草稿采用继续与 #24 同验。",
+        "remaining": "整卡最终候选交叉复验。",
+        "currentRetest": "标准 APK 93b6b30 在 Android 15 实点 DeepSeek 失败、接收中停止、成功后保留已上传封面的旧稿、明确替换及确认创建一次。原生配对覆盖过期回调，49 项全过。vivo 使用真实高德 Web 候选，明确点选后回程保留草稿地点。Android 15 与 vivo 均确认从探索采用后打开同一行程，清理旧草稿，下一次可提取。",
         "after": [
+          "nav20-live-adoption/README.md",
           "import-return/path.json",
           "import-return/01-missing-model.png",
           "import-return/02-explicit-model-option.png",

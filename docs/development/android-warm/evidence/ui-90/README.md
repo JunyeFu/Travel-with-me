@@ -41,7 +41,7 @@
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)
 - 运行原生用例使用配对的 `me.travel.journal.test`，测试 APK SHA-256 `7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8`。Android 15 Pixel 9a 在 420dpi、360dp／100% 运行本轮 13 组原生检查，369 项均通过。独立 Android 15 的文件确认批次另运行 70 项配对检查。 [原生测试回执](native/) · [独立 AVD 配对回执](file-apply/native-summary.json)
 - 对照表保留 67 个设计状态、32 条 Compose 路由、6 项平台表面、26 条导航场景、53 个缺陷的原始 ID。现有修前截图、批准设计和阶段实测分别关联到对应行。未执行的分支标记为未验。原型点测证据链接固定到批准提交。
-- 26 条导航均有设备回执。21 条在所列候选与条件下通过，5 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
+- 26 条导航均有设备回执。22 条在所列候选与条件下通过，4 条仍有分支或返修待验。整卡仍需在同一最终候选上复验。 [逐条覆盖](coverage.json)
 
 ## 从正常入口复验
 
@@ -59,7 +59,7 @@
 | NAV-19 系统面板中断 | `20ee388` 在实际系统文件选择器打开期间终止 App，确认写入一份同字节 PNG 并回同一文件卡，取消零写入并回原预览。vivo 的 C07 和 R08 均完成真实选图裁剪及原会话回程。 [修前与修后回执](nav19-process-current/README.md) |
 | NAV-19 照片选择器中断 | `1f01bf7` 的 Android 15 和 vivo 回到原系统选择器。R08 选中后恢复同一裁剪草稿，明确使用才提交一条结果。两台设备的 C07 取消后均回原附件面板，零新增图片。 [修前与修后回执](nav19-photo-recovery/README.md) |
 | NAV-19 长图、D32 | Android 15 模拟器，360dp／100% 和 320dp／200%。用普通入口生成 900×2080 的 Day 3 PNG，合成 R08 挂接同一文件。预览主保存写相册，源卡保存打开 DocumentsUI，取消零写入，确认后文件与相册副本和原 PNG 字节相同。预览与源卡分享实际打开和关闭系统面板，预览返回保留原卡位置及草稿。预览保存反馈未写回原文件卡，保存目的地分歧归 #35。窄屏下动作换行贴合及扩展名断行归 #22。进程中断、特殊回调、旧系统权限、实体设备和授权底图待验。 [实际出图](r08-artifact/generated-source.png) · [常规长图回执](r08-artifact/path.json) · [大字长图回执](r08-artifact/narrow.json) · [标记位置](r08-artifact/narrow-layout.json) |
-| NAV-20 | Android 11 模拟器，360dp／100%，用普通界面生成示例草稿并输入攻略。缺模型进参数页，取消保留数据，保存模型后需主动再次提取。缺 Key 进入受保护的输入页，取消回原导入。进入旧草稿地点搜索试输及取消，预览逐层退回，保留旧稿、攻略、已选模型及工作区。网络提取和新稿采用另验。 [导入回执](import-return/path.json) · [缺模型](import-return/01-missing-model.png) · [缺 Key](import-return/03-missing-key-decision.png) · [旧稿预览](import-return/05-existing-draft-preview.png) |
+| NAV-20 | Android 11 模拟器，360dp／100%，用普通界面生成示例草稿并输入攻略。缺模型进参数页，取消保留数据，保存模型后需主动再次提取。缺 Key 进入受保护的输入页，取消回原导入。进入旧草稿地点搜索试输及取消，预览逐层退回，保留旧稿、攻略、已选模型及工作区。Android 15 与 vivo 已补验真实请求、带实际封面的旧稿保留、明确创建、真实高德选点和探索采用回程。 [复验回执](nav20-live-adoption/README.md) [导入回执](import-return/path.json) · [缺模型](import-return/01-missing-model.png) · [缺 Key](import-return/03-missing-key-decision.png) · [旧稿预览](import-return/05-existing-draft-preview.png) |
 | NAV-21 | Android 15 模拟器。360dp／100% 从满额进入管理，取消保留三条，设置入口确认只删目标并返回原设置，删至仅剩一条验证自动切换当前行程，删至零条后仍可进入空管理。320dp／200% 在真实界面从两条新建第三条，再验证满额、取消、仅删新建条目和容量恢复。 [常规回执](library-management/path.json) · [空库管理](library-management/09-empty-management-reopened.png) · [大字首屏](library-management-narrow/02-at-capacity.png) · [大字回执](library-management-narrow/path.json) |
 | NAV-22、D25／D49／D53 | Android 11 专用 AVD，360dp／100%。四根各进设置子页并回原根。双方名称字段试输入、系统返回收键盘、子页取消和服务回程，原资料保持。SDK 绑定签名与 APK 相符，空 Key 地图验证回原绑定页。凭据窗口维持安全标志，合成输入切换显隐并取消，重开清空。地图的独立行程名称页第二次系统返回退到桌面，顶部箭头可回同一设置及点位。绑定信息缺复制，DeepSeek 缺 Key 的恢复动作到点测试之后才出现。 [设置回执](settings-return/path.json) · [更名系统返回](settings-return/name-back.json) · [绑定信息](settings-return/07-sdk-static-binding-identity.png) |
 | NAV-23 | Android 11 模拟器，360dp／100%。活动菜单、会话历史搜索和行程库导入参数各开合两轮并逐层返回。长列表、草稿与输入区的折叠要另复验。 [活动](roots/matrix/06-activity-sheets-after-two-cycles.png) · [探索](roots/matrix/07-explore-multilevel-return.png) · [行程库](roots/matrix/08-library-multilevel-return.png) |
