@@ -119,6 +119,8 @@ describe('daily time assessment', () => {
       fetchedAt: 10
     };
     expect(reconcilePlan(input, plan, locations).legs[0].estimate.seconds).toBe(1200);
+    plan.legs[0].estimate.query.transitPreference = '';
+    expect(reconcilePlan(input, plan, locations).legs[0].estimate).toEqual(plan.legs[0].estimate);
     locations.museum.lnglat = [5, 6];
     const changed = reconcilePlan(input, plan, locations).legs[0];
     expect(changed.estimate).toBeNull();
