@@ -534,7 +534,7 @@
         "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
         "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
         "latestObservation": "vivo C07/R08 在真实系统选图、裁剪、确认和原会话回程各产生一条照片结果。同一修复候选 20ee388 再验 C07 通过。",
-        "remaining": "探索照片选择器打开时的进程中断及原草稿恢复待验。",
+        "photoProcessRecovery": "1f01bf7 实际系统选择器重建后恢复原草稿。R08 选图确认后只提交一条附件，C07 取消回原附件面板。",
         "after": [
           "attachment-photo-apply/paths.json",
           "attachment-photo-apply/320-R08-01-selected-photo-editor.png",
@@ -556,7 +556,11 @@
           "nav19-process-current/artifact.json",
           "nav19-process-current/vivo-c07/observations.json",
           "nav19-process-current/vivo-r08/observations.json",
-          "nav19-process-current/vivo-c07-candidate/observations.json"
+          "nav19-process-current/vivo-c07-candidate/observations.json",
+          "nav19-photo-recovery/README.md",
+          "nav19-photo-recovery/android15-r08/observations.json",
+          "nav19-photo-recovery/android15-c07/observations.json",
+          "nav19-photo-recovery/vivo/observations.json"
         ]
       }
     },
@@ -3347,7 +3351,8 @@
         "method": "Android 15 标准 APK，360dp／100%，合成探索会话与实际 Photo Picker",
         "observation": "C07、R08 的附件关闭、文本返回与追加、真实相册取消，均保留工作目标、会话卡片、草稿与原锚点。 预览、相册写入、实际系统分享关闭并逐层返回同一 R08，源卡和草稿保持。相册 PNG 与源字节一致。相册保存反馈留在预览层，退回后原文件卡未写入保存结果。 同一源卡直接保存实际打开 DocumentsUI。取消不写文件，确认产生一份与源字节一致的文件。 源卡直接分享的工具回执登记系统面板打开。关闭面板回原会话，仍可识别同一文件及草稿。 320dp／200% 的预览动作和返回会话按钮可点且高于系统手势区域，复验相册读回和分享取消。 同一卡片锚点保持。 R08、C07 从实际系统相册选中已校验的合成 PNG，确认使用后查看唯一照片结果，保留旧卡、未发送输入、其他会话和工作区。",
         "latestObservation": "91cd83b 真机 C07/R08 已验系统选图裁剪。20ee388 复验手动导出与 R08 的实际文件选择器中断，确认只写一份同字节 PNG 并更新原文件卡，取消零写入，过期与重复票据检查通过。同包真机 C07 回归通过。",
-        "remaining": "探索照片选择器打开时的进程中断及原草稿恢复、真实授权底图待验。",
+        "photoProcessRecovery": "1f01bf7 Android 15 与 vivo 重建后恢复 R08 原裁剪草稿，明确确认后一条附件。两台设备的 C07 取消均回原面板、零新增图片。",
+        "remaining": "真实授权地理底图待验，数据源及分发授权归 #35。",
         "after": [
           "attachment-returns/paths.json",
           "attachment-returns/360-R08-attachments.png",
@@ -3395,7 +3400,11 @@
           "nav19-process-current/artifact.json",
           "nav19-process-current/vivo-r08/observations.json",
           "nav19-process-current/vivo-c07/observations.json",
-          "nav19-process-current/vivo-c07-candidate/observations.json"
+          "nav19-process-current/vivo-c07-candidate/observations.json",
+          "nav19-photo-recovery/README.md",
+          "nav19-photo-recovery/android15-r08/observations.json",
+          "nav19-photo-recovery/android15-c07/observations.json",
+          "nav19-photo-recovery/vivo/observations.json"
         ]
       }
     },
