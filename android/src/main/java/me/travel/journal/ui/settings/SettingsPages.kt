@@ -211,12 +211,13 @@ fun SettingsHost(
             }
             SettingsFeedback(model.message)
         }
-        SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, topActions = {
+        SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, centerTitle = true, topActions = {
             WarmActionButton("保存", { scope.launch { model.saveNames() } }, style = WarmActionStyle.text, enabled = !model.busy)
         }) {
             ProfileRole.entries.reversed().forEach { role ->
                 val invalidName = role in model.invalidNames
-                WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字",
+                WarmInput(model.names.getValue(role).value, { model.updateName(role, it) },
+                    if (role == ProfileRole.assistant) "助手名字" else "我的名字",
                     enabled = !model.busy, isError = invalidName, supportingText = "请填写名字".takeIf { invalidName })
             }
             SettingsFeedback(model.message)
