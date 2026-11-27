@@ -16,6 +16,8 @@
 
 标准候选 `f2a4718` 在 Android 15 的同一任务换进程后恢复草稿地点搜索。两档字号均保留所选活动和搜索词，取消后列表位置一致。同一 APK 通过时间线后插和探索附件草稿回归。 [后台进程回收回执](process-current/README.md)
 
+标准候选 `d34f180` 修复已有行程更名页第二次系统返回退出应用的问题。地图、行程、时间评估及行程库两档共 8 次验收通过，均回到原调用者。边缘返回手势留待 vivo 复验。 [更名返回回执](name-back-current/README.md)
+
 ## 候选与证据口径
 
 - 标准 Debug，包名 `me.travel.journal`，SHA-256 `d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86`。构建提交 `df04dfedbde1e3e5dc1f3977bc3cc38c0e7ee7de` 与合并基线 `3b4faa515f63ab0ebd6abc34d81df5011a1718dd` 的 `android/` 树一致。Android 15、11 安装件 SHA-256 与发布资产一致。 [发布资产](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-brand-96-integrated)

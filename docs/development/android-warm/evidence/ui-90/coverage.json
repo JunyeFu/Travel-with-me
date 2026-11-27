@@ -596,14 +596,16 @@
       "designCheck": "画板已登记，交互以场景层验收",
       "beforeUrl": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/11-L06-rename.png",
       "runtime": {
-        "result": "实测失败",
+        "result": "修后系统返回已验",
         "method": "Android 11 标准 APK，360dp／100%，地图 Day 3 已选择亮马河漫步",
-        "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。",
-        "remaining": "#70 复验其他行程设置来源、包含未保存草稿的系统回程及 Android 15 手势返回。",
+        "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。 标准 APK d34f180 在 Android 15 双档通过地图、行程、时间评估及行程库的更名返回。先关闭键盘，再回同一设置，恢复调用来源，取消无工作区写入。",
+        "remaining": "vivo 边缘返回手势和最终 APK 复验。",
         "after": [
           "settings-return/name-back.json",
           "settings-return/03a-map-name-after-ime-back.png",
-          "settings-return/03b-second-back-exited-to-launcher.png"
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "name-back-current/after-360/observations.json",
+          "name-back-current/after-320/observations.json"
         ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/70"
@@ -3382,8 +3384,8 @@
       "runtime": {
         "result": "部分通过",
         "method": "Android 11 标准 APK，360dp／100%，专用 AVD 的模拟资料与空服务凭据",
-        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。",
-        "remaining": "独立行程更名的第二次系统返回退出应用，归 #70。缺 Key 连接前置和 SDK 信息复制仍待 #45。实际保存、320dp／200%、其余供应商及 LIVE 回执待验。",
+        "observation": "四根设置逐层回原根。行程保留 Day 3，地图保留亮马河漫步。名字编辑与系统键盘逐层退出，关闭子页保留上层未提交资料。SDK 绑定证书与 APK 签名一致，安全凭据取消重开清空，缺 Key 连接测试与地图验证回原页。 标准 APK d34f180 在 Android 15 双档通过地图、行程、时间评估及行程库的更名返回。先关闭键盘，再回同一设置，恢复调用来源，取消无工作区写入。",
+        "remaining": "vivo 边缘返回手势和最终 APK 复验。 #45 SDK 绑定复制、缺凭据引导、其余供应商和实际保存待验。",
         "after": [
           "settings-return/path.json",
           "settings-return/name-back.json",
@@ -3397,7 +3399,9 @@
           "settings-return/06-connection-error-with-recovery.png",
           "settings-return/07-sdk-static-binding-identity.png",
           "settings-return/08-sdk-map-validation-no-key.png",
-          "settings-return/09-service-back-to-unsubmitted-assistant.png"
+          "settings-return/09-service-back-to-unsubmitted-assistant.png",
+          "name-back-current/after-360/observations.json",
+          "name-back-current/after-320/observations.json"
         ]
       }
     },
@@ -4005,14 +4009,16 @@
       ],
       "acceptance": "按目标和来源共用 A_TEXT 或明确批准的可配置同类变体；新建名称仍写草稿，活动、会话与行程分别写回。关闭和完成回来源。旧管理功能需要保留自己的入口。",
       "runtime": {
-        "result": "实测失败",
+        "result": "修后系统返回已验",
         "method": "Android 11 标准 APK，360dp／100%，地图 Day 3 已选择亮马河漫步",
-        "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。",
-        "remaining": "#70 复验其他行程设置来源、包含未保存草稿的系统回程及 Android 15 手势返回。",
+        "observation": "由地图齿轮进入行程名称。第一次系统返回只收起键盘，第二次直接回 Pixel Launcher。顶部返回能回原设置。 标准 APK d34f180 在 Android 15 双档通过地图、行程、时间评估及行程库的更名返回。先关闭键盘，再回同一设置，恢复调用来源，取消无工作区写入。",
+        "remaining": "vivo 边缘返回手势和最终 APK 复验。",
         "after": [
           "settings-return/name-back.json",
           "settings-return/03a-map-name-after-ime-back.png",
-          "settings-return/03b-second-back-exited-to-launcher.png"
+          "settings-return/03b-second-back-exited-to-launcher.png",
+          "name-back-current/after-360/observations.json",
+          "name-back-current/after-320/observations.json"
         ],
         "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/70"
