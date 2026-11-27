@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -77,7 +78,9 @@ fun LibraryPage(
     var importSettings by rememberSaveable(entryId) { mutableStateOf(false) }
     var draftSettings by rememberSaveable(entryId) { mutableStateOf(false) }
     val draft = remember(s.draftJson) { model.draft() }
-    var selectedEventId by rememberSaveable(entryId, draft?.optString("id")) { mutableStateOf<String?>(null) }
+    val draftIdentity = draft?.optString("id")
+    var selectedEventId by rememberSaveable(entryId, draftIdentity) { mutableStateOf<String?>(null) }
+    val draftDetailsScroll = rememberSaveable(entryId, draftIdentity, saver = ScrollState.Saver) { ScrollState(0) }
     val selectedDraftEvent = draft?.let { data ->
         val events = ImportActions.allEvents(data)
         events.firstOrNull { it.getString("id") == selectedEventId } ?: events.firstOrNull()
@@ -181,7 +184,10 @@ fun LibraryPage(
             s.stage == LibraryStage.adjust_details -> 19.dp
             else -> 8.dp
         }
-        key(s.stage, pickingPlace) { Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+        key(s.stage, pickingPlace) {
+            val contentScroll = if (s.stage == LibraryStage.adjust_details && !pickingPlace) draftDetailsScroll
+                else rememberScrollState()
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(contentScroll)
             .padding(start = 12.dp, end = 12.dp, top = contentTop, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
