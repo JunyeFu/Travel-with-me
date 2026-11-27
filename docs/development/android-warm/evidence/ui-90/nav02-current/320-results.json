@@ -1,0 +1,12 @@
+{
+  "apkSha256": "7856db622006c3ea378b106ce589c81b6647304d4698fc404a5da8c7b2424d28",
+  "device": "Android 15 AVD",
+  "widthDp": 320,
+  "fontScale": 2.0,
+  "missingAmapReturnsToRoute": true,
+  "sameTitleDifferentDayOrdinal": true,
+  "unverifiedOriginBlocksHandoff": true,
+  "arrangementReturnsToSameDay": true,
+  "coreByteIdentical": true,
+  "originalFilesRestored": true
+}
