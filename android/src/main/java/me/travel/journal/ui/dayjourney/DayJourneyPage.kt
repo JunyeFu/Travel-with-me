@@ -81,8 +81,14 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
             } finally { busy = false }
         }
     }
+    val canEnd = journey?.status == JourneyStatus.Active && stop != null
+    fun end() {
+        if (journey != null && stop != null)
+            perform({ actions.endDayJourney(tripId, journey.dayId, journey.id, stop.stopId) }, { onMap(tripId, dayId) })
+    }
     BackHandler { back() }
     WarmFormPage("当天导航", modifier.testTag("day-journey-page"), onBack = ::back, actions = {
+        if (preparationIssue != null) return@WarmFormPage
         if (active && journey != null && stop != null) {
             WarmActionButton("开始导航", {
                 val result = launchDayJourney(context, actions, tripId, journey.dayId, journey.id, stop.stopId)
@@ -96,28 +102,31 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
                 perform({ actions.markStopVisited(tripId, journey.dayId, journey.id, stop.stopId) })
             }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.tonal)
         }
-        if (!active && route != null) {
-            if (preparationIssue != null) {
-                WarmActionButton("补全地点与交通", ::arrange, Modifier.fillMaxWidth(), enabled = !busy)
-            } else WarmActionButton(if (view.journey == null) "准备当天队列" else "重新准备当天队列", {
-                perform({ actions.startDayJourney(tripId, route.key.dayId, view.journey?.id) })
-            }, Modifier.fillMaxWidth(), enabled = !busy)
-        }
-        if (journey?.status == JourneyStatus.Active && stop != null) WarmActionButton("结束导航", {
-            perform({ actions.endDayJourney(tripId, journey.dayId, journey.id, stop.stopId) }, { onMap(tripId, dayId) })
-        }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.text)
+        if (!active && route != null) WarmActionButton(if (view.journey == null) "准备当天队列" else "重新准备当天队列", {
+            perform({ actions.startDayJourney(tripId, route.key.dayId, view.journey?.id) })
+        }, Modifier.fillMaxWidth(), enabled = !busy)
+        if (canEnd) WarmActionButton("结束导航", ::end, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.text)
         else WarmActionButton("返回地图", { if (!busy) onMap(tripId, dayId) }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.text)
     }) {
+        if (preparationIssue != null) {
+            WarmCard(Modifier.fillMaxWidth()) {
+                Text("先补齐地点与交通", style = MaterialTheme.typography.titleSmall)
+                Text(preparationIssue, style = MaterialTheme.typography.bodyLarge)
+                if (canEnd) Text("已确认的导航进度保留。", style = MaterialTheme.typography.bodySmall)
+            }
+            WarmActionButton("补全地点与交通", ::arrange, Modifier.fillMaxWidth(), enabled = !busy)
+            WarmActionButton("返回地图", { if (!busy) onMap(tripId, dayId) }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.tonal)
+            if (canEnd) WarmActionButton("结束导航", ::end, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.text)
+            if (message.isNotEmpty()) Text(message, Modifier.testTag("day-journey-message"), style = MaterialTheme.typography.bodySmall)
+            return@WarmFormPage
+        }
         if (route != null) Text("${route.tripTitle} · ${route.dayTitle}", style = MaterialTheme.typography.bodyLarge)
         if (journey != null) {
             Text(if (journey.status == JourneyStatus.Active) "当前目的地 ${journey.targetIndex}/${journey.total}" else "已处理 ${journey.outcomes.size}/${journey.total}",
                 Modifier.testTag("day-journey-progress"), style = MaterialTheme.typography.bodyLarge)
             LinearProgressIndicator(progress = { journey.outcomes.size.toFloat() / journey.total }, modifier = Modifier.fillMaxWidth())
         }
-        val status = if (view.availability == DayJourneyAvailability.NotStarted) preparationIssue ?: view.message else view.message
-        if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodyLarge)
-        if (preparationIssue != null && preparationIssue != status)
-            Text(preparationIssue, style = MaterialTheme.typography.bodyLarge)
+        if (view.message.isNotEmpty()) Text(view.message, style = MaterialTheme.typography.bodyLarge)
         if (leg != null) {
             Text("当前方式：${navigationModeLabel(leg.mode)}", style = MaterialTheme.typography.bodyLarge)
             when (val prepared = leg.prepared) {
@@ -130,8 +139,7 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
         if (active && journey != null && stop != null) WarmActionButton("跳过当前站", {
             perform({ actions.skipStop(tripId, journey.dayId, journey.id, stop.stopId) })
         }, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.text)
-        if (route != null && preparationIssue == null &&
-            (leg?.prepared is PreparedNavigation.NeedsCoordinates || leg?.prepared is PreparedNavigation.Unsupported || !active))
+        if (route != null && (leg?.prepared is PreparedNavigation.NeedsCoordinates || leg?.prepared is PreparedNavigation.Unsupported || !active))
             WarmActionButton("补全地点与交通", ::arrange, Modifier.fillMaxWidth(), enabled = !busy, style = WarmActionStyle.tonal)
         displayedInput?.orderedStops?.forEachIndexed { index, node ->
             val current = active && index == journey?.targetIndex
