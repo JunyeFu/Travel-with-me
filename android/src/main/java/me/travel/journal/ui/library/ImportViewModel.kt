@@ -132,7 +132,10 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
         val name = state.newName; val city = state.city; val count = state.dayCount
         mutation({ it.create(name, city, count) }) { result -> navigateTo(result.entityId) }
     }
-    fun openTrip(id: String) = mutation({ it.workspace.selectTrip(id) }) { navigateTo(id) }
+    fun openTrip(id: String) = mutation({ it.workspace.selectTrip(id) }) {
+        val completedDraft = state.createdTripId == id && state.adoptedInConversation
+        navigateTo(id, consumeDraft = completedDraft)
+    }
     fun deleteSelected() {
         val id = state.selectedTripId ?: return
         mutation({ it.workspace.deleteTrip(id) }) { update(state.copy(menu = false, deleting = false, selectedTripId = null)) }
@@ -359,6 +362,7 @@ class ImportViewModel(private val saved: SavedStateHandle) : ViewModel() {
         draftGuide = state.draftGuide.takeUnless { consumeDraft },
         draftCoverAssetId = if (consumeDraft) null else state.draftCoverAssetId, createdTripId = if (consumeDraft) null else state.createdTripId,
         exampleDraft = !consumeDraft && state.exampleDraft,
+        adoptedInConversation = !consumeDraft && state.adoptedInConversation,
         moreRestTripId = if (consumeDraft && state.moreRest) id else state.moreRestTripId, message = message)) }
     private fun stop() { version++; job?.cancel(); job = null; handoffToken = null; state = state.copy(handoffPending = false) }
     private fun task(work: suspend () -> (() -> Unit)) {
