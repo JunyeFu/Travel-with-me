@@ -1,0 +1,38 @@
+{
+  "source": "91cd83b39756fcf102d19a73301645e4d6e07588",
+  "apkSha256": "b5c9d2091d2752b7c6e9879246fd1458f3bb57731f08fe0368aefc5c6b0fbddf",
+  "device": "V2055A",
+  "display": "Physical size: 1080x2400",
+  "fontScale": "1.0",
+  "day1Count": 2,
+  "day2Count": 6,
+  "topBackPreservesPlace": true,
+  "systemBackPreservesSelectedPlace": true,
+  "originalDataRestored": true,
+  "layout": {
+    "schedule": [
+      60,
+      1296,
+      231,
+      1440
+    ],
+    "bottomMapLabel": [
+      397,
+      2316,
+      481,
+      2376
+    ],
+    "navigate": [
+      204,
+      2016,
+      396,
+      2088
+    ],
+    "placeTitle": [
+      168,
+      1572,
+      504,
+      1644
+    ]
+  }
+}
