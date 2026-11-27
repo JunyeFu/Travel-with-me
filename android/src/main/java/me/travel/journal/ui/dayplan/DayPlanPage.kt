@@ -76,7 +76,10 @@ fun DayPlanPage(
     val pageInset = (display.horizontalGapDp + 4).dp
     fun closeRoot() { if (!model.busy) { model.release(); onBack(sourceRoute) } }
     fun back() {
-        if (recovering && model.page in setOf(DayPlanPageKind.stay, DayPlanPageKind.transport, DayPlanPageKind.overview)) {
+        val fromRoutePanel = entry == DayPlanPageKind.stay && sourceRoute == "A_NAV" &&
+            model.page == DayPlanPageKind.stay
+        if (fromRoutePanel || (recovering && model.page in setOf(
+                DayPlanPageKind.stay, DayPlanPageKind.transport, DayPlanPageKind.overview))) {
             if (!model.busy) { model.navigate(DayPlanPageKind.overview); closeRoot() }
             return
         }

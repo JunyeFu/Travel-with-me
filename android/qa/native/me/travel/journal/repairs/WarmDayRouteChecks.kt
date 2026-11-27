@@ -125,6 +125,11 @@ object WarmDayRouteChecks {
         val otherDay = JSONObject(pair.toString())
         otherDay.getJSONArray("days").put(JSONObject(day(otherDay).toString()).put("id", "another-day"))
         val otherService = service(otherDay, directory)
+        val firstDay = otherService.prepareDayRoute("route-trip", "route-day")!!
+        val secondDay = otherService.prepareDayRoute("route-trip", "another-day", pairPreview)!!
+        check("same-title-days-keep-their-own-ordinal-in-both-states", firstDay.dayTitle == secondDay.dayTitle &&
+            firstDay.dayNumber == 1 && firstDay.prepared is PreparedNavigation.Ready &&
+            secondDay.dayNumber == 2 && secondDay.prepared is PreparedNavigation.Stale)
         check("concrete-day-and-preview-owner-required", otherService.prepareDayRoute("route-trip", null) == null &&
             otherService.prepareDayRoute("route-trip", "missing") == null && otherService.prepareDayRoute("other-trip", "route-day") == null &&
             otherService.prepareDayRoute("route-trip", "another-day", pairPreview)!!.prepared is PreparedNavigation.Stale)
