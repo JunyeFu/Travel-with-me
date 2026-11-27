@@ -13,7 +13,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 data class AgentCardTarget(val action: String, val tripId: String?, val dayId: String?, val eventId: String?, val artifact: ArtifactRef? = null,
-    val draftJson: String? = null, val draftCoverAssetId: String? = null, val draftCardId: String? = null)
+    val draftJson: String? = null, val draftCoverAssetId: String? = null, val draftCardId: String? = null,
+    val artifactCardId: String? = null, val artifactRunId: String? = null)
 data class AgentTripDraft(val draft: JSONObject, val coverAssetId: String?)
 
 /** Static names -> existing application operations. All instances come from the one application graph. */
@@ -455,7 +456,8 @@ class ToolRegistry(
         if (tripId != null && !ConversationActions.validTarget(workspace.store.snapshot(), ConversationContext(tripId, dayId?.takeIf(String::isNotEmpty), eventId))) return null
         val file = data.optJSONObject("artifact")?.let(::readArtifact)
         if (action.endsWith("artifact") && file == null) return null
-        return AgentCardTarget(action, tripId, dayId, eventId, file)
+        return AgentCardTarget(action, tripId, dayId, eventId, file,
+            artifactCardId = file?.let { stored.id }, artifactRunId = file?.let { stored.runId })
     }
 
     private fun updateBoundaries(args: JSONObject): MutationResult {

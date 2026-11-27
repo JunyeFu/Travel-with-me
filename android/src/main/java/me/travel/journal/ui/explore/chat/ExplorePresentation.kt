@@ -149,7 +149,11 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
         } else data.optJSONArray("missing")?.let { items -> for (i in 0 until items.length()) fields += ExploreField("待补", items.getString(i)) }
         if (fields.isEmpty()) fields += ExploreField("结果", card.text)
     } else {
-        fields += ExploreField("状态", label)
+        fields += ExploreField("状态", when (data.optString("savedDestination")) {
+            "savedToAlbum" -> "已保存到相册"
+            "savedToFile" -> "已保存到文件位置"
+            else -> label
+        })
         draft?.optJSONArray("days")?.let { items -> for (i in 0 until items.length()) {
             val day = items.getJSONObject(i)
             fields += ExploreField(day.getString("title"), "${day.getJSONArray("events").length()}项活动")

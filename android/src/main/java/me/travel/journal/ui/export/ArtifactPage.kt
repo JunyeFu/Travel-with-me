@@ -50,6 +50,7 @@ import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.travel.journal.application.*
+import me.travel.journal.data.MutationResult
 import me.travel.journal.platform.*
 import me.travel.journal.ui.components.*
 
@@ -65,10 +66,11 @@ fun ArtifactPage(ctx: ComponentActivity, actions: ArtifactActions, entryId: Stri
 }
 
 @Composable
-internal fun ExistingArtifactPreviewPage(ctx: ComponentActivity, entryId: String, artifact: ArtifactRef, onBack: () -> Unit) {
+internal fun ExistingArtifactPreviewPage(ctx: ComponentActivity, entryId: String, artifact: ArtifactRef, onBack: () -> Unit,
+    saveOnOpen: Boolean = false, recordSave: ((ArtifactSystemStatus) -> MutationResult)? = null) {
     val model = remember(ctx) { ViewModelProvider(ctx)[ArtifactUiModel::class.java] }
     key(entryId) {
-        ArtifactEntry(ctx, model, entryId, "返回会话", onBack) { model.openPreview(entryId, artifact) }
+        ArtifactEntry(ctx, model, entryId, "返回会话", onBack, saveOnOpen) { model.openPreview(entryId, artifact, recordSave) }
     }
 }
 
@@ -77,13 +79,22 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
 }
 
 @Composable private fun ArtifactEntry(ctx: ComponentActivity, model: ArtifactUiModel,
-    entryId: String, doneLabel: String, close: () -> Unit, open: () -> Unit) {
+    entryId: String, doneLabel: String, close: () -> Unit, saveOnOpen: Boolean = false, open: () -> Unit) {
     val state = model.state
-    LaunchedEffect(model, entryId) { open() }
     var explainPermission by rememberSaveable { mutableStateOf(false) }
     val pngPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { model.documentResult(ctx, entryId, it) }
     val jsonPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { model.documentResult(ctx, entryId, it) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { model.permissionResult(ctx, entryId, it) }
+    fun saveAlbum() {
+        if (ArtifactFiles.needsAlbumPermission(ctx)) {
+            if (model.beginSystem(entryId) != null) explainPermission = true
+        } else model.saveAlbum(ctx, entryId)
+    }
+    LaunchedEffect(model, entryId) {
+        val firstOpen = !model.isEntry(entryId)
+        open()
+        if (firstOpen && saveOnOpen) saveAlbum()
+    }
     if (state.entryId != entryId) {
         Dialog(onDismissRequest = {}, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
             Surface { Box(Modifier.padding(24.dp)) { CircularProgressIndicator() } }
@@ -96,11 +107,6 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
         val artifact = model.beginSystem(entryId) ?: return
         try { if (artifact.mimeType == "image/png") pngPicker.launch(artifact.displayName) else jsonPicker.launch(artifact.displayName) }
         catch (_: ActivityNotFoundException) { model.systemLaunchFailed(entryId) }
-    }
-    fun saveAlbum() {
-        if (ArtifactFiles.needsAlbumPermission(ctx)) {
-            if (model.beginSystem(entryId) != null) explainPermission = true
-        } else model.saveAlbum(ctx, entryId)
     }
     fun share() {
         if (!model.isEntry(entryId)) return
@@ -126,7 +132,8 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
         val saved = model.savedResult
         if (artifact != null && saved != null && state.stage == ArtifactPageStage.saved) {
             ArtifactSavedSheet(artifact, saved, doneLabel, state.savedDisplayName,
-                onBack = ::leave, onDone = ::finish, onShare = model::showShare)
+                onBack = ::leave, onDone = ::finish, onShare = model::showShare,
+                receiptMessage = state.message.takeIf { it != saved.message }.orEmpty())
         }
         if (artifact != null && state.stage == ArtifactPageStage.share) {
             ArtifactShareSheet(ctx, artifact, state.message, ::leave, ::share)
@@ -232,7 +239,7 @@ internal fun ArtifactPreviewPage(context: Context, artifact: ArtifactRef, busy: 
 
 @Composable
 internal fun ArtifactSavedSheet(artifact: ArtifactRef, result: ArtifactSystemResult, doneLabel: String, savedName: String?,
-    onBack: () -> Unit, onDone: () -> Unit, onShare: (() -> Unit)? = null) {
+    onBack: () -> Unit, onDone: () -> Unit, onShare: (() -> Unit)? = null, receiptMessage: String = "") {
     val colors = MaterialTheme.colorScheme
     WarmSheet(onBack) {
         Box(Modifier.fillMaxWidth().padding(12.dp)) {
@@ -243,6 +250,7 @@ internal fun ArtifactSavedSheet(artifact: ArtifactRef, result: ArtifactSystemRes
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineBreak = LineBreak.Heading),
                     textAlign = TextAlign.Center)
                 ArtifactFileRow(savedName ?: artifact.displayName)
+                ArtifactMessage(receiptMessage)
                 WarmActionButton(doneLabel, onDone, Modifier.fillMaxWidth().heightIn(min = 48.dp))
             }
             onShare?.let { WarmIconButton(ArtifactIcons.share, "分享", it, Modifier.align(Alignment.TopStart).offset(y = (-8).dp)) }

@@ -358,7 +358,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 agentItinerary.dismissMissing()
                 navigation.open(JournalScreen.Itinerary, target.tripId, target.dayId, target.eventId, conversationId, sourceRoute = "C07")
             } else explore.message("原行程已不存在")
-            "preview-artifact", "preview-trip-draft" -> {
+            "preview-artifact", "preview-trip-draft", "save-artifact" -> {
                 val png = target.artifact?.mimeType == "image/png"
                 if (png) chatFocus.clearFocus(force = true)
                 val screen = if (png) JournalScreen.AgentExportPreview else JournalScreen.AgentPreview
@@ -761,14 +761,22 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         return
     }
     val exportPreview = navigation.current?.takeIf { it.screen == JournalScreen.AgentExportPreview }
-    val exportArtifact = exportPreview?.let { route ->
+    val exportTarget = exportPreview?.let { route ->
         agentHost.preview?.takeIf { it.first == navigation.entryKey(route) && archive?.currentId == route.conversationId }
-            ?.second?.artifact
+            ?.second
     }
+    val exportArtifact = exportTarget?.artifact
     if (exportPreview != null && exportArtifact != null) {
         // Keep the same chat composition and list state under the preview's modal window.
         pages.SaveableStateProvider(exportPreview.entryId) {
-            ExistingArtifactPreviewPage(ctx, navigation.entryKey(exportPreview), exportArtifact, ::close)
+            val owner = exportPreview.conversationId
+            val cardId = exportTarget.artifactCardId
+            val runId = exportTarget.artifactRunId
+            ExistingArtifactPreviewPage(ctx, navigation.entryKey(exportPreview), exportArtifact, ::close,
+                saveOnOpen = exportTarget.action == "save-artifact",
+                recordSave = if (owner != null && cardId != null && runId != null) ({ destination ->
+                    model.conversationActions.recordArtifactSave(owner, cardId, runId, exportArtifact.localId, destination)
+                }) else null)
         }
     }
     val chatRoute = if (exportArtifact != null) navigation.stack.getOrNull(navigation.stack.lastIndex - 1) else navigation.current

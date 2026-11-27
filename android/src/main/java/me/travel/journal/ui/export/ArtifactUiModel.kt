@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.travel.journal.LongImageOptions
 import me.travel.journal.application.*
+import me.travel.journal.data.MutationResult
 import me.travel.journal.platform.*
 import org.json.JSONException
 
@@ -41,6 +42,7 @@ class ArtifactUiModel : ViewModel() {
     private var taskVersion = 0
     private var tripId: String? = null
     private var actions: ArtifactActions? = null
+    private var recordSave: ((ArtifactSystemStatus) -> MutationResult)? = null
     private var job: Job? = null
     private var pending: Pair<String, ArtifactRef>? = null
     private var shareSource = ArtifactPageStage.preview
@@ -63,9 +65,10 @@ class ArtifactUiModel : ViewModel() {
             return@task { state = state.copy(choices = choices) }
         }
     }
-    fun openPreview(entryId: String, artifact: ArtifactRef) {
+    fun openPreview(entryId: String, artifact: ArtifactRef, recordSave: ((ArtifactSystemStatus) -> MutationResult)? = null) {
         if (isEntry(entryId)) return
         reset()
+        this.recordSave = recordSave
         state = ArtifactUiState(entryId = entryId, stage = ArtifactPageStage.preview, artifact = artifact)
     }
     fun isEntry(entryId: String) = state.entryId == entryId
@@ -128,11 +131,15 @@ class ArtifactUiModel : ViewModel() {
         publish(ArtifactSystemResult(ArtifactSystemStatus.failed, "无法打开系统面板，请重试"))
     }
     fun saveAlbum(context: Context, entryId: String, artifact: ArtifactRef? = state.artifact) {
-        if (!isEntry(entryId) || state.busy || artifact == null) return
+        if (!isEntry(entryId) || locked() || artifact == null) return
         val app = context.applicationContext
         task { saveReceipt(app, ArtifactFiles.saveAlbum(app, artifact)) }
     }
     private suspend fun saveReceipt(context: Context, result: ArtifactSystemResult): () -> Unit {
+        val record = recordSave
+        val recorded = if (record != null &&
+            result.status in setOf(ArtifactSystemStatus.savedToAlbum, ArtifactSystemStatus.savedToFile))
+            withContext(Dispatchers.IO) { record(result.status).accepted } else true
         val name = result.uri?.let { uri ->
             withContext(Dispatchers.IO) {
                 try {
@@ -142,7 +149,10 @@ class ArtifactUiModel : ViewModel() {
                   catch (_: IllegalArgumentException) { null }
             }
         }
-        return { publish(result, name) }
+        return {
+            publish(result, name)
+            if (!recorded) message("文件已保存，会话记录未更新。")
+        }
     }
     fun shareLaunched(entryId: String) { if (isEntry(entryId)) publish(ArtifactSystemResult(ArtifactSystemStatus.launched, "已打开分享面板")) }
     /** True only when the export root closed; nested Back returns to its actual invoking page. */
@@ -165,7 +175,7 @@ class ArtifactUiModel : ViewModel() {
     fun invalidate(entryId: String) { if (isEntry(entryId)) reset() }
     private fun reset() {
         taskVersion++; job?.cancel(); job = null
-        actions = null; pending = null; shareResult = null; tripId = null; state = ArtifactUiState()
+        actions = null; recordSave = null; pending = null; shareResult = null; tripId = null; state = ArtifactUiState()
     }
     private fun takePending(entryId: String): ArtifactRef? {
         if (!isEntry(entryId) || pending?.first != entryId) return null

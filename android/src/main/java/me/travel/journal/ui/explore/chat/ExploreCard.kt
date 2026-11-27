@@ -70,7 +70,7 @@ fun ExploreCard(conversation: Conversation, card: ConversationCard, model: Explo
                     "open-day" -> "查看当天安排"
                     "open-map" -> "查看地图"
                     "preview-artifact" -> "预览"
-                    "save-artifact" -> "保存"
+                    "save-artifact" -> if (receipt?.optJSONObject("artifact")?.optString("mimeType") == "image/png") "保存图片" else "保存"
                     "share-artifact" -> "分享"
                     "preview-trip-draft" -> "调整安排"
                     "adopt-trip-draft" -> "采用草稿"
@@ -86,7 +86,9 @@ fun ExploreCard(conversation: Conversation, card: ConversationCard, model: Explo
                             "adopt-trip-draft" -> model.adoptDraft(card)
                             "resize-trip-draft", "move-trip-draft-event" -> editing = action
                             "choose-draft-cover" -> model.chooseDraftCover(card)
-                            "save-artifact", "share-artifact" -> model.artifactAction(card, action)
+                            "save-artifact" -> if (target?.artifact?.mimeType == "image/png") onTarget(target)
+                                else model.artifactAction(card, action)
+                            "share-artifact" -> model.artifactAction(card, action)
                             else -> model.cardTarget(card, action)?.let(onTarget) ?: model.message("原目标已失效")
                         }
                     }, enabled = enabled && target != null, style = WarmActionStyle.tonal)
