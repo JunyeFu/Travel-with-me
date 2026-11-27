@@ -12,3 +12,7 @@
 | 恢复原加密 SDK 配置并冷启动 | 同一海口视口再次显示底图。测试结束后，逐一验证凭据、行程和展示文件的存在状态及原内容摘要。 |
 
 **卡片 2/3。** 已验无 ADB reverse 的旧直连链和运行中更换的重启处理。两类 Key 的独立失效项已有 Web 拒绝及 SDK 失效下 Web 仍成功的对照，SDK 失效的可归因反馈待核。SDK 初始化、地图图像和 SDK 平台鉴权结果是三个可分别观测的信号。 [高德地图 SDK 错误码](https://lbs.amap.com/api/android-sdk/guide/map-tools/error-code/) · [#48](https://github.com/JunyeFu/Travel-with-me/issues/48)
+
+在同一标准 APK 的 Android 15 专用模拟器上，在启动 SDK 前先写入合成无效 SDK Key，再冷启动。过滤后的供应商日志包含 `INVALID_USER_KEY`，地图区实际为黑屏。Web 端已有用户可见的 `10001` 回执，SDK 分支目前还缺用户可见的恢复反馈。
+
+试验构建以已公开的地图加载监听和截图回调的渲染状态尝试触发恢复提示。两个候选均通过构建，实际无效 SDK Key 场景仍为黑屏，提示未出现。相关实现保存在本地诊断分支 `codex/v03-sdk-load-observation`，标准集成源码和设备恢复至 `4a28d91` 对应版本。 [SDK 地图渲染状态接口](https://a.amap.com/lbs/static/unzip/Android_Map_Doc/3D/com/amap/api/maps/AMap.OnMapScreenShotListener.html)
