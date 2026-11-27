@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "fdb8af706188c5aa87ce15cbc422a451bb1659d4",
+  "apkSha256": "728cbcb4de35e8fa21c10432637d7ff4ef32b465948e166bc713679d5ecb66cc",
+  "device": "Android 15 TravelQa90Api35",
+  "widthDp": 360,
+  "fontScale": 1,
+  "tripTitle": "杭州周末",
+  "dayId": "hangzhou-day3",
+  "travelDate": "2027-01-03",
+  "affectedLeg": [
+    "hangzhou-day3-stop1",
+    "hangzhou-day3-stop2"
+  ],
+  "walkSeconds": 2356,
+  "estimateDraftLabel": "步行 · 约40分钟",
+  "livePathPoints": 8,
+  "otherLegsUnchanged": true,
+  "otherDaysUnchanged": true,
+  "backWithoutSaveUnchanged": true,
+  "saveImmediatelyUpdatedResult": true,
+  "convergedToSameDayCurrentResult": true,
+  "otherLegEstimatesWereSynthetic": true
+}

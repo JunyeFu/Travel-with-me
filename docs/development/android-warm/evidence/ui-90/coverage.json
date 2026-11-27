@@ -3239,8 +3239,8 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/D44-D48-pass-receipt.json"
       },
       "runtime": {
-        "result": "部分通过",
-        "method": "Android 15 标准 APK 正常入口，固定北京/杭州行程与过期交通夹具",
+        "result": "所列场景通过",
+        "method": "Android 15 标准 APK 正常入口，固定北京/杭州行程与过期交通夹具；vivo Android 14 实测在线选点",
         "observation": "360dp／100% 和 320dp／200%：切换行程后核日期、Day 和受影响路段。系统返回与确认留在同一结果，过期数字不显示。 标准 APK 3f4dc0d 已核跨年与闰日、按日隔离、本地选点、缺高德提示，以及跨午夜停留和预约。",
         "after": [
           "assessment/paths.json",
@@ -3257,10 +3257,13 @@
           "dayplan-current/README.md",
           "day-plan-live/after-360/observations.json",
           "day-plan-live/after-320/observations.json",
-          "day-plan-live/native.json"
+          "day-plan-live/native.json",
+          "traffic-live/after-360/observations.json",
+          "traffic-live/after-320/observations.json"
         ],
         "livePlaceRetest": "vivo 常规和大字实测在线核实地点并只填当前起终点草稿。合成回执确认取消后迟到 POI 不写入。",
-        "remaining": "汇入其余返修后重跑含过期交通的完整支路。"
+        "staleTrafficRetest": "fdb8af7 双档回原过期结果，真实高德查询只进入草稿，确认后同日结果即时更新，其他路段与日期一致。",
+        "remaining": "最终发布 APK 复核。"
       }
     },
     {
