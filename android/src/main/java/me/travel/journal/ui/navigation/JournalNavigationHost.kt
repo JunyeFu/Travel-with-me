@@ -1,5 +1,6 @@
 package me.travel.journal.ui.navigation
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.util.AtomicFile
@@ -138,6 +139,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     var message by rememberSaveable { mutableStateOf("") }
     var importUri by rememberSaveable { mutableStateOf<String?>(null) }
     var importPickerEntry by rememberSaveable { mutableStateOf<String?>(null) }
+    var importPickerOwner by rememberSaveable { mutableStateOf<String?>(null) }
     var incoming by remember { mutableStateOf<JSONObject?>(null) }
     fun report(result: MutationResult): Boolean {
         message = when (result.status) {
@@ -529,9 +531,13 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         } catch (_: IOException) { message = "导出失败，原工作区未变更" }
           catch (_: SecurityException) { message = "无法写入所选位置" }
     }
+    fun importFileOwner(): String = navigation.current?.let(navigation::entryKey) ?: navigation.rootEntryKey(navigation.root)
     val readFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val owner = importPickerOwner ?: return@rememberLauncherForActivityResult
         val entryKey = importPickerEntry
+        importPickerOwner = null
         importPickerEntry = null
+        if (owner != importFileOwner()) return@rememberLauncherForActivityResult
         if (entryKey != null && entryKey != coreHandoffEntry(navigation.current)) return@rememberLauncherForActivityResult
         if (uri == null) {
             entryKey?.let { replacement.finishWorkspaceHandoff(model, it, AgentWorkspaceOutcome.cancelled) }
@@ -548,8 +554,16 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
           catch (_: IllegalArgumentException) { importFailure(entryKey) }
     }
     fun pickCoreFile(entryKey: String? = null) {
+        if (importPickerOwner != null) return
+        importPickerOwner = importFileOwner()
         importPickerEntry = entryKey
-        readFile.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+        try {
+            readFile.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+        } catch (_: ActivityNotFoundException) {
+            importPickerOwner = null
+            importPickerEntry = null
+            importFailure(entryKey)
+        }
     }
     fun previewCoreRecovery(entryKey: String? = null) {
         try {

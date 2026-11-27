@@ -61,6 +61,7 @@ fun BackupPage(
     var point by remember { mutableStateOf<RestorePreview?>(null) }
     var message by rememberSaveable { mutableStateOf("") }
     var importError by rememberSaveable { mutableStateOf(false) }
+    var awaitingFullFile by rememberSaveable(restoreSource) { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     val restoring = confirmingRestore || phase == BackupPhase.restoring
     val locked = busy || confirmingRestore || phase != BackupPhase.idle
@@ -77,6 +78,7 @@ fun BackupPage(
     }
     fun leave() {
         if (busy || confirmingRestore || actions.phase.value != BackupPhase.idle) return
+        awaitingFullFile = false
         busy = true
         scope.launch {
             try {
@@ -130,6 +132,8 @@ fun BackupPage(
     val saveFull = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri -> scope.launch { save(uri, true) } }
     val saveCore = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> scope.launch { save(uri, false) } }
     val openFull = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (!awaitingFullFile) return@rememberLauncherForActivityResult
+        awaitingFullFile = false
         if (uri == null) onRestoreCancelled() else scope.launch {
             busy = true; actions.dismissResult(); importError = false
             try {
@@ -150,6 +154,18 @@ fun BackupPage(
                 onRestoreFailed()
             }
             finally { busy = false }
+        }
+    }
+    fun selectFullFile() {
+        if (locked || awaitingFullFile) return
+        awaitingFullFile = true
+        try {
+            openFull.launch(arrayOf("application/zip", "application/octet-stream"))
+        } catch (_: ActivityNotFoundException) {
+            awaitingFullFile = false
+            importError = true
+            message = "当前设备无法选择完整备份文件。"
+            onRestoreFailed()
         }
     }
 
@@ -211,7 +227,7 @@ fun BackupPage(
                         importError -> {
                             BackupCard(display) { BackupText("备份无法恢复", display) }
                             BackupText(message, display)
-                            BackupButton("重新选择文件", display, !busy) { openFull.launch(arrayOf("application/zip", "application/octet-stream")) }
+                            BackupButton("重新选择文件", display, !busy && !awaitingFullFile, ::selectFullFile)
                             TextButton(enabled = !busy, onClick = { importError = false; message = "" }, modifier = Modifier.heightIn(min = 48.dp)) { BackupText("取消", display) }
                         }
                         preview != null -> {
@@ -246,7 +262,7 @@ fun BackupPage(
                             } else {
                                 BackupCard(display) { BackupText("备份不完整：缺少 ${data.missingAssets.size} 个引用图片", display) }
                                 if (restoreSource != BackupRestoreSource.recoveryPoint)
-                                    BackupButton("重新选择文件", display, !busy) { openFull.launch(arrayOf("application/zip", "application/octet-stream")) }
+                                    BackupButton("重新选择文件", display, !busy && !awaitingFullFile, ::selectFullFile)
                             }
                             TextButton(enabled = !busy, onClick = {
                                 if (!busy) {
@@ -306,7 +322,7 @@ fun BackupPage(
                                 }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { BackupText("分享所选文件", display) }
                             }
                             if (restoreSource != BackupRestoreSource.recoveryPoint)
-                                BackupButton("选择完整恢复文件", display, !busy) { openFull.launch(arrayOf("application/zip", "application/octet-stream")) }
+                                BackupButton("选择完整恢复文件", display, !busy && !awaitingFullFile, ::selectFullFile)
                             if (restoreSource == null) TextButton(enabled = !busy, onClick = { busy = true; scope.launch {
                                 try { discardPoint(); importCore() } finally { busy = false }
                             } }, modifier = Modifier.heightIn(min = 48.dp)) { BackupText("导入核心 JSON", display) }
