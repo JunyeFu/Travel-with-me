@@ -2783,6 +2783,12 @@
       ],
       "observed": "Figma 地图 Day 1 已显示酒店标题，左侧仍为水波。Kotlin 地图同活动显示床图标。Kotlin Day 4 停留页的森林公园下一站显示餐具，源码固定 WarmIcons.food。",
       "acceptance": "Figma 地图当前、下一站和停留页下一站按实际活动类别辨识。Kotlin 停留下一站复用活动图标映射。切换活动、日期和回复原点后，住宿、餐饮、公园及默认图标与当前实体一致。",
+      "remediation": {
+        "issue": 117,
+        "status": "Figma 与 Android 同场景复验通过",
+        "candidate": "5f833b0a8652857c0d886c8afb931637ac98adf0",
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/f24a529d6797e3d8298f7cfae70eaf5b5cfa1489/docs/development/android-warm/evidence/ui-90/activity-icons-117/README.md"
+      },
       "proof": {
         "route": "M02、S05 下一站",
         "captures": [
