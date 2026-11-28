@@ -25,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -62,7 +64,7 @@ import me.travel.journal.ui.theme.LocalReduceMotion
 import me.travel.journal.ui.itinerary.ItineraryIcons
 
 /** Root owns the sole bottom bar and the finite native routes; this page never launches them on restore. */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions, runner: AgentRunner,
     registry: ToolRegistry, profiles: ProfileStore, preferences: PreferencesStore, media: MediaActions,
@@ -113,6 +115,18 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
         key(conversation?.id, currentProgress?.runId) { revealExploreStream(stream) }
     }
     val focusManager = LocalFocusManager.current
+    val inputFocus = remember { FocusRequester() }
+    var choosingTarget by rememberSaveable(conversation?.id) { mutableStateOf(false) }
+    val workspaceSnapshot = remember(core) { workspace.snapshot() }
+    val targetReady = conversation?.target?.let { ConversationActions.validTarget(workspaceSnapshot, it) } == true
+    val newConversation = conversation != null && conversation.runs.isEmpty() && entries.isEmpty()
+    fun requireTarget(action: () -> Unit) {
+        if (targetReady) action()
+        else {
+            focusManager.clearFocus()
+            choosingTarget = true
+        }
+    }
     val positions = rememberSaveableStateHolder()
     val user = remember(profileRaw) { profiles.profile(ProfileRole.user) }
     val assistant = remember(profileRaw) { profiles.profile(ProfileRole.assistant) }
@@ -133,13 +147,16 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
             WarmIconButton(ItineraryIcons.settings, "助手设置", { model.leavePresentation(); onSettings() })
         }
         if (conversation != null) ConversationContextPanel(conversation.id, conversations,
-            remember(core) { workspace.snapshot() }, Modifier.padding(horizontal = 16.dp), compact = true)
+            workspaceSnapshot, Modifier.padding(horizontal = 16.dp), compact = true,
+            requestOpen = choosingTarget, onClosed = { choosingTarget = false })
         Box(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp, bottom = 8.dp).clipToBounds()) {
             positions.SaveableStateProvider(conversation?.id.orEmpty()) {
                 ExploreMessageViewport(entries.size, revealedStream.length, currentProgress?.phase) {
                     if (archive == null) item { Text("会话文件无法读取，原文件已保留", style = MaterialTheme.typography.bodyLarge) }
                     else if (conversation == null) item {
                         WarmActionButton("新建会话", model::newConversation, Modifier.fillMaxWidth(), enabled = !controlsLocked)
+                    } else if (newConversation) item {
+                        ExploreMessage("想去哪里走走？", assistant, false, bubbleColors, assets, selectable = false)
                     }
                     itemsIndexed(entries, key = { _, entry -> entry.id }) { index, entry ->
                         when (entry) {
@@ -192,20 +209,34 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
                 }
             }
         }
+        if (newConversation && s.input.isBlank()) {
+            FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                WarmActionButton("创建四日行程", {
+                    model.input("帮我安排北京四天")
+                    inputFocus.requestFocus()
+                }, enabled = !controlsLocked, style = WarmActionStyle.tonal)
+                WarmActionButton("评估并导出", {
+                    model.input("评估当前行程时间，并导出长图")
+                    inputFocus.requestFocus()
+                }, enabled = !controlsLocked, style = WarmActionStyle.tonal)
+            }
+        }
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(gaps.horizontalGapDp.dp)) {
             WarmIconButton(ItineraryIcons.plus, "添加内容", { model.sheet(ExploreSheet.attachments) })
-            WarmInput(s.input, model::input, "输入消息", Modifier.weight(1f).testTag("explore-input"),
+            WarmInput(s.input, model::input, "输入消息", Modifier.weight(1f).focusRequester(inputFocus).testTag("explore-input"),
                 enabled = conversation != null && !workspaceBusy, maxLines = 3)
             if (running) WarmActionButton("停止", model::stop, enabled = !controlsLocked)
-            else WarmActionButton("发送", { model.send(modelId) }, enabled = !controlsLocked && s.input.isNotBlank() && conversation != null)
+            else WarmActionButton("发送", { requireTarget { model.send(modelId) } },
+                enabled = !controlsLocked && s.input.isNotBlank() && conversation != null)
         }
     }
-    if (s.sheet == ExploreSheet.attachments) ExploreAttachments(
+    if (s.sheet == ExploreSheet.attachments && !choosingTarget) ExploreAttachments(
         photoEnabled = !controlsLocked && !running && conversation != null,
         textEnabled = conversation != null && !workspaceBusy,
         message = s.attachmentError,
-        onPhoto = { scope.launch { model.photoAttachment()?.let { openRequest(it) } } },
+        onPhoto = { requireTarget { scope.launch { model.photoAttachment()?.let { openRequest(it) } } } },
         onText = { model.sheet(ExploreSheet.compose) },
         onClose = { model.sheet(ExploreSheet.none) },
     )

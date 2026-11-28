@@ -352,8 +352,9 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_ATTACH.text | 行程文本 | A_ATTACH_TEXT | 取消编辑返回附件，放入消息追加到来源会话的草稿。 |
 | A_ATTACH.back | 返回／取消 | BACK | 关闭覆盖，回原会话的列表位置。 |
 | A_COMPOSE.back | 返回／取消 | BACK | BACK； |
-| A_COMPOSE.trip | 创建四日行程 | C07 | NAVIGATE； |
-| A_COMPOSE.assess | 评估并导出 | R08 | NAVIGATE； |
+| A_COMPOSE.trip | 创建四日行程 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
+| A_COMPOSE.assess | 评估并导出 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
+| A_COMPOSE.target | 工作目标 | A_COMPOSE_TARGET | 取消或应用后回原会话。照片入口回附件面板，保留文字草稿。 |
 | A_EXPORT.back | 返回／取消 | BACK | BACK； |
 | A_EXPORT.save | 保存图片 | A_SAVED | NAVIGATE； |
 | A_EXPORT.share | 分享长图 | A_SHARE | NAVIGATE； |
