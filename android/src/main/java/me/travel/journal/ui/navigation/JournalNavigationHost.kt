@@ -16,6 +16,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -65,6 +66,8 @@ import me.travel.journal.ui.library.LibraryPage
 import me.travel.journal.ui.library.ImportViewModel
 import me.travel.journal.ui.library.LibraryStage
 import me.travel.journal.ui.library.GuideState
+import me.travel.journal.ui.library.LibraryActionRow
+import me.travel.journal.ui.library.LibraryIcons
 import me.travel.journal.ui.library.TripDeletion
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONArray
@@ -670,7 +673,12 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     if (settingsRoute != null) {
         pages.SaveableStateProvider(settingsRoute.entryId) {
         val entryKey = navigation.entryKey(settingsRoute)
-        val settingsKey = if (settingsRoute.isLibrarySettings) "$entryKey:${settingsRoute.tripId.orEmpty()}" else entryKey
+        val settingsKey = when {
+            settingsRoute.isLibrarySettings -> "$entryKey:${settingsRoute.tripId.orEmpty()}"
+            settingsRoute.screen == JournalScreen.TripSettings ->
+                "$entryKey:${settingsRoute.dayId?.let { "day:$it" } ?: "all"}"
+            else -> entryKey
+        }
         var ready by remember(settingsKey) { mutableStateOf(false) }
         var providerApplied by rememberSaveable(entryKey) { mutableStateOf(false) }
         LaunchedEffect(settingsKey) {
@@ -1139,33 +1147,58 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     save = { finish(actions.saveEvent(route.tripId!!, it)) })
             }
             JournalScreen.TripManagement, JournalScreen.Days -> {
+                val editingDays = route.screen == JournalScreen.Days
                 val initialCity = rememberSaveable { target?.optString("city").orEmpty() }
                 var name by rememberSaveable { mutableStateOf("") }
                 var city by rememberSaveable { mutableStateOf(initialCity) }
-                DialogPage(if (route.screen == JournalScreen.Days) "管理日期" else "管理当前行程", ::close) {
+                BackHandler(enabled = deletionRoute == null) { close() }
+                WarmFormPage(if (editingDays) "管理日期" else "管理当前行程", onBack = ::close, centerTitle = true) {
                     if (message.isNotEmpty()) Text(message, color = clay)
+                    if (target != null) WarmCard {
+                        Text(target.title(), style = MaterialTheme.typography.titleSmall)
+                        val subtitle = if (editingDays) {
+                            when (route.dayId) {
+                                null -> "全部"
+                                "" -> "未排期"
+                                else -> "Day ${targetDays.indexOf(targetDay) + 1}"
+                            }
+                        } else "${target.optString("city")} · ${targetDays.size}天"
+                        Text(subtitle, style = MaterialTheme.typography.bodySmall)
+                    }
 
-                    if (route.screen == JournalScreen.Days && target != null) {
+                    if (editingDays && target != null) {
                         Field(name, "日期名称") { name = it }
-                        Action("添加一天") {
-                            if (name.isNotBlank() && report(actions.addDay(target.getString("id"), name))) {
-                                val latest = objects(store.snapshot()!!.getJSONArray("trips")).first { it.getString("id") == target.getString("id") }
-                                val added = latest.getJSONArray("days").getJSONObject(latest.getJSONArray("days").length() - 1).getString("id")
-                                navigation.select(navigation.selections.getValue(route.sourceRoot).copy(dayId = added), route.sourceRoot)
+                        val targetId = target.getString("id")
+                        WarmActionButton("添加一天", {
+                            val result = actions.addDay(targetId, name)
+                            if (report(result)) {
+                                val selection = navigation.selections.getValue(route.sourceRoot)
+                                navigation.select(selection.copy(dayId = requireNotNull(result.entityId), eventId = null), route.sourceRoot)
                                 close()
                             }
-                        }
+                        }, Modifier.fillMaxWidth(), enabled = !workspaceBusy && name.isNotBlank())
                         if (targetDay != null) {
-                            Action("重命名当天") { if (name.isNotBlank()) finish(actions.updateDay(target.getString("id"), targetDay.getString("id"), name)) }
-                            if (targetDays.size > 1) Action("移除当天，地点转入未排期") { finish(actions.removeDay(target.getString("id"), targetDay.getString("id"))) }
+                            val dayId = targetDay.getString("id")
+                            LibraryActionRow("重命名当天", WarmIcons.edit,
+                                { finish(actions.updateDay(targetId, dayId, name)) },
+                                enabled = !workspaceBusy && name.isNotBlank(), showChevron = true)
+                            if (targetDays.size > 1) LibraryActionRow("移除当天，地点转入未排期", WarmIcons.trash,
+                                {
+                                    if (report(actions.removeDay(targetId, dayId))) {
+                                        val remaining = targetDays.first { it.getString("id") != dayId }.getString("id")
+                                        navigation.replaceRemovedDay(targetId, dayId, remaining)
+                                        close()
+                                    }
+                                },
+                                enabled = !workspaceBusy, showChevron = true)
                         }
                     }
-                    if (route.screen == JournalScreen.TripManagement && target != null) {
+                    if (!editingDays && target != null) {
                         WarmInput(city, { city = it }, "城市")
-                        Action("保存城市") {
+                        LibraryActionRow("保存城市", WarmIcons.check, {
                             finish(actions.updateTrip(target.getString("id"), city = city.takeIf { it != initialCity }))
-                        }
-                        Action("修改封面") {
+                        }, enabled = !workspaceBusy, showChevron = true)
+                        LibraryActionRow("修改封面", LibraryIcons.photo, {
                             if (!mediaOpening) {
                                 mediaOpening = true
                                 scope.launch {
@@ -1181,12 +1214,22 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                                     finally { mediaOpening = false }
                                 }
                             }
-                        }
-                        if (route.dayId != "") Action("时间安排") { navigation.open(JournalScreen.Assessment, route.tripId, route.dayId) }
-                        Action("管理日期") { navigation.open(JournalScreen.Days, route.tripId, route.dayId) }
-                        Action("工具") { navigation.open(JournalScreen.Tools, route.tripId, route.dayId) }
-                        Action("导出与分享") { navigation.open(JournalScreen.Share, route.tripId, route.dayId) }
-                        Action("删除这条路线") { navigation.open(JournalScreen.DeleteTrip, route.tripId, route.dayId) }
+                        }, enabled = !workspaceBusy && !mediaOpening, showChevron = true)
+                        if (route.dayId != "") LibraryActionRow("时间安排", WarmIcons.clock,
+                            { navigation.open(JournalScreen.Assessment, route.tripId, route.dayId) },
+                            enabled = !workspaceBusy, showChevron = true)
+                        LibraryActionRow("管理日期", WarmIcons.trip,
+                            { navigation.open(JournalScreen.Days, route.tripId, route.dayId) },
+                            enabled = !workspaceBusy, showChevron = true)
+                        LibraryActionRow("工具", WarmIcons.settings,
+                            { navigation.open(JournalScreen.Tools, route.tripId, route.dayId) },
+                            enabled = !workspaceBusy, showChevron = true)
+                        LibraryActionRow("导出与分享", LibraryIcons.share,
+                            { navigation.open(JournalScreen.Share, route.tripId, route.dayId) },
+                            enabled = !workspaceBusy, showChevron = true)
+                        LibraryActionRow("删除这条路线", WarmIcons.trash,
+                            { navigation.open(JournalScreen.DeleteTrip, route.tripId, route.dayId) },
+                            enabled = !workspaceBusy, showChevron = true)
                     }
                 }
             }
@@ -1211,10 +1254,11 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     }
                 }
             }
-            JournalScreen.Tools -> DialogPage("行程工具", ::close) {
+            JournalScreen.Tools -> {
                 val entryKey = coreHandoffEntry(route)
                 val request = entryKey?.let(replacement::handoff)
-                if (request != null) {
+                val managedTrip = route.sourceRoute == JournalScreen.TripManagement.pageId
+                if (request != null) DialogPage("行程工具", ::close) {
                     if (message.isNotEmpty()) Text(message, color = clay)
                     when (request.workspaceOperation()) {
                         AgentWorkspaceOperation.importJson -> Action("导入工作区 JSON") { pickCoreFile(entryKey) }
@@ -1227,29 +1271,46 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                         }
                         else -> error("Not a core workspace handoff")
                     }
-                    return@DialogPage
+                } else {
+                    @Composable
+                    fun tool(label: String, icon: ImageVector, action: () -> Unit) {
+                        if (managedTrip) LibraryActionRow(label, icon, action, enabled = !workspaceBusy, showChevron = true)
+                        else Action(label, action)
+                    }
+                    val toolsContent: @Composable ColumnScope.() -> Unit = {
+                        if (!managedTrip) tool("服务配置", WarmIcons.settings) { navigation.open(JournalScreen.Services) }
+                        tool("新建路线", WarmIcons.plus) { navigation.open(JournalScreen.NewTrip) }
+                        if (managedTrip) tool("AI 攻略", WarmIcons.explore) { navigation.open(JournalScreen.Guide) }
+                        tool("导出与分享", LibraryIcons.share) {
+                            if (managedTrip) navigation.open(JournalScreen.Share, route.tripId, route.dayId)
+                            else navigation.open(JournalScreen.Share)
+                        }
+                        if (target != null) tool("修改路线", WarmIcons.edit) {
+                            if (managedTrip) navigation.open(JournalScreen.TripSettings, route.tripId, route.dayId)
+                            else navigation.open(JournalScreen.TripSettings)
+                        }
+                        if (managedTrip) tool("服务配置", WarmIcons.settings) { navigation.open(JournalScreen.Services) }
+                        else tool("AI 攻略", WarmIcons.explore) { navigation.open(JournalScreen.Guide) }
+                        tool("备份与恢复", LibraryIcons.restore) { openBackup() }
+                        tool("导入工作区 JSON", LibraryIcons.file) { pickCoreFile() }
+                        tool("导出工作区 JSON", LibraryIcons.download) { sendFile.launch("随行手账.json") }
+                        tool("系统分享 JSON", LibraryIcons.share) {
+                            val file = File(ctx.cacheDir, "shared/随行手账.json")
+                            file.parentFile!!.mkdirs()
+                            try {
+                                writeAtomic(file, export(workspace))
+                                val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", file)
+                                ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("application/json")
+                                    .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "分享可编辑行程"))
+                            } catch (_: IOException) { message = "分享失败，请重试" }
+                        }
+                        if (store.restoreFile.exists()) tool("恢复上次导入前的工作区", LibraryIcons.restore) { previewCoreRecovery() }
+                    }
+                    if (managedTrip) {
+                        BackHandler { close() }
+                        WarmFormPage("行程工具", onBack = ::close, centerTitle = true, content = toolsContent)
+                    } else DialogPage("行程工具", ::close, body = toolsContent)
                 }
-                Action("服务配置") { navigation.open(JournalScreen.Services) }
-                Action("新建路线") { navigation.open(JournalScreen.NewTrip) }
-                Action("导出与分享") { navigation.open(JournalScreen.Share) }
-                if (target != null) {
-                    Action("修改路线") { navigation.open(JournalScreen.TripSettings) }
-                }
-                Action("AI 攻略") { navigation.open(JournalScreen.Guide) }
-                Action("备份与恢复") { openBackup() }
-                Action("导入工作区 JSON") { pickCoreFile() }
-                Action("导出工作区 JSON") { sendFile.launch("随行手账.json") }
-                Action("系统分享 JSON") {
-                    val file = File(ctx.cacheDir, "shared/随行手账.json")
-                    file.parentFile!!.mkdirs()
-                    try {
-                        writeAtomic(file, export(workspace))
-                        val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", file)
-                        ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("application/json")
-                            .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "分享可编辑行程"))
-                    } catch (_: IOException) { message = "分享失败，请重试" }
-                }
-                if (store.restoreFile.exists()) Action("恢复上次导入前的工作区") { previewCoreRecovery() }
             }
         }
     }

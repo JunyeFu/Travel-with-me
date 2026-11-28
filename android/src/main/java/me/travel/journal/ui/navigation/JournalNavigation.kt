@@ -83,6 +83,18 @@ class JournalNavigation {
     fun replacePlan(screen: JournalScreen, tripId: String, dayId: String?) {
         stack = stack.dropLast(1) + current!!.copy(screen = screen, tripId = tripId, dayId = dayId, eventId = null, transportLeg = null)
     }
+    fun replaceRemovedDay(tripId: String, removedDayId: String, remainingDayId: String) {
+        stack = stack.map { route ->
+            if (route.tripId == tripId && route.dayId == removedDayId && route.eventId == null)
+                route.copy(dayId = remainingDayId, transportLeg = null)
+            else route
+        }
+        selections = selections.mapValues { (_, selected) ->
+            if (selected.tripId == tripId && selected.dayId == removedDayId)
+                selected.copy(dayId = remainingDayId, eventId = null)
+            else selected
+        }
+    }
 
     fun open(screen: JournalScreen, tripId: String? = selection.tripId, dayId: String? = selection.dayId,
         eventId: String? = null, conversationId: String? = selection.conversationId, mediaSessionId: String? = null,
