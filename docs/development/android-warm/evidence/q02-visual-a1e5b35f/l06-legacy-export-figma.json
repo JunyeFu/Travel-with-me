@@ -1,0 +1,343 @@
+{
+  "file": "p0ZtgkFgjlkdpqworzqkjr",
+  "method": "Figma live node inspection, action and overlay-stack replay, plus visual render of dedicated legacy export options",
+  "wire": {
+    "frames": {
+      "290:5874": "1002:2920",
+      "279:6730": "1002:2929",
+      "279:6761": "1002:2963",
+      "279:6830": "1002:3066",
+      "824:7321": "1002:3173",
+      "842:7427": "1002:3180",
+      "842:7458": "1002:3187",
+      "842:7466": "1002:3195",
+      "754:7279": "1002:3265"
+    },
+    "controls": [
+      [
+        "1002:2923",
+        "Action/D51.primary"
+      ],
+      [
+        "1002:2925",
+        "Action/D51.secondary"
+      ],
+      [
+        "1002:2927",
+        "Action/D51.largeSafe"
+      ],
+      [
+        "1002:2931",
+        "Action/A_EXPORT.back"
+      ],
+      [
+        "1002:2933",
+        "Action/A_EXPORT.moreFile"
+      ],
+      [
+        "1002:2961",
+        "Action/A_EXPORT.save"
+      ],
+      [
+        "1002:2962",
+        "Action/A_EXPORT.share"
+      ],
+      [
+        "1002:3063",
+        "Action/A_SAVED.return"
+      ],
+      [
+        "1002:3064",
+        "Action/A_SAVED.back"
+      ],
+      [
+        "1002:3065",
+        "Action/A_SAVED.share"
+      ],
+      [
+        "1002:3163",
+        "Action/A_SHARE.copy"
+      ],
+      [
+        "1002:3165",
+        "Action/A_SHARE.done"
+      ],
+      [
+        "1002:3168",
+        "Action/A_SHARE.back"
+      ],
+      [
+        "1002:3169",
+        "Action/A_SHARE.system"
+      ],
+      [
+        "1002:3178",
+        "Action/A_SHARE_SYSTEM.cancel"
+      ],
+      [
+        "1002:3181",
+        "点击菜单外关闭"
+      ],
+      [
+        "1002:3183",
+        "Action/A_EXPORT.saveToFile"
+      ],
+      [
+        "1002:3190",
+        "Action/D32-D35.primary"
+      ],
+      [
+        "1002:3192",
+        "Action/D32-D35.secondary"
+      ],
+      [
+        "1002:3194",
+        "Action/A_EXPORT.saveDestination.back"
+      ],
+      [
+        "1002:3262",
+        "Action/A_SAVED.return"
+      ],
+      [
+        "1002:3263",
+        "Action/A_SAVED.back"
+      ],
+      [
+        "1002:3264",
+        "Action/A_SAVED.share"
+      ],
+      [
+        "1002:3329",
+        "Action/A_SHARE.copy"
+      ],
+      [
+        "1002:3331",
+        "Action/A_SHARE.done"
+      ],
+      [
+        "1002:3334",
+        "Action/A_SHARE.back"
+      ],
+      [
+        "1002:3335",
+        "Action/A_SHARE.system"
+      ]
+    ],
+    "entry": [
+      "42:1961",
+      "1002:2920"
+    ],
+    "legacyMenu": "7:1939"
+  },
+  "replay": {
+    "page": "0:1",
+    "controls": 23,
+    "frames": {
+      "menu": "7:1939",
+      "option": "1002:2920",
+      "preview": "1002:2929",
+      "album": "1002:2963",
+      "share": "1002:3066",
+      "sys": "1002:3173",
+      "more": "1002:3180",
+      "picker": "1002:3187",
+      "receipt": "1002:3195",
+      "fileShare": "1002:3265"
+    },
+    "clips": [
+      {
+        "id": "1002:2934",
+        "components": [
+          "990:7658",
+          "995:7658"
+        ]
+      },
+      {
+        "id": "1002:2968",
+        "components": [
+          "990:7658",
+          "995:7658"
+        ]
+      },
+      {
+        "id": "1002:3071",
+        "components": [
+          "990:7658",
+          "995:7658"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "trigger": "7:697",
+        "name": "五一北京行程",
+        "filename": "五一北京行程.png",
+        "checks": [
+          "preview cancel",
+          "native share style cancel",
+          "album receipt back",
+          "album receipt complete",
+          "dismiss file menu",
+          "cancel file picker",
+          "share and close file receipt",
+          "file receipt complete"
+        ]
+      },
+      {
+        "trigger": "7:715",
+        "name": "杭州两天慢旅行",
+        "filename": "杭州两天慢旅行.png",
+        "checks": [
+          "preview cancel",
+          "native share style cancel",
+          "album receipt back",
+          "album receipt complete",
+          "dismiss file menu",
+          "cancel file picker",
+          "share and close file receipt",
+          "file receipt complete"
+        ]
+      }
+    ]
+  },
+  "scope": {
+    "scope": "VariableID:1005:7791",
+    "legacyTitle": "导出行程",
+    "legacyProps": {
+      "说明#290:3": {
+        "type": "TEXT",
+        "value": "整条行程"
+      },
+      "标题#290:2": {
+        "boundVariables": {
+          "value": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:981:2815"
+          }
+        },
+        "type": "TEXT",
+        "value": "五一北京行程"
+      }
+    },
+    "warmProps": {
+      "说明#290:3": {
+        "boundVariables": {
+          "value": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:1005:7791"
+          }
+        },
+        "type": "TEXT",
+        "value": "按当天活动和交通生成长图。生成后可预览、保存到相册或存为文件。"
+      },
+      "标题#290:2": {
+        "boundVariables": {
+          "value": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:988:7658"
+          }
+        },
+        "type": "TEXT",
+        "value": "五一北京行程 · Day 3"
+      }
+    },
+    "affectedSources": [
+      "264:3152",
+      "279:5488",
+      "279:8451",
+      "354:6144",
+      "296:5963",
+      "675:6909",
+      "675:6952"
+    ]
+  },
+  "filename": {
+    "label": "754:7342",
+    "bound": "VariableID:991:7660",
+    "resets": [
+      "824:7412",
+      "824:7418",
+      "842:7605"
+    ],
+    "manual": "842:7535"
+  },
+  "final": {
+    "newFrames": [
+      [
+        "1002:2920",
+        "行程菜单导出 · 生成选项"
+      ],
+      [
+        "1002:2929",
+        "行程菜单导出 · 长图预览"
+      ],
+      [
+        "1002:2963",
+        "行程菜单导出 · 相册回执"
+      ],
+      [
+        "1002:3066",
+        "行程菜单导出 · 分享面板"
+      ],
+      [
+        "1002:3173",
+        "行程菜单导出 · 系统分享"
+      ],
+      [
+        "1002:3180",
+        "行程菜单导出 · 文件操作"
+      ],
+      [
+        "1002:3187",
+        "行程菜单导出 · 选择文件位置"
+      ],
+      [
+        "1002:3195",
+        "行程菜单导出 · 文件回执"
+      ],
+      [
+        "1002:3265",
+        "行程菜单导出 · 文件回执分享"
+      ]
+    ],
+    "scope": "整条行程",
+    "filename": [
+      "754:7342",
+      "VariableID:991:7660"
+    ],
+    "fixed": [
+      {
+        "id": "824:7412",
+        "filename": "北京行程 Day 3.png"
+      },
+      {
+        "id": "824:7418",
+        "filename": "北京行程 Day 3.png"
+      },
+      {
+        "id": "842:7605",
+        "filename": "北京行程 Day 3.png"
+      },
+      {
+        "id": "842:7535",
+        "filename": "from current export"
+      }
+    ]
+  },
+  "remaining": [
+    "Prototype export settings demonstrate the whole-trip choice and use the existing large-text card. Arbitrary trip and native export toggle inputs are still confirmed on Android.",
+    "Formal geographic basemap and latest signed-device validation remain open."
+  ],
+  "nativeEvidence": [
+    "l06-beijing-export-figma.json",
+    "l06-media-return-8ed0a4ef.json"
+  ],
+  "screenshot": {
+    "file": "l06-legacy-export-options-figma.png",
+    "sha256": "788cbd6a9f7a5cee27275a4d3445dc59f648a54dd32fe62d6a5bbdac92bec5a4",
+    "dimensions": [
+      600,
+      1500
+    ]
+  }
+}
