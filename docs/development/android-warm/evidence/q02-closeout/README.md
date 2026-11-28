@@ -26,3 +26,15 @@ Android 15 的 TravelQa90Api35。使用标准 Debug APK，从行程 Day 3 打开
 - 原型的导入参数额外展示了「不选择模型」，该操作用于模拟留空后的演示分支。当前 Kotlin 通过清空实际模型字段并点「完成」执行该路径。已登记原型正常画板和演示按钮之间的差异。[Figma 导入参数](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644)
 
 [同候选 67 个入口的最后一批截图与回程](media-and-conditions/README.md)
+
+## 探索键盘修后包复跑
+
+来源提交 `5977fe65df7575169fbb6fe482ba7a44a0aa899a`。在 TravelQa90Api35 Android 15 模拟器的 360dp／100% 档回读实际安装件，SHA-256 为 `5a3f5518880a394570679d8691fee16d7c9f4a77afd7dff4db0a6fa9e059e6e0`。54 个常规页面、10 个行程库补充页面和 3 个指定条件态共 **67/67** 到达。凭据页使用 Android 安全窗口的控件树核对，其他入口索引保存截图摘要。
+
+- 六个入口首次匹配失败，分批通过控件树定位后补拍四张菜单及设置页、[预约与固定时间](fixed-appointment.png)和日期与时间页。每批复验后恢复原应用数据和原 APK。
+- 探索快捷提示填入原输入框，键盘显示且内容未发送。系统返回先收起键盘并保留草稿。[实拍](fixed-explore-keyboard.png) · [两档键盘专项](explore-keyboard-back/README.md)
+- 实际触发系统选图、返回原封面设置、以当前包生成预览图、相册字节回读、分享回程、高德未安装的交接回程。过期时间评估保留路段、压住旧结果，未核实起点继续阻止交接。
+
+[修后包逐页证据索引](fixed-candidate-page-entries.json)
+
+本轮覆盖的是实际页面入口与上述操作。逐控件绑定、适用视觉差异、完整的读屏操作和其它协作者在最终同包上的真机复验仍按 #41 的原条件登记。
