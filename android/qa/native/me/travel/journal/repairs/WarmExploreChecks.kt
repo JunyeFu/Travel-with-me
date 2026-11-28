@@ -174,7 +174,7 @@ object WarmExploreChecks {
             summary = "实际评估", completionSeconds = AssessmentRange(34200.0, 34800.0), deadlineSeconds = 39600.0, marginSeconds = AssessmentRange(4800.0, 5400.0))
         val (ac, av) = card("getDayAssessment", obj("status" to "completed", "data" to assessment.toJson()))
         val fields = exploreCardContent(ac, av).fields
-        check("assessment-uses-actual-seconds-array", fields.any { it.label == "预计结束" && it.value == "09:30–09:40" } && fields.any { it.label == "可用余量" && it.value == "80分钟–90分钟" })
+        check("assessment-uses-actual-seconds-array", fields.any { it.label == "预计结束" && it.value == "09:30–09:40" } && fields.any { it.label == "可用余量" && it.value == "80–90 分钟" })
         val stale = av.copy(dataJson = obj("status" to "completed", "data" to assessment.copy(latest = false, missing = listOf("道路已变化")).toJson()).toString())
         check("stale-assessment-hides-completion", exploreCardContent(ac, stale).fields.none { it.label == "预计结束" } && exploreCardContent(ac, stale).fields.any { it.value == "道路已变化" })
         val (fc, fv) = card("getDayAssessment", obj("status" to "failed", "message" to "请先选择具体日期"))
@@ -450,6 +450,20 @@ object WarmExploreChecks {
                 "scope" to "synthetic native UI seed; normal app same authority; layout reply is synthetic; no supplier/system UI").toString(), Charsets.UTF_8)
             result.getJSONObject(result.length() - 1).put("uiSeedDirectory", g.directory.absolutePath)
         } finally { g.close() }
+        val transition = ExploreStreamReveal()
+        val graphemes = listOf(1, 6, 7)
+        val emojiText = "一👩‍💻二"
+        val startGlyph = transition.frame(emojiText, graphemes, 0)
+        val beforeNext = transition.frame(emojiText, graphemes, 29_999_999)
+        val nextGlyph = transition.frame(emojiText, graphemes, 30_000_000)
+        val thirdGlyph = transition.frame(emojiText, graphemes, 60_000_000)
+        val settledFirst = transition.frame(emojiText, graphemes, 90_000_000)
+        val settledAll = transition.frame(emojiText, graphemes, 150_000_000)
+        check("stream-reveals-graphemes-with-30ms-stagger-and-90ms-clarity",
+            startGlyph.text == "一" && startGlyph.spanStyles.single().item.shadow?.blurRadius == 6f &&
+                beforeNext.text == "一" && nextGlyph.text == "一👩‍💻" && thirdGlyph.text == emojiText &&
+                settledFirst.spanStyles.none { it.start == 0 } && settledAll.spanStyles.isEmpty())
+        val releaseSecondChunk = CountDownLatch(1)
         val releaseStream = CountDownLatch(1)
         var nativeCall: Call? = null
         val streamingHttp = OkHttpClient.Builder().addInterceptor { chain ->
@@ -460,16 +474,24 @@ object WarmExploreChecks {
                 private var part = 0
                 private val input = object : Source {
                     override fun read(sink: Buffer, byteCount: Long): Long {
-                        if (part > 1) return -1
-                        val value = if (part++ == 0) frame("受控流式分片") else {
-                            releaseStream.await(15, TimeUnit.SECONDS)
-                            if (chain.call().isCanceled()) throw IOException("controlled call cancelled")
-                            frame("后续分片") + frame("", "stop") + "data: [DONE]\n\n"
+                        if (part > 2) return -1
+                        val value = when (part++) {
+                            0 -> frame("受控流式分片")
+                            1 -> {
+                                releaseSecondChunk.await(15, TimeUnit.SECONDS)
+                                if (chain.call().isCanceled()) throw IOException("controlled call cancelled")
+                                frame("后续分片👩‍💻")
+                            }
+                            else -> {
+                                releaseStream.await(15, TimeUnit.SECONDS)
+                                if (chain.call().isCanceled()) throw IOException("controlled call cancelled")
+                                frame("", "stop") + "data: [DONE]\n\n"
+                            }
                         }
                         return value.toByteArray(Charsets.UTF_8).size.toLong().also { sink.writeUtf8(value) }
                     }
                     override fun timeout() = Timeout.NONE
-                    override fun close() { releaseStream.countDown() }
+                override fun close() { releaseSecondChunk.countDown(); releaseStream.countDown() }
                 }.buffer()
                 override fun contentType() = "text/event-stream".toMediaType()
                 override fun contentLength() = -1L
@@ -479,6 +501,24 @@ object WarmExploreChecks {
         }.build()
         val streamed = Graph(app, streamingHttp)
         var activity: ComponentActivity? = null
+        fun visibleNode(label: String): AccessibilityNodeInfo? {
+            fun find(node: AccessibilityNodeInfo): AccessibilityNodeInfo? {
+                if (node.isVisibleToUser && (node.text?.toString() == label ||
+                        node.contentDescription?.endsWith(" · $label") == true)) return node
+                for (idx in 0 until node.childCount) node.getChild(idx)?.let { find(it)?.let { box -> return box } }
+                return null
+            }
+            return instrumentation?.uiAutomation?.rootInActiveWindow?.let(::find)
+        }
+        fun visibleBounds(label: String) = visibleNode(label)?.let { Rect().also(it::getBoundsInScreen) }
+        fun saveScreenshot(name: String) {
+            val screenshot = requireNotNull(instrumentation?.uiAutomation?.takeScreenshot())
+            try {
+                File(app.filesDir, name).outputStream().use { output ->
+                    kotlin.check(screenshot.compress(Bitmap.CompressFormat.PNG, 100, output))
+                }
+            } finally { screenshot.recycle() }
+        }
         try {
             streamed.credentials.writeCredential(Provider.DeepSeek, "synthetic-stream-only")
             streamed.bind()
@@ -505,36 +545,79 @@ object WarmExploreChecks {
             until { streamed.runner.state.value[id]?.text == "受控流式分片" }
             check("real-runner-stream-reaches-visible-projection", visibleStream(streamed.conversation(), streamed.runner.state.value[id]) == "受控流式分片")
             if (instrumentation != null) {
-                val automation = instrumentation.uiAutomation
-                fun visibleBounds(label: String): Rect? {
-                    fun find(node: AccessibilityNodeInfo): Rect? {
-                        if (node.isVisibleToUser && node.text?.toString() == label) return Rect().also(node::getBoundsInScreen)
-                        for (idx in 0 until node.childCount) node.getChild(idx)?.let { find(it)?.let { box -> return box } }
-                        return null
-                    }
-                    return automation.rootInActiveWindow?.let(::find)
-                }
-                until { visibleBounds("受控流式分片") != null && visibleBounds("发送原文仍有记录") != null && visibleBounds("停止") != null }
+                until { listOf("受控流式分片", "发送原文仍有记录", "停止", "我的消息", "助手消息").all { visibleBounds(it) != null } }
                 val incoming = requireNotNull(visibleBounds("受控流式分片"))
                 val outgoing = requireNotNull(visibleBounds("发送原文仍有记录"))
-                check("stream-actual-role-bubbles", incoming.centerX() < outgoing.centerX() && outgoing.top < incoming.top)
-                val screenshot = requireNotNull(automation.takeScreenshot())
-                try {
-                    File(app.filesDir, "qa-ui68-stream.png").outputStream().use { output ->
-                        kotlin.check(screenshot.compress(Bitmap.CompressFormat.PNG, 100, output))
-                    }
-                } finally { screenshot.recycle() }
+                val assistantName = requireNotNull(visibleBounds("助手消息"))
+                val userName = requireNotNull(visibleBounds("我的消息"))
+                check("stream-actual-role-bubbles", assistantName.centerX() < userName.centerX() &&
+                    outgoing.top < incoming.top && incoming.left >= assistantName.left && outgoing.right <= userName.right)
+                saveScreenshot("qa-ui68-stream.png")
+                releaseSecondChunk.countDown()
+                val twoChunks = "受控流式分片后续分片👩‍💻"
+                until { visibleBounds(twoChunks) != null }
+                check("second-sse-fragment-visible-in-original-thread",
+                    streamed.runner.state.value[id]?.text == twoChunks && streamed.vm.state.conversationId == id)
+                var stop = visibleNode("停止")
+                while (stop != null && !stop.isClickable) stop = stop.parent
+                check("stop-is-clicked-in-the-production-composer",
+                    stop?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true)
+            } else {
+                withContext(Dispatchers.Main) { streamed.vm.stop() }
             }
-            withContext(Dispatchers.Main) { streamed.vm.stop() }
             until { nativeCall?.isCanceled() == true }
+            releaseSecondChunk.countDown()
             releaseStream.countDown()
             until { !streamed.vm.state.busy && streamed.runner.state.value[id]?.phase == AgentPhase.cancelled }
             check("vm-stop-cancels-stream-and-keeps-saved-user-message", streamed.conversation().messages.any { it.text == "发送原文仍有记录" } &&
                 streamed.conversation().messages.none { it.role == ConversationRole.assistant && it.text.contains("后续分片") } &&
                 visibleStream(streamed.conversation(), streamed.runner.state.value[id]).isEmpty())
+            if (instrumentation != null) {
+                val tripTitle = "北京春日慢旅行跨区散步和公共交通安排"
+                val assessmentTrip = WarmAssessmentChecks.fixture().put("title", tripTitle)
+                val fixture = obj("trips" to JSONArray().put(assessmentTrip), "activeTripId" to "trip")
+                kotlin.check(streamed.workspace.replace(JSONObject(export(fixture)), saveRestorePoint = false).accepted)
+                val target = ConversationContext("trip", "day")
+                val assessmentId = streamed.conversations.create("合成评估会话", target).entityId!!
+                until { streamed.vm.state.conversationId == assessmentId }
+                val toolInput = obj("tripId" to "trip", "dayId" to "day")
+                val assessmentCard = streamed.call("evaluateDay", toolInput)
+                val metricLabels = listOf("预计结束", "目标结束", "可用余量")
+                until { visibleBounds("11:00") != null && metricLabels.all { visibleBounds(it) != null } }
+                val metrics = metricLabels.map { requireNotNull(visibleBounds(it)) }
+                val fontScale = app.resources.configuration.fontScale
+                val sequential = metrics.zipWithNext()
+                check("live-assessment-row-or-stack", if (fontScale > 1.3f) sequential.all { (a, b) -> a.top < b.top && a.left == b.left }
+                    else sequential.all { (a, b) -> a.left < b.left })
+                saveScreenshot("qa-card22-assessment-before.png")
+                kotlin.check(streamed.workspace.mutate { next ->
+                    next.getJSONArray("trips").getJSONObject(0).getJSONArray("days").getJSONObject(0)
+                        .getJSONObject("plan").getJSONObject("end").put("minute", 668)
+                    MutationStatus.applied
+                }.accepted)
+                until { visibleBounds("11:08") != null && visibleBounds("11:00") == null }
+                check("existing-assessment-card-refreshes-actual-deadline",
+                    streamed.conversation().cards.single().id == assessmentCard.id && streamed.vm.state.conversationId == assessmentId)
+                instrumentation.uiAutomation.waitForIdle(180, 2000)
+                saveScreenshot("qa-card22-assessment-after.png")
+
+                val fileId = streamed.conversations.create("合成长图文件会话", target).entityId!!
+                until { streamed.vm.state.conversationId == fileId }
+                val fileCard = streamed.call("renderLongImage", toolInput.put("notes", true)
+                    .put("transport", true).put("unscheduled", false))
+                val fileName = "$tripTitle.png"
+                val buttons = listOf("预览", "保存图片", "分享")
+                until { visibleBounds(fileName) != null && buttons.all { visibleBounds(it) != null } }
+                val nameNode = requireNotNull(visibleNode(fileName))
+                val file = requireNotNull(streamed.vm.cardTarget(fileCard, "preview-artifact")?.artifact)
+                val positions = buttons.map { requireNotNull(visibleBounds(it)) }
+                check("real-png-card-keeps-filename-and-reachable-actions", nameNode.text.toString() == file.displayName &&
+                    file.mimeType == "image/png" && positions.zipWithNext().none { (a, b) -> Rect.intersects(a, b) })
+                saveScreenshot("qa-card22-png.png")
+            }
         } finally {
             activity?.let { rendered -> withContext(Dispatchers.Main) { rendered.finish() } }
-            releaseStream.countDown(); streamed.close()
+            releaseSecondChunk.countDown(); releaseStream.countDown(); streamed.close()
             streamingHttp.connectionPool.evictAll(); streamingHttp.dispatcher.executorService.shutdown()
         }
         return@runBlocking result

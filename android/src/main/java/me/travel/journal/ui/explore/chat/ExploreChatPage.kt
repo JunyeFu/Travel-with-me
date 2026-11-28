@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -29,15 +30,18 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
@@ -105,6 +109,10 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
     val scope = rememberCoroutineScope()
     val entries = remember(conversation) { conversation?.let(::exploreEntries).orEmpty() }
     val stream = conversation?.let { visibleStream(it, currentProgress) }.orEmpty()
+    val revealedStream = if (stream.isEmpty()) AnnotatedString("") else {
+        key(conversation?.id, currentProgress?.runId) { revealExploreStream(stream) }
+    }
+    val focusManager = LocalFocusManager.current
     val positions = rememberSaveableStateHolder()
     val user = remember(profileRaw) { profiles.profile(ProfileRole.user) }
     val assistant = remember(profileRaw) { profiles.profile(ProfileRole.assistant) }
@@ -117,7 +125,9 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
         }
     }
     fun open(request: AgentSystemRequest) { scope.launch { openRequest(request) } }
-    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding().testTag("explore-chat")) {
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding()
+        .pointerInput(focusManager) { detectTapGestures { focusManager.clearFocus() } }
+        .testTag("explore-chat")) {
         WarmTopBar("探索", onBack = onBack?.let { back -> { model.leavePresentation(); back() } }) {
             WarmIconButton(ChatIcons.history, "会话历史", { model.leavePresentation(); onHistory() })
             WarmIconButton(ItineraryIcons.settings, "助手设置", { model.leavePresentation(); onSettings() })
@@ -126,7 +136,7 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
             remember(core) { workspace.snapshot() }, Modifier.padding(horizontal = 16.dp), compact = true)
         Box(Modifier.weight(1f).fillMaxWidth().padding(top = 8.dp, bottom = 8.dp).clipToBounds()) {
             positions.SaveableStateProvider(conversation?.id.orEmpty()) {
-                ExploreMessageViewport(entries.size, stream.length, currentProgress?.phase) {
+                ExploreMessageViewport(entries.size, revealedStream.length, currentProgress?.phase) {
                     if (archive == null) item { Text("会话文件无法读取，原文件已保留", style = MaterialTheme.typography.bodyLarge) }
                     else if (conversation == null) item {
                         WarmActionButton("新建会话", model::newConversation, Modifier.fillMaxWidth(), enabled = !controlsLocked)
@@ -158,8 +168,8 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
                             }
                         }
                     }
-                    if (stream.isNotEmpty()) item(key = "stream") {
-                        ExploreMessage(stream, assistant, false, bubbleColors, assets, selectable = false)
+                    if (revealedStream.isNotEmpty()) item(key = "stream") {
+                        ExploreMessage("", assistant, false, bubbleColors, assets, selectable = false, revealed = revealedStream)
                     }
                     currentProgress?.let { p -> item(key = "progress") {
                         val label = when (p.phase) {
@@ -211,7 +221,9 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
         }
         WarmFormPage("行程文本", onBack = closeText, actions = {
             WarmActionButton("放入消息", model::useComposedText, Modifier.fillMaxWidth(), enabled = s.compose.isNotBlank())
-        }) { OutlinedTextField(s.compose, model::compose, Modifier.fillMaxWidth().heightIn(min = 240.dp), label = { Text("输入或粘贴行程文本") }) }
+        }) {
+            WarmInput(s.compose, model::compose, "输入或粘贴行程文本", minHeight = 240.dp)
+        }
     }
 }
 
@@ -273,7 +285,7 @@ private fun ExploreMessageViewport(entryCount: Int, streamLength: Int, phase: Ag
         lastContentRevision = contentRevision
         if (follow) {
             val last = list.layoutInfo.totalItemsCount - 1
-            if (reduced) list.scrollToItem(last) else list.animateScrollToItem(last)
+            if (reduced || streamLength != 0) list.scrollToItem(last) else list.animateScrollToItem(last)
         }
     }
     LazyColumn(Modifier.fillMaxSize().nestedScroll(scrollIntent).testTag("explore-messages"), state = list,
@@ -283,7 +295,7 @@ private fun ExploreMessageViewport(entryCount: Int, streamLength: Int, phase: Ag
 
 @Composable
 private fun ExploreMessage(text: String, identity: org.json.JSONObject?, isUser: Boolean, colors: ChatBubbleColors,
-    assets: AssetStore, selectable: Boolean) {
+    assets: AssetStore, selectable: Boolean, revealed: AnnotatedString? = null) {
     val avatar = exploreAvatar(identity)
     if (isUser) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -300,7 +312,7 @@ private fun ExploreMessage(text: String, identity: org.json.JSONObject?, isUser:
             MessageAvatar(avatar, false, assets)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 MessageName(identity, false)
-                ExploreBubble(text, colors.background(false), selectable)
+                ExploreBubble(text, colors.background(false), selectable, revealed)
             }
         }
     }

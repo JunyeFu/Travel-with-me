@@ -14,8 +14,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -27,6 +32,7 @@ import me.travel.journal.application.DayPlanService
 import me.travel.journal.data.*
 import me.travel.journal.objects
 import me.travel.journal.ui.components.*
+import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -57,17 +63,20 @@ fun ExploreCard(conversation: Conversation, card: ConversationCard, model: Explo
         if (receipt?.optString("fileType") == "PNG") {
             model.cardTarget(card, "preview-artifact")?.artifact?.let { ExplorePngThumbnail(it) }
         }
-        content.fields.forEach { field ->
-            if (content.kind == ExploreCardKind.assessment && field.label == "预计结束") {
-                Text(field.label, style = MaterialTheme.typography.bodySmall)
-                Text(field.value, style = MaterialTheme.typography.titleLarge)
-            } else WarmInfoRow(field.label, field.value)
+        val (metrics, fields) = content.fields.partition(ExploreField::assessmentMetric)
+        fields.forEach { field ->
+            if (content.kind == ExploreCardKind.file && field.label == "文件") {
+                ExploreFileName(field.value)
+            } else {
+                WarmInfoRow(field.label, field.value)
+            }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (metrics.isNotEmpty()) ExploreAssessmentMetrics(metrics)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             card.knownActions.forEach { action ->
                 val label = when (action) {
                     "open-trip" -> "查看行程"
-                    "open-day" -> "查看当天安排"
+                    "open-day" -> "查看时间评估"
                     "open-map" -> "查看地图"
                     "preview-artifact" -> "预览"
                     "save-artifact" -> if (receipt?.optJSONObject("artifact")?.optString("mimeType") == "image/png") "保存图片" else "保存"
@@ -91,7 +100,8 @@ fun ExploreCard(conversation: Conversation, card: ConversationCard, model: Explo
                             "share-artifact" -> model.artifactAction(card, action)
                             else -> model.cardTarget(card, action)?.let(onTarget) ?: model.message("原目标已失效")
                         }
-                    }, enabled = enabled && target != null, style = WarmActionStyle.tonal)
+                    }, modifier = if (action == "open-day") Modifier.fillMaxWidth() else Modifier,
+                        enabled = enabled && target != null, style = WarmActionStyle.tonal)
                 }
             }
         }
@@ -106,6 +116,45 @@ fun ExploreCard(conversation: Conversation, card: ConversationCard, model: Explo
         } else MoveDraftEventDialog(latest, { editing = null }) { eventId, dayId ->
             editing = null; model.moveDraftEvent(card, eventId, dayId)
         }
+    }
+}
+
+@Composable
+private fun ExploreAssessmentMetrics(metrics: List<ExploreField>) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val fontScale = LocalDensity.current.fontScale * LocalDisplayPreferences.current.fontScale
+        if (maxWidth >= 264.dp && fontScale <= 1.3f) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                metrics.forEach { ExploreAssessmentMetric(it, Modifier.weight(1f)) }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                metrics.forEach { ExploreAssessmentMetric(it, Modifier.fillMaxWidth()) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExploreAssessmentMetric(field: ExploreField, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(field.value, style = MaterialTheme.typography.headlineSmall.copy(lineBreak = LineBreak.Heading))
+        Text(field.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun ExploreFileName(name: String) {
+    val extensionStart = name.lastIndexOf('.')
+    val suffix = name.substring(extensionStart.coerceAtLeast(0))
+    // Keep the visible extension on one line without changing the accessible or exported name.
+    val display = if (extensionStart > 0 && suffix in setOf(".png", ".json", ".zip")) {
+        name.substring(0, extensionStart) + "\u200B" + suffix.toList().joinToString("\u2060")
+    } else name
+    Column {
+        Text("文件", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(display, Modifier.clearAndSetSemantics { text = AnnotatedString(name) },
+            style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph))
     }
 }
 

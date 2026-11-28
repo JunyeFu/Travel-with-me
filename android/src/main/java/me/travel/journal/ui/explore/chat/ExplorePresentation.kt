@@ -12,7 +12,7 @@ import kotlin.math.ceil
 import org.json.JSONObject
 
 enum class ExploreCardKind { trip, draft, candidate, change, cover, detail, transport, assessment, file, navigation, settings, confirmation, status }
-data class ExploreField(val label: String, val value: String)
+data class ExploreField(val label: String, val value: String, val assessmentMetric: Boolean = false)
 data class ExploreCardContent(val kind: ExploreCardKind, val title: String, val fields: List<ExploreField>, val assetId: String? = null)
 fun exploreAvatar(profile: JSONObject?): String? = profile.profileAvatarAssetId()
 
@@ -136,15 +136,21 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
         val complete = data.optString("availability") == "available" && data.optBoolean("latest") && data.optString("status") != "incomplete"
         add("结果", "summary")
         if (complete) {
-            data.optJSONArray("completionSeconds")?.let { fields += ExploreField("预计结束", "${dayClock(it.getDouble(0))}–${dayClock(it.getDouble(1))}") }
-            data.opt("deadlineSeconds")?.takeIf { it is Number }?.let { fields += ExploreField("目标结束", dayClock((it as Number).toDouble())) }
+            data.optJSONArray("completionSeconds")?.let {
+                val earliest = dayClock(it.getDouble(0))
+                val latest = dayClock(it.getDouble(1))
+                fields += ExploreField("预计结束", if (earliest == latest) earliest else "$earliest–$latest", assessmentMetric = true)
+            }
+            data.opt("deadlineSeconds")?.takeIf { it is Number }?.let {
+                fields += ExploreField("目标结束", dayClock((it as Number).toDouble()), assessmentMetric = true)
+            }
             data.optJSONArray("marginSeconds")?.let {
                 val lo = it.getDouble(0); val hi = it.getDouble(1)
-                fields += when {
+                fields += (when {
                     lo >= 0 -> ExploreField("可用余量", durationRange(lo, hi))
                     hi < 0 -> ExploreField("超时区间", durationRange(abs(hi), abs(lo)))
                     else -> ExploreField("余量／超时", "最多超时${duration(abs(lo))}，最多余量${duration(hi)}")
-                }
+                }).copy(assessmentMetric = true)
             }
         } else data.optJSONArray("missing")?.let { items -> for (i in 0 until items.length()) fields += ExploreField("待补", items.getString(i)) }
         if (fields.isEmpty()) fields += ExploreField("结果", card.text)
@@ -194,7 +200,13 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
     return ExploreCardContent(kind, title, fields, asset)
 }
 
-private fun durationRange(lo: Double, hi: Double) = if (lo == hi) duration(lo) else "${duration(lo)}–${duration(hi)}"
+private fun durationRange(lo: Double, hi: Double): String {
+    if (lo == hi) return duration(lo)
+    val lower = ceil(lo).toLong()
+    val upper = ceil(hi).toLong()
+    return if (lower % 60 == 0L && upper % 60 == 0L) "${lower / 60}–${upper / 60} 分钟"
+    else "${duration(lo)}–${duration(hi)}"
+}
 private fun duration(seconds: Double): String {
     val value = ceil(abs(seconds)).toLong()
     return if (value % 60 == 0L) "${value / 60}分钟" else "${value / 60}分${value % 60}秒"
