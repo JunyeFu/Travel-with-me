@@ -93,8 +93,11 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
         if (firstOpen && saveOnOpen) saveAlbum()
     }
     val ready = state.entryId == entryId
-    fun leave() { if (model.back(entryId)) close() }
     fun finish() { if (model.close(entryId)) close() }
+    fun leave() {
+        if (saveOnOpen && state.stage == ArtifactPageStage.saved) finish()
+        else if (model.back(entryId)) close()
+    }
     val request = model.systemRequest(entryId)
     val file = state.artifact
     val recorder by rememberUpdatedState(recordSave)
@@ -129,7 +132,13 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
     }
     Dialog(onDismissRequest = ::leave, properties = DialogProperties(usePlatformDefaultWidth = false,
         decorFitsSystemWindows = false, dismissOnBackPress = ready && !model.locked(), dismissOnClickOutside = false)) {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        val directSavePending = saveOnOpen && (!ready || state.busy)
+        val directReceipt = saveOnOpen && ready && (state.stage == ArtifactPageStage.saved || state.stage == ArtifactPageStage.share)
+        if (directSavePending || directReceipt) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                if (directSavePending) CircularProgressIndicator()
+            }
+        } else Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             if (!ready) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else if (state.stage == ArtifactPageStage.options) {
