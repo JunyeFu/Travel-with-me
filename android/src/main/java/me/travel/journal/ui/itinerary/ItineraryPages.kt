@@ -205,7 +205,7 @@ fun ItineraryHost(
             var minimum by rememberSaveable { mutableStateOf(draft.minimum) }
             var maximum by rememberSaveable { mutableStateOf(draft.maximum) }
             val minutes = KeyboardOptions(keyboardType = KeyboardType.Decimal)
-            ItineraryForm("自定义停留时长", modifier, onBack = ::back, topActions = {
+            ItineraryForm("自定义停留时长", modifier, onBack = ::back, visualTitle = "自定义停\u2060留\u2060时\u2060长", topActions = {
                 WarmActionButton("完成", { model.finishActivityDuration(minimum, maximum) }, style = WarmActionStyle.text)
             }) {
                 WarmInput(minimum, { minimum = it }, "最少停留（分钟）", singleLine = true, keyboardOptions = minutes)
@@ -485,14 +485,14 @@ private fun TimelineActivity(start: String, end: String?, event: JSONObject, loc
 
 @Composable
 private fun ItineraryForm(title: String, modifier: Modifier, onBack: () -> Unit, centered: Boolean = true,
-    horizontalPadding: Dp = 12.dp,
+    horizontalPadding: Dp = 12.dp, visualTitle: String = title,
     topActions: @Composable RowScope.() -> Unit = {}, actions: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit) {
     val focus = LocalFocusManager.current
     val preferences = LocalDisplayPreferences.current
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).windowInsetsPadding(WindowInsets.systemBars)
         .imePadding().pointerInput(focus) { detectTapGestures { focus.clearFocus() } }) {
-        if (centered) WarmCenteredTopBar(title, onBack, actions = topActions)
+        if (centered) WarmCenteredTopBar(title, onBack, visualTitle = visualTitle, actions = topActions)
         else WarmTopBar(title, onBack = onBack, actions = topActions)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
             .padding(start = horizontalPadding, end = horizontalPadding, top = 8.dp, bottom = 12.dp),
