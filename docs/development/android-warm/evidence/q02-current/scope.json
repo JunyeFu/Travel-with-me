@@ -6126,7 +6126,8 @@
         "screenshot": "41203a5/current-pages/A_TRANSPORT.png",
         "entryProof": "41203a5/page-entry.json"
       },
-      "visualDifferenceIssue": "https://github.com/JunyeFu/Travel-with-me/issues/25"
+      "visualDifferenceIssue": "https://github.com/JunyeFu/Travel-with-me/issues/25",
+      "targetedVisualAndNavigationEvidence": "transport-controls/README.md"
     },
     {
       "page": "A_RESULT",

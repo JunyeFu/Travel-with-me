@@ -34,6 +34,6 @@
 
 vivo Android 14 和隔离 Android 15 已回读同一 APK，SHA-256 033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33。vivo 重新走完三条样例，九段真实高德道路查询、相册逐字节、系统分享返回、高德单点预填和重启读回均通过。分享选择器打开后关闭。受控公开 POI 测试的数据已恢复。[当前候选三条现场回执](41203a5/vivo-three-journeys.json)
 
-[当前页面进入实图](41203a5/page-entry.json)记录从原生入口实际到达 29 个状态。[总台账](scope.json)分别维护入口、局部 Figma 对照和逐控件/绑定验收。行程、时间评估和裁剪预览的大字封面可参见 [#65 定向证据](cover-readability/README.md)。路段交通的 [修前 Figma](41203a5/figma-transport-before.png) 少两个 [实际控件](41203a5/current-pages/A_TRANSPORT.png)，已回填 [#25](https://github.com/JunyeFu/Travel-with-me/issues/25)。其余成套页面、明确返回和操作路径仍逐项核对。
+[当前页面进入实图](41203a5/page-entry.json)记录从原生入口实际到达 29 个状态。[总台账](scope.json)分别维护入口、局部 Figma 对照和逐控件/绑定验收。行程、时间评估和裁剪预览的大字封面可参见 [#65 定向证据](cover-readability/README.md)。路段交通遗漏的两个控件已在原型补齐，并点测改动及回程。[#25 定向补验](transport-controls/README.md)。其余成套页面、明确返回和操作路径仍逐项核对。
 
 Android 15 已实见 TalkBack 绿框聚焦「时间评估」。当前回执只覆盖目标聚焦和还原读屏设置，双击执行路径尚待验。[可访问性回执](41203a5/talkback-focus.json)。其他两名协作者的同包真机签收尚未收到。

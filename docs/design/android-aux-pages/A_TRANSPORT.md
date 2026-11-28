@@ -1,12 +1,12 @@
 # A_TRANSPORT 停留与交通·路段交通
 
-2026-11-16，本轮三卡流程修订，以当前Figma为准。
+2026-11-28，三卡流程按当前 Figma 路段交通画板更新。
 
 ## 页面与任务
 
-顶栏与S05同位置左对齐，同层页签切换不清空选择。首段上下文为当天起点→亮马河，末段为蓝色港湾→当天终点；两段分别单选，原型仅这两段预置差量，不声称所有7段已确认。实际完整路段应由原生日程生成。
+顶栏与 S05 同位置左对齐，切换页签时保留选择。首屏显示当天起点到首项活动、末项活动到当天终点。上一段和下一段按活动顺序浏览。每段分别记录交通方式和公交偏好。Android 根据实际日程生成完整路段。
 
-出行方式与时长分层；边界变化时估时显示待估算，旧数不复活。当前画布两个分组及底部确认完整可见，无纵向滚动。确认安排返回T05，顶栏返回总览；查看评估另从总览进入。
+边界变化后将受影响的路段恢复为待估算。默认两个分组和底部确认首屏可见，展开更多方式时可滚动内容，底部确认固定。确认安排返回原日期的 T05，查看评估从总览进入。
 
 ## 按钮、原始页与返回
 
@@ -20,10 +20,12 @@
 | A_TRANSPORT.done | 确认安排 | T05 | NAVIGATE；仅预置边界下演示两路段差量；边界过期不复活旧结果。 |
 | A_TRANSPORT.tabStay | 停留时长页签 | S05 | NAVIGATE；保留时长与路段选择。 |
 | A_TRANSPORT.tabTransport | 路段交通页签 | A_TRANSPORT | STATE；保留时长与路段选择。 |
+| A_TRANSPORT.moreModes / lessModes | 更多交通方式、收起其他方式 | A_TRANSPORT | 两个分组可展开公交、骑行。收起时保留已选非常用方式及公交偏好。 |
+| A_TRANSPORT.queryRoads / cancelRoads | 查询待补道路（含首尾）、取消道路查询 | A_TRANSPORT | 处理中禁用重复查询。取消后可重查。查询结束根据当天起终点显示待补项或估时。 |
 
-[可编辑页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-1716) · 本轮方案（原本机记录） · 当前绑定（原本机记录） · [按钮总规范](../android-navigation-contract.md)。
+[现行可编辑画板](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910) · [演示入口](https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/?node-id=279-3829&page-id=264%3A2806&scaling=scale-down&hide-ui=1) · [按钮总规范](../android-navigation-contract.md)。
 
-本批是可编辑设计和预置原型，未改APK业务代码，未调用真实API／Intent或完成设备验收。
+原型查询使用预置时长。真实高德数据和保存走 Android，实测回执见 [W-B03 补验](../../development/android-warm/evidence/q02-current/transport-controls/README.md)。
 
 ## 2026-11-16 紧凑排版与显示设置
 
