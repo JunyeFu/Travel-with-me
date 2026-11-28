@@ -1,0 +1,68 @@
+{
+  "debugApkSha256": "1ce4d4c5be3f2308b612335c49cea17750331242a5f90002994d40c790eace5c",
+  "vivo": {
+    "apkSha256": "1ce4d4c5be3f2308b612335c49cea17750331242a5f90002994d40c790eace5c",
+    "baseApk": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+    "device": "vivo Android 14",
+    "checks": {
+      "01-old-key-upgrade-prompts": true,
+      "02-explicit-decline": true,
+      "03-decline-persists-after-cold-open": true,
+      "04-explicit-reentry": true,
+      "05-allowed-map": "capture requires visual tile verification",
+      "06-allowed-after-cold-open": "capture requires visual tile verification",
+      "07-available-withdrawal": true,
+      "rapidVerifyAfterWithdrawalNoResult": true,
+      "08-verification-regated": true,
+      "09-withdrawal-blocks-map": true,
+      "10-withdrawal-persists-after-cold-open": true,
+      "11-reconsent-dialog": true,
+      "12-native-authorization-code-1000": true,
+      "13-withdrawal-offered-after-test": true,
+      "savedCredentialsUnchanged": true,
+      "originalDataRestored": true
+    },
+    "vivoMapTilesObserved": [
+      "05-allowed-map",
+      "06-allowed-after-cold-open"
+    ],
+    "scope": "Existing encrypted SDK Key, real map tiles and real AMap native authentication code 1000."
+  },
+  "emulator": {
+    "sourceApkSha256": "1ce4d4c5be3f2308b612335c49cea17750331242a5f90002994d40c790eace5c",
+    "platform": "Android 15 / TravelQa90Api35",
+    "profile": "320dp / 200%",
+    "sdkCredentialType": "synthetic; provider never contacted by the test",
+    "checks": {
+      "prefillSavedAndReadBack": true,
+      "afterPrefillMapRequiresConsent": true,
+      "declineOperableAt200Percent": true,
+      "verificationStillRequiresConsent": true,
+      "dialogDeclineReturnsToBinding": true,
+      "originalAppAndFilesRestored": true
+    }
+  },
+  "screenshotSha256": {
+    "figma/figma-map-disabled.png": "86e298e837e8aa453f1baaeb86c802ee25861e694f7490747d11dce196a24769",
+    "figma/figma-map-disclosure.png": "79140b608c48e41aa6415989864c30c524ab59fcfc1c42e2dfafb3d8f5e27e0e",
+    "figma/figma-sdk-disclosure.png": "63a08ce7a0f20b1dc65e313602c2449645693daa036c87671cef15ce896c48e5",
+    "narrow/narrow-declined.png": "dfeb75f5441540d04899f36ca9d77d88ed1fa0ed2d22bc53f5f3dd17d93ecf45",
+    "narrow/narrow-verification-dialog.png": "8704903f576a397c045a16b87f513d6f03d5acc2b4b1754b715530d170d40914",
+    "narrow/prefill-still-prompts.png": "56a539d52d11b9302aaadf90de937ce5f78e9c91703a3f44dda4650c153b0263",
+    "vivo/01-old-key-upgrade-prompts.png": "648fd3e32a93f0336cca8361575f5b62aff5f9f1c21947d15f553f6553e4a6e7",
+    "vivo/06-allowed-after-cold-open.png": "ee58d422e98f70f2bf9457dac3e6367e47f86d349323d49921f2216367d468d9",
+    "vivo/08-verification-regated.png": "82fc05c12467e227bb0baff7038b7bf1ba866c1a518fc708fa446d48a57a6904",
+    "vivo/10-withdrawal-persists-after-cold-open.png": "5e25f4cd47522505ab3fe033ec5522b177a64a2ffbc1e55cf2a5f269b22ae67f",
+    "vivo/12-native-authorization-code-1000.png": "aaa341d5c2d3ccefff6643ea92dcda30a7d0536ae8656b3eed7d5be22d2bad1e"
+  },
+  "releaseInspection": {
+    "unsignedApkSha256": "4ed462d64496b008be305ee61f7f56ce61b06a4d7f9be0bf73a1e27a47c32803",
+    "minSdk": 26,
+    "targetSdk": 34,
+    "locationPermissionDeclared": false,
+    "legacyStorageThroughApi": 28,
+    "qaProvisioningEntryPackaged": false,
+    "credentialsPackaged": false,
+    "officialSigningVerified": false
+  }
+}

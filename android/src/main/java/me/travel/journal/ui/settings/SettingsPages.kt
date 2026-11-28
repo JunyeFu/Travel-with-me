@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,10 +32,12 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.security.MessageDigest
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.travel.journal.application.ImportActions
@@ -47,11 +50,16 @@ import me.travel.journal.ui.components.*
 import me.travel.journal.ui.library.LibraryIcons
 import me.travel.journal.ui.map.AmapSdkState
 import me.travel.journal.ui.map.AmapSdkSession
-import me.travel.journal.ui.map.AmapPrivacyConsent
+import me.travel.journal.ui.map.AmapPrivacyExplanation
+import me.travel.journal.ui.map.AmapPrivacyPolicy
+import me.travel.journal.ui.map.AmapPrivacyPolicyLabel
+import me.travel.journal.ui.map.AmapPrivacyTitle
+import me.travel.journal.ui.map.sdkPrivacy
 import me.travel.journal.ui.media.AssetPhoto
 import me.travel.journal.ui.media.MediaPage
 import me.travel.journal.ui.media.MediaPreviewLabels
 import me.travel.journal.ui.theme.WarmTheme
+import me.travel.journal.ui.theme.WarmColors
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 import me.travel.journal.ui.theme.LocalReduceMotion
 
@@ -80,7 +88,9 @@ fun SettingsHost(
     onOpenMap: (SettingsSource) -> Unit,
     modifier: Modifier = Modifier,
     sdkState: AmapSdkState? = null, sdkCredentialRevision: Int? = null,
-    sdkSession: AmapSdkSession? = null, amapPrivacyAgreed: MutableState<Boolean>? = null,
+    sdkSession: AmapSdkSession? = null, sdkConsent: AmapSdkConsent = AmapSdkConsent.Unanswered,
+    sdkConsentBusy: Boolean = false,
+    saveSdkConsent: (AmapSdkConsent, () -> Unit) -> Unit = { _, _ -> },
     onLeaveTest: ((ServiceTest) -> Unit)? = null,
     onLibraryImport: (() -> Unit)? = null,
     onLibraryManage: (() -> Unit)? = null,
@@ -305,22 +315,30 @@ fun SettingsHost(
         SettingsPage.A_SDK -> SdkBindingPage(ctx, modifier,
             sdkText(states[Provider.AMapSdk], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)),
             onBack = ::back, onConfigure = { model.openKey(Provider.AMapSdk) }, onValidate = { onOpenMap(model.source) },
-            test = model.test.takeIf { it.provider == Provider.AMapSdk },
-            canVerify = sdkSession != null && amapPrivacyAgreed != null && states[Provider.AMapSdk] == CredentialState.Configured,
-            needsPrivacy = amapPrivacyAgreed?.value != true,
+            test = model.test.takeIf { it.provider == Provider.AMapSdk && sdkConsent == AmapSdkConsent.Granted },
+            canVerify = sdkSession != null && states[Provider.AMapSdk] == CredentialState.Configured,
+            sdkConsent = sdkConsent, sdkConsentBusy = sdkConsentBusy,
             onVerify = {
-                if (sdkSession != null && amapPrivacyAgreed != null) {
-                    amapPrivacyAgreed.value = true
-                    model.runSdkTest(ctx, sdkSession, AmapPrivacyConsent(shown = true, includesAmapPolicy = true, agreed = true))
+                if (sdkSession != null) saveSdkConsent(AmapSdkConsent.Granted) {
+                    if (scope.isActive) {
+                        model.runSdkTest(ctx, sdkSession, AmapSdkConsent.Granted.sdkPrivacy())
+                    }
                 }
-            }, onCancel = { model.cancelTest() })
+            },
+            onDecline = { saveSdkConsent(AmapSdkConsent.Declined) {} },
+            onWithdraw = {
+                model.cancelTest()
+                saveSdkConsent(AmapSdkConsent.Declined) {}
+            },
+            onCancel = { model.cancelTest() })
     }
 }
 
 @Composable
 private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
     onBack: () -> Unit, onConfigure: () -> Unit, onValidate: () -> Unit,
-    test: ServiceTest?, canVerify: Boolean, needsPrivacy: Boolean, onVerify: () -> Unit, onCancel: () -> Unit,
+    test: ServiceTest?, canVerify: Boolean, sdkConsent: AmapSdkConsent, sdkConsentBusy: Boolean,
+    onVerify: () -> Unit, onDecline: () -> Unit, onWithdraw: () -> Unit, onCancel: () -> Unit,
 ) {
     val binding by produceState<InstalledBinding?>(null, ctx.packageName) {
         value = withContext(Dispatchers.IO) { InstalledBinding.read(ctx) }
@@ -329,16 +347,16 @@ private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
     val uriHandler = LocalUriHandler.current
     var showPrivacy by rememberSaveable { mutableStateOf(false) }
     val verifying = test?.phase == TestPhase.Running
-    if (showPrivacy) AlertDialog(onDismissRequest = { showPrivacy = false },
-        title = { Text("高德地图隐私说明") },
+    if (showPrivacy) AlertDialog(onDismissRequest = { showPrivacy = false }, containerColor = WarmColors.dialog,
+        title = { Text(AmapPrivacyTitle, style = MaterialTheme.typography.headlineSmall.copy(lineBreak = LineBreak.Heading)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("高德地图 Android SDK 由北京高德图强科技有限公司提供。验证 Key 会向高德发送固定测试地名。SDK 按其政策处理应用、设备及网络信息。")
-                WarmActionButton("高德地图开放平台隐私权政策", { uriHandler.openUri("https://lbs.amap.com/pages/privacy/") },
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(AmapPrivacyExplanation)
+                WarmActionButton(AmapPrivacyPolicyLabel, { uriHandler.openUri(AmapPrivacyPolicy) },
                     style = WarmActionStyle.text)
             }
         }, confirmButton = { WarmActionButton("同意并验证", { showPrivacy = false; onVerify() }) },
-        dismissButton = { WarmActionButton("取消", { showPrivacy = false }, style = WarmActionStyle.text) })
+        dismissButton = { WarmActionButton("暂不启用", { showPrivacy = false; onDecline() }, style = WarmActionStyle.tonal) })
     val packageName = binding?.packageName ?: ctx.packageName
     val fingerprints = binding?.sha1.orEmpty()
     val codeStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace)
@@ -384,8 +402,12 @@ private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
             color = if (test?.phase == TestPhase.Failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
         WarmActionButton("配置Android SDK Key", onConfigure, style = WarmActionStyle.tonal, enabled = !verifying)
         if (verifying) WarmActionButton("取消测试", onCancel, style = WarmActionStyle.tonal)
-        else WarmActionButton("验证 SDK Key", { if (needsPrivacy) showPrivacy = true else onVerify() }, enabled = canVerify)
-        WarmActionButton("打开地图验证", onValidate, enabled = !verifying)
+        else WarmActionButton("验证 SDK Key", { if (sdkConsent == AmapSdkConsent.Granted) onVerify() else showPrivacy = true },
+            enabled = canVerify && !sdkConsentBusy)
+        WarmActionButton("打开地图验证", onValidate, enabled = !verifying && !sdkConsentBusy)
+        if (sdkConsent == AmapSdkConsent.Granted) {
+            WarmActionButton("撤回高德 SDK 授权", onWithdraw, style = WarmActionStyle.tonal)
+        }
     }
 }
 

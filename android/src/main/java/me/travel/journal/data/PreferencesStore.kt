@@ -32,6 +32,8 @@ data class DisplayPreferences(
 
 data class ChatBubbleColors(val userBlue: Boolean = false, val assistantGreen: Boolean = false)
 
+enum class AmapSdkConsent { Unanswered, Declined, Granted }
+
 class PreferencesStore internal constructor(private val data: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.travelPreferences)
     private val font = floatPreferencesKey("fontScale")
@@ -41,6 +43,8 @@ class PreferencesStore internal constructor(private val data: DataStore<Preferen
     private val vertical = intPreferencesKey("verticalGapDp")
     private val navigation = stringPreferencesKey("navigationMode")
     private val modelId = stringPreferencesKey("deepSeekModelId")
+    // A new disclosure version uses a new key, so earlier acceptance never approves new terms.
+    private val sdkPrivacy = stringPreferencesKey("amapSdkPrivacyV1")
     private val userBubbleBlue = booleanPreferencesKey("userBubbleBlue")
     private val assistantBubbleGreen = booleanPreferencesKey("assistantBubbleGreen")
     val display = data.data.map { values ->
@@ -51,6 +55,17 @@ class PreferencesStore internal constructor(private val data: DataStore<Preferen
     val navigationMode = data.data.map { it[navigation] ?: "driving" }
     val deepSeekModelId = data.data.map { it[modelId].orEmpty() }
     val chatBubbleColors = data.data.map { ChatBubbleColors(it[userBubbleBlue] ?: false, it[assistantBubbleGreen] ?: false) }
+
+    val amapSdkConsent = data.data.map { prefs ->
+        AmapSdkConsent.entries.firstOrNull { it.name == prefs[sdkPrivacy] } ?: AmapSdkConsent.Unanswered
+    }
+
+    suspend fun setAmapSdkConsent(consent: AmapSdkConsent): MutationResult = try {
+        data.edit { it[sdkPrivacy] = consent.name }
+        MutationResult(MutationStatus.applied)
+    } catch (_: IOException) {
+        MutationResult(MutationStatus.save_failed, "高德地图授权设置保存失败，请重试")
+    }
 
     /** Each non-null value corresponds to an explicit choice in the current settings draft. */
     suspend fun saveChatBubbleColors(userBlue: Boolean?, assistantGreen: Boolean?): MutationResult {

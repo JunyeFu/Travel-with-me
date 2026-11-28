@@ -1,6 +1,7 @@
 package me.travel.journal.ui.map
 
 import android.content.Context
+import com.amap.api.maps.MapsInitializer
 import com.amap.api.services.core.AMapException
 import com.amap.api.services.core.ServiceSettings
 import com.amap.api.services.help.Inputtips
@@ -13,6 +14,13 @@ sealed interface AmapSdkAuthorization {
     data class Unavailable(val state: AmapSdkState) : AmapSdkAuthorization
     data class Response(val code: Int) : AmapSdkAuthorization
     data object TimedOut : AmapSdkAuthorization
+}
+
+internal fun revokeAmapSdkAuthorization(context: Context) {
+    MapsInitializer.updatePrivacyShow(context, true, true)
+    MapsInitializer.updatePrivacyAgree(context, false)
+    ServiceSettings.updatePrivacyShow(context, true, true)
+    ServiceSettings.updatePrivacyAgree(context, false)
 }
 
 /** The fixed public query checks the Android platform Key without using GPS, a trip, or the Web Key. */

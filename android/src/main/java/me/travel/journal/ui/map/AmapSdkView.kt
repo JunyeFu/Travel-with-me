@@ -46,8 +46,10 @@ fun AmapSdkView(
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val state = remember(session, credentialRevision, privacy) {
-        MapsInitializer.updatePrivacyShow(context, privacy.includesAmapPolicy, privacy.shown)
-        MapsInitializer.updatePrivacyAgree(context, privacy.agreed)
+        if (privacy.accepted) {
+            MapsInitializer.updatePrivacyShow(context, privacy.includesAmapPolicy, privacy.shown)
+            MapsInitializer.updatePrivacyAgree(context, privacy.agreed)
+        }
         try {
             session.prepare(privacy, credentialRevision) { key ->
                 MapsInitializer.setApiKey(key)

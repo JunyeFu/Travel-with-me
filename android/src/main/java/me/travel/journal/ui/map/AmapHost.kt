@@ -1,6 +1,7 @@
 package me.travel.journal.ui.map
 
 import java.io.IOException
+import me.travel.journal.data.AmapSdkConsent
 import me.travel.journal.Road
 import me.travel.journal.services.AmapCoordinate
 import org.json.JSONObject
@@ -26,6 +27,18 @@ fun amapMapContent(trip: JSONObject, events: List<JSONObject>, roads: List<Road>
 data class AmapPrivacyConsent(val shown: Boolean, val includesAmapPolicy: Boolean, val agreed: Boolean) {
     val accepted: Boolean get() = shown && includesAmapPolicy && agreed
 }
+
+internal const val AmapPrivacyTitle = "高德地图隐私说明"
+internal const val AmapPrivacyPolicy = "https://lbs.amap.com/pages/privacy/"
+internal const val AmapPrivacyPolicyLabel = "高德地图开放平台隐私权政策"
+internal const val AmapPrivacyExplanation =
+    "高德地图 Android SDK 由北京高德图强科技有限公司提供，用于显示地图和地点。主动验证 SDK Key 时会向高德发送固定测试地名。SDK 按其隐私政策处理应用、设备及网络信息。"
+
+internal fun AmapSdkConsent.sdkPrivacy() = AmapPrivacyConsent(
+    shown = this != AmapSdkConsent.Unanswered,
+    includesAmapPolicy = true,
+    agreed = this == AmapSdkConsent.Granted,
+)
 
 enum class AmapSdkState { NotConfigured, RequiresConfiguration, PrivacyRequired, Initialized, InitializationFailed, RestartRequired }
 
