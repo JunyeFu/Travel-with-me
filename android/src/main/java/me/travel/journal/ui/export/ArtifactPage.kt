@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.ViewModelProvider
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -93,8 +95,11 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
         if (firstOpen && saveOnOpen) saveAlbum()
     }
     val ready = state.entryId == entryId
-    fun leave() { if (model.back(entryId)) close() }
     fun finish() { if (model.close(entryId)) close() }
+    fun leave() {
+        if (saveOnOpen && state.stage == ArtifactPageStage.saved) finish()
+        else if (model.back(entryId)) close()
+    }
     val request = model.systemRequest(entryId)
     val file = state.artifact
     val recorder by rememberUpdatedState(recordSave)
@@ -129,7 +134,17 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
     }
     Dialog(onDismissRequest = ::leave, properties = DialogProperties(usePlatformDefaultWidth = false,
         decorFitsSystemWindows = false, dismissOnBackPress = ready && !model.locked(), dismissOnClickOutside = false)) {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        val directSavePending = saveOnOpen && (!ready || state.busy)
+        val directReceipt = saveOnOpen && ready && (state.stage == ArtifactPageStage.saved || state.stage == ArtifactPageStage.share)
+        if (saveOnOpen) {
+            val window = (LocalView.current.parent as DialogWindowProvider).window
+            SideEffect { window.setDimAmount(if (directSavePending) .28f else 0f) }
+        }
+        if (directSavePending || directReceipt) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                if (directSavePending) CircularProgressIndicator()
+            }
+        } else Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             if (!ready) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else if (state.stage == ArtifactPageStage.options) {
@@ -284,7 +299,7 @@ internal fun ArtifactShareSheet(context: Context, artifact: ArtifactRef, message
             Box(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Column(Modifier.padding(end = 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("分享行程", style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold))
-                    Text(artifact.displayName, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                    WarmFileName(artifact.displayName, color = colors.onSurfaceVariant)
                 }
                 ArtifactSheetClose(onBack, Modifier.align(Alignment.TopEnd))
             }
@@ -327,7 +342,7 @@ private fun ArtifactFileRow(name: String) {
     Row(Modifier.fillMaxWidth().heightIn(min = 26.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(ArtifactIcons.file, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading))
+        WarmFileName(name, Modifier.weight(1f))
     }
 }
 
