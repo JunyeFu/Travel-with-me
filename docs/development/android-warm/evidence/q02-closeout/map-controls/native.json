@@ -1,0 +1,130 @@
+{
+  "source": "728565ca6ac78485542d30b7550ccbb4c5b8e79a",
+  "apkSha256": "1ce4d4c5be3f2308b612335c49cea17750331242a5f90002994d40c790eace5c",
+  "baseApk": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "device": "vivo Android 14",
+  "controls": [
+    {
+      "control": "H01.map",
+      "figmaNode": "264:2810",
+      "actualBehavior": "Header action used itinerary Day 3 while map had Day 2",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "H01.nav.map",
+      "figmaNode": "268:3308",
+      "actualBehavior": "Bottom tab preserved Map Day 2 and its independent place",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "M02.day2",
+      "figmaNode": "289:5734",
+      "actualBehavior": "Map Day 2 changed date and selectable activities",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "M02.nav.trip",
+      "figmaNode": "268:3311",
+      "actualBehavior": "Itinerary keeps its own Day 3",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "M02.settings",
+      "figmaNode": "264:2933",
+      "actualBehavior": "Map opens the same trip settings",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "M02.nav.explore",
+      "figmaNode": "268:3313",
+      "actualBehavior": "Root switch returns to same map date and place",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "M02.nav.library",
+      "figmaNode": "268:3314",
+      "actualBehavior": "Root switch returns to same map date and place",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "H01.activity2",
+      "figmaNode": "264:2899",
+      "actualBehavior": "Day 3 activity opens the exact detail",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "D_SHOW.location",
+      "figmaNode": "279:3628",
+      "actualBehavior": "Detail map is a child with header Back and no root navbar",
+      "acceptanceLimit": "Native device used a configured SDK and the display variant."
+    },
+    {
+      "control": "D_SHOW.back",
+      "figmaNode": "279:3619",
+      "actualBehavior": [
+        "Returns to the same selected event on the same Day 3",
+        "Detail Back returns to original itinerary Day 3",
+        "Child map returns to the same detail"
+      ],
+      "acceptanceLimit": null
+    },
+    {
+      "control": "M02.detail",
+      "figmaNode": "264:2983",
+      "actualBehavior": "Same event opens in detail",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "M02.next",
+      "figmaNode": "264:2976",
+      "actualBehavior": "Same day with the next activity selected",
+      "acceptanceLimit": "Current place card title verified visually on vivo-next.png."
+    },
+    {
+      "control": "M02.routes",
+      "figmaNode": "264:2964",
+      "actualBehavior": "Route panel uses Day 3 from current map",
+      "acceptanceLimit": null
+    },
+    {
+      "control": "A_NAV.back",
+      "figmaNode": null,
+      "actualBehavior": [
+        "Cancel restores same map selection",
+        "Android back restores same map selection"
+      ],
+      "acceptanceLimit": "Cancel and Android Back observed; header control has no runtime result yet."
+    },
+    {
+      "control": "M02.nav",
+      "figmaNode": "264:2982",
+      "actualBehavior": [
+        {
+          "package": "com.autonavi.minimap",
+          "destination": "SOLANA蓝色港湾"
+        },
+        "Returns to the same Day 3 and selected event"
+      ],
+      "acceptanceLimit": "Public destination and return observed; mode was not measured."
+    }
+  ],
+  "scheduleControls": {
+    "currentFigmaTrigger": "283:5903",
+    "day3Frame": "283:5981",
+    "actions": {
+      "M02.schedule": "The Day 3 list opens over map",
+      "MAP_SCHEDULE.back": "Header back closes only the schedule",
+      "MAP_SCHEDULE.systemBack": "Android back closes only the schedule",
+      "MAP_SCHEDULE.pickLiangma": "Selected same event on Day 3"
+    }
+  },
+  "deviceRestored": true,
+  "adbReverseEmpty": true,
+  "screenshotSha256": {
+    "vivo-bottom-day2.png": "629cdbd7e436abb960332807690329241b57fbd378cfcc8db9381646042fb7a5",
+    "vivo-detail-child.png": "5365c1be8b45e2cde2f960d7cb343593600add823f9d7c12170baba4d0f54155",
+    "vivo-next.png": "3336d8f8b0affbad0e463064b0f65a7f7e78b1eab802d6beab6969f0954ceca6",
+    "vivo-route.png": "64dc90129d28d0c6d2716f7a65b326dbe8585a7e1531a15d3c30f7ade175aeb8",
+    "vivo-schedule.png": "1295b84469e32b1bc3fad70214c1095c53f68b18dd4c347f43818e380d48babf"
+  }
+}

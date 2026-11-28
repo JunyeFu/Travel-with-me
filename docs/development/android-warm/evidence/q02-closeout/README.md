@@ -44,3 +44,7 @@ Android 15 的 TravelQa90Api35。使用标准 Debug APK，从行程 Day 3 打开
 修后同包在 Android 15 的 360dp／100% 和 320dp／200% 两档启用真实 TalkBack。触摸聚焦「时间评估」，再用模拟器触屏双击进入 Day 3 时间评估。系统返回后仍选 Day 3，并恢复「时间评估」焦点。过程核实 TalkBack 一直绑定，结束后恢复原显示规格、读屏设置和 APK。
 
 [原型按钮](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2868) · [两档操作记录](talkback/assessment.json) · [窄屏大字的进入](talkback/320-activated.png) · [窄屏大字的返回焦点](talkback/320-returned.png)
+
+## 含高德授权修复的地图控件复验
+
+vivo 使用后续 APK `1ce4d4c5`。实测从行程进入地图、保留地图独立日期、背包和详情回程、下一站、实际高德目的地与回程，并补齐详情子地图的 Figma 绑定。该组证据使用各自的候选摘要。[地图控件和截图](map-controls/README.md)

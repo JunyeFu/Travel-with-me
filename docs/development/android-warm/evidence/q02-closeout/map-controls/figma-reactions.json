@@ -1,0 +1,569 @@
+{
+  "method": "Readback and execution of persisted Figma reaction objects",
+  "results": [
+    {
+      "from": "279:3628",
+      "label": "未排期 · 未定",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "未排期 · 未定",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 4 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 4 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2 · 下午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2 · 下午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 4 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 4 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 2 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 下午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 下午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 晚上",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 3 · 晚上",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 下午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 下午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 晚上",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 1 · 晚上",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 4",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3628",
+      "label": "Day 4",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3617"
+    },
+    {
+      "from": "279:3572",
+      "label": "未排期 · 未定",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "未排期 · 未定",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 4 · 上午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 4 · 上午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2 · 下午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2 · 下午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 4 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 4 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2 · 中午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 2 · 中午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 下午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 下午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 晚上",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 3 · 晚上",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 下午",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 下午",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 晚上",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 1 · 晚上",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 4",
+      "SDK": true,
+      "map": "264:2930",
+      "returnFrame": "279:3561"
+    },
+    {
+      "from": "279:3572",
+      "label": "Day 4",
+      "SDK": false,
+      "map": "290:5757",
+      "returnFrame": "279:3561"
+    }
+  ],
+  "regressions": [
+    {
+      "trigger": "492:2950",
+      "childBackVisible": true,
+      "target": "279:3829"
+    },
+    {
+      "trigger": "290:5764",
+      "childBackVisible": true,
+      "target": "279:3829"
+    },
+    {
+      "trigger": "290:5764",
+      "childBackVisible": false,
+      "target": "BACK"
+    }
+  ],
+  "readback": {
+    "collection": "VariableCollectionId:910:2812",
+    "snapshots": 54,
+    "days": 18,
+    "verify": [
+      {
+        "id": "279:3628",
+        "count": 81,
+        "targets": [
+          "290:5757",
+          "264:2930"
+        ]
+      },
+      {
+        "id": "279:3572",
+        "count": 81,
+        "targets": [
+          "290:5757",
+          "264:2930"
+        ]
+      },
+      {
+        "id": "492:2950",
+        "count": 3,
+        "targets": [
+          "279:3829",
+          "279:3617",
+          "279:3561"
+        ]
+      },
+      {
+        "id": "290:5764",
+        "count": 4,
+        "targets": [
+          "BACK",
+          "279:3829",
+          "279:3617",
+          "279:3561"
+        ]
+      }
+    ]
+  },
+  "interactivePlayback": "unverified; browser timed out while opening the prototype"
+}
