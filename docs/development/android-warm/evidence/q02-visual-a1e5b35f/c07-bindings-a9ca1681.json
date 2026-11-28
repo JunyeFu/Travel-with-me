@@ -1,0 +1,102 @@
+{
+  "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+  "apkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+  "profile": "API 35 / 360dp / 100%",
+  "fixture": "public Beijing demo and synthetic conversation; no provider requests",
+  "checks": {
+    "C07.history": {
+      "sourceControl": "会话历史",
+      "expectedTarget": "A_HISTORY",
+      "observed": [
+        "新建会话"
+      ],
+      "passed": true
+    },
+    "C07.settings": {
+      "sourceControl": "助手设置",
+      "expectedTarget": "P09",
+      "observed": [
+        "保存设置"
+      ],
+      "passed": true
+    },
+    "C07.context": {
+      "sourceControl": "工作目标",
+      "expectedTarget": "A_TARGET",
+      "observed": "工作目标打开选择层，取消后保留原行程和日期",
+      "passed": true,
+      "scope": "Opening and cancelling were verified. Figma adds a full-screen route while Android uses a dialog with date selection and Apply."
+    },
+    "C07.attach": {
+      "sourceControl": "添加内容",
+      "expectedTarget": "A_ATTACH",
+      "observed": "添加内容 → 行程文本 → 添加内容 → 原会话",
+      "passed": true
+    },
+    "C07.nav.trip": {
+      "sourceControl": "行程",
+      "expectedTarget": "H01",
+      "observed": [
+        "打开地图",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.nav.map": {
+      "sourceControl": "地图",
+      "expectedTarget": "M02",
+      "observed": [
+        "路线",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.nav.explore": {
+      "sourceControl": "探索",
+      "expectedTarget": "C07",
+      "observed": [
+        "输入消息",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.nav.library": {
+      "sourceControl": "行程库",
+      "expectedTarget": "L06",
+      "observed": [
+        "导入行程",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.send": {
+      "sourceControl": "发送",
+      "expectedTarget": "R08",
+      "observed": "空草稿没有可执行的发送动作，点击原位置会话不变",
+      "passed": false,
+      "scope": "Passed empty-input guard only. Sending a nonempty message and provider response were not exercised."
+    },
+    "C07.input": {
+      "sourceControl": "输入消息",
+      "expectedTarget": "A_COMPOSE",
+      "observed": "点正文输入框打开系统键盘，收起后保留未发送文字",
+      "passed": true
+    }
+  },
+  "originalRestored": true,
+  "figmaComparison": {
+    "liveActiveEntry": "264:2997",
+    "destination": "335:6077",
+    "destinationName": "A_TARGET · 选择工作目标",
+    "activeAction": "NAVIGATE",
+    "cancelReaction": "335:6085 branches to BACK or CLOSE by entry context",
+    "originalEntry": "14:1430 navigates to historic H01 (6:3271)",
+    "openDifference": "The warm Figma picker offers immediate trip selection or no association. Android stages the trip, dates or global task in a dialog until Apply. Cancel preserves the current conversation target.",
+    "verifiedActions": "Inspected current Figma reaction nodes and Android cancel at runtime. Warm prototype day selection and Apply parity is open."
+  },
+  "deliveryUrl": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261129-15e35e4",
+  "reportedTotals": {
+    "verifiedControls": 9,
+    "partiallyVerifiedControls": 1
+  }
+}
