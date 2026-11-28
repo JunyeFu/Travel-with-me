@@ -5937,6 +5937,11 @@
         "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
         "figmaImage": "../ui-90/explore-22-current/figma-C07.png",
         "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/C07.png",
+        "entryProof": "deep-pages/android-observations.json"
       }
     },
     {
@@ -6079,7 +6084,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_time.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/narrow/A_TIME.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_APPOINTMENT",
@@ -6088,7 +6098,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_appointment.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/narrow/A_APPOINTMENT.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_DAY",
@@ -6111,7 +6126,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/37-A_DAYPLACE.png",
       "earlierIntegration": "修后同候选已验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_DAYPLACE.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_TRANSPORT",
@@ -6347,7 +6367,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-avatar.png",
       "earlierIntegration": "未验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_AVATAR.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_NAME",
@@ -6356,7 +6381,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-name.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_NAME.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_DEFAULTNAV",
@@ -6379,7 +6409,13 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/credential-A_KEY.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": null,
+        "entryProof": "deep-pages/android-observations.json",
+        "capture": "Secure Android window. UI entered and returned, screenshot excluded."
+      }
     },
     {
       "page": "A_MODEL",
@@ -6388,7 +6424,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-model.png",
       "earlierIntegration": "未验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_MODEL.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_TEST",
@@ -6397,7 +6438,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-test.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_TEST.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_SDK",
@@ -6406,7 +6452,13 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/credential-A_SDK.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_SDK.png",
+        "entryProof": "deep-pages/android-observations.json"
+      },
+      "visualDifferenceIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45"
     },
     {
       "page": "A_ROTATED",
@@ -6433,7 +6485,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-history-search.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_HISTORY_SEARCH.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_HISTORY_MENU",
@@ -6442,7 +6499,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/32-history-menu.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_HISTORY_MENU.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_HISTORY_DELETE",
@@ -6451,7 +6513,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-history-delete.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_HISTORY_DELETE.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
     },
     {
       "page": "A_DISPLAY",
@@ -6606,7 +6673,7 @@
   },
   "release": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261128-41203a5",
   "observedCount": {
-    "nativePageEntry": 29,
+    "nativePageEntry": 42,
     "fullPageContract": 0,
     "controlContract": 0,
     "bindingContract": 0

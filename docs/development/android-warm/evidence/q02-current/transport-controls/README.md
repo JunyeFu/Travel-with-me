@@ -14,6 +14,6 @@ Android 候选 [41203a5](https://github.com/JunyeFu/Travel-with-me/commit/41203a
 
 Figma 画板截图保留默认绘制值。上表观察来自浏览器演示模式执行绑定后的画面，`12 分钟` 是原型预置时长。
 
-隔离 Android 15 模拟器在同一 APK 上打开路段交通，核对两键、展开、地铁偏好、收起和返回原日期。[原生控件回执](screens.json) · [展开](expanded.png) · [地铁偏好](transitPreference.png) · [收起](collapsedWithSelectedMode.png) · [返回](sourceBack.png)。vivo 对首尾及中段的真实高德估时另见 [三条行程业务回执](../41203a5/vivo-three-journeys.json)。
+隔离 Android 15 模拟器在同一 APK 上打开路段交通，核对两键、展开、地铁偏好、收起和通过顶栏返回同日。返回后显示「有未保存的安排」。[原生控件回执](screens.json) · [展开](expanded.png) · [地铁偏好](transitPreference.png) · [收起](collapsedWithSelectedMode.png) · [返回](sourceBack.png)。原生确认保存沿用 [W-B03 原回执](https://github.com/JunyeFu/Travel-with-me/blob/main/docs/development/android-warm/evidence/w-b03/results.json)，vivo 本候选的真实估时见 [三条行程业务回执](../41203a5/vivo-three-journeys.json)。
 
 本次只签收 #25 中列出的差异与定向回归。整页对照、可访问性和所有绑定的累计结果以 [#41 台账](../scope.json) 为准。

@@ -1,0 +1,1604 @@
+{
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "api": 35,
+  "pageEntries": [
+    {
+      "page": "A_MODEL",
+      "verifiedTitle": "模型",
+      "screenshot": "deep-pages/native/A_MODEL.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "模型",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "qa90-local-model",
+          "bounds": [
+            42,
+            252,
+            903,
+            431
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "DeepSeek模型ID",
+          "bounds": [
+            84,
+            247,
+            360,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "清除模型选择",
+          "bounds": [
+            84,
+            484,
+            336,
+            547
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "保存模型ID",
+          "bounds": [
+            368,
+            1943,
+            578,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_TEST",
+      "verifiedTitle": "连接测试",
+      "screenshot": "deep-pages/native/A_TEST.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "连接测试",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "DeepSeek",
+          "bounds": [
+            42,
+            252,
+            243,
+            315
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "模型ID",
+          "bounds": [
+            42,
+            357,
+            150,
+            410
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "qa90-local-model",
+          "bounds": [
+            42,
+            410,
+            387,
+            473
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "尚未测试",
+          "bounds": [
+            42,
+            515,
+            210,
+            578
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "开始测试",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_SDK",
+      "verifiedTitle": "应用绑定信息",
+      "screenshot": "deep-pages/native/A_SDK.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "应用绑定信息",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "包名",
+          "bounds": [
+            42,
+            252,
+            114,
+            305
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "me.travel.journal",
+          "bounds": [
+            74,
+            347,
+            499,
+            410
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "签名指纹（SHA-1）",
+          "bounds": [
+            42,
+            515,
+            359,
+            568
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "DC:0D:5B:5E:38:38:29:85:52:FE:66:D2:3E:00:62:5D:CA:E1:C0:E8",
+          "bounds": [
+            74,
+            610,
+            871,
+            736
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "复制包名",
+          "bounds": [
+            184,
+            831,
+            352,
+            894
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "复制 SHA-1",
+          "bounds": [
+            570,
+            831,
+            785,
+            894
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未配置",
+          "bounds": [
+            42,
+            967,
+            168,
+            1030
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "配置Android SDK Key",
+          "bounds": [
+            84,
+            1083,
+            502,
+            1146
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "验证 SDK Key",
+          "bounds": [
+            84,
+            1230,
+            344,
+            1293
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打开地图验证",
+          "bounds": [
+            84,
+            1377,
+            336,
+            1440
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "返回服务配置",
+          "bounds": [
+            347,
+            1943,
+            599,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_KEY",
+      "verifiedTitle": "API Key",
+      "screenshot": null,
+      "screenshotStatus": "secure window, UI tree only",
+      "visibleLabels": [
+        "API Key",
+        "DeepSeek",
+        "保存凭据",
+        "取消输入",
+        "已配置，连接由你手动测试",
+        "显示"
+      ],
+      "returned": "服务配置",
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_NAME",
+      "verifiedTitle": "名字",
+      "screenshot": "deep-pages/native/A_NAME.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "名字",
+          "bounds": [
+            147,
+            100,
+            756,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            798,
+            106,
+            882,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认回程助手",
+          "bounds": [
+            42,
+            252,
+            903,
+            431
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "助手名字",
+          "bounds": [
+            84,
+            247,
+            228,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认回程用户",
+          "bounds": [
+            42,
+            452,
+            903,
+            631
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "我的名字",
+          "bounds": [
+            84,
+            447,
+            228,
+            500
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_AVATAR",
+      "verifiedTitle": "更换头像",
+      "screenshot": "deep-pages/native/A_AVATAR.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换头像",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助",
+          "bounds": [
+            447,
+            646,
+            499,
+            720
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "选择照片设为助手头像",
+          "bounds": [
+            263,
+            1166,
+            683,
+            1229
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "选择照片设为我的头像",
+          "bounds": [
+            263,
+            1313,
+            683,
+            1376
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "C07",
+      "verifiedTitle": "探索",
+      "screenshot": "deep-pages/native/C07.png",
+      "visible": [
+        {
+          "label": "探索",
+          "bounds": [
+            32,
+            100,
+            661,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "会话历史",
+          "bounds": [
+            693,
+            106,
+            756,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助手设置",
+          "bounds": [
+            819,
+            106,
+            882,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "新建会话",
+          "bounds": [
+            389,
+            274,
+            557,
+            337
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "添加内容",
+          "bounds": [
+            53,
+            1753,
+            116,
+            1816
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "输入消息",
+          "bounds": [
+            210,
+            1736,
+            354,
+            1789
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "发送",
+          "bounds": [
+            830,
+            1753,
+            893,
+            1816
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程",
+          "bounds": [
+            173,
+            1984,
+            245,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            349,
+            1984,
+            421,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "探索",
+          "bounds": [
+            525,
+            1984,
+            597,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程库",
+          "bounds": [
+            683,
+            1984,
+            791,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_HISTORY_MENU",
+      "verifiedTitle": "删除会话",
+      "screenshot": "deep-pages/native/A_HISTORY_MENU.png",
+      "visible": [
+        {
+          "label": "Close sheet",
+          "bounds": [
+            0,
+            0,
+            945,
+            1379
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "新会话",
+          "bounds": [
+            32,
+            1411,
+            158,
+            1474
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "置顶会话",
+          "bounds": [
+            174,
+            1527,
+            342,
+            1590
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "重命名",
+          "bounds": [
+            174,
+            1655,
+            300,
+            1718
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "删除会话",
+          "bounds": [
+            174,
+            1783,
+            342,
+            1846
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "取消",
+          "bounds": [
+            431,
+            1932,
+            515,
+            1995
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_HISTORY_DELETE",
+      "verifiedTitle": "删除会话？",
+      "screenshot": "deep-pages/native/A_HISTORY_DELETE.png",
+      "visible": [
+        {
+          "label": "删除会话？",
+          "bounds": [
+            64,
+            876,
+            274,
+            939
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "新会话",
+          "bounds": [
+            64,
+            960,
+            190,
+            1023
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "删除后无法恢复此会话。",
+          "bounds": [
+            64,
+            1044,
+            460,
+            1097
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "取消",
+          "bounds": [
+            221,
+            1150,
+            305,
+            1213
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "删除",
+          "bounds": [
+            640,
+            1150,
+            724,
+            1213
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_HISTORY_SEARCH",
+      "verifiedTitle": "搜索会话",
+      "screenshot": "deep-pages/native/A_HISTORY_SEARCH.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索会话",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "会话搜索关键词",
+          "bounds": [
+            32,
+            231,
+            913,
+            378
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索会话",
+          "bounds": [
+            169,
+            273,
+            337,
+            336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_DAYPLACE",
+      "verifiedTitle": "选择起点",
+      "screenshot": "deep-pages/native/A_DAYPLACE.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "选择起点",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "常用地点",
+          "bounds": [
+            32,
+            399,
+            176,
+            452
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京南站",
+          "bounds": [
+            174,
+            502,
+            342,
+            565
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "丰台区 · 永外大街车站路12号",
+          "bounds": [
+            174,
+            565,
+            662,
+            618
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "汉庭酒店(通州会议中心店)",
+          "bounds": [
+            174,
+            696,
+            666,
+            759
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "通州区 · 酒店",
+          "bounds": [
+            174,
+            759,
+            406,
+            812
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索地点",
+          "bounds": [
+            32,
+            231,
+            913,
+            378
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索地点",
+          "bounds": [
+            169,
+            273,
+            337,
+            336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_APPOINTMENT",
+      "verifiedTitle": "预约与固定时间",
+      "screenshot": "deep-pages/narrow/A_APPOINTMENT.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "预约与固定时间",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "固定到达时间",
+          "bounds": [
+            64,
+            284,
+            744,
+            347
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "到达时间",
+          "bounds": [
+            64,
+            452,
+            420,
+            515
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未选择",
+          "bounds": [
+            441,
+            452,
+            797,
+            515
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "保存预约设置",
+          "bounds": [
+            32,
+            1922,
+            913,
+            2027
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "保存",
+          "bounds": [
+            431,
+            1943,
+            515,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    },
+    {
+      "page": "A_TIME",
+      "verifiedTitle": "日期与时间",
+      "screenshot": "deep-pages/narrow/A_TIME.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "日期与时间",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "日期",
+          "bounds": [
+            64,
+            284,
+            462,
+            347
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            483,
+            284,
+            881,
+            347
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "开始",
+          "bounds": [
+            205,
+            410,
+            289,
+            473
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "开始时间",
+          "bounds": [
+            32,
+            494,
+            462,
+            641
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未选择",
+          "bounds": [
+            162,
+            531,
+            333,
+            605
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "结束",
+          "bounds": [
+            656,
+            410,
+            740,
+            473
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "结束时间",
+          "bounds": [
+            483,
+            494,
+            913,
+            641
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未选择",
+          "bounds": [
+            613,
+            531,
+            784,
+            605
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认固定开始与停留",
+          "bounds": [
+            32,
+            1922,
+            913,
+            2027
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认",
+          "bounds": [
+            431,
+            1943,
+            515,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "360dp/100%"
+    }
+  ],
+  "additionalObservations": [
+    {
+      "page": "A_SDK_320_200",
+      "verifiedTitle": "应用绑定信息",
+      "screenshot": "deep-pages/narrow/A_SDK_320_200.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            116,
+            127,
+            179
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "应用绑定信息",
+          "bounds": [
+            158,
+            84,
+            808,
+            209
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "包名",
+          "bounds": [
+            42,
+            272,
+            178,
+            370
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "me.travel.journal",
+          "bounds": [
+            74,
+            412,
+            766,
+            634
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "签名指纹（SHA-1）",
+          "bounds": [
+            42,
+            676,
+            644,
+            774
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "DC:0D:5B:5E:38:38:29:85:52:FE:66:D2:3E:00:62:5D:CA:E1:C0:E8",
+          "bounds": [
+            74,
+            816,
+            766,
+            1260
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "复制包名",
+          "bounds": [
+            274,
+            1331,
+            566,
+            1442
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "复制 SHA-1",
+          "bounds": [
+            234,
+            1478,
+            607,
+            1589
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "返回服务配置",
+          "bounds": [
+            201,
+            1671,
+            639,
+            1782
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "320dp/200%"
+    },
+    {
+      "page": "sdk-copy-320",
+      "verifiedTitle": "应用绑定信息",
+      "screenshot": "deep-pages/narrow/sdk-copy-320.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            116,
+            127,
+            179
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "应用绑定信息",
+          "bounds": [
+            158,
+            84,
+            808,
+            209
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "包名",
+          "bounds": [
+            42,
+            272,
+            178,
+            370
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "me.travel.journal",
+          "bounds": [
+            74,
+            412,
+            766,
+            634
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "签名指纹（SHA-1）",
+          "bounds": [
+            42,
+            676,
+            644,
+            774
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "DC:0D:5B:5E:38:38:29:85:52:FE:66:D2:3E:00:62:5D:CA:E1:C0:E8",
+          "bounds": [
+            74,
+            816,
+            766,
+            1260
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "复制包名",
+          "bounds": [
+            274,
+            1331,
+            566,
+            1442
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "复制 SHA-1",
+          "bounds": [
+            234,
+            1478,
+            607,
+            1589
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "已复制 SHA-1",
+          "bounds": [
+            74,
+            1617,
+            487,
+            1629
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "返回服务配置",
+          "bounds": [
+            201,
+            1671,
+            639,
+            1782
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "320dp/200%"
+    },
+    {
+      "page": "sdk-back-320",
+      "verifiedTitle": "服务配置",
+      "screenshot": "deep-pages/narrow/sdk-back-320.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            116,
+            127,
+            179
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "服务配置",
+          "bounds": [
+            158,
+            84,
+            808,
+            209
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "使用你自己的服务Key，凭据保存在本机安全存储中。",
+          "bounds": [
+            42,
+            272,
+            798,
+            566
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "DeepSeek",
+          "bounds": [
+            74,
+            608,
+            421,
+            719
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "已配置，尚需实际测试",
+          "bounds": [
+            74,
+            740,
+            754,
+            838
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "配置DeepSeek Key",
+          "bounds": [
+            116,
+            880,
+            724,
+            1102
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "模型ID",
+          "bounds": [
+            74,
+            1165,
+            277,
+            1263
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "qa90-local-model",
+          "bounds": [
+            74,
+            1263,
+            673,
+            1374
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "测试DeepSeek",
+          "bounds": [
+            116,
+            1437,
+            609,
+            1548
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "完成配置",
+          "bounds": [
+            274,
+            1671,
+            566,
+            1782
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ],
+      "profile": "320dp/200%"
+    }
+  ],
+  "originalsRestored": true,
+  "sdkFollowup": {
+    "clipboardPreview": "System clipboard preview was allowed to disappear before pressing return.",
+    "copyFeedbackObserved": true,
+    "returnToServiceConfiguration": true,
+    "displaySettingsRestored": true
+  }
+}
