@@ -38,3 +38,9 @@ Android 15 的 TravelQa90Api35。使用标准 Debug APK，从行程 Day 3 打开
 [修后包逐页证据索引](fixed-candidate-page-entries.json)
 
 本轮覆盖的是实际页面入口与上述操作。逐控件绑定、适用视觉差异、完整的读屏操作和其它协作者在最终同包上的真机复验仍按 #41 的原条件登记。
+
+## 两档 TalkBack 时间评估回程
+
+修后同包在 Android 15 的 360dp／100% 和 320dp／200% 两档启用真实 TalkBack。触摸聚焦「时间评估」，再用模拟器触屏双击进入 Day 3 时间评估。系统返回后仍选 Day 3，并恢复「时间评估」焦点。过程核实 TalkBack 一直绑定，结束后恢复原显示规格、读屏设置和 APK。
+
+[原型按钮](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2868) · [两档操作记录](talkback/assessment.json) · [窄屏大字的进入](talkback/320-activated.png) · [窄屏大字的返回焦点](talkback/320-returned.png)

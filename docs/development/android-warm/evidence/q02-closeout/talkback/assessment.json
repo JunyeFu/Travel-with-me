@@ -1,0 +1,32 @@
+{
+  "apkSha256": "5a3f5518880a394570679d8691fee16d7c9f4a77afd7dff4db0a6fa9e059e6e0",
+  "source": "5977fe65df7575169fbb6fe482ba7a44a0aa899a",
+  "platform": "Android 15 / TravelQa90Api35",
+  "actionId": "H01.assessment",
+  "figmaAction": "264:2868",
+  "figmaDestination": "279:3829",
+  "nativeJourney": "H01 Day 3 → T05 Day 3 → H01 Day 3",
+  "action": "native TalkBack touch exploration then emulator physical touchscreen double tap and Android Back",
+  "profiles": [
+    {
+      "profile": "360dp / 100%",
+      "focusScreenshotSha256": "1899785548bab95bbf54131305c5d5538646a108629a6ca4edbb022a84a8591a",
+      "opened": "360-activated.png",
+      "returned": "360-focused.png",
+      "returnedSha256": "1899785548bab95bbf54131305c5d5538646a108629a6ca4edbb022a84a8591a",
+      "selectedDayAfterReturn": "Day 3",
+      "sameControlHasFocusAfterReturn": true,
+      "deviceRestored": true
+    },
+    {
+      "profile": "320dp / 200%",
+      "focusScreenshotSha256": "c66e77df1c0ea4a90658326e4912143c1ea0f99fc002aec88f8841e4838d7953",
+      "opened": "320-activated.png",
+      "returned": "320-returned.png",
+      "returnedSha256": "c66e77df1c0ea4a90658326e4912143c1ea0f99fc002aec88f8841e4838d7953",
+      "selectedDayAfterReturn": "Day 3",
+      "sameControlHasFocusAfterReturn": true,
+      "deviceRestored": true
+    }
+  ]
+}
