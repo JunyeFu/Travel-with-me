@@ -1,0 +1,461 @@
+{
+  "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+  "apkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+  "environment": "API 35 / 360dp / 100%",
+  "runtimePassed": 19,
+  "runtimeCount": 19,
+  "checks": {
+    "S05.day0": {
+      "control": "全部",
+      "target": "SELF",
+      "selectedDay": "全部",
+      "passed": true
+    },
+    "S05.day1": {
+      "control": "Day 1",
+      "target": "SELF",
+      "selectedDay": "Day 1",
+      "passed": true
+    },
+    "S05.day2": {
+      "control": "Day 2",
+      "target": "SELF",
+      "selectedDay": "Day 2",
+      "passed": true
+    },
+    "S05.day3": {
+      "control": "Day 3",
+      "target": "SELF",
+      "selectedDay": "Day 3",
+      "passed": true
+    },
+    "S05.day4": {
+      "control": "Day 4",
+      "target": "SELF",
+      "selectedDay": "Day 4",
+      "passed": true
+    },
+    "S05.next": {
+      "control": "下一个活动",
+      "target": "SELF",
+      "activity": "亮马河漫步",
+      "position": "2/6",
+      "passed": true
+    },
+    "S05.prev": {
+      "control": "上一个活动",
+      "target": "SELF",
+      "activity": "从酒店出发",
+      "position": "1/6",
+      "passed": true
+    },
+    "S05.stay30": {
+      "control": "30分钟",
+      "target": "SELF",
+      "minutesInDraft": 30,
+      "formalWorkspaceUnchanged": true,
+      "passed": true
+    },
+    "S05.stay60": {
+      "control": "60分钟",
+      "target": "SELF",
+      "minutesInDraft": 60,
+      "formalWorkspaceUnchanged": true,
+      "passed": true
+    },
+    "S05.stay90": {
+      "control": "90分钟",
+      "target": "SELF",
+      "minutesInDraft": 90,
+      "formalWorkspaceUnchanged": true,
+      "passed": true
+    },
+    "S05.stay120": {
+      "control": "120分钟",
+      "target": "SELF",
+      "minutesInDraft": 120,
+      "formalWorkspaceUnchanged": true,
+      "passed": true
+    },
+    "S05.duration": {
+      "control": "分钟输入",
+      "target": "A_TEXT",
+      "destination": "A_TEXT",
+      "cancelRetained": "停留时长 · 输入时长",
+      "passed": true
+    },
+    "S05.interval": {
+      "control": "时间区间",
+      "target": "A_TIME",
+      "destination": "A_TIME",
+      "returnedTo": "S05 / Day 3",
+      "passed": true
+    },
+    "S05.appointment": {
+      "control": "预约与固定时间",
+      "target": "A_APPOINTMENT",
+      "destination": "A_APPOINTMENT",
+      "returnedTo": "S05 / Day 3",
+      "passed": true
+    },
+    "S05.nextPlace": {
+      "control": "下一站信息",
+      "target": "D_SHOW",
+      "destination": "D_SHOW",
+      "returnedTo": "S05 / Day 3",
+      "passed": true
+    },
+    "S05.confirm": {
+      "control": "继续确认交通",
+      "target": "A_TRANSPORT",
+      "destination": "A_TRANSPORT",
+      "returnedTo": "S05 / Day 3",
+      "draftRetained": "停留时长 · 输入时长",
+      "passed": true
+    },
+    "S05.tabTransport": {
+      "control": "路段交通页签",
+      "target": "A_TRANSPORT",
+      "destination": "A_TRANSPORT",
+      "returnedTo": "S05 / Day 3",
+      "draftRetained": "停留时长 · 输入时长",
+      "passed": true
+    },
+    "S05.tabStay": {
+      "control": "停留时长页签",
+      "target": "S05",
+      "destination": "A_TRANSPORT",
+      "returnedTo": "S05 / Day 3",
+      "draftRetained": "停留时长 · 120分钟",
+      "passed": true
+    },
+    "S05.back": {
+      "control": "返回总览",
+      "target": "T05",
+      "destination": "T05 / Day 3",
+      "draftRetainedOnReentry": "停留时长 · 120分钟",
+      "passed": true
+    }
+  },
+  "crossDayDraftIsolated": true,
+  "figma": {
+    "frame": "279:3737",
+    "link": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+    "originalControls": [
+      {
+        "id": "279:3739",
+        "name": "Action/S05.back",
+        "visible": true,
+        "targets": [
+          "264:2930",
+          "279:3829",
+          "279:5122"
+        ],
+        "types": [
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "279:3767",
+        "name": "Action/S05.confirm",
+        "visible": true,
+        "targets": [
+          "279:4910"
+        ],
+        "types": [
+          "SET_VARIABLE",
+          "NODE"
+        ]
+      },
+      {
+        "id": "289:5788",
+        "name": "Hit/S05.day0",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "289:5789",
+        "name": "Hit/S05.day1",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "289:5790",
+        "name": "Hit/S05.day2",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "289:5791",
+        "name": "Hit/S05.day3",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "289:5792",
+        "name": "Hit/S05.day4",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "279:3778",
+        "name": "Action/S05.duration",
+        "visible": true,
+        "targets": [
+          "656:6645"
+        ],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL",
+          "NODE"
+        ]
+      },
+      {
+        "id": "279:3806",
+        "name": "Action/S05.interval",
+        "visible": true,
+        "targets": [
+          "279:4382"
+        ],
+        "types": [
+          "SET_VARIABLE",
+          "NODE"
+        ]
+      },
+      {
+        "id": "279:3777",
+        "name": "Action/S05.next",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "279:3816",
+        "name": "Action/S05.nextPlace",
+        "visible": true,
+        "targets": [
+          "279:3617"
+        ],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL",
+          "NODE"
+        ]
+      },
+      {
+        "id": "279:3774",
+        "name": "Action/S05.prev",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "279:3801",
+        "name": "Action/S05.stay120",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "279:3786",
+        "name": "Action/S05.stay30",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "279:3791",
+        "name": "Action/S05.stay60",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "279:3796",
+        "name": "Action/S05.stay90",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE",
+          "CONDITIONAL"
+        ]
+      },
+      {
+        "id": "I279:3768;54563:40048;279:3824",
+        "name": "Action/S05.tabStay",
+        "visible": true,
+        "targets": [],
+        "types": [
+          "SET_VARIABLE"
+        ]
+      },
+      {
+        "id": "I279:3768;54563:40048;279:3827",
+        "name": "Action/S05.tabTransport",
+        "visible": true,
+        "targets": [
+          "279:4910"
+        ],
+        "types": [
+          "SET_VARIABLE",
+          "NODE"
+        ]
+      },
+      {
+        "id": "279:3811",
+        "name": "Action/S05.appointment",
+        "visible": true,
+        "targets": [
+          "279:4891"
+        ],
+        "types": [
+          "NODE"
+        ]
+      }
+    ],
+    "fix": {
+      "dateStates": [
+        {
+          "id": "289:5788",
+          "all": true,
+          "canEdit": false
+        },
+        {
+          "id": "289:5789",
+          "all": false,
+          "canEdit": true
+        },
+        {
+          "id": "289:5790",
+          "all": false,
+          "canEdit": true
+        },
+        {
+          "id": "289:5791",
+          "all": false,
+          "canEdit": true
+        },
+        {
+          "id": "289:5792",
+          "all": false,
+          "canEdit": true
+        },
+        {
+          "id": "362:6089",
+          "all": true,
+          "canEdit": false
+        },
+        {
+          "id": "362:6090",
+          "all": false,
+          "canEdit": true
+        },
+        {
+          "id": "362:6091",
+          "all": false,
+          "canEdit": true
+        }
+      ],
+      "inboundStates": [
+        {
+          "id": "279:3909",
+          "concreteBranches": 1
+        },
+        {
+          "id": "279:5085",
+          "concreteBranches": 1
+        },
+        {
+          "id": "596:6968",
+          "concreteBranches": 1
+        },
+        {
+          "id": "279:5100",
+          "concreteBranches": 1
+        },
+        {
+          "id": "596:7023",
+          "concreteBranches": 1
+        },
+        {
+          "id": "290:5888",
+          "concreteBranches": 1
+        },
+        {
+          "id": "466:6206",
+          "concreteBranches": 1
+        }
+      ],
+      "hint": "1016:2967",
+      "disabledFooter": {
+        "id": "1016:2971",
+        "state": "Disabled",
+        "interactive": false,
+        "width": 784.9332885742188,
+        "height": 112.13329315185547
+      },
+      "disabledTabs": "1016:2968",
+      "t05Guard": "selectedDay != 全部"
+    },
+    "verification": "Independent Figma action and layer readback. No live prototype-player claim.",
+    "aggregateStyling": {
+      "hint": "1016:2967",
+      "indicator": "1019:3014",
+      "inert": true
+    }
+  },
+  "screenshots": {
+    "same-activity-figma": {
+      "file": "s05-same-activity-figma.png",
+      "sha256": "08cb14a4c3d9f679af50ce84a657d9ec1752c5f9fbb9ad4f49633196228b7639"
+    },
+    "same-activity-android": {
+      "file": "s05-same-activity-android.png",
+      "sha256": "1470438d5ae3ed84bad8a63cefffd7e973141bd866ca60a770253cdf8e4a5b6b"
+    },
+    "aggregate-android": {
+      "file": "s05-aggregate-android.png",
+      "sha256": "333b72717c1cd5b90ad4fda9c809531c651aa8c034b8485f1c276718c29cfd39"
+    },
+    "transport-android": {
+      "file": "s05-transport-android.png",
+      "sha256": "9aa4f4d5445917ee0bd507a536ed3188ac82d2b77455d942f0c99759597eae1e"
+    }
+  },
+  "comparisonFixture": "Public Beijing Day 3 / activity 2 of 6, Liangma River, 09:15–10:45, 90 minutes. Android test fixture uses the matching fixed start and duration.",
+  "rerunNote": "The first script read the wrong accessibility node for preset highlighting and tried the already selected tab. The rerun checks the radio state, value and persisted workspace bytes and returns from the transport tab.",
+  "emulatorOriginalRestored": true
+}
