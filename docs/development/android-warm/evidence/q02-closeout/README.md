@@ -24,3 +24,5 @@ Android 15 的 TravelQa90Api35。使用标准 Debug APK，从行程 Day 3 打开
 - 从行程设置进入导出选项，实际生成默认无地区包的长图，然后打开长图预览。导出选项与预览单独登记。正式地区底图、分享和保存条件继续按原卡验收。[长图预览](A_EXPORT.png)
 - 凭据页用系统安全窗口和脱敏的无障碍控件名确认进入及取消回程。
 - 原型的导入参数额外展示了「不选择模型」，该操作用于模拟留空后的演示分支。当前 Kotlin 通过清空实际模型字段并点「完成」执行该路径。已登记原型正常画板和演示按钮之间的差异。[Figma 导入参数](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644)
+
+[同候选 67 个入口的最后一批截图与回程](media-and-conditions/README.md)
