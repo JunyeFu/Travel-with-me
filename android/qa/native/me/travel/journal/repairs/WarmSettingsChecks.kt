@@ -284,8 +284,11 @@ object WarmSettingsChecks {
                 nodes().single { it.isVisibleToUser && it.isEditable && it.isPassword }
             } else reveal(label, editable = true)
             readyTap(node, deadline)
-            waitFor(deadline) { node.refresh() && node.isVisibleToUser && node.isEditable && node.isFocused && ime() }
-            kotlin.check(node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
+            fun focusedEditor() = if (password) nodes().firstOrNull {
+                it.isVisibleToUser && it.isEditable && it.isFocused && it.isPassword
+            } else node.takeIf { it.refresh() && it.isVisibleToUser && it.isEditable && it.isFocused }
+            waitFor(deadline) { focusedEditor() != null && ime() }
+            kotlin.check(checkNotNull(focusedEditor()).performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
                 putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, value)
             }))
             instrumentation.waitForIdleSync()
@@ -421,11 +424,58 @@ object WarmSettingsChecks {
                 saveCredential(provider, "fixture-${provider.name}-replacement")
                 openCredential(provider)
                 click("清除${providerLabel(provider)}凭据")
+                if (provider == Provider.DeepSeek) {
+                    click("取消清除")
+                    check("key-clear-cancel-preserves-every-provider", verifyCredentials())
+                    click("清除${providerLabel(provider)}凭据")
+                }
+                click("确认清除")
                 waitFor { f.credentials.states.value[provider] == CredentialState.NotConfigured }
                 expectedCredentials.remove(provider)
                 check("key-clear-isolated-${provider.name}", verifyCredentials())
                 click("取消输入", SettingsPage.K10)
             }
+            click("管理或重置服务凭据", SettingsPage.A_KEY)
+            waitFor { find("服务凭据") != null }
+            check("credential-overview-is-protected",
+                main { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 } && model.keyProvider == null)
+            Provider.entries.forEach { provider ->
+                val editLabel = "填写或替换${providerLabel(provider)}"
+                val value = "fixture-overview-${provider.name}"
+                click(editLabel)
+                input("API Key", "${value}-discarded", password = true)
+                hideIme()
+                if (provider == Provider.DeepSeek) {
+                    waitFor { find("保存凭据") != null && !ime() }
+                    check("credential-keyboard-back-keeps-editor", model.page == SettingsPage.A_KEY && verifyCredentials())
+                    instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+                } else {
+                    click("取消输入")
+                }
+                waitFor { currentControl("保存凭据") == null }
+                check("overview-cancel-keeps-all-credentials-${provider.name}", model.page == SettingsPage.A_KEY && verifyCredentials())
+                click(editLabel)
+                input("API Key", value, password = true)
+                hideIme()
+                click("保存凭据")
+                expectedCredentials[provider] = value
+                waitFor { currentControl("保存凭据") == null && verifyCredentials() }
+                check("overview-save-returns-to-overview-${provider.name}", model.page == SettingsPage.A_KEY && model.keyProvider == null)
+            }
+            click("重置全部服务凭据")
+            click("取消重置")
+            check("overview-reset-cancel-preserves-all", verifyCredentials() && model.page == SettingsPage.A_KEY)
+            click("重置全部服务凭据")
+            click("确认重置全部")
+            expectedCredentials.clear()
+            waitFor { verifyCredentials() && find("确认重置全部") == null }
+            check("overview-explicit-reset-clears-only-credentials",
+                model.page == SettingsPage.A_KEY && model.keyProvider == null &&
+                    runBlocking { preferences.deepSeekModelId.first() } == "explicit-ui-model-id")
+            click("返回", SettingsPage.K10)
+            waitFor { main { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 } == secureBeforeKey }
+            check("overview-returns-to-the-original-service-page",
+                model.source == f.source && verifyCredentials())
             check("key-changes-did-not-start-network", networkCalls.get() == 2)
             click("完成配置", SettingsPage.P09)
             click("显示与排版", SettingsPage.A_DISPLAY)
