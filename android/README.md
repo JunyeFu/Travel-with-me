@@ -27,3 +27,15 @@ $adb = Join-Path $env:ANDROID_HOME 'platform-tools/adb.exe'
 在「绑定信息与地图验证」可手动验证 Android SDK Key，再单独打开地图检查显示。鉴权使用高德 Android SDK 的固定公开地名查询，流程先确认隐私说明，不读取行程或当前位置。SDK Key 更换后按提示重启。高德 Web 服务仍使用独立的「测试高德 Web 服务」入口。
 
 源码每日验证和发布前验收分别记录。模拟器回归用合成数据。真机报告按协作说明提交，涉及实际分享或导航时分别记录已打开的面板、查询或路线和回到原页面的实际结果。
+
+## 长图导出的地区底图
+
+构建可提供一个 OSM 地区底图包。从 `android` 目录运行 `./gradlew assembleDebug -PexportMapAssets=/path/to/assets`，指定存放 `export-basemap-osm.dat` 的目录。未指定目录的构建使用地点示意。地区包交付记录应给出来源、版本、覆盖范围和对应的发行条件。
+
+从仓库根目录用同一地区的 PBF 与 Geofabrik `.poly` 生成包。`--bounds` 按 WGS84 的西、南、东、北排列。生成器核对整个矩形的覆盖，并输出源文件和产物的 SHA-256。
+
+```powershell
+uv run --no-project --python 3.13 --with osmium==4.3.2 --with shapely==2.1.2 python scripts/build-export-basemap.py region.osm.pbf region.poly android/build/export-map --bounds 116.31 39.80 116.755 40.03
+```
+
+底图按本次导出的活动动态取景，显示 OpenStreetMap 署名和行程地点。覆盖不足或坐标来源不明时沿用地点示意。地图上的连线是行程顺序示意。随发行包提供衍生数据或相应转换资料的要求见 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)。

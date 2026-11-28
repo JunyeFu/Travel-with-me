@@ -12,6 +12,7 @@ import kotlinx.coroutines.withContext
 import me.travel.journal.*
 import me.travel.journal.data.PresentationStore
 import me.travel.journal.data.WorkspaceStore
+import me.travel.journal.platform.ExportBasemap
 import org.json.JSONObject
 
 data class ArtifactRef(val localId: String, val contentUri: String, val mimeType: String, val displayName: String)
@@ -21,6 +22,7 @@ data class ArtifactChoices(val tripTitle: String, val days: List<Pair<String, St
 class ArtifactActions(context: Context, private val workspace: WorkspaceStore, private val presentation: PresentationStore) {
     private val app = context.applicationContext
     private val directory = File(app.cacheDir, "shared").apply { mkdirs() }
+    private val basemap = ExportBasemap(app.assets)
 
     fun choices(tripId: String?): ArtifactChoices = workspace.withSnapshot { core ->
         val trip = core?.getJSONArray("trips")?.let(::objects)?.firstOrNull { it.getString("id") == tripId }
@@ -59,7 +61,7 @@ class ArtifactActions(context: Context, private val workspace: WorkspaceStore, p
             BitmapFactory.decodeFile(file.path, decode) ?: throw IOException("封面图片无法读取")
         }
         try {
-            val image = me.travel.journal.renderLongImage(trip, options, details, cover)
+            val image = me.travel.journal.renderLongImage(trip, options, details, cover, basemap)
             try {
                 ensureActive()
                 val title = trip.title().replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").take(64).ifBlank { "行程" }
