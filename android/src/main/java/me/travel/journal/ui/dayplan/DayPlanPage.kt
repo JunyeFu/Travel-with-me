@@ -56,6 +56,8 @@ fun DayPlanPage(
     val raw by actions.workspace.raw.collectAsStateWithLifecycle()
     val key = dayId?.takeIf(String::isNotEmpty)?.let { DayPlanKey(tripId, it) }
     val recovering = entry == DayPlanPageKind.transport && focusTransportLeg != null
+    val fromJourney = entry == DayPlanPageKind.stay && sourceRoute == "A_DAYNAV"
+    val externalStay = fromJourney || (entry == DayPlanPageKind.stay && sourceRoute == "A_NAV")
     var focusApplied by rememberSaveable(tripId, dayId, entry, focusFromEventId, focusTransportLeg) { mutableStateOf(false) }
     LaunchedEffect(actions, key, entry, focusFromEventId, focusTransportLeg) {
         if (key == null) model.release() else {
@@ -76,9 +78,11 @@ fun DayPlanPage(
     val pageInset = (display.horizontalGapDp + 4).dp
     fun closeRoot() { if (!model.busy) { model.release(); onBack(sourceRoute) } }
     fun back() {
-        val fromRoutePanel = entry == DayPlanPageKind.stay && sourceRoute == "A_NAV" &&
-            model.page == DayPlanPageKind.stay
-        if (fromRoutePanel || (recovering && model.page in setOf(
+        if (externalStay && model.page == DayPlanPageKind.transport) {
+            if (!model.busy) model.navigate(DayPlanPageKind.stay)
+            return
+        }
+        if ((externalStay && model.page == DayPlanPageKind.stay) || (recovering && model.page in setOf(
                 DayPlanPageKind.stay, DayPlanPageKind.transport, DayPlanPageKind.overview))) {
             if (!model.busy) { model.navigate(DayPlanPageKind.overview); closeRoot() }
             return
@@ -151,7 +155,7 @@ fun DayPlanPage(
                             }
                             DayPlanPageKind.place -> snapshot?.let { PlaceFields(it, actions, model, onConfigureMap) }
                             DayPlanPageKind.stay, DayPlanPageKind.transport -> {
-                                if (page == DayPlanPageKind.stay && trip != null && !recovering) {
+                                if (page == DayPlanPageKind.stay && trip != null && !recovering && !fromJourney) {
                                     DayPlanDates(trip, dayId) { selected ->
                                         model.stopQueries()
                                         if (selected != null && selected != dayId && onSelectStayDay != null) {
@@ -190,7 +194,7 @@ fun DayPlanPage(
                         DayPlanPageKind.stay -> WarmActionButton("继续确认交通", { model.navigate(DayPlanPageKind.transport) },
                             Modifier.fillMaxWidth(), enabled = !model.busy && snapshot != null)
                         DayPlanPageKind.transport -> WarmActionButton("确认安排", {
-                            model.saveSchedule { if (recovering) closeRoot() }
+                            model.saveSchedule { if (recovering || externalStay) closeRoot() }
                         }, Modifier.fillMaxWidth(),
                             enabled = !model.busy && snapshot?.let { model.legIndex() in actions.legs(it).indices } == true)
                         DayPlanPageKind.overview -> WarmActionButton("重新评估", ::assess, Modifier.fillMaxWidth(), enabled = snapshot != null && !model.hasEdits())
