@@ -27,6 +27,10 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
@@ -40,6 +44,7 @@ import org.json.JSONObject
 private const val CoverAspectRatio = 18f / 7f
 private val CoverBlue = Color(0xFF558DA8)
 private val CoverShade = Color(0xFF386175)
+private val CoverQuantity = Regex("""\d+(?:天|个地点)""")
 
 internal fun tripCoverSubtitle(trip: JSONObject): String {
     val days = trip.getJSONArray("days")
@@ -95,6 +100,7 @@ internal fun TripCover(
     val hasPhoto = photo != null || demo
     val textColor = if (hasPhoto) Color.White else colors.onSurface
     val largeText = LocalDensity.current.fontScale * LocalDisplayPreferences.current.fontScale > 1.3f
+    val typography = MaterialTheme.typography
     BoxWithConstraints(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
         .background(if (hasPhoto) CoverShade else colors.surfaceVariant)) {
         val coverWidth = maxWidth
@@ -114,10 +120,20 @@ internal fun TripCover(
                 .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 2.dp),
                 verticalArrangement = Arrangement.SpaceBetween) {
                 Column(Modifier.padding(horizontal = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    if (title.isNotEmpty()) Text(title, color = textColor, style = MaterialTheme.typography.titleLarge,
+                    val titleStyle = if (largeText) typography.titleLarge.copy(lineBreak = LineBreak.Heading)
+                        else typography.titleLarge
+                    if (title.isNotEmpty()) Text(title, color = textColor, style = titleStyle,
                         maxLines = if (largeText) 2 else 4, overflow = TextOverflow.Ellipsis)
-                    if (subtitle.isNotEmpty()) Text(subtitle, color = textColor, style = MaterialTheme.typography.bodySmall,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (subtitle.isNotEmpty()) {
+                        val visibleSubtitle = if (largeText) {
+                            CoverQuantity.replace(subtitle) { it.value.asIterable().joinToString("\u2060") }
+                                .replace(" · ", "\u00a0· ")
+                        } else subtitle
+                        Text(visibleSubtitle,
+                            modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(subtitle) },
+                            color = textColor, style = typography.bodySmall, maxLines = 2,
+                            overflow = TextOverflow.Ellipsis)
+                    }
                 }
                 if (actionLabel != null) {
                     Box(Modifier.padding(top = 4.dp).heightIn(min = 48.dp)
