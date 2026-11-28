@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.ViewModelProvider
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -134,6 +136,10 @@ fun invalidateArtifactEntry(ctx: ComponentActivity, entryId: String) {
         decorFitsSystemWindows = false, dismissOnBackPress = ready && !model.locked(), dismissOnClickOutside = false)) {
         val directSavePending = saveOnOpen && (!ready || state.busy)
         val directReceipt = saveOnOpen && ready && (state.stage == ArtifactPageStage.saved || state.stage == ArtifactPageStage.share)
+        if (saveOnOpen) {
+            val window = (LocalView.current.parent as DialogWindowProvider).window
+            SideEffect { window.setDimAmount(if (directSavePending) .28f else 0f) }
+        }
         if (directSavePending || directReceipt) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (directSavePending) CircularProgressIndicator()
