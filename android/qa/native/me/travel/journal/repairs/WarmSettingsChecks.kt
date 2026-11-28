@@ -303,7 +303,10 @@ object WarmSettingsChecks {
             input("助手的名字", assistant); input("我的名字", "用户独立名字 User")
             waitFor(condition = ::ime)
             check("real-ime-arbitrary-two-names", ime() && model.names[ProfileRole.assistant]?.value == assistant && model.names[ProfileRole.user]?.value == "用户独立名字 User")
-            hideIme(); click("保存设置")
+            hideIme()
+            check("ime-back-keeps-the-profile-draft", returned.get() == null && main { model.names[ProfileRole.assistant]?.value == assistant &&
+                model.names[ProfileRole.user]?.value == "用户独立名字 User" })
+            click("保存设置")
             waitFor { returned.get() != null }
             check("profile-save-source", returned.get() == f.source && f.profiles.profile(ProfileRole.assistant)?.getString("name") == assistant &&
                 f.profiles.profile(ProfileRole.user)?.getString("name") == "用户独立名字 User")
@@ -379,17 +382,32 @@ object WarmSettingsChecks {
             check("key-changes-did-not-start-network", networkCalls.get() == 0)
             click("完成配置", SettingsPage.P09)
             click("显示与排版", SettingsPage.A_DISPLAY)
+            waitFor { currentControl("文字大小：更大") != null }
+            screenshot("display-default")
             click("文字大小：更大"); click("卡片宽度：88%")
+            click("卡片高度：宽松"); click("横向间距：宽松"); click("纵向间距：标准")
+            check("five-segment-groups-update-independent-drafts", main {
+                model.displayDraft == DisplayPreferences(fontScale = 1.3f, cardWidthRatio = .88f,
+                    cardDensity = CardDensity.roomy, horizontalGapDp = 16, verticalGapDp = 12)
+            })
             screenshot("display-preview")
             check("preview-does-not-write", runBlocking { preferences.display.first() } == DisplayPreferences())
             click("重置"); check("reset-is-draft-only", model.displayDraft == DisplayPreferences() && runBlocking { preferences.display.first() } == DisplayPreferences())
+            waitFor {
+                if (currentControl("文字大小：较大") != null) return@waitFor true
+                nodes().firstOrNull { it.isScrollable }?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                instrumentation.waitForIdleSync()
+                false
+            }
             click("文字大小：较大"); click("应用设置", SettingsPage.P09)
             check("display-applies", runBlocking { preferences.display.first() }.fontScale == 1.15f)
             main { model.open(f.source.copy(route = "qa-trip-origin"), SettingsEntry.Trip) }
             page(SettingsPage.A_SETTINGS); screenshot("trip-settings")
             click("显示与排版", SettingsPage.A_DISPLAY)
             check("trip-entry-copies-shared-preferences", model.displayDraft?.fontScale == 1.15f)
-            click("文字大小：更大"); click("返回", SettingsPage.A_SETTINGS)
+            click("文字大小：更大")
+            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+            page(SettingsPage.A_SETTINGS)
             check("display-back-discards", runBlocking { preferences.display.first() }.fontScale == 1.15f)
             check("ten-states-observed", SettingsPage.entries.all { it.name in pages })
             complete = true

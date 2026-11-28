@@ -1,0 +1,32 @@
+{
+  "apkSha256": "d8c5fd732ce2569f5a12ed627990fd129be77d6bcedfea54148e00b8c9537c77",
+  "testApkSha256": "58147d786727671ceef275c3dda41666027b0d836c30534018ecb8c55297a0d7",
+  "device": "TravelQa90Api35 Android 15",
+  "probes": {},
+  "normalRoutes": {
+    "fromTrip": true,
+    "fromLibrary": true,
+    "cancelAndResetStillDraftOnly": true,
+    "appliedSharedPreferenceReadBack": true,
+    "returnedToSameCaller": true,
+    "libraryCurrentTripManagementReturns": true,
+    "screens": {
+      "A_SETTINGS": "3201e308b40b001941fe2a57a90705ff746253ffe542f26039da8aa3f3805891",
+      "A_DISPLAY": "35738017a5086bf250d8aecba264d5ef8248d8454a21b3ce19a4a84205978c03",
+      "A_SETTINGS_LIBRARY": "e23130fc52ee73c08250ae3a80d5dcc1aa79ed5993c52c4beffe89607c0607d4"
+    }
+  },
+  "avatarRoute": {
+    "screens": {
+      "P09": "c8dbfd4999820fd7c77cfd3b4b4afa955885a08af6dd310c7b7a8d60d523fdbb",
+      "A_AVATAR": "10c0864835f7dfa7ba4458e4bec0b6366814cc6e2bc7741d18f3cd2a5e6a743d"
+    },
+    "visibleActionsAndBackToProfiles": true
+  },
+  "normalRouteExceptions": {
+    "import": "导入参数 was not shown"
+  },
+  "originalPackagesRestored": true,
+  "originalDirectoriesRestored": true,
+  "originalFontScaleRestored": true
+}

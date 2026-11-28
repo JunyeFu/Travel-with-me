@@ -1,6 +1,7 @@
 package me.travel.journal.ui.library
 
 import android.graphics.BitmapFactory
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -96,6 +97,10 @@ internal fun LibraryImportOptions(s: LibraryState, onBack: () -> Unit, onApply: 
     LibraryOptionsPage("导入参数", "完成", onBack, { onApply(city, model) }, true, modifier) {
         OptionField("城市（可选）", city, { city = it })
         OptionField("DeepSeek 模型 ID", model, { model = it })
+        OutlinedButton(onClick = { onApply(s.city, "") }, modifier = Modifier.fillMaxWidth().padding(top = 40.dp).heightIn(min = 48.dp),
+            shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)) {
+            Text("不选择模型", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+        }
     }
 }
 

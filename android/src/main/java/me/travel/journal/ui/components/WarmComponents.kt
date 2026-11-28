@@ -436,7 +436,8 @@ fun WarmRootBar(selected: WarmRootDestination, onSelect: (WarmRootDestination) -
 @Composable
 fun WarmFormPage(title: String, modifier: Modifier = Modifier, onBack: (() -> Unit)? = null,
     topActions: @Composable RowScope.() -> Unit = {}, bottomBar: @Composable () -> Unit = {},
-    actions: @Composable () -> Unit = {}, centerTitle: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    actions: @Composable () -> Unit = {}, centerTitle: Boolean = false, horizontalPadding: Dp = 16.dp,
+    content: @Composable ColumnScope.() -> Unit) {
     val focusManager = LocalFocusManager.current
     val preferences = LocalDisplayPreferences.current
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
@@ -444,9 +445,9 @@ fun WarmFormPage(title: String, modifier: Modifier = Modifier, onBack: (() -> Un
         .pointerInput(focusManager) { detectTapGestures { focusManager.clearFocus() } }) {
         if (centerTitle && onBack != null) WarmCenteredTopBar(title, onBack, actions = topActions)
         else WarmTopBar(title, onBack = onBack, actions = topActions)
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = horizontalPadding, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp), content = content)
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) { actions() }
+        Column(Modifier.fillMaxWidth().padding(horizontal = horizontalPadding, vertical = 8.dp)) { actions() }
         bottomBar()
     }
 }

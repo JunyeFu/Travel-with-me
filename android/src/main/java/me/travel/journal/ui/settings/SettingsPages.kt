@@ -5,11 +5,13 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -25,8 +27,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -35,6 +37,7 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
@@ -84,6 +87,7 @@ data class InstalledBinding(val packageName: String, val sha1: List<String>, val
 }
 
 /** The root owns external routes; settings owns drafts and the fixed media session ID. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsHost(
     ctx: ComponentActivity, model: SettingsViewModel, assets: AssetStore,
@@ -136,11 +140,16 @@ fun SettingsHost(
         })
         return
     }
-    val view = LocalView.current
+    val imeVisible = WindowInsets.isImeVisible
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = LocalFocusManager.current
     BackHandler {
-        if (ViewCompat.getRootWindowInsets(view)?.isVisible(WindowInsetsCompat.Type.ime()) == true) {
+        val acceptsKeyboard = when (model.page) {
+            SettingsPage.P09, SettingsPage.A_NAME, SettingsPage.A_MODEL, SettingsPage.A_TEST -> true
+            else -> false
+        }
+        if (acceptsKeyboard && (imeVisible ||
+                ViewCompat.getRootWindowInsets(ctx.window.decorView)?.isVisible(WindowInsetsCompat.Type.ime()) == true)) {
             keyboard?.hide()
             focus.clearFocus()
         } else {
@@ -163,10 +172,14 @@ fun SettingsHost(
             if (profiles == null) SettingsFeedback("资料暂时无法读取，原内容已保留")
             ProfileRole.entries.reversed().forEach { role ->
                 WarmCard {
-                    Text(if (role == ProfileRole.assistant) "助手资料" else "我的资料", style = MaterialTheme.typography.titleSmall)
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        ProfileAvatar(assets, avatar(role), role, Modifier.size(72.dp))
-                        WarmActionButton("更换${roleLabel(role)}的头像", { model.openAvatar(role) }, enabled = !model.busy, style = WarmActionStyle.text)
+                        ProfileAvatar(assets, avatar(role), role, Modifier.size(54.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(roleLabel(role), style = MaterialTheme.typography.titleSmall)
+                            WarmActionButton("更换头像", { model.openAvatar(role) },
+                                Modifier.semantics { contentDescription = "更换${roleLabel(role)}的头像" },
+                                enabled = !model.busy, style = WarmActionStyle.text)
+                        }
                     }
                     val invalidName = role in model.invalidNames
                     WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字",
@@ -184,58 +197,51 @@ fun SettingsHost(
             WarmInfoRow("显示与排版", "文字、卡片与间距", onClick = if (model.busy) null else ({ scope.launch { model.openDisplay() }; Unit }))
             SettingsFeedback(model.message)
         }
-        SettingsPage.A_SETTINGS -> WarmFormPage("行程设置", modifier, onBack = ::back) {
+        SettingsPage.A_SETTINGS -> WarmFormPage("行程设置", modifier, onBack = ::back, centerTitle = true, horizontalPadding = 12.dp) {
             val librarySettings = onLibraryImport != null || onLibraryManage != null
             val enabled = !model.busy
             if (trip != null) {
-                WarmCard { Text(trip.title(), style = MaterialTheme.typography.titleSmall)
-                    Text("${trip.optString("city")} · ${trip.getJSONArray("days").length()}天", style = MaterialTheme.typography.bodySmall) }
+                SettingsGroup {
+                    Column(Modifier.heightIn(min = 64.dp).padding(vertical = 8.dp), verticalArrangement = Arrangement.Center) {
+                        Text(trip.title(), style = MaterialTheme.typography.titleSmall)
+                        Text("${trip.optString("city")} · ${trip.getJSONArray("days").length()}天", style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 val cover: () -> Unit = { scope.launch { model.beginCover() } }
                 val rename = { onRenameTrip(model.source) }
                 val day = { onDaySettings(model.source) }
                 val share = { onShare(model.source) }
-                if (librarySettings) {
-                    WarmCard {
-                        Column {
-                            LibrarySettingsRow("更换封面", LibraryIcons.photo, enabled, cover)
-                            HorizontalDivider()
-                            LibrarySettingsRow("行程名称", LibraryIcons.edit, enabled, rename)
-                            HorizontalDivider()
-                            LibrarySettingsRow("当天安排", WarmIcons.trip, enabled, day)
-                            HorizontalDivider()
-                            LibrarySettingsRow("分享行程", LibraryIcons.share, enabled, share)
-                            if (onManageTrip != null) {
-                                HorizontalDivider()
-                                LibrarySettingsRow("管理当前行程", WarmIcons.settings, enabled, { onManageTrip(model.source) })
-                            }
-                        }
-                    }
-                } else {
-                    WarmInfoRow("更换封面", "", onClick = cover.takeIf { enabled })
-                    WarmInfoRow("行程名称", trip.title(), onClick = rename.takeIf { enabled })
-                    WarmInfoRow("当天安排", "", onClick = day.takeIf { enabled })
-                    WarmInfoRow("分享行程", "", onClick = share.takeIf { enabled })
-                    if (onManageTrip != null) WarmInfoRow("管理当前行程", "", onClick = if (enabled) ({ onManageTrip(model.source) }) else null)
+                SettingsGroup {
+                    SettingsActionRow("更换封面", LibraryIcons.photo, enabled, cover)
+                    HorizontalDivider()
+                    SettingsActionRow("行程名称", LibraryIcons.edit, enabled, rename)
+                    HorizontalDivider()
+                    SettingsActionRow("当天安排", WarmIcons.trip, enabled, day)
+                    HorizontalDivider()
+                    SettingsActionRow("分享行程", LibraryIcons.share, enabled, share)
+                }
+                if (onManageTrip != null) {
+                    SettingsGroup { SettingsActionRow("管理当前行程", WarmIcons.settings, enabled, { onManageTrip(model.source) }) }
                 }
             } else if (!librarySettings) {
                 Text("原行程已不存在，请返回来源页面")
             }
             val assistant = model::openAssistant
             val display: () -> Unit = { scope.launch { model.openDisplay() } }
-            if (librarySettings) {
+            if (librarySettings || trip != null) {
                 Text("探索", style = MaterialTheme.typography.titleSmall)
-                WarmCard { LibrarySettingsRow("助手设置", WarmIcons.settings, enabled, assistant) }
-                WarmCard { LibrarySettingsRow("显示与排版", WarmIcons.settings, enabled, display) }
+                SettingsGroup { SettingsActionRow("助手设置", WarmIcons.settings, enabled, assistant) }
+                SettingsGroup { SettingsActionRow("显示与排版", WarmIcons.settings, enabled, display) }
+            }
+            if (librarySettings) {
                 Text("行程库", style = MaterialTheme.typography.titleSmall)
                 onLibraryImport?.let { action ->
-                    WarmCard { LibrarySettingsRow("导入文本或文件", LibraryIcons.file, enabled, action, showChevron = true) }
+                    SettingsGroup { SettingsActionRow("导入文本或文件", LibraryIcons.file, enabled, action, showChevron = true) }
                 }
                 onLibraryManage?.let { action ->
-                    WarmCard { LibrarySettingsRow("管理行程", WarmIcons.library, enabled, action, showChevron = true) }
+                    SettingsGroup { SettingsActionRow("管理行程", WarmIcons.library, enabled, action, showChevron = true) }
                 }
-            } else if (trip != null) {
-                WarmInfoRow("显示与排版", "文字、卡片与间距", onClick = display.takeIf { enabled })
-                WarmInfoRow("助手设置", "", onClick = assistant.takeIf { enabled })
             }
             SettingsFeedback(model.message)
         }
@@ -250,15 +256,21 @@ fun SettingsHost(
             }
             SettingsFeedback(model.message)
         }
-        SettingsPage.A_AVATAR -> WarmFormPage("更换头像", modifier, onBack = ::back) {
-            // A media session's role is fixed before selection; each explicit button starts that role's session.
+        SettingsPage.A_AVATAR -> {
             val role = model.avatarRole
-            ProfileAvatar(assets, avatar(role), role, Modifier.fillMaxWidth().aspectRatio(1f))
-            ProfileRole.entries.reversed().forEach { target ->
-                WarmActionButton("选择照片设为${if (target == ProfileRole.user) "我的" else "助手"}头像", { scope.launch { model.beginAvatar(target) } },
-                    Modifier.fillMaxWidth(), enabled = !model.busy, style = if (target == role) WarmActionStyle.primary else WarmActionStyle.tonal)
+            WarmFormPage("更换头像", modifier, onBack = ::back, centerTitle = true, horizontalPadding = 12.dp, actions = {
+                Column(verticalArrangement = Arrangement.spacedBy(LocalDisplayPreferences.current.verticalGapDp.dp)) {
+                    ProfileRole.entries.reversed().forEach { target ->
+                        WarmActionButton("选择照片设为${if (target == ProfileRole.user) "我的" else "助手"}头像", { scope.launch { model.beginAvatar(target) } },
+                            Modifier.fillMaxWidth(), enabled = !model.busy, style = if (target == role) WarmActionStyle.primary else WarmActionStyle.tonal)
+                    }
+                }
+            }) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                    ProfileAvatar(assets, avatar(role), role, Modifier.widthIn(max = 256.dp).fillMaxWidth().aspectRatio(1f))
+                }
+                SettingsFeedback(model.message)
             }
-            SettingsFeedback(model.message)
         }
         SettingsPage.K10 -> WarmFormPage("服务配置", modifier, onBack = ::back, actions = {
             WarmActionButton("完成配置", ::back, Modifier.fillMaxWidth())
@@ -287,11 +299,11 @@ fun SettingsHost(
             SettingsFeedback(model.message)
         }
         SettingsPage.A_DISPLAY -> model.displayDraft?.let { draft -> WarmTheme(draft, reduceMotion = LocalReduceMotion.current) {
-            WarmFormPage("显示与排版", modifier, onBack = ::back,
-                topActions = { WarmActionButton("重置", model::resetDisplay, enabled = !model.busy, style = WarmActionStyle.text) }, actions = {
+            WarmFormPage("显示与排版", modifier, onBack = ::back, horizontalPadding = 12.dp,
+                topActions = { WarmActionButton("重置", model::resetDisplay, enabled = !model.busy, style = WarmActionStyle.tonal) }, actions = {
                     WarmActionButton("应用设置", { scope.launch { model.applyDisplay() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
                 }) {
-                WarmActivityCard("未定", null, "排版预览", "汉庭酒店（通州会议中心店）")
+                DisplayPreviewCard()
                 DisplayChoices("文字大小", listOf(1f to "标准", 1.15f to "较大", 1.3f to "更大"), draft.fontScale, !model.busy) { value -> model.updateDisplay { it.copy(fontScale = value) } }
                 DisplayChoices("卡片宽度", listOf(.88f to "88%", .94f to "94%", 1f to "100%"), draft.cardWidthRatio, !model.busy) { value -> model.updateDisplay { it.copy(cardWidthRatio = value) } }
                 DisplayChoices("卡片高度", listOf(CardDensity.compact to "紧凑", CardDensity.comfortable to "舒适", CardDensity.roomy to "宽松"), draft.cardDensity, !model.busy) { value -> model.updateDisplay { it.copy(cardDensity = value) } }
@@ -443,7 +455,15 @@ private fun BindingCopyButton(label: String, modifier: Modifier, enabled: Boolea
 }
 
 @Composable
-private fun LibrarySettingsRow(label: String, icon: ImageVector, enabled: Boolean, onClick: () -> Unit, showChevron: Boolean = false) {
+private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    val width = LocalDisplayPreferences.current.cardWidthRatio
+    Surface(Modifier.widthIn(max = 336.dp).fillMaxWidth(width), shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surface) {
+        Column(Modifier.padding(horizontal = 12.dp), content = content)
+    }
+}
+
+@Composable
+private fun SettingsActionRow(label: String, icon: ImageVector, enabled: Boolean, onClick: () -> Unit, showChevron: Boolean = false) {
     val preferences = LocalDisplayPreferences.current
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(enabled = enabled, onClick = onClick)
         .padding(vertical = preferences.cardDensity.paddingDp.dp),
@@ -454,21 +474,82 @@ private fun LibrarySettingsRow(label: String, icon: ImageVector, enabled: Boolea
     }
 }
 
-@Composable private fun <T> DisplayChoices(title: String, choices: List<Pair<T, String>>, selected: T, enabled: Boolean, choose: (T) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title, style = MaterialTheme.typography.bodyLarge)
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            choices.forEach { (value, label) ->
-                WarmSelectionPill(label, selected == value, { choose(value) },
-                    modifier = Modifier.widthIn(min = 48.dp).semantics { contentDescription = "$title：$label" },
-                    enabled = enabled)
+@Composable
+private fun DisplayPreviewCard() {
+    WarmCard(Modifier.semantics { contentDescription = "排版预览" }) {
+        Row(horizontalArrangement = Arrangement.spacedBy(LocalDisplayPreferences.current.horizontalGapDp.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(28.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(10.dp)),
+                contentAlignment = Alignment.Center) {
+                Icon(WarmIcons.hotel, null, Modifier.size(19.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Column(Modifier.weight(1f)) {
+                Text("从酒店出发", style = MaterialTheme.typography.titleSmall)
+                Text("汉庭酒店 · 通州会议中心店", style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun <T> DisplayChoices(title: String, choices: List<Pair<T, String>>, selected: T, enabled: Boolean, choose: (T) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val labelStyle = MaterialTheme.typography.labelLarge
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = colors.surface) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val longestLabel = choices.maxOf { (_, label) ->
+                    with(density) { measurer.measure(label, labelStyle, softWrap = false).size.width.toDp() }
+                }
+                if (longestLabel + 42.dp <= maxWidth / choices.size) {
+                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                        choices.forEachIndexed { index, (value, label) ->
+                            SegmentedButton(selected = selected == value, onClick = { choose(value) },
+                                shape = SegmentedButtonDefaults.itemShape(index, choices.size), enabled = enabled,
+                                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "$title：$label" },
+                                colors = SegmentedButtonDefaults.colors(activeContainerColor = colors.primaryContainer,
+                                    activeContentColor = colors.onSurface, activeBorderColor = colors.outlineVariant,
+                                    inactiveContainerColor = colors.surface, inactiveBorderColor = colors.outlineVariant),
+                                label = { Text(label, style = labelStyle, softWrap = false) })
+                        }
+                    }
+                } else {
+                    Surface(shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, colors.outlineVariant)) {
+                        Column(Modifier.fillMaxWidth().selectableGroup()) {
+                            choices.forEachIndexed { index, (value, label) ->
+                                if (index > 0) HorizontalDivider()
+                                val active = selected == value
+                                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    .background(if (active) colors.primaryContainer else colors.surface)
+                                    .semantics { contentDescription = "$title：$label" }
+                                    .selectable(active, enabled, Role.RadioButton) { choose(value) }
+                                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) {
+                                        if (active) Icon(WarmIcons.check, null, tint = colors.primary)
+                                    }
+                                    Text(label, style = labelStyle)
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
 }
 @Composable private fun ProfileAvatar(assets: AssetStore, assetId: String?, role: ProfileRole, modifier: Modifier) {
-    Box(modifier.clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
-        if (assetId == null) Text(if (role == ProfileRole.assistant) "助" else "我", style = MaterialTheme.typography.titleLarge)
+    val colors = MaterialTheme.colorScheme
+    val assistant = role == ProfileRole.assistant
+    Box(modifier.clip(CircleShape).background(if (assistant) colors.primaryContainer else colors.outlineVariant), contentAlignment = Alignment.Center) {
+        if (assetId == null) Icon(if (assistant) WarmIcons.explore else WarmIcons.walk, null,
+            Modifier.fillMaxSize(.55f), tint = colors.onSurfaceVariant)
         else AssetPhoto(assets, assetId, "${roleLabel(role)}的头像", Modifier.fillMaxSize())
     }
 }

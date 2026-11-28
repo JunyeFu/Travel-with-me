@@ -1,0 +1,274 @@
+{
+  "apkSha256": "d8c5fd732ce2569f5a12ed627990fd129be77d6bcedfea54148e00b8c9537c77",
+  "testApkSha256": "58147d786727671ceef275c3dda41666027b0d836c30534018ecb8c55297a0d7",
+  "device": "TravelQa90Api35 Android 15",
+  "probes": {
+    "settings-360dp-1.0": {
+      "phase": "settings-ui",
+      "status": "passed",
+      "count": 31,
+      "passed": 31,
+      "checks": [
+        {
+          "id": "U03-ui-system1.0-real-ime-arbitrary-two-names",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-ime-back-keeps-the-profile-draft",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-profile-save-source",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-name-cancel",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-avatar-target-selection-state",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-model-id-persists-independently",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-test-page-no-auto-network",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-unconfigured-is-not-connected",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-secure-password-native-input",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-cancel-keeps-unconfigured",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-actual-installed-binding",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-map-verification-callback-source",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-sdk-unreadable-disables-only-certificate-copy",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-sdk-unreadable-keeps-map-and-settings-routes",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-save-DeepSeek-initial",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-save-AMapWeb-initial",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-save-AMapSdk-initial",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-save-DeepSeek-replacement",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-clear-isolated-DeepSeek",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-save-AMapWeb-replacement",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-clear-isolated-AMapWeb",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-save-AMapSdk-replacement",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-clear-isolated-AMapSdk",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-key-changes-did-not-start-network",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-five-segment-groups-update-independent-drafts",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-preview-does-not-write",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-reset-is-draft-only",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-display-applies",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-trip-entry-copies-shared-preferences",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-display-back-discards",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system1.0-ten-states-observed",
+          "passed": true
+        }
+      ]
+    },
+    "settings-320dp-2.0": {
+      "phase": "settings-ui",
+      "status": "passed",
+      "count": 31,
+      "passed": 31,
+      "checks": [
+        {
+          "id": "U03-ui-system2.0-real-ime-arbitrary-two-names",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-ime-back-keeps-the-profile-draft",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-profile-save-source",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-name-cancel",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-avatar-target-selection-state",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-model-id-persists-independently",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-test-page-no-auto-network",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-unconfigured-is-not-connected",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-secure-password-native-input",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-cancel-keeps-unconfigured",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-actual-installed-binding",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-map-verification-callback-source",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-sdk-unreadable-disables-only-certificate-copy",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-sdk-unreadable-keeps-map-and-settings-routes",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-save-DeepSeek-initial",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-save-AMapWeb-initial",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-save-AMapSdk-initial",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-save-DeepSeek-replacement",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-clear-isolated-DeepSeek",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-save-AMapWeb-replacement",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-clear-isolated-AMapWeb",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-save-AMapSdk-replacement",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-clear-isolated-AMapSdk",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-key-changes-did-not-start-network",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-five-segment-groups-update-independent-drafts",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-preview-does-not-write",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-reset-is-draft-only",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-display-applies",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-trip-entry-copies-shared-preferences",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-display-back-discards",
+          "passed": true
+        },
+        {
+          "id": "U03-ui-system2.0-ten-states-observed",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "originalPackagesRestored": true,
+  "originalDirectoriesRestored": true,
+  "originalFontScaleRestored": true
+}
