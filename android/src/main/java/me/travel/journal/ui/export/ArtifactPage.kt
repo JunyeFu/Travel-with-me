@@ -299,7 +299,7 @@ internal fun ArtifactShareSheet(context: Context, artifact: ArtifactRef, message
             Box(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Column(Modifier.padding(end = 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("分享行程", style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold))
-                    Text(artifact.displayName, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                    WarmFileName(artifact.displayName, color = colors.onSurfaceVariant)
                 }
                 ArtifactSheetClose(onBack, Modifier.align(Alignment.TopEnd))
             }
@@ -342,7 +342,7 @@ private fun ArtifactFileRow(name: String) {
     Row(Modifier.fillMaxWidth().heightIn(min = 26.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(ArtifactIcons.file, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading))
+        WarmFileName(name, Modifier.weight(1f))
     }
 }
 
