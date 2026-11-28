@@ -192,12 +192,32 @@ fun ItineraryHost(
             var name by rememberSaveable { mutableStateOf(model.form!!.title) }
             WarmNamePage("活动名称", name, { name = it }, { model.finishActivityName(name) }, ::back, modifier)
         }
+        ItineraryPage.A_NOTE -> {
+            var note by rememberSaveable { mutableStateOf(model.form!!.note) }
+            ItineraryForm("编辑备注", modifier, onBack = ::back, topActions = {
+                WarmActionButton("完成", { model.finishActivityNote(note) }, style = WarmActionStyle.text)
+            }) {
+                WarmInput(note, { note = it }, "备注", minLines = 3)
+            }
+        }
+        ItineraryPage.A_STAY -> {
+            val draft = model.form!!
+            var minimum by rememberSaveable { mutableStateOf(draft.minimum) }
+            var maximum by rememberSaveable { mutableStateOf(draft.maximum) }
+            val minutes = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+            ItineraryForm("自定义停留时长", modifier, onBack = ::back, topActions = {
+                WarmActionButton("完成", { model.finishActivityDuration(minimum, maximum) }, style = WarmActionStyle.text)
+            }) {
+                WarmInput(minimum, { minimum = it }, "最少停留（分钟）", singleLine = true, keyboardOptions = minutes)
+                WarmInput(maximum, { maximum = it }, "最多停留（分钟）", singleLine = true, keyboardOptions = minutes)
+            }
+        }
         ItineraryPage.E04 -> formPageState.SaveableStateProvider(ItineraryPage.E04.name) {
             val draft = model.form!!
             val preset = listOf(30, 60, 90).firstOrNull { minutes ->
                 draft.minimum.toDoubleOrNull() == minutes.toDouble() && draft.maximum.toDoubleOrNull() == minutes.toDouble()
             }
-            var customDuration by rememberSaveable(draft.tripId, draft.eventId) { mutableStateOf(preset == null && (draft.minimum.isNotEmpty() || draft.maximum.isNotEmpty())) }
+            val customDuration = preset == null && (draft.minimum.isNotEmpty() || draft.maximum.isNotEmpty())
             var more by rememberSaveable(draft.tripId, draft.eventId) { mutableStateOf(false) }
             ItineraryForm(if (draft.eventId == null) "添加活动" else "编辑地点", modifier, onBack = ::back, centered = false,
                 actions = { WarmActionButton("保存修改", { model.saveActivity() }, Modifier.fillMaxWidth()) }) {
@@ -213,20 +233,13 @@ fun ItineraryHost(
                 }
                 Text("停留时长", style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(30, 60, 90).forEach { minutes -> ItineraryPill("${minutes}分钟", !customDuration && preset == minutes, {
-                        customDuration = false
+                    listOf(30, 60, 90).forEach { minutes -> ItineraryPill("${minutes}分钟", preset == minutes, {
                         model.updateForm { it.copy(minimum = minutes.toString(), maximum = minutes.toString()) }
                     }) }
-                    ItineraryPill("自定义", customDuration, { customDuration = true })
-                }
-                if (customDuration) {
-                    WarmInput(draft.minimum, { value -> model.updateForm { it.copy(minimum = value) } }, "最少停留（分钟）",
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                    WarmInput(draft.maximum, { value -> model.updateForm { it.copy(maximum = value) } }, "最多停留（分钟）",
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    ItineraryPill("自定义", customDuration, model::openActivityDuration, role = Role.Button)
                 }
                 EditorInfoLink("预约", "预约与固定时间", WarmIcons.trip, true, model::openAppointment)
-                WarmInput(draft.note, { value -> model.updateForm { it.copy(note = value) } }, "备注")
+                WarmInput(draft.note, {}, "备注", onOpen = model::openActivityNote)
                 WarmActionButton(if (more) "收起其他操作" else "其他操作", { more = !more }, style = WarmActionStyle.text)
                 if (more) {
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -411,10 +424,13 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
 }
 
 @Composable
-private fun ItineraryPill(label: String, selected: Boolean, onSelect: () -> Unit, quiet: Boolean = false) {
+private fun ItineraryPill(
+    label: String, selected: Boolean, onSelect: () -> Unit, quiet: Boolean = false,
+    role: Role = if (quiet) Role.Tab else Role.RadioButton,
+) {
     val colors = MaterialTheme.colorScheme
     Box(Modifier.heightIn(min = 48.dp).clip(CircleShape)
-        .selectable(selected, onClick = onSelect, role = if (quiet) Role.Tab else Role.RadioButton),
+        .selectable(selected, onClick = onSelect, role = role),
         contentAlignment = Alignment.Center) {
         Text(label, Modifier.background(when {
             selected -> colors.primary
