@@ -1,0 +1,19 @@
+{
+  "source": "18307908ced69fca7e5118284878feef4f3ee02a",
+  "apkSha256": "199371de528a58ade6095412c8d2e3dffbfad1febe6df43fd211c542c6ab61c8",
+  "checks": {
+    "360-100": {
+      "page": "T05",
+      "matchedOriginalTripAndDay": true,
+      "activeTripUnchanged": true,
+      "chatAndDraftRetained": true
+    },
+    "320-200": {
+      "page": "T05",
+      "matchedOriginalTripAndDay": true,
+      "activeTripUnchanged": true,
+      "chatAndDraftRetained": true
+    }
+  },
+  "originalFilesRestored": true
+}
