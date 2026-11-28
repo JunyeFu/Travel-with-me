@@ -1,0 +1,5455 @@
+{
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "pageCount": 29,
+  "reached": [
+    {
+      "page": "H01",
+      "verifiedTitle": "行程",
+      "screenshot": "41203a5/current-pages/H01.png",
+      "visible": [
+        {
+          "label": "行程",
+          "bounds": [
+            32,
+            89,
+            661,
+            163
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打开地图",
+          "bounds": [
+            693,
+            95,
+            756,
+            158
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程设置",
+          "bounds": [
+            819,
+            95,
+            882,
+            158
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程封面",
+          "bounds": [
+            399,
+            189,
+            913,
+            532
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            79,
+            221,
+            391,
+            295
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天 · 16个地点",
+          "bounds": [
+            79,
+            300,
+            459,
+            353
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "时间评估",
+          "bounds": [
+            155,
+            438,
+            299,
+            491
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "全部",
+          "bounds": [
+            82,
+            590,
+            154,
+            643
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1",
+          "bounds": [
+            241,
+            590,
+            336,
+            643
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 2",
+          "bounds": [
+            412,
+            590,
+            507,
+            643
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            583,
+            590,
+            678,
+            643
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 4",
+          "bounds": [
+            754,
+            590,
+            849,
+            643
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上午",
+          "bounds": [
+            107,
+            748,
+            179,
+            801
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发",
+          "bounds": [
+            348,
+            711,
+            558,
+            774
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "汉庭酒店(通州会议中心店)",
+          "bounds": [
+            348,
+            774,
+            766,
+            827
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发，更多",
+          "bounds": [
+            798,
+            711,
+            861,
+            774
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "交通待查询",
+          "bounds": [
+            338,
+            887,
+            518,
+            940
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上午",
+          "bounds": [
+            107,
+            1042,
+            179,
+            1095
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河漫步",
+          "bounds": [
+            348,
+            1005,
+            558,
+            1068
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河国际风情水岸",
+          "bounds": [
+            348,
+            1068,
+            672,
+            1121
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河漫步，更多",
+          "bounds": [
+            798,
+            1005,
+            861,
+            1068
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "交通待查询",
+          "bounds": [
+            338,
+            1181,
+            518,
+            1234
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "中午",
+          "bounds": [
+            107,
+            1336,
+            179,
+            1389
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "蓝色港湾午餐",
+          "bounds": [
+            348,
+            1299,
+            600,
+            1362
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "SOLANA蓝色港湾",
+          "bounds": [
+            348,
+            1362,
+            631,
+            1415
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "蓝色港湾午餐，更多",
+          "bounds": [
+            798,
+            1299,
+            861,
+            1362
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "交通待查询",
+          "bounds": [
+            338,
+            1475,
+            518,
+            1528
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下午",
+          "bounds": [
+            107,
+            1630,
+            179,
+            1683
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "逛商场 + 朝阳公园",
+          "bounds": [
+            348,
+            1593,
+            684,
+            1656
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "朝阳公园 (南门)",
+          "bounds": [
+            348,
+            1656,
+            596,
+            1709
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "逛商场 + 朝阳公园，更多",
+          "bounds": [
+            798,
+            1593,
+            861,
+            1656
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "交通待查询",
+          "bounds": [
+            338,
+            1769,
+            518,
+            1822
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "添加活动",
+          "bounds": [
+            777,
+            1700,
+            903,
+            1826
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "行程",
+          "bounds": [
+            173,
+            1984,
+            245,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            349,
+            1984,
+            421,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "探索",
+          "bounds": [
+            525,
+            1984,
+            597,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程库",
+          "bounds": [
+            683,
+            1984,
+            791,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "T05",
+      "verifiedTitle": "时间评估",
+      "screenshot": "41203a5/current-pages/T05.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "时间评估",
+          "bounds": [
+            158,
+            100,
+            661,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            693,
+            106,
+            756,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            819,
+            106,
+            882,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程封面",
+          "bounds": [
+            399,
+            210,
+            913,
+            553
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            79,
+            242,
+            391,
+            316
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天 · 16个地点",
+          "bounds": [
+            79,
+            321,
+            459,
+            374
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "日程安排",
+          "bounds": [
+            155,
+            459,
+            299,
+            512
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "全部",
+          "bounds": [
+            84,
+            611,
+            156,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1",
+          "bounds": [
+            249,
+            611,
+            344,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 2",
+          "bounds": [
+            425,
+            611,
+            520,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            601,
+            611,
+            696,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 4",
+          "bounds": [
+            777,
+            611,
+            872,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当天设置",
+          "bounds": [
+            159,
+            753,
+            327,
+            816
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待填写",
+          "bounds": [
+            159,
+            816,
+            267,
+            869
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选择",
+          "bounds": [
+            159,
+            869,
+            426,
+            922
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            442,
+            869,
+            479,
+            922
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选择",
+          "bounds": [
+            495,
+            869,
+            763,
+            922
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待填写",
+          "bounds": [
+            159,
+            922,
+            322,
+            975
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "—",
+          "bounds": [
+            338,
+            922,
+            370,
+            975
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待填写",
+          "bounds": [
+            386,
+            922,
+            494,
+            975
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            159,
+            1038,
+            369,
+            1101
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地点停留 · 路段方式",
+          "bounds": [
+            159,
+            1101,
+            499,
+            1154
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "查看评估",
+          "bounds": [
+            159,
+            1227,
+            327,
+            1290
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "填写评估设置",
+          "bounds": [
+            159,
+            1290,
+            375,
+            1343
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "重新评估",
+          "bounds": [
+            389,
+            1753,
+            557,
+            1816
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程",
+          "bounds": [
+            173,
+            1984,
+            245,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            349,
+            1984,
+            421,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "探索",
+          "bounds": [
+            525,
+            1984,
+            597,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程库",
+          "bounds": [
+            683,
+            1984,
+            791,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_DAY",
+      "verifiedTitle": "当天设置",
+      "screenshot": "41203a5/current-pages/A_DAY.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当天设置",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            32,
+            221,
+            124,
+            274
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "起点 · 选择地点",
+          "bounds": [
+            64,
+            305,
+            881,
+            473
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "出发时间",
+          "bounds": [
+            96,
+            531,
+            407,
+            584
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "请选择",
+          "bounds": [
+            418,
+            526,
+            791,
+            589
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "终点 · 选择地点",
+          "bounds": [
+            64,
+            662,
+            881,
+            830
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "目标结束",
+          "bounds": [
+            96,
+            888,
+            407,
+            941
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "请选择",
+          "bounds": [
+            418,
+            883,
+            791,
+            946
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认安排",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "S05",
+      "verifiedTitle": "停留与交通",
+      "screenshot": "41203a5/current-pages/S05.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "全部",
+          "bounds": [
+            84,
+            247,
+            156,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1",
+          "bounds": [
+            249,
+            247,
+            344,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 2",
+          "bounds": [
+            425,
+            247,
+            520,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            601,
+            247,
+            696,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 4",
+          "bounds": [
+            777,
+            247,
+            872,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            169,
+            388,
+            337,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "路段交通",
+          "bounds": [
+            610,
+            388,
+            778,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上一个活动",
+          "bounds": [
+            96,
+            557,
+            159,
+            620
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发",
+          "bounds": [
+            211,
+            557,
+            659,
+            620
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "1/6",
+          "bounds": [
+            680,
+            562,
+            734,
+            615
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下一个活动",
+          "bounds": [
+            787,
+            557,
+            850,
+            620
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长 · 输入时长",
+          "bounds": [
+            32,
+            672,
+            913,
+            840
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "30分钟",
+          "bounds": [
+            52,
+            898,
+            224,
+            951
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "60分钟",
+          "bounds": [
+            275,
+            898,
+            447,
+            951
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "90分钟",
+          "bounds": [
+            498,
+            898,
+            670,
+            951
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "120分钟",
+          "bounds": [
+            721,
+            898,
+            893,
+            951
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "时间区间",
+          "bounds": [
+            116,
+            1045,
+            326,
+            1098
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "设置时间区间",
+          "bounds": [
+            347,
+            1040,
+            599,
+            1103
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "预约",
+          "bounds": [
+            116,
+            1192,
+            326,
+            1245
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "预约与固定时间",
+          "bounds": [
+            347,
+            1187,
+            641,
+            1250
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下一站",
+          "bounds": [
+            116,
+            1339,
+            326,
+            1392
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河漫步",
+          "bounds": [
+            347,
+            1334,
+            557,
+            1397
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "继续确认交通",
+          "bounds": [
+            347,
+            1943,
+            599,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_TRANSPORT",
+      "verifiedTitle": "路段交通",
+      "screenshot": "41203a5/current-pages/A_TRANSPORT.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            32,
+            247,
+            124,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            168,
+            388,
+            336,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "路段交通",
+          "bounds": [
+            609,
+            388,
+            777,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选起点",
+          "bounds": [
+            64,
+            525,
+            433,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            530,
+            490,
+            583
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发",
+          "bounds": [
+            511,
+            525,
+            881,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            620,
+            765,
+            683
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            746,
+            765,
+            809
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "回酒店休息",
+          "bounds": [
+            64,
+            903,
+            433,
+            966
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            908,
+            490,
+            961
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选终点",
+          "bounds": [
+            511,
+            903,
+            881,
+            966
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            998,
+            765,
+            1061
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            1124,
+            765,
+            1187
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上一段",
+          "bounds": [
+            64,
+            1292,
+            190,
+            1355
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "1/7",
+          "bounds": [
+            446,
+            1297,
+            500,
+            1350
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下一段",
+          "bounds": [
+            755,
+            1292,
+            881,
+            1355
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更多交通方式",
+          "bounds": [
+            347,
+            1439,
+            599,
+            1502
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "查询待补道路（含首尾）",
+          "bounds": [
+            242,
+            1586,
+            704,
+            1649
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认安排",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "D_SHOW",
+      "verifiedTitle": "地点详情",
+      "screenshot": "41203a5/current-pages/D_SHOW.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地点详情",
+          "bounds": [
+            158,
+            100,
+            745,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "编辑",
+          "bounds": [
+            787,
+            106,
+            871,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河漫步",
+          "bounds": [
+            37,
+            231,
+            297,
+            305
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河国际风情水岸",
+          "bounds": [
+            100,
+            310,
+            424,
+            363
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3 · 上午",
+          "bounds": [
+            37,
+            368,
+            256,
+            421
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "在地图查看",
+          "bounds": [
+            37,
+            442,
+            908,
+            736
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "计划时间",
+          "bounds": [
+            142,
+            806,
+            310,
+            859
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上午",
+          "bounds": [
+            331,
+            799,
+            908,
+            862
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            142,
+            953,
+            310,
+            1006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未设置",
+          "bounds": [
+            331,
+            946,
+            908,
+            1009
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地点",
+          "bounds": [
+            142,
+            1100,
+            310,
+            1153
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河国际风情水岸",
+          "bounds": [
+            331,
+            1093,
+            908,
+            1156
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地址",
+          "bounds": [
+            142,
+            1247,
+            310,
+            1300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "朝阳公园路6号蓝色港湾",
+          "bounds": [
+            331,
+            1240,
+            908,
+            1303
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "新增自定义信息",
+          "bounds": [
+            69,
+            1377,
+            132,
+            1440
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "E04",
+      "verifiedTitle": "编辑地点",
+      "screenshot": "41203a5/current-pages/E04.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "编辑地点",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "选择活动图标",
+          "bounds": [
+            32,
+            255,
+            158,
+            381
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "活动名称",
+          "bounds": [
+            179,
+            257,
+            913,
+            404
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河漫步",
+          "bounds": [
+            221,
+            299,
+            431,
+            362
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "活动名称",
+          "bounds": [
+            219,
+            231,
+            363,
+            284
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换地点",
+          "bounds": [
+            116,
+            457,
+            260,
+            510
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河国际风情水岸",
+          "bounds": [
+            347,
+            457,
+            725,
+            520
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3 · 未固定开始",
+          "bounds": [
+            74,
+            617,
+            451,
+            680
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "日期与起止时间",
+          "bounds": [
+            75,
+            546,
+            327,
+            599
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            32,
+            740,
+            200,
+            803
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "30分钟",
+          "bounds": [
+            66,
+            861,
+            178,
+            914
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "60分钟",
+          "bounds": [
+            267,
+            861,
+            379,
+            914
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "90分钟",
+          "bounds": [
+            468,
+            861,
+            580,
+            914
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "自定义",
+          "bounds": [
+            669,
+            861,
+            777,
+            914
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "预约",
+          "bounds": [
+            116,
+            1003,
+            188,
+            1056
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "预约与固定时间",
+          "bounds": [
+            347,
+            1003,
+            641,
+            1066
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "备注",
+          "bounds": [
+            74,
+            1186,
+            146,
+            1239
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "其他操作",
+          "bounds": [
+            74,
+            1350,
+            242,
+            1413
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "保存修改",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_SEARCH",
+      "verifiedTitle": "搜索地点",
+      "screenshot": "41203a5/current-pages/A_SEARCH.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索地点",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "输入名称或点击搜索",
+          "bounds": [
+            32,
+            420,
+            356,
+            473
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "使用此名称（未匹配）",
+          "bounds": [
+            74,
+            526,
+            494,
+            589
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "亮马河国际风情水岸",
+          "bounds": [
+            32,
+            252,
+            913,
+            399
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "地点名称",
+          "bounds": [
+            32,
+            252,
+            913,
+            399
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索",
+          "bounds": [
+            75,
+            295,
+            138,
+            358
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "清除",
+          "bounds": [
+            809,
+            295,
+            872,
+            358
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_SETTINGS",
+      "verifiedTitle": "行程设置",
+      "screenshot": "41203a5/current-pages/A_SETTINGS.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程设置",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            74,
+            273,
+            326,
+            336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天",
+          "bounds": [
+            74,
+            357,
+            254,
+            410
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换封面",
+          "bounds": [
+            42,
+            494,
+            210,
+            557
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程名称",
+          "bounds": [
+            42,
+            641,
+            186,
+            694
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            42,
+            694,
+            294,
+            757
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当天安排",
+          "bounds": [
+            42,
+            841,
+            210,
+            904
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "分享行程",
+          "bounds": [
+            42,
+            1009,
+            210,
+            1072
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "管理当前行程",
+          "bounds": [
+            42,
+            1177,
+            294,
+            1240
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "显示与排版",
+          "bounds": [
+            42,
+            1324,
+            222,
+            1377
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "文字、卡片与间距",
+          "bounds": [
+            42,
+            1377,
+            378,
+            1440
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助手设置",
+          "bounds": [
+            42,
+            1524,
+            210,
+            1587
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_DISPLAY",
+      "verifiedTitle": "排版预览",
+      "screenshot": "41203a5/current-pages/A_DISPLAY.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "显示与排版",
+          "bounds": [
+            158,
+            100,
+            745,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "重置",
+          "bounds": [
+            787,
+            106,
+            871,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未定",
+          "bounds": [
+            117,
+            310,
+            189,
+            363
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "排版预览",
+          "bounds": [
+            326,
+            278,
+            494,
+            341
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "汉庭酒店（通州会议中心店）",
+          "bounds": [
+            326,
+            341,
+            794,
+            394
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "文字大小",
+          "bounds": [
+            42,
+            441,
+            210,
+            504
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "文字大小：标准",
+          "bounds": [
+            42,
+            515,
+            168,
+            641
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "标准",
+          "bounds": [
+            69,
+            552,
+            141,
+            605
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "文字大小：较大",
+          "bounds": [
+            189,
+            515,
+            315,
+            641
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "较大",
+          "bounds": [
+            216,
+            552,
+            288,
+            605
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "文字大小：更大",
+          "bounds": [
+            336,
+            515,
+            462,
+            641
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更大",
+          "bounds": [
+            363,
+            552,
+            435,
+            605
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片宽度",
+          "bounds": [
+            42,
+            662,
+            210,
+            725
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片宽度：88%",
+          "bounds": [
+            42,
+            736,
+            170,
+            862
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "88%",
+          "bounds": [
+            68,
+            773,
+            144,
+            826
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片宽度：94%",
+          "bounds": [
+            191,
+            736,
+            319,
+            862
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "94%",
+          "bounds": [
+            217,
+            773,
+            293,
+            826
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片宽度：100%",
+          "bounds": [
+            340,
+            736,
+            489,
+            862
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "100%",
+          "bounds": [
+            366,
+            773,
+            463,
+            826
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片高度",
+          "bounds": [
+            42,
+            883,
+            210,
+            946
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片高度：紧凑",
+          "bounds": [
+            42,
+            957,
+            168,
+            1083
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "紧凑",
+          "bounds": [
+            69,
+            994,
+            141,
+            1047
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片高度：舒适",
+          "bounds": [
+            189,
+            957,
+            315,
+            1083
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "舒适",
+          "bounds": [
+            216,
+            994,
+            288,
+            1047
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "卡片高度：宽松",
+          "bounds": [
+            336,
+            957,
+            462,
+            1083
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "宽松",
+          "bounds": [
+            363,
+            994,
+            435,
+            1047
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "横向间距",
+          "bounds": [
+            42,
+            1104,
+            210,
+            1167
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "横向间距：紧凑",
+          "bounds": [
+            42,
+            1178,
+            168,
+            1304
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "紧凑",
+          "bounds": [
+            69,
+            1215,
+            141,
+            1268
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "横向间距：标准",
+          "bounds": [
+            189,
+            1178,
+            315,
+            1304
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "标准",
+          "bounds": [
+            216,
+            1215,
+            288,
+            1268
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "横向间距：宽松",
+          "bounds": [
+            336,
+            1178,
+            462,
+            1304
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "宽松",
+          "bounds": [
+            363,
+            1215,
+            435,
+            1268
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "纵向间距",
+          "bounds": [
+            42,
+            1325,
+            210,
+            1388
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "纵向间距：紧凑",
+          "bounds": [
+            42,
+            1399,
+            168,
+            1525
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "紧凑",
+          "bounds": [
+            69,
+            1436,
+            141,
+            1489
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "纵向间距：标准",
+          "bounds": [
+            189,
+            1399,
+            315,
+            1525
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "标准",
+          "bounds": [
+            216,
+            1436,
+            288,
+            1489
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "纵向间距：宽松",
+          "bounds": [
+            336,
+            1399,
+            462,
+            1525
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "宽松",
+          "bounds": [
+            363,
+            1436,
+            435,
+            1489
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "应用设置",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_EXPORT",
+      "verifiedTitle": "导出行程",
+      "screenshot": "41203a5/current-pages/A_EXPORT.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导出行程",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            32,
+            231,
+            284,
+            294
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "长图",
+          "bounds": [
+            74,
+            347,
+            158,
+            410
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "JSON · 全部行程",
+          "bounds": [
+            263,
+            347,
+            603,
+            410
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "整条行程",
+          "bounds": [
+            74,
+            494,
+            242,
+            557
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1 · 入住与晚餐",
+          "bounds": [
+            74,
+            641,
+            453,
+            704
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 2 · 吃喝与逛校园",
+          "bounds": [
+            74,
+            788,
+            495,
+            851
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3 · 朝阳水岸休闲",
+          "bounds": [
+            74,
+            935,
+            495,
+            998
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 4 · 踏青休闲",
+          "bounds": [
+            74,
+            1082,
+            411,
+            1145
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "仅未排期",
+          "bounds": [
+            74,
+            1229,
+            242,
+            1292
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "包含备注",
+          "bounds": [
+            32,
+            1376,
+            755,
+            1439
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "包含交通",
+          "bounds": [
+            32,
+            1523,
+            755,
+            1586
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "包含未排期",
+          "bounds": [
+            32,
+            1670,
+            755,
+            1733
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "生成文件",
+          "bounds": [
+            389,
+            1995,
+            557,
+            2058
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "M02",
+      "verifiedTitle": "路线",
+      "screenshot": "41203a5/current-pages/M02.png",
+      "visible": [
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            32,
+            100,
+            619,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "路线",
+          "bounds": [
+            661,
+            106,
+            745,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            819,
+            106,
+            882,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "全部",
+          "bounds": [
+            84,
+            247,
+            156,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1",
+          "bounds": [
+            249,
+            247,
+            344,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 2",
+          "bounds": [
+            425,
+            247,
+            520,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            601,
+            247,
+            696,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 4",
+          "bounds": [
+            777,
+            247,
+            872,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "配置高德地图服务后显示地图",
+          "bounds": [
+            200,
+            731,
+            746,
+            794
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "服务配置",
+          "bounds": [
+            389,
+            847,
+            557,
+            910
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "日程，2项活动",
+          "bounds": [
+            53,
+            1163,
+            203,
+            1289
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "前往酒店放行李",
+          "bounds": [
+            148,
+            1331,
+            442,
+            1394
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "时间未安排 · 停留待安排  汉庭酒店(通州会议中心店)",
+          "bounds": [
+            64,
+            1415,
+            881,
+            1521
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下一站",
+          "bounds": [
+            148,
+            1579,
+            358,
+            1632
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "吃寿司郎",
+          "bounds": [
+            379,
+            1574,
+            881,
+            1637
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打开导航",
+          "bounds": [
+            179,
+            1721,
+            347,
+            1784
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "详情",
+          "bounds": [
+            640,
+            1721,
+            724,
+            1784
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程",
+          "bounds": [
+            173,
+            1984,
+            245,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            349,
+            1984,
+            421,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "探索",
+          "bounds": [
+            525,
+            1984,
+            597,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程库",
+          "bounds": [
+            683,
+            1984,
+            791,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_NAV",
+      "verifiedTitle": "高德路线",
+      "screenshot": "41203a5/current-pages/A_NAV.png",
+      "visible": [
+        {
+          "label": "Close sheet",
+          "bounds": [
+            0,
+            0,
+            945,
+            324
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            367,
+            127,
+            430
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "高德路线",
+          "bounds": [
+            158,
+            361,
+            913,
+            435
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1 · 入住与晚餐",
+          "bounds": [
+            42,
+            513,
+            419,
+            576
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "起点 · 起点未设置",
+          "bounds": [
+            74,
+            618,
+            428,
+            681
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地点坐标待核实",
+          "bounds": [
+            74,
+            702,
+            326,
+            755
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "第1站 · 汉庭酒店(通州会议中心店)",
+          "bounds": [
+            74,
+            776,
+            731,
+            839
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "第2站 · 首开通州万象汇",
+          "bounds": [
+            74,
+            860,
+            535,
+            923
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "终点 · 终点未设置",
+          "bounds": [
+            74,
+            944,
+            428,
+            1007
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地点坐标待核实",
+          "bounds": [
+            74,
+            1028,
+            326,
+            1081
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "请补齐与当前点序对应的交通方式",
+          "bounds": [
+            42,
+            1123,
+            672,
+            1186
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "正式计划的交通方式待补",
+          "bounds": [
+            42,
+            1207,
+            438,
+            1260
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "仅本次全程驾车",
+          "bounds": [
+            105,
+            1313,
+            399,
+            1376
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "预填高德路线",
+          "bounds": [
+            347,
+            1502,
+            599,
+            1565
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "返回停留与交通",
+          "bounds": [
+            326,
+            1649,
+            620,
+            1712
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当天逐站导航",
+          "bounds": [
+            347,
+            1796,
+            599,
+            1859
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "取消",
+          "bounds": [
+            431,
+            1943,
+            515,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_DAYNAV",
+      "verifiedTitle": "当天导航",
+      "screenshot": "41203a5/current-pages/A_DAYNAV.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当天导航",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "先补齐地点与交通",
+          "bounds": [
+            74,
+            273,
+            410,
+            336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "请先设置当天起点、终点及各段交通方式。",
+          "bounds": [
+            74,
+            357,
+            871,
+            483
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "补全地点与交通",
+          "bounds": [
+            326,
+            557,
+            620,
+            620
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "返回地图",
+          "bounds": [
+            389,
+            704,
+            557,
+            767
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "L06",
+      "verifiedTitle": "行程库",
+      "screenshot": "41203a5/current-pages/L06.png",
+      "visible": [
+        {
+          "label": "行程库",
+          "bounds": [
+            32,
+            100,
+            787,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            819,
+            106,
+            882,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当前行程",
+          "bounds": [
+            108,
+            408,
+            252,
+            461
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            326,
+            296,
+            578,
+            359
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天",
+          "bounds": [
+            326,
+            359,
+            506,
+            412
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "16个地点",
+          "bounds": [
+            326,
+            412,
+            474,
+            465
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程，更多",
+          "bounds": [
+            819,
+            349,
+            882,
+            412
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "新建行程",
+          "bounds": [
+            165,
+            1716,
+            333,
+            1779
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导入行程",
+          "bounds": [
+            612,
+            1716,
+            780,
+            1779
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程",
+          "bounds": [
+            173,
+            1984,
+            245,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            349,
+            1984,
+            421,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "探索",
+          "bounds": [
+            525,
+            1984,
+            597,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程库",
+          "bounds": [
+            683,
+            1984,
+            791,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_NEW",
+      "verifiedTitle": "新建行程",
+      "screenshot": "41203a5/current-pages/A_NEW.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "新建行程",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程名称",
+          "bounds": [
+            32,
+            257,
+            913,
+            404
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "填写名称",
+          "bounds": [
+            74,
+            299,
+            242,
+            362
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程名称",
+          "bounds": [
+            72,
+            231,
+            216,
+            284
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程天数",
+          "bounds": [
+            64,
+            467,
+            392,
+            530
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "1天",
+          "bounds": [
+            413,
+            467,
+            797,
+            530
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "目的地（可选）",
+          "bounds": [
+            32,
+            593,
+            913,
+            762
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "目的地（可选）",
+          "bounds": [
+            148,
+            614,
+            400,
+            667
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "创建行程",
+          "bounds": [
+            389,
+            1890,
+            557,
+            1953
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_IMPORT",
+      "verifiedTitle": "对话创建",
+      "screenshot": "41203a5/current-pages/A_IMPORT.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导入行程",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "对话创建",
+          "bounds": [
+            174,
+            263,
+            866,
+            326
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导入示例行程",
+          "bounds": [
+            174,
+            410,
+            866,
+            473
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_SETTINGS_LIBRARY",
+      "verifiedTitle": "导入文本或文件",
+      "screenshot": "41203a5/current-pages/A_SETTINGS_LIBRARY.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程设置",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            74,
+            273,
+            326,
+            336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天",
+          "bounds": [
+            74,
+            357,
+            254,
+            410
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换封面",
+          "bounds": [
+            158,
+            505,
+            871,
+            568
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程名称",
+          "bounds": [
+            158,
+            634,
+            871,
+            697
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当天安排",
+          "bounds": [
+            158,
+            763,
+            871,
+            826
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "分享行程",
+          "bounds": [
+            158,
+            892,
+            871,
+            955
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "管理当前行程",
+          "bounds": [
+            158,
+            1021,
+            871,
+            1084
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "探索",
+          "bounds": [
+            42,
+            1157,
+            126,
+            1220
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助手设置",
+          "bounds": [
+            158,
+            1294,
+            871,
+            1357
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "显示与排版",
+          "bounds": [
+            158,
+            1483,
+            871,
+            1546
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程库",
+          "bounds": [
+            42,
+            1619,
+            168,
+            1682
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导入文本或文件",
+          "bounds": [
+            158,
+            1756,
+            787,
+            1819
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "管理行程",
+          "bounds": [
+            158,
+            1945,
+            787,
+            2008
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_IMPORT_SOURCE",
+      "verifiedTitle": "导入文本或文件",
+      "screenshot": "41203a5/current-pages/A_IMPORT_SOURCE.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导入文本或文件",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "攻略文本",
+          "bounds": [
+            32,
+            231,
+            913,
+            530
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "攻略文本",
+          "bounds": [
+            64,
+            254,
+            208,
+            307
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "粘贴或输入攻略文本",
+          "bounds": [
+            64,
+            318,
+            442,
+            381
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "粘贴攻略",
+          "bounds": [
+            146,
+            594,
+            314,
+            657
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "提取行程",
+          "bounds": [
+            606,
+            594,
+            774,
+            657
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "选择 JSON 文件",
+          "bounds": [
+            174,
+            788,
+            781,
+            851
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "恢复上次工作区",
+          "bounds": [
+            174,
+            935,
+            781,
+            998
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "完整备份与恢复",
+          "bounds": [
+            174,
+            1082,
+            781,
+            1145
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "继续编辑草稿",
+          "bounds": [
+            174,
+            1255,
+            781,
+            1318
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导入参数",
+          "bounds": [
+            389,
+            1402,
+            557,
+            1465
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_TRIP_MANAGE",
+      "verifiedTitle": "管理行程",
+      "screenshot": "41203a5/current-pages/A_TRIP_MANAGE.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "管理行程",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            64,
+            299,
+            316,
+            362
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天",
+          "bounds": [
+            64,
+            362,
+            244,
+            415
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程，删除",
+          "bounds": [
+            671,
+            297,
+            881,
+            418
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "删除",
+          "bounds": [
+            734,
+            326,
+            818,
+            389
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_ADJUST",
+      "verifiedTitle": "调整草稿",
+      "screenshot": "41203a5/current-pages/A_ADJUST.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "调整草稿",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "草稿封面",
+          "bounds": [
+            32,
+            231,
+            913,
+            574
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换草稿封面",
+          "bounds": [
+            819,
+            467,
+            882,
+            530
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京四日慢旅行",
+          "bounds": [
+            32,
+            595,
+            326,
+            658
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天 · 16个地点",
+          "bounds": [
+            32,
+            679,
+            412,
+            732
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1 · 天坛与老城",
+          "bounds": [
+            32,
+            753,
+            913,
+            816
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 2 · 故宫与景山",
+          "bounds": [
+            32,
+            837,
+            913,
+            900
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3 · 朝阳水岸",
+          "bounds": [
+            32,
+            921,
+            913,
+            984
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 4 · 颐和园",
+          "bounds": [
+            32,
+            1005,
+            913,
+            1068
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "留出更多休息时间",
+          "bounds": [
+            158,
+            1121,
+            494,
+            1184
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认创建",
+          "bounds": [
+            389,
+            1273,
+            557,
+            1336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "继续对话",
+          "bounds": [
+            389,
+            1420,
+            557,
+            1483
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "K10",
+      "verifiedTitle": "服务配置",
+      "screenshot": "41203a5/current-pages/K10.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "服务配置",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "使用你自己的服务Key，凭据保存在本机安全存储中。",
+          "bounds": [
+            42,
+            252,
+            896,
+            305
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "DeepSeek",
+          "bounds": [
+            74,
+            347,
+            275,
+            410
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "已配置，尚需实际测试",
+          "bounds": [
+            74,
+            431,
+            434,
+            484
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "配置DeepSeek Key",
+          "bounds": [
+            116,
+            537,
+            485,
+            600
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "模型ID",
+          "bounds": [
+            74,
+            673,
+            182,
+            726
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "qa90-local-model",
+          "bounds": [
+            74,
+            726,
+            419,
+            789
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "测试DeepSeek",
+          "bounds": [
+            116,
+            863,
+            401,
+            926
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "高德 Web 服务",
+          "bounds": [
+            74,
+            1020,
+            348,
+            1083
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未配置",
+          "bounds": [
+            74,
+            1104,
+            182,
+            1157
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "配置高德 Web 服务 Key",
+          "bounds": [
+            116,
+            1210,
+            558,
+            1273
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "测试高德 Web 服务",
+          "bounds": [
+            116,
+            1357,
+            474,
+            1420
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "高德 Android 地图",
+          "bounds": [
+            74,
+            1514,
+            419,
+            1577
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未配置",
+          "bounds": [
+            74,
+            1598,
+            182,
+            1651
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "配置高德 Android 地图 Key",
+          "bounds": [
+            116,
+            1704,
+            628,
+            1767
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "未配置",
+          "bounds": [
+            74,
+            1819,
+            182,
+            1872
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "完成配置",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_HISTORY",
+      "verifiedTitle": "会话历史",
+      "screenshot": "41203a5/current-pages/A_HISTORY.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "会话历史",
+          "bounds": [
+            147,
+            100,
+            777,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "新建会话",
+          "bounds": [
+            809,
+            106,
+            872,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索会话",
+          "bounds": [
+            179,
+            273,
+            347,
+            336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更早",
+          "bounds": [
+            32,
+            399,
+            104,
+            452
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "气泡回归主会话",
+          "bounds": [
+            174,
+            499,
+            468,
+            562
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "第一个方案：上午在亮马河散步，再去蓝色港湾吃午餐。\n第二个方案：多留一些步行和休息时间，晚上返回酒店。",
+          "bounds": [
+            174,
+            562,
+            740,
+            668
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "11月24日",
+          "bounds": [
+            761,
+            478,
+            913,
+            531
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "气泡回归主会话，更多",
+          "bounds": [
+            819,
+            552,
+            882,
+            615
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "气泡回归历史会话",
+          "bounds": [
+            174,
+            717,
+            510,
+            780
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "历史回复也会保留。",
+          "bounds": [
+            174,
+            780,
+            498,
+            833
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "11月24日",
+          "bounds": [
+            761,
+            691,
+            913,
+            744
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "气泡回归历史会话，更多",
+          "bounds": [
+            819,
+            765,
+            882,
+            828
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_ATTACH",
+      "verifiedTitle": "行程文本",
+      "screenshot": "41203a5/current-pages/A_ATTACH.png",
+      "visible": [
+        {
+          "label": "Close sheet",
+          "bounds": [
+            0,
+            0,
+            945,
+            1154
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "添加内容",
+          "bounds": [
+            42,
+            1207,
+            250,
+            1281
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "照片",
+          "bounds": [
+            207,
+            1618,
+            291,
+            1681
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程文本",
+          "bounds": [
+            612,
+            1618,
+            780,
+            1681
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "取消",
+          "bounds": [
+            431,
+            1911,
+            515,
+            1974
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_DEFAULTNAV",
+      "verifiedTitle": "高德导航设置",
+      "screenshot": "41203a5/current-pages/A_DEFAULTNAV.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            53,
+            106,
+            116,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "高德导航设置",
+          "bounds": [
+            147,
+            100,
+            798,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "导航应用",
+          "bounds": [
+            64,
+            284,
+            379,
+            347
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "高德地图",
+          "bounds": [
+            400,
+            284,
+            881,
+            347
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "默认出行方式",
+          "bounds": [
+            32,
+            420,
+            248,
+            473
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "驾车",
+          "bounds": [
+            179,
+            526,
+            871,
+            589
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行",
+          "bounds": [
+            179,
+            696,
+            871,
+            759
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "骑行",
+          "bounds": [
+            179,
+            866,
+            871,
+            929
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_MENU",
+      "verifiedTitle": "编辑活动",
+      "screenshot": "41203a5/current-pages-follow-up/A_MENU.png",
+      "visible": [
+        {
+          "label": "Close sheet",
+          "bounds": [
+            0,
+            0,
+            945,
+            1176
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "亮马河漫步",
+          "bounds": [
+            42,
+            1218,
+            302,
+            1292
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "查看详情",
+          "bounds": [
+            179,
+            1334,
+            861,
+            1397
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "编辑活动",
+          "bounds": [
+            179,
+            1484,
+            861,
+            1547
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "在后面添加活动",
+          "bounds": [
+            179,
+            1634,
+            861,
+            1697
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "取消",
+          "bounds": [
+            431,
+            1774,
+            515,
+            1837
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_ADD",
+      "verifiedTitle": "添加活动",
+      "screenshot": "41203a5/current-pages-follow-up/A_ADD.png",
+      "visible": [
+        {
+          "label": "Close sheet",
+          "bounds": [
+            0,
+            0,
+            945,
+            1323
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "添加活动",
+          "bounds": [
+            42,
+            1365,
+            250,
+            1439
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "搜索地点",
+          "bounds": [
+            179,
+            1481,
+            861,
+            1544
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "手动添加",
+          "bounds": [
+            179,
+            1631,
+            861,
+            1694
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "交给随行",
+          "bounds": [
+            179,
+            1781,
+            861,
+            1844
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "取消",
+          "bounds": [
+            431,
+            1921,
+            515,
+            1984
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "A_TRIPMENU",
+      "verifiedTitle": "重命名",
+      "screenshot": "41203a5/current-pages-follow-up/A_TRIPMENU.png",
+      "visible": [
+        {
+          "label": "Close sheet",
+          "bounds": [
+            0,
+            0,
+            945,
+            1251
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            32,
+            1283,
+            913,
+            1346
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打开行程",
+          "bounds": [
+            174,
+            1399,
+            866,
+            1462
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "重命名",
+          "bounds": [
+            174,
+            1527,
+            866,
+            1590
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换封面",
+          "bounds": [
+            174,
+            1655,
+            866,
+            1718
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "分享行程",
+          "bounds": [
+            174,
+            1783,
+            866,
+            1846
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "取消",
+          "bounds": [
+            431,
+            1932,
+            515,
+            1995
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "P09",
+      "verifiedTitle": "助手设置",
+      "screenshot": "41203a5/current-pages-follow-up/P09.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助手设置",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助手资料",
+          "bounds": [
+            74,
+            273,
+            242,
+            336
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助",
+          "bounds": [
+            143,
+            415,
+            195,
+            489
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换助手的头像",
+          "bounds": [
+            337,
+            421,
+            631,
+            484
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认回程助手",
+          "bounds": [
+            74,
+            567,
+            871,
+            746
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "助手的名字",
+          "bounds": [
+            116,
+            562,
+            296,
+            615
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "我的资料",
+          "bounds": [
+            74,
+            809,
+            242,
+            872
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "我",
+          "bounds": [
+            143,
+            951,
+            195,
+            1025
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更换我的头像",
+          "bounds": [
+            337,
+            957,
+            589,
+            1020
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认回程用户",
+          "bounds": [
+            74,
+            1103,
+            871,
+            1282
+          ],
+          "enabled": true,
+          "clickable": true,
+          "selected": false
+        },
+        {
+          "label": "我的名字",
+          "bounds": [
+            116,
+            1098,
+            260,
+            1151
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "我的气泡颜色",
+          "bounds": [
+            68,
+            1350,
+            320,
+            1413
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "暖杏",
+          "bounds": [
+            94,
+            1456,
+            367,
+            1519
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "浅蓝",
+          "bounds": [
+            514,
+            1456,
+            851,
+            1519
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "助手气泡颜色",
+          "bounds": [
+            68,
+            1623,
+            320,
+            1686
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "白色",
+          "bounds": [
+            94,
+            1729,
+            367,
+            1792
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "浅绿",
+          "bounds": [
+            514,
+            1729,
+            851,
+            1792
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "气泡预览",
+          "bounds": [
+            53,
+            1870,
+            221,
+            1890
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "保存设置",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    }
+  ],
+  "needsFollowUp": []
+}

@@ -1,7 +1,7 @@
 {
   "issue": "https://github.com/JunyeFu/Travel-with-me/issues/41",
-  "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
-  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
   "package": "me.travel.journal",
   "variant": "debug",
   "baselineDocument": "https://github.com/JunyeFu/Travel-with-me/blob/main/docs/design/android-navigation-contract.md",
@@ -24,7 +24,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.map",
-          "nodeId": "6:3274"
+          "nodeId": "6:3274",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -39,7 +40,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.settings",
-          "nodeId": "6:3283"
+          "nodeId": "6:3283",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -55,7 +57,8 @@
         {
           "key": "H01.assessment",
           "nodeId": "14:1416",
-          "visualNodeId": "6:3297"
+          "visualNodeId": "6:3297",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -70,7 +73,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.day0",
-          "nodeId": "6:3313"
+          "nodeId": "6:3313",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -85,7 +89,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.day1",
-          "nodeId": "6:3316"
+          "nodeId": "6:3316",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -100,7 +105,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.day2",
-          "nodeId": "6:3319"
+          "nodeId": "6:3319",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -115,7 +121,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.day3",
-          "nodeId": "6:3322"
+          "nodeId": "6:3322",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -130,7 +137,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.day4",
-          "nodeId": "6:3325"
+          "nodeId": "6:3325",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -145,7 +153,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.activity1",
-          "nodeId": "6:3336"
+          "nodeId": "6:3336",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -160,7 +169,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.activity2",
-          "nodeId": "6:3361"
+          "nodeId": "6:3361",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -175,7 +185,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.activity3",
-          "nodeId": "6:3387"
+          "nodeId": "6:3387",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -190,7 +201,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.more1",
-          "nodeId": "6:3344"
+          "nodeId": "6:3344",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -205,7 +217,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.more2",
-          "nodeId": "6:3369"
+          "nodeId": "6:3369",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -220,7 +233,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.more3",
-          "nodeId": "6:3395"
+          "nodeId": "6:3395",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -236,7 +250,8 @@
         {
           "key": "H01.transport1",
           "nodeId": "14:1420",
-          "visualNodeId": "6:3354"
+          "visualNodeId": "6:3354",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -252,7 +267,8 @@
         {
           "key": "H01.transport2",
           "nodeId": "14:1422",
-          "visualNodeId": "6:3379"
+          "visualNodeId": "6:3379",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -267,7 +283,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.add",
-          "nodeId": "6:3405"
+          "nodeId": "6:3405",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -282,7 +299,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.nav.trip",
-          "nodeId": "I6:3412;58016:37265"
+          "nodeId": "I6:3412;58016:37265",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -297,7 +315,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.nav.map",
-          "nodeId": "I6:3412;58016:37266"
+          "nodeId": "I6:3412;58016:37266",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -312,7 +331,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.nav.explore",
-          "nodeId": "I6:3412;58016:37267"
+          "nodeId": "I6:3412;58016:37267",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -327,7 +347,8 @@
       "historicalFigmaBindings": [
         {
           "key": "H01.nav.library",
-          "nodeId": "I6:3412;58016:37268"
+          "nodeId": "I6:3412;58016:37268",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -342,7 +363,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.settings",
-          "nodeId": "6:3502"
+          "nodeId": "6:3502",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -357,7 +379,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.day0",
-          "nodeId": "6:3511"
+          "nodeId": "6:3511",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -372,7 +395,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.day1",
-          "nodeId": "6:3514"
+          "nodeId": "6:3514",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -387,7 +411,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.day2",
-          "nodeId": "6:3517"
+          "nodeId": "6:3517",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -402,7 +427,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.day3",
-          "nodeId": "6:3520"
+          "nodeId": "6:3520",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -417,7 +443,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.day4",
-          "nodeId": "6:3523"
+          "nodeId": "6:3523",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -432,7 +459,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.marker",
-          "nodeId": "6:3526"
+          "nodeId": "6:3526",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -447,7 +475,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.nav",
-          "nodeId": "6:3546"
+          "nodeId": "6:3546",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -462,7 +491,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.detail",
-          "nodeId": "6:3553"
+          "nodeId": "6:3553",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -477,7 +507,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.next",
-          "nodeId": "6:3538"
+          "nodeId": "6:3538",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -492,7 +523,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.nav.trip",
-          "nodeId": "I6:3559;58016:37265"
+          "nodeId": "I6:3559;58016:37265",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -507,7 +539,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.nav.map",
-          "nodeId": "I6:3559;58016:37266"
+          "nodeId": "I6:3559;58016:37266",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -522,7 +555,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.nav.explore",
-          "nodeId": "I6:3559;58016:37267"
+          "nodeId": "I6:3559;58016:37267",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -537,7 +571,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.nav.library",
-          "nodeId": "I6:3559;58016:37268"
+          "nodeId": "I6:3559;58016:37268",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -552,7 +587,8 @@
       "historicalFigmaBindings": [
         {
           "key": "M02.routes",
-          "nodeId": "47:2479"
+          "nodeId": "47:2479",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -572,7 +608,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_EDIT.back",
-          "nodeId": "6:3630"
+          "nodeId": "6:3630",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -587,7 +624,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_EDIT.edit",
-          "nodeId": "6:3638"
+          "nodeId": "6:3638",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -602,7 +640,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_EDIT.location",
-          "nodeId": "6:3653"
+          "nodeId": "6:3653",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -618,7 +657,8 @@
         {
           "key": "D_EDIT.icon",
           "nodeId": "14:1424",
-          "visualNodeId": "6:3689"
+          "visualNodeId": "6:3689",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -633,7 +673,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_EDIT.name",
-          "nodeId": "73:2470"
+          "nodeId": "73:2470",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -648,7 +689,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_EDIT.value",
-          "nodeId": "73:2475"
+          "nodeId": "73:2475",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -664,7 +706,8 @@
         {
           "key": "D_EDIT.blank",
           "nodeId": "6:3628",
-          "visualNodeId": "6:3713"
+          "visualNodeId": "6:3713",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -679,7 +722,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_EDIT.add",
-          "nodeId": "6:3714"
+          "nodeId": "6:3714",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -699,7 +743,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_SHOW.back",
-          "nodeId": "7:237"
+          "nodeId": "7:237",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -714,7 +759,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_SHOW.edit",
-          "nodeId": "7:246"
+          "nodeId": "7:246",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -729,7 +775,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_SHOW.location",
-          "nodeId": "7:262"
+          "nodeId": "7:262",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -744,7 +791,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_SHOW.custom1",
-          "nodeId": "7:297"
+          "nodeId": "7:297",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -759,7 +807,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_SHOW.custom2",
-          "nodeId": "7:304"
+          "nodeId": "7:304",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -774,7 +823,8 @@
       "historicalFigmaBindings": [
         {
           "key": "D_SHOW.add",
-          "nodeId": "7:312"
+          "nodeId": "7:312",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -789,7 +839,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.back",
-          "nodeId": "7:321"
+          "nodeId": "7:321",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -804,7 +855,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.icon",
-          "nodeId": "7:331"
+          "nodeId": "7:331",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -819,7 +871,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.name",
-          "nodeId": "74:2469"
+          "nodeId": "74:2469",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -834,7 +887,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.location",
-          "nodeId": "7:345"
+          "nodeId": "7:345",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -849,7 +903,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.date",
-          "nodeId": "74:2474"
+          "nodeId": "74:2474",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -864,7 +919,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.stay30",
-          "nodeId": "7:365"
+          "nodeId": "7:365",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -879,7 +935,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.stay60",
-          "nodeId": "7:368"
+          "nodeId": "7:368",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -894,7 +951,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.stay90",
-          "nodeId": "7:371"
+          "nodeId": "7:371",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -909,7 +967,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.stayCustom",
-          "nodeId": "7:374"
+          "nodeId": "7:374",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -924,7 +983,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.appointment",
-          "nodeId": "7:378"
+          "nodeId": "7:378",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -939,7 +999,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.note",
-          "nodeId": "74:2479"
+          "nodeId": "74:2479",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -954,7 +1015,8 @@
       "historicalFigmaBindings": [
         {
           "key": "E04.save",
-          "nodeId": "7:396"
+          "nodeId": "7:396",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -969,7 +1031,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.back",
-          "nodeId": "7:404"
+          "nodeId": "7:404",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -984,7 +1047,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.day0",
-          "nodeId": "7:413"
+          "nodeId": "7:413",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -999,7 +1063,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.day1",
-          "nodeId": "7:416"
+          "nodeId": "7:416",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1014,7 +1079,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.day2",
-          "nodeId": "7:419"
+          "nodeId": "7:419",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1029,7 +1095,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.day3",
-          "nodeId": "7:422"
+          "nodeId": "7:422",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1044,7 +1111,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.day4",
-          "nodeId": "7:425"
+          "nodeId": "7:425",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1059,7 +1127,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.prev",
-          "nodeId": "7:433"
+          "nodeId": "7:433",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1074,7 +1143,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.next",
-          "nodeId": "7:441"
+          "nodeId": "7:441",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1089,7 +1159,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.duration",
-          "nodeId": "74:2485"
+          "nodeId": "74:2485",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1104,7 +1175,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.stay30",
-          "nodeId": "7:461"
+          "nodeId": "7:461",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1119,7 +1191,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.stay60",
-          "nodeId": "7:464"
+          "nodeId": "7:464",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1134,7 +1207,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.stay90",
-          "nodeId": "7:467"
+          "nodeId": "7:467",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1149,7 +1223,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.stay120",
-          "nodeId": "7:470"
+          "nodeId": "7:470",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1164,7 +1239,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.interval",
-          "nodeId": "7:473"
+          "nodeId": "7:473",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1179,7 +1255,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.appointment",
-          "nodeId": "7:481"
+          "nodeId": "7:481",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1194,7 +1271,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.nextPlace",
-          "nodeId": "7:489"
+          "nodeId": "7:489",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1209,7 +1287,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.confirm",
-          "nodeId": "7:496"
+          "nodeId": "7:496",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1224,7 +1303,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.tabStay",
-          "nodeId": "I110:2944;54563:40048;110:2986"
+          "nodeId": "I110:2944;54563:40048;110:2986",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1239,7 +1319,8 @@
       "historicalFigmaBindings": [
         {
           "key": "S05.tabTransport",
-          "nodeId": "I110:2944;54563:40048;110:2993"
+          "nodeId": "I110:2944;54563:40048;110:2993",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1254,7 +1335,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.back",
-          "nodeId": "7:504"
+          "nodeId": "7:504",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1269,7 +1351,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.map",
-          "nodeId": "7:512"
+          "nodeId": "7:512",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1284,7 +1367,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.settings",
-          "nodeId": "7:520"
+          "nodeId": "7:520",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1300,7 +1384,8 @@
         {
           "key": "T05.schedule",
           "nodeId": "14:1426",
-          "visualNodeId": "7:534"
+          "visualNodeId": "7:534",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1315,7 +1400,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.day0",
-          "nodeId": "7:550"
+          "nodeId": "7:550",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1330,7 +1416,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.day1",
-          "nodeId": "7:553"
+          "nodeId": "7:553",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1345,7 +1432,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.day2",
-          "nodeId": "7:556"
+          "nodeId": "7:556",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1360,7 +1448,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.day3",
-          "nodeId": "7:559"
+          "nodeId": "7:559",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1375,7 +1464,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.day4",
-          "nodeId": "7:562"
+          "nodeId": "7:562",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1390,7 +1480,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.step1",
-          "nodeId": "7:567"
+          "nodeId": "7:567",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1405,7 +1496,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.step2",
-          "nodeId": "7:577"
+          "nodeId": "7:577",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1420,7 +1512,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.step4",
-          "nodeId": "7:597"
+          "nodeId": "7:597",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1435,7 +1528,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.confirm",
-          "nodeId": "7:608"
+          "nodeId": "7:608",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1450,7 +1544,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.nav.trip",
-          "nodeId": "I7:614;58016:37265"
+          "nodeId": "I7:614;58016:37265",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1465,7 +1560,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.nav.map",
-          "nodeId": "I7:614;58016:37266"
+          "nodeId": "I7:614;58016:37266",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1480,7 +1576,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.nav.explore",
-          "nodeId": "I7:614;58016:37267"
+          "nodeId": "I7:614;58016:37267",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1495,7 +1592,8 @@
       "historicalFigmaBindings": [
         {
           "key": "T05.nav.library",
-          "nodeId": "I7:614;58016:37268"
+          "nodeId": "I7:614;58016:37268",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1510,7 +1608,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.settings",
-          "nodeId": "7:684"
+          "nodeId": "7:684",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1525,7 +1624,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.beijing",
-          "nodeId": "7:693"
+          "nodeId": "7:693",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1540,7 +1640,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.hangzhou",
-          "nodeId": "7:711"
+          "nodeId": "7:711",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1555,7 +1656,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.more1",
-          "nodeId": "7:697"
+          "nodeId": "7:697",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1570,7 +1672,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.more2",
-          "nodeId": "7:715"
+          "nodeId": "7:715",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1585,7 +1688,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.new",
-          "nodeId": "7:728"
+          "nodeId": "7:728",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1600,7 +1704,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.import",
-          "nodeId": "7:734"
+          "nodeId": "7:734",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1615,7 +1720,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.nav.trip",
-          "nodeId": "I7:740;58016:37265"
+          "nodeId": "I7:740;58016:37265",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1630,7 +1736,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.nav.map",
-          "nodeId": "I7:740;58016:37266"
+          "nodeId": "I7:740;58016:37266",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1645,7 +1752,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.nav.explore",
-          "nodeId": "I7:740;58016:37267"
+          "nodeId": "I7:740;58016:37267",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1660,7 +1768,8 @@
       "historicalFigmaBindings": [
         {
           "key": "L06.nav.library",
-          "nodeId": "I7:740;58016:37268"
+          "nodeId": "I7:740;58016:37268",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1675,7 +1784,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.history",
-          "nodeId": "7:812"
+          "nodeId": "7:812",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1690,7 +1800,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.settings",
-          "nodeId": "7:819"
+          "nodeId": "7:819",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1706,7 +1817,8 @@
         {
           "key": "C07.context",
           "nodeId": "14:1430",
-          "visualNodeId": "7:827"
+          "visualNodeId": "7:827",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1721,7 +1833,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.photo",
-          "nodeId": "7:852"
+          "nodeId": "7:852",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1736,7 +1849,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.create",
-          "nodeId": "7:858"
+          "nodeId": "7:858",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1751,7 +1865,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.adjust",
-          "nodeId": "7:864"
+          "nodeId": "7:864",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1766,7 +1881,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.attach",
-          "nodeId": "7:871"
+          "nodeId": "7:871",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1781,7 +1897,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.input",
-          "nodeId": "7:878"
+          "nodeId": "7:878",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1796,7 +1913,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.send",
-          "nodeId": "7:880"
+          "nodeId": "7:880",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1811,7 +1929,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.nav.trip",
-          "nodeId": "I7:887;58016:37265"
+          "nodeId": "I7:887;58016:37265",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1826,7 +1945,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.nav.map",
-          "nodeId": "I7:887;58016:37266"
+          "nodeId": "I7:887;58016:37266",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1841,7 +1961,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.nav.explore",
-          "nodeId": "I7:887;58016:37267"
+          "nodeId": "I7:887;58016:37267",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1856,7 +1977,8 @@
       "historicalFigmaBindings": [
         {
           "key": "C07.nav.library",
-          "nodeId": "I7:887;58016:37268"
+          "nodeId": "I7:887;58016:37268",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1871,7 +1993,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.history",
-          "nodeId": "7:959"
+          "nodeId": "7:959",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1886,7 +2009,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.settings",
-          "nodeId": "7:966"
+          "nodeId": "7:966",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1902,7 +2026,8 @@
         {
           "key": "R08.context",
           "nodeId": "14:1432",
-          "visualNodeId": "7:974"
+          "visualNodeId": "7:974",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1917,7 +2042,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.viewDay",
-          "nodeId": "7:1008"
+          "nodeId": "7:1008",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1932,7 +2058,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.preview",
-          "nodeId": "7:1026"
+          "nodeId": "7:1026",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1947,7 +2074,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.save",
-          "nodeId": "7:1032"
+          "nodeId": "7:1032",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1962,7 +2090,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.share",
-          "nodeId": "7:1038"
+          "nodeId": "7:1038",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1977,7 +2106,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.attach",
-          "nodeId": "7:1045"
+          "nodeId": "7:1045",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -1992,7 +2122,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.input",
-          "nodeId": "7:1052"
+          "nodeId": "7:1052",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2007,7 +2138,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.send",
-          "nodeId": "7:1054"
+          "nodeId": "7:1054",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2022,7 +2154,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.nav.trip",
-          "nodeId": "I7:1061;58016:37265"
+          "nodeId": "I7:1061;58016:37265",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2037,7 +2170,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.nav.map",
-          "nodeId": "I7:1061;58016:37266"
+          "nodeId": "I7:1061;58016:37266",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2052,7 +2186,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.nav.explore",
-          "nodeId": "I7:1061;58016:37267"
+          "nodeId": "I7:1061;58016:37267",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2067,7 +2202,8 @@
       "historicalFigmaBindings": [
         {
           "key": "R08.nav.library",
-          "nodeId": "I7:1061;58016:37268"
+          "nodeId": "I7:1061;58016:37268",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2087,7 +2223,8 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.back",
-          "nodeId": "7:1132"
+          "nodeId": "7:1132",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2102,12 +2239,14 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.agentAvatar",
-          "nodeId": "7:1144"
+          "nodeId": "7:1144",
+          "sameCandidateRuntime": null
         },
         {
           "key": "P09.agentAvatar",
           "nodeId": "14:1434",
-          "visualNodeId": "7:1151"
+          "visualNodeId": "7:1151",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2122,7 +2261,8 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.agentName",
-          "nodeId": "75:2499"
+          "nodeId": "75:2499",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2137,12 +2277,14 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.userAvatar",
-          "nodeId": "7:1165"
+          "nodeId": "7:1165",
+          "sameCandidateRuntime": null
         },
         {
           "key": "P09.userAvatar",
           "nodeId": "14:1436",
-          "visualNodeId": "7:1172"
+          "visualNodeId": "7:1172",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2157,7 +2299,8 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.userName",
-          "nodeId": "75:2504"
+          "nodeId": "75:2504",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2172,7 +2315,8 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.services",
-          "nodeId": "7:1183"
+          "nodeId": "7:1183",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2187,7 +2331,8 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.navigation",
-          "nodeId": "7:1191"
+          "nodeId": "7:1191",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2207,7 +2352,8 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.save",
-          "nodeId": "7:1199"
+          "nodeId": "7:1199",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2222,7 +2368,8 @@
       "historicalFigmaBindings": [
         {
           "key": "P09.display",
-          "nodeId": "172:2642"
+          "nodeId": "172:2642",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2237,7 +2384,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.back",
-          "nodeId": "7:1207"
+          "nodeId": "7:1207",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2252,7 +2400,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.deepseek",
-          "nodeId": "75:2510"
+          "nodeId": "75:2510",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2267,7 +2416,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.deepseekEye",
-          "nodeId": "7:1230"
+          "nodeId": "7:1230",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2282,7 +2432,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.model",
-          "nodeId": "7:1239"
+          "nodeId": "7:1239",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2297,7 +2448,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.testModel",
-          "nodeId": "7:1245"
+          "nodeId": "7:1245",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2312,7 +2464,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.amap",
-          "nodeId": "75:2515"
+          "nodeId": "75:2515",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2327,7 +2480,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.amapEye",
-          "nodeId": "7:1263"
+          "nodeId": "7:1263",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2342,7 +2496,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.testMap",
-          "nodeId": "7:1271"
+          "nodeId": "7:1271",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2357,7 +2512,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.sdk",
-          "nodeId": "75:2520"
+          "nodeId": "75:2520",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2373,7 +2529,8 @@
         {
           "key": "K10.sdkInfo",
           "nodeId": "75:2525",
-          "visualNodeId": "7:1288"
+          "visualNodeId": "7:1288",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2388,7 +2545,8 @@
       "historicalFigmaBindings": [
         {
           "key": "K10.save",
-          "nodeId": "7:1289"
+          "nodeId": "7:1289",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2413,7 +2571,8 @@
       "historicalFigmaBindings": [
         {
           "key": "X11.back",
-          "nodeId": "248:2826"
+          "nodeId": "248:2826",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2428,7 +2587,8 @@
       "historicalFigmaBindings": [
         {
           "key": "X11.reset",
-          "nodeId": "248:2828"
+          "nodeId": "248:2828",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2443,7 +2603,8 @@
       "historicalFigmaBindings": [
         {
           "key": "X11.rotate",
-          "nodeId": "76:2501"
+          "nodeId": "76:2501",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2458,7 +2619,8 @@
       "historicalFigmaBindings": [
         {
           "key": "X11.angle",
-          "nodeId": "76:2469"
+          "nodeId": "76:2469",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2473,7 +2635,8 @@
       "historicalFigmaBindings": [
         {
           "key": "X11.pan",
-          "nodeId": "7:1311"
+          "nodeId": "7:1311",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2488,7 +2651,8 @@
       "historicalFigmaBindings": [
         {
           "key": "X11.zoom",
-          "nodeId": "76:2502"
+          "nodeId": "76:2502",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2503,7 +2667,8 @@
       "historicalFigmaBindings": [
         {
           "key": "X11.preview",
-          "nodeId": "7:1333"
+          "nodeId": "7:1333",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2524,7 +2689,8 @@
       "historicalFigmaBindings": [
         {
           "key": "Y12.back",
-          "nodeId": "7:1341"
+          "nodeId": "7:1341",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2545,7 +2711,8 @@
       "historicalFigmaBindings": [
         {
           "key": "Y12.adjust",
-          "nodeId": "7:1369"
+          "nodeId": "7:1369",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2570,7 +2737,8 @@
       "historicalFigmaBindings": [
         {
           "key": "Y12.apply",
-          "nodeId": "7:1375"
+          "nodeId": "7:1375",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2585,7 +2753,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SETTINGS.back",
-          "nodeId": "34:2718"
+          "nodeId": "34:2718",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2600,7 +2769,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SETTINGS.cover",
-          "nodeId": "34:2733"
+          "nodeId": "34:2733",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2615,7 +2785,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SETTINGS.name",
-          "nodeId": "34:2768"
+          "nodeId": "34:2768",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2630,7 +2801,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SETTINGS.day",
-          "nodeId": "34:2791"
+          "nodeId": "34:2791",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2645,7 +2817,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SETTINGS.share",
-          "nodeId": "34:2815"
+          "nodeId": "34:2815",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2660,7 +2833,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SETTINGS.agent",
-          "nodeId": "34:2839"
+          "nodeId": "34:2839",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2675,7 +2849,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SETTINGS.display",
-          "nodeId": "172:2628"
+          "nodeId": "172:2628",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2690,7 +2865,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_PHOTO.back",
-          "nodeId": "38:1494"
+          "nodeId": "38:1494",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2705,7 +2881,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_PHOTO.temple",
-          "nodeId": "38:1505"
+          "nodeId": "38:1505",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2720,7 +2897,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_PHOTO.river",
-          "nodeId": "38:1511"
+          "nodeId": "38:1511",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2735,7 +2913,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ICONS.back",
-          "nodeId": "38:1518"
+          "nodeId": "38:1518",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2756,7 +2935,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ICONS.ticket",
-          "nodeId": "38:1528"
+          "nodeId": "38:1528",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2777,7 +2957,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ICONS.calendar",
-          "nodeId": "38:1533"
+          "nodeId": "38:1533",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2798,7 +2979,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ICONS.food",
-          "nodeId": "38:1543"
+          "nodeId": "38:1543",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2819,7 +3001,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ICONS.note",
-          "nodeId": "38:1548"
+          "nodeId": "38:1548",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2834,7 +3017,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_CUSTOM.back",
-          "nodeId": "38:1554"
+          "nodeId": "38:1554",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2849,12 +3033,14 @@
       "historicalFigmaBindings": [
         {
           "key": "A_CUSTOM.done",
-          "nodeId": "38:1562"
+          "nodeId": "38:1562",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_CUSTOM.done",
           "nodeId": "7:1488",
-          "gesture": "background"
+          "gesture": "background",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2869,7 +3055,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_CUSTOM.icon",
-          "nodeId": "38:1570"
+          "nodeId": "38:1570",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2884,7 +3071,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_CUSTOM.name",
-          "nodeId": "64:2474"
+          "nodeId": "64:2474",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2899,7 +3087,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_CUSTOM.value",
-          "nodeId": "64:2479"
+          "nodeId": "64:2479",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2914,7 +3103,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TEXT.back",
-          "nodeId": "34:3293"
+          "nodeId": "34:3293",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2929,7 +3119,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TEXT.done",
-          "nodeId": "34:3302"
+          "nodeId": "34:3302",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2944,7 +3135,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TEXT.sample",
-          "nodeId": "64:2469"
+          "nodeId": "64:2469",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2959,7 +3151,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SEARCH.back",
-          "nodeId": "38:1668"
+          "nodeId": "38:1668",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2974,7 +3167,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SEARCH.query",
-          "nodeId": "62:2468"
+          "nodeId": "62:2468",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -2989,7 +3183,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SEARCH.clear",
-          "nodeId": "38:1710"
+          "nodeId": "38:1710",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3004,7 +3199,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SEARCH.result",
-          "nodeId": "38:1717"
+          "nodeId": "38:1717",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3019,7 +3215,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TIME.back",
-          "nodeId": "40:1488"
+          "nodeId": "40:1488",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3034,7 +3231,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TIME.day",
-          "nodeId": "40:1498"
+          "nodeId": "40:1498",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3049,7 +3247,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TIME.start",
-          "nodeId": "40:1504"
+          "nodeId": "40:1504",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3064,7 +3263,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TIME.end",
-          "nodeId": "40:1511"
+          "nodeId": "40:1511",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3079,7 +3279,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TIME.done",
-          "nodeId": "40:1517"
+          "nodeId": "40:1517",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3094,7 +3295,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_APPOINTMENT.back",
-          "nodeId": "40:1525"
+          "nodeId": "40:1525",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3109,7 +3311,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_APPOINTMENT.switch",
-          "nodeId": "40:1534"
+          "nodeId": "40:1534",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3124,7 +3327,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_APPOINTMENT.time",
-          "nodeId": "40:1539"
+          "nodeId": "40:1539",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3139,7 +3343,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_APPOINTMENT.done",
-          "nodeId": "40:1546"
+          "nodeId": "40:1546",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3154,7 +3359,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAY.back",
-          "nodeId": "40:1553"
+          "nodeId": "40:1553",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3169,7 +3375,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAY.start",
-          "nodeId": "40:1563"
+          "nodeId": "40:1563",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3184,7 +3391,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAY.end",
-          "nodeId": "40:1566"
+          "nodeId": "40:1566",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3199,7 +3407,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAY.done",
-          "nodeId": "40:1570"
+          "nodeId": "40:1570",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3214,7 +3423,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAY.startPoint",
-          "nodeId": "110:3239"
+          "nodeId": "110:3239",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3229,7 +3439,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAY.endPoint",
-          "nodeId": "110:3256"
+          "nodeId": "110:3256",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3244,7 +3455,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.back",
-          "nodeId": "40:1577"
+          "nodeId": "40:1577",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3259,7 +3471,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.taxi",
-          "nodeId": "40:1589"
+          "nodeId": "40:1589",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3273,7 +3486,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.firstWalk",
-          "nodeId": "40:1625"
+          "nodeId": "40:1625",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3288,7 +3502,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.walk",
-          "nodeId": "40:1654"
+          "nodeId": "40:1654",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3302,7 +3517,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.secondTaxi",
-          "nodeId": "40:1681"
+          "nodeId": "40:1681",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3317,7 +3533,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.done",
-          "nodeId": "40:1709"
+          "nodeId": "40:1709",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3332,7 +3549,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.tabStay",
-          "nodeId": "I110:2998;54563:40048;110:3026"
+          "nodeId": "I110:2998;54563:40048;110:3026",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3347,7 +3565,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRANSPORT.tabTransport",
-          "nodeId": "I110:2998;54563:40048;110:3031"
+          "nodeId": "I110:2998;54563:40048;110:3031",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3362,7 +3581,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_RESULT.back",
-          "nodeId": "41:1510"
+          "nodeId": "41:1510",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3377,7 +3597,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_RESULT.schedule",
-          "nodeId": "41:1554"
+          "nodeId": "41:1554",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3392,7 +3613,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_RESULT.agent",
-          "nodeId": "41:1561"
+          "nodeId": "41:1561",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3407,7 +3629,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_RESULT.done",
-          "nodeId": "41:1567"
+          "nodeId": "41:1567",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3422,7 +3645,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_RESULT.updateRoute",
-          "nodeId": "110:3284"
+          "nodeId": "110:3284",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3437,7 +3661,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAV.amap",
-          "nodeId": "46:2542"
+          "nodeId": "46:2542",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3451,11 +3676,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAV.day",
-          "nodeId": "46:2549"
+          "nodeId": "46:2549",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_NAV.day",
-          "nodeId": "121:2541"
+          "nodeId": "121:2541",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3469,11 +3696,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAV.back",
-          "nodeId": "46:2577"
+          "nodeId": "46:2577",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_NAV.back",
-          "nodeId": "110:3309"
+          "nodeId": "110:3309",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3488,7 +3717,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAV.updateRoute",
-          "nodeId": "110:3302"
+          "nodeId": "110:3302",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3502,7 +3732,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HANDOFF.back",
-          "nodeId": "46:2580"
+          "nodeId": "46:2580",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3516,7 +3747,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HANDOFF.return",
-          "nodeId": "46:2598"
+          "nodeId": "46:2598",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3531,7 +3763,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HANDOFF.install",
-          "nodeId": "46:2604"
+          "nodeId": "46:2604",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3546,7 +3779,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYNAV.back",
-          "nodeId": "42:1746"
+          "nodeId": "42:1746",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3561,7 +3795,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYNAV.first",
-          "nodeId": "42:1772"
+          "nodeId": "42:1772",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3576,7 +3811,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYNAV.next",
-          "nodeId": "42:1779"
+          "nodeId": "42:1779",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3591,7 +3827,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYNAV.exit",
-          "nodeId": "42:1785"
+          "nodeId": "42:1785",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3606,7 +3843,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_MENU.detail",
-          "nodeId": "41:1776"
+          "nodeId": "41:1776",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3621,7 +3859,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_MENU.edit",
-          "nodeId": "41:1805"
+          "nodeId": "41:1805",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3636,7 +3875,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_MENU.add",
-          "nodeId": "41:1825"
+          "nodeId": "41:1825",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3651,7 +3891,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_MENU.back",
-          "nodeId": "41:1845"
+          "nodeId": "41:1845",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3666,7 +3907,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADD.search",
-          "nodeId": "41:2054"
+          "nodeId": "41:2054",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3681,7 +3923,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADD.manual",
-          "nodeId": "41:2074"
+          "nodeId": "41:2074",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3696,7 +3939,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADD.agent",
-          "nodeId": "41:2094"
+          "nodeId": "41:2094",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3711,7 +3955,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADD.back",
-          "nodeId": "41:2114"
+          "nodeId": "41:2114",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3726,7 +3971,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRIPMENU.open",
-          "nodeId": "42:1892"
+          "nodeId": "42:1892",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3741,7 +3987,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRIPMENU.name",
-          "nodeId": "42:1921"
+          "nodeId": "42:1921",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3756,7 +4003,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRIPMENU.cover",
-          "nodeId": "42:1941"
+          "nodeId": "42:1941",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3771,7 +4019,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRIPMENU.share",
-          "nodeId": "42:1961"
+          "nodeId": "42:1961",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3786,7 +4035,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TRIPMENU.back",
-          "nodeId": "42:1981"
+          "nodeId": "42:1981",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3801,7 +4051,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NEW.back",
-          "nodeId": "41:2117"
+          "nodeId": "41:2117",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3816,7 +4067,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NEW.name",
-          "nodeId": "64:2484"
+          "nodeId": "64:2484",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3831,7 +4083,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NEW.days",
-          "nodeId": "41:2136"
+          "nodeId": "41:2136",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3846,7 +4099,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NEW.create",
-          "nodeId": "41:2146"
+          "nodeId": "41:2146",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3861,7 +4115,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_IMPORT.back",
-          "nodeId": "42:1984"
+          "nodeId": "42:1984",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3876,7 +4131,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_IMPORT.chat",
-          "nodeId": "42:1993"
+          "nodeId": "42:1993",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3891,7 +4147,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_IMPORT.paste",
-          "nodeId": "42:2012"
+          "nodeId": "42:2012",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3910,7 +4167,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.back",
-          "nodeId": "34:2863"
+          "nodeId": "34:2863",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3925,7 +4183,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.new",
-          "nodeId": "34:2872"
+          "nodeId": "34:2872",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3940,7 +4199,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.search",
-          "nodeId": "34:2881"
+          "nodeId": "34:2881",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3955,11 +4215,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.create",
-          "nodeId": "34:2922"
+          "nodeId": "34:2922",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.create",
-          "nodeId": "34:3107"
+          "nodeId": "34:3107",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3974,11 +4236,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.more1",
-          "nodeId": "34:2949"
+          "nodeId": "34:2949",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.more1",
-          "nodeId": "34:3134"
+          "nodeId": "34:3134",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -3993,11 +4257,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.result",
-          "nodeId": "34:2961"
+          "nodeId": "34:2961",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.result",
-          "nodeId": "34:3146"
+          "nodeId": "34:3146",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4012,11 +4278,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.more2",
-          "nodeId": "34:2988"
+          "nodeId": "34:2988",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.more2",
-          "nodeId": "34:3173"
+          "nodeId": "34:3173",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4031,11 +4299,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.hangzhou",
-          "nodeId": "34:3000"
+          "nodeId": "34:3000",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.hangzhou",
-          "nodeId": "34:3187"
+          "nodeId": "34:3187",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4050,11 +4320,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.more3",
-          "nodeId": "34:3023"
+          "nodeId": "34:3023",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.more3",
-          "nodeId": "34:3210"
+          "nodeId": "34:3210",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4069,11 +4341,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.weekend",
-          "nodeId": "34:3035"
+          "nodeId": "34:3035",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.weekend",
-          "nodeId": "34:3224"
+          "nodeId": "34:3224",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4088,11 +4362,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.more4",
-          "nodeId": "34:3058"
+          "nodeId": "34:3058",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.more4",
-          "nodeId": "34:3247"
+          "nodeId": "34:3247",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4107,11 +4383,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.packing",
-          "nodeId": "34:3070"
+          "nodeId": "34:3070",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.packing",
-          "nodeId": "34:3259"
+          "nodeId": "34:3259",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4126,11 +4404,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY.more5",
-          "nodeId": "34:3093"
+          "nodeId": "34:3093",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_HISTORY.more5",
-          "nodeId": "34:3282"
+          "nodeId": "34:3282",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4145,7 +4425,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUST.back",
-          "nodeId": "42:2032"
+          "nodeId": "42:2032",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4160,7 +4441,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUST.cover",
-          "nodeId": "42:2041"
+          "nodeId": "42:2041",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4175,7 +4457,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUST.relax",
-          "nodeId": "42:2055"
+          "nodeId": "42:2055",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4190,7 +4473,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUST.apply",
-          "nodeId": "42:2060"
+          "nodeId": "42:2060",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4205,7 +4489,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUST.chat",
-          "nodeId": "42:2066"
+          "nodeId": "42:2066",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4220,7 +4505,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ATTACH.photo",
-          "nodeId": "43:1964"
+          "nodeId": "43:1964",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4235,7 +4521,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ATTACH.text",
-          "nodeId": "43:1971"
+          "nodeId": "43:1971",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4250,7 +4537,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ATTACH.back",
-          "nodeId": "43:1977"
+          "nodeId": "43:1977",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4265,7 +4553,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_COMPOSE.back",
-          "nodeId": "43:1980"
+          "nodeId": "43:1980",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4280,11 +4569,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_COMPOSE.trip",
-          "nodeId": "43:1999"
+          "nodeId": "43:1999",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_COMPOSE.trip",
-          "nodeId": "43:2012"
+          "nodeId": "43:2012",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4299,7 +4590,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_COMPOSE.assess",
-          "nodeId": "43:2006"
+          "nodeId": "43:2006",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4314,7 +4606,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_EXPORT.back",
-          "nodeId": "43:2090"
+          "nodeId": "43:2090",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4329,7 +4622,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_EXPORT.save",
-          "nodeId": "43:2123"
+          "nodeId": "43:2123",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4344,7 +4638,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_EXPORT.share",
-          "nodeId": "43:2129"
+          "nodeId": "43:2129",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4359,7 +4654,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SAVED.return",
-          "nodeId": "45:2119"
+          "nodeId": "45:2119",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4374,7 +4670,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SAVED.back",
-          "nodeId": "45:2126"
+          "nodeId": "45:2126",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4389,7 +4686,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SHARE.copy",
-          "nodeId": "45:2286"
+          "nodeId": "45:2286",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4404,7 +4702,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SHARE.done",
-          "nodeId": "45:2315"
+          "nodeId": "45:2315",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4419,7 +4718,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SHARE.back",
-          "nodeId": "45:2319"
+          "nodeId": "45:2319",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4434,7 +4734,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_AVATAR.back",
-          "nodeId": "44:1922"
+          "nodeId": "44:1922",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4449,7 +4750,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_AVATAR.agent",
-          "nodeId": "44:1935"
+          "nodeId": "44:1935",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4464,7 +4766,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_AVATAR.user",
-          "nodeId": "44:1942"
+          "nodeId": "44:1942",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4479,7 +4782,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAME.back",
-          "nodeId": "43:2136"
+          "nodeId": "43:2136",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4494,7 +4798,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAME.done",
-          "nodeId": "43:2144"
+          "nodeId": "43:2144",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4509,7 +4814,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAME.agent",
-          "nodeId": "64:2489"
+          "nodeId": "64:2489",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4524,7 +4830,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_NAME.user",
-          "nodeId": "64:2494"
+          "nodeId": "64:2494",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4538,7 +4845,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DEFAULTNAV.back",
-          "nodeId": "46:2611"
+          "nodeId": "46:2611",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4552,7 +4860,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DEFAULTNAV.car",
-          "nodeId": "46:2624"
+          "nodeId": "46:2624",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4566,7 +4875,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DEFAULTNAV.walk",
-          "nodeId": "46:2634"
+          "nodeId": "46:2634",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4580,7 +4890,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DEFAULTNAV.ride",
-          "nodeId": "46:2644"
+          "nodeId": "46:2644",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4595,7 +4906,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_KEY.back",
-          "nodeId": "44:1949"
+          "nodeId": "44:1949",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4610,7 +4922,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_KEY.done",
-          "nodeId": "44:1957"
+          "nodeId": "44:1957",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4625,11 +4938,13 @@
       "historicalFigmaBindings": [
         {
           "key": "A_KEY.example",
-          "nodeId": "64:2499"
+          "nodeId": "64:2499",
+          "sameCandidateRuntime": null
         },
         {
           "key": "A_KEY.example",
-          "nodeId": "44:1971"
+          "nodeId": "44:1971",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4644,7 +4959,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_MODEL.back",
-          "nodeId": "44:2046"
+          "nodeId": "44:2046",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4659,7 +4975,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_MODEL.select",
-          "nodeId": "44:2055"
+          "nodeId": "44:2055",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4674,7 +4991,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TEST.back",
-          "nodeId": "46:2655"
+          "nodeId": "46:2655",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4689,7 +5007,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_TEST.done",
-          "nodeId": "46:2671"
+          "nodeId": "46:2671",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4704,7 +5023,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SDK.back",
-          "nodeId": "46:2681"
+          "nodeId": "46:2681",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4719,7 +5039,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_SDK.done",
-          "nodeId": "46:2697"
+          "nodeId": "46:2697",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4734,7 +5055,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ROTATED.back",
-          "nodeId": "46:2704"
+          "nodeId": "46:2704",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4749,7 +5071,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ROTATED.reset",
-          "nodeId": "46:2712"
+          "nodeId": "46:2712",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4765,7 +5088,8 @@
         {
           "key": "A_ROTATED.pan",
           "nodeId": "46:2714",
-          "gesture": "drag"
+          "gesture": "drag",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4780,7 +5104,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ROTATED.angle",
-          "nodeId": "46:2727"
+          "nodeId": "46:2727",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4795,7 +5120,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ROTATED.rotate",
-          "nodeId": "46:2759"
+          "nodeId": "46:2759",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4810,7 +5136,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ROTATED.zoom",
-          "nodeId": "46:2765"
+          "nodeId": "46:2765",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4825,7 +5152,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ROTATED.preview",
-          "nodeId": "46:2769"
+          "nodeId": "46:2769",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4840,7 +5168,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUSTED.back",
-          "nodeId": "46:2776"
+          "nodeId": "46:2776",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4855,7 +5184,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUSTED.reset",
-          "nodeId": "46:2784"
+          "nodeId": "46:2784",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4871,7 +5201,8 @@
         {
           "key": "A_ADJUSTED.pan",
           "nodeId": "46:2786",
-          "gesture": "drag"
+          "gesture": "drag",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4886,7 +5217,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUSTED.angle",
-          "nodeId": "46:2799"
+          "nodeId": "46:2799",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4901,7 +5233,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUSTED.rotate",
-          "nodeId": "46:2831"
+          "nodeId": "46:2831",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4916,7 +5249,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUSTED.zoom",
-          "nodeId": "46:2837"
+          "nodeId": "46:2837",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4931,7 +5265,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_ADJUSTED.preview",
-          "nodeId": "46:2841"
+          "nodeId": "46:2841",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4946,7 +5281,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_SEARCH.back",
-          "nodeId": "44:2086"
+          "nodeId": "44:2086",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4961,7 +5297,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_SEARCH.query",
-          "nodeId": "62:2471"
+          "nodeId": "62:2471",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4976,7 +5313,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_SEARCH.clear",
-          "nodeId": "44:2128"
+          "nodeId": "44:2128",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -4991,7 +5329,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_SEARCH.result",
-          "nodeId": "44:2136"
+          "nodeId": "44:2136",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5006,7 +5345,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_MENU.pin",
-          "nodeId": "45:2571"
+          "nodeId": "45:2571",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5021,7 +5361,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_MENU.rename",
-          "nodeId": "45:2591"
+          "nodeId": "45:2591",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5036,7 +5377,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_MENU.delete",
-          "nodeId": "45:2611"
+          "nodeId": "45:2611",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5051,7 +5393,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_MENU.back",
-          "nodeId": "45:2631"
+          "nodeId": "45:2631",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5066,7 +5409,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_DELETE.back",
-          "nodeId": "45:2879"
+          "nodeId": "45:2879",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5081,7 +5425,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_HISTORY_DELETE.confirm",
-          "nodeId": "45:2885"
+          "nodeId": "45:2885",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5096,7 +5441,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYPLACE.back",
-          "nodeId": "110:3049"
+          "nodeId": "110:3049",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5111,7 +5457,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYPLACE.query",
-          "nodeId": "110:3059"
+          "nodeId": "110:3059",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5126,7 +5473,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYPLACE.clear",
-          "nodeId": "110:3094"
+          "nodeId": "110:3094",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5141,7 +5489,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYPLACE.hotel",
-          "nodeId": "110:3102"
+          "nodeId": "110:3102",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5156,7 +5505,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DAYPLACE.park",
-          "nodeId": "110:3134"
+          "nodeId": "110:3134",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5171,7 +5521,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.font100",
-          "nodeId": "I170:3535;53923:36682"
+          "nodeId": "I170:3535;53923:36682",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5186,7 +5537,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.font115",
-          "nodeId": "I170:3535;53923:36683"
+          "nodeId": "I170:3535;53923:36683",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5201,7 +5553,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.font130",
-          "nodeId": "I170:3535;53923:36684"
+          "nodeId": "I170:3535;53923:36684",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5216,7 +5569,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.width88",
-          "nodeId": "I170:3580;53923:36682"
+          "nodeId": "I170:3580;53923:36682",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5231,7 +5585,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.width94",
-          "nodeId": "I170:3580;53923:36683"
+          "nodeId": "I170:3580;53923:36683",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5246,7 +5601,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.width100",
-          "nodeId": "I170:3580;53923:36684"
+          "nodeId": "I170:3580;53923:36684",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5261,7 +5617,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.height64",
-          "nodeId": "I170:3611;53923:36682"
+          "nodeId": "I170:3611;53923:36682",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5276,7 +5633,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.height76",
-          "nodeId": "I170:3611;53923:36683"
+          "nodeId": "I170:3611;53923:36683",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5291,7 +5649,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.height88",
-          "nodeId": "I170:3611;53923:36684"
+          "nodeId": "I170:3611;53923:36684",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5306,7 +5665,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.hgap8",
-          "nodeId": "I170:3642;53923:36682"
+          "nodeId": "I170:3642;53923:36682",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5321,7 +5681,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.hgap12",
-          "nodeId": "I170:3642;53923:36683"
+          "nodeId": "I170:3642;53923:36683",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5336,7 +5697,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.hgap16",
-          "nodeId": "I170:3642;53923:36684"
+          "nodeId": "I170:3642;53923:36684",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5351,7 +5713,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.vgap8",
-          "nodeId": "I170:3673;53923:36682"
+          "nodeId": "I170:3673;53923:36682",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5366,7 +5729,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.vgap12",
-          "nodeId": "I170:3673;53923:36683"
+          "nodeId": "I170:3673;53923:36683",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5381,7 +5745,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.vgap16",
-          "nodeId": "I170:3673;53923:36684"
+          "nodeId": "I170:3673;53923:36684",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5396,7 +5761,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.reset",
-          "nodeId": "170:3058"
+          "nodeId": "170:3058",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5411,7 +5777,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.back",
-          "nodeId": "170:3051"
+          "nodeId": "170:3051",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5426,7 +5793,8 @@
       "historicalFigmaBindings": [
         {
           "key": "A_DISPLAY.apply",
-          "nodeId": "170:3701"
+          "nodeId": "170:3701",
+          "sameCandidateRuntime": null
         }
       ],
       "sameCandidateRuntime": null
@@ -5439,8 +5807,21 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/01-H01-Day1.png",
       "earlierIntegration": "未验",
-      "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateVisual": {
+        "scope": "共用封面的大字定向复验，非整页",
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "figma": "cover-readability/figma-320-cover.png",
+        "native": "cover-readability/320-200-H01-matching-cover.png"
+      },
+      "sameCandidateNavigation": {
+        "scope": "封面和时间评估的定向回程",
+        "entry": "cover-readability/README.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/H01.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "M02",
@@ -5449,7 +5830,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/19-M02-Day3.png",
       "earlierIntegration": "所列场景通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/M02.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "D_EDIT",
@@ -5467,7 +5853,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/17-D_SHOW-H01.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/D_SHOW.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "E04",
@@ -5476,7 +5867,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/34-E04-name.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/E04.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "S05",
@@ -5485,7 +5881,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/stay.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/S05.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "T05",
@@ -5493,8 +5894,21 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/02-T05-Day1.png",
       "earlierIntegration": "部分通过",
-      "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateVisual": {
+        "scope": "共用封面的大字定向复验，非整页",
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "figma": "cover-readability/figma-320-cover.png",
+        "native": "cover-readability/320-200-T05-target-day.png"
+      },
+      "sameCandidateNavigation": {
+        "scope": "封面和时间评估的定向回程",
+        "entry": "cover-readability/README.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/T05.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "L06",
@@ -5503,7 +5917,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/08-L06.png",
       "earlierIntegration": "所列场景通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/L06.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "C07",
@@ -5511,9 +5930,14 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/28-C07-top.png",
       "earlierIntegration": "未验",
-      "sameCandidateVisual": "../ui-90/explore-22-current/figma-C07.png",
-      "sameCandidateNavigation": "../ui-90/explore-22-current/closure.md",
-      "status": "已有定向双档与 Figma；保留整体验收"
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-C07.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      }
     },
     {
       "page": "R08",
@@ -5521,9 +5945,14 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3080",
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/result-chat.png",
       "earlierIntegration": "未验",
-      "sameCandidateVisual": "../ui-90/explore-22-current/figma-R08.png",
-      "sameCandidateNavigation": "../ui-90/explore-22-current/closure.md",
-      "status": "已有定向双档与 Figma；保留整体验收"
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-R08.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      }
     },
     {
       "page": "P09",
@@ -5532,7 +5961,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/40-profile-settings.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/P09.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "K10",
@@ -5541,7 +5975,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-services.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/K10.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "X11",
@@ -5558,8 +5997,16 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4092",
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/Y12.png",
       "earlierIntegration": "所列场景通过",
-      "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateVisual": {
+        "scope": "共用封面的大字定向复验，非整页",
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "figma": "cover-readability/figma-320-cover.png",
+        "native": "cover-readability/320-200-Y12.png"
+      },
+      "sameCandidateNavigation": {
+        "scope": "封面和时间评估的定向回程",
+        "entry": "cover-readability/README.md"
+      }
     },
     {
       "page": "A_SETTINGS",
@@ -5568,7 +6015,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/12-H01-settings.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_SETTINGS.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_PHOTO",
@@ -5613,7 +6065,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_search.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_SEARCH.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_TIME",
@@ -5640,7 +6097,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/03-A_DAY.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DAY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_DAYPLACE",
@@ -5658,7 +6120,13 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/transport.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_TRANSPORT.png",
+        "entryProof": "41203a5/page-entry.json"
+      },
+      "visualDifferenceIssue": "https://github.com/JunyeFu/Travel-with-me/issues/25"
     },
     {
       "page": "A_RESULT",
@@ -5676,7 +6144,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-routes.png",
       "earlierIntegration": "未验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_NAV.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_HANDOFF",
@@ -5694,7 +6167,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-daynav.png",
       "earlierIntegration": "所列场景通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DAYNAV.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_MENU",
@@ -5703,7 +6181,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/15-H01-menu.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/A_MENU.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_ADD",
@@ -5712,7 +6195,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/16-H01-add.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/A_ADD.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_TRIPMENU",
@@ -5721,7 +6209,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-tripmenu.png",
       "earlierIntegration": "未验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/A_TRIPMENU.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_NEW",
@@ -5730,7 +6223,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/09-A_NEW.png",
       "earlierIntegration": "所列场景通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_NEW.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_IMPORT",
@@ -5739,7 +6237,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/22-A_IMPORT.png",
       "earlierIntegration": "未验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_IMPORT.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_HISTORY",
@@ -5748,7 +6251,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/31-history.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_HISTORY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_ADJUST",
@@ -5757,7 +6265,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/24-A_ADJUST-library.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_ADJUST.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_ATTACH",
@@ -5765,9 +6278,19 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5704",
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-attach.png",
       "earlierIntegration": "部分通过",
-      "sameCandidateVisual": "../ui-90/explore-22-current/figma-A_ATTACH-layer.png",
-      "sameCandidateNavigation": "../ui-90/explore-22-current/closure.md",
-      "status": "已有定向双档与 Figma；保留整体验收"
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-A_ATTACH-layer.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_ATTACH.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_COMPOSE",
@@ -5775,9 +6298,14 @@
       "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785",
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/30-C07-keyboard.png",
       "earlierIntegration": "未验",
-      "sameCandidateVisual": "../ui-90/explore-22-current/figma-A_COMPOSE.png",
-      "sameCandidateNavigation": "../ui-90/explore-22-current/closure.md",
-      "status": "已有定向双档与 Figma；保留整体验收"
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-A_COMPOSE.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      }
     },
     {
       "page": "A_EXPORT",
@@ -5786,7 +6314,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-export-generated.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_EXPORT.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_SAVED",
@@ -5831,7 +6364,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-defaultnav.png",
       "earlierIntegration": "未验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DEFAULTNAV.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_KEY",
@@ -5921,7 +6459,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-display.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DISPLAY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_SETTINGS_LIBRARY",
@@ -5930,7 +6473,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
       "earlierIntegration": "未验",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_SETTINGS_LIBRARY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_IMPORT_SOURCE",
@@ -5939,7 +6487,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
       "earlierIntegration": "部分通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_IMPORT_SOURCE.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_TRIP_MANAGE",
@@ -5948,7 +6501,12 @@
       "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
       "earlierIntegration": "所列场景通过",
       "sameCandidateVisual": null,
-      "sameCandidateNavigation": null
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_TRIP_MANAGE.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
     },
     {
       "page": "A_TRIP_DELETE",
@@ -6040,5 +6598,16 @@
       "sameCandidateVisual": null,
       "sameCandidateNavigation": null
     }
-  ]
+  ],
+  "previousCandidate": {
+    "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+    "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb"
+  },
+  "release": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261128-41203a5",
+  "observedCount": {
+    "nativePageEntry": 29,
+    "fullPageContract": 0,
+    "controlContract": 0,
+    "bindingContract": 0
+  }
 }

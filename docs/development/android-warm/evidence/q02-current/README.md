@@ -1,6 +1,10 @@
-# W-Q02 当前候选验收台账
+# W-Q02 同包验收台账
 
-[#41](https://github.com/JunyeFu/Travel-with-me/issues/41) · [候选源码](https://github.com/JunyeFu/Travel-with-me/commit/1909b671d51413b2a6f400ac8b20873b9e379d71) · Android Debug SHA-256 f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb。
+[#41](https://github.com/JunyeFu/Travel-with-me/issues/41) · [当前候选 41203a5](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261128-41203a5) · [当前台账](scope.json)
+
+## 1909b67 既有验收
+
+[既有候选源码](https://github.com/JunyeFu/Travel-with-me/commit/1909b671d51413b2a6f400ac8b20873b9e379d71) · Android Debug SHA-256 f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb。
 
 - vivo V2055A（Android 14）和隔离 Android 15 模拟器回读了同一 APK。vivo 原包与候选签名一致，使用覆盖安装保留用户数据及凭据。
 - vivo 实测逐站链路打开高德，正确预填公开地点 SOLANA 蓝色港湾，步行模式可视核实为蓝色选中。返回后队列和行程字节不变。明确到达操作后推进一站，冷启动读回同一进度。使用公开 POI 样例，验后恢复原文件。第三方地图截图含设备位置，仅本机留存。[观察记录](vivo-route.json) · [打开前](03-before-handoff.png) · [原站返回](04-after-amap-no-progress.png) · [主动推进](05-explicit-advance.png) · [重开](07-cold-resume.png)
@@ -25,3 +29,11 @@
 320dp／200% 的 T05 封面存在一个标题孤字和一个地点单位孤字，已回 [#65](https://github.com/JunyeFu/Travel-with-me/issues/65)。[当前候选修前实图](../ui-90/explore-22-current/320-final-T05.png) · [原型大字示意](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=759-7313)
 
 [共享封面换行的独立修复候选与证据](cover-readability/README.md)。上面的三条样例记录对应 1909b67。
+
+## 41203a5 当前候选
+
+vivo Android 14 和隔离 Android 15 已回读同一 APK，SHA-256 033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33。vivo 重新走完三条样例，九段真实高德道路查询、相册逐字节、系统分享返回、高德单点预填和重启读回均通过。分享选择器打开后关闭。受控公开 POI 测试的数据已恢复。[当前候选三条现场回执](41203a5/vivo-three-journeys.json)
+
+[当前页面进入实图](41203a5/page-entry.json)记录从原生入口实际到达 29 个状态。[总台账](scope.json)分别维护入口、局部 Figma 对照和逐控件/绑定验收。行程、时间评估和裁剪预览的大字封面可参见 [#65 定向证据](cover-readability/README.md)。路段交通的 [修前 Figma](41203a5/figma-transport-before.png) 少两个 [实际控件](41203a5/current-pages/A_TRANSPORT.png)，已回填 [#25](https://github.com/JunyeFu/Travel-with-me/issues/25)。其余成套页面、明确返回和操作路径仍逐项核对。
+
+Android 15 已实见 TalkBack 绿框聚焦「时间评估」。当前回执只覆盖目标聚焦和还原读屏设置，双击执行路径尚待验。[可访问性回执](41203a5/talkback-focus.json)。其他两名协作者的同包真机签收尚未收到。

@@ -1,0 +1,140 @@
+{
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "release": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261128-41203a5",
+  "deviceCount": 1,
+  "journeys": [
+    {
+      "issue": 41,
+      "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+      "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+      "api": 34,
+      "device": "vivo V2055A",
+      "case": 1,
+      "fixture": "公开 POI 测试行程",
+      "usesProviderForRoadEstimates": true,
+      "usesAdbReverse": false,
+      "edit": {
+        "event": "n03-stop-solana",
+        "visitMinutes": 30,
+        "persistedFromUi": true
+      },
+      "assessment": {
+        "calculated": true,
+        "modes": [
+          "walking",
+          "driving",
+          "riding"
+        ],
+        "roadSeconds": [
+          275,
+          913,
+          2789
+        ]
+      },
+      "export": {
+        "bytes": 54947,
+        "sha256": "402775a58038c7eeb7051bb2fc074ccd8a2f7bebef9abb8b54a0eb615a1b3fcd",
+        "albumBytesMatch": true,
+        "systemSharePackage": "com.android.intentresolver",
+        "chooserClosedWithoutSend": true
+      },
+      "navigation": {
+        "app": "com.autonavi.minimap",
+        "publicDestination": "SOLANA 蓝色港湾",
+        "sourceActivityRestored": true,
+        "coldRestartWorkspaceBytesEqual": true
+      },
+      "complete": true,
+      "ownerFilesRestored": true
+    },
+    {
+      "issue": 41,
+      "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+      "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+      "api": 34,
+      "device": "vivo V2055A",
+      "case": 2,
+      "fixture": "公开 POI 测试行程",
+      "usesProviderForRoadEstimates": true,
+      "usesAdbReverse": false,
+      "edit": {
+        "event": "n03-stop-solana",
+        "visitMinutes": 60,
+        "persistedFromUi": true
+      },
+      "assessment": {
+        "calculated": true,
+        "modes": [
+          "driving",
+          "driving",
+          "driving"
+        ],
+        "roadSeconds": [
+          949,
+          2345,
+          3860
+        ]
+      },
+      "export": {
+        "bytes": 55113,
+        "sha256": "f05aacb63ec818376a24c168da535b2908ab029222e0d3fcaf8f7630c7f875fe",
+        "albumBytesMatch": true,
+        "systemSharePackage": "com.android.intentresolver",
+        "chooserClosedWithoutSend": true
+      },
+      "navigation": {
+        "app": "com.autonavi.minimap",
+        "publicDestination": "朝阳公园 (南门)",
+        "sourceActivityRestored": true,
+        "coldRestartWorkspaceBytesEqual": true
+      },
+      "complete": true,
+      "ownerFilesRestored": true
+    },
+    {
+      "issue": 41,
+      "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+      "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+      "api": 34,
+      "device": "vivo V2055A",
+      "case": 3,
+      "fixture": "公开 POI 测试行程",
+      "usesProviderForRoadEstimates": true,
+      "usesAdbReverse": false,
+      "edit": {
+        "event": "n03-stop-solana",
+        "visitMinutes": 90,
+        "persistedFromUi": true
+      },
+      "assessment": {
+        "calculated": true,
+        "modes": [
+          "transit",
+          "walking",
+          "walking"
+        ],
+        "roadSeconds": [
+          4669,
+          275,
+          2200
+        ]
+      },
+      "export": {
+        "bytes": 56693,
+        "sha256": "d69e28496254ef2b589c9baae0bcf448f95222f01436ec717bc118e8937fa250",
+        "albumBytesMatch": true,
+        "systemSharePackage": "com.android.intentresolver",
+        "chooserClosedWithoutSend": true
+      },
+      "navigation": {
+        "app": "com.autonavi.minimap",
+        "publicDestination": "亮马河国际风情水岸",
+        "sourceActivityRestored": true,
+        "coldRestartWorkspaceBytesEqual": true
+      },
+      "complete": true,
+      "ownerFilesRestored": true
+    }
+  ]
+}
