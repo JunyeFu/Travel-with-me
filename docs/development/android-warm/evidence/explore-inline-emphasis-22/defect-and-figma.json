@@ -1,0 +1,96 @@
+{
+  "issue": 22,
+  "discoveredIn": 41,
+  "observedApk": "2ddb6dff6d2eb9bda3c37c6c2c9527a93df6b83146b5be01df7deb47fb120b50",
+  "affected": [
+    "C07",
+    "R08"
+  ],
+  "underlyingIssue": "Assistant chat passes raw provider emphasis into AnnotatedString.",
+  "before": "../q02-integrated-2ddb6dff/05-live-explore-response.png",
+  "prototypeFile": "p0ZtgkFgjlkdpqworzqkjr",
+  "prototypeSamples": [
+    {
+      "nodeId": "419:6180",
+      "emphasis": "亮马河",
+      "sameCopy": true,
+      "widthBefore": 621.4055786132812,
+      "widthAfter": 621.4055786132812,
+      "heightBefore": 57,
+      "heightAfter": 57,
+      "segments": [
+        {
+          "text": "从酒店出发，先去",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Regular",
+            "variationSettings": {
+              "wght": 400
+            }
+          }
+        },
+        {
+          "text": "亮马河",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Bold",
+            "variationSettings": {
+              "wght": 700
+            }
+          }
+        },
+        {
+          "text": "。",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Regular",
+            "variationSettings": {
+              "wght": 400
+            }
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": "419:6213",
+      "emphasis": "19:20",
+      "sameCopy": true,
+      "widthBefore": 621.4055786132812,
+      "widthAfter": 621.4055786132812,
+      "heightBefore": 113,
+      "heightAfter": 113,
+      "segments": [
+        {
+          "text": "已计入。预计 ",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Regular",
+            "variationSettings": {
+              "wght": 400
+            }
+          }
+        },
+        {
+          "text": "19:20",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Bold",
+            "variationSettings": {
+              "wght": 700
+            }
+          }
+        },
+        {
+          "text": " 到酒店，距目标结束还有 40 分钟。",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Regular",
+            "variationSettings": {
+              "wght": 400
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

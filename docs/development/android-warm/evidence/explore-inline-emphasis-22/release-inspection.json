@@ -1,0 +1,17 @@
+{
+  "issue": 59,
+  "debugApkSha256": "a1e5b35f0e31d9a40d65b1155ecd0b2ee57282da5dffb839859c9fcdb947eef6",
+  "unsignedReleaseApkSha256": "4baf208c7c6411b2b9f14e17c6f14d527458f90cd727ae6ad008e11e9ce294c9",
+  "command": "gradlew.bat --offline packageRelease",
+  "result": "passed",
+  "minSdk": 26,
+  "targetSdk": 34,
+  "compiledManifest": {
+    "writeExternalStorageMaxApi": 28,
+    "fileProviderExported": false,
+    "allowBackup": false,
+    "declaresLocationCameraAudioOrNewMediaRead": false,
+    "instrumentationInMergedManifest": false
+  },
+  "apksignerVerify": "unsigned inspection artifact; verification returned 1"
+}

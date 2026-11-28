@@ -20,7 +20,9 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import me.travel.journal.data.ChatBubbleColors
 import me.travel.journal.ui.theme.LocalReduceMotion
@@ -32,20 +34,67 @@ internal fun ChatBubbleColors.background(isUser: Boolean): Color = when {
 }
 
 @Composable
-internal fun ExploreBubble(text: String, color: Color, selectable: Boolean = false, revealed: AnnotatedString? = null) {
+internal fun ExploreBubble(text: AnnotatedString, color: Color, selectable: Boolean = false) {
     Surface(color = color, contentColor = WarmColors.text, shape = RoundedCornerShape(14.dp)) {
         val body: @Composable () -> Unit = {
-            Text(revealed ?: AnnotatedString(text), Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            Text(text, Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                 style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph))
         }
         if (selectable) SelectionContainer(content = body) else body()
     }
 }
 
+private val closedEmphasis = Regex("""(?<![\\*])\*\*(?![*\s])([^\r\n]*?\S)(?<![\\*])\*\*(?!\*)""")
+private val openEmphasis = Regex("""(?<![\\*])\*\*(?![*\s])([^\r\n]*)\z""")
+private val trailingStar = Regex("""(?<![\\*])\*\z""")
+private val closedLiteral = Regex("""(?<![\\`])(`+)(?!`)[^\r\n]*?(?<!`)\1(?!`)""")
+private val openLiteral = Regex("""(?<![\\`])`+[^\r\n]*\z""")
+private val strongText = SpanStyle(fontWeight = FontWeight.Bold)
+
+/** Display only inline emphasis in assistant replies. Stored conversation text is left intact. */
+internal fun formatAssistantReply(text: String, streaming: Boolean = false): AnnotatedString = buildAnnotatedString {
+    var offset = 0
+    for (literal in closedLiteral.findAll(text)) {
+        appendAssistantProse(text.substring(offset, literal.range.first), streaming = false)
+        append(literal.value)
+        offset = literal.range.last + 1
+    }
+    val tail = text.substring(offset)
+    val literal = if (streaming) openLiteral.find(tail) else null
+    if (literal == null) {
+        appendAssistantProse(tail, streaming)
+    } else {
+        appendAssistantProse(tail.substring(0, literal.range.first), streaming = false)
+        append(literal.value)
+    }
+}
+
+private fun AnnotatedString.Builder.appendAssistantProse(text: String, streaming: Boolean) {
+    var offset = 0
+    for (match in closedEmphasis.findAll(text)) {
+        append(text.substring(offset, match.range.first))
+        withStyle(strongText) { append(match.groupValues[1]) }
+        offset = match.range.last + 1
+    }
+    val tail = text.substring(offset)
+    if (!streaming) {
+        append(tail)
+    } else {
+        val partial = openEmphasis.find(tail)
+        if (partial == null) {
+            append(trailingStar.replace(tail, ""))
+        } else {
+            append(tail.substring(0, partial.range.first))
+            withStyle(strongText) { append(trailingStar.replace(partial.groupValues[1], "")) }
+        }
+    }
+}
+
 @Composable
-internal fun revealExploreStream(text: String): AnnotatedString {
+internal fun revealExploreStream(content: AnnotatedString): AnnotatedString {
     val reduceMotion = LocalReduceMotion.current
     val reveal = remember { ExploreStreamReveal() }
+    val text = content.text
     val ends = remember(text) {
         val iterator = BreakIterator.getCharacterInstance().apply { setText(text) }
         buildList {
@@ -58,17 +107,17 @@ internal fun revealExploreStream(text: String): AnnotatedString {
         }
     }
     var rendered by remember { mutableStateOf(AnnotatedString("")) }
-    LaunchedEffect(text, reduceMotion) {
+    LaunchedEffect(content, reduceMotion) {
         if (reduceMotion) {
             reveal.acceptAll(text, ends.size)
-            rendered = AnnotatedString(text)
+            rendered = content
         } else {
             do {
-                withFrameNanos { now -> rendered = reveal.frame(text, ends, now) }
+                withFrameNanos { now -> rendered = reveal.frame(content, ends, now) }
             } while (reveal.hasPending(ends.size))
         }
     }
-    return if (reduceMotion) AnnotatedString(text) else rendered
+    return if (reduceMotion) content else rendered
 }
 
 /** Reveal state stays in the conversation while LazyColumn recycles offscreen rows. */
@@ -89,8 +138,13 @@ internal class ExploreStreamReveal {
 
     fun hasPending(count: Int): Boolean = revealed < count || transitioning.isNotEmpty()
 
-    fun frame(text: String, ends: List<Int>, now: Long): AnnotatedString {
-        if (!text.startsWith(source)) acceptAll("", 0)
+    fun frame(content: AnnotatedString, ends: List<Int>, now: Long): AnnotatedString {
+        val text = content.text
+        if (!text.startsWith(source)) {
+            // Formatting an earlier fragment can shift spans while this reply is still arriving.
+            revealed = revealed.coerceAtMost(ends.size)
+            transitioning.clear()
+        }
         source = text
         while (transitioning.firstOrNull()?.let { now - it.beganAt >= GlyphTransitionNanos } == true) {
             transitioning.removeFirst()
@@ -103,7 +157,7 @@ internal class ExploreStreamReveal {
         }
         val end = if (revealed == 0) 0 else ends[revealed - 1]
         return buildAnnotatedString {
-            append(text.substring(0, end))
+            append(content.subSequence(0, end))
             transitioning.forEach { glyph ->
                 val clarity = ((now - glyph.beganAt).toFloat() / GlyphTransitionNanos).coerceIn(0f, 1f)
                 addStyle(SpanStyle(color = WarmColors.text.copy(alpha = clarity.coerceAtLeast(.08f)),

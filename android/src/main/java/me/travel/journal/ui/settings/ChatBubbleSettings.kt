@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import me.travel.journal.data.ChatBubbleColors
 import me.travel.journal.ui.components.WarmActionButton
@@ -30,9 +31,9 @@ internal fun ChatBubbleSettings(colors: ChatBubbleColors, enabled: Boolean, onUs
     Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("气泡预览", style = MaterialTheme.typography.labelLarge)
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-            ExploreBubble("我们先去天坛。", colors.background(true))
+            ExploreBubble(AnnotatedString("我们先去天坛。"), colors.background(true))
         }
-        ExploreBubble("我来安排路线。", colors.background(false))
+        ExploreBubble(AnnotatedString("我来安排路线。"), colors.background(false))
     }
     WarmActionButton("恢复默认颜色", onReset, enabled = enabled, style = WarmActionStyle.text)
 }
