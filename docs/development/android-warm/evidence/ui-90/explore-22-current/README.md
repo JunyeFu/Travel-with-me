@@ -1,4 +1,8 @@
-# W-A04 探索当前候选验收
+# W-A04 探索验收记录
+
+[最终候选与完成证据](closure.md)
+
+## 首轮候选归档
 
 任务 [#22](https://github.com/JunyeFu/Travel-with-me/issues/22) · 集成 [#90](https://github.com/JunyeFu/Travel-with-me/issues/90) · [候选源码](https://github.com/JunyeFu/Travel-with-me/commit/c1113706514684422320dbead58879442299c72a)
 
@@ -18,4 +22,4 @@
 
 ## 历史证据与待验
 
-既有两类会话的实际照片确认及单回执、预览与系统保存/分享，可回查 [Vivo 和模拟器照片链路](../attachment-photo-apply/paths.json) 及 [R08 文件原验收](../r08-artifact/README.md)。本次明确更新的是附件和聊天输入的原型、评估卡跳转及数值、流式过渡和 PNG 卡排版。#22 仍有新会话 `A_COMPOSE` 与无工作目标选择的设计/实现差异需要处理。其余动态条目的实测及同候选系统回程也需补齐。#90 的正式地理底图继续依赖 #35。
+既有两类会话的实际照片确认及单回执、预览与系统保存/分享，可回查 [Vivo 和模拟器照片链路](../attachment-photo-apply/paths.json) 及 [R08 文件原验收](../r08-artifact/README.md)。首轮明确更新的是附件和聊天输入的原型、评估卡跳转及数值、流式过渡和 PNG 卡排版。首轮留下了新会话 `A_COMPOSE` 与无工作目标选择的设计/实现差异需要处理。这些检查及同候选系统回程已在最终验收记录中补齐。#90 的正式地理底图继续依赖 #35。

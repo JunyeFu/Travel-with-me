@@ -1,0 +1,82 @@
+{
+  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "api": 35,
+  "widthDp": 320,
+  "fontScale": 2.0,
+  "artifactId": "ea499773-60cc-4237-9505-14a9f62472b4",
+  "displayName": "QA90-R08-Day3-1795838822-narrow.png",
+  "chooserComponent": "com.android.intentresolver/.ChooserActivity",
+  "previewActionBounds": {
+    "保存图片": [
+      32,
+      1653,
+      409,
+      1806
+    ],
+    "分享": [
+      430,
+      1653,
+      808,
+      1806
+    ]
+  },
+  "savedReturnBounds": [
+    32,
+    1638,
+    808,
+    1791
+  ],
+  "before": {
+    "actions": {
+      "预览": [
+        116,
+        787,
+        262,
+        898
+      ],
+      "分享": [
+        116,
+        961,
+        262,
+        1072
+      ]
+    },
+    "viewport": [
+      0,
+      489,
+      840,
+      1170
+    ]
+  },
+  "after": {
+    "actions": {
+      "预览": [
+        116,
+        787,
+        262,
+        898
+      ],
+      "分享": [
+        116,
+        961,
+        262,
+        1072
+      ]
+    },
+    "viewport": [
+      0,
+      489,
+      840,
+      1170
+    ]
+  },
+  "exactAnchor": true,
+  "unsentInputRetained": true,
+  "album": {
+    "byteCount": 128245,
+    "sha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f"
+  },
+  "systemChooserClosedWithoutSend": true,
+  "originalCardAndFileIdentityRetained": true,
+  "correctSavedDestinationOnOriginalCard": "savedToAlbum"
+}

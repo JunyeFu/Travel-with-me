@@ -4230,16 +4230,16 @@
       "id": "UI-20261124-D28",
       "title": "探索输入聚焦缺少原型规定的两项对话建议",
       "owner": "https://github.com/JunyeFu/Travel-with-me/issues/22",
-      "disposition": "已写入设计或原型，逐项验收见交接",
+      "disposition": "Figma 演示及原生双档已复验",
       "figma": [
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785"
       ],
       "acceptance": "按已定的 A_COMPOSE 对话输入状态复核两条入口与焦点，建议的动作保留当前会话。归现有 W-A04 #22，不拆第二张相同功能卡。",
       "runtime": {
-        "result": "源码确认为待修",
-        "observation": "聚焦输入区仍缺两条获批的对话建议。",
-        "after": [],
-        "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt#L185",
+        "result": "双档通过",
+        "observation": "新会话建议填入未发送草稿并打开系统键盘，既有会话原位编辑。选择工作目标后原草稿仍在。",
+        "after": ["explore-22-current/new-conversation-checks.json", "explore-22-current/360-new-conversation.png"],
+        "source": "https://github.com/JunyeFu/Travel-with-me/commit/1909b671d51413b2a6f400ac8b20873b9e379d71",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/22"
       }
     },
@@ -4351,17 +4351,17 @@
       "id": "UI-20261124-D33",
       "title": "探索评估卡的目标页在原型与 Kotlin 不同",
       "owner": "https://github.com/JunyeFu/Travel-with-me/issues/22",
-      "disposition": "已写入设计或原型，逐项验收见交接",
+      "disposition": "Figma 演示及原生双档已复验",
       "figma": [
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3123",
-        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968"
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829"
       ],
       "acceptance": "明确打开当天行程或时间评估的设计，验证使用原卡 trip/day，返回同一卡及会话。",
       "runtime": {
-        "result": "源码确认为待修",
-        "observation": "「查看当天安排」仍打开 Itinerary，获批目标是 T05。",
-        "after": [],
-        "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L353",
+        "result": "Figma 点测和原生双档通过",
+        "observation": "「查看时间评估」打开 T05。使用非当前行程的 Day 3 验证传参，返回保留原卡、未发草稿并保持当前行程。",
+        "after": ["explore-22-current/final-assessment-return.json", "explore-22-current/320-final-T05.png", "explore-22-current/320-final-R08-return.png"],
+        "source": "https://github.com/JunyeFu/Travel-with-me/commit/1909b671d51413b2a6f400ac8b20873b9e379d71",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/22"
       }
     },
@@ -4571,9 +4571,9 @@
       "id": "UI-20261124-D43",
       "title": "新会话的发送和照片缺少就地选择工作目标的路径",
       "owner": "https://github.com/JunyeFu/Travel-with-me/issues/22",
-      "disposition": "有可编辑样例或旧稿对照，触发及返回待逐项复核",
+      "disposition": "Figma 演示及运行触发与返回已复验",
       "figma": [
-        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5793",
+        "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=740-7235",
         "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785"
       ],
       "acceptance": "在当前操作位置引导选择目标并保留输入，取消可退回。明确哪些动作需要目标。",
@@ -4584,10 +4584,10 @@
         "evidenceUrl": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json"
       },
       "runtime": {
-        "result": "源码确认为待修",
-        "observation": "发送或照片缺工作目标时只提示先选，没有直接打开目标选择。",
-        "after": [],
-        "source": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt#L115",
+        "result": "新会话 Figma 点测和原生双档通过",
+        "observation": "发送和照片打开共用工作目标选择。发送取消保留草稿；照片取消或应用均回到原附件面板，选择目标时没有发送或发起照片。",
+        "after": ["explore-22-current/new-conversation-checks.json", "explore-22-current/360-target-dialog.png", "explore-22-current/320-200-new-draft.png"],
+        "source": "https://github.com/JunyeFu/Travel-with-me/commit/1909b671d51413b2a6f400ac8b20873b9e379d71",
         "repairCard": "https://github.com/JunyeFu/Travel-with-me/issues/22"
       }
     },
