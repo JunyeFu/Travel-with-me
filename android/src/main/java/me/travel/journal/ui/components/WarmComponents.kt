@@ -98,9 +98,10 @@ fun WarmCard(modifier: Modifier = Modifier, maxCardWidth: Dp = 336.dp, content: 
 }
 
 @Composable
-fun WarmIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    IconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
-        Icon(icon, label, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
+fun WarmIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+    enabled: Boolean = true, tint: Color = MaterialTheme.colorScheme.onSurface) {
+    IconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = enabled) {
+        Icon(icon, label, Modifier.size(24.dp), tint = if (enabled) tint else tint.copy(alpha = .38f))
     }
 }
 

@@ -26,8 +26,8 @@ C07 与 R08 的附件入口。关闭面板返回原会话的卡片和滚动位�
 | 控件ID | 可见区域 | 设计动作与返回 | Figma触区 |
 | --- | --- | --- | --- |
 | A_ATTACH.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=43-1977) |
-| A_ATTACH.photo | 照片 | 进入A_PHOTO，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=43-1964) |
-| A_ATTACH.text | 行程文本 | 进入A_COMPOSE，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=43-1971) |
+| A_ATTACH.photo | 照片 | 进入聊天照片选择与裁剪；取消回附件，确认添加一条照片回执。 | [状态](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=722-7171) |
+| A_ATTACH.text | 行程文本 | 进入独立行程文本编辑；取消回附件，确认追加到原会话草稿。 | [状态](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=709-7163) |
 
 ## 审图范围与复刻约束
 

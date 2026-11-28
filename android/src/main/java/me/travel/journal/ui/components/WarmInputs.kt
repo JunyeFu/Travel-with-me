@@ -65,6 +65,7 @@ fun WarmInput(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     onOpen: (() -> Unit)? = null,
+    minHeight: Dp = 68.dp,
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -73,7 +74,7 @@ fun WarmInput(
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Box {
             val fieldSemantics = if (onOpen == null) Modifier else Modifier.clearAndSetSemantics { }
-            OutlinedTextField(value, onValueChange, Modifier.fillMaxWidth().heightIn(min = 68.dp)
+            OutlinedTextField(value, onValueChange, Modifier.fillMaxWidth().heightIn(min = minHeight)
                 .onFocusChanged { focused = it.isFocused }.fieldFocusRing(focused && enabled, focusColor, FieldRadius, 8.dp)
                 .then(fieldSemantics),
                 enabled = enabled, readOnly = onOpen != null, textStyle = MaterialTheme.typography.bodyLarge,

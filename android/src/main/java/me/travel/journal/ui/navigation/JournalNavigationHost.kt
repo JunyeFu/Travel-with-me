@@ -343,10 +343,12 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         when (target.action) {
             "open-map" -> if (target.tripId != null) navigation.open(JournalScreen.EventMap, target.tripId, target.dayId,
                 target.eventId, conversationId, sourceRoute = "C07") else explore.message("原行程已不存在")
-            "open-trip", "open-day" -> if (target.tripId != null) {
+            "open-trip" -> if (target.tripId != null) {
                 agentItinerary.dismissMissing()
                 navigation.open(JournalScreen.Itinerary, target.tripId, target.dayId, target.eventId, conversationId, sourceRoute = "C07")
             } else explore.message("原行程已不存在")
+            "open-day" -> if (target.tripId == null || !navigation.open(JournalScreen.Assessment, target.tripId,
+                target.dayId, conversationId = conversationId, sourceRoute = "R08")) explore.message("原评估目标已失效")
             "preview-artifact", "preview-trip-draft", "save-artifact" -> {
                 val png = target.artifact?.mimeType == "image/png"
                 if (png) chatFocus.clearFocus(force = true)

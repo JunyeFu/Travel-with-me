@@ -191,8 +191,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | C07.create | 创建行程 | H01 | NAVIGATE；创建示例行程；成功后可返回探索继续 |
 | C07.adjust | 调整安排 | A_ADJUST | NAVIGATE，按同一会话草稿 ID 打开封面和概要，原生选封面及采用确认回此页 |
 | C07.attach | 添加附件 | A_ATTACH | 覆盖创建会话，保留输入与列表位置。 |
-| C07.input | 消息输入 | A_COMPOSE | NAVIGATE； |
-| C07.send | 发送评估与导出请求 | R08 | NAVIGATE； |
+| C07.input | 消息输入 | C07 原位键盘 | 返回先收键盘，保留草稿和上下文。 |
+| C07.send | 发送 | 当前会话 | 草稿为空禁用。缺目标打开选择器。目标有效时发送，流式期间显示「停止」。 |
 | C07.nav.trip | 行程 | H01 | NAVIGATE； |
 | C07.nav.map | 地图 | M02 | NAVIGATE； |
 | C07.nav.explore | 探索 | C07 | NAVIGATE； |
@@ -200,13 +200,13 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | R08.history | 会话历史 | A_HISTORY | NAVIGATE； |
 | R08.settings | 助手设置 | P09 | NAVIGATE； |
 | R08.context | 当前行程 | H01 | NAVIGATE； |
-| R08.viewDay | 查看当天安排 | T05 | NAVIGATE； |
+| R08.viewDay | 查看时间评估 | T05 | 打开原卡的行程与日期，返回原评估会话。 |
 | R08.preview | 预览长图 | A_EXPORT | NAVIGATE； |
 | R08.save | 保存长图 | A_SAVED | NAVIGATE； |
 | R08.share | 分享长图 | A_SHARE | NAVIGATE； |
 | R08.attach | 添加附件 | A_ATTACH | 覆盖结果会话，保留结果卡、输入与列表位置。 |
-| R08.input | 消息输入 | A_COMPOSE | NAVIGATE； |
-| R08.send | 发送新请求 | C07 | NAVIGATE； |
+| R08.input | 消息输入 | R08 原位键盘 | 返回先收键盘，保留草稿、评估卡与文件卡。 |
+| R08.send | 发送 | 当前会话 | 草稿为空禁用。缺目标打开选择器。目标有效时发送，保留原结果卡。 |
 | R08.nav.trip | 行程 | H01 | NAVIGATE； |
 | R08.nav.map | 地图 | M02 | NAVIGATE； |
 | R08.nav.explore | 探索 | C07 | NAVIGATE； |
@@ -348,12 +348,14 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_ADJUST.relax | 留出更多休息时间 | SELF | STATE；保存到当前草稿的休息偏好，沿实际采用流程使用。 |
 | A_ADJUST.apply | 确认创建 | H01 | NAVIGATE； |
 | A_ADJUST.chat | 继续对话 | C07 | NAVIGATE，传同一草稿、封面与休息偏好。库入口返回合并已保存变更，探索入口返回原会话 |
-| A_ATTACH.photo | 照片 | A_PHOTO | 点按后进入原生选择及裁剪，取消回附件，确认向原会话添加照片。 |
-| A_ATTACH.text | 行程文本 | A_COMPOSE | 取消编辑返回附件，放入消息追加到来源会话的草稿。 |
+| A_ATTACH.photo | 照片 | 聊天照片选择与裁剪 | 取消回附件，确认向原会话添加照片。 |
+| A_ATTACH.text | 行程文本 | A_ATTACH_TEXT | 取消编辑返回附件，放入消息追加到来源会话的草稿。 |
 | A_ATTACH.back | 返回／取消 | BACK | 关闭覆盖，回原会话的列表位置。 |
 | A_COMPOSE.back | 返回／取消 | BACK | BACK； |
-| A_COMPOSE.trip | 创建四日行程 | C07 | NAVIGATE； |
-| A_COMPOSE.assess | 评估并导出 | R08 | NAVIGATE； |
+| A_COMPOSE.trip | 创建四日行程 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
+| A_COMPOSE.assess | 评估并导出 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
+| A_COMPOSE.target | 工作目标 | A_COMPOSE_TARGET | 取消或应用后回原会话。照片入口回附件面板，保留文字草稿。 |
+| A_COMPOSE.send | 发送 | 当前会话 | 纸飞机触区 48dp。空草稿禁用。目标有效后发送，原型分别展示创建和评估示例结果。 |
 | A_EXPORT.back | 返回／取消 | BACK | BACK； |
 | A_EXPORT.save | 保存图片 | A_SAVED | NAVIGATE； |
 | A_EXPORT.share | 分享长图 | A_SHARE | NAVIGATE； |

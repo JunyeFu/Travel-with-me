@@ -413,7 +413,7 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
 /** An actual target selector, independent of the changing RootHost navigation implementation. */
 @Composable
 fun ConversationContextPanel(conversationId: String, actions: ConversationActions, workspace: JSONObject?,
-    modifier: Modifier = Modifier, compact: Boolean = false) {
+    modifier: Modifier = Modifier, compact: Boolean = false, requestOpen: Boolean = false, onClosed: () -> Unit = {}) {
     val archive by actions.store.state.collectAsState()
     val conversation = archive?.conversations?.firstOrNull { it.id == conversationId }
     var choosing by rememberSaveable(conversationId) { mutableStateOf(false) }
@@ -438,6 +438,8 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
         else -> "${trip?.optString("title")} · $dayLabel"
     }
     val open = { tripId = target?.tripId; dayId = target?.dayId; global = target?.isGlobal == true; error = null; choosing = true }
+    val close = { choosing = false; onClosed() }
+    LaunchedEffect(requestOpen) { if (requestOpen && !choosing) open() }
     if (compact) {
         val radius = 12.dp
         val text = if (valid) {
@@ -456,7 +458,8 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
     } else WarmCard(modifier) {
         WarmInfoRow("工作目标", value, onClick = open)
     }
-    if (choosing) AlertDialog(onDismissRequest = { choosing = false }, title = { Text("工作目标") }, text = {
+    if (choosing) AlertDialog(onDismissRequest = close, containerColor = MaterialTheme.colorScheme.surface,
+        title = { Text("工作目标") }, text = {
         Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
             Row(Modifier.fillMaxWidth().clickable { global = true; tripId = null; dayId = null }.heightIn(min = 48.dp),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -492,9 +495,9 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
             scope.launch {
                 try {
                     val result = withContext(Dispatchers.IO) { actions.selectTarget(conversationId, selected) }
-                    if (result.accepted) choosing = false else error = result.message
+                    if (result.accepted) close() else error = result.message
                 } finally { busy = false }
             }
         }, enabled = !busy && (global || (tripId != null && ConversationActions.validTarget(workspace, ConversationContext(tripId!!, dayId))))) { Text("应用") }
-    }, dismissButton = { TextButton({ choosing = false }) { Text("取消") } })
+    }, dismissButton = { TextButton(close) { Text("取消") } })
 }
