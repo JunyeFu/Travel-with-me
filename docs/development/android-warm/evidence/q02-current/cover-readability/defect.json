@@ -1,0 +1,34 @@
+{
+  "issue": 65,
+  "detectedIn": 41,
+  "sharedPages": [
+    "H01",
+    "T05",
+    "Y12"
+  ],
+  "fixSource": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "before": {
+    "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+    "viewport": "320dp/200%",
+    "orphans": [
+      "程",
+      "点"
+    ],
+    "image": "../../ui-90/explore-22-current/320-final-T05.png"
+  },
+  "after": {
+    "titleLines": [
+      "QA22评估",
+      "目标行程"
+    ],
+    "subtitleLines": [
+      "北京 · 4天 ·",
+      "16个地点"
+    ],
+    "accessibilityText": "北京 · 4天 · 16个地点",
+    "sameTripAndDay": true,
+    "figmaNode": "759:7313",
+    "native": "same-day-returns.json"
+  }
+}
