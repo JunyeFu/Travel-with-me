@@ -2847,6 +2847,12 @@
       ],
       "observed": "Figma Day 4 进入停留页后，活动仍是 Day 3 的亮马河、2/6、90 分钟、09:15—10:45 及蓝色港湾午餐。Kotlin 同入口显示从酒店出发、1/2、待填和大运河森林公园。",
       "acceptance": "停留名称、序号、时长、时间区间和下一站与实际 Day 和活动绑定。点路线、评估和逐站缺项三入口并验证北京 Day 3、Day 4、杭州 Day 1 与两种字号的隔离和返回。Kotlin 同样点测保存和取消。",
+      "remediation": {
+        "issue": 118,
+        "status": "Figma 两档实点与 Android 15 两档同候选回归通过",
+        "candidate": "c2473fc496bc74c21190d0b16ef5b6575b2d08bd",
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/8affa81f7c6f203ea41fde8cb52bd8efa35cc377/docs/development/android-warm/evidence/ui-90/stay-transport-118/README.md"
+      },
       "proof": {
         "route": "M02 → A_NAV → S05",
         "captures": [
