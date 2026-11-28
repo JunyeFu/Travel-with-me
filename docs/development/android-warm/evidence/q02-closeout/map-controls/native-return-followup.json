@@ -1,0 +1,77 @@
+{
+  "issue": 41,
+  "apkSha256": "1ce4d4c5be3f2308b612335c49cea17750331242a5f90002994d40c790eace5c",
+  "device": "vivo V2055A Android 14",
+  "source": "728565ca6ac78485542d30b7550ccbb4c5b8e79a",
+  "checks": {
+    "A_NAV.headerBack": {
+      "overlayClosed": true,
+      "day": "Day 3",
+      "selectedActivity": "蓝色港湾午餐"
+    },
+    "M02.single.walking": {
+      "destinationConfirmed": true,
+      "sourceMapRestored": true,
+      "settingSelected": true,
+      "externalSelected": {
+        "matched": "步行",
+        "destination": "蓝色港湾",
+        "selectedText": true
+      },
+      "uriMode": null,
+      "expectedUriMode": "2",
+      "modeConfirmed": true
+    },
+    "M02.single.driving": {
+      "destinationConfirmed": true,
+      "sourceMapRestored": true,
+      "settingSelected": true,
+      "externalSelected": {
+        "matched": "驾车",
+        "destination": "蓝色港湾",
+        "selectedText": true
+      },
+      "uriMode": null,
+      "expectedUriMode": "0",
+      "modeConfirmed": true
+    },
+    "M02.single.riding": {
+      "destinationConfirmed": true,
+      "sourceMapRestored": true,
+      "settingSelected": true,
+      "externalSelected": {
+        "matched": "骑行",
+        "destination": "蓝色港湾",
+        "selectedText": true
+      },
+      "uriMode": null,
+      "expectedUriMode": "3",
+      "modeConfirmed": true
+    },
+    "D_EDIT.map.back": {
+      "openedChild": true,
+      "sameActivity": true,
+      "inputsClosedAfterOutsideTap": true,
+      "samePersistedCustomEntry": true,
+      "day": "Day 3"
+    },
+    "D_SHOW.reopenCustom": {
+      "inputsReopened": true
+    },
+    "D_EDIT.map.back-sdk-off": {
+      "openedChild": true,
+      "sameActivity": true,
+      "inputsClosedAfterOutsideTap": true,
+      "samePersistedCustomEntry": true,
+      "day": "Day 3"
+    },
+    "D_SHOW.reopenCustom-sdk-off": {
+      "inputsReopened": true
+    }
+  },
+  "fixtureWorkspaceUnchanged": true,
+  "ownerFilesRestored": true,
+  "credentialsUnchanged": true,
+  "displayPreferencesRestored": true,
+  "priorApkRestored": true
+}

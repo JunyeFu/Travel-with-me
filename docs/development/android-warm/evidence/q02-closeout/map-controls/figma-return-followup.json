@@ -1,0 +1,103 @@
+{
+  "flows": [
+    {
+      "node": "279:3628",
+      "sdk": true,
+      "map": "264:2930",
+      "entered": {
+        "VariableID:492:2908": true,
+        "VariableID:492:2909": false
+      },
+      "action": "492:2950",
+      "returnTo": "279:3617"
+    },
+    {
+      "node": "279:3628",
+      "sdk": false,
+      "map": "290:5757",
+      "entered": {
+        "VariableID:492:2908": true,
+        "VariableID:492:2909": false
+      },
+      "action": "918:7560",
+      "returnTo": "279:3617"
+    },
+    {
+      "node": "279:3572",
+      "sdk": true,
+      "map": "264:2930",
+      "entered": {
+        "VariableID:492:2908": true,
+        "VariableID:492:2909": false
+      },
+      "action": "492:2950",
+      "returnTo": "279:3617"
+    },
+    {
+      "node": "279:3572",
+      "sdk": false,
+      "map": "290:5757",
+      "entered": {
+        "VariableID:492:2908": true,
+        "VariableID:492:2909": false
+      },
+      "action": "918:7560",
+      "returnTo": "279:3617"
+    }
+  ],
+  "route": [
+    {
+      "node": "596:6934",
+      "returnTo": "BACK"
+    },
+    {
+      "node": "596:6978",
+      "returnTo": "BACK"
+    },
+    {
+      "node": "596:6974",
+      "returnTo": "BACK"
+    },
+    {
+      "node": "596:7029",
+      "returnTo": "BACK"
+    }
+  ],
+  "header": {
+    "back": [
+      "918:7560",
+      30,
+      80,
+      112.13333129882812,
+      112.13333129882812
+    ],
+    "title": [
+      "918:7559",
+      142,
+      78,
+      340,
+      230
+    ]
+  },
+  "bindings": [
+    [
+      "918:7560",
+      "VariableID:492:2908"
+    ],
+    [
+      "918:7559",
+      "VariableID:492:2908"
+    ],
+    [
+      "582:6598",
+      "VariableID:492:2909"
+    ],
+    [
+      "582:6625",
+      "VariableID:492:2909"
+    ]
+  ],
+  "method": "Figma Plugin API readback of persisted prototype reactions and evaluation of their actions",
+  "file": "p0ZtgkFgjlkdpqworzqkjr",
+  "browserPresentation": "Existing in-app and Chrome tab binding timed out. Native Chrome window was minimized."
+}

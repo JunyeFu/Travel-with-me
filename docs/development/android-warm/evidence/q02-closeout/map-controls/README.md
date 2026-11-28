@@ -20,3 +20,5 @@ vivo Android 14 安装 `728565ca` 的 Debug APK，SHA-256 为 `1ce4d4c5be3f2308b
 [详情展示态](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3617) · [详情编辑态](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3561) · [地图返回动作](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=492-2950) · [原型条件执行记录](figma-reactions.json)
 
 只登记实际操作。背包选点是新增控件，地图标记、尚未实拍的绑定、整页视觉和其余协作者同包签收仍按 #41 跟踪。
+
+[路线与详情回程补验](route-detail-followup.md)记录同包追加的原生测试及 Figma 子地图回程修正。
