@@ -1,0 +1,12 @@
+{
+  "profile": "360-100",
+  "source": "c2473fc496bc74c21190d0b16ef5b6575b2d08bd",
+  "apkSha256": "001fb5ea69ebca30511d20fd11c4aa63696b9a16a06b40ca47e5b38e534bc849",
+  "checks": [
+    "routeRestoresSameMapDayAndActivity",
+    "journeyRepairOpensExactSourceDay",
+    "journeyCancelRestoresSourceWithoutWrite",
+    "transportBackRestoresStay",
+    "journeySaveRestoresSourceAndPublishesOnlySameDay"
+  ]
+}
