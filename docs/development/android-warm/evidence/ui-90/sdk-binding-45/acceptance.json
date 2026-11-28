@@ -1,0 +1,37 @@
+{
+  "apkSha256": "6ce9cdbe65885c6d8a84c82fb6fa6aacff55a444cbcd10a4bf9cd82a391e2591",
+  "packageName": "me.travel.journal",
+  "signingSha1": "DC:0D:5B:5E:38:38:29:85:52:FE:66:D2:3E:00:62:5D:CA:E1:C0:E8",
+  "initialApkRestored": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "displayRestored": true,
+  "profiles": [
+    {
+      "profile": "360-default",
+      "appTitleBounds": [
+        147,
+        100,
+        798,
+        174
+      ],
+      "packagePastedExactly": true,
+      "sha1PastedExactly": true,
+      "feedbackBoth": true,
+      "explicitReturnToServices": true,
+      "systemBackToServices": true
+    },
+    {
+      "profile": "320-200",
+      "appTitleBounds": [
+        147,
+        84,
+        693,
+        209
+      ],
+      "packagePastedExactly": true,
+      "sha1PastedExactly": true,
+      "feedbackBoth": true,
+      "explicitReturnToServices": true,
+      "systemBackToServices": true
+    }
+  ]
+}
