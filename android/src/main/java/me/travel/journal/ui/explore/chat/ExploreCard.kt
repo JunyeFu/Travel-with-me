@@ -21,9 +21,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
@@ -184,16 +181,9 @@ private fun ExplorePngSummary(artifact: ArtifactRef, scope: String, destination:
 
 @Composable
 private fun ExploreFileName(name: String, showLabel: Boolean = true) {
-    val extensionStart = name.lastIndexOf('.')
-    val suffix = name.substring(extensionStart.coerceAtLeast(0))
-    // Keep the visible extension on one line without changing the accessible or exported name.
-    val display = if (extensionStart > 0 && suffix in setOf(".png", ".json", ".zip")) {
-        name.substring(0, extensionStart) + "\u200B" + suffix.toList().joinToString("\u2060")
-    } else name
     Column {
         if (showLabel) Text("文件", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(display, Modifier.clearAndSetSemantics { text = AnnotatedString(name) },
-            style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Paragraph))
+        WarmFileName(name)
     }
 }
 
