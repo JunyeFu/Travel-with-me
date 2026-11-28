@@ -3051,6 +3051,12 @@
       ],
       "observed": "Figma 两个身份均见同一张天坛样图，点设为对应头像直接应用并回 P09。Android 默认占位随角色不同，角色按钮进入真实系统照片选择器，两方取消原资料字节一致。",
       "acceptance": "Figma 同组件分别反馈当前角色、选图、裁剪预览、确认和取消。Kotlin 逐角色验证只替换明确选择的头像，取消原数据不变，确认后冷启动保留。",
+      "remediation": {
+        "issue": 120,
+        "status": "Figma 双角色确认与回程，Android 15 两档实际系统选图及冷启动通过",
+        "candidate": "9fec15130d0352b93c0f3ac447a8d79f176044d7",
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/a6ee94fe47139b74afa52f0a1f4fc637f2edfd37/docs/development/android-warm/evidence/ui-90/avatars-120/README.md"
+      },
       "proof": {
         "route": "P09 → A_AVATAR → 系统选图 → 预览、取消或应用",
         "captures": [
