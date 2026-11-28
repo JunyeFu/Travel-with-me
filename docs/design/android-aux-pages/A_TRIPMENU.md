@@ -27,7 +27,7 @@ L06行程卡更多。打开到H01，名称到A_TEXT，封面到A_PHOTO，分享�
 | A_TRIPMENU.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1981) |
 | A_TRIPMENU.open | 打开行程 | 进入H01，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1892) |
 | A_TRIPMENU.name | 重命名 | 设置所选行程名上下文，进入A_TEXT。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1921) |
-| A_TRIPMENU.share | 分享行程 | 进入A_SHARE，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1961) |
+| A_TRIPMENU.share | 分享行程 | 进入导出选项，携带当前行程及日期。生成后可预览或分享，保存完成回原行程菜单。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5488) |
 | A_TRIPMENU.cover | 更换封面 | 进入A_PHOTO，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=42-1941) |
 
 ## 审图范围与复刻约束

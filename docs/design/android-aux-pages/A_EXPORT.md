@@ -21,6 +21,8 @@ R08导出结果或长图入口。保存到A_SAVED，分享到A_SHARE；返回来
 
 PNG 文件卡与长图预览的「保存图片」都保存到相册，共用成功面板。成功后在原文件卡显示实际保存目的地，预览菜单保留「保存到文件位置」。取消和失败在本次操作中反馈，已有成功结果继续显示。
 
+预览右上角「更多文件操作」打开单项菜单。选「保存到文件位置」进入系统文件选择器。取消回同一预览。成功后回执右上角关闭回预览，主按钮随来源显示「完成」或「返回会话」，分别回行程设置或原会话。系统保存和相册写入均使用此前生成的 PNG。
+
 ## 按钮与可交互区域
 
 下表为设计动作规范；Figma触区链接来自本批重建记录，不等同原生运行验收。同一key的多处触区共享同一设计动作。
@@ -30,6 +32,8 @@ PNG 文件卡与长图预览的「保存图片」都保存到相册，共用成�
 | A_EXPORT.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=43-2090) |
 | A_EXPORT.save | 保存图片 | 进入A_SAVED，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=43-2123) |
 | A_EXPORT.share | 分享长图 | 进入A_SHARE，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=43-2129) |
+| A_EXPORT.moreFile | 更多文件操作 | 打开文件菜单，点菜单外关闭。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=842-7654) |
+| A_EXPORT.saveToFile | 保存到文件位置 | 打开系统文件选择器，取消回预览，成功显示文件位置回执。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=842-7430) |
 
 ## 审图范围与复刻约束
 

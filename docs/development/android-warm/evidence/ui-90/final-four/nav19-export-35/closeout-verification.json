@@ -1,0 +1,91 @@
+{
+  "androidVersion": 15,
+  "device": "TravelQa90Api35",
+  "tests": [
+    {
+      "profile": "closeout-threebutton-320-large",
+      "apkSha256": "2dbf1e4c2233d40950874bf0d59e835088bfb2a3f5eedba92c7e398b0e246a1b",
+      "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+      "pngSha256": "3633c7047ebbfb6e3e1b25c789918ecdc5e7452690fc7c1a2d3ef737031a0a76",
+      "dimensions": [
+        900,
+        2080
+      ],
+      "mapMode": "dynamic",
+      "generateButton": {
+        "bounds": [
+          32,
+          1873,
+          808,
+          2026
+        ],
+        "screenshotHeight": 2121,
+        "navigation": "three-button"
+      },
+      "fileActions": {
+        "samePng": true,
+        "cancelledWithoutWrite": true,
+        "originalAccessibleFilename": true,
+        "copyFeedback": true,
+        "chooserReturnedToOriginalCard": true,
+        "manualAlbumMatches": true
+      }
+    },
+    {
+      "profile": "closeout-gesture-320-large",
+      "apkSha256": "2dbf1e4c2233d40950874bf0d59e835088bfb2a3f5eedba92c7e398b0e246a1b",
+      "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+      "pngSha256": "3633c7047ebbfb6e3e1b25c789918ecdc5e7452690fc7c1a2d3ef737031a0a76",
+      "dimensions": [
+        900,
+        2080
+      ],
+      "mapMode": "dynamic",
+      "generateButton": {
+        "bounds": [
+          32,
+          1936,
+          808,
+          2089
+        ],
+        "screenshotHeight": 2121,
+        "navigation": "gesture"
+      },
+      "fileActions": {
+        "samePng": true,
+        "cancelledWithoutWrite": true,
+        "originalAccessibleFilename": true,
+        "copyFeedback": true,
+        "chooserReturnedToOriginalCard": true,
+        "manualAlbumMatches": true
+      }
+    },
+    {
+      "profile": "closeout-nomap-360-no-map",
+      "apkSha256": "7e02ca170a5423039c7b37cf982dca70b88e355bdd27916ed0cb30d826656797",
+      "dataSha256": null,
+      "pngSha256": "7fee1f58a8b508c47a988942aa965c0c7c1d13b499d19c3776078724ed15a420",
+      "dimensions": [
+        900,
+        2080
+      ],
+      "mapMode": "schematic",
+      "generateButton": {
+        "bounds": [
+          32,
+          1963,
+          913,
+          2089
+        ],
+        "screenshotHeight": 2121,
+        "navigation": "gesture"
+      },
+      "fileActions": null
+    }
+  ],
+  "restored": {
+    "restoredApkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+    "displayRestored": true,
+    "workspaceRestored": true
+  }
+}
