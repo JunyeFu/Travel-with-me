@@ -1,0 +1,202 @@
+{
+  "before": {
+    "source": "6c66854eb0fbb762f3402c130626f92341f4a128",
+    "apkSha256": "bf4b105082766ec8d9f458923f8a3b1e48f65a8f52259e9ece86e3e8c8ad7d91",
+    "profile": "API 35 / 360dp / 100%",
+    "checks": {
+      "cover": {
+        "targetTrip": "demo-trip-hz-slow",
+        "return": "library-root"
+      },
+      "share": {
+        "targetTrip": "demo-trip-hz-slow",
+        "PNG": "8d7694aa72c080ff94a11a25f7ba93f9e731ede982e21ce56f4d756df1d521dc",
+        "return": "library-root"
+      }
+    },
+    "phase": "before",
+    "unchangedWorkspace": true,
+    "originalRestored": true
+  },
+  "after": {
+    "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+    "apkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+    "profile": "API 35 / 360dp / 100%",
+    "checks": {
+      "cover": {
+        "targetTrip": "demo-trip-hz-slow",
+        "return": "same-trip-menu"
+      },
+      "share": {
+        "targetTrip": "demo-trip-hz-slow",
+        "PNG": "8d7694aa72c080ff94a11a25f7ba93f9e731ede982e21ce56f4d756df1d521dc",
+        "return": "same-trip-menu"
+      }
+    },
+    "phase": "fixed",
+    "unchangedWorkspace": true,
+    "originalRestored": true
+  },
+  "system": {
+    "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+    "apkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+    "profile": "API 35 / 360dp / 100%",
+    "checks": {
+      "cover": {
+        "targetTrip": "demo-trip-hz-slow",
+        "return": "same-trip-menu"
+      },
+      "share": {
+        "targetTrip": "demo-trip-hz-slow",
+        "PNG": "8d7694aa72c080ff94a11a25f7ba93f9e731ede982e21ce56f4d756df1d521dc",
+        "return": "same-trip-menu"
+      }
+    },
+    "phase": "system",
+    "systemDialogs": {
+      "photoPickerCancelled": true,
+      "fileSharesheetCancelled": true
+    },
+    "unchangedWorkspace": true,
+    "originalRestored": true
+  },
+  "figma": {
+    "fix": {
+      "v": "VariableID:988:7658",
+      "component": "290:5876",
+      "properties": {
+        "说明#290:3": {
+          "type": "TEXT",
+          "value": "按当天活动和交通生成长图。生成后可预览、保存到相册或存为文件。"
+        },
+        "标题#290:2": {
+          "boundVariables": {
+            "value": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:988:7658"
+            }
+          },
+          "type": "TEXT",
+          "value": "五一北京行程 · Day 3"
+        }
+      },
+      "entries": [
+        {
+          "entry": "264:3152",
+          "target": {
+            "value": "五一北京行程 · Day 3",
+            "type": "STRING",
+            "resolvedType": "STRING"
+          }
+        },
+        {
+          "entry": "279:5488",
+          "target": {
+            "value": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:981:2815"
+            },
+            "type": "VARIABLE_ALIAS",
+            "resolvedType": "STRING"
+          }
+        },
+        {
+          "entry": "279:8451",
+          "target": {
+            "value": "五一北京行程 · Day 3",
+            "type": "STRING",
+            "resolvedType": "STRING"
+          }
+        },
+        {
+          "entry": "354:6144",
+          "target": {
+            "value": "五一北京行程 · Day 3",
+            "type": "STRING",
+            "resolvedType": "STRING"
+          }
+        },
+        {
+          "entry": "296:5963",
+          "target": {
+            "value": "五一北京行程 · Day 3",
+            "type": "STRING",
+            "resolvedType": "STRING"
+          }
+        },
+        {
+          "entry": "675:6909",
+          "target": {
+            "value": "五一北京行程 · Day 3",
+            "type": "STRING",
+            "resolvedType": "STRING"
+          }
+        },
+        {
+          "entry": "675:6952",
+          "target": {
+            "value": "五一北京行程 · Day 3",
+            "type": "STRING",
+            "resolvedType": "STRING"
+          }
+        }
+      ]
+    },
+    "readback": {
+      "paths": [
+        {
+          "entry": "264:3066",
+          "selected": "五一北京行程",
+          "destination": "290:5874",
+          "return": "BACK"
+        },
+        {
+          "entry": "264:3075",
+          "selected": "杭州两天慢旅行",
+          "destination": "290:5874",
+          "return": "BACK"
+        }
+      ],
+      "unchanged": [
+        "264:3152",
+        "279:8451",
+        "354:6144",
+        "296:5963",
+        "675:6909",
+        "675:6952"
+      ],
+      "component": "290:5876"
+    }
+  },
+  "releaseEvidence": {
+    "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+    "unsignedApkSha256": "9426cbf0d41157e86449746a2c4bfde6bd2db930edc2306026464ceae385c93d",
+    "lintVitalRelease": "passed using the previously verified Google Maven lint cache"
+  },
+  "remaining": [
+    "Figma generated long-image content remains a curated sample. Historical prototype share entry still jumps to its sample share panel.",
+    "Cover application and public live supplier testing require their respective acceptance cases."
+  ],
+  "screenshots": {
+    "cover": {
+      "file": "l06-media-cover-8ed0a4ef.png",
+      "sha256": "e93625406b11964657edc64303e6752f08a6a422f41badf518b2f8ce9eaae392"
+    },
+    "android-picker": {
+      "file": "l06-media-android-picker-8ed0a4ef.png",
+      "sha256": "6178cbde876e02740fd513733f6527a24958c5441067516c82a7a2284439f877"
+    },
+    "export-settings": {
+      "file": "l06-media-export-settings-8ed0a4ef.png",
+      "sha256": "cbd8aec5fa79f63ee7591625b521bf40f7223e8b0db9247fb405d3b8b4b9eb34"
+    },
+    "export-preview": {
+      "file": "l06-media-export-preview-8ed0a4ef.png",
+      "sha256": "45c8cb951cb4a20737e0e81f5af4bd85425d8c495cc3f0ba1aad70de07893485"
+    },
+    "android-sharesheet": {
+      "file": "l06-media-android-sharesheet-8ed0a4ef.png",
+      "sha256": "893f853e69173013c3d71acc0ffc7e754e7229115bd4bdad885fcc9ed2fbfcca"
+    }
+  }
+}
