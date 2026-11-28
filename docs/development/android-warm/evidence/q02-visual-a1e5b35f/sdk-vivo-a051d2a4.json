@@ -1,0 +1,29 @@
+{
+  "apkSha256": "a051d2a49ebafb35e2d9a15516224acad6d41489419c1a0d87fcdb3ac4b0ac05",
+  "baseApk": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "device": "vivo Android 14",
+  "checks": {
+    "01-old-key-upgrade-prompts": true,
+    "02-explicit-decline": true,
+    "03-decline-persists-after-cold-open": true,
+    "04-explicit-reentry": true,
+    "05-allowed-map": true,
+    "06-allowed-after-cold-open": true,
+    "07-available-withdrawal": true,
+    "rapidVerifyAfterWithdrawalNoResult": true,
+    "08-verification-regated": true,
+    "09-withdrawal-blocks-map": true,
+    "10-withdrawal-persists-after-cold-open": true,
+    "11-reconsent-dialog": true,
+    "12-native-authorization-code-1000": true,
+    "13-withdrawal-offered-after-test": true,
+    "savedCredentialsUnchanged": true,
+    "originalDataRestored": true
+  },
+  "mapTilesVisuallyVerified": {
+    "05-allowed-map": "57c4ef0fef20ecb07ad46273d5d10d5dc1f42bd0a847e6bf55f74b1d52641cc1",
+    "06-allowed-after-cold-open": "2ea0ec287afb3b7bf9952ea86edda4143d515d5f35aea5d6f5b1f6858c31df36"
+  },
+  "scope": "Real provider SDK authorization under the same source Debug APK. Final signed APK and Android permission matrix are tracked separately.",
+  "source": "d91b80c19a0a9f2915c7558a4e06decb786cd107"
+}

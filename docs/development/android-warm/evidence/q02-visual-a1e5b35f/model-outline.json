@@ -1,0 +1,20 @@
+{
+  "frame": "279:7127",
+  "field": "936:7603",
+  "oldVariable": "VariableID:5:10",
+  "newVariable": "VariableID:287:5657",
+  "newRgb": [
+    155,
+    138,
+    122
+  ],
+  "strokeWeight": 2.336110830307007,
+  "reactionCount": 4,
+  "actionsUnchanged": true,
+  "figmaSnapshotRenderedAndVisuallyVerified": true,
+  "nativeExaminedApkSha256": "6540dbb44e7d9541b76e12eb86ca0cabdb72c82fe663e4e96c86a91b7d91fa90",
+  "sourceField": "WarmInputs.kt FieldOutline",
+  "figmaSnapshotSha256": "e42dc66bd56f8fe953d753b7c3644f2e246b8c126ea5e89908e803eeece2568d",
+  "nativeSnapshotSha256": "9136c40358bdbe496ba1279cf936bed4ff2cd26b7f93e1bd4259f85f648c27c7",
+  "finding": "Figma used the light divider color while the model field used the shared form outline on Android."
+}
