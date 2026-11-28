@@ -16,6 +16,13 @@ APK `1ce4d4c5be3f2308b612335c49cea17750331242a5f90002994d40c790eace5c`。
 
 [两台设备的验收记录与截图摘要](verification.json)
 
+## 同一调试包的相册权限边界
+
+- Android 8.0／API 26 使用实际系统权限对话框。先取消应用说明，再明确拒绝系统请求，两次均未写入相册。重新允许后保存成功，读回的 900 × 2080 PNG 与预览原件逐字节一致。[权限对话框](album/api26-permission.png) · [拒绝提示](album/api26-denied.png) · [记录](album/api26.json)
+- Android 11／API 30 进入相同预览并保存，未触发旧版存储授权，保存后的 PNG 与预览原件逐字节一致。[保存回执](album/api30-saved.png) · [记录](album/api30.json)
+
+两台模拟器均以只读副本启动。APK SHA-256 与本页 vivo 和大字验证相同。
+
 [Figma 地图首次说明截图](figma/figma-map-disclosure.png) · [Figma 地图关闭截图](figma/figma-map-disabled.png) · [Figma 绑定页鉴权前弹窗](figma/figma-sdk-disclosure.png)
 
 ## 构建和发行检查
