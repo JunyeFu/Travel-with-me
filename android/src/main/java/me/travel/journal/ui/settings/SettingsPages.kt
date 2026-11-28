@@ -23,10 +23,13 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -345,11 +348,11 @@ private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
         copyFeedback = message
     }
     val stacked = LocalDensity.current.fontScale > 1.3f || LocalDisplayPreferences.current.fontScale > 1.3f
-    WarmFormPage("应用绑定信息", modifier, onBack = onBack, actions = {
+    WarmFormPage("应用绑定信息", modifier, onBack = onBack, centerTitle = true, actions = {
         WarmActionButton("返回服务配置", onBack, Modifier.fillMaxWidth())
     }) {
         Text("包名", style = MaterialTheme.typography.bodySmall)
-        WarmCard { Text(packageName, style = codeStyle) }
+        WarmCard { BindingValue(packageName, '.', codeStyle) }
         Text("签名指纹（SHA-1）", style = MaterialTheme.typography.bodySmall)
         WarmCard {
             when {
@@ -358,7 +361,7 @@ private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
                     Text("无法读取签名证书", style = MaterialTheme.typography.titleSmall)
                     Text(binding?.failure.orEmpty().ifBlank { "当前安装没有可读签名证书" })
                 }
-                else -> fingerprints.forEach { Text(it, style = codeStyle) }
+                else -> fingerprints.forEach { BindingValue(it, ':', codeStyle) }
             }
         }
         WarmCard {
@@ -384,6 +387,13 @@ private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
         else WarmActionButton("验证 SDK Key", { if (needsPrivacy) showPrivacy = true else onVerify() }, enabled = canVerify)
         WarmActionButton("打开地图验证", onValidate, enabled = !verifying)
     }
+}
+
+@Composable
+private fun BindingValue(value: String, separator: Char, style: TextStyle) {
+    // Offer the renderer a break after each segment without changing the spoken or copied value.
+    val wrapped = remember(value, separator) { value.replace(separator.toString(), "${separator}\u200B") }
+    Text(wrapped, Modifier.clearAndSetSemantics { text = AnnotatedString(value) }, style = style)
 }
 
 @Composable
