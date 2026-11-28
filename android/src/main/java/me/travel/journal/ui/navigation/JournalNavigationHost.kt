@@ -65,6 +65,7 @@ import me.travel.journal.ui.library.LibraryPage
 import me.travel.journal.ui.library.ImportViewModel
 import me.travel.journal.ui.library.LibraryStage
 import me.travel.journal.ui.library.GuideState
+import me.travel.journal.ui.library.TripDeletion
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONArray
 import org.json.JSONException
@@ -1104,7 +1105,14 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             WarmRootBar(navigation.root, ::switchRoot)
     }
     if (exportArtifact != null) return
-    val route = navigation.current ?: return
+    val activeRoute = navigation.current ?: return
+    val deletionRoute = activeRoute.takeIf { it.screen == JournalScreen.DeleteTrip }
+    val managementRoute = deletionRoute?.let { deletion ->
+        navigation.stack.getOrNull(navigation.stack.lastIndex - 1)?.takeIf {
+            it.screen == JournalScreen.TripManagement && it.tripId == deletion.tripId
+        }
+    }
+    val route = managementRoute ?: activeRoute
     if (route.screen == JournalScreen.DayRoute) { dayRoutePanel(route); return }
     val target = trips.find { it.getString("id") == route.tripId }
     val targetDays = target?.getJSONArray("days")?.let(::objects).orEmpty()
@@ -1182,9 +1190,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                     }
                 }
             }
-            JournalScreen.DeleteTrip -> if (target != null) DialogPage("删除「${target.title()}」？", ::close) {
-                Action("确认删除") { if (report(actions.deleteTrip(target.getString("id")))) { close(); close() } }
-            }
+            JournalScreen.DeleteTrip -> Unit
             JournalScreen.Share -> ArtifactPage(ctx, model.artifacts, navigation.entryKey(route), route.tripId, route.dayId, ::close)
             JournalScreen.Import -> DialogPage("替换当前工作区？", ::close) {
                 val entryKey = coreHandoffEntry(navigation.stack.dropLast(1).lastOrNull())
@@ -1246,6 +1252,14 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 if (store.restoreFile.exists()) Action("恢复上次导入前的工作区") { previewCoreRecovery() }
             }
         }
+    }
+    if (deletionRoute != null && target != null) {
+        TripDeletion(target.title(), onCancel = ::close, onDelete = {
+            if (report(actions.deleteTrip(target.getString("id")))) {
+                close()
+                if (managementRoute != null) close()
+            }
+        }, enabled = !workspaceBusy)
     }
 }
 
