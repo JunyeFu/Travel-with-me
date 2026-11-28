@@ -65,6 +65,7 @@ import kotlinx.coroutines.withContext
 import me.travel.journal.application.*
 import me.travel.journal.data.MutationResult
 import me.travel.journal.data.AssetStore
+import me.travel.journal.data.ProfileRole
 import me.travel.journal.platform.*
 import me.travel.journal.uid
 import me.travel.journal.ui.components.*
@@ -210,6 +211,7 @@ private fun MediaSessionPage(
         if (save) persist()
     }
     val avatar = session?.request?.ratio == CropRatio.Avatar
+    val avatarTarget = session?.request?.target as? MediaTarget.Avatar
     val attachment = session?.request?.target is MediaTarget.Attachment
     val title = when (session?.phase) {
         MediaPhase.Preview -> if (avatar) "头像预览" else if (attachment) "照片预览" else "封面预览"
@@ -318,7 +320,12 @@ private fun MediaSessionPage(
                 verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp)) {
                 if (session?.phase == MediaPhase.Preview) {
                     WarmActionButton("重新调整", ::leave, Modifier.fillMaxWidth(), enabled = !locked, style = WarmActionStyle.tonal)
-                    WarmActionButton(if (avatar) "应用头像" else if (session?.request?.target is MediaTarget.DraftCover || session?.request?.target is MediaTarget.Attachment) "使用图片" else "应用封面", {
+                    val applyLabel = when (avatarTarget?.role) {
+                        ProfileRole.assistant -> "应用为助手头像"
+                        ProfileRole.user -> "应用为我的头像"
+                        null -> if (session?.request?.target is MediaTarget.DraftCover || attachment) "使用图片" else "应用封面"
+                    }
+                    WarmActionButton(applyLabel, {
                         if (!busy) {
                             busy = true
                             scope.launch {
