@@ -1,0 +1,175 @@
+{
+  "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+  "apkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+  "profile": "API 35 / 360dp / 100%",
+  "checks": {
+    "A_TRANSPORT.taxi": {
+      "mode": "打车",
+      "visibleRow": 1,
+      "radioSelected": true,
+      "copy": "打车 · 待估算",
+      "onlyDraft": true
+    },
+    "A_TRANSPORT.firstWalk": {
+      "mode": "步行",
+      "visibleRow": 1,
+      "radioSelected": true,
+      "copy": "步行 · 约10分钟",
+      "onlyDraft": true
+    },
+    "A_TRANSPORT.walk": {
+      "mode": "步行",
+      "visibleRow": 2,
+      "radioSelected": true,
+      "copy": "步行 · 约10分钟",
+      "onlyDraft": true
+    },
+    "A_TRANSPORT.secondTaxi": {
+      "mode": "打车",
+      "visibleRow": 2,
+      "radioSelected": true,
+      "copy": "打车 · 待估算",
+      "onlyDraft": true
+    },
+    "A_TRANSPORT.tabStay": {
+      "destination": "S05",
+      "draftRestored": true
+    },
+    "A_TRANSPORT.tabTransport": {
+      "destination": "A_TRANSPORT",
+      "draftRestored": true
+    },
+    "A_TRANSPORT.back": {
+      "destination": "T05 / Day 3",
+      "draftRestored": true
+    },
+    "moreAndPagination": {
+      "transportModes": [
+        "公交",
+        "骑行"
+      ],
+      "middleLegVisible": true,
+      "draftRestored": true
+    },
+    "queryWithoutKey": {
+      "missingKeyMessageShown": true,
+      "noWrite": true
+    },
+    "A_TRANSPORT.done": {
+      "destination": "T05 / Day 3",
+      "persistedFirst": "walking",
+      "persistedLast": "driving",
+      "noFabricatedEstimate": true
+    }
+  },
+  "originalRestored": true,
+  "figma": {
+    "link": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
+    "before": {
+      "returnAction": "BACK"
+    },
+    "after": {
+      "assessmentReturn": {
+        "name": "T05 · 时间评估总览",
+        "id": "279:3829",
+        "noDraftWrites": true
+      },
+      "otherSources": "BACK",
+      "bindings": [
+        {
+          "id": "279:4912",
+          "name": "Action/A_TRANSPORT.back",
+          "actionTypes": [
+            "CONDITIONAL"
+          ],
+          "actionCount": 1
+        },
+        {
+          "id": "279:4915",
+          "name": "Action/A_TRANSPORT.done",
+          "actionTypes": [
+            "CONDITIONAL"
+          ],
+          "actionCount": 65
+        },
+        {
+          "id": "279:4930",
+          "name": "Action/A_TRANSPORT.firstWalk",
+          "actionTypes": [
+            "CONDITIONAL",
+            "SET_VARIABLE"
+          ],
+          "actionCount": 32
+        },
+        {
+          "id": "279:4944",
+          "name": "Action/A_TRANSPORT.secondTaxi",
+          "actionTypes": [
+            "CONDITIONAL",
+            "SET_VARIABLE"
+          ],
+          "actionCount": 26
+        },
+        {
+          "id": "I279:4917;54563:40048;279:4951",
+          "name": "Action/A_TRANSPORT.tabStay",
+          "actionTypes": [
+            "SET_VARIABLE",
+            "NODE"
+          ],
+          "actionCount": 2
+        },
+        {
+          "id": "I279:4917;54563:40048;279:4953",
+          "name": "Action/A_TRANSPORT.tabTransport",
+          "actionTypes": [
+            "SET_VARIABLE"
+          ],
+          "actionCount": 1
+        },
+        {
+          "id": "279:4926",
+          "name": "Action/A_TRANSPORT.taxi",
+          "actionTypes": [
+            "CONDITIONAL",
+            "SET_VARIABLE"
+          ],
+          "actionCount": 32
+        },
+        {
+          "id": "279:4940",
+          "name": "Action/A_TRANSPORT.walk",
+          "actionTypes": [
+            "CONDITIONAL",
+            "SET_VARIABLE"
+          ],
+          "actionCount": 26
+        }
+      ]
+    },
+    "scope": "Readback of installed Figma reactions"
+  },
+  "screenshots": {
+    "figma": {
+      "file": "a-transport-figma.png",
+      "sha256": "511bd61d1db565e25ed7f60ac0fa3e7ec3f759bdc4391e7597da85e01614b859"
+    },
+    "native": {
+      "file": "a-transport-native.png",
+      "sha256": "e39c51aef5ec184722107b2df24cd9c9096ef0086ec9cac754892c4d4f55f0fa"
+    },
+    "missing-key": {
+      "file": "a-transport-missing-key.png",
+      "sha256": "166cc187f1ef328c4c5630e48b697f9d04b087f8b5e5c0456a67d72778a85d03"
+    },
+    "overview-after-save": {
+      "file": "a-transport-overview-after-save.png",
+      "sha256": "aa8a3630e237f8e23c2b4c45b3af53355e873beb3b60b922e421a25e79ae1017"
+    }
+  },
+  "scope": "Three public fixture legs, seeded preexisting 10-minute walking estimates, no configured provider or live road query. Figma shows the separate Beijing demo day with missing endpoints.",
+  "contractCoverage": {
+    "passed": 8,
+    "total": 8
+  }
+}
