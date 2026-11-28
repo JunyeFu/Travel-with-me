@@ -1,0 +1,222 @@
+{
+  "source": "89c20758ba99e29bf4e9009559c38256f22625e2",
+  "apkSha256": "1453acafb63208a39f81c2b75573567fb8423c290237143dd4d6d44da5ea1a0f",
+  "profile": "API 35 / 360dp / 100%",
+  "checks": {
+    "E04.back": {
+      "destination": "D_SHOW",
+      "sourceRestored": true,
+      "noWrite": true
+    },
+    "E04.icon": {
+      "destination": "A_ICONS",
+      "appliedToDraftOnly": true
+    },
+    "E04.name": {
+      "destination": "A_TEXT",
+      "draftNameShown": true
+    },
+    "E04.location": {
+      "destination": "A_SEARCH",
+      "prefilledPlace": "亮马河国际风情水岸",
+      "originalDraftRetained": true
+    },
+    "E04.date": {
+      "destination": "A_TIME",
+      "returnedToDraft": true
+    },
+    "E04.stay30": {
+      "selected": 30,
+      "noWrite": true
+    },
+    "E04.stay60": {
+      "selected": 60,
+      "noWrite": true
+    },
+    "E04.stay90": {
+      "selected": 90,
+      "noWrite": true
+    },
+    "E04.stayCustom": {
+      "destination": "A_TEXT.duration",
+      "min": 45,
+      "max": 75,
+      "cancelledReplacement": true
+    },
+    "E04.appointment": {
+      "destination": "A_APPOINTMENT",
+      "returnedToDraft": true
+    },
+    "E04.note": {
+      "destination": "A_TEXT.note",
+      "cancelledReplacement": true
+    },
+    "E04.save": {
+      "destination": "D_SHOW",
+      "eventAndLocationPreserved": true,
+      "noteAndDurationPersisted": true,
+      "selectedIconPersisted": true
+    }
+  },
+  "originalRestored": true,
+  "figma": {
+    "sourceAction": {
+      "frame": "A_TEXT · 编辑名称",
+      "size": [
+        841,
+        1870
+      ],
+      "text": [
+        "编辑名称",
+        "完成",
+        "q",
+        "w",
+        "e",
+        "r",
+        "t",
+        "y",
+        "u",
+        "i",
+        "o",
+        "p",
+        "a",
+        "s",
+        "d",
+        "f"
+      ],
+      "inputs": [
+        {
+          "id": "279:3683",
+          "name": "Action/E04.name",
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "value": "place",
+              "variable": "historyEditingTarget"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "value": "活动名称",
+              "variable": "fieldLabel"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "value": {
+                "type": "VARIABLE_ALIAS",
+                "id": "VariableID:5:16"
+              },
+              "variable": "fieldText"
+            },
+            {
+              "type": "NODE",
+              "target": "279:4276",
+              "variable": null
+            }
+          ]
+        },
+        {
+          "id": "279:3719",
+          "name": "Action/E04.stayCustom",
+          "actions": [
+            {
+              "type": "NODE",
+              "target": "279:4276",
+              "variable": null
+            }
+          ]
+        },
+        {
+          "id": "279:3730",
+          "name": "Action/E04.note",
+          "actions": [
+            {
+              "type": "NODE",
+              "target": "279:4276",
+              "variable": null
+            }
+          ]
+        }
+      ]
+    },
+    "current": {
+      "report": [
+        {
+          "kind": "note",
+          "entry": "279:3730",
+          "frame": "1024:7791",
+          "screen": "A_TEXT · 编辑备注",
+          "backCancels": true,
+          "doneDraftOnly": true
+        },
+        {
+          "kind": "duration",
+          "entry": "279:3719",
+          "frame": "1024:7804",
+          "screen": "A_TEXT · 自定义停留时长",
+          "backCancels": true,
+          "doneDraftOnly": true
+        }
+      ],
+      "outerSavePersistsDraft": true,
+      "outerBackDiscardsDraft": true
+    },
+    "visual": {
+      "unfocused": [
+        [
+          "1024:7810",
+          "1029:2982",
+          "1024:7810"
+        ],
+        [
+          "1024:7819",
+          "1029:2991",
+          "1024:7819"
+        ]
+      ],
+      "centeredHeaders": [
+        "1024:7792",
+        "1024:7805"
+      ],
+      "outlines": [
+        {
+          "id": "1024:7810",
+          "strokeWeight": 2.336110830307007,
+          "strokeVariable": "VariableID:5:10"
+        },
+        {
+          "id": "1024:7819",
+          "strokeWeight": 2.336110830307007,
+          "strokeVariable": "VariableID:5:10"
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "figma-note": {
+      "file": "e04-figma-note.png",
+      "sha256": "70358c7b794f537390e3decf33871ab854960b6ab7c7d489d1674e61814e6988"
+    },
+    "figma-duration": {
+      "file": "e04-figma-duration.png",
+      "sha256": "aeb4e31806db6684b71bbff04182d30db627310942e1fbf7d1e6b1906ff8aaa5"
+    },
+    "note-editor": {
+      "file": "e04-note-editor.png",
+      "sha256": "3b14316a563fa9439b1bc0761623669de739e6c37008eaa0438372e3d49b084a"
+    },
+    "duration-editor": {
+      "file": "e04-duration-editor.png",
+      "sha256": "91263bf2f45bfdd2aea51a4904e313c723b210f2e6bdee4e2fd37d6f9c8ab9c7"
+    },
+    "saved-detail": {
+      "file": "e04-saved-detail.png",
+      "sha256": "e9be984f4021097c6129b5ed147359714049a033ad853bebf4c3c212f0afa112"
+    }
+  },
+  "scope": "Public Beijing Day 3 event, Activity editor only, API 35 360dp at 100% system font. Figma fields use explicit sample values; Android entries use the real keyboard and exercise persisted activity data.",
+  "build": "gradlew.bat assembleDebug --offline --max-workers=2",
+  "contractCoverage": {
+    "passed": 12,
+    "total": 12
+  }
+}
