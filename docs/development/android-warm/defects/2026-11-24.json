@@ -2973,6 +2973,12 @@
       ],
       "observed": "Android 行程主页经行程设置可管理当前行程，实测管理日期、删除取消、工具、新建路线、AI 攻略及返回。Figma 普通行程设置只含封面、名称、当天安排、分享、助手和显示，未建同一路径。库内删除已有独立入口。",
       "acceptance": "Figma 补齐有行程来源和具体 Day 的管理及工具路径；Kotlin 用同一套控件规范覆盖行程和行程库来源，验证明确删除和取消、编辑和返回后上下文，保留两个入口。",
+      "remediation": {
+        "issue": 119,
+        "status": "Figma 正常入口回程点测与 Android 15 两档验收通过",
+        "candidate": "9ddb05c1b6ee547443b02b10c9eb7657c5bf483d",
+        "evidence": "https://github.com/JunyeFu/Travel-with-me/blob/7ca12fa517945d51121d2c5099b16952d153fd33/docs/development/android-warm/evidence/ui-90/trip-management-119/README.md"
+      },
       "proof": {
         "route": "H01 → A_SETTINGS → TripManagement → Days／Tools／DeleteTrip",
         "captures": [
