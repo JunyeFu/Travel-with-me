@@ -186,7 +186,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | L06.nav.library | 行程库 | L06 | NAVIGATE； |
 | C07.history | 会话历史 | A_HISTORY | NAVIGATE； |
 | C07.settings | 助手设置 | P09 | NAVIGATE； |
-| C07.context | 工作目标 | A_TARGET · 选择工作目标 | 暖色原型进入选择页后返回原会话。Android 在原会话上覆盖选择层，日期细选后点「应用」，取消保留原关联。 |
+| C07.context | 工作目标 | A_TARGET · 选择工作目标 | OVERLAY。可选全局、行程或具体日期。「应用」写入目标后关闭，取消与点击遮罩直接关闭，保留原关联。 |
 | C07.photo | 草稿封面照片 | A_PHOTO | NAVIGATE； |
 | C07.create | 创建行程 | H01 | NAVIGATE；创建示例行程；成功后可返回探索继续 |
 | C07.adjust | 调整安排 | A_ADJUST | NAVIGATE，按同一会话草稿 ID 打开封面和概要，原生选封面及采用确认回此页 |

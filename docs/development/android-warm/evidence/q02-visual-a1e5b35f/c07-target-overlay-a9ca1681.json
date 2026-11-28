@@ -1,0 +1,311 @@
+{
+  "figma": {
+    "link": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=1039-7860",
+    "entry": "264:2997",
+    "canvas": {
+      "id": "1039:7860",
+      "panel": "1039:7862",
+      "radio": "1039:7858",
+      "scrim": "1039:7861",
+      "controls": [
+        {
+          "key": "global",
+          "id": "1039:7865",
+          "steps": 11
+        },
+        {
+          "key": "beijing",
+          "id": "1039:7872",
+          "steps": 11
+        },
+        {
+          "key": "beijing.all",
+          "id": "1039:7880",
+          "steps": 11
+        },
+        {
+          "key": "beijing.day1",
+          "id": "1039:7887",
+          "steps": 11
+        },
+        {
+          "key": "beijing.day2",
+          "id": "1039:7894",
+          "steps": 11
+        },
+        {
+          "key": "beijing.day3",
+          "id": "1039:7901",
+          "steps": 11
+        },
+        {
+          "key": "beijing.day4",
+          "id": "1039:7908",
+          "steps": 11
+        },
+        {
+          "key": "hangzhou",
+          "id": "1039:7915",
+          "steps": 11
+        },
+        {
+          "key": "hangzhou.all",
+          "id": "1039:7923",
+          "steps": 11
+        },
+        {
+          "key": "hangzhou.day1",
+          "id": "1039:7930",
+          "steps": 11
+        },
+        {
+          "key": "hangzhou.day2",
+          "id": "1039:7937",
+          "steps": 11
+        },
+        {
+          "key": "cancel",
+          "id": "1039:7945",
+          "steps": 1
+        },
+        {
+          "key": "apply",
+          "id": "1039:7947",
+          "steps": 3
+        }
+      ],
+      "entry": "264:2997",
+      "restoreCount": 9
+    },
+    "readback": {
+      "overlay": "1039:7860",
+      "panel": [
+        {
+          "id": "1039:7861",
+          "name": "Action/C07Target.dismiss",
+          "x": 0,
+          "y": 0,
+          "h": 1870,
+          "w": 841
+        },
+        {
+          "id": "1039:7862",
+          "name": "工作目标对话框",
+          "x": 46.5,
+          "y": 339.5,
+          "h": 1191,
+          "w": 748
+        }
+      ],
+      "actions": [
+        {
+          "id": "264:2997",
+          "types": [
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "CONDITIONAL",
+            "NODE"
+          ],
+          "texts": [
+            "C07",
+            "正在协助 · 五一北京行程"
+          ]
+        },
+        {
+          "id": "1039:7894",
+          "types": [
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE"
+          ],
+          "texts": [
+            "正在协助 · 五一北京行程 · Day 2"
+          ]
+        },
+        {
+          "id": "1039:7901",
+          "types": [
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "SET_VARIABLE"
+          ],
+          "texts": [
+            "正在协助 · 五一北京行程 · Day 3"
+          ]
+        },
+        {
+          "id": "1039:7945",
+          "types": [
+            "CLOSE"
+          ],
+          "texts": []
+        },
+        {
+          "id": "1039:7947",
+          "types": [
+            "SET_VARIABLE",
+            "SET_VARIABLE",
+            "CLOSE"
+          ],
+          "texts": []
+        },
+        {
+          "id": "1039:7861",
+          "types": [
+            "CLOSE"
+          ],
+          "texts": []
+        }
+      ]
+    },
+    "actionReplay": {
+      "method": "Read and evaluate live Figma node actions. Browser present is a separate check.",
+      "reports": [
+        {
+          "action": "open",
+          "summary": "正在协助 · 五一北京行程",
+          "open": true,
+          "draft": "正在协助 · 五一北京行程"
+        },
+        {
+          "action": "day2",
+          "summary": "正在协助 · 五一北京行程",
+          "open": true,
+          "draft": "正在协助 · 五一北京行程 · Day 2"
+        },
+        {
+          "action": "apply",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": false,
+          "draft": "正在协助 · 五一北京行程 · Day 2"
+        },
+        {
+          "action": "open",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": true,
+          "draft": "正在协助 · 五一北京行程 · Day 2"
+        },
+        {
+          "action": "day3",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": true,
+          "draft": "正在协助 · 五一北京行程 · Day 3"
+        },
+        {
+          "action": "cancel",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": false,
+          "draft": "正在协助 · 五一北京行程 · Day 3"
+        },
+        {
+          "action": "open",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": true,
+          "draft": "正在协助 · 五一北京行程 · Day 2"
+        },
+        {
+          "action": "global",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": true,
+          "draft": "全局任务"
+        },
+        {
+          "action": "scrim",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": false,
+          "draft": "全局任务"
+        },
+        {
+          "action": "open",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": true,
+          "draft": "正在协助 · 五一北京行程 · Day 2"
+        },
+        {
+          "action": "hangzhou",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": true,
+          "draft": "正在协助 · 杭州两天慢旅行"
+        },
+        {
+          "action": "hangzhou2",
+          "summary": "正在协助 · 五一北京行程 · Day 2",
+          "open": true,
+          "draft": "正在协助 · 杭州两天慢旅行 · Day 2"
+        },
+        {
+          "action": "apply",
+          "summary": "正在协助 · 杭州两天慢旅行 · Day 2",
+          "open": false,
+          "draft": "正在协助 · 杭州两天慢旅行 · Day 2"
+        },
+        {
+          "action": "open",
+          "summary": "正在协助 · 杭州两天慢旅行 · Day 2",
+          "open": true,
+          "draft": "正在协助 · 杭州两天慢旅行 · Day 2"
+        }
+      ]
+    },
+    "presentClickTest": "Browser timed out opening the presentation tab. Click test outstanding."
+  },
+  "android": {
+    "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+    "apkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+    "profile": "API 35 / 360dp / 100%",
+    "fixture": "public Beijing demo and synthetic conversation; no provider requests",
+    "checks": {
+      "C07.context": {
+        "sourceControl": "工作目标",
+        "expectedTarget": "A_TARGET",
+        "observed": {
+          "day2Applied": true,
+          "day3CancelPreservedDay2": true,
+          "sameConversation": true
+        },
+        "passed": true
+      }
+    },
+    "originalRestored": true,
+    "screenshot": "c07-a9ca1681-target-applied.png"
+  }
+}
