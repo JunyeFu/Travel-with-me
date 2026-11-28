@@ -28,7 +28,7 @@
 | A_SETTINGS.cover | 更换行程封面 | 进入A_PHOTO，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=34-2733) |
 | A_SETTINGS.name | 行程名称 | 设置行程名编辑上下文，进入A_TEXT；完成后回本页。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=34-2768) |
 | A_SETTINGS.day | 当天设置 | 进入A_DAY，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=34-2791) |
-| A_SETTINGS.share | 分享行程 | 进入A_SHARE，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=34-2815) |
+| A_SETTINGS.share | 分享行程 | 进入导出选项，携带当前行程及日期。生成后可预览或分享，保存完成回原设置。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3152) |
 | A_SETTINGS.agent | 探索助手设置 | 进入P09，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=34-2839) |
 
 ## 审图范围与复刻约束

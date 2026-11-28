@@ -245,7 +245,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_SETTINGS.name | 行程名称 | A_TEXT | NAVIGATE，完成仅保存本行程的名称，回原设置与日期 |
 | A_SETTINGS.manageTrip | 管理当前行程 | trip-management | NAVIGATE，城市、封面、日期管理、工具、导出与删除各自操作 |
 | A_SETTINGS.day | 当天设置 | A_DAY | NAVIGATE；设置调用源并初始化当天边界草稿。 |
-| A_SETTINGS.share | 分享行程 | A_SHARE | NAVIGATE； |
+| A_SETTINGS.share | 分享行程 | A_EXPORT 生成选项 | 生成文件后进入长图预览；完成后回发起它的设置页。 |
 | A_SETTINGS.agent | 探索助手设置 | P09 | NAVIGATE； |
 | A_PHOTO.back | 返回／取消 | BACK | BACK； |
 | A_PHOTO.pick | 从系统选择照片 | 系统选择器 | Android 使用实际选择的照片进入 X11。Figma 进入 A_PHOTO_DEMO |
@@ -320,7 +320,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_TRIPMENU.open | 打开行程 | H01 | NAVIGATE； |
 | A_TRIPMENU.name | 重命名 | A_TEXT | NAVIGATE； |
 | A_TRIPMENU.cover | 更换封面 | A_PHOTO | NAVIGATE； |
-| A_TRIPMENU.share | 分享行程 | A_SHARE | NAVIGATE； |
+| A_TRIPMENU.share | 分享行程 | A_EXPORT 生成选项 | 生成文件后进入长图预览；完成后回原行程菜单。 |
 | A_TRIPMENU.back | 返回／取消 | BACK | BACK； |
 | A_NEW.back | 返回／取消 | BACK | BACK； |
 | A_NEW.name | 行程名称输入框 | A_TEXT | NAVIGATE； |
