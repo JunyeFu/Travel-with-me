@@ -1,0 +1,275 @@
+{
+  "designFile": "p0ZtgkFgjlkdpqworzqkjr",
+  "method": "Editable-component screenshots and live Figma node readback/reaction replay, plus simulator direct navigation and scrolling",
+  "figma": {
+    "component": {
+      "id": "995:7658",
+      "width": 728,
+      "height": 4148,
+      "map": "995:7661",
+      "days": 4,
+      "activities": 16,
+      "labels": 9,
+      "schematicSegments": 12
+    },
+    "bindings": {
+      "id": "995:7658",
+      "varId": "VariableID:996:7658",
+      "instances": [
+        {
+          "holder": "279:6734",
+          "instance": "996:7659",
+          "scroll": "VERTICAL",
+          "clip": true
+        },
+        {
+          "holder": "824:7348",
+          "instance": "996:7794",
+          "scroll": "VERTICAL",
+          "clip": true
+        },
+        {
+          "holder": "824:7379",
+          "instance": "996:7929",
+          "scroll": "VERTICAL",
+          "clip": true
+        }
+      ],
+      "resetIds": [
+        "264:3152",
+        "279:8451",
+        "354:6144",
+        "296:5963",
+        "675:6909",
+        "675:6952",
+        "264:3134",
+        "290:5915",
+        "290:5917",
+        "335:6104",
+        "678:6871"
+      ]
+    },
+    "replay": {
+      "days": [
+        "Day 1 · 入住与晚餐",
+        "Day 2 · 吃喝与逛校园",
+        "Day 3 · 朝阳水岸休闲",
+        "Day 4 · 踏青休闲"
+      ],
+      "activity": [
+        "前往酒店放行李",
+        "吃寿司郎",
+        "从酒店出发",
+        "紫光园吃午饭",
+        "春风在书店撸猫",
+        "人大通州校区转转",
+        "万象汇吃晚餐",
+        "回酒店休息",
+        "从酒店出发",
+        "亮马河漫步",
+        "蓝色港湾午餐",
+        "逛商场 + 朝阳公园",
+        "蓝色港湾晚餐",
+        "回酒店休息",
+        "从酒店出发",
+        "大运河森林公园"
+      ],
+      "boards": [
+        {
+          "id": "279:6734",
+          "docs": [
+            {
+              "id": "279:6735",
+              "bind": "VariableID:991:7659",
+              "height": 1489.2933349609375
+            },
+            {
+              "id": "991:7661",
+              "bind": "VariableID:991:7658",
+              "height": 1370
+            },
+            {
+              "id": "996:7659",
+              "bind": "VariableID:996:7658",
+              "height": 4148
+            }
+          ],
+          "scroll": "VERTICAL",
+          "clip": true
+        },
+        {
+          "id": "824:7348",
+          "docs": [
+            {
+              "id": "824:7349",
+              "bind": "VariableID:991:7659",
+              "height": 1489.2933349609375
+            },
+            {
+              "id": "991:7696",
+              "bind": "VariableID:991:7658",
+              "height": 1370
+            },
+            {
+              "id": "996:7794",
+              "bind": "VariableID:996:7658",
+              "height": 4148
+            }
+          ],
+          "scroll": "VERTICAL",
+          "clip": true
+        },
+        {
+          "id": "824:7379",
+          "docs": [
+            {
+              "id": "824:7380",
+              "bind": "VariableID:991:7659",
+              "height": 1489.2933349609375
+            },
+            {
+              "id": "991:7731",
+              "bind": "VariableID:991:7658",
+              "height": 1370
+            },
+            {
+              "id": "996:7929",
+              "bind": "VariableID:996:7658",
+              "height": 4148
+            }
+          ],
+          "scroll": "VERTICAL",
+          "clip": true
+        }
+      ],
+      "states": [
+        {
+          "trigger": "264:3066",
+          "setup": [
+            true,
+            false,
+            false,
+            "五一北京行程.png"
+          ],
+          "share": true,
+          "returnToMenu": true
+        },
+        {
+          "trigger": "264:3075",
+          "setup": [
+            false,
+            true,
+            false,
+            "杭州两天慢旅行.png"
+          ],
+          "share": true,
+          "returnToMenu": true
+        },
+        {
+          "trigger": "264:3066",
+          "setup": [
+            true,
+            false,
+            false,
+            "五一北京行程.png"
+          ],
+          "share": true,
+          "returnToMenu": true
+        }
+      ],
+      "explore": [
+        false,
+        false,
+        true,
+        "北京行程 Day 3.png"
+      ]
+    },
+    "canvas": [
+      {
+        "id": "995:7658",
+        "x": 14620,
+        "y": 13780,
+        "clashes": []
+      },
+      {
+        "id": "990:7658",
+        "x": 15440,
+        "y": 13780,
+        "clashes": []
+      }
+    ],
+    "legend": {
+      "legend": [
+        126,
+        18
+      ],
+      "nearbyLabel": [
+        577,
+        62
+      ]
+    }
+  },
+  "limitation": [
+    "Prototype demonstrates three curated documents and uses the standard sample filenames. The actual Android export writes the chosen itinerary and scope.",
+    "Older independent design page still needs corresponding parity. The schematic route is not the formal geographic basemap under #35/#90.",
+    "Figma transitions verified by reaction replay, without an interactive desktop player run."
+  ],
+  "android": {
+    "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+    "apkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+    "profile": "API 35 / 360dp / 100%",
+    "checks": {
+      "share": {
+        "targetTrip": "demo-trip-bj-may",
+        "PNG": "6afefdb25f7be8e7331faa31c909e19dee7895858a698aada0236166aaf4f613",
+        "return": "same-trip-menu"
+      }
+    },
+    "phase": "beijing-scroll",
+    "verticalSwipes": 5,
+    "unchangedWorkspace": true,
+    "originalRestored": true
+  },
+  "screenshots": {
+    "android-preview-top": {
+      "file": "l06-beijing-android-preview-top.png",
+      "sha256": "7f584515cd34e9b87a03426c0b9db6bd8bce0fde222dc30cced8c2753b1412b0",
+      "size": [
+        945,
+        2121
+      ]
+    },
+    "android-preview-day4": {
+      "file": "l06-beijing-android-preview-day4.png",
+      "sha256": "a1709cc10004e3524c21e1ad8d2fc6f0be16f48952d3184041336b17ecd2ba78",
+      "size": [
+        945,
+        2121
+      ]
+    },
+    "android-output": {
+      "file": "l06-beijing-android-output.png",
+      "sha256": "6afefdb25f7be8e7331faa31c909e19dee7895858a698aada0236166aaf4f613",
+      "size": [
+        900,
+        4790
+      ]
+    },
+    "figma-document": {
+      "file": "l06-beijing-figma-document.png",
+      "sha256": "f0853ef3b13b59ebeb9fa98d1f8dbd0c2f0b51f44fd9e8ffe4a16b8c674009ab",
+      "size": [
+        728,
+        4148
+      ]
+    },
+    "figma-map": {
+      "file": "l06-beijing-figma-map.png",
+      "sha256": "e841aae4cffb84e9bf1451ec6a757076f98da8db865f4e7407b4bd49ab405695",
+      "size": [
+        728,
+        367
+      ]
+    }
+  }
+}
