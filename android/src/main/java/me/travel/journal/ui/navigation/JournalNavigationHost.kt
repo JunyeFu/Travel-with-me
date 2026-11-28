@@ -1096,6 +1096,13 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         }
         return
     }
+    val libraryShare = navigation.current?.takeIf { it.screen == JournalScreen.Share && it.sourceRoute == "L06" }
+    if (libraryShare != null) {
+        pages.SaveableStateProvider(libraryShare.entryId) {
+            ArtifactPage(ctx, model.artifacts, navigation.entryKey(libraryShare), libraryShare.tripId, libraryShare.dayId, ::close)
+        }
+        return
+    }
     val display = LocalDisplayPreferences.current
     Column(Modifier.fillMaxSize().background(paper)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {

@@ -344,9 +344,9 @@ fun LibraryPage(
             HorizontalDivider(thickness = .6.dp, color = MaterialTheme.colorScheme.outline)
             LibraryActionRow("重命名", LibraryIcons.edit, { model.openName("trip", selectedTitle) }, !locked, sheet = true)
             HorizontalDivider(thickness = .6.dp, color = MaterialTheme.colorScheme.outline)
-            LibraryActionRow("更换封面", LibraryIcons.photo, { model.dismissMenu(); onTripCover(id) }, !locked, sheet = true)
+            LibraryActionRow("更换封面", LibraryIcons.photo, { onTripCover(id) }, !locked, sheet = true)
             HorizontalDivider(thickness = .6.dp, color = MaterialTheme.colorScheme.outline)
-            LibraryActionRow("分享行程", LibraryIcons.share, { model.dismissMenu(); onShare(id) }, !locked, sheet = true)
+            LibraryActionRow("分享行程", LibraryIcons.share, { onShare(id) }, !locked, sheet = true)
             HorizontalDivider(thickness = .6.dp, color = MaterialTheme.colorScheme.outline)
             WarmActionButton("取消", model::dismissMenu, Modifier.fillMaxWidth().padding(top = 8.dp), style = WarmActionStyle.text)
         }
