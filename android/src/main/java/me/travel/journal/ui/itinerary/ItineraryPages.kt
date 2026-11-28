@@ -552,7 +552,7 @@ private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null, i
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 if (maxWidth >= 300.dp && LocalDensity.current.fontScale <= 1.15f && LocalDisplayPreferences.current.fontScale <= 1.15f) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        icon(); name(Modifier.width(80.dp)); content(Modifier.weight(1f))
+                        icon(); name(Modifier.width(112.dp)); content(Modifier.weight(1f))
                     }
                 } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { icon(); name(Modifier); content(Modifier) }
             }

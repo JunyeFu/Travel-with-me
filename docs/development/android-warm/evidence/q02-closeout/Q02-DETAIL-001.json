@@ -1,0 +1,98 @@
+{
+  "id": "Q02-DETAIL-001",
+  "issue": 41,
+  "originalIssue": 23,
+  "state": "verified in combined candidate",
+  "page": "D_EDIT",
+  "entry": "行程 / Day 3 / 亮马河漫步 / 测试门票",
+  "area": "自定义信息第一条行内名称及内容字段",
+  "observed": "360dp / 100% 下名称「测试门票」末字落在第二行，且名称与内容框顶部错开",
+  "expected": "正常字号下完整显示该四字名称，两框对齐；窄屏大字仍可逐字段进入并从编辑器返回",
+  "figma": {
+    "frame": "279:3561",
+    "nameAction": "279:3603",
+    "contentAction": "279:3608",
+    "editor": "279:4175"
+  },
+  "runs": [
+    {
+      "apkSha256": "81db5d65826b7b2e96b149f57bffbff8669bbdf79508c80238c17149f6093f27",
+      "profile": "360dp / 100%",
+      "api": 35,
+      "reached": [
+        "D_EDIT",
+        "A_CUSTOM",
+        "A_ICONS",
+        "A_TEXT",
+        "T05-missing",
+        "A_RESULT-missing"
+      ],
+      "fieldBoundsPx": {
+        "名称，测试门票": [
+          184,
+          1345,
+          394,
+          1576
+        ],
+        "内容，免费": [
+          415,
+          1371,
+          908,
+          1550
+        ]
+      },
+      "sampleImage": "D_EDIT-before.png",
+      "restoredAppFiles": true
+    },
+    {
+      "apkSha256": "99f6ab5984cfdda9737b4099e68e06c3880076743bdbee1c67d93ae82e8e342d",
+      "profile": "360dp / 100%",
+      "api": 35,
+      "reached": [
+        "D_EDIT",
+        "A_CUSTOM"
+      ],
+      "fieldBoundsPx": {
+        "名称，测试门票": [
+          184,
+          1345,
+          478,
+          1524
+        ],
+        "内容，免费": [
+          499,
+          1345,
+          908,
+          1524
+        ]
+      },
+      "sampleImage": "D_EDIT-after-360.png",
+      "restoredAppFiles": true
+    },
+    {
+      "apkSha256": "99f6ab5984cfdda9737b4099e68e06c3880076743bdbee1c67d93ae82e8e342d",
+      "profile": "320dp / 200%",
+      "api": 35,
+      "reached": [
+        "D_EDIT",
+        "A_CUSTOM"
+      ],
+      "fieldBoundsPx": {
+        "名称，测试门票": [
+          37,
+          1311,
+          803,
+          1555
+        ],
+        "内容，免费": [
+          37,
+          1576,
+          803,
+          1820
+        ]
+      },
+      "sampleImage": "D_EDIT-after-320.png",
+      "restoredAppFiles": true
+    }
+  ]
+}

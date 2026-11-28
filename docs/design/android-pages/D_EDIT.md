@@ -6,6 +6,12 @@
 
 共享默认与可调范围见[显示与排版](../android-aux-pages/A_DISPLAY.md)。本节替代旧稿卡片尺寸；功能、业务状态及返回规范保留。实际Figma根与中央导出一一对应，真实Android系统sp缩放、DataStore和TalkBack待P1/P4。
 
+## 自定义字段复验（2026-11-28）
+
+默认字号且内容区达到 300dp 时，名称字段宽 112dp，四字名称「测试门票」单行显示，内容字段使用同排剩余宽度。窄屏或放大字号时两字段纵向排列。点名称或内容仍打开该条独立编辑器，取消返回原地点。
+
+[当前可编辑 Figma 页](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3561) · [两档实拍](../../development/android-warm/evidence/q02-closeout/README.md)
+
 ## 设计依据与目标
 
 预览图：03-地点详情-编辑态.png（原本机记录）。给地点添加带图标的自定义名称与内容。
