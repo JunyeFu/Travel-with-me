@@ -1,0 +1,606 @@
+{
+  "integrationBase": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "finalSourceTree": "e73cfe98b939ae937a753a44c6d7d33c247d77ca",
+  "geographyMatrix": {
+    "apkSha256": "93ace06252e5197bb52bc8a65f125b12dd296530d1bab01364ccbccc6f3f89f0",
+    "device": "TravelQa90Api35",
+    "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+    "cases": {
+      "day3": {
+        "mode": "dynamic",
+        "pngSha256": "b429f9b43959ff186d21cdcf8ceaa427f3557dfb1b2620187fd319b12ba7b3a1",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              92,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              3,
+              5
+            ],
+            "pixel": [
+              82,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              90,
+              242
+            ]
+          }
+        ],
+        "fileActions": {
+          "albumFile": "QA90-OSM-DYNAMIC-1795858531744.png",
+          "safFile": "/sdcard/Download/TWM-QA90-Positive/QA90-OSM-DYNAMIC-1795858531744.png",
+          "safComponent": "topResumedActivity=ActivityRecord{22a1137 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t529}",
+          "safCancelZeroWrites": true,
+          "bothCopiesByteIdentical": true,
+          "systemShareReturnedToOriginalCard": true,
+          "manualAlbumMatches": "五一北京行程 (1).png"
+        }
+      },
+      "full-trip": {
+        "mode": "dynamic",
+        "pngSha256": "5534145d8f05d5782d3b2ce7fc479a5e91da808f5c78f724c8a6a7925d682bb5",
+        "dimensions": [
+          900,
+          4790
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              3,
+              8,
+              9,
+              14,
+              15
+            ],
+            "pixel": [
+              620,
+              142
+            ]
+          },
+          {
+            "visitNumbers": [
+              2,
+              7
+            ],
+            "pixel": [
+              770,
+              245
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              628,
+              276
+            ]
+          },
+          {
+            "visitNumbers": [
+              5
+            ],
+            "pixel": [
+              727,
+              107
+            ]
+          },
+          {
+            "visitNumbers": [
+              6
+            ],
+            "pixel": [
+              800,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              10
+            ],
+            "pixel": [
+              135,
+              101
+            ]
+          },
+          {
+            "visitNumbers": [
+              11,
+              13
+            ],
+            "pixel": [
+              128,
+              101
+            ]
+          },
+          {
+            "visitNumbers": [
+              12
+            ],
+            "pixel": [
+              134,
+              144
+            ]
+          },
+          {
+            "visitNumbers": [
+              16
+            ],
+            "pixel": [
+              778,
+              323
+            ]
+          }
+        ]
+      },
+      "unscheduled": {
+        "mode": "dynamic",
+        "pngSha256": "962ca54067a5a5f9948dc1f22fb55c7a60ea3eb1169cf19892009bef07a12131",
+        "dimensions": [
+          900,
+          1132
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1
+            ],
+            "pixel": [
+              464,
+              214
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              372,
+              210
+            ]
+          }
+        ]
+      },
+      "viewport-edge": {
+        "mode": "schematic",
+        "pngSha256": "b7721d2104594e4b358101511d3a2148c3ec0f471917e6100a00902fe298d2ea",
+        "dimensions": [
+          900,
+          2080
+        ]
+      },
+      "day3-reorder": {
+        "mode": "dynamic",
+        "pngSha256": "74871f547fe35629588692b15c12b559e9c43174c3e41c9a47749b032af07e77",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              2,
+              5
+            ],
+            "pixel": [
+              82,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              3
+            ],
+            "pixel": [
+              92,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              90,
+              242
+            ]
+          }
+        ]
+      },
+      "day3-move": {
+        "mode": "dynamic",
+        "pngSha256": "cfae5a51a49e73e4973db029dbf415242ad1a8c9d4a29bbc7d96e424ff253ebb",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              270
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              82,
+              152
+            ]
+          },
+          {
+            "visitNumbers": [
+              3,
+              5
+            ],
+            "pixel": [
+              144,
+              218
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              151,
+              272
+            ]
+          }
+        ]
+      },
+      "mixed-city": {
+        "mode": "schematic",
+        "pngSha256": "ea742b120555e82c5f131f28cf047d69fe703945406e40edc2becdc990253475",
+        "dimensions": [
+          900,
+          2080
+        ]
+      },
+      "unknown-datum": {
+        "mode": "schematic",
+        "pngSha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f",
+        "dimensions": [
+          900,
+          2080
+        ]
+      },
+      "missing-coordinate": {
+        "mode": "dynamic",
+        "pngSha256": "79b86a412f62c43d7af63a2d204f100b86f5f199bd2ec9dc2587757b53a64a0a",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              3,
+              5
+            ],
+            "pixel": [
+              82,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              90,
+              242
+            ]
+          }
+        ]
+      },
+      "together": {
+        "mode": "dynamic",
+        "pngSha256": "4fa5c2f69c6994638d63d07a6c87d4ee99563d7eadab0faa14d87f8ebed4d3b8",
+        "dimensions": [
+          900,
+          1132
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              2
+            ],
+            "pixel": [
+              418,
+              212
+            ]
+          }
+        ]
+      },
+      "only-one": {
+        "mode": "none",
+        "pngSha256": "31154103d703d5ab92daa23bc4d4aa6539932ea39235f3cfdb5d42600cfcc374",
+        "dimensions": [
+          900,
+          450
+        ]
+      },
+      "day2": {
+        "mode": "dynamic",
+        "pngSha256": "481d44855020447b221ff2680b6dbdf4395c0de72b6b6e83f5a3df108f7cbef7",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              463,
+              127
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              477,
+              358
+            ]
+          },
+          {
+            "visitNumbers": [
+              3
+            ],
+            "pixel": [
+              648,
+              66
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              773,
+              294
+            ]
+          },
+          {
+            "visitNumbers": [
+              5
+            ],
+            "pixel": [
+              721,
+              305
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "defaultApplication": {
+    "apkSha256": "858f474233f8ed4e8f6621a6199c024ea4e63ce7081a708e16a3f405911a7dc5",
+    "device": "TravelQa90Api35",
+    "dataSha256": null,
+    "cases": {
+      "day3": {
+        "mode": "schematic",
+        "pngSha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f",
+        "dimensions": [
+          900,
+          2080
+        ]
+      }
+    }
+  },
+  "sameCandidateFileFlows": {
+    "360dp-100percent": {
+      "apkSha256": "697d005184781ca9b45016fba48c3f5e9924900a6440c31833a1561b3f353c44",
+      "device": "TravelQa90Api35",
+      "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+      "cases": {
+        "day3": {
+          "mode": "dynamic",
+          "pngSha256": "b429f9b43959ff186d21cdcf8ceaa427f3557dfb1b2620187fd319b12ba7b3a1",
+          "dimensions": [
+            900,
+            2080
+          ],
+          "matchedMarkerCenters": [
+            {
+              "visitNumbers": [
+                1,
+                6
+              ],
+              "pixel": [
+                754,
+                239
+              ]
+            },
+            {
+              "visitNumbers": [
+                2
+              ],
+              "pixel": [
+                92,
+                182
+              ]
+            },
+            {
+              "visitNumbers": [
+                3,
+                5
+              ],
+              "pixel": [
+                82,
+                182
+              ]
+            },
+            {
+              "visitNumbers": [
+                4
+              ],
+              "pixel": [
+                90,
+                242
+              ]
+            }
+          ],
+          "fileActions": {
+            "albumFile": "QA90-OSM-DYNAMIC-1795859253154.png",
+            "safFile": "/sdcard/Download/TWM-QA90-Positive/QA90-OSM-DYNAMIC-1795859253154.png",
+            "safComponent": "topResumedActivity=ActivityRecord{c215247 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t551}",
+            "safCancelZeroWrites": true,
+            "bothCopiesByteIdentical": true,
+            "systemShareReturnedToOriginalCard": true,
+            "directSaveExit": "返回会话",
+            "manualAlbumMatches": "五一北京行程 (4).png"
+          }
+        }
+      }
+    },
+    "320dp-200percent": {
+      "apkSha256": "697d005184781ca9b45016fba48c3f5e9924900a6440c31833a1561b3f353c44",
+      "device": "TravelQa90Api35",
+      "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+      "cases": {
+        "day3": {
+          "mode": "dynamic",
+          "pngSha256": "b429f9b43959ff186d21cdcf8ceaa427f3557dfb1b2620187fd319b12ba7b3a1",
+          "dimensions": [
+            900,
+            2080
+          ],
+          "matchedMarkerCenters": [
+            {
+              "visitNumbers": [
+                1,
+                6
+              ],
+              "pixel": [
+                754,
+                239
+              ]
+            },
+            {
+              "visitNumbers": [
+                2
+              ],
+              "pixel": [
+                92,
+                182
+              ]
+            },
+            {
+              "visitNumbers": [
+                3,
+                5
+              ],
+              "pixel": [
+                82,
+                182
+              ]
+            },
+            {
+              "visitNumbers": [
+                4
+              ],
+              "pixel": [
+                90,
+                242
+              ]
+            }
+          ],
+          "fileActions": {
+            "albumFile": "QA90-OSM-DYNAMIC-1795859383151.png",
+            "safFile": "/sdcard/Download/TWM-QA90-Positive/QA90-OSM-DYNAMIC-1795859383151.png",
+            "safComponent": "topResumedActivity=ActivityRecord{1493945 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t554}",
+            "safCancelZeroWrites": true,
+            "bothCopiesByteIdentical": true,
+            "systemShareReturnedToOriginalCard": true,
+            "directSaveExit": "关闭",
+            "manualAlbumMatches": "五一北京行程 (5).png"
+          }
+        }
+      }
+    }
+  },
+  "directSaveScrimPixel": {
+    "figma": [
+      177,
+      178,
+      178
+    ],
+    "priorCandidate": [
+      71,
+      71,
+      71
+    ],
+    "finalCandidate": [
+      177,
+      178,
+      178
+    ]
+  },
+  "isolatedDeviceRestoration": {
+    "restoredApkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+    "displayRestored": true,
+    "workspaceRestored": true
+  }
+}
