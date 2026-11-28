@@ -1,0 +1,706 @@
+{
+  "source": "4d920dc3133ff19be264c25daf3a3d0b9f7850da",
+  "apkSha256": "99f6ab5984cfdda9737b4099e68e06c3880076743bdbee1c67d93ae82e8e342d",
+  "device": "TravelQa90Api35 / Android 15",
+  "profile": "360dp / 100%",
+  "pageEntranceTotal": 67,
+  "pageEntrancesReached": 53,
+  "scope": "Normal UI entrances only; visual parity and control-by-control acceptance tracked separately.",
+  "runs": [
+    {
+      "group": "current_pages",
+      "observed": 25,
+      "applicationFilesRestored": true,
+      "unmetScriptChecks": [
+        "A_MENU",
+        "A_ADD",
+        "A_TRIPMENU",
+        "P09"
+      ]
+    },
+    {
+      "group": "deep-entries",
+      "observed": 13,
+      "applicationFilesRestored": true,
+      "unmetScriptChecks": []
+    },
+    {
+      "group": "deep_pages",
+      "observed": 11,
+      "applicationFilesRestored": true,
+      "unmetScriptChecks": [
+        "A_APPOINTMENT",
+        "A_TIME"
+      ]
+    },
+    {
+      "group": "pages_followup",
+      "observed": 4,
+      "applicationFilesRestored": true,
+      "unmetScriptChecks": []
+    },
+    {
+      "group": "remaining-entries",
+      "observed": 2,
+      "applicationFilesRestored": true,
+      "unmetScriptChecks": [
+        "time_editor",
+        "library_missing_model"
+      ]
+    },
+    {
+      "group": "time-entries",
+      "observed": 2,
+      "applicationFilesRestored": true,
+      "unmetScriptChecks": [
+        "library_missing_model"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "page": "H01",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
+      "proof": {
+        "titleOrFieldMarker": "行程",
+        "group": "current_pages",
+        "screenshotSha256": "1e155bc4a61bf6fd6da240ba38e5226ac6892fdf7bca67be0670f8615c5fd691"
+      }
+    },
+    {
+      "page": "M02",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
+      "proof": {
+        "titleOrFieldMarker": "路线",
+        "group": "current_pages",
+        "screenshotSha256": "5f00ef685d170372f9a14d5cf211b19a9c48a8fa57b697d23e5df302eacb2c83"
+      }
+    },
+    {
+      "page": "D_EDIT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3561",
+      "proof": {
+        "titleOrFieldMarker": "地点详情",
+        "group": "deep-entries",
+        "screenshotSha256": "98f3efb3bdbc5fe6746b9192b6c095c15676d454687666c42b1dce46975bf8b9"
+      }
+    },
+    {
+      "page": "D_SHOW",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3617",
+      "proof": {
+        "titleOrFieldMarker": "地点详情",
+        "group": "current_pages",
+        "screenshotSha256": "70b7a58a6509e7c4162109217595be9d53b7f26f286ca27dbd90d521a8f85f59"
+      }
+    },
+    {
+      "page": "E04",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
+      "proof": {
+        "titleOrFieldMarker": "编辑地点",
+        "group": "current_pages",
+        "screenshotSha256": "6bc0385ce923ce7721a85e8b5200261f04edb26d84d0afac8ddd36eed6c370f1"
+      }
+    },
+    {
+      "page": "S05",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+      "proof": {
+        "titleOrFieldMarker": "停留与交通",
+        "group": "current_pages",
+        "screenshotSha256": "22d5391c82fe90703b68c4edbbaae72ae67e897d4ca16882b1eb5bc571d07ab4"
+      }
+    },
+    {
+      "page": "T05",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "proof": {
+        "titleOrFieldMarker": "时间评估",
+        "group": "current_pages",
+        "screenshotSha256": "42dff338c559f97d70ee50889093c31bc64b062de0ec8b6cb6c71e919efcdb6d"
+      }
+    },
+    {
+      "page": "L06",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051",
+      "proof": {
+        "titleOrFieldMarker": "行程库",
+        "group": "current_pages",
+        "screenshotSha256": "be8a03bca18189717c69590f0f19eb985a7ff3b374df3c9c3dc8f7f63118388f"
+      }
+    },
+    {
+      "page": "C07",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
+      "proof": {
+        "titleOrFieldMarker": "探索",
+        "group": "deep_pages",
+        "screenshotSha256": "a3852b5e857ae402284d6092d06b0c4ac65c340d4a27fb22a61a8f4a3449e77c"
+      }
+    },
+    {
+      "page": "R08",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3080",
+      "proof": null
+    },
+    {
+      "page": "P09",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
+      "proof": {
+        "titleOrFieldMarker": "助手设置",
+        "group": "pages_followup",
+        "screenshotSha256": "b0d87f6586322651a43f6909f79292930022fff480e7cac9de29e178033b08b4"
+      }
+    },
+    {
+      "page": "K10",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+      "proof": {
+        "titleOrFieldMarker": "服务配置",
+        "group": "current_pages",
+        "screenshotSha256": "b3fbfecb6a6f498b194e315e6d3f5c834082f9e4d4cd9471def7afb257894ee1"
+      }
+    },
+    {
+      "page": "X11",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4027",
+      "proof": null
+    },
+    {
+      "page": "Y12",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4092",
+      "proof": null
+    },
+    {
+      "page": "A_SETTINGS",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+      "proof": {
+        "titleOrFieldMarker": "行程设置",
+        "group": "current_pages",
+        "screenshotSha256": "a1a009364ff43b37371ca10bc94bd8a9e7bf1430771394b00298cb59fbd47632"
+      }
+    },
+    {
+      "page": "A_PHOTO",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4134",
+      "proof": null
+    },
+    {
+      "page": "A_ICONS",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4154",
+      "proof": {
+        "titleOrFieldMarker": "选择图标",
+        "group": "deep-entries",
+        "screenshotSha256": "8095de1201d6032604e542dfd00d4a3c9af159b6902d3838d6ed7fdab8ee0270"
+      }
+    },
+    {
+      "page": "A_CUSTOM",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4175",
+      "proof": {
+        "titleOrFieldMarker": "自定义信息",
+        "group": "deep-entries",
+        "screenshotSha256": "fad2b9f2e7d0f3593a3fb68404849b7323f8f4e8b90ef1efe32aff8bb1c0ce2f"
+      }
+    },
+    {
+      "page": "A_TEXT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
+      "proof": {
+        "titleOrFieldMarker": "编辑名称",
+        "group": "deep-entries",
+        "screenshotSha256": "3a79594b7a2ff7c7d28624b3a169f78543a52b76c7d8ba2b6316d12a64d27433"
+      }
+    },
+    {
+      "page": "A_SEARCH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4365",
+      "proof": {
+        "titleOrFieldMarker": "搜索地点",
+        "group": "current_pages",
+        "screenshotSha256": "b0a90a14154119c2cf9f25cfd839a332a2ccd213cffb3545c62c623e03b1018a"
+      }
+    },
+    {
+      "page": "A_TIME",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4382",
+      "proof": {
+        "titleOrFieldMarker": "日期与时间",
+        "group": "time-entries",
+        "screenshotSha256": "d62955e59605be26d3196ba3dc9f18d4688cbcede3148cf600ed806b0451df8c"
+      }
+    },
+    {
+      "page": "A_APPOINTMENT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4891",
+      "proof": {
+        "titleOrFieldMarker": "预约与固定时间",
+        "group": "time-entries",
+        "screenshotSha256": "fc1282128bcef4438221cd729b6eba8cd91fbf6a4218ab042250c803e4e16cd1"
+      }
+    },
+    {
+      "page": "A_DAY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
+      "proof": {
+        "titleOrFieldMarker": "当天设置",
+        "group": "current_pages",
+        "screenshotSha256": "50e11a7392ae5e5b68826011dddac1c12803a6209a08db519cc5cdeb25ff1dce"
+      }
+    },
+    {
+      "page": "A_DAYPLACE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+      "proof": {
+        "titleOrFieldMarker": "选择起点",
+        "group": "deep_pages",
+        "screenshotSha256": "b7bc6ce002a4704bd94d1d6511bf85a1719e316069ff7ea3c14b25de9e6e37c5"
+      }
+    },
+    {
+      "page": "A_TRANSPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
+      "proof": {
+        "titleOrFieldMarker": "路段交通",
+        "group": "current_pages",
+        "screenshotSha256": "508f8f192eb8c169db1fa62d98af1ce2c550ac6a95cb394368a2c84b8c4eed31"
+      }
+    },
+    {
+      "page": "A_RESULT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "proof": null
+    },
+    {
+      "page": "A_NAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "proof": {
+        "titleOrFieldMarker": "高德路线",
+        "group": "current_pages",
+        "screenshotSha256": "23b3f380ed691fa26a74784fec80026363c43031cfee6071305b626d982307ed"
+      }
+    },
+    {
+      "page": "A_HANDOFF",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5110",
+      "proof": null
+    },
+    {
+      "page": "A_DAYNAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5122",
+      "proof": {
+        "titleOrFieldMarker": "当天导航",
+        "group": "current_pages",
+        "screenshotSha256": "b1f441ac822f8b758b066b852d52218563a5cda2890efb85d37bf956194f1fa3"
+      }
+    },
+    {
+      "page": "A_MENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5156",
+      "proof": {
+        "titleOrFieldMarker": "编辑活动",
+        "group": "pages_followup",
+        "screenshotSha256": "2ffc660dc040f6184cc3fd144907009f1ff5b086667571450e49d1e07b6e5558"
+      }
+    },
+    {
+      "page": "A_ADD",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5301",
+      "proof": {
+        "titleOrFieldMarker": "添加活动",
+        "group": "pages_followup",
+        "screenshotSha256": "808a940d93e74794675c40a9b755ff0209ee36a5207f38b4d4f44e294b05ae6e"
+      }
+    },
+    {
+      "page": "A_TRIPMENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5446",
+      "proof": {
+        "titleOrFieldMarker": "重命名",
+        "group": "pages_followup",
+        "screenshotSha256": "66c44d28255acc3de11379c62ddd50e3aff7a06c148589e75ddf2573f9db4213"
+      }
+    },
+    {
+      "page": "A_NEW",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5504",
+      "proof": {
+        "titleOrFieldMarker": "新建行程",
+        "group": "current_pages",
+        "screenshotSha256": "2b664dae90cdca117a34ca4a3854b8a8d1e9c67ade4aa83373d9d0301cffe07b"
+      }
+    },
+    {
+      "page": "A_IMPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5526",
+      "proof": {
+        "titleOrFieldMarker": "对话创建",
+        "group": "current_pages",
+        "screenshotSha256": "a7cbda7bc8bac94e1748c31ac822d1314d1354f0a2f9ecb6e376be46a532f5d4"
+      }
+    },
+    {
+      "page": "A_HISTORY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5540",
+      "proof": {
+        "titleOrFieldMarker": "会话历史",
+        "group": "current_pages",
+        "screenshotSha256": "6fd1ac2afe7399d4b4f556c5d31ecb5f2edcc3e79656b1526609719c84fdfdb1"
+      }
+    },
+    {
+      "page": "A_ADJUST",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
+      "proof": {
+        "titleOrFieldMarker": "调整草稿",
+        "group": "current_pages",
+        "screenshotSha256": "2964b26a6e14a7404a92c5955f8e332407e6e31f8ae1b038645d0c94220eb215"
+      }
+    },
+    {
+      "page": "A_ATTACH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5704",
+      "proof": {
+        "titleOrFieldMarker": "行程文本",
+        "group": "current_pages",
+        "screenshotSha256": "2cf2219157664f5d9c73e0ae8445af97013481f6ed1df10e9378a3904639fe07"
+      }
+    },
+    {
+      "page": "A_COMPOSE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785",
+      "proof": null
+    },
+    {
+      "page": "A_EXPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6730",
+      "proof": {
+        "titleOrFieldMarker": "长图预览",
+        "group": "remaining-entries",
+        "screenshotSha256": "e74aa7dac66bc6d0bcc303ab469245c999d249e74b39efdae0b285cf987f05ce"
+      }
+    },
+    {
+      "page": "A_SAVED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6761",
+      "proof": null
+    },
+    {
+      "page": "A_SHARE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830",
+      "proof": null
+    },
+    {
+      "page": "A_AVATAR",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6903",
+      "proof": {
+        "titleOrFieldMarker": "更换头像",
+        "group": "deep_pages",
+        "screenshotSha256": "a14e9195dace41ee2d87d49762d71675e846b1e942595f7597004b226f6c9fcc"
+      }
+    },
+    {
+      "page": "A_NAME",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6913",
+      "proof": {
+        "titleOrFieldMarker": "名字",
+        "group": "deep_pages",
+        "screenshotSha256": "618ac6341ad985ef36e44851e3585ddde18898e794ce74ed47aca2915f091688"
+      }
+    },
+    {
+      "page": "A_DEFAULTNAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7009",
+      "proof": {
+        "titleOrFieldMarker": "高德导航设置",
+        "group": "current_pages",
+        "screenshotSha256": "0986f04f2d9d161a8067e276d88cfa03ff4f4a1ebebc1f641338e708ff7490b6"
+      }
+    },
+    {
+      "page": "A_KEY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7035",
+      "proof": {
+        "titleOrFieldMarker": "API Key",
+        "group": "deep_pages",
+        "screenshotSha256": null,
+        "proof": "secure window hierarchy and actual return",
+        "visibleLabels": [
+          "API Key",
+          "DeepSeek",
+          "保存凭据",
+          "取消输入",
+          "已配置，连接由你手动测试",
+          "显示"
+        ]
+      }
+    },
+    {
+      "page": "A_MODEL",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7127",
+      "proof": {
+        "titleOrFieldMarker": "模型",
+        "group": "deep_pages",
+        "screenshotSha256": "d2a9d52dd18f61e51c1d60a900b2cea857a63d62c49fa1fe0851adca8a0af9f2"
+      }
+    },
+    {
+      "page": "A_TEST",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7138",
+      "proof": {
+        "titleOrFieldMarker": "连接测试",
+        "group": "deep_pages",
+        "screenshotSha256": "152970369ed798a9497c9de80598b55b7c88be4a92609bef5171d4dcdaa08148"
+      }
+    },
+    {
+      "page": "A_SDK",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7149",
+      "proof": {
+        "titleOrFieldMarker": "应用绑定信息",
+        "group": "deep_pages",
+        "screenshotSha256": "7ab46557bb2af228d15113450e00248aa7a8fe8258b0ae09e75a8d9db5fc43c6"
+      }
+    },
+    {
+      "page": "A_ROTATED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7165",
+      "proof": null
+    },
+    {
+      "page": "A_ADJUSTED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7226",
+      "proof": null
+    },
+    {
+      "page": "A_HISTORY_SEARCH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7287",
+      "proof": {
+        "titleOrFieldMarker": "搜索会话",
+        "group": "deep_pages",
+        "screenshotSha256": "335b061928487a1d22c3753088407acf6d10c0013e0c973125c53520e941821d"
+      }
+    },
+    {
+      "page": "A_HISTORY_MENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7378",
+      "proof": {
+        "titleOrFieldMarker": "删除会话",
+        "group": "deep_pages",
+        "screenshotSha256": "846b2ad9c02d02ff9d66709b486a60330e84d1f5eaca0086fba45355f3f25566"
+      }
+    },
+    {
+      "page": "A_HISTORY_DELETE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7529",
+      "proof": {
+        "titleOrFieldMarker": "删除会话？",
+        "group": "deep_pages",
+        "screenshotSha256": "9bad0204f63b287c057d71215f89f2c3ee95fe60eb47bdafeb50d956be5af2e2"
+      }
+    },
+    {
+      "page": "A_DISPLAY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400",
+      "proof": {
+        "titleOrFieldMarker": "排版预览",
+        "group": "current_pages",
+        "screenshotSha256": "b64d5474470313ad3e1035cadb1c52093ff55d06992223a3a2eedc6fac63f415"
+      }
+    },
+    {
+      "page": "A_SETTINGS_LIBRARY",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8436",
+      "proof": {
+        "titleOrFieldMarker": "导入文本或文件",
+        "group": "current_pages",
+        "screenshotSha256": "b1b1704bdd80d559295faacfaccdbcbe83f9229bd1297a782d24ffda71b5f835"
+      }
+    },
+    {
+      "page": "A_IMPORT_SOURCE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8485",
+      "proof": {
+        "titleOrFieldMarker": "导入文本或文件",
+        "group": "current_pages",
+        "screenshotSha256": "f5cb8d0d4ad430d2c784f1117f8a3b0643c3d3741d342a14ff1cbf646e7f628c"
+      }
+    },
+    {
+      "page": "A_TRIP_MANAGE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520",
+      "proof": {
+        "titleOrFieldMarker": "管理行程",
+        "group": "current_pages",
+        "screenshotSha256": "a4717b9ccc317c339489286af290f3c188744bc87231c22cbba7b2e27d859d51"
+      }
+    },
+    {
+      "page": "A_TRIP_DELETE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8535",
+      "proof": {
+        "titleOrFieldMarker": "删除行程？",
+        "group": "deep-entries",
+        "screenshotSha256": "322b805d3c90f8e7a27610dcdbde90287dec16b5bbf930b40f982ff754e35a50"
+      }
+    },
+    {
+      "page": "A_TRIP_DELETE_OTHER",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8558",
+      "proof": {
+        "titleOrFieldMarker": "删除行程？",
+        "group": "deep-entries",
+        "screenshotSha256": "d3c2e98d4388d433ab650b37319d6e899aa59c2f1584a7910bbf83645a716b7e"
+      }
+    },
+    {
+      "page": "A_DRAFT_EDIT",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8581",
+      "proof": {
+        "titleOrFieldMarker": "编辑地点与停留",
+        "group": "deep-entries",
+        "screenshotSha256": "5c82d3ee8a3693443ba2865a76d64b00de80e4dc50fbac0b85121de445f7b42b"
+      }
+    },
+    {
+      "page": "A_DRAFT_EDIT_NEXT",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8605",
+      "proof": {
+        "titleOrFieldMarker": "编辑地点与停留",
+        "group": "deep-entries",
+        "screenshotSha256": "c61d1d08b313437b41be0288b1700b45303f3e00d8aa3690148a615594e92ab1"
+      }
+    },
+    {
+      "page": "A_DRAFT_PICK_PLACE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8629",
+      "proof": {
+        "titleOrFieldMarker": "搜索地点",
+        "group": "deep-entries",
+        "screenshotSha256": "1ddc0686ed33d84b87fa941ab78605cedbceb987f085d2cbeb593130916dc36f",
+        "scope": "native search entry before a provider reply"
+      }
+    },
+    {
+      "page": "A_IMPORT_OPTIONS",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644",
+      "proof": {
+        "titleOrFieldMarker": "导入参数",
+        "group": "deep-entries",
+        "screenshotSha256": "3ec60d428fc187ff5ecfa4c24fd3ba39f9693113766a3028883da565d7d8232a"
+      }
+    },
+    {
+      "page": "A_DRAFT_OPTIONS",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8656",
+      "proof": {
+        "titleOrFieldMarker": "草稿设置",
+        "group": "deep-entries",
+        "screenshotSha256": "aad8017d62b2c5baff0376c2dc5c8f9b80c20e51ded5156dc5998522f07a155c"
+      }
+    },
+    {
+      "page": "T05",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "proof": null,
+      "pending": "正式矩阵指定的过期状态"
+    },
+    {
+      "page": "A_RESULT",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "proof": null,
+      "pending": "正式矩阵指定的过期状态"
+    },
+    {
+      "page": "A_NAV",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "proof": null,
+      "pending": "正式矩阵指定的过期状态"
+    }
+  ],
+  "additionalObservedStates": {
+    "A_EXPORT-options": {
+      "titleOrFieldMarker": "导出行程",
+      "group": "remaining-entries",
+      "screenshotSha256": "861da9e341d4dff4a688cb9a6e0bccda3da78331bb6024c797db8220d9587e91"
+    },
+    "T05-missing": {
+      "titleOrFieldMarker": "时间评估",
+      "group": "deep-entries",
+      "screenshotSha256": "67971fc71ab5fc0a06d6d33ab3f7c46c3f69a3006f3a647ee69f591eb9ac0788"
+    },
+    "A_RESULT-missing": {
+      "titleOrFieldMarker": "时间评估",
+      "group": "deep-entries",
+      "screenshotSha256": "cefe7a069c935ffe228dbd50b725cc253a08229f223de09a8bdd812a521e54b8"
+    }
+  }
+}
