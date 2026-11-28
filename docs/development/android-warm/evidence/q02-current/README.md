@@ -9,3 +9,17 @@
 - [探索四页已有同候选证据](../ui-90/explore-22-current/closure.md)，包含双档聊天、工作目标、评估、PNG 和系统回程。全页同场对照及可访问性仍按 #41 执行。
 
 当前这一笔仅覆盖物理逐站分路径和上述模拟器检查。完整旅行样例、其他真机签收和逐页、逐控件回执尚未完成。应用真实地理底图的 PNG 发行条件仍由 #35 跟踪。
+
+## vivo 三条旅行样例
+
+三条都使用本页 APK，通过正常入口编辑停留、查询真实高德 Web 道路、计算评估、导出 PNG、保存到相册、打开系统分享并返回。在高德 App 核对公开地点预填，返回保留活动；冷启动后读回同一工作区字节。走单点的三条样例与上面逐站回程分开计。分享打开系统选择器后关闭。三张相册图与各自原 PNG 相同。三条测试还原原工作区。[完整回执](vivo-three-journeys.json)
+
+| 样例 | 实际估时回合 | 证据 |
+| --- | --- | --- |
+| 水岸与朝阳公园 | 步行 275 秒、驾车 834 秒、骑行 2789 秒 | [编辑](vivo-1-01-actual-edit-saved.png) · [评估](vivo-1-02-real-estimates-result.png) · [长图](vivo-1-03-real-export-preview.png) · [相册](vivo-1-04-album-receipt.png) · [地图回程](vivo-1-06-map-return.png) |
+| 公园与天坛 | 驾车 851、2167、3766 秒 | [编辑](vivo-2-01-actual-edit-saved.png) · [评估](vivo-2-02-real-estimates-result.png) · [长图](vivo-2-03-real-export-preview.png) · [相册](vivo-2-04-album-receipt.png) · [地图回程](vivo-2-06-map-return.png) |
+| 天坛与河岸 | 公交 4609 秒、步行 275 和 2200 秒 | [编辑](vivo-3-01-actual-edit-saved.png) · [评估](vivo-3-02-real-estimates-result.png) · [长图](vivo-3-03-real-export-preview.png) · [相册](vivo-3-04-album-receipt.png) · [地图回程](vivo-3-06-map-return.png) |
+
+[同包下载](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261128-1909b67)的资产 SHA-256 与两端安装件一致。Android 15 标准包补验了两档行程库和管理的 22 项实际交互，使用两个行程核对日期归属、删除目标、取消、导入和设置等来回。[结果](emulator-library.json)
+
+320dp／200% 的 T05 封面存在一个标题孤字和一个地点单位孤字，已回 [#65](https://github.com/JunyeFu/Travel-with-me/issues/65)。[当前候选修前实图](../ui-90/explore-22-current/320-final-T05.png) · [原型大字示意](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=759-7313)

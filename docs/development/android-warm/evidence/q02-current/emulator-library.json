@@ -1,0 +1,56 @@
+[
+  {
+    "scope": "card119-library-final",
+    "profile": "360-100",
+    "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+    "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+    "checks": [
+      "createAndImportReturnToLibrary",
+      "cancelPreservesIndependentSelection",
+      "deleteOtherKeepsCurrentTrip",
+      "management returns through library settings"
+    ]
+  },
+  {
+    "scope": "card119-library-final",
+    "profile": "320-200",
+    "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+    "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+    "checks": [
+      "createAndImportReturnToLibrary",
+      "cancelPreservesIndependentSelection",
+      "deleteOtherKeepsCurrentTrip",
+      "management returns through library settings"
+    ]
+  },
+  {
+    "scope": "card119-final",
+    "profile": "360-100",
+    "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+    "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+    "checks": [
+      "exactDay4AndBothReturnControls",
+      "renameKeepsDayIdentity",
+      "removedDayEventsTransferredAndParentRetained",
+      "hangzhouAssessmentSettingsUseActualTripAndDay",
+      "toolSubpagesReturnToTools",
+      "cancelPreservesWorkspaceAndManagement",
+      "explicitDeleteOnlyNamedTrip"
+    ]
+  },
+  {
+    "scope": "card119-final",
+    "profile": "320-200",
+    "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+    "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+    "checks": [
+      "exactDay4AndBothReturnControls",
+      "renameKeepsDayIdentity",
+      "removedDayEventsTransferredAndParentRetained",
+      "hangzhouAssessmentSettingsUseActualTripAndDay",
+      "toolSubpagesReturnToTools",
+      "cancelPreservesWorkspaceAndManagement",
+      "explicitDeleteOnlyNamedTrip"
+    ]
+  }
+]
