@@ -26,6 +26,7 @@ A_EXPORT保存或R08保存入口。关闭X收起本层；返回会话到R08。
 | --- | --- | --- | --- |
 | A_SAVED.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2126) |
 | A_SAVED.return | 返回会话 | 进入R08，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2119) |
+| A_SAVED.share | 回执左上角分享图标 | 分享当前已保存文件。退出分享回到这张回执，再按原路径关闭或返回会话。 | [预览来源](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=824-7406) · [会话来源](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=824-7412) · [文件位置回执](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=824-7418) |
 
 ## 审图范围与复刻约束
 
