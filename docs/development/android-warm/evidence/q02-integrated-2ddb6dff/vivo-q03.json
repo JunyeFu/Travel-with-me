@@ -1,0 +1,76 @@
+{
+  "issue": 42,
+  "source": "3c97e346f14449e0d2d556f9f681a331c6d7d12c",
+  "apkSha256": "2ddb6dff6d2eb9bda3c37c6c2c9527a93df6b83146b5be01df7deb47fb120b50",
+  "variant": "debug",
+  "device": "vivo V2055A",
+  "api": 34,
+  "stages": {
+    "offlineEditAndColdRestart": {
+      "status": "passed",
+      "minutes": 30,
+      "coldRestart": "am force-stop followed by normal MainActivity launch",
+      "workspaceBytesEqual": true
+    },
+    "offlineLongImage": {
+      "status": "passed",
+      "width": 900,
+      "height": 1024,
+      "bytes": 48714,
+      "sha256": "2a4dfef6e98b77ce1de4a5b2bf8af9035c91eee3cb01b0d477dfb50b36d333c8",
+      "openedGeneratedPreview": true
+    },
+    "nativeAmapSearch": {
+      "status": "passed",
+      "query": "SOLANA",
+      "visibleCandidate": "SOLANA蓝色港湾"
+    },
+    "nativeAmapRoute": {
+      "status": "passed",
+      "mode": [
+        "driving",
+        "driving",
+        "driving"
+      ],
+      "seconds": [
+        137,
+        918,
+        1425
+      ]
+    },
+    "nativeDeepSeekExplore": {
+      "status": "passed",
+      "tool": "getTrip",
+      "state": "completed",
+      "activityTitleMatched": true
+    }
+  },
+  "hostPortsChecked": [
+    8080,
+    8193
+  ],
+  "emptyHostListenersAndAdbReverse": [
+    "before-install",
+    "offline",
+    "search",
+    "route",
+    "explore",
+    "after-online-tests"
+  ],
+  "offlineNetwork": {
+    "wifi": false,
+    "mobileData": false,
+    "activeDefaultNetwork": false,
+    "adbTransport": "USB"
+  },
+  "onlineNetwork": {
+    "wifi": true,
+    "mobileData": false,
+    "adbTransport": "USB"
+  },
+  "ownerFilesRestored": true,
+  "credentialsUnchanged": true,
+  "displayPreferencesRestored": true,
+  "priorApkRestored": true,
+  "wifiRestored": true
+}

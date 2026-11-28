@@ -1,0 +1,41 @@
+{
+  "source": "3c97e346f14449e0d2d556f9f681a331c6d7d12c",
+  "sourceTree": "6b2ac100df6651b5b28743cd13508ccb67969cb1",
+  "package": "me.travel.journal",
+  "artifacts": {
+    "debug": {
+      "sha256": "2ddb6dff6d2eb9bda3c37c6c2c9527a93df6b83146b5be01df7deb47fb120b50",
+      "validArchive": true,
+      "defaultExportAssets": true
+    },
+    "unsignedRelease": {
+      "sha256": "fd57d11d82769e4182c31e98af32cb9ccec832a78752d54bc2a95013888a8cce",
+      "validArchive": true,
+      "defaultExportAssets": true
+    }
+  },
+  "releaseInspection": {
+    "minApi": 26,
+    "targetApi": 34,
+    "oldStoragePermissionMaxApi": 28,
+    "noLocationCameraAudioOrMediaPermissions": true,
+    "fileProviderExported": false,
+    "osAutobackupEnabled": false,
+    "debuggableOrTestOnly": false,
+    "testInstrumentationAndProbeClassesAbsent": true,
+    "exportedComponents": [
+      "me.travel.journal.MainActivity",
+      "androidx.profileinstaller.ProfileInstallReceiver (android.permission.DUMP)"
+    ]
+  },
+  "buildGates": {
+    "packageReleaseOffline": "passed",
+    "assembleReleaseOffline": "lintVitalAnalyzeRelease could not resolve six 31.7.0 lint jars from offline cache",
+    "assembleReleaseOnline": {
+      "status": "lintVitalAnalyzeRelease failed; downloads timed out at Google Maven",
+      "version": "31.7.0",
+      "timedOutArtifacts": ["lint-checks", "lint-api", "intellij-core", "kotlin-compiler", "uast"]
+    },
+    "signature": "unsigned; apksigner does not verify"
+  }
+}

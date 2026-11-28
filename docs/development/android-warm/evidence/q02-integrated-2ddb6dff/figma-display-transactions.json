@@ -1,0 +1,157 @@
+{
+  "method": "Execute the persisted reactions of the exact Figma nodes against controlled variable state",
+  "file": "p0ZtgkFgjlkdpqworzqkjr",
+  "options": [
+    {
+      "option": "font100",
+      "node": "I279:8418;53923:36682",
+      "previewValue": 1,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "font115",
+      "node": "I279:8418;53923:36683",
+      "previewValue": 1.149999976158142,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "font130",
+      "node": "I279:8418;53923:36684",
+      "previewValue": 1.2999999523162842,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "height64",
+      "node": "I279:8426;53923:36682",
+      "previewValue": 149.5111083984375,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "height76",
+      "node": "I279:8426;53923:36683",
+      "previewValue": 177.54444885253906,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "height88",
+      "node": "I279:8426;53923:36684",
+      "previewValue": 205.57777404785156,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "hgap12",
+      "node": "I279:8430;53923:36683",
+      "previewValue": 28.03333282470703,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "hgap16",
+      "node": "I279:8430;53923:36684",
+      "previewValue": 37.377777099609375,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "hgap8",
+      "node": "I279:8430;53923:36682",
+      "previewValue": 18.688888549804688,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "vgap12",
+      "node": "I279:8434;53923:36683",
+      "previewValue": 28.03333282470703,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "vgap16",
+      "node": "I279:8434;53923:36684",
+      "previewValue": 37.377777099609375,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "vgap8",
+      "node": "I279:8434;53923:36682",
+      "previewValue": 18.688888549804688,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "width100",
+      "node": "I279:8422;53923:36684",
+      "previewValue": 100,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "width88",
+      "node": "I279:8422;53923:36682",
+      "previewValue": 88,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    },
+    {
+      "option": "width94",
+      "node": "I279:8422;53923:36683",
+      "previewValue": 94,
+      "exclusive": true,
+      "formalWritesBeforeApply": 0,
+      "applied": true
+    }
+  ],
+  "transactions": [
+    {
+      "entry": "264:3156",
+      "destination": "279:8400",
+      "cancelReturnsCaller": true,
+      "resetDraftOnly": true,
+      "applyBack": true
+    },
+    {
+      "entry": "279:3979",
+      "destination": "279:8400",
+      "cancelReturnsCaller": true,
+      "resetDraftOnly": true,
+      "applyBack": true
+    },
+    {
+      "entry": "279:8455",
+      "destination": "279:8400",
+      "cancelReturnsCaller": true,
+      "resetDraftOnly": true,
+      "applyBack": true
+    }
+  ],
+  "appliedVariables": 30,
+  "previewBindings": {
+    "itemSpacing": "草稿/gapH",
+    "paddingTop": "草稿/cardPadV",
+    "paddingBottom": "草稿/cardPadV",
+    "width": "草稿/contentCardWidth",
+    "minHeight": "草稿/cardMinHeight"
+  }
+}
