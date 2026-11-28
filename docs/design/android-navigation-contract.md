@@ -192,7 +192,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | C07.adjust | 调整安排 | A_ADJUST | NAVIGATE，按同一会话草稿 ID 打开封面和概要，原生选封面及采用确认回此页 |
 | C07.attach | 添加附件 | A_ATTACH | 覆盖创建会话，保留输入与列表位置。 |
 | C07.input | 消息输入 | C07 原位键盘 | 返回先收键盘，保留草稿和上下文。 |
-| C07.send | 发送评估与导出请求 | R08 | NAVIGATE； |
+| C07.send | 发送 | 当前会话 | 草稿为空禁用。缺目标打开选择器。目标有效时发送，流式期间显示「停止」。 |
 | C07.nav.trip | 行程 | H01 | NAVIGATE； |
 | C07.nav.map | 地图 | M02 | NAVIGATE； |
 | C07.nav.explore | 探索 | C07 | NAVIGATE； |
@@ -206,7 +206,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | R08.share | 分享长图 | A_SHARE | NAVIGATE； |
 | R08.attach | 添加附件 | A_ATTACH | 覆盖结果会话，保留结果卡、输入与列表位置。 |
 | R08.input | 消息输入 | R08 原位键盘 | 返回先收键盘，保留草稿、评估卡与文件卡。 |
-| R08.send | 发送新请求 | C07 | NAVIGATE； |
+| R08.send | 发送 | 当前会话 | 草稿为空禁用。缺目标打开选择器。目标有效时发送，保留原结果卡。 |
 | R08.nav.trip | 行程 | H01 | NAVIGATE； |
 | R08.nav.map | 地图 | M02 | NAVIGATE； |
 | R08.nav.explore | 探索 | C07 | NAVIGATE； |
@@ -355,6 +355,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_COMPOSE.trip | 创建四日行程 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
 | A_COMPOSE.assess | 评估并导出 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
 | A_COMPOSE.target | 工作目标 | A_COMPOSE_TARGET | 取消或应用后回原会话。照片入口回附件面板，保留文字草稿。 |
+| A_COMPOSE.send | 发送 | 当前会话 | 纸飞机触区 48dp。空草稿禁用。目标有效后发送，原型分别展示创建和评估示例结果。 |
 | A_EXPORT.back | 返回／取消 | BACK | BACK； |
 | A_EXPORT.save | 保存图片 | A_SAVED | NAVIGATE； |
 | A_EXPORT.share | 分享长图 | A_SHARE | NAVIGATE； |

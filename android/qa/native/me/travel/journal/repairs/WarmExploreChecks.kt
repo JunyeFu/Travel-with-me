@@ -582,6 +582,9 @@ object WarmExploreChecks {
                 until { streamed.vm.state.conversationId == assessmentId }
                 val toolInput = obj("tripId" to "trip", "dayId" to "day")
                 val assessmentCard = streamed.call("evaluateDay", toolInput)
+                val assessed = exploreCardContent(streamed.conversation(), currentAssessmentCard(assessmentCard, streamed.assessment))
+                check("live-assessment-title-identifies-day-and-status", assessed.title == "Day 1 · 时间安排合理" &&
+                    assessed.assessmentStatus == "within-window" && assessed.fields.none { it.label == "结果" })
                 val metricLabels = listOf("预计结束", "目标结束", "可用余量")
                 until { visibleBounds("11:00") != null && metricLabels.all { visibleBounds(it) != null } }
                 val metrics = metricLabels.map { requireNotNull(visibleBounds(it)) }

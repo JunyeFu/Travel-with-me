@@ -13,7 +13,8 @@ import org.json.JSONObject
 
 enum class ExploreCardKind { trip, draft, candidate, change, cover, detail, transport, assessment, file, navigation, settings, confirmation, status }
 data class ExploreField(val label: String, val value: String, val assessmentMetric: Boolean = false)
-data class ExploreCardContent(val kind: ExploreCardKind, val title: String, val fields: List<ExploreField>, val assetId: String? = null)
+data class ExploreCardContent(val kind: ExploreCardKind, val title: String, val fields: List<ExploreField>,
+    val assetId: String? = null, val assessmentStatus: String? = null)
 fun exploreAvatar(profile: JSONObject?): String? = profile.profileAvatarAssetId()
 
 /** Re-read the same actual IDs; an old saved latest=true is not a current assessment. Archive data stays intact. */
@@ -22,7 +23,8 @@ fun currentAssessmentCard(card: ConversationCard, service: DayPlanService): Conv
     val data = root.optJSONObject("data") ?: return card
     if (data.isNull("tripId")) return card
     val value = service.evaluateDay(data.getString("tripId"), if (data.isNull("dayId")) null else data.getString("dayId"))
-    return card.copy(dataJson = JSONObject().put("status", "completed").put("data", value.toJson()).toString())
+    val visibleData = value.toJson().put("dayNumber", value.dayNumber ?: JSONObject.NULL)
+    return card.copy(dataJson = JSONObject().put("status", "completed").put("data", visibleData).toString())
 }
 sealed interface ExploreEntry {
     val id: String
@@ -91,6 +93,11 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
         name.startsWith("update") || name.startsWith("add") || name.startsWith("remove") || name in setOf("moveEvent", "setCurrentEventStay", "deleteTrip") -> ExploreCardKind.change
         else -> ExploreCardKind.status
     }
+    val assessmentStatus = data.optString("status").takeIf {
+        kind == ExploreCardKind.assessment && data.optString("availability") == "available" &&
+            data.optBoolean("latest") && it in setOf("within-window", "possible-overrun", "overrun")
+    }
+    val hasConflicts = (data.optJSONArray("conflicts")?.length() ?: 0) > 0
     val title = when (kind) {
         ExploreCardKind.trip -> adoptedTrip?.getString("title") ?: text("title") ?: "行程"
         ExploreCardKind.draft -> draft?.getString("title") ?: "行程文本"
@@ -99,7 +106,16 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
         ExploreCardKind.cover -> if (name == "requestPhotoSelection") "照片附件" else "照片"
         ExploreCardKind.detail -> "自定义详情"
         ExploreCardKind.transport -> "停留与交通"
-        ExploreCardKind.assessment -> "时间评估"
+        ExploreCardKind.assessment -> {
+            val verdict = when (assessmentStatus) {
+                "within-window" -> if (hasConflicts) "终点可按时抵达" else "时间安排合理"
+                "possible-overrun" -> "可能超时"
+                "overrun" -> "超时"
+                else -> "时间评估"
+            }
+            val day = data.optInt("dayNumber")
+            if (day > 0 && assessmentStatus != null) "Day $day · $verdict" else verdict
+        }
         ExploreCardKind.file -> "行程文件"
         ExploreCardKind.navigation -> "高德路线"
         ExploreCardKind.settings -> "设置"
@@ -133,9 +149,8 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
     } else if (status in setOf("failed", "save_failed", "invalid_input")) {
         fields += ExploreField("结果", root.optString("message").ifBlank { "本次操作未完成" })
     } else if (kind == ExploreCardKind.assessment) {
-        val complete = data.optString("availability") == "available" && data.optBoolean("latest") && data.optString("status") != "incomplete"
-        add("结果", "summary")
-        if (complete) {
+        if (assessmentStatus == null || hasConflicts) add("结果", "summary")
+        if (assessmentStatus != null) {
             data.optJSONArray("completionSeconds")?.let {
                 val earliest = dayClock(it.getDouble(0))
                 val latest = dayClock(it.getDouble(1))
@@ -197,7 +212,7 @@ fun exploreCardContent(conversation: Conversation, card: ConversationCard,
         adoptedTrip.getJSONArray("unscheduled").takeIf { it.length() > 0 }?.let { showActivities("未排期", it) }
     }
     val asset = if (draftView != null) draftView.draftCoverAssetId else text("coverAssetId") ?: text("assetId")
-    return ExploreCardContent(kind, title, fields, asset)
+    return ExploreCardContent(kind, title, fields, asset, assessmentStatus)
 }
 
 private fun durationRange(lo: Double, hi: Double): String {

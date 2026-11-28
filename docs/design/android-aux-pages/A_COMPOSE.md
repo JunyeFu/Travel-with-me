@@ -34,6 +34,7 @@
 | A_COMPOSE.trip | 创建四日行程 | 填入创建建议并打开键盘。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5790) |
 | A_COMPOSE.assess | 评估并导出 | 填入评估建议并打开键盘。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5791) |
 | A_COMPOSE.target | 工作目标 | 确认所选行程或全局任务，然后回原界面。 | [状态](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=740-7235) |
+| A_COMPOSE.send | 发送 | 纸飞机触区 48dp。草稿为空时禁用；有工作目标时在当前会话发送。 | [页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785) |
 
 ## 审图范围与复刻约束
 

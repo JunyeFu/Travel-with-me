@@ -228,8 +228,9 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
             WarmInput(s.input, model::input, "输入消息", Modifier.weight(1f).focusRequester(inputFocus).testTag("explore-input"),
                 enabled = conversation != null && !workspaceBusy, maxLines = 3)
             if (running) WarmActionButton("停止", model::stop, enabled = !controlsLocked)
-            else WarmActionButton("发送", { requireTarget { model.send(modelId) } },
-                enabled = !controlsLocked && s.input.isNotBlank() && conversation != null)
+            else WarmIconButton(ChatIcons.send, "发送", { requireTarget { model.send(modelId) } },
+                enabled = !controlsLocked && s.input.isNotBlank() && conversation != null,
+                tint = MaterialTheme.colorScheme.primary)
         }
     }
     if (s.sheet == ExploreSheet.attachments && !choosingTarget) ExploreAttachments(
@@ -380,5 +381,10 @@ internal fun ExploreAsset(assetId: String?, assets: AssetStore, modifier: Modifi
 private object ChatIcons {
     private fun icon(name: String, draw: androidx.compose.ui.graphics.vector.PathBuilder.() -> Unit): ImageVector =
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply { path(fill = null, stroke = androidx.compose.ui.graphics.SolidColor(Color.Black), strokeLineWidth = 1.8f, pathBuilder = draw) }.build()
+
+    val send = icon("send") {
+        moveTo(3f, 3f); lineTo(21f, 12f); lineTo(3f, 21f); lineTo(6f, 12f); close()
+        moveTo(6f, 12f); lineTo(21f, 12f)
+    }
     val history = icon("history") { moveTo(3f, 11f); curveTo(3f, 6f, 7f, 3f, 12f, 3f); curveTo(17f, 3f, 21f, 7f, 21f, 12f); curveTo(21f, 17f, 17f, 21f, 12f, 21f); curveTo(8f, 21f, 5f, 19f, 4f, 16f); moveTo(3f, 5f); lineTo(3f, 11f); lineTo(8f, 11f); moveTo(12f, 7f); lineTo(12f, 12f); lineTo(16f, 14f) }
 }
