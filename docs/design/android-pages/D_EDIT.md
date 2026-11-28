@@ -38,13 +38,13 @@
 
 入口：展示态点击自定义行、图标库选择第一条。
 
-返回：返回原始行程或地图；保留已提交自定义信息。
+返回：先收起编辑并回到同一地点的展示态。再点返回才回到原行程、地图或停留页。
 
 ## 每个按钮与可交互区域
 
 | 控件ID | 标签／区域 | 原始页面 | 目的页／动作 | 打开方式与状态 |
 | --- | --- | --- | --- | --- |
-| D_EDIT.back | 返回 | D_EDIT | H01／M02 | BACK；按detailOrigin返回打开详情的根页 |
+| D_EDIT.back | 返回 | D_EDIT | D_SHOW | BACK；退出本次编辑并保留此前已提交的自定义信息 |
 | D_EDIT.edit | 编辑地点 | D_EDIT | E04 | NAVIGATE |
 | D_EDIT.location | 位置地图 | D_EDIT | M02 | NAVIGATE |
 | D_EDIT.icon | 自定义图标 | D_EDIT | A_ICONS | NAVIGATE；iconTarget=first；仅修改第一条图标 |

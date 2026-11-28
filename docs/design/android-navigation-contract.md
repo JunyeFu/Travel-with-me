@@ -111,7 +111,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | M02.nav.explore | 探索 | C07 | NAVIGATE； |
 | M02.nav.library | 行程库 | L06 | NAVIGATE； |
 | M02.routes | 路线 | A_NAV | NAVIGATE；打开独立整天路线面板，保留当前行程／日期 |
-| D_EDIT.back | 返回 | BACK | BACK； |
+| D_EDIT.back | 返回 | D_SHOW | BACK；先结束该行编辑，显示同一地点的已保存信息 |
 | D_EDIT.edit | 编辑地点 | E04 | NAVIGATE； |
 | D_EDIT.location | 位置地图 | M02 | NAVIGATE； |
 | D_EDIT.icon | 自定义图标 | A_ICONS | NAVIGATE；iconTarget=first；仅修改第一条图标 |
@@ -119,7 +119,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | D_EDIT.value | 自定义内容输入框 | A_CUSTOM | NAVIGATE；customTarget=first；从第一条内容载入草稿 |
 | D_EDIT.blank | 空白处收起输入框 | D_SHOW | NAVIGATE； |
 | D_EDIT.add | 新增自定义信息 | A_ICONS | NAVIGATE；iconTarget=second；新增第二条自定义 |
-| D_SHOW.back | 返回 | BACK | BACK； |
+| D_SHOW.back | 返回 | H01／M02／S05 | BACK；返回打开详情的来源并保留上下文 |
 | D_SHOW.edit | 编辑 | E04 | NAVIGATE； |
 | D_SHOW.location | 地图内容 | M02 | NAVIGATE； |
 | D_SHOW.custom1 | 门票图标或文字 | D_EDIT | NAVIGATE； |
