@@ -22,4 +22,4 @@ Android 导出复用同一个 `ArtifactActions.renderLongImage`。手动与探�
 
 Figma 的批准页为 [长图预览](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2168)、[已保存](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2199) 和 [分享](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=7-2224)。Figma 展示静态河岸样例，候选按所选全部活动取景且显示所存时间。文件名、实际写入回执、系统分享和原生安全区由设备验证。归档按构建摘要区分早期样机、北京地区包候选与默认候选。
 
-R08 原卡直接保存时，回执覆盖原会话。手动导出及已有文件预览的后续操作保留长图作为背板。核对中另记录两项视觉差异。Figma 上的保存和分享节点需补原生分享入口变体。超长文件名在分享面板会折行，仍需检查扩展名的换行位置。两项与正式底图一起留在 #35 视觉验收范围。
+R08 原卡直接保存时，回执覆盖原会话。手动导出及已有文件预览的后续操作保留长图作为背板。保存与分享的原生入口变体和超长文件名后缀换行见[本轮复验](share-followup.md)。正式发行地区的底图覆盖、公开使用条件和正式图面签收继续由 #35 跟踪。

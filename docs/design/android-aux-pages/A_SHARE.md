@@ -11,7 +11,8 @@
 
 ## 状态与交互
 
-- 复制作用于当前行程／文件信息并呈现复制反馈；原型仅切换反馈变量，真实剪贴板和系统分享待开发。
+- 复制当前行程或文件的分享信息并显示反馈。复制行右侧的独立图标打开系统分享，取消系统分享时回到本面板。原型以可取消的系统选择器示意回程。
+- 文件名可以换行。`.png`、`.json` 和 `.zip` 后缀整体换行，复制、无障碍朗读和系统操作使用原文件名。
 - 背景使用当前真实调用页，不复刻AI更换的Day3行程。
 
 ## 入口与返回
@@ -25,7 +26,8 @@
 | 控件ID | 可见区域 | 设计动作与返回 | Figma触区 |
 | --- | --- | --- | --- |
 | A_SHARE.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2319) |
-| A_SHARE.copy | 复制分享信息 | 本页展示复制反馈变量；原生实际复制当前分享信息待实现。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2286) |
+| A_SHARE.copy | 复制分享信息 | 复制当前文件的原名与来源，在本面板显示已复制。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6894) |
+| A_SHARE.system | 复制行右侧的分享图标 | 打开 Android 系统选择器，关闭选择器回本面板。 | [分享入口](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=824-7424) · [系统选择器示意](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=824-7321) |
 | A_SHARE.done | 完成 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=45-2315) |
 
 ## 审图范围与复刻约束
