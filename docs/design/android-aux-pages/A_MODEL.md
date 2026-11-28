@@ -4,7 +4,7 @@
 
 ## 布局与信息层级
 
-- 单一「模型」顶栏，正文为有轮廓的模型 ID 输入，下面是「不选择模型」，底部是「保存模型ID」。
+- 单一「模型」顶栏，正文为有轮廓的模型 ID 输入，下面是「不选择模型」，底部是「保存模型ID」。输入框的默认描边使用 `field/outline`（`#9B8A7A`），与 Android 的共享表单组件一致。[当前 Figma 画板](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7127)
 
 统一采用841×1870原生排版；云雾白#F5F7F6、暖灰、陶土橙，Noto Sans SC。顶栏20sp，正文16sp，辅助14sp，操作触区至少48dp；页面或面板只保留一个标题。
 
