@@ -18,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -403,6 +404,11 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         }
     }
     @Composable fun exploreContent(caller: JournalRoute? = null) {
+        val keyboard = LocalSoftwareKeyboardController.current
+        BackHandler(exploreImeVisible) {
+            keyboard?.hide()
+            chatFocus.clearFocus()
+        }
         DisposableEffect(explore) { onDispose { explore.leavePresentation() } }
         ExploreChatPage(explore, model.conversationActions, model.agent, model.toolRegistry, model.profiles,
             model.preferences, model.media, model.assets, model.workspace, model.dayPlanService,

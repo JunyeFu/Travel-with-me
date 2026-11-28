@@ -1,0 +1,75 @@
+{
+  "id": "Q02-EXPLORE-001",
+  "status": "root and original-source regression verified",
+  "issue": 41,
+  "originalIssue": 22,
+  "page": "A_COMPOSE",
+  "beforeApk": "99f6ab5984cfdda9737b4099e68e06c3880076743bdbee1c67d93ae82e8e342d",
+  "afterApk": "5a3f5518880a394570679d8691fee16d7c9f4a77afd7dff4db0a6fa9e059e6e0",
+  "beforeObservation": "输入法工具栏可见，首次系统返回退出探索",
+  "requirement": "系统返回先关闭输入法并留在同一会话，保留未发送草稿",
+  "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785",
+  "native": "android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt",
+  "rootChecks": [
+    {
+      "widthDp": 360,
+      "systemFontScale": 1,
+      "cases": [
+        {
+          "suggestion": "评估并导出",
+          "focusedUnsentDraft": true,
+          "systemImeShown": true,
+          "firstBackSameConversation": true,
+          "imeWindowAfterFirstBack": false,
+          "nothingSent": true,
+          "sameConversationId": true,
+          "secondBackLeavesExplore": true
+        },
+        {
+          "suggestion": "创建四日行程",
+          "focusedUnsentDraft": true,
+          "systemImeShown": true,
+          "firstBackSameConversation": true,
+          "imeWindowAfterFirstBack": false,
+          "nothingSent": true,
+          "sameConversationId": true,
+          "secondBackLeavesExplore": true
+        }
+      ]
+    },
+    {
+      "widthDp": 320,
+      "systemFontScale": 2,
+      "cases": [
+        {
+          "suggestion": "评估并导出",
+          "focusedUnsentDraft": true,
+          "systemImeShown": true,
+          "firstBackSameConversation": true,
+          "imeWindowAfterFirstBack": false,
+          "nothingSent": true,
+          "sameConversationId": true,
+          "secondBackLeavesExplore": true
+        },
+        {
+          "suggestion": "创建四日行程",
+          "focusedUnsentDraft": true,
+          "systemImeShown": true,
+          "firstBackSameConversation": true,
+          "imeWindowAfterFirstBack": false,
+          "nothingSent": true,
+          "sameConversationId": true,
+          "secondBackLeavesExplore": true
+        }
+      ]
+    }
+  ],
+  "libraryHandoffCheck": {
+    "widthDp": 360,
+    "systemFontScale": 1,
+    "firstBackSameConversation": true,
+    "attachmentBackKeepsDraft": true,
+    "secondPageBackReturnedToLibrary": true,
+    "nothingSent": true
+  }
+}

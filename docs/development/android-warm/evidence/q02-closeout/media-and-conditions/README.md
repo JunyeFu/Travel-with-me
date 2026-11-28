@@ -13,3 +13,5 @@
 | 探索输入 | [新会话入口](A_COMPOSE.png) 可达。 [快捷建议填入并聚焦](compose-after-suggestion.png) 后，硬件键盘工具栏可见，首次系统返回 [离开探索](follow-up-compose.png)。独立登记交互缺陷，原卡 #22。 |
 
 实际供应商请求、系统安装、模型网络生成和地图底图发行分别沿原卡证据验收。应用当前采用无地区包默认导出。
+
+[探索键盘回程的 Kotlin 修复与双档实测](../explore-keyboard-back/README.md)
