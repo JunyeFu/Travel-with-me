@@ -37,8 +37,11 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -272,30 +275,68 @@ fun SettingsHost(
                 SettingsFeedback(model.message)
             }
         }
-        SettingsPage.K10 -> WarmFormPage("服务配置", modifier, onBack = ::back, actions = {
-            WarmActionButton("完成配置", ::back, Modifier.fillMaxWidth())
+        SettingsPage.K10 -> WarmFormPage("服务配置", modifier, onBack = ::back, horizontalPadding = 12.dp, actions = {
+            WarmActionButton("完成配置", ::back, Modifier.fillMaxWidth().heightIn(min = 48.dp))
         }) {
-            Text("使用你自己的服务Key，凭据保存在本机安全存储中。", style = MaterialTheme.typography.bodySmall)
+            Text("使用你自己的 API Key", style = MaterialTheme.typography.titleSmall)
+            Text("我们不提供 API 服务。凭据仅保存在本机。", style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
             Provider.entries.forEach { provider ->
-                WarmCard {
-                    Text(providerLabel(provider), style = MaterialTheme.typography.titleSmall)
-                    Text(credentialText(states[provider]), style = MaterialTheme.typography.bodySmall)
-                    WarmActionButton("配置${providerLabel(provider)} Key", { model.openKey(provider) }, style = WarmActionStyle.tonal)
-                    if (provider == Provider.DeepSeek) WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" }, onClick = { scope.launch { model.openModel() } })
-                    if (provider == Provider.AMapSdk) {
-                        Text(sdkText(states[provider], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)), style = MaterialTheme.typography.bodySmall)
-                        WarmActionButton("绑定信息与地图验证", model::openSdk, style = WarmActionStyle.text)
-                    } else WarmActionButton("测试${providerLabel(provider)}", { model.openTest(provider) }, style = WarmActionStyle.text)
+                val (heading, keyLabel) = when (provider) {
+                    Provider.DeepSeek -> "DeepSeek" to "API Key"
+                    Provider.AMapWeb -> "高德 · Web 服务" to "Web 服务 Key"
+                    Provider.AMapSdk -> "高德 · Android SDK" to "Android SDK Key"
+                }
+                val status = when (states[provider]) {
+                    CredentialState.Configured -> "已配置 · 编辑"
+                    CredentialState.RequiresConfiguration -> "无法读取 · 重新填写"
+                    else -> "未配置 · 填写"
+                }
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(heading, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                    WarmInput(status, {}, keyLabel, onOpen = { model.openKey(provider) }, minHeight = 56.dp)
+                    when (provider) {
+                        Provider.DeepSeek -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilledTonalButton({ scope.launch { model.openModel() } },
+                                Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = "模型ID" },
+                                contentPadding = PaddingValues(horizontal = 10.dp)) {
+                                Text(selectedModel.ifBlank { "选择模型" }, Modifier.weight(1f, fill = false),
+                                    style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Icon(WarmIcons.chevron, null, Modifier.size(18.dp))
+                            }
+                            WarmActionButton("测试连接", { model.openTest(provider) },
+                                Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = "测试DeepSeek" },
+                                style = WarmActionStyle.tonal, horizontalPadding = 10.dp)
+                        }
+                        Provider.AMapWeb -> WarmActionButton("测试地图服务", { model.openTest(provider) },
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp), style = WarmActionStyle.tonal)
+                        Provider.AMapSdk -> {
+                            WarmActionButton("绑定信息与地图验证", model::openSdk,
+                                Modifier.heightIn(min = 48.dp), style = WarmActionStyle.text, horizontalPadding = 0.dp)
+                            if (states[provider] == CredentialState.Configured) {
+                                Text(sdkText(states[provider], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)),
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
                 }
             }
             WarmActionButton("管理或重置服务凭据", model::openCredentialOverview, style = WarmActionStyle.text)
         }
         SettingsPage.A_KEY -> key(model.keyProvider) { ServiceSettings(ctx, model.credentials, ::back, model.keyProvider) }
-        SettingsPage.A_MODEL -> WarmFormPage("模型", modifier, onBack = ::back, actions = {
+        SettingsPage.A_MODEL -> WarmFormPage("模型", modifier, onBack = ::back, centerTitle = true, horizontalPadding = 12.dp, actions = {
             WarmActionButton("保存模型ID", { scope.launch { model.saveModel() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
         }) {
             WarmInput(model.modelDraft, model::updateModel, "DeepSeek模型ID", enabled = !model.busy, singleLine = true)
-            WarmActionButton("清除模型选择", { model.updateModel("") }, enabled = !model.busy, style = WarmActionStyle.text)
+            OutlinedButton(onClick = {
+                model.updateModel("")
+                scope.launch { model.saveModel() }
+            }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !model.busy,
+                shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.surface,
+                    contentColor = MaterialTheme.colorScheme.onSurface)) {
+                Text("不选择模型", style = MaterialTheme.typography.labelLarge)
+            }
             SettingsFeedback(model.message)
         }
         SettingsPage.A_DISPLAY -> model.displayDraft?.let { draft -> WarmTheme(draft, reduceMotion = LocalReduceMotion.current) {
@@ -318,12 +359,28 @@ fun SettingsHost(
             val shown = if (test.phase == TestPhase.Running) test else prerequisite ?: test
             val needsKey = shown.phase == TestPhase.NotConfigured
             val needsModel = shown.phase == TestPhase.NeedsInput && shown.provider == Provider.DeepSeek
-            WarmFormPage("连接测试", modifier, onBack = ::back, actions = {
-                if (shown.phase == TestPhase.Running) WarmActionButton("取消测试", { model.cancelTest() }, Modifier.fillMaxWidth(), style = WarmActionStyle.tonal)
-                else if (!needsKey && !needsModel) WarmActionButton("开始测试", model::runTest, Modifier.fillMaxWidth(), enabled = prerequisite == null)
+            val testReady = shown.phase == TestPhase.Ready
+            WarmFormPage("连接测试", modifier, onBack = ::back, centerTitle = true, horizontalPadding = 12.dp, actions = {
+                val actionModifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                if (testReady) WarmActionButton("完成", ::back, actionModifier)
+                else if (shown.phase == TestPhase.Running) WarmActionButton("取消测试", { model.cancelTest() },
+                    actionModifier, style = WarmActionStyle.tonal)
+                else if (!needsKey && !needsModel) WarmActionButton("开始测试", model::runTest, actionModifier, enabled = prerequisite == null)
             }) {
-                Text(providerLabel(shown.provider), style = MaterialTheme.typography.titleSmall)
-                if (needsKey || needsModel) {
+                if (testReady) {
+                    Column(Modifier.fillMaxWidth().padding(top = 42.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val colors = MaterialTheme.colorScheme
+                        Icon(WarmIcons.check, null, Modifier.size(48.dp), tint = colors.tertiary)
+                        Text("连接成功", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                        Text(providerLabel(shown.provider), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
+                        shown.resultDetail?.let { detail ->
+                            Text(detail, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+                                textAlign = TextAlign.Center)
+                        }
+                    }
+                } else if (needsKey || needsModel) {
+                    Text(providerLabel(shown.provider), style = MaterialTheme.typography.titleSmall)
                     WarmCard {
                         Text(if (needsKey) "连接前需配置凭据" else "连接前需选择模型", style = MaterialTheme.typography.titleSmall)
                         Text(shown.message, style = MaterialTheme.typography.bodyLarge)
@@ -331,6 +388,7 @@ fun SettingsHost(
                     if (needsKey) WarmActionButton("配置此服务", { model.openKey(shown.provider) }, Modifier.fillMaxWidth())
                     else WarmActionButton("选择模型", { scope.launch { model.openModel() } }, Modifier.fillMaxWidth())
                 } else {
+                    Text(providerLabel(shown.provider), style = MaterialTheme.typography.titleSmall)
                     if (shown.provider == Provider.AMapWeb) WarmInput(model.webQuery, model::updateWebQuery, "地点查询词", enabled = shown.phase != TestPhase.Running)
                     else if (shown.provider == Provider.DeepSeek) WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" })
                     Text(shown.message, style = MaterialTheme.typography.bodyLarge,

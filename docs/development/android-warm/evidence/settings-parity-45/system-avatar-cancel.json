@@ -1,0 +1,18 @@
+{
+  "apkSha256": "8c1b3750351cc8ee49514abbfa75c4cd4d1e39a688ac2bb65cdea57425a52448",
+  "testApkSha256": "ed00ad6db0026c7758cad54c30284d2a2671eacbe95a9c295431a0a440a88ba1",
+  "device": "TravelQa90Api35 Android 15",
+  "probes": {},
+  "avatarRoute": {
+    "systemPickerOpenedForBothRoles": true,
+    "bothCancellationsReturnedToSource": true,
+    "screens": {
+      "P09": "11792dad7b2cb57e74ee2f99ad5d63ecf0783a6ae0e3317a933d79e6aa04fec1",
+      "A_AVATAR": "5a15618c5772b86f034a8137e7436c678bf550923a1e58d0f2440ab878e0d626"
+    }
+  },
+  "normalRouteExceptions": {},
+  "originalPackagesRestored": true,
+  "originalDirectoriesRestored": true,
+  "originalFontScaleRestored": true
+}

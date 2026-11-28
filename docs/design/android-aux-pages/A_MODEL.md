@@ -1,21 +1,20 @@
 # A_MODEL · 模型
 
-设计状态：AI预览已由独立子Agent逐张目视PASS；可编辑Figma复刻已登记。本页描述设计与原型动作，原生输入、持久化、API及真机功能未在本轮实现。
+当前 Figma 和 Android 使用手填模型 ID。原型中的 `deepseek-flash` 是样例数据。Android 以用户确认的值为准，并在连接测试页验证。
 
 ## 布局与信息层级
 
-- 单一“模型”顶栏。只有deepseek-flash列表项与右侧陶土橙选中勾，余下纸白留白。
-- 不添加第二个模型大标题、兼容解释或预览示例文案。
+- 单一「模型」顶栏，正文为有轮廓的模型 ID 输入，下面是「不选择模型」，底部是「保存模型ID」。
 
 统一采用841×1870原生排版；云雾白#F5F7F6、暖灰、陶土橙，Noto Sans SC。顶栏20sp，正文16sp，辅助14sp，操作触区至少48dp；页面或面板只保留一个标题。
 
 ## 状态与交互
 
-- 沿用已有模型字段，仅表达当前选择；本批没有验证模型名称或API可用性。
+- 模型 ID 由用户填写。保存或清除后回原调用来源。返回取消保留先前设置。
 
 ## 入口与返回
 
-K10模型设置。选择回K10，返回取消。
+由服务配置或连接测试进入。关闭后回到实际调用来源。
 
 ## 按钮与可交互区域
 
@@ -24,7 +23,8 @@ K10模型设置。选择回K10，返回取消。
 | 控件ID | 可见区域 | 设计动作与返回 | Figma触区 |
 | --- | --- | --- | --- |
 | A_MODEL.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=44-2046) |
-| A_MODEL.select | deepseek-flash | 选择当前deepseek-flash字段并回K10；不代表接口可用性。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=44-2055) |
+| A_MODEL.save | 保存模型ID | 保存输入并回到实际调用来源。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=936-7618) |
+| A_MODEL.clear | 不选择模型 | 清掉模型选择并回到实际调用来源。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=325-6094) |
 
 ## 审图范围与复刻约束
 
