@@ -1,0 +1,424 @@
+{
+  "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+  "issues": [
+    35,
+    90
+  ],
+  "path": "NAV-19",
+  "candidateUrl": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261129-15e35e4",
+  "payloads": {
+    "standardApkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+    "regionApkSha256": "0bbd48006aa50589ee9e537b3dfb4809439a7d58cb40ec997308ba859b46ec17",
+    "sharedPayloads": 420,
+    "addedAsset": "assets/export-basemap-osm.dat",
+    "addedAssetSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+    "changedCommonPayloads": []
+  },
+  "dataset": {
+    "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+    "sizeBytes": 651607,
+    "sourcePbfSha256": "a7a5626284609fb5ca92eed0bb40838e2c22a86ff4bd04689e9feb094e3e530c",
+    "sourceOutlineSha256": "11d8225f08bda6eeaee9b21337e96d718c66e772a5ce6920d7ebaada72b5422d",
+    "boundsWgs84": [
+      116.31,
+      39.8,
+      116.755,
+      40.03
+    ],
+    "featuresByLayer": {
+      "0": 10397,
+      "1": 6183,
+      "2": 3165,
+      "3": 2347,
+      "4": 1426,
+      "5": 848,
+      "6": 262,
+      "7": 649
+    }
+  },
+  "emulator": {
+    "device": "TravelQa90Api35",
+    "api": 35,
+    "restored": {
+      "restored": true,
+      "originalApk": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33"
+    }
+  },
+  "regionCases": {
+    "full-trip": {
+      "mode": "dynamic",
+      "pngSha256": "5534145d8f05d5782d3b2ce7fc479a5e91da808f5c78f724c8a6a7925d682bb5",
+      "dimensions": [
+        900,
+        4790
+      ]
+    },
+    "unscheduled": {
+      "mode": "dynamic",
+      "pngSha256": "962ca54067a5a5f9948dc1f22fb55c7a60ea3eb1169cf19892009bef07a12131",
+      "dimensions": [
+        900,
+        1132
+      ]
+    },
+    "viewport-edge": {
+      "mode": "schematic",
+      "pngSha256": "b7721d2104594e4b358101511d3a2148c3ec0f471917e6100a00902fe298d2ea",
+      "dimensions": [
+        900,
+        2080
+      ]
+    },
+    "day3": {
+      "mode": "dynamic",
+      "pngSha256": "b429f9b43959ff186d21cdcf8ceaa427f3557dfb1b2620187fd319b12ba7b3a1",
+      "dimensions": [
+        900,
+        2080
+      ]
+    },
+    "day3-reorder": {
+      "mode": "dynamic",
+      "pngSha256": "74871f547fe35629588692b15c12b559e9c43174c3e41c9a47749b032af07e77",
+      "dimensions": [
+        900,
+        2080
+      ]
+    },
+    "day3-move": {
+      "mode": "dynamic",
+      "pngSha256": "cfae5a51a49e73e4973db029dbf415242ad1a8c9d4a29bbc7d96e424ff253ebb",
+      "dimensions": [
+        900,
+        2080
+      ]
+    },
+    "mixed-city": {
+      "mode": "schematic",
+      "pngSha256": "ea742b120555e82c5f131f28cf047d69fe703945406e40edc2becdc990253475",
+      "dimensions": [
+        900,
+        2080
+      ]
+    },
+    "unknown-datum": {
+      "mode": "schematic",
+      "pngSha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f",
+      "dimensions": [
+        900,
+        2080
+      ]
+    },
+    "missing-coordinate": {
+      "mode": "dynamic",
+      "pngSha256": "79b86a412f62c43d7af63a2d204f100b86f5f199bd2ec9dc2587757b53a64a0a",
+      "dimensions": [
+        900,
+        2080
+      ]
+    },
+    "together": {
+      "mode": "dynamic",
+      "pngSha256": "4fa5c2f69c6994638d63d07a6c87d4ee99563d7eadab0faa14d87f8ebed4d3b8",
+      "dimensions": [
+        900,
+        1132
+      ]
+    },
+    "only-one": {
+      "mode": "none",
+      "pngSha256": "31154103d703d5ab92daa23bc4d4aa6539932ea39235f3cfdb5d42600cfcc374",
+      "dimensions": [
+        900,
+        450
+      ]
+    },
+    "day2": {
+      "mode": "dynamic",
+      "pngSha256": "481d44855020447b221ff2680b6dbdf4395c0de72b6b6e83f5a3df108f7cbef7",
+      "dimensions": [
+        900,
+        2080
+      ]
+    }
+  },
+  "standardCases": {
+    "day3": {
+      "mode": "schematic",
+      "pngSha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f",
+      "dimensions": [
+        900,
+        2080
+      ]
+    }
+  },
+  "figma": {
+    "method": "Read current node reactions from the Figma file",
+    "nodes": [
+      {
+        "id": "279:6730",
+        "name": "A_EXPORT · 长图预览",
+        "targets": [
+          {
+            "id": "279:6732",
+            "name": "Action/A_EXPORT.back",
+            "steps": [
+              {
+                "type": "BACK",
+                "target": null,
+                "nav": null
+              }
+            ]
+          },
+          {
+            "id": "842:7654",
+            "name": "Action/A_EXPORT.moreFile",
+            "steps": [
+              {
+                "type": "NODE",
+                "target": "842:7427",
+                "nav": "OVERLAY"
+              }
+            ]
+          },
+          {
+            "id": "279:6759",
+            "name": "Action/A_EXPORT.save",
+            "steps": [
+              {
+                "type": "SET_VARIABLE",
+                "target": null,
+                "nav": null
+              },
+              {
+                "type": "NODE",
+                "target": "279:6761",
+                "nav": "NAVIGATE"
+              }
+            ]
+          },
+          {
+            "id": "279:6760",
+            "name": "Action/A_EXPORT.share",
+            "steps": [
+              {
+                "type": "NODE",
+                "target": "279:6830",
+                "nav": "NAVIGATE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "842:7458",
+        "name": "A_EXPORT · 选择文件位置",
+        "targets": [
+          {
+            "id": "842:7461",
+            "name": "Action/D32-D35.primary",
+            "steps": [
+              {
+                "type": "CONDITIONAL",
+                "target": null,
+                "nav": null,
+                "branches": [
+                  {
+                    "type": "SET_VARIABLE",
+                    "target": null,
+                    "nav": null
+                  },
+                  {
+                    "type": "NODE",
+                    "target": "842:7536",
+                    "nav": "SWAP"
+                  },
+                  {
+                    "type": "NODE",
+                    "target": "842:7466",
+                    "nav": "SWAP"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "842:7463",
+            "name": "Action/D32-D35.secondary",
+            "steps": [
+              {
+                "type": "CLOSE",
+                "target": null,
+                "nav": null
+              }
+            ]
+          },
+          {
+            "id": "842:7465",
+            "name": "Action/A_EXPORT.saveDestination.back",
+            "steps": [
+              {
+                "type": "CLOSE",
+                "target": null,
+                "nav": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "842:7466",
+        "name": "A_EXPORT · 文件位置回执 · 手动",
+        "targets": [
+          {
+            "id": "842:7533",
+            "name": "Action/A_SAVED.return",
+            "steps": [
+              {
+                "type": "CONDITIONAL",
+                "target": null,
+                "nav": null,
+                "branches": [
+                  {
+                    "type": "NODE",
+                    "target": "264:3137",
+                    "nav": "NAVIGATE"
+                  }
+                ]
+              },
+              {
+                "type": "CONDITIONAL",
+                "target": null,
+                "nav": null,
+                "branches": [
+                  {
+                    "type": "NODE",
+                    "target": "279:8436",
+                    "nav": "NAVIGATE"
+                  }
+                ]
+              },
+              {
+                "type": "CONDITIONAL",
+                "target": null,
+                "nav": null,
+                "branches": [
+                  {
+                    "type": "NODE",
+                    "target": "279:5446",
+                    "nav": "NAVIGATE"
+                  }
+                ]
+              },
+              {
+                "type": "CONDITIONAL",
+                "target": null,
+                "nav": null,
+                "branches": [
+                  {
+                    "type": "NODE",
+                    "target": "675:6656",
+                    "nav": "NAVIGATE"
+                  }
+                ]
+              },
+              {
+                "type": "CONDITIONAL",
+                "target": null,
+                "nav": null,
+                "branches": [
+                  {
+                    "type": "NODE",
+                    "target": "675:6784",
+                    "nav": "NAVIGATE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "842:7534",
+            "name": "Action/A_SAVED.back",
+            "steps": [
+              {
+                "type": "CLOSE",
+                "target": null,
+                "nav": null
+              }
+            ]
+          },
+          {
+            "id": "842:7535",
+            "name": "Action/A_SAVED.share",
+            "steps": [
+              {
+                "type": "NODE",
+                "target": "754:7279",
+                "nav": "OVERLAY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "842:7536",
+        "name": "A_EXPORT · 文件位置回执 · 会话",
+        "targets": [
+          {
+            "id": "842:7603",
+            "name": "Action/A_SAVED.return",
+            "steps": [
+              {
+                "type": "NODE",
+                "target": "264:3080",
+                "nav": "NAVIGATE"
+              }
+            ]
+          },
+          {
+            "id": "842:7604",
+            "name": "Action/A_SAVED.back",
+            "steps": [
+              {
+                "type": "CLOSE",
+                "target": null,
+                "nav": null
+              }
+            ]
+          },
+          {
+            "id": "842:7605",
+            "name": "Action/A_SAVED.share",
+            "steps": [
+              {
+                "type": "SET_VARIABLE",
+                "target": null,
+                "nav": null
+              },
+              {
+                "type": "NODE",
+                "target": "754:7279",
+                "nav": "OVERLAY"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "Android native file generation and geographic versus schematic fallback. On the region package, the Day 3 image was saved and read back from the album and Android system file picker, then cancelled from system sharing with its original card intact.",
+  "pending": [
+    "approved geographic distribution scope",
+    "documented review or applicable exception",
+    "formal approval of actual map imagery"
+  ],
+  "regionDay3FileActions": {
+    "albumFile": "QA90-OSM-DYNAMIC-1795909641864.png",
+    "safFile": "/sdcard/Download/TWM-QA90-Positive/QA90-OSM-DYNAMIC-1795909641864.png",
+    "safComponent": "topResumedActivity=ActivityRecord{9833f66 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t1216}",
+    "bothCopiesByteIdentical": true,
+    "systemShareReturnedToOriginalCard": true,
+    "fixture": "public Beijing Day 3",
+    "originalPngSha256": "b429f9b43959ff186d21cdcf8ceaa427f3557dfb1b2620187fd319b12ba7b3a1"
+  }
+}
