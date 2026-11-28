@@ -340,17 +340,41 @@ fun SettingsHost(
             SettingsFeedback(model.message)
         }
         SettingsPage.A_DISPLAY -> model.displayDraft?.let { draft -> WarmTheme(draft, reduceMotion = LocalReduceMotion.current) {
-            WarmFormPage("显示与排版", modifier, onBack = ::back, horizontalPadding = 12.dp,
-                topActions = { WarmActionButton("重置", model::resetDisplay, enabled = !model.busy, style = WarmActionStyle.tonal) }, actions = {
-                    WarmActionButton("应用设置", { scope.launch { model.applyDisplay() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
-                }) {
-                DisplayPreviewCard()
-                DisplayChoices("文字大小", listOf(1f to "标准", 1.15f to "较大", 1.3f to "更大"), draft.fontScale, !model.busy) { value -> model.updateDisplay { it.copy(fontScale = value) } }
-                DisplayChoices("卡片宽度", listOf(.88f to "88%", .94f to "94%", 1f to "100%"), draft.cardWidthRatio, !model.busy) { value -> model.updateDisplay { it.copy(cardWidthRatio = value) } }
-                DisplayChoices("卡片高度", listOf(CardDensity.compact to "紧凑", CardDensity.comfortable to "舒适", CardDensity.roomy to "宽松"), draft.cardDensity, !model.busy) { value -> model.updateDisplay { it.copy(cardDensity = value) } }
-                DisplayChoices("横向间距", listOf(8 to "紧凑", 12 to "标准", 16 to "宽松"), draft.horizontalGapDp, !model.busy) { value -> model.updateDisplay { it.copy(horizontalGapDp = value) } }
-                DisplayChoices("纵向间距", listOf(8 to "紧凑", 12 to "标准", 16 to "宽松"), draft.verticalGapDp, !model.busy) { value -> model.updateDisplay { it.copy(verticalGapDp = value) } }
-                SettingsFeedback(model.message)
+            val title = "显示与排版"
+            val resetLabel = "重置"
+            val measure = rememberTextMeasurer()
+            val density = LocalDensity.current
+            val titleWidth = measure.measure(title, style = MaterialTheme.typography.titleLarge, softWrap = false).size.width
+            val resetWidth = measure.measure(resetLabel, style = MaterialTheme.typography.labelLarge, softWrap = false).size.width
+            val topBarPadding = 24.dp
+            val backButtonWidth = 48.dp
+            val buttonPadding = 32.dp
+            val reset: @Composable () -> Unit = {
+                WarmActionButton(resetLabel, model::resetDisplay, enabled = !model.busy, style = WarmActionStyle.tonal)
+            }
+            BoxWithConstraints(modifier.fillMaxSize()) {
+                val bars = WindowInsets.systemBars
+                val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
+                val resetFits = with(density) {
+                    titleWidth + maxOf(58.dp.roundToPx(), resetWidth + buttonPadding.roundToPx()) +
+                        (topBarPadding + backButtonWidth).roundToPx() + bars.getLeft(this, direction) +
+                        bars.getRight(this, direction) <= constraints.maxWidth
+                }
+                WarmFormPage(title, onBack = ::back, horizontalPadding = 12.dp,
+                    topActions = { if (resetFits) reset() }, belowTopBar = {
+                        if (!resetFits) Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                            horizontalArrangement = Arrangement.End) { reset() }
+                    }, actions = {
+                        WarmActionButton("应用设置", { scope.launch { model.applyDisplay() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
+                    }) {
+                    DisplayPreviewCard()
+                    DisplayChoices("文字大小", listOf(1f to "标准", 1.15f to "较大", 1.3f to "更大"), draft.fontScale, !model.busy) { value -> model.updateDisplay { it.copy(fontScale = value) } }
+                    DisplayChoices("卡片宽度", listOf(.88f to "88%", .94f to "94%", 1f to "100%"), draft.cardWidthRatio, !model.busy) { value -> model.updateDisplay { it.copy(cardWidthRatio = value) } }
+                    DisplayChoices("卡片高度", listOf(CardDensity.compact to "紧凑", CardDensity.comfortable to "舒适", CardDensity.roomy to "宽松"), draft.cardDensity, !model.busy) { value -> model.updateDisplay { it.copy(cardDensity = value) } }
+                    DisplayChoices("横向间距", listOf(8 to "紧凑", 12 to "标准", 16 to "宽松"), draft.horizontalGapDp, !model.busy) { value -> model.updateDisplay { it.copy(horizontalGapDp = value) } }
+                    DisplayChoices("纵向间距", listOf(8 to "紧凑", 12 to "标准", 16 to "宽松"), draft.verticalGapDp, !model.busy) { value -> model.updateDisplay { it.copy(verticalGapDp = value) } }
+                    SettingsFeedback(model.message)
+                }
             }
         } }
         SettingsPage.A_TEST -> {
