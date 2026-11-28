@@ -16,6 +16,14 @@ android {
     buildFeatures { compose true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = '17' }
+    def exportMapAssets = providers.gradleProperty('exportMapAssets').orNull
+    if (exportMapAssets != null) {
+        def exportMapDirectory = file(exportMapAssets)
+        if (!new File(exportMapDirectory, 'export-basemap-osm.dat').isFile()) {
+            throw new GradleException('exportMapAssets must contain export-basemap-osm.dat')
+        }
+        sourceSets.main.assets.srcDir(exportMapDirectory)
+    }
 }
 dependencies {
     implementation 'androidx.activity:activity-compose:1.9.3'

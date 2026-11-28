@@ -13,7 +13,9 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 import java.util.UUID
+import me.travel.journal.platform.ExportBasemap
 import me.travel.journal.platform.ExportMapRoute
+import me.travel.journal.platform.ExportMapVisit
 import me.travel.journal.platform.drawExportMapPin
 import me.travel.journal.platform.drawExportRouteOverlay
 import me.travel.journal.platform.exportMapRoutes
@@ -248,7 +250,7 @@ fun renderImage(t: JSONObject, notes: Boolean, transport: Boolean, unscheduled: 
     renderLongImage(t, LongImageOptions(notes = notes, transport = transport, unscheduled = unscheduled))
 
 /** Actual layout uses each block's drawing font. The existing 620-line export bound is retained. */
-fun renderLongImage(t: JSONObject, options: LongImageOptions, extension: JSONObject? = null, cover: Bitmap? = null): Bitmap {
+fun renderLongImage(t: JSONObject, options: LongImageOptions, extension: JSONObject? = null, cover: Bitmap? = null, basemap: ExportBasemap? = null): Bitmap {
     val blocks = mutableListOf<Pair<Int, (Canvas, Float) -> Unit>>()
     var lines = 0
     val width = 900
@@ -309,15 +311,19 @@ fun renderLongImage(t: JSONObject, options: LongImageOptions, extension: JSONObj
     val sections = selected + if ((options.unscheduled || options.dayId == "") && t.getJSONArray("unscheduled").length() > 0)
         listOf(obj("title" to "未排期", "events" to t.getJSONArray("unscheduled"))) else emptyList()
     val locations = t.getJSONObject("locations")
-    val points = sections.flatMap { objects(it.getJSONArray("events")) }.mapIndexedNotNull { index, event ->
-        locations.optJSONObject(event.optString("locationId"))?.optJSONArray("lnglat")?.takeIf(::validCoordinates)
-            ?.let { index + 1 to it }
+    val visits = sections.flatMap { objects(it.getJSONArray("events")) }.mapIndexedNotNull { index, event ->
+        val location = locations.optJSONObject(event.optString("locationId")) ?: return@mapIndexedNotNull null
+        val coordinate = location.optJSONArray("lnglat")?.takeIf(::validCoordinates) ?: return@mapIndexedNotNull null
+        ExportMapVisit(index + 1, coordinate, location.optBoolean("resolved") && location.optString("source") == "amap-web-service")
     }
-    if (points.size >= 2) {
+    if (visits.size >= 2) {
         val routes = exportMapRoutes(sections, locations, t.optString("city"), includeRoads = false)
         gap()
         blocks.add(424 to { canvas, y ->
-            drawLongImageLocations(canvas, RectF(margin.toFloat(), y, (width - margin).toFloat(), y + 424f), points, routes)
+            val frame = RectF(margin.toFloat(), y, (width - margin).toFloat(), y + 424f)
+            val labels = basemap?.draw(canvas, frame, visits, routes)
+            if (labels == null) drawLongImageLocations(canvas, frame, visits, routes)
+            else drawLongImageMapLabels(canvas, frame, labels, geographic = true)
         })
     }
     for (section in sections) {
@@ -372,13 +378,13 @@ fun renderLongImage(t: JSONObject, options: LongImageOptions, extension: JSONObj
     return bitmap
 }
 
-private fun drawLongImageLocations(canvas: Canvas, frame: RectF, points: List<Pair<Int, JSONArray>>, routes: List<ExportMapRoute>) {
+private fun drawLongImageLocations(canvas: Canvas, frame: RectF, points: List<ExportMapVisit>, routes: List<ExportMapRoute>) {
     val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(111, 98, 86); textSize = 32f }
     val paper = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(245, 247, 246) }
     canvas.drawRoundRect(frame, 27f, 27f, paper)
     canvas.drawText("地点示意", frame.left + 27f, frame.top + 52f, label)
 
-    val visits = points.groupBy { it.second.getDouble(0) to it.second.getDouble(1) }
+    val visits = points.groupBy { it.coordinate.getDouble(0) to it.coordinate.getDouble(1) }
     val minLng = visits.keys.minOf { it.first }
     val maxLat = visits.keys.maxOf { it.second }
     val lngSpan = (visits.keys.maxOf { it.first } - minLng).takeIf { it > 0 } ?: 1.0
@@ -389,13 +395,20 @@ private fun drawLongImageLocations(canvas: Canvas, frame: RectF, points: List<Pa
         return PointF(x, y)
     }
     drawExportRouteOverlay(canvas, frame, routes) { project(it.getDouble(0) to it.getDouble(1)) }
-    val labels = visits.map { (coordinate, group) -> project(coordinate) to group.joinToString("、") { it.first.toString() } }
+    val labels = visits.map { (coordinate, group) -> project(coordinate) to group.joinToString("、") { it.number.toString() } }
+    drawLongImageMapLabels(canvas, frame, labels, geographic = false)
+}
+
+private fun drawLongImageMapLabels(canvas: Canvas, frame: RectF, labels: List<Pair<PointF, String>>, geographic: Boolean) {
+    val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(111, 98, 86); textSize = 27f }
+    val paper = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = if (geographic) Color.rgb(255, 252, 247) else Color.rgb(245, 247, 246) }
+    val topInset = if (geographic) 44f else 59f
+    val bottomInset = if (geographic) 38f else 8f
     val markerPoints = labels.map { it.first }
     val used = labels.mapTo(mutableListOf()) { (point, _) ->
         RectF(point.x - 12f, point.y - 12f, point.x + 12f, point.y + 12f)
     }
     val offsets = listOf(0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5)
-    label.textSize = 27f
     val placed = labels.map { (point, numbers) ->
         label.textScaleX = 1f
         val scale = minOf(1f, (frame.width() - 32f) / label.measureText(numbers))
@@ -409,7 +422,7 @@ private fun drawLongImageLocations(canvas: Canvas, frame: RectF, points: List<Pa
             val baseline = point.y + 9f + offset * 33f
             sequenceOf(bounds(point.x + 16f, baseline), bounds(point.x - 16f - textWidth, baseline))
         }.firstOrNull { rect ->
-            rect.top >= frame.top + 59f && rect.bottom <= frame.bottom - 8f && used.none { RectF.intersects(it, rect) }
+            rect.top >= frame.top + topInset && rect.bottom <= frame.bottom - bottomInset && used.none { RectF.intersects(it, rect) }
         } ?: bounds(point.x + 16f, point.y + 9f)
         used.add(position)
         Triple(position, numbers, scale)
