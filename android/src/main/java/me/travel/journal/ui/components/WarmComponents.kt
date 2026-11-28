@@ -225,14 +225,21 @@ fun WarmInfoRow(label: String, value: String, modifier: Modifier = Modifier,
                 Icon(icon, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        val labelStyle = MaterialTheme.typography.bodySmall
+        val labelStyle = MaterialTheme.typography.bodySmall.copy(lineBreak = LineBreak.Heading)
         val valueStyle = MaterialTheme.typography.bodyLarge
         val secondary = MaterialTheme.colorScheme.onSurfaceVariant
+        val density = LocalDensity.current
+        val measurer = rememberTextMeasurer()
+        val labelColumn = 64.dp
         BoxWithConstraints(Modifier.weight(1f)) {
+            val labelFits = icon != null && maxWidth >= 144.dp &&
+                preferences.fontScale <= 1.15f && density.fontScale <= 1.15f &&
+                measurer.measure(label, style = labelStyle, softWrap = false).size.width <=
+                with(density) { labelColumn.roundToPx() }
             if (value.isBlank()) Text(label, style = valueStyle)
-            else if (icon != null && maxWidth >= 144.dp && preferences.fontScale <= 1.15f && LocalDensity.current.fontScale <= 1.15f) {
+            else if (labelFits) {
                 Row(horizontalArrangement = Arrangement.spacedBy(preferences.horizontalGapDp.dp)) {
-                    Text(label, Modifier.width(64.dp).alignByBaseline(), style = labelStyle, color = secondary)
+                    Text(label, Modifier.width(labelColumn).alignByBaseline(), style = labelStyle, color = secondary)
                     Text(value, Modifier.weight(1f).alignByBaseline(), style = valueStyle)
                 }
             } else Column {
