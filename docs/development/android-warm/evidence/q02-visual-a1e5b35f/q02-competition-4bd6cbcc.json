@@ -1,0 +1,2066 @@
+{
+  "issue": 41,
+  "competition": true,
+  "source": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+  "apkSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+  "androidPageEntries": {
+    "source": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+    "apkSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+    "device": "TravelQa90Api35 Android 15",
+    "profile": "360dp / system 100%",
+    "scope": "Actual page entries, including three specified conditional states. Visual and control behavior acceptance remains separate.",
+    "total": 67,
+    "reached": 67,
+    "groups": [
+      {
+        "group": "current_pages",
+        "entryObservations": 24,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": [
+          "A_MENU",
+          "A_ADD",
+          "A_TRIPMENU",
+          "P09",
+          "K10"
+        ]
+      },
+      {
+        "group": "deep-entries",
+        "entryObservations": 9,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": [
+          "library_draft_depth"
+        ]
+      },
+      {
+        "group": "deep_pages",
+        "entryObservations": 10,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": [
+          "A_MODEL",
+          "A_TEST",
+          "A_KEY",
+          "A_NAME",
+          "A_APPOINTMENT",
+          "A_TIME"
+        ]
+      },
+      {
+        "group": "draft-followup",
+        "entryObservations": 5,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": []
+      },
+      {
+        "group": "media-assessment-navigation_condition",
+        "entryObservations": 4,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": []
+      },
+      {
+        "group": "media-cover-compose-export-handoff",
+        "entryObservations": 10,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": []
+      },
+      {
+        "group": "pages_followup",
+        "entryObservations": 4,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": []
+      },
+      {
+        "group": "remaining-entries",
+        "entryObservations": 4,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": []
+      },
+      {
+        "group": "supplemental-service",
+        "entryObservations": 5,
+        "originalFilesRestored": true,
+        "collectorSourceField": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+        "initialUnmatchedMarkers": []
+      }
+    ],
+    "states": [
+      {
+        "page": "H01",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "行程",
+          "screenshotSha256": "b3313d515e0ae095d46c756998b39fdbac9ed02293958099085f689f3534f2bd",
+          "screenshotName": "H01.png"
+        }
+      },
+      {
+        "page": "M02",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "路线",
+          "screenshotSha256": "32150139e718ef7c51246e80920e515cc36c5821455dbe8715879f91ec690122",
+          "screenshotName": "M02.png"
+        }
+      },
+      {
+        "page": "D_EDIT",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3561",
+        "receipt": {
+          "group": "deep-entries",
+          "visibleMarker": "地点详情",
+          "screenshotSha256": "06637b1c537adc24410ce87be6b5327fb9c2d18d7e3ad84f1a82351279e29e8e",
+          "screenshotName": "D_EDIT.png"
+        }
+      },
+      {
+        "page": "D_SHOW",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3617",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "地点详情",
+          "screenshotSha256": "cdc8f6af1da2cdbe36495be6bf49a9896abd99f7d456d8da22858daa9c74aa38",
+          "screenshotName": "D_SHOW.png"
+        }
+      },
+      {
+        "page": "E04",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "编辑地点",
+          "screenshotSha256": "68c791a963ee905512974c5324ef8bee1b286219155bfddf641482ca6baa76c0",
+          "screenshotName": "E04.png"
+        }
+      },
+      {
+        "page": "S05",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "停留与交通",
+          "screenshotSha256": "14535d86d4d486d339cd43c364d9e50838665ad2f00514bd7fe3a12feba9ffd2",
+          "screenshotName": "S05.png"
+        }
+      },
+      {
+        "page": "T05",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "时间评估",
+          "screenshotSha256": "28db4351026cabb043119ccef552a2eb7283b6f4b744e0eef7456ddcabd24cfd",
+          "screenshotName": "T05.png"
+        }
+      },
+      {
+        "page": "L06",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "行程库",
+          "screenshotSha256": "167234e56a5134e9369dd14affbd3f4f8d4600bd548c19ed708fddddbbceb82a",
+          "screenshotName": "L06.png"
+        }
+      },
+      {
+        "page": "C07",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
+        "receipt": {
+          "group": "deep_pages",
+          "visibleMarker": "探索",
+          "screenshotSha256": "fcaffca9a040f373579ca1619be4d2fc8b78cb1d436e26672dcf598060470631",
+          "screenshotName": "C07.png"
+        }
+      },
+      {
+        "page": "R08",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3080",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "探索",
+          "screenshotSha256": "e340d4c9c67bfce3f195fe915959cf4c580724951507ebc172b7c59106290f2d",
+          "screenshotName": "R08.png"
+        }
+      },
+      {
+        "page": "P09",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
+        "receipt": {
+          "group": "pages_followup",
+          "visibleMarker": "助手设置",
+          "screenshotSha256": "293540bc8c84edd98f378323c8a8921872bd8f0f1e72eb5f2a2f1520ee9744a7",
+          "screenshotName": "P09.png"
+        }
+      },
+      {
+        "page": "K10",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+        "receipt": {
+          "group": "supplemental-service",
+          "visibleMarker": "服务配置",
+          "screenshotSha256": "e5b0ca93d3b4bbad3fb718480cbb4232810e2199301314987ac3fc4b0bb17356",
+          "screenshotName": "K10.png"
+        }
+      },
+      {
+        "page": "X11",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4027",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "裁剪封面",
+          "screenshotSha256": "996adddd3ab03e3c07e011bad3af4153737343d327db6ee7e2977e60df897ddd",
+          "screenshotName": "X11.png"
+        }
+      },
+      {
+        "page": "Y12",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4092",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "封面预览",
+          "screenshotSha256": "f624e2ef6b8733a9fbe80d8b423af52f3442e1c3fd253f0dfb02829bee16ecc2",
+          "screenshotName": "Y12.png"
+        }
+      },
+      {
+        "page": "A_SETTINGS",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "行程设置",
+          "screenshotSha256": "9661c6663070f50e552a84a546bf09f52f7adc9ffa61412273692fe82608246e",
+          "screenshotName": "A_SETTINGS.png"
+        }
+      },
+      {
+        "page": "A_PHOTO",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4134",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "选择封面",
+          "screenshotSha256": "65f19b7929d4691340609df313a5816712c092379bf07f60c001bca615290406",
+          "screenshotName": "A_PHOTO.png"
+        }
+      },
+      {
+        "page": "A_ICONS",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4154",
+        "receipt": {
+          "group": "deep-entries",
+          "visibleMarker": "选择图标",
+          "screenshotSha256": "96fcb170196a4cd9cd2ea0d39983e52ae9a91d8c0602a3799ca046bc7bc7e429",
+          "screenshotName": "A_ICONS.png"
+        }
+      },
+      {
+        "page": "A_CUSTOM",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4175",
+        "receipt": {
+          "group": "deep-entries",
+          "visibleMarker": "自定义信息",
+          "screenshotSha256": "e8f2e1bc385d52ced2d40dd76033630eb956a8087f5f1c2775b4c6c838e416b1",
+          "screenshotName": "A_CUSTOM.png"
+        }
+      },
+      {
+        "page": "A_TEXT",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
+        "receipt": {
+          "group": "deep-entries",
+          "visibleMarker": "编辑名称",
+          "screenshotSha256": "b29863d4adacdcd0f5d527708a38c967557f7fd706ca6da756a062f0bb67906c",
+          "screenshotName": "A_TEXT.png"
+        }
+      },
+      {
+        "page": "A_SEARCH",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4365",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "搜索地点",
+          "screenshotSha256": "b0f3036ccee1643fbd547414002681ef4828911cb200d6b9df0a2b8e4a7768ce",
+          "screenshotName": "A_SEARCH.png"
+        }
+      },
+      {
+        "page": "A_TIME",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4382",
+        "receipt": {
+          "group": "remaining-entries",
+          "visibleMarker": "日期与时间",
+          "screenshotSha256": "e1a908692d348e6e5792b632d3725cbe699a94ff35d995bf648b7007c48da081",
+          "screenshotName": "A_TIME.png"
+        }
+      },
+      {
+        "page": "A_APPOINTMENT",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4891",
+        "receipt": {
+          "group": "remaining-entries",
+          "visibleMarker": "预约与固定时间",
+          "screenshotSha256": "c22ab73188783e5c3cbb9db157fa5432371bf81cfad98248b5095d505d8ada7c",
+          "screenshotName": "A_APPOINTMENT.png"
+        }
+      },
+      {
+        "page": "A_DAY",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "当天设置",
+          "screenshotSha256": "b9e8f83b6609c6a2b65062acd0087cdd0f73ba8a51d855fb2cddd29bf3224e1b",
+          "screenshotName": "A_DAY.png"
+        }
+      },
+      {
+        "page": "A_DAYPLACE",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+        "receipt": {
+          "group": "deep_pages",
+          "visibleMarker": "选择起点",
+          "screenshotSha256": "44604d637191dfb349d9adf0b3aca33a12288077feb7380ff5607f4205a75f80",
+          "screenshotName": "A_DAYPLACE.png"
+        }
+      },
+      {
+        "page": "A_TRANSPORT",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "路段交通",
+          "screenshotSha256": "d2d6ee976e8b26b01eb93b4f5ff77fccda611a3e872240a527886a1f58fc60c6",
+          "screenshotName": "A_TRANSPORT.png"
+        }
+      },
+      {
+        "page": "A_RESULT",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+        "receipt": {
+          "group": "media-assessment-navigation_condition",
+          "visibleMarker": "时间评估",
+          "screenshotSha256": "bb1ed04d744d1bbe92ad50034f5fccbf6659353089c5992842df19cc3bbaf10e",
+          "screenshotName": "A_RESULT.png"
+        }
+      },
+      {
+        "page": "A_NAV",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "高德路线",
+          "screenshotSha256": "8c760ae3efa0d903802e46ecffeb9a25cdb41461bafbffcb54c390f24180918c",
+          "screenshotName": "A_NAV.png"
+        }
+      },
+      {
+        "page": "A_HANDOFF",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5110",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "打开高德地图",
+          "screenshotSha256": "c5fa54b10b270358aa882305b32c872112c3e6208fe804e22de147bbe6e54905",
+          "screenshotName": "A_HANDOFF.png"
+        }
+      },
+      {
+        "page": "A_DAYNAV",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5122",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "当天导航",
+          "screenshotSha256": "2690de6a28d3913fb42380f83c92d34dc9f65dfdb4ab10da64b3c32787438fa9",
+          "screenshotName": "A_DAYNAV.png"
+        }
+      },
+      {
+        "page": "A_MENU",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5156",
+        "receipt": {
+          "group": "pages_followup",
+          "visibleMarker": "编辑活动",
+          "screenshotSha256": "97e152ab65a42013769446a4fe393bf308bf81a5a61d895ab1d426b68b1e3544",
+          "screenshotName": "A_MENU.png"
+        }
+      },
+      {
+        "page": "A_ADD",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5301",
+        "receipt": {
+          "group": "pages_followup",
+          "visibleMarker": "添加活动",
+          "screenshotSha256": "412848d1210230a8b521cf1c4414d0a550110b54ed50db1e7199b057fafbec40",
+          "screenshotName": "A_ADD.png"
+        }
+      },
+      {
+        "page": "A_TRIPMENU",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5446",
+        "receipt": {
+          "group": "pages_followup",
+          "visibleMarker": "重命名",
+          "screenshotSha256": "e31594985f7ebe2ddaf6604fc049d3c320ddb096d90f4f61dcf5f3fd8641a6b2",
+          "screenshotName": "A_TRIPMENU.png"
+        }
+      },
+      {
+        "page": "A_NEW",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5504",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "新建行程",
+          "screenshotSha256": "627313827d0afeb59adc3146a26b0dc59b93b5b4fe28972ee06a7bbb347f5736",
+          "screenshotName": "A_NEW.png"
+        }
+      },
+      {
+        "page": "A_IMPORT",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5526",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "对话创建",
+          "screenshotSha256": "6fece159d57e707a8f886f48e896929dcefa3c1709cd80d53e132c370d8ba62f",
+          "screenshotName": "A_IMPORT.png"
+        }
+      },
+      {
+        "page": "A_HISTORY",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5540",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "会话历史",
+          "screenshotSha256": "8d65aca52f54c925de94adac5fa38eff75305c1e259c3903b0decaece73393a5",
+          "screenshotName": "A_HISTORY.png"
+        }
+      },
+      {
+        "page": "A_ADJUST",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "调整草稿",
+          "screenshotSha256": "98c452750e021379ed59efdf2eb4adcadebc19ff5739360e6a9690d167989124",
+          "screenshotName": "A_ADJUST.png"
+        }
+      },
+      {
+        "page": "A_ATTACH",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5704",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "行程文本",
+          "screenshotSha256": "afc68c627c1a126adb8955bde49b3ed8b1618b422d38fc619b0e4d51f8f9a700",
+          "screenshotName": "A_ATTACH.png"
+        }
+      },
+      {
+        "page": "A_COMPOSE",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "探索",
+          "screenshotSha256": "fae95986fe68f36e1a1cb221b6e53d9faaa054635f882bf3bbfd7677388f61ce",
+          "screenshotName": "A_COMPOSE.png"
+        }
+      },
+      {
+        "page": "A_EXPORT",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6730",
+        "receipt": {
+          "group": "remaining-entries",
+          "visibleMarker": "长图预览",
+          "screenshotSha256": "1423a99d9dfe76d4a0e32430f6b6f2f0f112e26226c7c19b2d851c4476856313",
+          "screenshotName": "A_EXPORT.png"
+        }
+      },
+      {
+        "page": "A_SAVED",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6761",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "已保存到相册",
+          "screenshotSha256": "34d679de3da1e506f457a5c5fc3ef86ba1160f8fdf85481a5f8cbd68042200a8",
+          "screenshotName": "A_SAVED.png"
+        }
+      },
+      {
+        "page": "A_SHARE",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "分享行程",
+          "screenshotSha256": "32d6561b534c8a303159026d5572bc523cdc0cda199865a20bc5dfbb446f3dca",
+          "screenshotName": "A_SHARE.png"
+        }
+      },
+      {
+        "page": "A_AVATAR",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6903",
+        "receipt": {
+          "group": "deep_pages",
+          "visibleMarker": "更换头像",
+          "screenshotSha256": "6129d8ec706bd021368065f0bbac9631c9a280639d45dc6dab5cb9e3228889bb",
+          "screenshotName": "A_AVATAR.png"
+        }
+      },
+      {
+        "page": "A_NAME",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6913",
+        "receipt": {
+          "group": "deep_pages",
+          "visibleMarker": "名字",
+          "screenshotSha256": "25d9a5af134d3862fa18e70559bda0cfef5d10ff34307fe71b30eeeefcfe2041",
+          "screenshotName": "A_NAME.png"
+        }
+      },
+      {
+        "page": "A_DEFAULTNAV",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7009",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "高德导航设置",
+          "screenshotSha256": "af315c18faf5772fa1b84fe7b3544be130071cd672046bd46386d50045d2c692",
+          "screenshotName": "A_DEFAULTNAV.png"
+        }
+      },
+      {
+        "page": "A_KEY",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7035",
+        "receipt": {
+          "group": "supplemental-service",
+          "visibleMarker": "API Key",
+          "proof": "secure window hierarchy and return; no credential values retained"
+        }
+      },
+      {
+        "page": "A_MODEL",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7127",
+        "receipt": {
+          "group": "supplemental-service",
+          "visibleMarker": "模型",
+          "screenshotSha256": "0d84e7b6e171a5f469bc0fcfd08d13766bd00dff47d06a1a4dbee2d434271160",
+          "screenshotName": "A_MODEL.png"
+        }
+      },
+      {
+        "page": "A_TEST",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7138",
+        "receipt": {
+          "group": "supplemental-service",
+          "visibleMarker": "连接测试",
+          "screenshotSha256": "c588b290692f934a95d5fd392146712c110241ff8330085621c4bca08059886c",
+          "screenshotName": "A_TEST.png"
+        }
+      },
+      {
+        "page": "A_SDK",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7149",
+        "receipt": {
+          "group": "supplemental-service",
+          "visibleMarker": "应用绑定信息",
+          "screenshotSha256": "df2ea5d45280ba66fb8359e004d4c78833814468b055fcfc81909e8b36af1ed4",
+          "screenshotName": "A_SDK.png"
+        }
+      },
+      {
+        "page": "A_ROTATED",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7165",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "裁剪封面",
+          "screenshotSha256": "09ee194d717ad7deb5d2d41aeae0e61fa2b8aa7513d7d6a3159bd650cd8b0e70",
+          "screenshotName": "A_ROTATED.png"
+        }
+      },
+      {
+        "page": "A_ADJUSTED",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7226",
+        "receipt": {
+          "group": "media-cover-compose-export-handoff",
+          "visibleMarker": "裁剪封面",
+          "screenshotSha256": "2ff3638ad0cbe46aceeffc8d02171778a96da3e3698c52ff5fdc513a1c48f236",
+          "screenshotName": "A_ADJUSTED.png"
+        }
+      },
+      {
+        "page": "A_HISTORY_SEARCH",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7287",
+        "receipt": {
+          "group": "deep_pages",
+          "visibleMarker": "搜索会话",
+          "screenshotSha256": "0deb6d70e3e8583e9513f97c0a47339008a9e8bd29f47eda46b7db4557c58298",
+          "screenshotName": "A_HISTORY_SEARCH.png"
+        }
+      },
+      {
+        "page": "A_HISTORY_MENU",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7378",
+        "receipt": {
+          "group": "deep_pages",
+          "visibleMarker": "删除会话",
+          "screenshotSha256": "d5af79238c119ec796268ab4035717021ab2569d25dfa2ed3fd731cfff1c4fd8",
+          "screenshotName": "A_HISTORY_MENU.png"
+        }
+      },
+      {
+        "page": "A_HISTORY_DELETE",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7529",
+        "receipt": {
+          "group": "deep_pages",
+          "visibleMarker": "删除会话？",
+          "screenshotSha256": "459d80d75833b77281c3fd85c04120f2663b95e197247a56ccb658870d9c5436",
+          "screenshotName": "A_HISTORY_DELETE.png"
+        }
+      },
+      {
+        "page": "A_DISPLAY",
+        "kind": "默认",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "排版预览",
+          "screenshotSha256": "260dbf5f1901ea56b223121d19d4c6b2387eac53656afa7051cbf5a0e40569d1",
+          "screenshotName": "A_DISPLAY.png"
+        }
+      },
+      {
+        "page": "A_SETTINGS_LIBRARY",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8436",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "导入文本或文件",
+          "screenshotSha256": "3b67e76cc31a0fbf97adbc3f3631df537fc3ac5d6ba443609f753cb9cc017725",
+          "screenshotName": "A_SETTINGS_LIBRARY.png"
+        }
+      },
+      {
+        "page": "A_IMPORT_SOURCE",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8485",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "导入文本或文件",
+          "screenshotSha256": "91dd8cf21ebee4ae6ed80023330fcd585f8ea0b318f0e57ceadd1f3638a46e2b",
+          "screenshotName": "A_IMPORT_SOURCE.png"
+        }
+      },
+      {
+        "page": "A_TRIP_MANAGE",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520",
+        "receipt": {
+          "group": "current_pages",
+          "visibleMarker": "管理行程",
+          "screenshotSha256": "5c07e1b6cae5babe54af64985aa42b824f7e76059208110710a130d8b6ba98d7",
+          "screenshotName": "A_TRIP_MANAGE.png"
+        }
+      },
+      {
+        "page": "A_TRIP_DELETE",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8535",
+        "receipt": {
+          "group": "deep-entries",
+          "visibleMarker": "删除行程？",
+          "screenshotSha256": "289cfd1a187e949a6b75ccee4933f975436881b58fd1943f2729312eecad49be",
+          "screenshotName": "A_TRIP_DELETE.png"
+        }
+      },
+      {
+        "page": "A_TRIP_DELETE_OTHER",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8558",
+        "receipt": {
+          "group": "deep-entries",
+          "visibleMarker": "删除行程？",
+          "screenshotSha256": "6c1ebd218dce2b7a47bc2a7b22750529c650e9a33e72e4d78f5c18cd77bc6ff3",
+          "screenshotName": "A_TRIP_DELETE_OTHER.png"
+        }
+      },
+      {
+        "page": "A_DRAFT_EDIT",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8581",
+        "receipt": {
+          "group": "draft-followup",
+          "visibleMarker": "编辑地点与停留",
+          "screenshotSha256": "c98313eed9865e2af62f7fd5bcf7fddf2a2fe1d5411ae025e59a2cee6d271b69",
+          "screenshotName": "A_DRAFT_EDIT.png"
+        }
+      },
+      {
+        "page": "A_DRAFT_EDIT_NEXT",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8605",
+        "receipt": {
+          "group": "draft-followup",
+          "visibleMarker": "编辑地点与停留",
+          "screenshotSha256": "953d3d026963fcdadd9a5b2d5ce45238b5d106de6fd31d12de75ca55804e761e",
+          "screenshotName": "A_DRAFT_EDIT_NEXT.png"
+        }
+      },
+      {
+        "page": "A_DRAFT_PICK_PLACE",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8629",
+        "receipt": {
+          "group": "draft-followup",
+          "visibleMarker": "搜索地点",
+          "screenshotSha256": "a6c0cf0e69b232f4c85ce8356215adc5f88cd0ba38476b1529a7f5383f93ca42",
+          "screenshotName": "A_DRAFT_PICK_PLACE.png"
+        }
+      },
+      {
+        "page": "A_IMPORT_OPTIONS",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644",
+        "receipt": {
+          "group": "draft-followup",
+          "visibleMarker": "导入参数",
+          "screenshotSha256": "25e465eeb15bb6fc82d6243f86c54a95da5b682ae9723e6f9398b77102f1e3ca",
+          "screenshotName": "A_IMPORT_OPTIONS.png"
+        }
+      },
+      {
+        "page": "A_DRAFT_OPTIONS",
+        "kind": "行程库补充",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8656",
+        "receipt": {
+          "group": "draft-followup",
+          "visibleMarker": "草稿设置",
+          "screenshotSha256": "07a62585ea2f0b785338ceb16047d019c05a3b5915ea426ee5023d6f04aade9a",
+          "screenshotName": "A_DRAFT_OPTIONS.png"
+        }
+      },
+      {
+        "page": "T05",
+        "kind": "条件",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+        "receipt": {
+          "group": "media-assessment-navigation_condition",
+          "visibleMarker": "时间评估",
+          "screenshotSha256": "8051934374dd1a751658e8754fe6decc9a7a3c488f237bc710b21a7ba8f68215",
+          "screenshotName": "T05-stale.png"
+        }
+      },
+      {
+        "page": "A_RESULT",
+        "kind": "条件",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5748",
+        "receipt": {
+          "group": "media-assessment-navigation_condition",
+          "visibleMarker": "时间评估",
+          "screenshotSha256": "2992420839cc992245ef559d960b7442df8c28fb491ffc25e81e1d3db22e36ed",
+          "screenshotName": "A_RESULT-stale.png"
+        }
+      },
+      {
+        "page": "A_NAV",
+        "kind": "条件",
+        "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+        "receipt": {
+          "group": "media-assessment-navigation_condition",
+          "visibleMarker": "高德路线",
+          "screenshotSha256": "4900606655eb56effff214327bbe7f4531412284a02ebbe0190d05238c949d86",
+          "screenshotName": "A_NAV-stale.png"
+        }
+      }
+    ],
+    "supplementaryObservations": {
+      "A_EXPORT-options": {
+        "group": "remaining-entries",
+        "visibleMarker": "导出行程",
+        "screenshotSha256": "6c58ac63ca9b0d42b53d2edf37e629161f3cb468ae5061043f785a54c2dcda9c",
+        "screenshotName": "A_EXPORT-options.png"
+      },
+      "T05-missing": {
+        "group": "deep-entries",
+        "visibleMarker": "时间评估",
+        "screenshotSha256": "f8f41ac563db7285d8586b81a347fc6e00d110229e6a800979a17fd1e931fa1e",
+        "screenshotName": "T05-missing.png"
+      },
+      "A_RESULT-missing": {
+        "group": "deep-entries",
+        "visibleMarker": "时间评估",
+        "screenshotSha256": "1701f809bb337881656cd631deee381dca510a7efac41ad0e75137a407769a6c",
+        "screenshotName": "A_RESULT-missing.png"
+      }
+    }
+  },
+  "androidStageExitCodes": {
+    "recapture-baseline.py": 0,
+    "check-deep-routes.py --more-routes": 0,
+    "check-deep-routes.py --remaining": 0,
+    "check-media-explore.py cover compose export handoff": 0,
+    "check-media-explore.py assessment navigation_condition": 0
+  },
+  "nativeVendorAndKeyboard": {
+    "issue": 41,
+    "source": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+    "apkSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+    "variant": "debug",
+    "device": "TravelQa90Api35",
+    "api": 35,
+    "stages": {
+      "nativeAmapSearch": {
+        "status": "failed",
+        "reason": "('搜索地点', ['30分钟', '60分钟', '90分钟', 'Day 1 · 未固定开始', 'Q41第一站', 'SOLANA 蓝色港湾', '保存修改', '停留时长', '其他操作', '备注，', '日期与起止时间', '更换地点', '活动名称', '编辑地点', '自定义', '返回', '选择活动图标', '预约', '预约与固定时间'])"
+      },
+      "nativeAmapRoute": {
+        "status": "failed",
+        "reason": "Live route computing did not settle"
+      },
+      "nativeDeepSeekExplore": {
+        "status": "failed",
+        "reason": "Explore run terminal state: failed"
+      },
+      "nativeAmapSdk": {
+        "status": "passed",
+        "appOpenedMapAfterSdkChoice": true,
+        "tilesRequireVisualReview": true
+      }
+    },
+    "hostPortsChecked": [
+      8080,
+      8193
+    ],
+    "emptyHostListenersAndAdbReverse": [
+      "before-install",
+      "search",
+      "route",
+      "explore",
+      "after-online-tests"
+    ],
+    "ownerFilesRestored": true,
+    "credentialsUnchanged": true,
+    "displayPreferencesRestored": true,
+    "priorTestApkRestored": true,
+    "priorApkRestored": true,
+    "wifiRestored": true
+  },
+  "nativeVendorWithHttpsConnect": {
+    "issue": 41,
+    "source": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+    "apkSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+    "variant": "debug",
+    "device": "TravelQa90Api35",
+    "api": 35,
+    "stages": {
+      "nativeAmapSearch": {
+        "status": "failed",
+        "reason": "('地点名称', ['Close sheet', '交给随行', '取消', '手动添加', '搜索地点', '添加活动'])"
+      },
+      "nativeAmapRoute": {
+        "status": "passed",
+        "mode": [
+          "driving",
+          "driving",
+          "driving"
+        ],
+        "seconds": [
+          150,
+          808,
+          1673
+        ]
+      },
+      "nativeDeepSeekExplore": {
+        "status": "passed",
+        "tool": "getTrip",
+        "state": "completed",
+        "activityTitleMatched": true
+      }
+    },
+    "hostPortsChecked": [
+      8080,
+      8193
+    ],
+    "httpsConnectTunnel": true,
+    "emptyHostListenersAndAdbReverse": [
+      "before-install",
+      "search",
+      "route",
+      "explore",
+      "after-online-tests"
+    ],
+    "ownerFilesRestored": true,
+    "credentialsUnchanged": true,
+    "displayPreferencesRestored": true,
+    "priorTestApkRestored": true,
+    "priorApkRestored": true,
+    "wifiRestored": true
+  },
+  "targetedSearchAndKeyboard": {
+    "issue": 41,
+    "source": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+    "apkSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+    "variant": "debug",
+    "device": "TravelQa90Api35",
+    "api": 35,
+    "stages": {
+      "nativeAmapSearch": {
+        "status": "failed",
+        "reason": "('搜索地点', ['30分钟', '60分钟', '90分钟', 'Day 3 · 未固定开始', '亮马河国际风情水岸', '亮马河漫步', '保存修改', '停留时长', '其他操作', '备注，', '日期与起止时间', '更换地点', '活动名称', '编辑地点', '自定义', '返回', '选择活动图标', '预约', '预约与固定时间'])"
+      }
+    },
+    "hostPortsChecked": [
+      8080,
+      8193
+    ],
+    "httpsConnectTunnel": true,
+    "emptyHostListenersAndAdbReverse": [
+      "before-install",
+      "search-only",
+      "after-online-tests"
+    ],
+    "ownerFilesRestored": true,
+    "credentialsUnchanged": true,
+    "displayPreferencesRestored": true,
+    "priorTestApkRestored": true,
+    "priorApkRestored": true,
+    "wifiRestored": true
+  },
+  "targetedSearchEvidence": {
+    "query": "SOLANA",
+    "matchedAmapCandidatesVisible": true,
+    "matchingScreenshot": "q02-4bd6-search-results.png",
+    "firstSystemBack": "Returned directly to edit place from the emulator input state"
+  },
+  "talkBack": {
+    "source": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+    "apkSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+    "focused": true,
+    "talkbackBoundBeforeAndAfter": true,
+    "activatedBy": "emulator physical touchscreen double tap",
+    "target": "显示与排版",
+    "profile": "320dp / 200%",
+    "screenshotsRequireVisualReview": true,
+    "talkBackNotificationPermissionRestored": true,
+    "deviceRestored": true
+  },
+  "talkBackScreenshotReview": {
+    "focusedDisplaySettings": true,
+    "enteredWithDoubleTap": true,
+    "returnedToTripSettings": true
+  },
+  "emulatorDirectNetwork": {
+    "publicProviderDnsResolved": false,
+    "sdkContainerRendered": true,
+    "sdkTilesRendered": false
+  },
+  "hostProviderPreflight": {
+    "scope": "host endpoint preflight; not Android evidence",
+    "checks": [
+      {
+        "service": "AMap Web",
+        "http": 200,
+        "passed": true,
+        "providerCode": "10000",
+        "hasResults": true
+      },
+      {
+        "service": "DeepSeek",
+        "http": 200,
+        "passed": true,
+        "model": "deepseek-flash"
+      }
+    ]
+  },
+  "figmaGraph": {
+    "source": "Figma Plugin API read-only prototype configuration",
+    "presentMode": false,
+    "frames": [
+      [
+        "H01",
+        "264:2807",
+        35,
+        {
+          "CONDITIONAL": 308,
+          "SET_VARIABLE": 291,
+          "NAVIGATE": 14,
+          "OVERLAY": 7
+        },
+        [
+          "264:3137",
+          "279:3829",
+          "279:3617",
+          "279:5156",
+          "279:4910",
+          "279:5301",
+          "264:3051"
+        ]
+      ],
+      [
+        "M02",
+        "264:2930",
+        21,
+        {
+          "SET_VARIABLE": 179,
+          "CONDITIONAL": 147,
+          "NAVIGATE": 5
+        },
+        [
+          "264:3137",
+          "279:5016",
+          "279:3617",
+          "264:2807",
+          "264:3051"
+        ]
+      ],
+      [
+        "D_EDIT",
+        "279:3561",
+        8,
+        {
+          "NAVIGATE": 7,
+          "SET_VARIABLE": 103,
+          "CONDITIONAL": 7
+        },
+        [
+          "279:3617",
+          "279:3669",
+          "279:4175",
+          "279:4154"
+        ]
+      ],
+      [
+        "D_SHOW",
+        "279:3617",
+        6,
+        {
+          "CONDITIONAL": 11,
+          "SET_VARIABLE": 124,
+          "NAVIGATE": 4
+        },
+        [
+          "279:3669",
+          "279:3561",
+          "279:4175",
+          "279:4154"
+        ]
+      ],
+      [
+        "E04",
+        "279:3669",
+        12,
+        {
+          "SET_VARIABLE": 63,
+          "BACK": 1,
+          "CONDITIONAL": 2,
+          "NAVIGATE": 8
+        },
+        [
+          "279:3617",
+          "279:4154",
+          "279:4276",
+          "279:4365",
+          "279:4382",
+          "1024:7804",
+          "279:4891",
+          "1024:7791"
+        ]
+      ],
+      [
+        "S05",
+        "279:3737",
+        25,
+        {
+          "CONDITIONAL": 430,
+          "SET_VARIABLE": 118,
+          "NAVIGATE": 6
+        },
+        [
+          "279:4910",
+          "656:6645",
+          "279:4382",
+          "279:4891",
+          "279:3617"
+        ]
+      ],
+      [
+        "T05",
+        "279:3829",
+        22,
+        {
+          "CONDITIONAL": 65,
+          "SET_VARIABLE": 165,
+          "NAVIGATE": 5
+        },
+        [
+          "264:3137",
+          "264:2807",
+          "264:3175",
+          "264:3051"
+        ]
+      ],
+      [
+        "L06",
+        "264:3051",
+        10,
+        {
+          "SET_VARIABLE": 69,
+          "NAVIGATE": 7,
+          "CONDITIONAL": 20
+        },
+        [
+          "279:8436",
+          "264:2807",
+          "279:5446",
+          "279:5526"
+        ]
+      ],
+      [
+        "C07",
+        "264:2984",
+        12,
+        {
+          "SET_VARIABLE": 73,
+          "NAVIGATE": 7,
+          "CONDITIONAL": 28,
+          "OVERLAY": 2
+        },
+        [
+          "279:5540",
+          "279:3932",
+          "1039:7860",
+          "279:4134",
+          "264:2807",
+          "279:5667",
+          "264:3051",
+          "279:5704"
+        ]
+      ],
+      [
+        "R08",
+        "264:3080",
+        13,
+        {
+          "SET_VARIABLE": 53,
+          "NAVIGATE": 7,
+          "CONDITIONAL": 21,
+          "OVERLAY": 3
+        },
+        [
+          "279:5540",
+          "279:3932",
+          "335:6077",
+          "279:3829",
+          "279:6730",
+          "290:5910",
+          "831:7175",
+          "264:2807",
+          "264:3051",
+          "279:5704"
+        ]
+      ],
+      [
+        "P09",
+        "279:3932",
+        15,
+        {
+          "CONDITIONAL": 19,
+          "SET_VARIABLE": 70,
+          "NAVIGATE": 9
+        },
+        [
+          "279:6903",
+          "279:6913",
+          "279:3983",
+          "279:7009",
+          "279:8400"
+        ]
+      ],
+      [
+        "K10",
+        "279:3983",
+        10,
+        {
+          "CONDITIONAL": 17,
+          "SET_VARIABLE": 27,
+          "NAVIGATE": 6
+        },
+        [
+          "279:7035",
+          "279:7127",
+          "279:7149",
+          "945:7648"
+        ]
+      ],
+      [
+        "X11",
+        "279:4027",
+        7,
+        {
+          "NAVIGATE": 6,
+          "SET_VARIABLE": 10
+        },
+        [
+          "279:7226",
+          "279:4092",
+          "279:7165",
+          "279:8683"
+        ]
+      ],
+      [
+        "Y12",
+        "279:4092",
+        3,
+        {
+          "CONDITIONAL": 22
+        },
+        []
+      ],
+      [
+        "A_SETTINGS",
+        "264:3137",
+        9,
+        {
+          "SET_VARIABLE": 81,
+          "CONDITIONAL": 47,
+          "NAVIGATE": 7
+        },
+        [
+          "279:4134",
+          "279:4276",
+          "264:3175",
+          "290:5874",
+          "675:6656",
+          "279:3932",
+          "279:8400"
+        ]
+      ],
+      [
+        "A_PHOTO",
+        "279:4134",
+        2,
+        {
+          "CONDITIONAL": 11,
+          "SET_VARIABLE": 1
+        },
+        []
+      ],
+      [
+        "A_ICONS",
+        "279:4154",
+        5,
+        {
+          "BACK": 1,
+          "CONDITIONAL": 12
+        },
+        []
+      ],
+      [
+        "A_CUSTOM",
+        "279:4175",
+        6,
+        {
+          "CONDITIONAL": 4,
+          "NAVIGATE": 3,
+          "BACK": 1,
+          "SET_VARIABLE": 4
+        },
+        [
+          "279:3617",
+          "279:4154"
+        ]
+      ],
+      [
+        "A_TEXT",
+        "279:4276",
+        3,
+        {
+          "BACK": 2,
+          "CONDITIONAL": 15
+        },
+        []
+      ],
+      [
+        "A_SEARCH",
+        "279:4365",
+        7,
+        {
+          "CONDITIONAL": 2,
+          "SET_VARIABLE": 18,
+          "CHANGE_TO": 3,
+          "NAVIGATE": 1
+        },
+        [
+          "6:453",
+          "34:2663",
+          "34:2662",
+          "279:3669"
+        ]
+      ],
+      [
+        "A_TIME",
+        "279:4382",
+        9,
+        {
+          "BACK": 1,
+          "CONDITIONAL": 85,
+          "SET_VARIABLE": 7
+        },
+        []
+      ],
+      [
+        "A_APPOINTMENT",
+        "279:4891",
+        4,
+        {
+          "BACK": 2,
+          "CONDITIONAL": 2,
+          "SET_VARIABLE": 5,
+          "NAVIGATE": 1
+        },
+        [
+          "279:4382"
+        ]
+      ],
+      [
+        "A_DAY",
+        "264:3175",
+        10,
+        {
+          "SET_VARIABLE": 142,
+          "BACK": 1,
+          "CONDITIONAL": 22,
+          "NAVIGATE": 4,
+          "CHANGE_TO": 2,
+          "OVERLAY": 2
+        },
+        [
+          "279:8304",
+          "6:527",
+          "269:3479",
+          "269:3568"
+        ]
+      ],
+      [
+        "A_DAYPLACE",
+        "279:8304",
+        8,
+        {
+          "BACK": 3,
+          "SET_VARIABLE": 10,
+          "CHANGE_TO": 3,
+          "CONDITIONAL": 4
+        },
+        [
+          "6:453",
+          "34:2663",
+          "34:2662"
+        ]
+      ],
+      [
+        "A_TRANSPORT",
+        "279:4910",
+        16,
+        {
+          "CONDITIONAL": 336,
+          "SET_VARIABLE": 45,
+          "NAVIGATE": 1,
+          "CHANGE_TO": 5
+        },
+        [
+          "279:3737",
+          "34:1690",
+          "769:7426"
+        ]
+      ],
+      [
+        "A_RESULT",
+        "279:4968",
+        4,
+        {
+          "BACK": 2,
+          "NAVIGATE": 2
+        },
+        [
+          "264:2807",
+          "264:3080"
+        ]
+      ],
+      [
+        "A_NAV",
+        "279:5016",
+        5,
+        {
+          "CONDITIONAL": 8,
+          "SET_VARIABLE": 8,
+          "NAVIGATE": 1,
+          "BACK": 1
+        },
+        [
+          "279:3737"
+        ]
+      ],
+      [
+        "A_HANDOFF",
+        "279:5110",
+        3,
+        {
+          "BACK": 1,
+          "NAVIGATE": 1,
+          "URL": 1
+        },
+        [
+          "264:2930"
+        ]
+      ],
+      [
+        "A_DAYNAV",
+        "279:5122",
+        3,
+        {
+          "CONDITIONAL": 4,
+          "SET_VARIABLE": 19,
+          "NAVIGATE": 1
+        },
+        [
+          "264:2930"
+        ]
+      ],
+      [
+        "A_MENU",
+        "279:5156",
+        5,
+        {
+          "CLOSE": 2,
+          "NAVIGATE": 2,
+          "SET_VARIABLE": 13,
+          "OVERLAY": 1
+        },
+        [
+          "279:3617",
+          "279:3669",
+          "279:5301"
+        ]
+      ],
+      [
+        "A_ADD",
+        "279:5301",
+        5,
+        {
+          "CLOSE": 2,
+          "SET_VARIABLE": 2,
+          "OVERLAY": 1,
+          "NAVIGATE": 2
+        },
+        [
+          "279:4365",
+          "279:3669",
+          "264:2984"
+        ]
+      ],
+      [
+        "A_TRIPMENU",
+        "279:5446",
+        5,
+        {
+          "CONDITIONAL": 2,
+          "SET_VARIABLE": 7,
+          "NAVIGATE": 3,
+          "BACK": 1
+        },
+        [
+          "279:4276",
+          "279:4134",
+          "290:5874"
+        ]
+      ],
+      [
+        "A_NEW",
+        "279:5504",
+        5,
+        {
+          "BACK": 1,
+          "SET_VARIABLE": 15,
+          "NAVIGATE": 3
+        },
+        [
+          "264:2807",
+          "279:4276",
+          "287:5680"
+        ]
+      ],
+      [
+        "A_IMPORT",
+        "279:5526",
+        3,
+        {
+          "BACK": 1,
+          "NAVIGATE": 2
+        },
+        [
+          "279:5785",
+          "279:5667"
+        ]
+      ],
+      [
+        "A_HISTORY",
+        "279:5540",
+        16,
+        {
+          "CONDITIONAL": 7,
+          "SET_VARIABLE": 54,
+          "NAVIGATE": 12,
+          "CHANGE_TO": 3
+        },
+        [
+          "279:5785",
+          "279:7287",
+          "6:453",
+          "34:2663",
+          "34:2662",
+          "264:2984",
+          "279:7378",
+          "264:3080"
+        ]
+      ],
+      [
+        "A_ADJUST",
+        "279:5667",
+        6,
+        {
+          "BACK": 1,
+          "SET_VARIABLE": 3,
+          "NAVIGATE": 3,
+          "CONDITIONAL": 3
+        },
+        [
+          "279:4134",
+          "279:5785",
+          "279:8581"
+        ]
+      ],
+      [
+        "A_ATTACH",
+        "279:5704",
+        4,
+        {
+          "CLOSE": 2,
+          "CONDITIONAL": 6,
+          "SWAP": 1
+        },
+        [
+          "709:7163"
+        ]
+      ],
+      [
+        "A_COMPOSE",
+        "279:5785",
+        11,
+        {
+          "SET_VARIABLE": 46,
+          "NAVIGATE": 4,
+          "OVERLAY": 2,
+          "CONDITIONAL": 19
+        },
+        [
+          "279:5540",
+          "279:3932",
+          "740:7235",
+          "279:5704",
+          "264:2807",
+          "264:3051"
+        ]
+      ],
+      [
+        "A_EXPORT",
+        "279:6730",
+        4,
+        {
+          "BACK": 1,
+          "OVERLAY": 1,
+          "SET_VARIABLE": 1,
+          "NAVIGATE": 2
+        },
+        [
+          "842:7427",
+          "279:6761",
+          "279:6830"
+        ]
+      ],
+      [
+        "A_SAVED",
+        "279:6761",
+        3,
+        {
+          "CONDITIONAL": 6,
+          "SET_VARIABLE": 1,
+          "BACK": 1,
+          "NAVIGATE": 1
+        },
+        [
+          "279:6830"
+        ]
+      ],
+      [
+        "A_SHARE",
+        "279:6830",
+        4,
+        {
+          "SET_VARIABLE": 2,
+          "BACK": 2,
+          "OVERLAY": 1
+        },
+        [
+          "824:7321"
+        ]
+      ],
+      [
+        "A_AVATAR",
+        "279:6903",
+        3,
+        {
+          "BACK": 1,
+          "SET_VARIABLE": 18,
+          "OVERLAY": 2
+        },
+        [
+          "695:7178"
+        ]
+      ],
+      [
+        "A_NAME",
+        "279:6913",
+        5,
+        {
+          "NAVIGATE": 1,
+          "CONDITIONAL": 6,
+          "SET_VARIABLE": 6
+        },
+        [
+          "279:3932"
+        ]
+      ],
+      [
+        "A_DEFAULTNAV",
+        "279:7009",
+        4,
+        {
+          "BACK": 1,
+          "SET_VARIABLE": 15
+        },
+        []
+      ],
+      [
+        "A_KEY",
+        "279:7035",
+        6,
+        {
+          "CONDITIONAL": 9,
+          "SET_VARIABLE": 9,
+          "NAVIGATE": 1
+        },
+        [
+          "290:5820"
+        ]
+      ],
+      [
+        "A_MODEL",
+        "279:7127",
+        3,
+        {
+          "CONDITIONAL": 6,
+          "SET_VARIABLE": 2
+        },
+        []
+      ],
+      [
+        "A_TEST",
+        "279:7138",
+        2,
+        {
+          "NAVIGATE": 2
+        },
+        [
+          "279:3983"
+        ]
+      ],
+      [
+        "A_SDK",
+        "279:7149",
+        6,
+        {
+          "BACK": 2,
+          "SET_VARIABLE": 2,
+          "CONDITIONAL": 6
+        },
+        []
+      ],
+      [
+        "A_ROTATED",
+        "279:7165",
+        7,
+        {
+          "SET_VARIABLE": 8,
+          "NAVIGATE": 7
+        },
+        [
+          "279:8683",
+          "279:4027",
+          "279:7226",
+          "279:4092"
+        ]
+      ],
+      [
+        "A_ADJUSTED",
+        "279:7226",
+        7,
+        {
+          "SET_VARIABLE": 7,
+          "NAVIGATE": 7
+        },
+        [
+          "279:8683",
+          "279:4027",
+          "279:7165",
+          "279:4092"
+        ]
+      ],
+      [
+        "A_HISTORY_SEARCH",
+        "279:7287",
+        8,
+        {
+          "NAVIGATE": 3,
+          "SET_VARIABLE": 10,
+          "CHANGE_TO": 3,
+          "CONDITIONAL": 1
+        },
+        [
+          "279:5540",
+          "6:453",
+          "34:2663",
+          "34:2662",
+          "264:2984",
+          "279:7378"
+        ]
+      ],
+      [
+        "A_HISTORY_MENU",
+        "279:7378",
+        4,
+        {
+          "CONDITIONAL": 13,
+          "NAVIGATE": 3,
+          "SET_VARIABLE": 3
+        },
+        [
+          "279:5540",
+          "279:4276",
+          "279:7529"
+        ]
+      ],
+      [
+        "A_HISTORY_DELETE",
+        "279:7529",
+        2,
+        {
+          "NAVIGATE": 2,
+          "CONDITIONAL": 6
+        },
+        [
+          "279:7378",
+          "279:5540"
+        ]
+      ],
+      [
+        "A_DISPLAY",
+        "279:8400",
+        18,
+        {
+          "BACK": 2,
+          "SET_VARIABLE": 273
+        },
+        []
+      ],
+      [
+        "A_SETTINGS_LIBRARY",
+        "279:8436",
+        11,
+        {
+          "SET_VARIABLE": 84,
+          "CONDITIONAL": 42,
+          "NAVIGATE": 10
+        },
+        [
+          "264:3051",
+          "279:4134",
+          "279:4276",
+          "264:3175",
+          "290:5874",
+          "675:6656",
+          "279:3932",
+          "279:8400",
+          "279:8485",
+          "279:8520"
+        ]
+      ],
+      [
+        "A_IMPORT_SOURCE",
+        "279:8485",
+        8,
+        {
+          "CONDITIONAL": 4,
+          "SET_VARIABLE": 13,
+          "NAVIGATE": 4
+        },
+        [
+          "335:6087",
+          "335:6102",
+          "279:8581",
+          "279:8644"
+        ]
+      ],
+      [
+        "A_TRIP_MANAGE",
+        "279:8520",
+        3,
+        {
+          "CONDITIONAL": 3,
+          "NAVIGATE": 2
+        },
+        [
+          "279:8535",
+          "279:8558"
+        ]
+      ],
+      [
+        "A_TRIP_DELETE",
+        "279:8535",
+        3,
+        {
+          "BACK": 3,
+          "SET_VARIABLE": 3
+        },
+        []
+      ],
+      [
+        "A_TRIP_DELETE_OTHER",
+        "279:8558",
+        3,
+        {
+          "BACK": 3,
+          "SET_VARIABLE": 3
+        },
+        []
+      ],
+      [
+        "A_DRAFT_EDIT",
+        "279:8581",
+        5,
+        {
+          "CONDITIONAL": 2,
+          "SET_VARIABLE": 3,
+          "NAVIGATE": 4
+        },
+        [
+          "279:8629",
+          "279:8605",
+          "279:5667",
+          "279:8656"
+        ]
+      ],
+      [
+        "A_DRAFT_EDIT_NEXT",
+        "279:8605",
+        5,
+        {
+          "BACK": 2,
+          "SET_VARIABLE": 3,
+          "NAVIGATE": 3
+        },
+        [
+          "279:8629",
+          "279:5667",
+          "279:8656"
+        ]
+      ],
+      [
+        "A_DRAFT_PICK_PLACE",
+        "279:8629",
+        5,
+        {
+          "BACK": 3,
+          "SET_VARIABLE": 4,
+          "CONDITIONAL": 2
+        },
+        []
+      ],
+      [
+        "A_IMPORT_OPTIONS",
+        "279:8644",
+        3,
+        {
+          "CONDITIONAL": 4,
+          "SET_VARIABLE": 2,
+          "BACK": 1
+        },
+        []
+      ],
+      [
+        "A_DRAFT_OPTIONS",
+        "279:8656",
+        7,
+        {
+          "BACK": 2,
+          "SET_VARIABLE": 5
+        },
+        []
+      ],
+      [
+        "T05",
+        "279:3829",
+        22,
+        {
+          "CONDITIONAL": 65,
+          "SET_VARIABLE": 165,
+          "NAVIGATE": 5
+        },
+        [
+          "264:3137",
+          "264:2807",
+          "264:3175",
+          "264:3051"
+        ]
+      ],
+      [
+        "A_RESULT",
+        "279:4968",
+        4,
+        {
+          "BACK": 2,
+          "NAVIGATE": 2
+        },
+        [
+          "264:2807",
+          "264:3080"
+        ]
+      ],
+      [
+        "A_NAV",
+        "279:5016",
+        5,
+        {
+          "CONDITIONAL": 8,
+          "SET_VARIABLE": 8,
+          "NAVIGATE": 1,
+          "BACK": 1
+        },
+        [
+          "279:3737"
+        ]
+      ]
+    ]
+  },
+  "figmaResolvedDestinations": {
+    "count": 87,
+    "missing": [],
+    "scope": "Unique direct destinations listed by the prototype frame audit; Figma API lookup."
+  },
+  "presentMode": {
+    "status": "partial",
+    "verified": [
+      "C07 opened from presentation URL",
+      "Tapped work target banner",
+      "Overlay rendered trip and Day 1–4 choices"
+    ],
+    "unverified": [
+      "Day selection confirmation",
+      "Apply and return",
+      "Remaining presentation paths"
+    ],
+    "reason": "Browser timed out during Day 2 interaction and reconnect"
+  },
+  "visualReview": {
+    "artifacts": [
+      "q02-4bd6-roots.png",
+      "q02-4bd6-forms.png"
+    ],
+    "pairs": [
+      "H01",
+      "M02",
+      "C07",
+      "L06",
+      "A_DISPLAY",
+      "A_NEW",
+      "A_MENU",
+      "A_DAY",
+      "A_SETTINGS",
+      "K10"
+    ],
+    "observations": [
+      "H01 shows the same Day 3 activities and cover but scheduled times differ by fixture.",
+      "M02 uses the runtime unconfigured service state and Day 1, whereas the prototype comparison shows a configured Day 3.",
+      "C07 runtime is an empty conversation, while the reference is an itinerary draft conversation.",
+      "L06 runtime has one trip, while the reference has two.",
+      "A_DISPLAY and A_SETTINGS agree on visible control grouping and primary actions. A_MENU uses the runtime backdrop and the design export isolates the menu.",
+      "A_NEW and A_DAY compare empty and filled forms. K10 compares partially configured and configured states, retaining the credentials behind masked controls."
+    ],
+    "result": "Ten visual pairs reviewed. Remaining data and condition differences require matching fixtures before a complete visual comparison."
+  }
+}
