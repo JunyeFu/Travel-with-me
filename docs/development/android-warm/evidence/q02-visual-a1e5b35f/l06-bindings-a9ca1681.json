@@ -1,0 +1,705 @@
+{
+  "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+  "apkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+  "profile": "API 35 / 360dp / 100%",
+  "checks": {
+    "L06.settings": {
+      "sourceControl": "设置",
+      "expectedTarget": "A_SETTINGS",
+      "observed": [
+        "管理行程",
+        "显示与排版"
+      ],
+      "passed": true
+    },
+    "L06.more1": {
+      "sourceControl": "五一北京行程，更多",
+      "expectedTarget": "A_TRIPMENU",
+      "observed": [
+        "五一北京行程",
+        "取消返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.more2": {
+      "sourceControl": "杭州两天慢旅行，更多",
+      "expectedTarget": "A_TRIPMENU",
+      "observed": [
+        "杭州两天慢旅行",
+        "取消返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.beijing": {
+      "sourceControl": "五一北京行程",
+      "expectedTarget": "H01",
+      "observed": [
+        "五一北京行程",
+        "4 days",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.hangzhou": {
+      "sourceControl": "杭州两天慢旅行",
+      "expectedTarget": "H01",
+      "observed": [
+        "杭州两天慢旅行",
+        "2 days",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.new": {
+      "sourceControl": "新建行程",
+      "expectedTarget": "A_NEW",
+      "observed": [
+        "创建行程"
+      ],
+      "passed": true
+    },
+    "L06.import": {
+      "sourceControl": "导入行程",
+      "expectedTarget": "A_IMPORT",
+      "observed": [
+        "对话创建",
+        "导入示例行程"
+      ],
+      "passed": true
+    },
+    "L06.nav.trip": {
+      "sourceControl": "行程",
+      "expectedTarget": "H01",
+      "observed": [
+        "打开地图",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.nav.map": {
+      "sourceControl": "地图",
+      "expectedTarget": "M02",
+      "observed": [
+        "路线",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.nav.explore": {
+      "sourceControl": "探索",
+      "expectedTarget": "C07",
+      "observed": [
+        "输入消息",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.nav.library": {
+      "sourceControl": "行程库",
+      "expectedTarget": "L06",
+      "observed": [
+        "导入行程",
+        "返回行程库"
+      ],
+      "passed": true
+    }
+  },
+  "originalRestored": true,
+  "deepMenuChecks": {
+    "renameWritesOnlySelectedTrip": true,
+    "activeTripUnchangedOnRename": true,
+    "cancelReturnsToLibrary": true,
+    "openTargetsRenamedTrip": true
+  },
+  "figma": {
+    "root": [
+      {
+        "id": "264:3051",
+        "name": "L06 · 行程库",
+        "items": [
+          {
+            "id": "264:3054",
+            "name": "Action/L06.settings",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "279:8436",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:110:2489"
+            ]
+          },
+          {
+            "id": "264:3056",
+            "name": "Action/L06.beijing",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "264:2807",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:392:6070",
+              "VariableID:335:6075",
+              "VariableID:335:6076",
+              "VariableID:5:15",
+              "VariableID:14:1367",
+              "VariableID:5:14",
+              "VariableID:14:1371",
+              "VariableID:14:1372",
+              "VariableID:14:1368",
+              "VariableID:14:1369",
+              "VariableID:14:1370",
+              "VariableID:14:1373",
+              "VariableID:14:1376",
+              "VariableID:14:1379",
+              "VariableID:14:1382",
+              "VariableID:14:1374",
+              "VariableID:14:1377",
+              "VariableID:14:1380",
+              "VariableID:14:1383",
+              "VariableID:14:1375",
+              "VariableID:14:1378",
+              "VariableID:14:1381",
+              "VariableID:14:1384",
+              "VariableID:8:2096",
+              "VariableID:8:2097",
+              "VariableID:8:2098",
+              "VariableID:8:2099",
+              "VariableID:8:2100"
+            ]
+          },
+          {
+            "id": "264:3066",
+            "name": "Action/L06.more1",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "279:5446",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:983:2815",
+              "VariableID:981:2815"
+            ]
+          },
+          {
+            "id": "264:3067",
+            "name": "Action/L06.hangzhou",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "264:2807",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:392:6070",
+              "VariableID:335:6075",
+              "VariableID:335:6076",
+              "VariableID:5:15",
+              "VariableID:14:1367",
+              "VariableID:5:14",
+              "VariableID:14:1371",
+              "VariableID:14:1372",
+              "VariableID:14:1368",
+              "VariableID:14:1369",
+              "VariableID:14:1370",
+              "VariableID:14:1373",
+              "VariableID:14:1376",
+              "VariableID:14:1379",
+              "VariableID:14:1382",
+              "VariableID:14:1374",
+              "VariableID:14:1377",
+              "VariableID:14:1380",
+              "VariableID:14:1383",
+              "VariableID:14:1375",
+              "VariableID:14:1378",
+              "VariableID:14:1381",
+              "VariableID:14:1384",
+              "VariableID:8:2096",
+              "VariableID:8:2097",
+              "VariableID:8:2098",
+              "VariableID:8:2099",
+              "VariableID:8:2100"
+            ]
+          },
+          {
+            "id": "264:3075",
+            "name": "Action/L06.more2",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "279:5446",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:983:2815",
+              "VariableID:981:2815"
+            ]
+          },
+          {
+            "id": "264:3077",
+            "name": "Action/L06.new",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "290:5802",
+                "nav": "NAVIGATE"
+              },
+              {
+                "type": "NODE",
+                "to": "279:5504",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "id": "264:3078",
+            "name": "Action/L06.import",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "279:5526",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "id": "268:3319",
+            "name": "Hit/底栏/行程",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "264:2807",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "id": "268:3320",
+            "name": "Hit/底栏/地图",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "290:5757",
+                "nav": "NAVIGATE"
+              },
+              {
+                "type": "NODE",
+                "to": "264:2930",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:341:6072",
+              "VariableID:341:6073",
+              "VariableID:341:6074",
+              "VariableID:341:6075",
+              "VariableID:341:6076",
+              "VariableID:341:6077",
+              "VariableID:341:6070",
+              "VariableID:341:6071"
+            ]
+          },
+          {
+            "id": "268:3321",
+            "name": "Hit/底栏/探索",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "264:2984",
+                "nav": "NAVIGATE"
+              },
+              {
+                "type": "NODE",
+                "to": "264:3080",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": []
+          }
+        ]
+      },
+      {
+        "id": "279:5446",
+        "name": "A_TRIPMENU · 五一北京行程",
+        "items": [
+          {
+            "id": "279:5482",
+            "name": "Action/A_TRIPMENU.open",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "264:2807",
+                "nav": "NAVIGATE"
+              },
+              {
+                "type": "NODE",
+                "to": "264:2807",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": []
+          },
+          {
+            "id": "279:5484",
+            "name": "Action/A_TRIPMENU.name",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "279:4276",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:32:1372",
+              "VariableID:47:2476",
+              "VariableID:5:21"
+            ]
+          },
+          {
+            "id": "279:5486",
+            "name": "Action/A_TRIPMENU.cover",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "279:4134",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:8:1778"
+            ]
+          },
+          {
+            "id": "279:5488",
+            "name": "Action/A_TRIPMENU.share",
+            "to": [
+              {
+                "type": "NODE",
+                "to": "290:5874",
+                "nav": "NAVIGATE"
+              }
+            ],
+            "variables": [
+              "VariableID:851:7355",
+              "VariableID:988:7658",
+              "VariableID:1005:7791"
+            ]
+          },
+          {
+            "id": "279:5490",
+            "name": "Action/A_TRIPMENU.back",
+            "to": [
+              {
+                "type": "BACK",
+                "to": null,
+                "nav": null
+              }
+            ],
+            "variables": []
+          }
+        ]
+      }
+    ],
+    "menu": {
+      "picks": [
+        {
+          "id": "264:3066",
+          "name": "Action/L06.more1",
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:983:2815",
+              "variableValue": {
+                "value": "library-beijing",
+                "type": "STRING",
+                "resolvedType": "STRING"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:981:2815",
+              "variableValue": {
+                "value": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:563:2885"
+                },
+                "type": "VARIABLE_ALIAS",
+                "resolvedType": "STRING"
+              }
+            },
+            {
+              "type": "NODE",
+              "destinationId": "279:5446",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.18000000715255737
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": false
+            }
+          ]
+        },
+        {
+          "id": "264:3075",
+          "name": "Action/L06.more2",
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:983:2815",
+              "variableValue": {
+                "value": "library-hangzhou",
+                "type": "STRING",
+                "resolvedType": "STRING"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:981:2815",
+              "variableValue": {
+                "value": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:983:2816"
+                },
+                "type": "VARIABLE_ALIAS",
+                "resolvedType": "STRING"
+              }
+            },
+            {
+              "type": "NODE",
+              "destinationId": "279:5446",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.18000000715255737
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": false
+            }
+          ]
+        },
+        {
+          "id": "279:5484",
+          "name": "Action/A_TRIPMENU.name",
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:32:1372",
+              "variableValue": {
+                "value": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:983:2815"
+                },
+                "type": "VARIABLE_ALIAS",
+                "resolvedType": "STRING"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:47:2476",
+              "variableValue": {
+                "value": "行程名称",
+                "type": "STRING",
+                "resolvedType": "STRING"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:5:21",
+              "variableValue": {
+                "value": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:981:2815"
+                },
+                "type": "VARIABLE_ALIAS",
+                "resolvedType": "STRING"
+              }
+            },
+            {
+              "type": "NODE",
+              "destinationId": "279:4276",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.18000000715255737
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": false
+            }
+          ]
+        },
+        {
+          "id": "279:5490",
+          "name": "Action/A_TRIPMENU.back",
+          "actions": [
+            {
+              "type": "BACK"
+            }
+          ]
+        }
+      ],
+      "rename": {
+        "id": "279:4276",
+        "name": "A_TEXT · 编辑名称",
+        "links": [
+          {
+            "id": "279:4278",
+            "name": "Action/A_TEXT.back",
+            "actions": [
+              {
+                "type": "BACK"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rename": {
+      "id": "279:4276",
+      "name": "A_TEXT · 编辑名称",
+      "nodes": [
+        {
+          "id": "279:4278",
+          "name": "Action/A_TEXT.back",
+          "acts": [
+            {
+              "type": "BACK",
+              "to": null
+            }
+          ]
+        },
+        {
+          "id": "279:4280",
+          "name": "Action/A_TEXT.done",
+          "acts": [
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1363"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1369"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1364"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1369"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1365"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1369"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1366"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1369"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1367"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1369"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:5:15"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:32:1380"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:563:2885"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:981:2815"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:5:15"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:983:2816"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:981:2815"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:5:15"
+            },
+            {
+              "type": "BACK",
+              "to": null
+            }
+          ]
+        },
+        {
+          "id": "279:4356",
+          "name": "Action/A_TEXT.sample",
+          "acts": [
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:5:21"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:5:21"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:5:21"
+            },
+            {
+              "type": "SET_VARIABLE",
+              "to": "VariableID:5:21"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Android 15 emulator, installed GitHub Debug APK, two public fixtures. Live Figma node reactions were read. Android uses a single bottom sheet; the warm Figma menu is navigated into with a backdrop of the library and returns using BACK. No Figma Present clicks in this run.",
+  "releaseUrl": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261129-15e35e4",
+  "screenshots": [
+    "l06-a9ca1681-beijing-menu.png",
+    "l06-a9ca1681-hangzhou-renamed-menu.png",
+    "l06-a9ca1681-hangzhou-renamed-opened.png"
+  ]
+}
