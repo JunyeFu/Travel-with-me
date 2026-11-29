@@ -17,9 +17,13 @@
   <a href="docs/README.md">文档</a>
 </p>
 
+## Android 比赛最终版
+
+2026-11-29 定版 `6743b9b0`。可下载已在 vivo 验证的安装包、固定源码及汇报 PPT 支撑材料。[比赛发布页](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-competition-20261129-6743b9b0) · [安装及验收](docs/operations/android-competition-final.md)
+
 ## 产品画面
 
-暖色 Android 的三人协作、自由领取任务、真机回执和候选 APK 入口见[协作开工指南](COLLABORATION.md)。
+暖色 Android 的历史分工与真机回执见[协作指南](COLLABORATION.md)。
 
 ### 看清地点，也看清一天的安排
 

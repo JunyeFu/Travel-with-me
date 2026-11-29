@@ -1,5 +1,7 @@
 # Documentation
 
+[Android 比赛最终版](operations/android-competition-final.md)提供发布、安装、证据及汇报素材入口。
+
 This directory contains current 2D documents and archived 3D references. Current product boundaries are owned by [README](../README.md), [Architecture](../ARCHITECTURE.md), [Roadmap](../TODO.md), and the [3D archive boundary](../archive/3d/README.md). `DEVELOPMENT.md` is a historical 2026-07-20 snapshot.
 
 ## Product

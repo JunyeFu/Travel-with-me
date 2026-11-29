@@ -1,4 +1,6 @@
-# 随行手账 Android 开发版
+# 随行手账 Android
+
+[比赛最终版 `6743b9b0`](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-competition-20261129-6743b9b0)沿用已验证的 Debug 安装件，源码固定为 [`01b5aa24`](https://github.com/JunyeFu/Travel-with-me/tree/01b5aa24b4e6a479c62bd98d97c076e9a6aa8b01)。[安装、哈希与验收](../docs/operations/android-competition-final.md)
 
 暖色原生 Android 采用 Kotlin / Jetpack Compose，最低 Android 8（API 26）。本地可编辑、导入、备份与导出。在线功能由应用内设置中的用户凭据驱动。已验与待验按原卡记录。
 

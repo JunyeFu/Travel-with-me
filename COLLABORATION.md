@@ -1,6 +1,6 @@
 # 三人协作开工
 
-[开放领卡](https://github.com/JunyeFu/Travel-with-me/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim-open+sort%3Acreated-asc) · [数字索引](https://github.com/JunyeFu/Travel-with-me/issues/72) · [候选 APK 与构建源码](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-test-20261125-ea1e9a8) · [Android 构建说明](android/README.md) · [排班看板](https://github.com/users/JunyeFu/projects/1)
+[开放领卡](https://github.com/JunyeFu/Travel-with-me/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim-open+sort%3Acreated-asc) · [数字索引](https://github.com/JunyeFu/Travel-with-me/issues/72) · [比赛最终 APK 与构建源码](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-competition-20261129-6743b9b0) · [Android 构建说明](android/README.md) · [排班看板](https://github.com/users/JunyeFu/projects/1)
 
 ## 自由领卡
 
@@ -13,9 +13,9 @@ claim-open 表示任何协作者可以领取或参加。blocked-external 和 blo
 
 ## 并行测试
 
-从[候选下载页](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-test-20261125-ea1e9a8)取得同一份 Debug APK、可构建 Android 源码和 SHA-256。当前候选提交为 ea1e9a860587bf276c73591e54ef30a3951ed6f2。每人在独立测试目录和自己的模拟器或真机上直接构建、安装及测试。只有实际共用同一设备或同一可写构建目录时才互相协调占用。
+从[比赛发布页](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-competition-20261129-6743b9b0)获取已定版的 Debug APK `6743b9b0`、固定源码和 SHA-256。各协作者可独立安装和测试。旧版本的回执按原哈希保留。
 
-结果回填原卡，注明卡号、用例、候选提交或 APK、设备代号、系统及高德版本（如适用）、通过／失败／待条件和证据链接。高德 SDK Key 按包名与签名本地配置，DeepSeek 等凭据由各人留在本机。到 W-Q02 时仍收集同一集成候选的三机验收证据。
+结果回填原卡，注明卡号、用例、候选提交或 APK、设备代号、系统及高德版本（如适用）、通过／失败／待条件和证据链接。高德 SDK Key 按包名与签名本地配置，DeepSeek 等凭据由各人留在本机。比赛阶段的实测与未验边界见 [#41](https://github.com/JunyeFu/Travel-with-me/issues/41)。
 
 - [任务卡和直接依赖](docs/development/android-warm/README.md)
 - [Figma 原型与渲染、交互合同](docs/development/android-warm/contracts.md#figma-原型一致性)

@@ -1,5 +1,9 @@
 # 暖色版 Android 开发任务卡
 
+**比赛范围已收尾。** 064／#41 的现场演示验收和 066／#42 的交付验收已归档。安装件固定为 `6743b9b0`，原全量对照留档见 [#41](https://github.com/JunyeFu/Travel-with-me/issues/41)。[发布页](https://github.com/JunyeFu/Travel-with-me/releases/tag/android-competition-20261129-6743b9b0) · [交付记录](../../operations/android-competition-final.md)。
+
+以下开发计划和各阶段证据保留原口径。
+
 2026-11-22 更新。暖色版 Android 的 9 个模块、31 张开发卡覆盖 F01—F30 和 54 个默认设计页面。当前完成度依据各原卡的验收项和证据计算。
 
 [共享接口/状态/数据合同](contracts.md) · [功能清单](../../product/android-feature-list.md) · [P0—P4计划](../../product/kotlin-native-migration-plan.md) · [当前设计库](../../design/android-design-library.md)。
@@ -79,8 +83,8 @@
 | [W-N02 完整当天路线预填与就绪门槛](cards/W-N02.md) | P3 | [W-N01](cards/W-N01.md)、[W-B03](cards/W-B03.md) | A_NAV 摘要待补日期序号，正常及过期态待视觉验收。原卡 3/3、vivo 5/5 |
 | [W-N03 当天逐站队列、进度与外部返回](cards/W-N03.md) | P3 | [W-D01](cards/W-D01.md)、[W-N01](cards/W-N01.md)、[W-N02](cards/W-N02.md) | Figma 返工待验。原验收：完成（原卡 3/3，vivo 真机返回保持当前站，确认后只推进一站） |
 | [W-Q01 全能力同权与既有回归对照](cards/W-Q01.md) | P4 | [W-A04](cards/W-A04.md)、[W-N03](cards/W-N03.md)、[W-M03](cards/W-M03.md) | 完成（八项增量逐项核对，同输入草稿和封面实测 1/1，原基线按各自候选留存） |
-| [W-Q02 实体设备、字号、输入与供应商闭环](cards/W-Q02.md) | P4 | [W-A04](cards/W-A04.md)、[W-N03](cards/W-N03.md)、[W-U03](cards/W-U03.md)、[W-M03](cards/W-M03.md) | 真机 DeepSeek、高德 Web、内嵌底图及点选往返已验，待 Figma 最终集成包整体验收 |
-| [W-Q03 BFF脱离、当前APK与交付收口](cards/W-Q03.md) | P4 | [W-Q01](cards/W-Q01.md)、[W-Q02](cards/W-Q02.md) | 待 Figma 返工和最终验收（Q01 原验收保留，最终候选等 Q02 及各 UI 卡收口） |
+| [W-Q02 实体设备、字号、输入与供应商闭环](cards/W-Q02.md) | P4 | [W-A04](cards/W-A04.md)、[W-N03](cards/W-N03.md)、[W-U03](cards/W-U03.md)、[W-M03](cards/W-M03.md) | 按比赛范围结项，原逐控件和同状态对照见 [#41](https://github.com/JunyeFu/Travel-with-me/issues/41) |
+| [W-Q03 BFF脱离、当前APK与交付收口](cards/W-Q03.md) | P4 | [W-Q01](cards/W-Q01.md)、[W-Q02](cards/W-Q02.md) | 完成，同包离线工作与 GitHub 交付校验见 [#42](https://github.com/JunyeFu/Travel-with-me/issues/42) |
 
 ## 接口责任与缺口
 
