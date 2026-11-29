@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import me.travel.journal.ui.settings.LocalAppPrivacyUi
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,6 +78,7 @@ fun MapPage(
     var requestPrivacy by rememberSaveable { mutableStateOf(false) }
     var sdkState by remember { mutableStateOf<AmapSdkState?>(null) }
     val privacy = sdkConsent.sdkPrivacy()
+    val appPrivacy = LocalAppPrivacyUi.current
     DisposableEffect(selection) { onDispose { navigationJob?.cancel() } }
     fun leave(action: () -> Unit) { navigationJob?.cancel(); action() }
     val back: (() -> Unit)? = onBack?.let { callback -> { leave(callback) } }
@@ -113,6 +115,10 @@ fun MapPage(
         }
         fun navigate(place: MapPlace) {
             if (busy) return
+            if (appPrivacy?.mode?.allowsNetwork == false) {
+                message = "仅离线使用，高德导航已暂停"
+                return
+            }
             busy = true
             navigationJob = scope.launch {
                 try {
@@ -184,6 +190,10 @@ fun MapPage(
                                             style = if (compactSetup) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
                                             textAlign = TextAlign.Center)
                                         WarmActionButton("服务配置", { leave(onConfigureServices) })
+                                    }
+                                    AmapSdkState.Offline -> {
+                                        Text("仅离线使用，高德地图已暂停", style = MaterialTheme.typography.bodyLarge)
+                                        appPrivacy?.let { WarmActionButton("隐私与授权", it.open, style = WarmActionStyle.tonal) }
                                     }
                                     AmapSdkState.PrivacyRequired -> {
                                         if (sdkConsent == AmapSdkConsent.Declined && !requestPrivacy) {

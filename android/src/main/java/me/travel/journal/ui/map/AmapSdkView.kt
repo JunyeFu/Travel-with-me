@@ -20,6 +20,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import me.travel.journal.ui.settings.LocalAppPrivacyUi
 import com.amap.api.maps.CameraUpdateFactory
 import com.amap.api.maps.MapView
 import com.amap.api.maps.MapsInitializer
@@ -45,7 +46,9 @@ fun AmapSdkView(
 ) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
-    val state = remember(session, credentialRevision, privacy) {
+    val networkAllowed = LocalAppPrivacyUi.current?.mode?.allowsNetwork != false
+    val state = remember(session, credentialRevision, privacy, networkAllowed) {
+        if (!networkAllowed || !session.allowsNetwork()) return@remember AmapSdkState.Offline
         if (privacy.accepted) {
             MapsInitializer.updatePrivacyShow(context, privacy.includesAmapPolicy, privacy.shown)
             MapsInitializer.updatePrivacyAgree(context, privacy.agreed)

@@ -2,6 +2,14 @@ package me.travel.journal
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.flow.first
+import me.travel.journal.data.AppPrivacy
+import me.travel.journal.data.AppPrivacyChoice
+import me.travel.journal.ui.map.revokeAmapSdkAuthorization
+import okhttp3.OkHttpClient
 import java.io.File
 import me.travel.journal.data.WorkspaceStore
 import me.travel.journal.data.CredentialStore
@@ -34,6 +42,11 @@ import me.travel.journal.ui.navigation.WorkspaceReplacementModel
 class JournalModel(app: Application) : AndroidViewModel(app) {
     val credentials = CredentialStore(app.filesDir)
     val preferences = PreferencesStore(app)
+    val appPrivacy = AppPrivacy(app, preferences, viewModelScope)
+    private val providerHttp = OkHttpClient.Builder().addInterceptor { chain ->
+        if (!appPrivacy.allowsNetwork()) throw IOException("仅离线使用")
+        chain.proceed(chain.request())
+    }.build()
     val assets = AssetStore(app.filesDir)
     val presentation = PresentationStore(app.filesDir, assets)
     val profiles = ProfileStore(app.filesDir, assets)
@@ -46,14 +59,25 @@ class JournalModel(app: Application) : AndroidViewModel(app) {
     val conversationActions = ConversationActions(conversations, workspace)
     val artifacts = ArtifactActions(app, workspace, presentation)
     val dayPlanService = DayPlanService(workspace)
-    val amap = AmapClient(webKey = { credentials.withCredential(Provider.AMapWeb) { it } })
+    val amap = AmapClient(webKey = { credentials.withCredential(Provider.AMapWeb) { it } },
+        client = providerHttp, networkAllowed = appPrivacy::allowsNetwork)
     val dayPlanActions = DayPlanActions(workspace)
     val media = MediaActions(app.filesDir, assets, actions, presentation, profiles)
     val imports = ImportActions(actions)
-    val deepSeek = DeepSeekClient(credentials)
+    val deepSeek = DeepSeekClient(credentials, providerHttp.newBuilder().readTimeout(0, TimeUnit.MILLISECONDS)
+        .retryOnConnectionFailure(false).followRedirects(false).followSslRedirects(false).build(),
+        networkAllowed = appPrivacy::allowsNetwork)
     val profileActions = ProfileActions(profiles)
     val navigationActions = NavigationActions(workspace, preferences)
-    val amapSdk = AmapSdkSession { credentials.withCredential(Provider.AMapSdk) { it } }
+    val amapSdk = AmapSdkSession(appPrivacy::allowsNetwork) { credentials.withCredential(Provider.AMapSdk) { it } }
+
+    suspend fun saveAppPrivacy(choice: AppPrivacyChoice) = appPrivacy.save(choice).also { result ->
+        if (result.accepted && choice == AppPrivacyChoice.Offline) {
+            appPrivacy.mode.first { !it.allowsNetwork }
+            providerHttp.dispatcher.cancelAll()
+            if (amapSdk.hasStarted) revokeAmapSdkAuthorization(getApplication<Application>())
+        }
+    }
     val replacements = WorkspaceReplacementModel()
     val dayRouteActions = DayRouteActions(workspace)
     val dayJourneyStore = DayJourneyStore(app.filesDir)

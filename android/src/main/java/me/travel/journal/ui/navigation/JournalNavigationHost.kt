@@ -128,6 +128,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
     val sdkConsentBusy = savingSdkConsent || storedSdkConsent == null
     val sdkConsent = if (sdkConsentBusy) AmapSdkConsent.Unanswered else storedSdkConsent ?: AmapSdkConsent.Unanswered
     fun saveSdkConsent(choice: AmapSdkConsent, onSaved: () -> Unit = {}) {
+        if (choice == AmapSdkConsent.Granted && !model.appPrivacy.allowsNetwork()) return
         val previous = storedSdkConsent ?: return
         if (savingSdkConsent) return
         if (previous == choice) {
@@ -139,7 +140,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             val result = try {
                 model.preferences.setAmapSdkConsent(choice).also { saved ->
                     if (saved.accepted) {
-                        if (previous == AmapSdkConsent.Granted && choice == AmapSdkConsent.Declined) {
+                        if (previous == AmapSdkConsent.Granted && choice == AmapSdkConsent.Declined && model.amapSdk.hasStarted) {
                             revokeAmapSdkAuthorization(ctx.applicationContext)
                         }
                         snapshotFlow { storedSdkConsent }.first { it == choice }

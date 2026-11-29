@@ -25,6 +25,11 @@ import kotlinx.coroutines.withContext
 import me.travel.journal.ui.dayplan.resetDayPlanDrafts
 import me.travel.journal.ui.itinerary.ItineraryViewModel
 import me.travel.journal.data.DisplayPreferences
+import me.travel.journal.data.AppPrivacyMode
+import me.travel.journal.ui.settings.AppPrivacyPage
+import me.travel.journal.ui.settings.AppPrivacySettings
+import me.travel.journal.ui.settings.AppPrivacyUi
+import me.travel.journal.ui.settings.LocalAppPrivacyUi
 import me.travel.journal.ui.theme.*
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.backup.BackupPage
@@ -98,6 +103,8 @@ private fun ReadyJournal(ctx: ComponentActivity) {
         }
     }.collectAsStateWithLifecycle(initialValue = Result.success(DisplayPreferences()))
     val display = preferences.getOrNull()
+    val privacyMode by model.appPrivacy.mode.collectAsStateWithLifecycle()
+    var openPrivacy by rememberSaveable { mutableStateOf(false) }
     if (display == null) {
         MaterialTheme {
             Box(Modifier.fillMaxSize().systemBarsPadding().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -105,7 +112,15 @@ private fun ReadyJournal(ctx: ComponentActivity) {
             }
         }
     } else WarmTheme(display) {
-        BackupJournal(ctx, model)
+        when (privacyMode) {
+            AppPrivacyMode.Loading -> JournalLaunchScreen(ctx.window)
+            AppPrivacyMode.Pending, AppPrivacyMode.Updated -> AppPrivacyPage(true, privacyMode, model.appPrivacy.policy, model::saveAppPrivacy)
+            AppPrivacyMode.Development -> BackupJournal(ctx, model)
+            else -> CompositionLocalProvider(LocalAppPrivacyUi provides AppPrivacyUi(privacyMode) { openPrivacy = true }) {
+                BackupJournal(ctx, model)
+                if (openPrivacy) AppPrivacySettings(privacyMode, model.appPrivacy.policy, model::saveAppPrivacy) { openPrivacy = false }
+            }
+        }
     }
 }
 

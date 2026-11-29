@@ -40,10 +40,12 @@ internal fun AmapSdkConsent.sdkPrivacy() = AmapPrivacyConsent(
     agreed = this == AmapSdkConsent.Granted,
 )
 
-enum class AmapSdkState { NotConfigured, RequiresConfiguration, PrivacyRequired, Initialized, InitializationFailed, RestartRequired }
+enum class AmapSdkState { NotConfigured, RequiresConfiguration, PrivacyRequired, Offline, Initialized, InitializationFailed, RestartRequired }
 
 /** One instance per process, owned with the clients. Key never enters map content or saved UI state. */
-class AmapSdkSession(private val sdkKey: () -> String?) {
+class AmapSdkSession(private val networkAllowed: () -> Boolean = { true }, private val sdkKey: () -> String?) {
+    val hasStarted get() = activeKey != null
+    internal fun allowsNetwork() = networkAllowed()
     private var activeKey: String? = null
     private var activeRevision: Int? = null
     private var mapInitialized = false
@@ -63,6 +65,7 @@ class AmapSdkSession(private val sdkKey: () -> String?) {
         }
 
     internal fun withKey(privacy: AmapPrivacyConsent, revision: Int?, use: (String) -> Unit): AmapSdkState {
+        if (!allowsNetwork()) return AmapSdkState.Offline
         val secret = try { sdkKey()?.takeIf(String::isNotBlank) }
             catch (_: IOException) { return AmapSdkState.RequiresConfiguration }
         if (activeKey != null && secret != activeKey) changed = true

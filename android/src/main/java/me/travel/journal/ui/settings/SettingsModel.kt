@@ -56,6 +56,7 @@ private fun sdkTestResult(result: AmapSdkAuthorization): ServiceTest {
         is AmapSdkAuthorization.Unavailable -> when (result.state) {
             AmapSdkState.NotConfigured, AmapSdkState.RequiresConfiguration -> status(TestPhase.NotConfigured, "请填写可用的 Android SDK Key。")
             AmapSdkState.PrivacyRequired -> status(TestPhase.NeedsInput, "请先确认高德地图隐私说明。")
+            AmapSdkState.Offline -> status(TestPhase.NeedsInput, "仅离线使用，高德 SDK 验证已暂停。")
             AmapSdkState.RestartRequired -> status(TestPhase.Failed, "Android SDK Key 已更换，请重启应用后验证。")
             else -> status(TestPhase.Failed, "无法发起 Android SDK Key 验证。")
         }

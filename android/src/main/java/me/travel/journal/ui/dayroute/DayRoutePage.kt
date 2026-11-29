@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import me.travel.journal.ui.settings.LocalAppPrivacyUi
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -67,6 +68,7 @@ fun DayRoutePage(actions: DayRouteActions, tripId: String, dayId: String?, sourc
     val current = remember(raw, preview, driving) { actions.prepareDayRoute(tripId, dayId, preview, driving) }
     var message by rememberSaveable(tripId, dayId) { mutableStateOf("") }
     val context = LocalContext.current
+    val networkAllowed = LocalAppPrivacyUi.current?.mode?.allowsNetwork != false
     BackHandler(onBack = onBack)
     val buttons: @Composable () -> Unit = {
         val route = current
@@ -75,6 +77,10 @@ fun DayRoutePage(actions: DayRouteActions, tripId: String, dayId: String?, sourc
             val label = if (route.input.legs.map { it.mode }.distinct().size == 1)
                 "预填高德${navigationModeLabel(mode)}路线" else "预填高德路线"
             WarmActionButton(label, {
+                if (!networkAllowed) {
+                    message = "仅离线使用，高德导航已暂停"
+                    return@WarmActionButton
+                }
                 when (launchDayRoute(context, actions, preview ?: route)) {
                     DayRouteLaunch.Launched -> message = "已打开高德路线规划"
                     DayRouteLaunch.AppUnavailable -> onAppUnavailable(route.input.orderedStops.last().name, mode)

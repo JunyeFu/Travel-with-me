@@ -108,6 +108,7 @@ fun SettingsHost(
     onLibraryManage: (() -> Unit)? = null,
     onManageTrip: ((SettingsSource) -> Unit)? = null,
 ) {
+    val appPrivacy = LocalAppPrivacyUi.current
     val profiles by model.profileState.collectAsStateWithLifecycle()
     val workspace by model.workspace.store.raw.collectAsStateWithLifecycle()
     val states by model.credentials.states.collectAsStateWithLifecycle()
@@ -198,6 +199,7 @@ fun SettingsHost(
             WarmInfoRow("模型与地图服务", "DeepSeek · 高德Web · Android地图", onClick = if (model.busy) null else model::openServices)
             WarmInfoRow("高德导航", when (mode) { "walking" -> "步行"; "riding" -> "骑行"; else -> "驾车" }, onClick = if (model.busy) null else ({ onNavigationSettings(model.source) }))
             WarmInfoRow("显示与排版", "文字、卡片与间距", onClick = if (model.busy) null else ({ scope.launch { model.openDisplay() }; Unit }))
+            appPrivacy?.let { WarmInfoRow("隐私与授权", if (it.mode.allowsNetwork) "联网功能已启用" else "仅离线使用", onClick = it.open) }
             SettingsFeedback(model.message)
         }
         SettingsPage.A_SETTINGS -> WarmFormPage("行程设置", modifier, onBack = ::back, centerTitle = true, horizontalPadding = 12.dp) {
@@ -246,6 +248,7 @@ fun SettingsHost(
                     SettingsGroup { SettingsActionRow("管理行程", WarmIcons.library, enabled, action, showChevron = true) }
                 }
             }
+            appPrivacy?.let { SettingsGroup { SettingsActionRow("隐私与授权", WarmIcons.settings, enabled, it.open) } }
             SettingsFeedback(model.message)
         }
         SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, centerTitle = true, topActions = {
@@ -422,10 +425,12 @@ fun SettingsHost(
             }
         }
         SettingsPage.A_SDK -> SdkBindingPage(ctx, modifier,
-            sdkText(states[Provider.AMapSdk], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)),
+            if (appPrivacy?.mode?.allowsNetwork == false) "仅离线使用，高德 SDK 验证已暂停"
+            else sdkText(states[Provider.AMapSdk], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)),
             onBack = ::back, onConfigure = { model.openKey(Provider.AMapSdk) }, onValidate = { onOpenMap(model.source) },
             test = model.test.takeIf { it.provider == Provider.AMapSdk && sdkConsent == AmapSdkConsent.Granted },
-            canVerify = sdkSession != null && states[Provider.AMapSdk] == CredentialState.Configured,
+            canVerify = sdkSession != null && states[Provider.AMapSdk] == CredentialState.Configured &&
+                appPrivacy?.mode?.allowsNetwork != false,
             sdkConsent = sdkConsent, sdkConsentBusy = sdkConsentBusy,
             onVerify = {
                 if (sdkSession != null) saveSdkConsent(AmapSdkConsent.Granted) {
@@ -645,6 +650,7 @@ private fun sdkText(credential: CredentialState?, state: AmapSdkState?, reported
         AmapSdkState.NotConfigured -> "Android SDK未配置"
         AmapSdkState.RequiresConfiguration -> "Android SDK凭据无法读取"
         AmapSdkState.PrivacyRequired -> "地图隐私条款尚未确认"
+        AmapSdkState.Offline -> "仅离线使用，高德地图已暂停"
         AmapSdkState.Initialized -> "SDK已初始化；鉴权与地图显示尚未验证"
         AmapSdkState.InitializationFailed -> "地图SDK初始化失败"
         AmapSdkState.RestartRequired -> "SDK凭据已更换，需要重启应用后验证"

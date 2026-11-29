@@ -45,6 +45,8 @@ class PreferencesStore internal constructor(private val data: DataStore<Preferen
     private val modelId = stringPreferencesKey("deepSeekModelId")
     // A new disclosure version uses a new key, so earlier acceptance never approves new terms.
     private val sdkPrivacy = stringPreferencesKey("amapSdkPrivacyV1")
+    private val appPrivacyVersion = stringPreferencesKey("appPrivacyVersion")
+    private val appPrivacyDecision = stringPreferencesKey("appPrivacyDecision")
     private val userBubbleBlue = booleanPreferencesKey("userBubbleBlue")
     private val assistantBubbleGreen = booleanPreferencesKey("assistantBubbleGreen")
     val display = data.data.map { values ->
@@ -65,6 +67,22 @@ class PreferencesStore internal constructor(private val data: DataStore<Preferen
         MutationResult(MutationStatus.applied)
     } catch (_: IOException) {
         MutationResult(MutationStatus.save_failed, "高德地图授权设置保存失败，请重试")
+    }
+
+    val appPrivacyChoice = data.data.map { prefs ->
+        val version = prefs[appPrivacyVersion] ?: return@map null
+        val choice = AppPrivacyChoice.entries.firstOrNull { it.name == prefs[appPrivacyDecision] } ?: return@map null
+        version to choice
+    }
+
+    suspend fun setAppPrivacyChoice(version: String, choice: AppPrivacyChoice): MutationResult = try {
+        data.edit {
+            it[appPrivacyVersion] = version
+            it[appPrivacyDecision] = choice.name
+        }
+        MutationResult(MutationStatus.applied)
+    } catch (_: IOException) {
+        MutationResult(MutationStatus.save_failed, "应用隐私选择保存失败，请重试")
     }
 
     /** Each non-null value corresponds to an explicit choice in the current settings draft. */

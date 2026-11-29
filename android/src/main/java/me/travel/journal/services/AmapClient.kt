@@ -81,6 +81,7 @@ data class AmapRoadFacts(val input: AmapRoadInput, val road: Road) {
 class AmapClient(
     private val webKey: () -> String?,
     client: OkHttpClient = OkHttpClient(),
+    private val networkAllowed: () -> Boolean = { true },
 ) {
     private val http = client.newBuilder().retryOnConnectionFailure(false)
         .followRedirects(false).followSslRedirects(false).build()
@@ -132,6 +133,7 @@ class AmapClient(
     private suspend fun <T> request(
         path: String, params: Map<String, String>, cycling: Boolean = false, parse: (JSONObject) -> T,
     ): AmapResult<T> {
+        if (!networkAllowed()) return AmapResult.Failed("仅离线使用，高德服务已暂停")
         val secret = try { webKey()?.takeIf { it.isNotBlank() } }
             catch (_: IOException) { return AmapResult.Failed("凭据无法读取，请重新配置") }
             ?: return AmapResult.NotConfigured
