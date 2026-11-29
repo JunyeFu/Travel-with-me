@@ -1,0 +1,25 @@
+{
+  "source": "working tree with search IME fix",
+  "apkSha256": "5a9033aa622c9c66ed17502d553819f4b628c0e224d0dd322ab64b6e81dd2d58",
+  "profile": "API 35 / 360dp / 100%",
+  "fixture": "public Beijing demo and synthetic conversation; no provider requests",
+  "checks": {
+    "C07.context": {
+      "sourceControl": "工作目标",
+      "expectedTarget": "H01",
+      "observed": {
+        "day2Applied": true,
+        "day3CancelPreservedDay2": true,
+        "sameConversation": true
+      },
+      "passed": true
+    },
+    "C07.attach": {
+      "sourceControl": "添加内容",
+      "expectedTarget": "A_ATTACH",
+      "observed": "添加内容 → 行程文本 → 添加内容 → 原会话",
+      "passed": true
+    }
+  },
+  "originalRestored": true
+}

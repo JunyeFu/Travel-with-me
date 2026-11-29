@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -57,6 +58,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
@@ -576,10 +579,22 @@ private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null, i
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PlaceSearch(model: ItineraryViewModel, tripId: String, back: () -> Unit, modifier: Modifier) {
     val search by model.suggestions.state.collectAsStateWithLifecycle()
     val resolve by model.resolution.state.collectAsStateWithLifecycle()
+    val view = LocalView.current
+    val imeVisible = WindowInsets.isImeVisible
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focus = LocalFocusManager.current
+    BackHandler {
+        val keyboardShowing = ViewCompat.getRootWindowInsets(view)?.isVisible(WindowInsetsCompat.Type.ime()) ?: imeVisible
+        if (keyboardShowing) {
+            keyboard?.hide()
+            focus.clearFocus()
+        } else back()
+    }
     ItineraryForm("搜索地点", modifier, onBack = back) {
         WarmSearchInput(model.query, model::search, "地点名称", placeholder = "搜索地点",
             onClear = model::clearSearch, onSearch = { if (model.query.isNotBlank()) model.search(model.query) })

@@ -1,0 +1,38 @@
+{
+  "issue": 41,
+  "source": "working tree with search IME fix",
+  "apkSha256": "5a9033aa622c9c66ed17502d553819f4b628c0e224d0dd322ab64b6e81dd2d58",
+  "variant": "debug",
+  "device": "TravelQa90Api35",
+  "api": 35,
+  "stages": {
+    "searchKeyboardTwoBacks": {
+      "status": "passed",
+      "query": "SOLANA",
+      "keyboardDismissed": true,
+      "secondBackReturnedToOriginalEditor": true,
+      "workspaceUnchanged": true
+    }
+  },
+  "hostPortsChecked": [
+    8080,
+    8193
+  ],
+  "httpsConnectTunnel": false,
+  "emptyHostListenersAndAdbReverse": [
+    "before-install",
+    "search-only",
+    "after-online-tests"
+  ],
+  "keyboard": {
+    "opened": true,
+    "typedTextRetained": true,
+    "backDismissedKeyboardAndKeptPage": true
+  },
+  "ownerFilesRestored": true,
+  "credentialsUnchanged": true,
+  "displayPreferencesRestored": true,
+  "priorTestApkRestored": true,
+  "priorApkRestored": true,
+  "wifiRestored": true
+}
