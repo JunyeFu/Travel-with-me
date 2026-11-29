@@ -1,0 +1,260 @@
+{
+  "issue": 59,
+  "status": "design-review",
+  "section": "1048:7854",
+  "notRuntimeAcceptance": true,
+  "figma": {
+    "method": "Read current node reactions and replay explicit on-canvas controls",
+    "sizes": [
+      [
+        "start",
+        "1048:7855",
+        841,
+        1870
+      ],
+      [
+        "update",
+        "1048:7879",
+        841,
+        1870
+      ],
+      [
+        "policy",
+        "1048:7903",
+        841,
+        1870
+      ],
+      [
+        "home",
+        "1048:7922",
+        841,
+        1870
+      ],
+      [
+        "offline",
+        "1048:7935",
+        841,
+        1870
+      ],
+      [
+        "settingsOn",
+        "1048:7951",
+        841,
+        1870
+      ],
+      [
+        "settingsOffline",
+        "1048:7974",
+        841,
+        1870
+      ],
+      [
+        "revoke",
+        "1048:7997",
+        841,
+        1870
+      ]
+    ],
+    "graph": {
+      "start.policy": {
+        "id": "1048:7864",
+        "source": "1048:7855",
+        "action": "NODE",
+        "destination": "1048:7903"
+      },
+      "start.accept": {
+        "id": "1048:7869",
+        "source": "1048:7855",
+        "action": "NODE",
+        "destination": "1048:7922"
+      },
+      "start.offline": {
+        "id": "1048:7874",
+        "source": "1048:7855",
+        "action": "NODE",
+        "destination": "1048:7935"
+      },
+      "update.policy": {
+        "id": "1048:7888",
+        "source": "1048:7879",
+        "action": "NODE",
+        "destination": "1048:7903"
+      },
+      "update.accept": {
+        "id": "1048:7893",
+        "source": "1048:7879",
+        "action": "NODE",
+        "destination": "1048:7922"
+      },
+      "update.offline": {
+        "id": "1048:7898",
+        "source": "1048:7879",
+        "action": "NODE",
+        "destination": "1048:7935"
+      },
+      "policy.back": {
+        "id": "1048:7917",
+        "source": "1048:7903",
+        "action": "BACK",
+        "destination": null
+      },
+      "home.settings": {
+        "id": "1048:7930",
+        "source": "1048:7922",
+        "action": "NODE",
+        "destination": "1048:7951"
+      },
+      "offline.settings": {
+        "id": "1048:7946",
+        "source": "1048:7935",
+        "action": "NODE",
+        "destination": "1048:7974"
+      },
+      "settingsOn.view": {
+        "id": "1048:7958",
+        "source": "1048:7951",
+        "action": "NODE",
+        "destination": "1048:7903"
+      },
+      "settingsOn.withdraw": {
+        "id": "1048:7963",
+        "source": "1048:7951",
+        "action": "NODE",
+        "destination": "1048:7997"
+      },
+      "settingsOn.back": {
+        "id": "1048:7969",
+        "source": "1048:7951",
+        "action": "NODE",
+        "destination": "1048:7922"
+      },
+      "settingsOffline.view": {
+        "id": "1048:7981",
+        "source": "1048:7974",
+        "action": "NODE",
+        "destination": "1048:7903"
+      },
+      "settingsOffline.reopen": {
+        "id": "1048:7986",
+        "source": "1048:7974",
+        "action": "NODE",
+        "destination": "1048:7855"
+      },
+      "settingsOffline.back": {
+        "id": "1048:7992",
+        "source": "1048:7974",
+        "action": "NODE",
+        "destination": "1048:7935"
+      },
+      "revoke.confirm": {
+        "id": "1048:8005",
+        "source": "1048:7997",
+        "action": "NODE",
+        "destination": "1048:7974"
+      },
+      "revoke.cancel": {
+        "id": "1048:8010",
+        "source": "1048:7997",
+        "action": "BACK",
+        "destination": null
+      }
+    },
+    "cases": [
+      {
+        "start": "start",
+        "steps": [
+          "start.policy",
+          "policy.back"
+        ],
+        "end": "start"
+      },
+      {
+        "start": "start",
+        "steps": [
+          "start.accept"
+        ],
+        "end": "home"
+      },
+      {
+        "start": "start",
+        "steps": [
+          "start.offline"
+        ],
+        "end": "offline"
+      },
+      {
+        "start": "update",
+        "steps": [
+          "update.policy",
+          "policy.back"
+        ],
+        "end": "update"
+      },
+      {
+        "start": "update",
+        "steps": [
+          "update.offline",
+          "offline.settings"
+        ],
+        "end": "settingsOffline"
+      },
+      {
+        "start": "update",
+        "steps": [
+          "update.accept",
+          "home.settings"
+        ],
+        "end": "settingsOn"
+      },
+      {
+        "start": "home",
+        "steps": [
+          "home.settings",
+          "settingsOn.view",
+          "policy.back"
+        ],
+        "end": "settingsOn"
+      },
+      {
+        "start": "home",
+        "steps": [
+          "home.settings",
+          "settingsOn.withdraw",
+          "revoke.cancel"
+        ],
+        "end": "settingsOn"
+      },
+      {
+        "start": "home",
+        "steps": [
+          "home.settings",
+          "settingsOn.withdraw",
+          "revoke.confirm",
+          "settingsOffline.back"
+        ],
+        "end": "offline"
+      },
+      {
+        "start": "offline",
+        "steps": [
+          "offline.settings",
+          "settingsOffline.view",
+          "policy.back"
+        ],
+        "end": "settingsOffline"
+      },
+      {
+        "start": "offline",
+        "steps": [
+          "offline.settings",
+          "settingsOffline.reopen",
+          "start.policy",
+          "policy.back",
+          "start.accept",
+          "home.settings"
+        ],
+        "end": "settingsOn"
+      }
+    ]
+  }
+}
