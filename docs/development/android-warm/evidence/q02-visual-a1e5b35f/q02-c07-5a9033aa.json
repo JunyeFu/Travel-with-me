@@ -6,13 +6,14 @@
   "checks": {
     "C07.context": {
       "sourceControl": "工作目标",
-      "expectedTarget": "H01",
+      "expectedTarget": "A_TARGET",
       "observed": {
         "day2Applied": true,
         "day3CancelPreservedDay2": true,
         "sameConversation": true
       },
-      "passed": true
+      "passed": true,
+      "figmaOverlayNode": "1039:7860"
     },
     "C07.attach": {
       "sourceControl": "添加内容",
