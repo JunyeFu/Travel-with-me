@@ -344,7 +344,7 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             bottomBar = { if (!child) WarmRootBar(navigation.root, ::switchRoot) },
             sdkConsent = sdkConsent,
             sdkConsentBusy = sdkConsentBusy,
-            onSdkPrivacyDecision = { choice -> saveSdkConsent(choice) })
+            onSdkPrivacyDecision = { choice -> saveSdkConsent(choice) }, amap = model.amap)
     }
     @Composable fun dayRoutePanel(route: JournalRoute) {
         pages.SaveableStateProvider(route.entryId) {

@@ -4,10 +4,14 @@ import java.io.IOException
 import me.travel.journal.data.AmapSdkConsent
 import me.travel.journal.Road
 import me.travel.journal.services.AmapCoordinate
+import me.travel.journal.services.AmapRoadInput
 import org.json.JSONObject
 
 data class AmapMarker(val eventId: String, val title: String, val coordinate: AmapCoordinate)
-data class AmapRoutePath(val points: List<AmapCoordinate>, val color: Int, val schematic: Boolean = false)
+data class MapPreviewSegment(val dayId: String, val fromEventId: String, val toEventId: String,
+    val fromLocationId: String, val toLocationId: String, val input: AmapRoadInput)
+data class AmapRoutePath(val points: List<AmapCoordinate>, val color: Int, val schematic: Boolean = false,
+    val preview: MapPreviewSegment? = null)
 data class AmapMapContent(val markers: List<AmapMarker>, val paths: List<AmapRoutePath>, val focus: AmapCoordinate?,
     val selectedEventId: String? = null)
 

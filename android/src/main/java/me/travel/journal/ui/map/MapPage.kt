@@ -34,6 +34,8 @@ import me.travel.journal.data.AmapSdkConsent
 import me.travel.journal.data.CredentialStore
 import me.travel.journal.data.Provider
 import me.travel.journal.platform.PreparedNavigation
+import me.travel.journal.services.AmapClient
+import me.travel.journal.services.AmapCoordinate
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.itinerary.ActivityRef
 import me.travel.journal.ui.itinerary.ItineraryIcons
@@ -61,6 +63,7 @@ fun MapPage(
     sdkConsent: AmapSdkConsent = AmapSdkConsent.Unanswered,
     sdkConsentBusy: Boolean = false,
     onSdkPrivacyDecision: (AmapSdkConsent) -> Unit = {},
+    amap: AmapClient? = null,
 ) = key(selection.tripId) {
     val core by actions.workspace.collectAsStateWithLifecycle()
     val snapshot = remember(core, selection) { actions.map(selection) }
@@ -90,6 +93,24 @@ fun MapPage(
         WarmFormPage("地图无法打开", modifier, onBack = back) { Text("该行程或日期已不存在，请返回后重新选择。") }
     } else {
         val map = snapshot
+        val previewSegments = map.content.paths.mapNotNull { it.preview }
+        val webRevision = revisions.getValue(Provider.AMapWeb)
+        val routePreviewsEnabled = sdkState == AmapSdkState.Initialized && privacy.accepted && !sdkConsentBusy &&
+            appPrivacy?.mode?.allowsNetwork != false
+        var previews by remember(previewSegments, webRevision, routePreviewsEnabled) {
+            mutableStateOf<Map<MapPreviewSegment, List<List<AmapCoordinate>>>>(emptyMap())
+        }
+        LaunchedEffect(amap, previewSegments, webRevision, routePreviewsEnabled) {
+            if (amap == null || !routePreviewsEnabled) return@LaunchedEffect
+            for (segment in previewSegments) {
+                val paths = queryMapPreview(segment.input, amap::queryRoad)
+                if (paths.isNotEmpty()) previews = previews + (segment to paths)
+            }
+        }
+        val renderedContent = map.content.copy(paths = map.content.paths.flatMap { segment ->
+            val paths = previews[segment.preview].orEmpty()
+            if (paths.isEmpty()) listOf(segment) else paths.map { AmapRoutePath(it, segment.color) }
+        })
         var scheduleOpen by rememberSaveable { mutableStateOf(false) }
         fun changeSelection(next: MapSelection) {
             navigationJob?.cancel()
@@ -166,7 +187,7 @@ fun MapPage(
                     Arrangement.spacedBy(-cardOverlap)) {
                     Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)
                         .clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primaryContainer)) {
-                        if (!sdkConsentBusy) AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
+                        if (!sdkConsentBusy) AmapSdkView(sdkSession, sdkRevision, privacy, renderedContent, Modifier.fillMaxSize(),
                             onState = { state ->
                                 sdkState = state
                             }, onPickEvent = { id ->
