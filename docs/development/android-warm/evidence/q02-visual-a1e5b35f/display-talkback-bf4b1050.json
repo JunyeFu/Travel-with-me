@@ -1,0 +1,18 @@
+{
+  "source": "6c66854eb0fbb762f3402c130626f92341f4a128",
+  "apkSha256": "bf4b105082766ec8d9f458923f8a3b1e48f65a8f52259e9ece86e3e8c8ad7d91",
+  "focused": true,
+  "talkbackBoundBeforeAndAfter": true,
+  "activatedBy": "emulator physical touchscreen double tap",
+  "target": "显示与排版",
+  "profile": "320dp / 200%",
+  "screenshotsRequireVisualReview": false,
+  "talkBackNotificationPermissionRestored": true,
+  "deviceRestored": true,
+  "verifiedAfterActivation": "显示与排版标题单行，重置位于标题下方",
+  "verifiedAfterReturn": "行程设置，TalkBack 焦点在返回按钮",
+  "screenshots": {
+    "display-talkback-activated.png": "8b36c25f871f265ad39b266914c8ded6e0a00a7fc47b7896b4d948224af4ab91",
+    "display-talkback-returned.png": "81ac7307a8be1e95bff91b0d2260554ae7d1f4ae78d9e4d456d9262e21ede6c9"
+  }
+}

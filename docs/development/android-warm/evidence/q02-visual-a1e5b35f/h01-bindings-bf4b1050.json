@@ -1,0 +1,1515 @@
+{
+  "source": "6c66854eb0fbb762f3402c130626f92341f4a128",
+  "apkSha256": "bf4b105082766ec8d9f458923f8a3b1e48f65a8f52259e9ece86e3e8c8ad7d91",
+  "profile": "360dp / 100%",
+  "originalRestored": true,
+  "checks": {
+    "H01.day0": {
+      "sourceControl": "全部",
+      "expectedTarget": "SELF",
+      "observed": "全部",
+      "passed": true
+    },
+    "H01.day1": {
+      "sourceControl": "Day 1",
+      "expectedTarget": "SELF",
+      "observed": "Day 1",
+      "passed": true
+    },
+    "H01.day2": {
+      "sourceControl": "Day 2",
+      "expectedTarget": "SELF",
+      "observed": "Day 2",
+      "passed": true
+    },
+    "H01.day3": {
+      "sourceControl": "Day 3",
+      "expectedTarget": "SELF",
+      "observed": "Day 3",
+      "passed": true
+    },
+    "H01.day4": {
+      "sourceControl": "Day 4",
+      "expectedTarget": "SELF",
+      "observed": "Day 4",
+      "passed": true
+    },
+    "H01.map": {
+      "sourceControl": "打开地图",
+      "expectedTarget": "M02",
+      "observed": {
+        "destination": "M02",
+        "confirmedMarkers": [
+          "路线",
+          "打开导航"
+        ],
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.settings": {
+      "sourceControl": "行程设置",
+      "expectedTarget": "A_SETTINGS",
+      "observed": {
+        "destination": "A_SETTINGS",
+        "confirmedMarkers": [
+          "行程设置",
+          "显示与排版"
+        ],
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.assessment": {
+      "sourceControl": "时间评估",
+      "expectedTarget": "T05",
+      "observed": {
+        "destination": "T05",
+        "confirmedMarkers": [
+          "停留与交通",
+          "查看评估"
+        ],
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.add": {
+      "sourceControl": "添加活动",
+      "expectedTarget": "A_ADD",
+      "observed": {
+        "destination": "A_ADD",
+        "confirmedMarkers": [
+          "手动添加",
+          "搜索地点"
+        ],
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.activity1": {
+      "sourceControl": "从酒店出发",
+      "expectedTarget": "D_SHOW",
+      "observed": {
+        "destination": "D_SHOW",
+        "confirmedMarkers": [
+          "地点详情",
+          "从酒店出发"
+        ],
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.more1": {
+      "sourceControl": "从酒店出发，更多",
+      "expectedTarget": "A_MENU",
+      "observed": {
+        "destination": "A_MENU",
+        "selectedActivity": "从酒店出发",
+        "childDestination": "D_SHOW",
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.activity2": {
+      "sourceControl": "亮马河漫步",
+      "expectedTarget": "D_SHOW",
+      "observed": {
+        "destination": "D_SHOW",
+        "confirmedMarkers": [
+          "地点详情",
+          "亮马河漫步"
+        ],
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.more2": {
+      "sourceControl": "亮马河漫步，更多",
+      "expectedTarget": "A_MENU",
+      "observed": {
+        "destination": "A_MENU",
+        "selectedActivity": "亮马河漫步",
+        "childDestination": "D_SHOW",
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.activity3": {
+      "sourceControl": "蓝色港湾午餐",
+      "expectedTarget": "D_SHOW",
+      "observed": {
+        "destination": "D_SHOW",
+        "confirmedMarkers": [
+          "地点详情",
+          "蓝色港湾午餐"
+        ],
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.more3": {
+      "sourceControl": "蓝色港湾午餐，更多",
+      "expectedTarget": "A_MENU",
+      "observed": {
+        "destination": "A_MENU",
+        "selectedActivity": "蓝色港湾午餐",
+        "childDestination": "D_SHOW",
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.transport1": {
+      "sourceControl": "交通待查询",
+      "expectedTarget": "A_TRANSPORT",
+      "observed": {
+        "destination": "A_TRANSPORT",
+        "confirmedEndpoints": [
+          "从酒店出发",
+          "亮马河漫步"
+        ],
+        "progress": "2/7",
+        "returnPath": [
+          "T05",
+          "H01 / Day 3"
+        ]
+      },
+      "passed": true
+    },
+    "H01.transport2": {
+      "sourceControl": "交通待查询",
+      "expectedTarget": "A_TRANSPORT",
+      "observed": {
+        "destination": "A_TRANSPORT",
+        "confirmedEndpoints": [
+          "亮马河漫步",
+          "蓝色港湾午餐"
+        ],
+        "progress": "3/7",
+        "returnPath": [
+          "T05",
+          "H01 / Day 3"
+        ]
+      },
+      "passed": true
+    },
+    "H01.nav.trip": {
+      "sourceControl": "行程",
+      "expectedTarget": "H01",
+      "observed": {
+        "destination": "H01",
+        "confirmedMarker": "打开地图",
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.nav.map": {
+      "sourceControl": "地图",
+      "expectedTarget": "M02",
+      "observed": {
+        "destination": "M02",
+        "confirmedMarker": "路线",
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.nav.explore": {
+      "sourceControl": "探索",
+      "expectedTarget": "C07",
+      "observed": {
+        "destination": "C07",
+        "confirmedMarker": "输入消息",
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    },
+    "H01.nav.library": {
+      "sourceControl": "行程库",
+      "expectedTarget": "L06",
+      "observed": {
+        "destination": "L06",
+        "confirmedMarker": "导入行程",
+        "returnedTo": "H01 / Day 3"
+      },
+      "passed": true
+    }
+  },
+  "total": 21,
+  "passed": 21,
+  "retestRationale": "Native endpoint titles are separate accessible nodes. Same-row endpoint bounds and per-leg position were checked, along with two-step return through assessment. Three activity menus were exercised through detail and back.",
+  "scope": "Original H01 controls only. Test used an isolated public sample trip and local UI. Figma route readback plus state replay, with Android taps recorded independently.",
+  "figmaReadback": {
+    "archivedContract": [
+      {
+        "id": "6:3274",
+        "name": "Action/H01.map",
+        "visible": true,
+        "targets": [
+          {
+            "id": "6:3499",
+            "name": "M02 · 地图半屏"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "6:3499"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3283",
+        "name": "Action/H01.settings",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:1381",
+            "name": "A_SETTINGS · 行程设置"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:110:2489"
+              },
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:1381"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "14:1416",
+        "name": "Action/H01.assessment",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:502",
+            "name": "T05 · 时间评估总览"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:502"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3313",
+        "name": "Action/H01.day0",
+        "visible": true,
+        "targets": [],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:14"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2096"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2097"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2098"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2099"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2100"
+              },
+              {
+                "type": "CONDITIONAL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3316",
+        "name": "Action/H01.day1",
+        "visible": true,
+        "targets": [],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:14"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2096"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2097"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2098"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2099"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2100"
+              },
+              {
+                "type": "CONDITIONAL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3319",
+        "name": "Action/H01.day2",
+        "visible": true,
+        "targets": [],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:14"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2096"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2097"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2098"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2099"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2100"
+              },
+              {
+                "type": "CONDITIONAL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3322",
+        "name": "Action/H01.day3",
+        "visible": true,
+        "targets": [],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:14"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2096"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2097"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2098"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2099"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2100"
+              },
+              {
+                "type": "CONDITIONAL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3325",
+        "name": "Action/H01.day4",
+        "visible": true,
+        "targets": [],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:14"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2096"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2097"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2098"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2099"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:2100"
+              },
+              {
+                "type": "CONDITIONAL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3336",
+        "name": "Action/H01.activity1",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:235",
+            "name": "D_SHOW · 地点详情·两条自定义展示态"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:16"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1782"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1783"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1784"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1776"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1785"
+              },
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:235"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3361",
+        "name": "Action/H01.activity2",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:235",
+            "name": "D_SHOW · 地点详情·两条自定义展示态"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:16"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1782"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1783"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1784"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1776"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1785"
+              },
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:235"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3387",
+        "name": "Action/H01.activity3",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:235",
+            "name": "D_SHOW · 地点详情·两条自定义展示态"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:16"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1782"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1783"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1784"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1776"
+              },
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:8:1785"
+              },
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:235"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3344",
+        "name": "Action/H01.more1",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:1877",
+            "name": "A_MENU · 亮马河漫步"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:1877"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3369",
+        "name": "Action/H01.more2",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:1877",
+            "name": "A_MENU · 亮马河漫步"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:1877"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3395",
+        "name": "Action/H01.more3",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:1877",
+            "name": "A_MENU · 亮马河漫步"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:1877"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "14:1420",
+        "name": "Action/H01.transport1",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:1716",
+            "name": "A_TRANSPORT · 确认交通"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:1716"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "14:1422",
+        "name": "Action/H01.transport2",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:1716",
+            "name": "A_TRANSPORT · 确认交通"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:1716"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6:3405",
+        "name": "Action/H01.add",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:1908",
+            "name": "A_ADD · 添加活动"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:1908"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "I6:3412;58016:37265",
+        "name": "Action/H01.nav.trip",
+        "visible": true,
+        "targets": [],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "SET_VARIABLE",
+                "variableId": "VariableID:5:14"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "I6:3412;58016:37266",
+        "name": "Action/H01.nav.map",
+        "visible": true,
+        "targets": [
+          {
+            "id": "6:3499",
+            "name": "M02 · 地图半屏"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "6:3499"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "I6:3412;58016:37267",
+        "name": "Action/H01.nav.explore",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:809",
+            "name": "C07 · 探索·创建行程"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:809"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "I6:3412;58016:37268",
+        "name": "Action/H01.nav.library",
+        "visible": true,
+        "targets": [
+          {
+            "id": "7:681",
+            "name": "L06 · 行程库"
+          }
+        ],
+        "reactions": [
+          {
+            "trigger": "ON_CLICK",
+            "actions": [
+              {
+                "type": "NODE",
+                "navigation": "NAVIGATE",
+                "destinationId": "7:681"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "legacyMoreFix": {
+      "menuTitleBinding": "41:1775",
+      "stateReadback": [
+        {
+          "id": "6:3344",
+          "name": "从酒店出发",
+          "location": "汉庭酒店（通州会议中心店）",
+          "source": "H01",
+          "bindings": [
+            "VariableID:5:16",
+            "VariableID:8:1782",
+            "VariableID:8:1783",
+            "VariableID:8:1784",
+            "VariableID:8:1776",
+            "VariableID:8:1785"
+          ],
+          "destination": "7:1877"
+        },
+        {
+          "id": "6:3369",
+          "name": "亮马河漫步",
+          "location": "亮马河国际风情水岸",
+          "source": "H01",
+          "bindings": [
+            "VariableID:5:16",
+            "VariableID:8:1782",
+            "VariableID:8:1783",
+            "VariableID:8:1784",
+            "VariableID:8:1776",
+            "VariableID:8:1785"
+          ],
+          "destination": "7:1877"
+        },
+        {
+          "id": "6:3395",
+          "name": "蓝色港湾午餐",
+          "location": "SOLANA蓝色港湾",
+          "source": "H01",
+          "bindings": [
+            "VariableID:5:16",
+            "VariableID:8:1782",
+            "VariableID:8:1783",
+            "VariableID:8:1784",
+            "VariableID:8:1776",
+            "VariableID:8:1785"
+          ],
+          "destination": "7:1877"
+        }
+      ],
+      "editorAndDetailRetainContext": true
+    },
+    "warmTransportFix": {
+      "entries": [
+        {
+          "id": "264:2892",
+          "initialLegIndex": 1,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "264:2914",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "406:6075",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "406:6111",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "406:6147",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "549:6436",
+          "initialLegIndex": 1,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "549:6458",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "549:6480",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "549:6502",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        },
+        {
+          "id": "549:6524",
+          "initialLegIndex": 2,
+          "contextRules": 6,
+          "destination": "279:4910"
+        }
+      ],
+      "day3RenderStates": [
+        {
+          "index": 1,
+          "values": [
+            [
+              "VariableID:649:2808",
+              "从酒店出发"
+            ],
+            [
+              "VariableID:649:2809",
+              "亮马河漫步"
+            ],
+            [
+              "VariableID:649:2812",
+              "2/7"
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "values": [
+            [
+              "VariableID:649:2808",
+              "亮马河漫步"
+            ],
+            [
+              "VariableID:649:2809",
+              "蓝色港湾午餐"
+            ],
+            [
+              "VariableID:649:2812",
+              "3/7"
+            ]
+          ]
+        }
+      ]
+    },
+    "prototypeReplay": {
+      "simulatedFigmaActions": [
+        {
+          "id": "264:2892",
+          "prior": "北京/Day 3",
+          "index": 1,
+          "observed": [
+            "从酒店出发",
+            "亮马河漫步",
+            "2/7"
+          ]
+        },
+        {
+          "id": "264:2892",
+          "prior": "杭州/Day 2",
+          "index": 1,
+          "observed": [
+            "从酒店出发",
+            "亮马河漫步",
+            "2/7"
+          ]
+        },
+        {
+          "id": "264:2914",
+          "prior": "北京/Day 3",
+          "index": 2,
+          "observed": [
+            "亮马河漫步",
+            "蓝色港湾午餐",
+            "3/7"
+          ]
+        },
+        {
+          "id": "264:2914",
+          "prior": "杭州/Day 2",
+          "index": 2,
+          "observed": [
+            "亮马河漫步",
+            "蓝色港湾午餐",
+            "3/7"
+          ]
+        },
+        {
+          "id": "549:6436",
+          "prior": "北京/Day 3",
+          "index": 1,
+          "observed": [
+            "从酒店出发",
+            "亮马河漫步",
+            "2/7"
+          ]
+        },
+        {
+          "id": "549:6436",
+          "prior": "杭州/Day 2",
+          "index": 1,
+          "observed": [
+            "从酒店出发",
+            "亮马河漫步",
+            "2/7"
+          ]
+        },
+        {
+          "id": "549:6458",
+          "prior": "北京/Day 3",
+          "index": 2,
+          "observed": [
+            "亮马河漫步",
+            "蓝色港湾午餐",
+            "3/7"
+          ]
+        },
+        {
+          "id": "549:6458",
+          "prior": "杭州/Day 2",
+          "index": 2,
+          "observed": [
+            "亮马河漫步",
+            "蓝色港湾午餐",
+            "3/7"
+          ]
+        }
+      ]
+    },
+    "activeWarmBindingReadback": [
+      {
+        "key": "H01.map",
+        "nodes": [
+          {
+            "id": "264:2810",
+            "click": "ON_CLICK",
+            "route": [],
+            "state": 14
+          }
+        ]
+      },
+      {
+        "key": "H01.settings",
+        "nodes": [
+          {
+            "id": "264:2811",
+            "click": "ON_CLICK",
+            "route": [
+              "264:3137"
+            ],
+            "state": 1
+          }
+        ]
+      },
+      {
+        "key": "H01.assessment",
+        "nodes": [
+          {
+            "id": "264:2868",
+            "click": "ON_CLICK",
+            "route": [
+              "279:3829"
+            ],
+            "state": 2
+          }
+        ]
+      },
+      {
+        "key": "H01.activity1",
+        "nodes": [
+          {
+            "id": "264:2877",
+            "click": "ON_CLICK",
+            "route": [
+              "279:3617"
+            ],
+            "state": 15
+          }
+        ]
+      },
+      {
+        "key": "H01.more1",
+        "nodes": [
+          {
+            "id": "264:2884",
+            "click": "ON_CLICK",
+            "route": [
+              "279:5156"
+            ],
+            "state": 16
+          }
+        ]
+      },
+      {
+        "key": "H01.transport1",
+        "nodes": [
+          {
+            "id": "264:2892",
+            "click": "ON_CLICK",
+            "route": [
+              "279:4910"
+            ],
+            "state": 4
+          }
+        ]
+      },
+      {
+        "key": "H01.activity2",
+        "nodes": [
+          {
+            "id": "264:2899",
+            "click": "ON_CLICK",
+            "route": [
+              "279:3617"
+            ],
+            "state": 15
+          }
+        ]
+      },
+      {
+        "key": "H01.more2",
+        "nodes": [
+          {
+            "id": "264:2906",
+            "click": "ON_CLICK",
+            "route": [
+              "279:5156"
+            ],
+            "state": 16
+          }
+        ]
+      },
+      {
+        "key": "H01.transport2",
+        "nodes": [
+          {
+            "id": "264:2914",
+            "click": "ON_CLICK",
+            "route": [
+              "279:4910"
+            ],
+            "state": 4
+          },
+          {
+            "id": "406:6075",
+            "click": "ON_CLICK",
+            "route": [
+              "279:4910"
+            ],
+            "state": 4
+          },
+          {
+            "id": "406:6111",
+            "click": "ON_CLICK",
+            "route": [
+              "279:4910"
+            ],
+            "state": 4
+          },
+          {
+            "id": "406:6147",
+            "click": "ON_CLICK",
+            "route": [
+              "279:4910"
+            ],
+            "state": 4
+          }
+        ]
+      },
+      {
+        "key": "H01.activity3",
+        "nodes": [
+          {
+            "id": "264:2921",
+            "click": "ON_CLICK",
+            "route": [
+              "279:3617"
+            ],
+            "state": 15
+          },
+          {
+            "id": "406:6085",
+            "click": "ON_CLICK",
+            "route": [
+              "279:3617"
+            ],
+            "state": 15
+          },
+          {
+            "id": "406:6121",
+            "click": "ON_CLICK",
+            "route": [
+              "279:3617"
+            ],
+            "state": 15
+          },
+          {
+            "id": "406:6157",
+            "click": "ON_CLICK",
+            "route": [
+              "279:3617"
+            ],
+            "state": 15
+          }
+        ]
+      },
+      {
+        "key": "H01.more3",
+        "nodes": [
+          {
+            "id": "264:2928",
+            "click": "ON_CLICK",
+            "route": [
+              "279:5156"
+            ],
+            "state": 16
+          },
+          {
+            "id": "406:6092",
+            "click": "ON_CLICK",
+            "route": [
+              "279:5156"
+            ],
+            "state": 16
+          },
+          {
+            "id": "406:6128",
+            "click": "ON_CLICK",
+            "route": [
+              "279:5156"
+            ],
+            "state": 16
+          },
+          {
+            "id": "406:6164",
+            "click": "ON_CLICK",
+            "route": [
+              "279:5156"
+            ],
+            "state": 16
+          }
+        ]
+      },
+      {
+        "key": "H01.add",
+        "nodes": [
+          {
+            "id": "264:2929",
+            "click": "ON_CLICK",
+            "route": [
+              "279:5301"
+            ],
+            "state": 0
+          }
+        ]
+      }
+    ],
+    "dateAndActiveTabValues": [
+      {
+        "id": "I6:3412;58016:37265",
+        "name": "Action/H01.nav.trip",
+        "actions": [
+          [
+            "VariableID:5:14",
+            {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:5:14"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "6:3313",
+        "name": "Action/H01.day0",
+        "actions": [
+          [
+            "VariableID:5:14",
+            "全部"
+          ],
+          [
+            "VariableID:8:2096",
+            true
+          ],
+          [
+            "VariableID:8:2097",
+            false
+          ],
+          [
+            "VariableID:8:2098",
+            false
+          ],
+          [
+            "VariableID:8:2099",
+            false
+          ],
+          [
+            "VariableID:8:2100",
+            false
+          ]
+        ]
+      },
+      {
+        "id": "6:3316",
+        "name": "Action/H01.day1",
+        "actions": [
+          [
+            "VariableID:5:14",
+            "Day 1"
+          ],
+          [
+            "VariableID:8:2096",
+            false
+          ],
+          [
+            "VariableID:8:2097",
+            true
+          ],
+          [
+            "VariableID:8:2098",
+            false
+          ],
+          [
+            "VariableID:8:2099",
+            false
+          ],
+          [
+            "VariableID:8:2100",
+            false
+          ]
+        ]
+      },
+      {
+        "id": "6:3319",
+        "name": "Action/H01.day2",
+        "actions": [
+          [
+            "VariableID:5:14",
+            "Day 2"
+          ],
+          [
+            "VariableID:8:2096",
+            false
+          ],
+          [
+            "VariableID:8:2097",
+            false
+          ],
+          [
+            "VariableID:8:2098",
+            true
+          ],
+          [
+            "VariableID:8:2099",
+            false
+          ],
+          [
+            "VariableID:8:2100",
+            false
+          ]
+        ]
+      },
+      {
+        "id": "6:3322",
+        "name": "Action/H01.day3",
+        "actions": [
+          [
+            "VariableID:5:14",
+            "Day 3"
+          ],
+          [
+            "VariableID:8:2096",
+            false
+          ],
+          [
+            "VariableID:8:2097",
+            false
+          ],
+          [
+            "VariableID:8:2098",
+            false
+          ],
+          [
+            "VariableID:8:2099",
+            true
+          ],
+          [
+            "VariableID:8:2100",
+            false
+          ]
+        ]
+      },
+      {
+        "id": "6:3325",
+        "name": "Action/H01.day4",
+        "actions": [
+          [
+            "VariableID:5:14",
+            "Day 4"
+          ],
+          [
+            "VariableID:8:2096",
+            false
+          ],
+          [
+            "VariableID:8:2097",
+            false
+          ],
+          [
+            "VariableID:8:2098",
+            false
+          ],
+          [
+            "VariableID:8:2099",
+            false
+          ],
+          [
+            "VariableID:8:2100",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  "originalWorkspaceRestoredAfterBothRuns": true,
+  "visualConfirmed": {
+    "h01-focused-leg-2.png": "c68f2df2fea214d5a19817618a649034847f1cb72efbc191664f4d5f5aabdd92",
+    "h01-focused-leg-3.png": "7454b484d2a3085cb1857297e54f91cdd82a4263b21983e01485e1bc68c223d9"
+  }
+}

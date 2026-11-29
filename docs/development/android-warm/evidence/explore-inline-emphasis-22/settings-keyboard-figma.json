@@ -1,0 +1,27 @@
+{
+  "issue": 45,
+  "prototypeFile": "p0ZtgkFgjlkdpqworzqkjr",
+  "designNote": {
+    "noteId": "929:7593",
+    "noteBounds": {
+      "x": 4700,
+      "y": 5826,
+      "width": 520,
+      "height": 48
+    },
+    "text": "P09 / 名字 · Android 系统返回\n键盘打开时先收起，保留草稿。再次返回才退出当前设置。",
+    "prototypeFrameId": "279:3932",
+    "prototypeFrameBounds": {
+      "x": 4700,
+      "y": 5900,
+      "width": 841,
+      "height": 1870
+    }
+  },
+  "focusedNameFrame": "279:6913",
+  "systemKeyboardNode": "279:6919",
+  "toolbarBackNodes": [
+    "279:3934",
+    "279:6915"
+  ]
+}

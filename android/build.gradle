@@ -16,6 +16,14 @@ android {
     buildFeatures { compose true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = '17' }
+    def appPrivacyAssets = providers.gradleProperty('appPrivacyAssets').orNull
+    if (appPrivacyAssets != null) {
+        def policyDirectory = file(appPrivacyAssets)
+        if (!new File(policyDirectory, 'app-privacy-policy.json').isFile()) {
+            throw new GradleException('appPrivacyAssets must contain app-privacy-policy.json')
+        }
+        sourceSets.main.assets.srcDir(policyDirectory)
+    }
     def exportMapAssets = providers.gradleProperty('exportMapAssets').orNull
     if (exportMapAssets != null) {
         def exportMapDirectory = file(exportMapAssets)

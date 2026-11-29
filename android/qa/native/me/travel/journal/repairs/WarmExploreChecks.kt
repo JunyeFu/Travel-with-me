@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelProvider
@@ -452,7 +454,7 @@ object WarmExploreChecks {
         } finally { g.close() }
         val transition = ExploreStreamReveal()
         val graphemes = listOf(1, 6, 7)
-        val emojiText = "一👩‍💻二"
+        val emojiText = AnnotatedString("一👩‍💻二")
         val startGlyph = transition.frame(emojiText, graphemes, 0)
         val beforeNext = transition.frame(emojiText, graphemes, 29_999_999)
         val nextGlyph = transition.frame(emojiText, graphemes, 30_000_000)
@@ -461,10 +463,38 @@ object WarmExploreChecks {
         val settledAll = transition.frame(emojiText, graphemes, 150_000_000)
         check("stream-reveals-graphemes-with-30ms-stagger-and-90ms-clarity",
             startGlyph.text == "一" && startGlyph.spanStyles.single().item.shadow?.blurRadius == 6f &&
-                beforeNext.text == "一" && nextGlyph.text == "一👩‍💻" && thirdGlyph.text == emojiText &&
+                beforeNext.text == "一" && nextGlyph.text == "一👩‍💻" && thirdGlyph.text == emojiText.text &&
                 settledFirst.spanStyles.none { it.start == 0 } && settledAll.spanStyles.isEmpty())
+        val formatted = formatAssistantReply("第一站是 **👩‍💻天坛**。\n保留 *、\\**文字** 和 **未闭合")
+        check("assistant-emphasis-preserves-newlines-emoji-and-literal-stars",
+            formatted.text == "第一站是 👩‍💻天坛。\n保留 *、\\**文字** 和 **未闭合" &&
+                formatted.spanStyles.single().let { it.item.fontWeight == FontWeight.Bold && formatted.text.substring(it.start, it.end) == "👩‍💻天坛" })
+        val chunks = listOf("到*", "到**", "到**👩‍💻", "到**👩‍💻天坛*", "到**👩‍💻天坛**")
+        check("assistant-stream-emphasis-does-not-show-split-delimiters",
+            chunks.map { formatAssistantReply(it, streaming = true).text } == listOf("到", "到", "到👩‍💻", "到👩‍💻天坛", "到👩‍💻天坛") &&
+                chunks.takeLast(3).all { formatAssistantReply(it, streaming = true).spanStyles.single().item.fontWeight == FontWeight.Bold })
+        val withLiteral = formatAssistantReply("原样输入 `**原文**`、`**未闭合`，再去 **天坛**。")
+        val pendingLiteral = "原样输入 `**原文**"
+        check("assistant-emphasis-preserves-literal-examples",
+            withLiteral.text == "原样输入 `**原文**`、`**未闭合`，再去 天坛。" &&
+                withLiteral.spanStyles.single().let { withLiteral.text.substring(it.start, it.end) == "天坛" } &&
+                formatAssistantReply(pendingLiteral, streaming = true) == AnnotatedString(pendingLiteral))
+        val readPrefix = formatAssistantReply("正文已经读完。**未闭合", streaming = true)
+        val revised = formatAssistantReply("正文已经读完。**未闭合\n下一行", streaming = true)
+        val continued = ExploreStreamReveal().apply { acceptAll(readPrefix.text, readPrefix.length) }
+            .frame(revised, (1..revised.length).toList(), 0)
+        check("assistant-emphasis-revision-keeps-reading-position",
+            continued.text.startsWith("正文已经读完。**") && continued.length > readPrefix.length)
+        val animatedStrong = ExploreStreamReveal().frame(formatAssistantReply("**👩‍💻**"), listOf(5), 0)
+        check("assistant-emphasis-keeps-reveal-annotation-on-the-display-grapheme",
+            animatedStrong.text == "👩‍💻" && animatedStrong.spanStyles.size == 2 &&
+                animatedStrong.spanStyles.any { it.item.fontWeight == FontWeight.Bold } &&
+                animatedStrong.spanStyles.any { it.item.shadow?.blurRadius == 6f })
         val releaseSecondChunk = CountDownLatch(1)
         val releaseStream = CountDownLatch(1)
+        val initialChunk = "受控**流式分片"
+        val secondChunk = "后续分片👩‍💻**"
+        val outgoingText = "发送**原文**仍有记录"
         var nativeCall: Call? = null
         val streamingHttp = OkHttpClient.Builder().addInterceptor { chain ->
             nativeCall = chain.call()
@@ -476,11 +506,11 @@ object WarmExploreChecks {
                     override fun read(sink: Buffer, byteCount: Long): Long {
                         if (part > 2) return -1
                         val value = when (part++) {
-                            0 -> frame("受控流式分片")
+                            0 -> frame(initialChunk)
                             1 -> {
                                 releaseSecondChunk.await(15, TimeUnit.SECONDS)
                                 if (chain.call().isCanceled()) throw IOException("controlled call cancelled")
-                                frame("后续分片👩‍💻")
+                                frame(secondChunk)
                             }
                             else -> {
                                 releaseStream.await(15, TimeUnit.SECONDS)
@@ -541,13 +571,13 @@ object WarmExploreChecks {
                     }
                 }
             }
-            withContext(Dispatchers.Main) { streamed.vm.input("发送原文仍有记录"); streamed.vm.send("fixture-model") }
-            until { streamed.runner.state.value[id]?.text == "受控流式分片" }
-            check("real-runner-stream-reaches-visible-projection", visibleStream(streamed.conversation(), streamed.runner.state.value[id]) == "受控流式分片")
+            withContext(Dispatchers.Main) { streamed.vm.input(outgoingText); streamed.vm.send("fixture-model") }
+            until { streamed.runner.state.value[id]?.text == initialChunk }
+            check("real-runner-stream-reaches-visible-projection", visibleStream(streamed.conversation(), streamed.runner.state.value[id]) == initialChunk)
             if (instrumentation != null) {
-                until { listOf("受控流式分片", "发送原文仍有记录", "停止", "我的消息", "助手消息").all { visibleBounds(it) != null } }
+                until { listOf("受控流式分片", outgoingText, "停止", "我的消息", "助手消息").all { visibleBounds(it) != null } }
                 val incoming = requireNotNull(visibleBounds("受控流式分片"))
-                val outgoing = requireNotNull(visibleBounds("发送原文仍有记录"))
+                val outgoing = requireNotNull(visibleBounds(outgoingText))
                 val assistantName = requireNotNull(visibleBounds("助手消息"))
                 val userName = requireNotNull(visibleBounds("我的消息"))
                 check("stream-actual-role-bubbles", assistantName.centerX() < userName.centerX() &&
@@ -557,7 +587,7 @@ object WarmExploreChecks {
                 val twoChunks = "受控流式分片后续分片👩‍💻"
                 until { visibleBounds(twoChunks) != null }
                 check("second-sse-fragment-visible-in-original-thread",
-                    streamed.runner.state.value[id]?.text == twoChunks && streamed.vm.state.conversationId == id)
+                    streamed.runner.state.value[id]?.text == initialChunk + secondChunk && streamed.vm.state.conversationId == id)
                 var stop = visibleNode("停止")
                 while (stop != null && !stop.isClickable) stop = stop.parent
                 check("stop-is-clicked-in-the-production-composer",
@@ -569,10 +599,21 @@ object WarmExploreChecks {
             releaseSecondChunk.countDown()
             releaseStream.countDown()
             until { !streamed.vm.state.busy && streamed.runner.state.value[id]?.phase == AgentPhase.cancelled }
-            check("vm-stop-cancels-stream-and-keeps-saved-user-message", streamed.conversation().messages.any { it.text == "发送原文仍有记录" } &&
+            check("vm-stop-cancels-stream-and-keeps-saved-user-message", streamed.conversation().messages.any { it.text == outgoingText } &&
                 streamed.conversation().messages.none { it.role == ConversationRole.assistant && it.text.contains("后续分片") } &&
                 visibleStream(streamed.conversation(), streamed.runner.state.value[id]).isEmpty())
             if (instrumentation != null) {
+                val savedRun = streamed.conversations.beginRun(id, "回看原始正文", ConversationContext.Global).entityId!!
+                val savedReply = "第一站是 **天坛**。"
+                streamed.conversations.appendMessage(id, ConversationMessage("emphasis-history", savedRun,
+                    ConversationRole.assistant, savedReply, ConversationContext.Global, System.currentTimeMillis()))
+                streamed.conversations.setRunState(id, savedRun, ConversationRunState.completed)
+                until { visibleBounds("第一站是 天坛。") != null }
+                check("saved-assistant-emphasis-keeps-the-stored-reply",
+                    ConversationStore(streamed.directory).state.value?.conversations?.single { it.id == id }
+                        ?.messages?.any { it.id == "emphasis-history" && it.text == savedReply } == true &&
+                        visibleBounds(savedReply) == null)
+                saveScreenshot("qa-emphasis-history.png")
                 val tripTitle = "北京春日慢旅行跨区散步和公共交通安排"
                 val assessmentTrip = WarmAssessmentChecks.fixture().put("title", tripTitle)
                 val fixture = obj("trips" to JSONArray().put(assessmentTrip), "activeTripId" to "trip")

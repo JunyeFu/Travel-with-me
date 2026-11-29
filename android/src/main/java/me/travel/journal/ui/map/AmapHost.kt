@@ -1,12 +1,17 @@
 package me.travel.journal.ui.map
 
 import java.io.IOException
+import me.travel.journal.data.AmapSdkConsent
 import me.travel.journal.Road
 import me.travel.journal.services.AmapCoordinate
+import me.travel.journal.services.AmapRoadInput
 import org.json.JSONObject
 
 data class AmapMarker(val eventId: String, val title: String, val coordinate: AmapCoordinate)
-data class AmapRoutePath(val points: List<AmapCoordinate>, val color: Int, val schematic: Boolean = false)
+data class MapPreviewSegment(val dayId: String, val fromEventId: String, val toEventId: String,
+    val fromLocationId: String, val toLocationId: String, val input: AmapRoadInput)
+data class AmapRoutePath(val points: List<AmapCoordinate>, val color: Int, val schematic: Boolean = false,
+    val preview: MapPreviewSegment? = null)
 data class AmapMapContent(val markers: List<AmapMarker>, val paths: List<AmapRoutePath>, val focus: AmapCoordinate?,
     val selectedEventId: String? = null)
 
@@ -27,10 +32,24 @@ data class AmapPrivacyConsent(val shown: Boolean, val includesAmapPolicy: Boolea
     val accepted: Boolean get() = shown && includesAmapPolicy && agreed
 }
 
-enum class AmapSdkState { NotConfigured, RequiresConfiguration, PrivacyRequired, Initialized, InitializationFailed, RestartRequired }
+internal const val AmapPrivacyTitle = "高德地图隐私说明"
+internal const val AmapPrivacyPolicy = "https://lbs.amap.com/pages/privacy/"
+internal const val AmapPrivacyPolicyLabel = "高德地图开放平台隐私权政策"
+internal const val AmapPrivacyExplanation =
+    "高德地图 Android SDK 由北京高德图强科技有限公司提供，用于显示地图和地点。主动验证 SDK Key 时会向高德发送固定测试地名。SDK 按其隐私政策处理应用、设备及网络信息。"
+
+internal fun AmapSdkConsent.sdkPrivacy() = AmapPrivacyConsent(
+    shown = this != AmapSdkConsent.Unanswered,
+    includesAmapPolicy = true,
+    agreed = this == AmapSdkConsent.Granted,
+)
+
+enum class AmapSdkState { NotConfigured, RequiresConfiguration, PrivacyRequired, Offline, Initialized, InitializationFailed, RestartRequired }
 
 /** One instance per process, owned with the clients. Key never enters map content or saved UI state. */
-class AmapSdkSession(private val sdkKey: () -> String?) {
+class AmapSdkSession(private val networkAllowed: () -> Boolean = { true }, private val sdkKey: () -> String?) {
+    val hasStarted get() = activeKey != null
+    internal fun allowsNetwork() = networkAllowed()
     private var activeKey: String? = null
     private var activeRevision: Int? = null
     private var mapInitialized = false
@@ -50,6 +69,7 @@ class AmapSdkSession(private val sdkKey: () -> String?) {
         }
 
     internal fun withKey(privacy: AmapPrivacyConsent, revision: Int?, use: (String) -> Unit): AmapSdkState {
+        if (!allowsNetwork()) return AmapSdkState.Offline
         val secret = try { sdkKey()?.takeIf(String::isNotBlank) }
             catch (_: IOException) { return AmapSdkState.RequiresConfiguration }
         if (activeKey != null && secret != activeKey) changed = true

@@ -1,0 +1,975 @@
+{
+  "apkSha256": "bf4b105082766ec8d9f458923f8a3b1e48f65a8f52259e9ece86e3e8c8ad7d91",
+  "source": "6c66854eb0fbb762f3402c130626f92341f4a128",
+  "device": "vivo Android 14",
+  "nativeOriginalControlsPassed": 15,
+  "nativeOriginalControls": {
+    "M02.detail": "Same event opens in detail",
+    "M02.next": "Same day with the next activity selected",
+    "M02.routes": "Route panel uses Day 3 from current map",
+    "M02.nav": {
+      "package": "com.autonavi.minimap",
+      "destination": "SOLANA蓝色港湾"
+    },
+    "M02.day0": {
+      "selected": "全部",
+      "badgeCount": 16,
+      "firstActivity": "前往酒店放行李"
+    },
+    "M02.day1": {
+      "selected": "Day 1",
+      "badgeCount": 2,
+      "firstActivity": "前往酒店放行李"
+    },
+    "M02.day2": {
+      "selected": "Day 2",
+      "badgeCount": 6,
+      "firstActivity": "从酒店出发"
+    },
+    "M02.day3": {
+      "selected": "Day 3",
+      "badgeCount": 6,
+      "firstActivity": "从酒店出发"
+    },
+    "M02.day4": {
+      "selected": "Day 4",
+      "badgeCount": 2,
+      "firstActivity": "从酒店出发"
+    },
+    "M02.nav.map": "Re-selecting the active root retained Day 3 and its selected event",
+    "M02.settings": "Trip settings returned to the same Day 3 and selected event",
+    "M02.nav.trip": {
+      "otherRoot": "行程",
+      "returnDate": "Day 3",
+      "returnActivity": "亮马河漫步"
+    },
+    "M02.nav.explore": {
+      "otherRoot": "探索",
+      "returnDate": "Day 3",
+      "returnActivity": "亮马河漫步"
+    },
+    "M02.nav.library": {
+      "otherRoot": "行程库",
+      "returnDate": "Day 3",
+      "returnActivity": "亮马河漫步"
+    },
+    "M02.marker": "Distinct marker selected its activity directly with no choice layer"
+  },
+  "nativeSupplementaryActions": {
+    "M02.schedule": "The Day 3 list opens over map",
+    "MAP_SCHEDULE.back": "Header back closes only the schedule",
+    "MAP_SCHEDULE.systemBack": "Android back closes only the schedule",
+    "MAP_SCHEDULE.pickLiangma": "Selected same event on Day 3",
+    "D_SHOW.back": "Returns to the same selected event on the same Day 3",
+    "A_NAV.cancel": "Cancel restores same map selection",
+    "A_NAV.systemBack": "Android back restores same map selection",
+    "M02.externalBack": "Returns to the same Day 3 and selected event",
+    "M02.sameCoordinate.dismiss": "Android Back dismissed the choice layer without changing selected place or date",
+    "M02.sameCoordinate.choose": "Picking the second event at the same marker updated the map card"
+  },
+  "figma": {
+    "initialPrototype": {
+      "map": [
+        {
+          "id": "264:2933",
+          "name": "Action/M02.settings",
+          "externalUrls": [],
+          "targets": [
+            "264:3137"
+          ],
+          "selectedDay": [],
+          "close": 0
+        },
+        {
+          "id": "264:2960",
+          "name": "Action/M02.marker",
+          "externalUrls": [],
+          "targets": [
+            "506:6265"
+          ],
+          "selectedDay": [],
+          "close": 0
+        },
+        {
+          "id": "264:2964",
+          "name": "Action/M02.routes",
+          "externalUrls": [],
+          "targets": [
+            "279:5016"
+          ],
+          "selectedDay": [],
+          "close": 0
+        },
+        {
+          "id": "264:2976",
+          "name": "Action/M02.next",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [],
+          "close": 0
+        },
+        {
+          "id": "264:2982",
+          "name": "Action/M02.nav",
+          "externalUrls": [
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            },
+            {
+              "provider": "uri.amap.com",
+              "kind": "other"
+            }
+          ],
+          "targets": [],
+          "selectedDay": [],
+          "close": 0
+        },
+        {
+          "id": "264:2983",
+          "name": "Action/M02.detail",
+          "externalUrls": [],
+          "targets": [
+            "279:3617"
+          ],
+          "selectedDay": [],
+          "close": 0
+        },
+        {
+          "id": "283:5903",
+          "name": "Action/M02.schedule",
+          "externalUrls": [],
+          "targets": [
+            "283:5912",
+            "283:5951",
+            "283:5962",
+            "283:5981",
+            "283:6000",
+            "362:6093"
+          ],
+          "selectedDay": [],
+          "close": 0
+        },
+        {
+          "id": "289:5732",
+          "name": "Hit/M02.day0",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [
+            "全部"
+          ],
+          "close": 0
+        },
+        {
+          "id": "289:5733",
+          "name": "Hit/M02.day1",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [
+            "Day 1"
+          ],
+          "close": 0
+        },
+        {
+          "id": "289:5734",
+          "name": "Hit/M02.day2",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [
+            "Day 2"
+          ],
+          "close": 0
+        },
+        {
+          "id": "289:5735",
+          "name": "Hit/M02.day3",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [
+            "Day 3"
+          ],
+          "close": 0
+        },
+        {
+          "id": "289:5736",
+          "name": "Hit/M02.day4",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [
+            "Day 4"
+          ],
+          "close": 0
+        }
+      ],
+      "scheduleDay3": {
+        "id": "283:5981",
+        "name": "A_MAP_SCHEDULE · Day 3",
+        "controls": [
+          {
+            "id": "283:5982",
+            "name": "Action/A_MAP_SCHEDULE.back",
+            "externalUrls": [],
+            "targets": [],
+            "selectedDay": [],
+            "close": 0
+          }
+        ]
+      },
+      "sameCoordinate": [
+        {
+          "id": "506:6266",
+          "name": "Action/M02.sameCoordinate.dismiss",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [],
+          "close": 1
+        },
+        {
+          "id": "506:6269",
+          "name": "Action/M02.sameCoordinate.first",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [],
+          "close": 1
+        },
+        {
+          "id": "506:6283",
+          "name": "Action/M02.sameCoordinate.second",
+          "externalUrls": [],
+          "targets": [],
+          "selectedDay": [],
+          "close": 1
+        }
+      ]
+    },
+    "selectionBindings": {
+      "count": 44,
+      "bindings": [
+        {
+          "node": "283:5919",
+          "frame": "283:5912",
+          "activity": "前往酒店放行李",
+          "next": "吃寿司郎",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5921",
+          "frame": "283:5912",
+          "activity": "吃寿司郎",
+          "next": "从酒店出发",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5923",
+          "frame": "283:5912",
+          "activity": "从酒店出发",
+          "next": "紫光园吃午饭",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5925",
+          "frame": "283:5912",
+          "activity": "紫光园吃午饭",
+          "next": "春风在书店撸猫",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5927",
+          "frame": "283:5912",
+          "activity": "春风在书店撸猫",
+          "next": "人大通州校区转转",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5929",
+          "frame": "283:5912",
+          "activity": "人大通州校区转转",
+          "next": "万象汇吃晚餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5931",
+          "frame": "283:5912",
+          "activity": "万象汇吃晚餐",
+          "next": "回酒店休息",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5933",
+          "frame": "283:5912",
+          "activity": "回酒店休息",
+          "next": "从酒店出发",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5935",
+          "frame": "283:5912",
+          "activity": "从酒店出发",
+          "next": "亮马河漫步",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5937",
+          "frame": "283:5912",
+          "activity": "亮马河漫步",
+          "next": "蓝色港湾午餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5939",
+          "frame": "283:5912",
+          "activity": "蓝色港湾午餐",
+          "next": "逛商场 + 朝阳公园",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5941",
+          "frame": "283:5912",
+          "activity": "逛商场 + 朝阳公园",
+          "next": "蓝色港湾晚餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5943",
+          "frame": "283:5912",
+          "activity": "蓝色港湾晚餐",
+          "next": "回酒店休息",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5945",
+          "frame": "283:5912",
+          "activity": "回酒店休息",
+          "next": "从酒店出发",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5947",
+          "frame": "283:5912",
+          "activity": "从酒店出发",
+          "next": "大运河森林公园",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5949",
+          "frame": "283:5912",
+          "activity": "大运河森林公园",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5958",
+          "frame": "283:5951",
+          "activity": "前往酒店放行李",
+          "next": "吃寿司郎",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5960",
+          "frame": "283:5951",
+          "activity": "吃寿司郎",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5969",
+          "frame": "283:5962",
+          "activity": "从酒店出发",
+          "next": "紫光园吃午饭",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5971",
+          "frame": "283:5962",
+          "activity": "紫光园吃午饭",
+          "next": "春风在书店撸猫",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5973",
+          "frame": "283:5962",
+          "activity": "春风在书店撸猫",
+          "next": "人大通州校区转转",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5975",
+          "frame": "283:5962",
+          "activity": "人大通州校区转转",
+          "next": "万象汇吃晚餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5977",
+          "frame": "283:5962",
+          "activity": "万象汇吃晚餐",
+          "next": "回酒店休息",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5979",
+          "frame": "283:5962",
+          "activity": "回酒店休息",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5988",
+          "frame": "283:5981",
+          "activity": "从酒店出发",
+          "next": "亮马河漫步",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5990",
+          "frame": "283:5981",
+          "activity": "亮马河漫步",
+          "next": "蓝色港湾午餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5992",
+          "frame": "283:5981",
+          "activity": "蓝色港湾午餐",
+          "next": "逛商场 + 朝阳公园",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5994",
+          "frame": "283:5981",
+          "activity": "逛商场 + 朝阳公园",
+          "next": "蓝色港湾晚餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5996",
+          "frame": "283:5981",
+          "activity": "蓝色港湾晚餐",
+          "next": "回酒店休息",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:5998",
+          "frame": "283:5981",
+          "activity": "回酒店休息",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:6007",
+          "frame": "283:6000",
+          "activity": "从酒店出发",
+          "next": "大运河森林公园",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "283:6009",
+          "frame": "283:6000",
+          "activity": "大运河森林公园",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6100",
+          "frame": "362:6093",
+          "activity": "西湖漫步",
+          "next": "湖滨午餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6102",
+          "frame": "362:6093",
+          "activity": "湖滨午餐",
+          "next": "河坊街散步",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6104",
+          "frame": "362:6093",
+          "activity": "河坊街散步",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6107",
+          "frame": "362:6093",
+          "activity": "灵隐寺",
+          "next": "龙井村",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6109",
+          "frame": "362:6093",
+          "activity": "龙井村",
+          "next": "杭州东站",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6111",
+          "frame": "362:6093",
+          "activity": "杭州东站",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6114",
+          "frame": "362:6093",
+          "activity": "西湖漫步",
+          "next": "湖滨午餐",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6116",
+          "frame": "362:6093",
+          "activity": "湖滨午餐",
+          "next": "河坊街散步",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6118",
+          "frame": "362:6093",
+          "activity": "河坊街散步",
+          "next": "灵隐寺",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6120",
+          "frame": "362:6093",
+          "activity": "灵隐寺",
+          "next": "龙井村",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6122",
+          "frame": "362:6093",
+          "activity": "龙井村",
+          "next": "杭州东站",
+          "returns": "BACK",
+          "usesSharedMapState": true
+        },
+        {
+          "node": "362:6124",
+          "frame": "362:6093",
+          "activity": "杭州东站",
+          "next": null,
+          "returns": "BACK",
+          "usesSharedMapState": true
+        }
+      ]
+    },
+    "orderedNext": {
+      "next": "264:2976",
+      "rowContext": "VariableID:974:2922",
+      "nextVisibility": "VariableID:974:2923",
+      "branches": 44,
+      "restoredDefaultOn": [
+        "289:5732",
+        "289:5733",
+        "289:5734",
+        "289:5735",
+        "289:5736",
+        "506:6269",
+        "506:6283"
+      ],
+      "rows": [
+        {
+          "id": "283:5919",
+          "nextId": "283:5921",
+          "date": "全部",
+          "activity": "前往酒店放行李"
+        },
+        {
+          "id": "283:5921",
+          "nextId": "283:5923",
+          "date": "全部",
+          "activity": "吃寿司郎"
+        },
+        {
+          "id": "283:5923",
+          "nextId": "283:5925",
+          "date": "全部",
+          "activity": "从酒店出发"
+        },
+        {
+          "id": "283:5925",
+          "nextId": "283:5927",
+          "date": "全部",
+          "activity": "紫光园吃午饭"
+        },
+        {
+          "id": "283:5927",
+          "nextId": "283:5929",
+          "date": "全部",
+          "activity": "春风在书店撸猫"
+        },
+        {
+          "id": "283:5929",
+          "nextId": "283:5931",
+          "date": "全部",
+          "activity": "人大通州校区转转"
+        },
+        {
+          "id": "283:5931",
+          "nextId": "283:5933",
+          "date": "全部",
+          "activity": "万象汇吃晚餐"
+        },
+        {
+          "id": "283:5933",
+          "nextId": "283:5935",
+          "date": "全部",
+          "activity": "回酒店休息"
+        },
+        {
+          "id": "283:5935",
+          "nextId": "283:5937",
+          "date": "全部",
+          "activity": "从酒店出发"
+        },
+        {
+          "id": "283:5937",
+          "nextId": "283:5939",
+          "date": "全部",
+          "activity": "亮马河漫步"
+        },
+        {
+          "id": "283:5939",
+          "nextId": "283:5941",
+          "date": "全部",
+          "activity": "蓝色港湾午餐"
+        },
+        {
+          "id": "283:5941",
+          "nextId": "283:5943",
+          "date": "全部",
+          "activity": "逛商场 + 朝阳公园"
+        },
+        {
+          "id": "283:5943",
+          "nextId": "283:5945",
+          "date": "全部",
+          "activity": "蓝色港湾晚餐"
+        },
+        {
+          "id": "283:5945",
+          "nextId": "283:5947",
+          "date": "全部",
+          "activity": "回酒店休息"
+        },
+        {
+          "id": "283:5947",
+          "nextId": "283:5949",
+          "date": "全部",
+          "activity": "从酒店出发"
+        },
+        {
+          "id": "283:5949",
+          "nextId": null,
+          "date": "全部",
+          "activity": "大运河森林公园"
+        },
+        {
+          "id": "283:5958",
+          "nextId": "283:5960",
+          "date": "Day 1",
+          "activity": "前往酒店放行李"
+        },
+        {
+          "id": "283:5960",
+          "nextId": null,
+          "date": "Day 1",
+          "activity": "吃寿司郎"
+        },
+        {
+          "id": "283:5969",
+          "nextId": "283:5971",
+          "date": "Day 2",
+          "activity": "从酒店出发"
+        },
+        {
+          "id": "283:5971",
+          "nextId": "283:5973",
+          "date": "Day 2",
+          "activity": "紫光园吃午饭"
+        },
+        {
+          "id": "283:5973",
+          "nextId": "283:5975",
+          "date": "Day 2",
+          "activity": "春风在书店撸猫"
+        },
+        {
+          "id": "283:5975",
+          "nextId": "283:5977",
+          "date": "Day 2",
+          "activity": "人大通州校区转转"
+        },
+        {
+          "id": "283:5977",
+          "nextId": "283:5979",
+          "date": "Day 2",
+          "activity": "万象汇吃晚餐"
+        },
+        {
+          "id": "283:5979",
+          "nextId": null,
+          "date": "Day 2",
+          "activity": "回酒店休息"
+        },
+        {
+          "id": "283:5988",
+          "nextId": "283:5990",
+          "date": "Day 3",
+          "activity": "从酒店出发"
+        },
+        {
+          "id": "283:5990",
+          "nextId": "283:5992",
+          "date": "Day 3",
+          "activity": "亮马河漫步"
+        },
+        {
+          "id": "283:5992",
+          "nextId": "283:5994",
+          "date": "Day 3",
+          "activity": "蓝色港湾午餐"
+        },
+        {
+          "id": "283:5994",
+          "nextId": "283:5996",
+          "date": "Day 3",
+          "activity": "逛商场 + 朝阳公园"
+        },
+        {
+          "id": "283:5996",
+          "nextId": "283:5998",
+          "date": "Day 3",
+          "activity": "蓝色港湾晚餐"
+        },
+        {
+          "id": "283:5998",
+          "nextId": null,
+          "date": "Day 3",
+          "activity": "回酒店休息"
+        },
+        {
+          "id": "283:6007",
+          "nextId": "283:6009",
+          "date": "Day 4",
+          "activity": "从酒店出发"
+        },
+        {
+          "id": "283:6009",
+          "nextId": null,
+          "date": "Day 4",
+          "activity": "大运河森林公园"
+        },
+        {
+          "id": "362:6100",
+          "nextId": "362:6102",
+          "date": "Day 1",
+          "activity": "西湖漫步"
+        },
+        {
+          "id": "362:6102",
+          "nextId": "362:6104",
+          "date": "Day 1",
+          "activity": "湖滨午餐"
+        },
+        {
+          "id": "362:6104",
+          "nextId": null,
+          "date": "Day 1",
+          "activity": "河坊街散步"
+        },
+        {
+          "id": "362:6107",
+          "nextId": "362:6109",
+          "date": "Day 2",
+          "activity": "灵隐寺"
+        },
+        {
+          "id": "362:6109",
+          "nextId": "362:6111",
+          "date": "Day 2",
+          "activity": "龙井村"
+        },
+        {
+          "id": "362:6111",
+          "nextId": null,
+          "date": "Day 2",
+          "activity": "杭州东站"
+        },
+        {
+          "id": "362:6114",
+          "nextId": "362:6116",
+          "date": "全部",
+          "activity": "西湖漫步"
+        },
+        {
+          "id": "362:6116",
+          "nextId": "362:6118",
+          "date": "全部",
+          "activity": "湖滨午餐"
+        },
+        {
+          "id": "362:6118",
+          "nextId": "362:6120",
+          "date": "全部",
+          "activity": "河坊街散步"
+        },
+        {
+          "id": "362:6120",
+          "nextId": "362:6122",
+          "date": "全部",
+          "activity": "灵隐寺"
+        },
+        {
+          "id": "362:6122",
+          "nextId": "362:6124",
+          "date": "全部",
+          "activity": "龙井村"
+        },
+        {
+          "id": "362:6124",
+          "nextId": null,
+          "date": "全部",
+          "activity": "杭州东站"
+        }
+      ]
+    },
+    "entryRefresh": {
+      "map": "264:2930",
+      "next": "264:2976",
+      "routeCount": 49,
+      "terminalRules": 8,
+      "mapEntryRefresh": true
+    },
+    "replay": {
+      "click": 44,
+      "follow": 36,
+      "terminal": 8,
+      "stale": 8,
+      "crossDateReset": true
+    }
+  },
+  "originalDataAndPackageRestored": true,
+  "scope": "One public workspace fixture with no BFF forwarding during the actual public AMap handoff. The marker test used isolated adjusted event coordinates. Prototype actions were read back and replayed from variable state.",
+  "statusNote": "Routes opened via the itinerary map header are checked as map root navigation. Active tab uses no navigation action. Keep exact mode and release permission acceptance on their respective final-candidate gates.",
+  "screenshots": {
+    "m02-selected-day3.png": "e8d950b63b4ccc7d749f73e14f082fb4817c48021c49974991e7505b3a0df1e8",
+    "m02-detail-day3.png": "4cd608a92db4ec827c64bf467f89826702193f4cea7e2ec84646ae9ba089feec",
+    "m02-shared-coordinate.png": "98c2b052cc46d163430f45ca27d3d7602bb2aa9de5254a7e86f7d9275d37722d",
+    "m02-distinct-pin.png": "cfa49d7bb95c9b844b83cd2e9bf41ba786cd8fadb4405510c07591b5077b2407"
+  }
+}

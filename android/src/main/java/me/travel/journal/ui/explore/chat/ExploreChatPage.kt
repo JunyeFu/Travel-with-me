@@ -112,7 +112,10 @@ fun ExploreChatPage(model: ExploreViewModel, conversations: ConversationActions,
     val entries = remember(conversation) { conversation?.let(::exploreEntries).orEmpty() }
     val stream = conversation?.let { visibleStream(it, currentProgress) }.orEmpty()
     val revealedStream = if (stream.isEmpty()) AnnotatedString("") else {
-        key(conversation?.id, currentProgress?.runId) { revealExploreStream(stream) }
+        key(conversation?.id, currentProgress?.runId) {
+            val body = remember(stream) { formatAssistantReply(stream, streaming = true) }
+            revealExploreStream(body)
+        }
     }
     val focusManager = LocalFocusManager.current
     val inputFocus = remember { FocusRequester() }
@@ -334,7 +337,7 @@ private fun ExploreMessage(text: String, identity: org.json.JSONObject?, isUser:
             MessageName(identity, true, Modifier.padding(end = 40.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                    ExploreBubble(text, colors.background(true), selectable)
+                    ExploreBubble(AnnotatedString(text), colors.background(true), selectable)
                 }
                 MessageAvatar(avatar, true, assets)
             }
@@ -344,7 +347,8 @@ private fun ExploreMessage(text: String, identity: org.json.JSONObject?, isUser:
             MessageAvatar(avatar, false, assets)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 MessageName(identity, false)
-                ExploreBubble(text, colors.background(false), selectable, revealed)
+                val body = revealed ?: remember(text) { formatAssistantReply(text) }
+                ExploreBubble(body, colors.background(false), selectable)
             }
         }
     }

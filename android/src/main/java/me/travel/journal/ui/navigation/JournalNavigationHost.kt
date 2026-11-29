@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.first
 import java.io.File
 import java.io.IOException
 import me.travel.journal.*
+import me.travel.journal.data.AmapSdkConsent
 import me.travel.journal.data.ConversationRunState
 import me.travel.journal.data.MutationResult
 import me.travel.journal.data.MutationStatus
@@ -55,7 +56,8 @@ import me.travel.journal.ui.media.MediaPreviewLabels
 import me.travel.journal.ui.itinerary.*
 import me.travel.journal.ui.settings.*
 import me.travel.journal.ui.map.MapPage
-import me.travel.journal.ui.map.AmapPrivacyConsent
+import me.travel.journal.ui.map.revokeAmapSdkAuthorization
+import me.travel.journal.ui.map.sdkPrivacy
 import me.travel.journal.ui.map.AmapSdkView
 import me.travel.journal.ui.map.DefaultNavigationPage
 import me.travel.journal.ui.map.SingleHandoffPage
@@ -120,11 +122,39 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
         return
     }
     val navigation = rememberSaveable(saver = JournalNavigation.saver) { JournalNavigation() }
-    val amapPrivacyAgreed = rememberSaveable { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val storedSdkConsent by model.preferences.amapSdkConsent.collectAsStateWithLifecycle<AmapSdkConsent?>(initialValue = null)
+    var savingSdkConsent by remember { mutableStateOf(false) }
+    val sdkConsentBusy = savingSdkConsent || storedSdkConsent == null
+    val sdkConsent = if (sdkConsentBusy) AmapSdkConsent.Unanswered else storedSdkConsent ?: AmapSdkConsent.Unanswered
+    fun saveSdkConsent(choice: AmapSdkConsent, onSaved: () -> Unit = {}) {
+        if (choice == AmapSdkConsent.Granted && !model.appPrivacy.allowsNetwork()) return
+        val previous = storedSdkConsent ?: return
+        if (savingSdkConsent) return
+        if (previous == choice) {
+            onSaved()
+            return
+        }
+        savingSdkConsent = true
+        scope.launch {
+            val result = try {
+                model.preferences.setAmapSdkConsent(choice).also { saved ->
+                    if (saved.accepted) {
+                        if (previous == AmapSdkConsent.Granted && choice == AmapSdkConsent.Declined && model.amapSdk.hasStarted) {
+                            revokeAmapSdkAuthorization(ctx.applicationContext)
+                        }
+                        snapshotFlow { storedSdkConsent }.first { it == choice }
+                    }
+                }
+            } finally {
+                savingSdkConsent = false
+            }
+            if (result.accepted) onSaved() else rootSnackbar.showSnackbar(result.message)
+        }
+    }
     val replacement = model.replacements
     val roots = rememberSaveableStateHolder()
     val pages = rememberSaveableStateHolder()
-    val scope = rememberCoroutineScope()
     val itinerary = remember(ctx) {
         ViewModelProvider(ctx, ItineraryViewModel.factory(actions, model.presentation, model.amap))[ItineraryViewModel::class.java]
     }
@@ -284,10 +314,10 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 }
             }, modifier = Modifier.fillMaxSize(), bottomBar = bottomBar,
             mapContent = { content, modifier ->
-                if (amapPrivacyAgreed.value) {
+                if (sdkConsent == AmapSdkConsent.Granted) {
                     val revisions by model.credentials.revisions.collectAsStateWithLifecycle()
                     AmapSdkView(model.amapSdk, revisions.getValue(Provider.AMapSdk),
-                        AmapPrivacyConsent(shown = true, includesAmapPolicy = true, agreed = true),
+                        sdkConsent.sdkPrivacy(),
                         content, modifier, onState = {}, onPickEvent = {}, interactive = false)
                 }
             })
@@ -312,7 +342,9 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
             modifier = Modifier.fillMaxSize().systemBarsPadding(),
             sourceRoute = childRoute?.sourceRoute ?: "M02", onBack = if (child) ({ close() }) else null,
             bottomBar = { if (!child) WarmRootBar(navigation.root, ::switchRoot) },
-            privacyAgreed = amapPrivacyAgreed)
+            sdkConsent = sdkConsent,
+            sdkConsentBusy = sdkConsentBusy,
+            onSdkPrivacyDecision = { choice -> saveSdkConsent(choice) }, amap = model.amap)
     }
     @Composable fun dayRoutePanel(route: JournalRoute) {
         pages.SaveableStateProvider(route.entryId) {
@@ -729,9 +761,13 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                 },
                 onShare = { source -> navigation.open(JournalScreen.Share, source.tripId, source.dayId, sourceRoute = "A_SETTINGS") },
                 onNavigationSettings = { _ -> navigation.open(JournalScreen.DefaultNavigation, sourceRoute = "P09") },
-                onOpenMap = { source -> navigation.open(JournalScreen.EventMap, source.tripId ?: navigation.selections.getValue(WarmRootDestination.map).tripId,
-                    source.dayId, sourceRoute = "A_SDK") }, modifier = Modifier.fillMaxSize().systemBarsPadding(),
-                sdkSession = model.amapSdk, amapPrivacyAgreed = amapPrivacyAgreed,
+                onOpenMap = { source ->
+                    if (!savingSdkConsent && storedSdkConsent != null) {
+                        navigation.open(JournalScreen.EventMap, source.tripId ?: navigation.selections.getValue(WarmRootDestination.map).tripId,
+                            source.dayId, sourceRoute = "A_SDK")
+                    }
+                }, modifier = Modifier.fillMaxSize().systemBarsPadding(),
+                sdkSession = model.amapSdk, sdkConsent = sdkConsent, sdkConsentBusy = sdkConsentBusy, saveSdkConsent = ::saveSdkConsent,
                 onLeaveTest = { leaving ->
                     if (leaving.provider == testProvider) connectionOutcome(leaving, leaving = true)?.let {
                         finishConnection(entryKey, leaving.provider, it)
@@ -1058,6 +1094,13 @@ private fun JournalNavigationContent(ctx: ComponentActivity, model: JournalModel
                         navigation.open(JournalScreen.DayTransport, tripId, dayId, transportLeg = leg)
                 },
                 modifier = Modifier.systemBarsPadding())
+        }
+        return
+    }
+    val libraryShare = navigation.current?.takeIf { it.screen == JournalScreen.Share && it.sourceRoute == "L06" }
+    if (libraryShare != null) {
+        pages.SaveableStateProvider(libraryShare.entryId) {
+            ArtifactPage(ctx, model.artifacts, navigation.entryKey(libraryShare), libraryShare.tripId, libraryShare.dayId, ::close)
         }
         return
     }

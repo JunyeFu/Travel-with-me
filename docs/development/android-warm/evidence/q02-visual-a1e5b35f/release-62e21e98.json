@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "ce59006186c17fe59be5c2cdb79c4e6d0ac2f7ef",
+  "package": "me.travel.journal",
+  "scope": "Unsigned release artifact packaging and static checks only. No formal release or signed device acceptance.",
+  "command": "gradlew.bat packageRelease --offline --max-workers=2",
+  "release": {
+    "file": "TravelJournal-release-unsigned.apk",
+    "sha256": "62e21e98d7c201a8a29e0cfc973d2adaf24250703992af1986c6745fbf79bbab",
+    "signingVerificationPassed": false,
+    "hasDebuggableFlag": false,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": false,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": false,
+      "qaCredentialSdkChecks": false
+    },
+    "pilotExportBasemapBundled": false
+  },
+  "debugComparison": {
+    "file": "TravelJournal-debug-6540dbb4.apk",
+    "sha256": "6540dbb44e7d9541b76e12eb86ca0cabdb72c82fe663e4e96c86a91b7d91fa90",
+    "signingVerificationPassed": true,
+    "hasDebuggableFlag": true,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": false,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes14.dex",
+      "classes15.dex",
+      "classes16.dex",
+      "classes2.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes12.dex",
+      "classes3.dex",
+      "classes6.dex",
+      "classes9.dex",
+      "classes13.dex",
+      "classes10.dex",
+      "classes11.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": false,
+      "qaCredentialSdkChecks": false
+    },
+    "pilotExportBasemapBundled": false
+  },
+  "instrumentationComparison": {
+    "file": "TravelJournal-debug-androidTest.apk",
+    "sha256": "a2193dcf80a3535e094932e6bd89e7743f2e0fc61e6e21f0d0ad9d6afb6166b4",
+    "signingVerificationPassed": true,
+    "hasDebuggableFlag": true,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": true,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": true,
+      "qaCredentialSdkChecks": true
+    },
+    "pilotExportBasemapBundled": false
+  },
+  "launcherDoesNotReadTestIntentExtras": true
+}

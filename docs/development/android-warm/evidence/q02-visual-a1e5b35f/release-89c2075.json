@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "89c20758ba99e29bf4e9009559c38256f22625e2",
+  "package": "me.travel.journal",
+  "scope": "Unsigned release artifact packaging and static checks only. No formal release or signed device acceptance.",
+  "command": "assembleRelease lintVitalRelease --offline --max-workers=1 with cached official lint and Gradle -Xmx2048m",
+  "buildValidated": [
+    "assembleRelease",
+    "lintVitalRelease"
+  ],
+  "release": {
+    "file": "TravelJournal-release-unsigned.apk",
+    "sha256": "f39a894fb47f2a04708b737d0c573b9cb2f42d073ba69b300fdec66ab9c0be3c",
+    "signingVerificationPassed": false,
+    "hasDebuggableFlag": false,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": false,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": false,
+      "qaCredentialSdkChecks": false
+    },
+    "pilotExportBasemapBundled": false,
+    "permissions": [
+      "uses-permission: name='android.permission.INTERNET'",
+      "uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'",
+      "uses-permission: name='me.travel.journal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+    ],
+    "allowBackup": false,
+    "fileProviderExported": false,
+    "fileProviderTemporaryUriGrants": true
+  },
+  "debugComparison": {
+    "file": "TravelJournal-debug.apk",
+    "sha256": "1453acafb63208a39f81c2b75573567fb8423c290237143dd4d6d44da5ea1a0f",
+    "signingVerificationPassed": true,
+    "hasDebuggableFlag": true,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": false,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes14.dex",
+      "classes15.dex",
+      "classes16.dex",
+      "classes2.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes11.dex",
+      "classes12.dex",
+      "classes3.dex",
+      "classes6.dex",
+      "classes10.dex",
+      "classes13.dex",
+      "classes9.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": false,
+      "qaCredentialSdkChecks": false
+    },
+    "pilotExportBasemapBundled": false,
+    "permissions": [
+      "uses-permission: name='android.permission.INTERNET'",
+      "uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'",
+      "uses-permission: name='me.travel.journal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+    ],
+    "allowBackup": false,
+    "fileProviderExported": false,
+    "fileProviderTemporaryUriGrants": true
+  },
+  "launcherDoesNotReadTestIntentExtras": true
+}

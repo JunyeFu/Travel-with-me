@@ -1,0 +1,97 @@
+{
+  "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+  "apkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+  "profile": "API 35 / 320dp / 200%",
+  "checks": {
+    "E04.stayCustom": {
+      "titleBounds": [
+        147,
+        84,
+        589,
+        334
+      ],
+      "doneBounds": [
+        631,
+        154,
+        777,
+        265
+      ],
+      "backBounds": [
+        53,
+        178,
+        116,
+        241
+      ],
+      "fieldCount": 2,
+      "imeVisible": true,
+      "doneReturnsToDraft": true
+    },
+    "E04.note": {
+      "titleBounds": [
+        147,
+        84,
+        589,
+        209
+      ],
+      "doneBounds": [
+        631,
+        91,
+        777,
+        202
+      ],
+      "backBounds": [
+        53,
+        116,
+        116,
+        179
+      ],
+      "fieldCount": 1,
+      "imeVisible": true,
+      "doneReturnsToDraft": true,
+      "backDiscardsNoteInput": true
+    },
+    "E04.save": {
+      "eventAndLocationPreserved": true,
+      "noteAndDurationPersisted": true
+    }
+  },
+  "originalRestored": true,
+  "figma": {
+    "id": "1033:7825",
+    "name": "320dp · 200% · 自定义停留时长",
+    "canvas": [
+      748,
+      1870
+    ],
+    "title": "自定义\n停留时长",
+    "header": "1033:7826",
+    "fields": [
+      "1033:7831",
+      "1033:7841"
+    ]
+  },
+  "imeEvidence": "Android input-method service reported active input. The emulator showed a floating Gboard toolbar on the note screen; the numeric screenshot did not show a docked keyboard.",
+  "screenAudit": "Two-line grouped duration heading and full accessible title, note heading, field edges, return and Done are visible and do not overlap. Horizontal date and preset strips and vertically scrolled note field were used.",
+  "screenshots": {
+    "figma": {
+      "file": "e04-large-figma.png",
+      "sha256": "f3c353f93dff070ab5d1ecdb547baaf8bcf1d5a0800943b5b5995d0d24008ae9"
+    },
+    "duration": {
+      "file": "e04-large-duration.png",
+      "sha256": "611dc76b3c2d3bef2ccd0dffe6ae0eae362c0a6fbdc408774ade0e3d8395af74"
+    },
+    "numeric-input": {
+      "file": "e04-large-numeric-input.png",
+      "sha256": "8f7489c5141f122e60e981d76387b1859805a61c9d62c798a9e6d0986c29fe5f"
+    },
+    "note-input": {
+      "file": "e04-large-note-input.png",
+      "sha256": "091de5830773eec984ea84caf6f2e866447ad1822edab0d95f9d8946a0ab55d6"
+    },
+    "saved-detail": {
+      "file": "e04-large-saved-detail.png",
+      "sha256": "ee4405df463bbf8e170cf17009229219a1258ce7f92b69459c3a0113b59d5448"
+    }
+  }
+}

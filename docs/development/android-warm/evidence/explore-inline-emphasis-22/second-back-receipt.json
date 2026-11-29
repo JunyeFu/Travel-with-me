@@ -1,0 +1,11 @@
+{
+  "apkSha256": "fbfe08746b7a1aa2d3760d26eaca5a31ffe5d6c29fe4d922894f1597d28e911b",
+  "device": "TravelQa90Api35 Android 15",
+  "display": "320dp / 200%",
+  "secondBack": {
+    "roleValuesPersisted": true,
+    "appScreenRetainedOnInitialKeyboardBack": true,
+    "secondSystemBackReturnsAndDiscardsDraft": true
+  },
+  "restored": true
+}

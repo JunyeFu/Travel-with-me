@@ -1,0 +1,255 @@
+{
+  "apkSha256": "2ddb6dff6d2eb9bda3c37c6c2c9527a93df6b83146b5be01df7deb47fb120b50",
+  "testApkSha256": "f7658ec342c38c1653d359563bcdafe694aeabde391e1ae1b572529dddae8010",
+  "device": "TravelQa90Api35 Android 15",
+  "fixture": "isolated synthetic Android instrumentation; display settings, inputs and exploration",
+  "probes": {
+    "settings-360dp-1.0": {
+      "phase": "settings-ui",
+      "status": "failed",
+      "count": 0,
+      "passed": 0,
+      "checks": [],
+      "observed": [
+        "Settings UI stopped at profile-save-source after the two entered names matched in the IME fixture. Production entry needs independent reproduction."
+      ]
+    },
+    "settings-320dp-2.0": {
+      "phase": "settings-ui",
+      "status": "failed",
+      "count": 0,
+      "passed": 0,
+      "checks": [],
+      "observed": [
+        "Settings UI stopped at profile-save-source after the two entered names matched in the IME fixture. Production entry needs independent reproduction."
+      ]
+    },
+    "inputs-320dp-2.0": {
+      "phase": "warm-inputs",
+      "status": "passed",
+      "count": 6,
+      "passed": 6,
+      "checks": [
+        {
+          "id": "UI63-field-states-visible",
+          "passed": true
+        },
+        {
+          "id": "UI63-credential-protected-on-entry",
+          "passed": true
+        },
+        {
+          "id": "UI63-credential-empty-shows-field-error",
+          "passed": true
+        },
+        {
+          "id": "UI63-synthetic-value-masked-and-error-cleared",
+          "passed": true
+        },
+        {
+          "id": "UI63-explicit-reveal-keeps-secure-window",
+          "passed": true
+        },
+        {
+          "id": "UI63-credential-cancel-restores-window",
+          "passed": true
+        }
+      ]
+    },
+    "exploration-360dp-1.0": {
+      "phase": "explore-bubble-ui",
+      "status": "passed",
+      "count": 46,
+      "passed": 46,
+      "checks": [
+        {
+          "id": "A04-transcript-excludes-protocol-and-reasoning",
+          "passed": true
+        },
+        {
+          "id": "A04-card-after-originating-call-once",
+          "passed": true
+        },
+        {
+          "id": "A04-stream-only-receiving-no-duplicate",
+          "passed": true
+        },
+        {
+          "id": "A04-assessment-uses-actual-seconds-array",
+          "passed": true
+        },
+        {
+          "id": "A04-stale-assessment-hides-completion",
+          "passed": true
+        },
+        {
+          "id": "A04-assessment-failure-retains-reason",
+          "passed": true
+        },
+        {
+          "id": "A04-json-null-avatar-is-absent",
+          "passed": true
+        },
+        {
+          "id": "A04-finite-native-labels",
+          "passed": true
+        },
+        {
+          "id": "A04-draft-renders-actual-day-count",
+          "passed": true
+        },
+        {
+          "id": "A04-unverified-navigation-not-launched",
+          "passed": true
+        },
+        {
+          "id": "A04-custom-detail-keeps-actual-name-and-value",
+          "passed": true
+        },
+        {
+          "id": "A04-configuration-keeps-actual-provider-and-state",
+          "passed": true
+        },
+        {
+          "id": "A04-unknown-tool-is-not-displayed-as-waiting",
+          "passed": true
+        },
+        {
+          "id": "A04-bind-does-not-create-conversation",
+          "passed": true
+        },
+        {
+          "id": "A04-no-target-does-not-send-or-default-global",
+          "passed": true
+        },
+        {
+          "id": "A04-private-long-input-restored-not-a-bundle",
+          "passed": true
+        },
+        {
+          "id": "A04-send-does-not-erase-new-input",
+          "passed": true
+        },
+        {
+          "id": "A04-unconfigured-send-retains-real-failure",
+          "passed": true
+        },
+        {
+          "id": "A04-actual-prepared-card-does-not-create-trip",
+          "passed": true
+        },
+        {
+          "id": "A04-retained-receipt-blocks-host-reload-and-duplicate",
+          "passed": true
+        },
+        {
+          "id": "A04-actual-draft-adoption-updates-one-trip",
+          "passed": true
+        },
+        {
+          "id": "A04-adopted-card-cannot-replay",
+          "passed": true
+        },
+        {
+          "id": "A04-file-card-opens-real-core",
+          "passed": true
+        },
+        {
+          "id": "A04-save-card-uses-real-private-io-and-receipt",
+          "passed": true
+        },
+        {
+          "id": "A04-departed-page-does-not-launch-claimed-request",
+          "passed": true
+        },
+        {
+          "id": "A04-media-result-saved-before-close-failure",
+          "passed": true
+        },
+        {
+          "id": "A04-media-retry-only-closes-after-saved-receipt",
+          "passed": true
+        },
+        {
+          "id": "A04-attachment-tap-returns-only-its-own-photo-request",
+          "passed": true
+        },
+        {
+          "id": "A04-attachment-host-leaves-picker-request-recoverable",
+          "passed": true
+        },
+        {
+          "id": "A04-attachment-restores-only-original-request",
+          "passed": true
+        },
+        {
+          "id": "A04-attachment-cancel-retains-panel-and-visible-conversation",
+          "passed": true
+        },
+        {
+          "id": "A04-attachment-early-dismissal-cancels-only-that-launch",
+          "passed": true
+        },
+        {
+          "id": "A04-old-card-cannot-act-in-another-conversation",
+          "passed": true
+        },
+        {
+          "id": "A04-failed-guide-receipt-closes-host-with-reason",
+          "passed": true
+        },
+        {
+          "id": "A04-controlled-c03-produces-real-candidate-not-core",
+          "passed": true
+        },
+        {
+          "id": "A04-assessment-card-from-real-service-without-write",
+          "passed": true
+        },
+        {
+          "id": "A04-stream-reveals-graphemes-with-30ms-stagger-and-90ms-clarity",
+          "passed": true
+        },
+        {
+          "id": "A04-real-runner-stream-reaches-visible-projection",
+          "passed": true
+        },
+        {
+          "id": "A04-stream-actual-role-bubbles",
+          "passed": true
+        },
+        {
+          "id": "A04-second-sse-fragment-visible-in-original-thread",
+          "passed": true
+        },
+        {
+          "id": "A04-stop-is-clicked-in-the-production-composer",
+          "passed": true
+        },
+        {
+          "id": "A04-vm-stop-cancels-stream-and-keeps-saved-user-message",
+          "passed": true
+        },
+        {
+          "id": "A04-live-assessment-title-identifies-day-and-status",
+          "passed": true
+        },
+        {
+          "id": "A04-live-assessment-row-or-stack",
+          "passed": true
+        },
+        {
+          "id": "A04-existing-assessment-card-refreshes-actual-deadline",
+          "passed": true
+        },
+        {
+          "id": "A04-real-png-card-keeps-filename-and-reachable-actions",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "originalPackagesRestored": true,
+  "originalDirectoriesRestored": true,
+  "originalFontScaleRestored": true
+}

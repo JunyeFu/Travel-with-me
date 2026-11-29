@@ -111,7 +111,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | M02.nav.explore | 探索 | C07 | NAVIGATE； |
 | M02.nav.library | 行程库 | L06 | NAVIGATE； |
 | M02.routes | 路线 | A_NAV | NAVIGATE；打开独立整天路线面板，保留当前行程／日期 |
-| D_EDIT.back | 返回 | BACK | BACK； |
+| D_EDIT.back | 返回 | D_SHOW | BACK；先结束该行编辑，显示同一地点的已保存信息 |
 | D_EDIT.edit | 编辑地点 | E04 | NAVIGATE； |
 | D_EDIT.location | 位置地图 | M02 | NAVIGATE； |
 | D_EDIT.icon | 自定义图标 | A_ICONS | NAVIGATE；iconTarget=first；仅修改第一条图标 |
@@ -119,7 +119,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | D_EDIT.value | 自定义内容输入框 | A_CUSTOM | NAVIGATE；customTarget=first；从第一条内容载入草稿 |
 | D_EDIT.blank | 空白处收起输入框 | D_SHOW | NAVIGATE； |
 | D_EDIT.add | 新增自定义信息 | A_ICONS | NAVIGATE；iconTarget=second；新增第二条自定义 |
-| D_SHOW.back | 返回 | BACK | BACK； |
+| D_SHOW.back | 返回 | H01／M02／S05 | BACK；返回打开详情的来源并保留上下文 |
 | D_SHOW.edit | 编辑 | E04 | NAVIGATE； |
 | D_SHOW.location | 地图内容 | M02 | NAVIGATE； |
 | D_SHOW.custom1 | 门票图标或文字 | D_EDIT | NAVIGATE； |
@@ -186,7 +186,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | L06.nav.library | 行程库 | L06 | NAVIGATE； |
 | C07.history | 会话历史 | A_HISTORY | NAVIGATE； |
 | C07.settings | 助手设置 | P09 | NAVIGATE； |
-| C07.context | 当前行程 | H01 | NAVIGATE； |
+| C07.context | 工作目标 | A_TARGET · 选择工作目标 | OVERLAY。可选全局、行程或具体日期。「应用」写入目标后关闭，取消与点击遮罩直接关闭，保留原关联。 |
 | C07.photo | 草稿封面照片 | A_PHOTO | NAVIGATE； |
 | C07.create | 创建行程 | H01 | NAVIGATE；创建示例行程；成功后可返回探索继续 |
 | C07.adjust | 调整安排 | A_ADJUST | NAVIGATE，按同一会话草稿 ID 打开封面和概要，原生选封面及采用确认回此页 |

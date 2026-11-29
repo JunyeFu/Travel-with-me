@@ -23,9 +23,14 @@ class DeepSeekClient(
     private val credentials: CredentialStore,
     private val http: Call.Factory = OkHttpClient.Builder().readTimeout(0, TimeUnit.MILLISECONDS).retryOnConnectionFailure(false)
         .followRedirects(false).followSslRedirects(false).build(),
+    private val networkAllowed: () -> Boolean = { true },
 ) {
     /** Cold flow. Cancelling collection closes the actual HTTP call and SSE response. */
     fun stream(request: DeepSeekRequest): Flow<DeepSeekEvent> = flow {
+        if (!networkAllowed()) {
+            emit(DeepSeekEvent.Failed(DeepSeekFailure.Configuration, "仅离线使用，探索联网功能已暂停"))
+            return@flow
+        }
         if (request.model.isBlank()) {
             emit(DeepSeekEvent.Failed(DeepSeekFailure.Configuration, "请先选择并验证DeepSeek模型ID"))
             return@flow

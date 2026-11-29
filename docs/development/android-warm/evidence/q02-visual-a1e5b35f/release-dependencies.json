@@ -1,0 +1,18 @@
+{
+  "issue": 59,
+  "repository": "https://dl.google.com/dl/android/maven2/",
+  "verified": {
+    "coordinate": "com.android.tools.lint:lint-api:31.7.0",
+    "bytes": 1438367,
+    "sha256": "9d9abffb20c8ea4c777e110b85f4f5067706e760aa6edf481abc0f0125e61811",
+    "officialResponseStatus": 200,
+    "officialResponseLengthMatched": true,
+    "zipCrcPassed": true,
+    "verifiedArtifactUsedInIsolatedLocalRepository": true
+  },
+  "standardTask": "assembleRelease",
+  "stage": "lintVitalAnalyzeRelease",
+  "unresolved": ["lint-checks:31.7.0", "intellij-core:31.7.0", "kotlin-compiler:31.7.0", "uast:31.7.0"],
+  "repoBuildConfigurationChanged": false,
+  "officialSignedReleaseVerified": false
+}

@@ -1,0 +1,717 @@
+{
+  "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+  "apkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+  "environment": "API 35 / 360dp / 100%",
+  "runtimePassed": 17,
+  "runtimeCount": 17,
+  "checks": {
+    "T05.day0": {
+      "visibleControl": "全部",
+      "target": "T05",
+      "historicalFigmaNodes": [
+        "7:550"
+      ],
+      "selectedDate": "全部",
+      "passed": true
+    },
+    "T05.day1": {
+      "visibleControl": "Day 1",
+      "target": "T05",
+      "historicalFigmaNodes": [
+        "7:553"
+      ],
+      "selectedDate": "Day 1",
+      "passed": true
+    },
+    "T05.day2": {
+      "visibleControl": "Day 2",
+      "target": "T05",
+      "historicalFigmaNodes": [
+        "7:556"
+      ],
+      "selectedDate": "Day 2",
+      "passed": true
+    },
+    "T05.day3": {
+      "visibleControl": "Day 3",
+      "target": "T05",
+      "historicalFigmaNodes": [
+        "7:559"
+      ],
+      "selectedDate": "Day 3",
+      "passed": true
+    },
+    "T05.day4": {
+      "visibleControl": "Day 4",
+      "target": "T05",
+      "historicalFigmaNodes": [
+        "7:562"
+      ],
+      "selectedDate": "Day 4",
+      "passed": true
+    },
+    "T05.map": {
+      "visibleControl": "地图",
+      "target": "M02",
+      "historicalFigmaNodes": [
+        "7:512"
+      ],
+      "markers": [
+        "配置高德地图服务后显示地图"
+      ],
+      "rootNavigationHidden": true,
+      "selectedDate": "Day 3",
+      "returnsTo": "T05 / Day 3",
+      "passed": true
+    },
+    "T05.settings": {
+      "visibleControl": "设置",
+      "target": "A_SETTINGS",
+      "historicalFigmaNodes": [
+        "7:520"
+      ],
+      "markers": [
+        "显示与排版"
+      ],
+      "returnsTo": "T05 / Day 3",
+      "passed": true
+    },
+    "T05.step1": {
+      "visibleControl": "当天设置",
+      "target": "A_DAY",
+      "historicalFigmaNodes": [
+        "7:567"
+      ],
+      "markers": [
+        "出发时间",
+        "确认安排"
+      ],
+      "returnsTo": "T05 / Day 3",
+      "passed": true
+    },
+    "T05.step2": {
+      "visibleControl": "停留与交通",
+      "target": "S05",
+      "historicalFigmaNodes": [
+        "7:577"
+      ],
+      "markers": [
+        "路段交通",
+        "继续确认交通"
+      ],
+      "returnsTo": "T05 / Day 3",
+      "passed": true
+    },
+    "T05.step4": {
+      "visibleControl": "查看评估",
+      "target": "A_RESULT",
+      "historicalFigmaNodes": [
+        "7:597"
+      ],
+      "markers": [
+        "资料待补"
+      ],
+      "returnsTo": "T05 / Day 3",
+      "passed": true
+    },
+    "T05.confirm": {
+      "visibleControl": "重新评估",
+      "target": "A_RESULT",
+      "historicalFigmaNodes": [
+        "7:608"
+      ],
+      "markers": [
+        "资料待补"
+      ],
+      "returnsTo": "T05 / Day 3",
+      "passed": true
+    },
+    "T05.back": {
+      "visibleControl": "返回",
+      "target": "L06",
+      "historicalFigmaNodes": [
+        "7:504"
+      ],
+      "marker": "导入行程",
+      "newAssessmentReopened": "Day 3",
+      "passed": true
+    },
+    "T05.schedule": {
+      "visibleControl": "日程安排",
+      "target": "H01",
+      "historicalFigmaNodes": [
+        "14:1426"
+      ],
+      "marker": "打开地图",
+      "newAssessmentReopened": "Day 3",
+      "passed": true
+    },
+    "T05.nav.trip": {
+      "visibleControl": "行程",
+      "target": "H01",
+      "historicalFigmaNodes": [
+        "I7:614;58016:37265"
+      ],
+      "marker": "打开地图",
+      "newAssessmentReopened": "Day 3",
+      "passed": true
+    },
+    "T05.nav.map": {
+      "visibleControl": "地图",
+      "target": "M02",
+      "historicalFigmaNodes": [
+        "I7:614;58016:37266"
+      ],
+      "marker": "路线",
+      "newAssessmentReopened": "Day 3",
+      "passed": true
+    },
+    "T05.nav.explore": {
+      "visibleControl": "探索",
+      "target": "C07",
+      "historicalFigmaNodes": [
+        "I7:614;58016:37267"
+      ],
+      "marker": "输入消息",
+      "newAssessmentReopened": "Day 3",
+      "passed": true
+    },
+    "T05.nav.library": {
+      "visibleControl": "行程库",
+      "target": "L06",
+      "historicalFigmaNodes": [
+        "I7:614;58016:37268"
+      ],
+      "marker": "导入行程",
+      "newAssessmentReopened": "Day 3",
+      "passed": true
+    }
+  },
+  "figma": {
+    "before": [
+      {
+        "action": {
+          "type": "CONDITIONAL",
+          "conditionalBlocks": [
+            {
+              "actions": [
+                {
+                  "type": "SET_VARIABLE",
+                  "variableId": "VariableID:658:2807",
+                  "variableValue": {
+                    "value": false,
+                    "type": "BOOLEAN",
+                    "resolvedType": "BOOLEAN"
+                  }
+                },
+                {
+                  "type": "NODE",
+                  "destinationId": "264:2807",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "condition": {
+                "value": {
+                  "expressionArguments": [
+                    {
+                      "value": {
+                        "expressionArguments": [
+                          {
+                            "value": {
+                              "type": "VARIABLE_ALIAS",
+                              "id": "VariableID:658:2806"
+                            },
+                            "type": "VARIABLE_ALIAS",
+                            "resolvedType": "STRING"
+                          },
+                          {
+                            "value": "assessment",
+                            "type": "STRING",
+                            "resolvedType": "STRING"
+                          }
+                        ],
+                        "expressionFunction": "EQUALS"
+                      },
+                      "type": "EXPRESSION",
+                      "resolvedType": "BOOLEAN"
+                    },
+                    {
+                      "value": {
+                        "expressionArguments": [
+                          {
+                            "value": {
+                              "type": "VARIABLE_ALIAS",
+                              "id": "VariableID:658:2807"
+                            },
+                            "type": "VARIABLE_ALIAS",
+                            "resolvedType": "BOOLEAN"
+                          },
+                          {
+                            "value": true,
+                            "type": "BOOLEAN",
+                            "resolvedType": "BOOLEAN"
+                          }
+                        ],
+                        "expressionFunction": "EQUALS"
+                      },
+                      "type": "EXPRESSION",
+                      "resolvedType": "BOOLEAN"
+                    }
+                  ],
+                  "expressionFunction": "AND"
+                },
+                "type": "EXPRESSION",
+                "resolvedType": "BOOLEAN"
+              }
+            },
+            {
+              "actions": [
+                {
+                  "type": "BACK"
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "CONDITIONAL",
+            "conditionalBlocks": [
+              {
+                "actions": [
+                  {
+                    "type": "SET_VARIABLE",
+                    "variableId": "VariableID:658:2807",
+                    "variableValue": {
+                      "value": false,
+                      "type": "BOOLEAN",
+                      "resolvedType": "BOOLEAN"
+                    }
+                  },
+                  {
+                    "type": "NODE",
+                    "destinationId": "264:2807",
+                    "navigation": "NAVIGATE",
+                    "transition": null,
+                    "resetVideoPosition": false
+                  }
+                ],
+                "condition": {
+                  "value": {
+                    "expressionArguments": [
+                      {
+                        "value": {
+                          "expressionArguments": [
+                            {
+                              "value": {
+                                "type": "VARIABLE_ALIAS",
+                                "id": "VariableID:658:2806"
+                              },
+                              "type": "VARIABLE_ALIAS",
+                              "resolvedType": "STRING"
+                            },
+                            {
+                              "value": "assessment",
+                              "type": "STRING",
+                              "resolvedType": "STRING"
+                            }
+                          ],
+                          "expressionFunction": "EQUALS"
+                        },
+                        "type": "EXPRESSION",
+                        "resolvedType": "BOOLEAN"
+                      },
+                      {
+                        "value": {
+                          "expressionArguments": [
+                            {
+                              "value": {
+                                "type": "VARIABLE_ALIAS",
+                                "id": "VariableID:658:2807"
+                              },
+                              "type": "VARIABLE_ALIAS",
+                              "resolvedType": "BOOLEAN"
+                            },
+                            {
+                              "value": true,
+                              "type": "BOOLEAN",
+                              "resolvedType": "BOOLEAN"
+                            }
+                          ],
+                          "expressionFunction": "EQUALS"
+                        },
+                        "type": "EXPRESSION",
+                        "resolvedType": "BOOLEAN"
+                      }
+                    ],
+                    "expressionFunction": "AND"
+                  },
+                  "type": "EXPRESSION",
+                  "resolvedType": "BOOLEAN"
+                }
+              },
+              {
+                "actions": [
+                  {
+                    "type": "BACK"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "trigger": {
+          "type": "ON_CLICK"
+        }
+      }
+    ],
+    "prototype": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+    "checkedBy": "Figma current canvas node and independent action readback; no prototype-player clicks in this batch",
+    "currentTopBack": {
+      "control": "279:3831",
+      "finishedTransport": {
+        "resetsFlag": true,
+        "to": {
+          "id": "264:3051",
+          "name": "L06 · 行程库"
+        }
+      },
+      "normal": {
+        "to": {
+          "id": "264:3051",
+          "name": "L06 · 行程库"
+        }
+      },
+      "shape": {
+        "x": 0,
+        "y": 9.344451904296875,
+        "width": 112.13333129882812,
+        "height": 112.13333129882812
+      }
+    },
+    "beforeFix": {
+      "frame": "279:3829",
+      "targets": [
+        [
+          "264:2807",
+          "H01 · 行程首页"
+        ],
+        [
+          "290:5757",
+          "D39 · M02 · 地图空态大字"
+        ],
+        [
+          "264:2930",
+          "M02 · 地图半屏"
+        ],
+        [
+          "264:3137",
+          "A_SETTINGS · 行程设置"
+        ],
+        [
+          "290:5748",
+          "D37-D38 · A_RESULT · 结果过期"
+        ],
+        [
+          "279:4968",
+          "A_RESULT · 时间评估"
+        ],
+        [
+          "458:6122",
+          "D37 · A_RESULT · 资料待补"
+        ],
+        [
+          "264:3175",
+          "A_DAY · 当天设置"
+        ],
+        [
+          "279:3737",
+          "S05 · 安排停留内页"
+        ],
+        [
+          "264:2984",
+          "C07 · 探索·创建行程"
+        ],
+        [
+          "264:3080",
+          "R08 · 探索·评估与导出"
+        ],
+        [
+          "264:3051",
+          "L06 · 行程库"
+        ]
+      ],
+      "rows": [
+        {
+          "id": "279:3831",
+          "name": "Action/T05.back",
+          "visible": true,
+          "count": 1,
+          "types": [
+            "CONDITIONAL"
+          ],
+          "targets": [
+            "264:2807"
+          ]
+        },
+        {
+          "id": "279:3833",
+          "name": "Action/T05.map",
+          "visible": true,
+          "count": 74,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": [
+            "290:5757",
+            "264:2930"
+          ]
+        },
+        {
+          "id": "279:3834",
+          "name": "Action/T05.settings",
+          "visible": true,
+          "count": 2,
+          "types": [
+            "SET_VARIABLE",
+            "NODE"
+          ],
+          "targets": [
+            "264:3137"
+          ]
+        },
+        {
+          "id": "279:3891",
+          "name": "Action/T05.schedule",
+          "visible": true,
+          "count": 1,
+          "types": [
+            "NODE"
+          ],
+          "targets": [
+            "264:2807"
+          ]
+        },
+        {
+          "id": "279:3892",
+          "name": "Action/T05.confirm",
+          "visible": true,
+          "count": 3,
+          "types": [
+            "CONDITIONAL"
+          ],
+          "targets": [
+            "290:5748",
+            "279:4968",
+            "458:6122"
+          ]
+        },
+        {
+          "id": "279:3894",
+          "name": "Action/T05.step1",
+          "visible": true,
+          "count": 27,
+          "types": [
+            "CONDITIONAL",
+            "SET_VARIABLE",
+            "NODE"
+          ],
+          "targets": [
+            "264:3175"
+          ]
+        },
+        {
+          "id": "279:3909",
+          "name": "Action/T05.step2",
+          "visible": true,
+          "count": 7,
+          "types": [
+            "SET_VARIABLE",
+            "NODE"
+          ],
+          "targets": [
+            "279:3737"
+          ]
+        },
+        {
+          "id": "279:3917",
+          "name": "Action/T05.step4",
+          "visible": true,
+          "count": 3,
+          "types": [
+            "CONDITIONAL"
+          ],
+          "targets": [
+            "290:5748",
+            "279:4968",
+            "458:6122"
+          ]
+        },
+        {
+          "id": "289:5760",
+          "name": "Hit/T05.day0",
+          "visible": true,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        },
+        {
+          "id": "289:5761",
+          "name": "Hit/T05.day1",
+          "visible": true,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        },
+        {
+          "id": "289:5762",
+          "name": "Hit/T05.day2",
+          "visible": true,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        },
+        {
+          "id": "289:5763",
+          "name": "Hit/T05.day3",
+          "visible": true,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        },
+        {
+          "id": "289:5764",
+          "name": "Hit/T05.day4",
+          "visible": true,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        },
+        {
+          "id": "289:5793",
+          "name": "Hit/底栏/行程",
+          "visible": true,
+          "count": 1,
+          "types": [
+            "NODE"
+          ],
+          "targets": [
+            "264:2807"
+          ]
+        },
+        {
+          "id": "289:5794",
+          "name": "Hit/底栏/地图",
+          "visible": true,
+          "count": 24,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": [
+            "290:5757",
+            "264:2930"
+          ]
+        },
+        {
+          "id": "289:5795",
+          "name": "Hit/底栏/探索",
+          "visible": true,
+          "count": 2,
+          "types": [
+            "CONDITIONAL"
+          ],
+          "targets": [
+            "264:2984",
+            "264:3080"
+          ]
+        },
+        {
+          "id": "289:5796",
+          "name": "Hit/底栏/行程库",
+          "visible": true,
+          "count": 1,
+          "types": [
+            "NODE"
+          ],
+          "targets": [
+            "264:3051"
+          ]
+        },
+        {
+          "id": "362:6086",
+          "name": "Hit/杭州/日期/0",
+          "visible": false,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        },
+        {
+          "id": "362:6087",
+          "name": "Hit/杭州/日期/1",
+          "visible": false,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        },
+        {
+          "id": "362:6088",
+          "name": "Hit/杭州/日期/2",
+          "visible": false,
+          "count": 12,
+          "types": [
+            "SET_VARIABLE",
+            "CONDITIONAL"
+          ],
+          "targets": []
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "figma-default": {
+      "file": "t05-figma-default.png",
+      "sha256": "caa2dbacd02fb010c7ae3b6c6d209dc86fee3f08686001ed50c142f595b271dd"
+    },
+    "android-missing": {
+      "file": "t05-android-missing.png",
+      "sha256": "eec570c6512d214224a31acbad62ad84abe862c244d009772772f0813c16fe9e"
+    },
+    "android-map-child": {
+      "file": "t05-android-map-child.png",
+      "sha256": "956a1c3729596bd886debb37e01fe49405857b6ab6e101466b99b54572289a79"
+    },
+    "android-missing-result": {
+      "file": "t05-android-missing-result.png",
+      "sha256": "ecf461debf35674d84fbfe21c0b6d9d76f18aee2d7164d72348e7f0854157aa3"
+    }
+  },
+  "screenScope": "The Figma canvas depicts a completed assessment while the seeded Android fixture has incomplete boundaries. The visual captures document both; they are not a same-state diff.",
+  "resultScope": "Runtime result controls cover the missing-data case at this fingerprint. The Figma connector independently read ready, stale, and missing targets.",
+  "rerunNote": "The first root-route run exhausted its retry tapping an already-selected Day 3 after navigating. The rerun keeps the selected Day and repeats all six root transitions.",
+  "emulatorOriginalRestored": true
+}

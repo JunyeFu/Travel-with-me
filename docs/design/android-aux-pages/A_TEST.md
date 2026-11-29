@@ -1,6 +1,6 @@
 # A_TEST · 连接测试
 
-设计状态：AI预览已由独立子Agent逐张目视PASS；可编辑Figma复刻已登记。本页描述设计与原型动作，原生输入、持久化、API及真机功能未在本轮实现。
+当前原型提供配置缺失、手动开始及成功回程。Android 在用户按开始后发起相应服务请求。[同状态回执](../../development/android-warm/evidence/settings-parity-45/services.md)
 
 ## 布局与信息层级
 
@@ -12,6 +12,7 @@
 ## 状态与交互
 
 - 初次打开即检查所选服务的本地配置。缺凭据显示「配置此服务」，DeepSeek 有 Key 缺模型时显示「选择模型」。 [缺凭据](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5901) · [缺模型](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5892)
+- 凭据齐备后先显示「尚未测试」。DeepSeek 显示模型，高德 Web 显示地点查询词。结果如有返回型号或候选数量，显示在服务名下方。 [DeepSeek 待测](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=938-7606) · [高德 Web 待测](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=938-7626)
 - 完成配置或取消后重新读取当前状态。只有用户点「开始测试」才提交请求，原生成功与失败由真实结果驱动。
 
 ## 入口与返回
@@ -25,6 +26,7 @@ K10连接测试。完成回K10，返回回调用配置页。
 | 控件ID | 可见区域 | 设计动作与返回 | Figma触区 |
 | --- | --- | --- | --- |
 | A_TEST.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=46-2655) |
+| A_TEST_IDLE.start | 开始测试 | 按所选服务发起测试。原型演示成功变化，Android 以实际响应决定状态。 | [DeepSeek](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=938-7616) · [高德 Web](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=938-7636) |
 | A_TEST.done | 完成 | 进入K10，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=46-2671) |
 | A_TEST.recoverKey | 配置此服务 | 打开对应服务的安全凭据页；返回同一测试。 | [缺凭据](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5901) |
 | A_TEST.recoverModel | 选择模型 | 缺 DeepSeek 模型时打开模型设置；返回后等用户主动测试。 | [缺模型](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5892) |

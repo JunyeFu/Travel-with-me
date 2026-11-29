@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import me.travel.journal.ui.settings.LocalAppPrivacyUi
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,6 +58,7 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val gaps = LocalDisplayPreferences.current
+    val appPrivacy = LocalAppPrivacyUi.current
     var busy by remember { mutableStateOf(false) }
     var message by rememberSaveable { mutableStateOf("") }
     val journey = view.journey?.takeIf { it.tripId == tripId && it.dayId == dayId }
@@ -91,6 +93,10 @@ fun DayJourneyPage(actions: DayJourneyActions, tripId: String, dayId: String?, o
         if (preparationIssue != null) return@WarmFormPage
         if (active && journey != null && stop != null) {
             WarmActionButton("开始导航", {
+                if (appPrivacy?.mode?.allowsNetwork == false) {
+                    message = "仅离线使用，高德导航已暂停"
+                    return@WarmActionButton
+                }
                 val result = launchDayJourney(context, actions, tripId, journey.dayId, journey.id, stop.stopId)
                 when (result.state) {
                     DayJourneyLaunchState.Launched -> message = "已发起当前目的地的高德路线请求"

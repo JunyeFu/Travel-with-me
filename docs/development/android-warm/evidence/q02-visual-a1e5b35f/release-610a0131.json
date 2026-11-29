@@ -1,0 +1,129 @@
+{
+  "package": "me.travel.journal",
+  "scope": "Standard Release assembly and vital lint with verified Google Maven artifacts. APK remains unsigned.",
+  "command": "gradlew.bat -I <isolated verification repository init script> assembleRelease --offline --max-workers=2",
+  "release": {
+    "file": "TravelJournal-release-unsigned.apk",
+    "sha256": "610a0131bc4396b92d651a41d90afbb097131aac94478f4326415e8b6cfacf1a",
+    "signingVerificationPassed": false,
+    "hasDebuggableFlag": false,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": false,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": false,
+      "qaCredentialSdkChecks": false
+    },
+    "pilotExportBasemapBundled": false
+  },
+  "debugComparison": {
+    "file": "TravelJournal-debug-6540dbb4.apk",
+    "sha256": "6540dbb44e7d9541b76e12eb86ca0cabdb72c82fe663e4e96c86a91b7d91fa90",
+    "signingVerificationPassed": true,
+    "hasDebuggableFlag": true,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": false,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes14.dex",
+      "classes15.dex",
+      "classes16.dex",
+      "classes2.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes12.dex",
+      "classes3.dex",
+      "classes6.dex",
+      "classes9.dex",
+      "classes13.dex",
+      "classes10.dex",
+      "classes11.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": false,
+      "qaCredentialSdkChecks": false
+    },
+    "pilotExportBasemapBundled": false
+  },
+  "instrumentationComparison": {
+    "file": "TravelJournal-debug-androidTest.apk",
+    "sha256": "a2193dcf80a3535e094932e6bd89e7743f2e0fc61e6e21f0d0ad9d6afb6166b4",
+    "signingVerificationPassed": true,
+    "hasDebuggableFlag": true,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": true,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": true,
+      "qaCredentialSdkChecks": true
+    },
+    "pilotExportBasemapBundled": false
+  },
+  "launcherDoesNotReadTestIntentExtras": true,
+  "baselineSourceCommit": "ce59006186c17fe59be5c2cdb79c4e6d0ac2f7ef",
+  "sourceChange": "android/src/main/res/xml/network.xml: explicitly limit cleartext localhost exception to the exact domain",
+  "initialLintFailure": "NetworkSecurityConfig: missing includeSubdomains attribute for localhost",
+  "lintVitalReport": "No issues found.",
+  "packagedNetworkPolicy": {
+    "domain": "localhost",
+    "cleartextTrafficPermitted": true,
+    "includeSubdomains": false
+  },
+  "repositoryBuildConfigChanged": false,
+  "dependencySource": "https://dl.google.com/android/maven2/",
+  "verifiedArtifacts": [
+    {
+      "module": "intellij-core",
+      "bytes": 34491430,
+      "sha1GoogleMaven": "b6c1edd0e1a008b89a805adb41d7b3930f818221",
+      "sha256": "773beaca00b40d3e6924115d70e1db149f306521d24428d9152ff82f2e4b6abc",
+      "zipCrcPassed": true
+    },
+    {
+      "module": "kotlin-compiler",
+      "bytes": 51062433,
+      "sha1GoogleMaven": "c45cdfa841c3f0faf60296689df38e870471c1b4",
+      "sha256": "1fb8b7885e43525ebe460bd55acafa1e43785e87fb89fcf47ba8709bce47f9b0",
+      "zipCrcPassed": true
+    },
+    {
+      "module": "uast",
+      "bytes": 2018104,
+      "sha1GoogleMaven": "08ce7f3aca281a6e943fbb13d20e753680a72cd3",
+      "sha256": "46828281e96a3c52c14db267873b47121ad97758e654013cdb85e7bb6add92cf",
+      "zipCrcPassed": true
+    },
+    {
+      "module": "lint-api",
+      "bytes": 1438367,
+      "sha1GoogleMaven": "495cecaba746aeff720df12fe472e93f99805362",
+      "sha256": "9d9abffb20c8ea4c777e110b85f4f5067706e760aa6edf481abc0f0125e61811",
+      "zipCrcPassed": true
+    },
+    {
+      "module": "lint-checks",
+      "bytes": 6087452,
+      "sha1GoogleMaven": "f13ccccd4ac343e503242786f2d7e8f027a73a2f",
+      "sha256": "39d036733c84708b74bf88ca5ffa5b3a4e565f3ed348250c404aab876d344284",
+      "zipCrcPassed": true
+    }
+  ]
+}

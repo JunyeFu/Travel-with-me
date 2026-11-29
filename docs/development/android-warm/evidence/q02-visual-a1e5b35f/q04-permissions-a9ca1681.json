@@ -1,0 +1,82 @@
+{
+  "issue": 59,
+  "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+  "debugApkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+  "apkUrl": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261129-15e35e4",
+  "albumChecks": {
+    "26": {
+      "api": 26,
+      "android": "8.0.0",
+      "installedSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+      "casesPassed": [
+        "generate",
+        "cancel-explanation-no-write",
+        "deny-permission-no-write",
+        "grant-saves-pending-png",
+        "album-byte-exact"
+      ],
+      "legacyPermissionGrantedAfterSave": true,
+      "generatedPng": {
+        "width": 900,
+        "height": 2080,
+        "bytes": 122128,
+        "sha256": "4763bcb753f3d9ded26eb0a20598b4ee2202d11935b1c4f051b38edfa6d8f4a4"
+      },
+      "albumReadbackByteIdentical": true,
+      "screenshots": [
+        "q04-a9ca1681-api26-05-android-permission.png",
+        "q04-a9ca1681-api26-06-album-denied.png",
+        "q04-a9ca1681-api26-07-album-saved.png"
+      ],
+      "installation": "Fresh user-data image; package absent before install"
+    },
+    "30": {
+      "api": 30,
+      "android": "11",
+      "installedSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+      "casesPassed": [
+        "generate",
+        "no-legacy-permission-required",
+        "album-byte-exact"
+      ],
+      "legacyPermissionGrantedAfterSave": false,
+      "generatedPng": {
+        "width": 900,
+        "height": 2080,
+        "bytes": 122810,
+        "sha256": "16fcbd1a02d276e723fed109490f93a6ac8570af5002382efc1145346120c1f2"
+      },
+      "albumReadbackByteIdentical": true,
+      "screenshots": [
+        "q04-a9ca1681-api30-07-album-saved.png"
+      ],
+      "installation": "Read-only boot of the dedicated QA AVD; the installed APK is verified by SHA-256"
+    }
+  },
+  "sdkConsentChecks": {
+    "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+    "debugApkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+    "profile": "Android API 35 dedicated AVD",
+    "fixture": "public Beijing demo and synthetic unregistered SDK key",
+    "vendorVerificationInvoked": false,
+    "checks": {
+      "01-nokey": "配置高德地图服务后显示地图",
+      "02-saved-key-prompts": "高德地图隐私说明",
+      "03-denial": "高德地图已关闭",
+      "04-denial-cold": "高德地图已关闭",
+      "05-reentry": "高德地图隐私说明",
+      "06-verification-regated": "同意并验证",
+      "storedKeyUnchanged": true
+    },
+    "originalRestored": true,
+    "screenshots": [
+      "q04-a9ca1681-api35-sdk-denied.png"
+    ]
+  },
+  "harnessNotes": [
+    "API 26 was repeated with a fresh data image after the reused image did not present the OS permission dialog. The fresh image proved the three explicit branches.",
+    "A separate fresh API 30 attempt did not bring ADB online. The API 30 result uses the established read-only QA image."
+  ],
+  "figmaAlbumReceipt": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6761",
+  "scope": "Physical device, final signing and app-level policy are pending. The API 35 SDK branch used a synthetic key without vendor authentication. API 27, 28 and 29 retain historical evidence on older APKs."
+}

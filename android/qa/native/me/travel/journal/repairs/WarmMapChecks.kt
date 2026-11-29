@@ -17,6 +17,10 @@ import me.travel.journal.*
 import me.travel.journal.application.*
 import me.travel.journal.data.*
 import me.travel.journal.platform.PreparedNavigation
+import me.travel.journal.services.AmapResult
+import me.travel.journal.services.AmapRoadFacts
+import me.travel.journal.services.AmapRoadInput
+import org.osmdroid.util.GeoPoint
 import me.travel.journal.ui.itinerary.ActivityRef
 import me.travel.journal.ui.itinerary.DetailOrigin
 import me.travel.journal.ui.map.*
@@ -118,7 +122,7 @@ object WarmMapChecks {
         record("selection-next-and-date-identity", day.next?.ref?.eventId == "b" && mapSnapshot(trip, firstSelection.copy(dayId = "map-day-b", eventId = "c"))?.selected?.ref?.dayId == "map-day-b")
         record("deleted-selection-never-switches-target", mapSnapshot(trip, firstSelection.copy(eventId = "deleted"))?.selected == null && mapSnapshot(trip, firstSelection.copy(dayId = "deleted")) == null)
         record("real-current-road-drawn", day.content.paths.singleOrNull()?.let { !it.schematic && it.points.map { point -> point.lng } == listOf(0.0, 1.0) } == true)
-        record("aggregate-does-not-cross-days-or-missing-points", all.content.paths == day.content.paths)
+        record("aggregate-shows-markers-without-route-lines", all.content.paths.isEmpty())
         record("current-plan-times-shown", day.selected!!.time == "预计到达 09:01 · 离开 09:16")
         val stale = JSONObject(trip.toString())
         stale.getJSONObject("locations").getJSONObject("shared").put("lnglat", JSONArray(listOf(3, 3)))
@@ -128,6 +132,48 @@ object WarmMapChecks {
         val cancelled = JSONObject(trip.toString())
         cancelled.getJSONArray("days").getJSONObject(0).getJSONObject("plan").getJSONArray("legs").getJSONObject(1).put("queryState", "cancelled")
         record("cancelled-road-replaced-with-schematic", mapSnapshot(cancelled, firstSelection)!!.content.paths.singleOrNull()?.schematic == true)
+
+        val unplanned = JSONObject(trip.toString())
+        val ordinaryDay = unplanned.getJSONArray("days").getJSONObject(0)
+        ordinaryDay.remove("plan")
+        val ordinaryEvent = ordinaryDay.getJSONArray("events").getJSONObject(0)
+        val fallback = mapSnapshot(unplanned, firstSelection)!!.content.paths.single()
+        val input = requireNotNull(fallback.preview).input
+        record("ordinary-day-requests-only-current-adjacency", fallback.schematic && input.mode.isEmpty() &&
+            input.from == fallback.points.first() && input.to == fallback.points.last())
+        record("saved-road-does-not-request-preview", day.content.paths.all { it.preview == null })
+        record("all-days-does-not-request-previews", mapSnapshot(unplanned, firstSelection.copy(dayId = null))!!
+            .content.paths.all { it.preview == null })
+        val duplicateDay = JSONObject(ordinaryDay.toString()).put("id", "same-coordinates")
+        unplanned.getJSONArray("days").put(duplicateDay)
+        val sameInputs = mapSnapshot(unplanned, firstSelection.copy(dayId = "same-coordinates"))!!.content.paths.single().preview
+        record("same-coordinates-on-another-day-are-a-new-segment", sameInputs?.input == input && sameInputs != fallback.preview)
+        val geometry = listOf(listOf(GeoPoint(0.0, 0.0), GeoPoint(0.2, 0.6), GeoPoint(1.0, 1.0)))
+        suspend fun resolve(candidates: Map<String, Road>, preview: AmapRoadInput = input): Pair<List<String>, Boolean> {
+            val calls = mutableListOf<String>()
+            val paths = queryMapPreview(preview) { request ->
+                calls += request.mode
+                candidates[request.mode]?.let { AmapResult.Ready(AmapRoadFacts(request, it)) }
+                    ?: AmapResult.Failed("fixture unavailable")
+            }
+            return calls to (paths.singleOrNull()?.size == 3)
+        }
+        record("web-walking-under-half-hour", resolve(mapOf("walking" to Road(1780, 1800, geometry))) ==
+            (listOf("walking") to true))
+        ordinaryEvent.put("routeToNext", obj("mode" to "riding", "manual" to true))
+        val manual = requireNotNull(mapSnapshot(unplanned, firstSelection)!!.content.paths.single().preview).input
+        record("web-manual-mode-and-real-bend", resolve(mapOf("riding" to Road(600, 2300, geometry)), manual) ==
+            (listOf("riding") to true))
+        ordinaryEvent.put("routeToNext", obj("mode" to "walking", "label" to "步行"))
+        record("legacy-labelled-mode-is-explicit", mapSnapshot(unplanned, firstSelection)!!
+            .content.paths.single().preview?.input?.mode == "walking")
+        val drivingGeometry = listOf(listOf(GeoPoint(0.0, 0.0), GeoPoint(1.0, 1.0)))
+        record("web-transit-vs-driving-selection", resolve(mapOf("transit" to Road(1400, 3200, geometry, 2),
+            "driving" to Road(1200, 3200, drivingGeometry))) == (listOf("walking", "transit", "driving") to true) &&
+            resolve(mapOf("transit" to Road(1400, 3200, geometry, 3),
+                "driving" to Road(1200, 3200, drivingGeometry))) == (listOf("walking", "transit", "driving") to false))
+        record("unavailable-preview-keeps-existing-dashed-path", resolve(emptyMap()) ==
+            (listOf("walking", "transit", "driving") to false))
 
         val file = File(root, "workspace.json")
         writeAtomic(file, export(obj("activeTripId" to "map-trip", "trips" to JSONArray().put(trip))))

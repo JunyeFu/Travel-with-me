@@ -1,0 +1,131 @@
+{
+  "packageAudit": {
+    "sourceCommit": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+    "package": "me.travel.journal",
+    "scope": "Unsigned release artifact packaging and static checks only. No formal release or signed device acceptance.",
+    "command": "gradlew.bat packageRelease --offline --max-workers=2",
+    "release": {
+      "file": "TravelJournal-release-unsigned.apk",
+      "sha256": "9426cbf0d41157e86449746a2c4bfde6bd2db930edc2306026464ceae385c93d",
+      "signingVerificationPassed": false,
+      "hasDebuggableFlag": false,
+      "hasTestOnlyFlag": false,
+      "instrumentationDeclared": false,
+      "accessFineLocationDeclared": false,
+      "accessCoarseLocationDeclared": false,
+      "dexFiles": [
+        "classes.dex",
+        "classes2.dex",
+        "classes3.dex"
+      ],
+      "markersFound": {
+        "appMainActivity": true,
+        "qaProbeInstrumentation": false,
+        "qaCredentialSdkChecks": false
+      },
+      "pilotExportBasemapBundled": false,
+      "permissions": [
+        "uses-permission: name='android.permission.INTERNET'",
+        "uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'",
+        "uses-permission: name='me.travel.journal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+      ],
+      "allowBackup": false,
+      "fileProviderExported": false,
+      "fileProviderTemporaryUriGrants": true
+    },
+    "debugComparison": {
+      "file": "TravelJournal-debug.apk",
+      "sha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+      "signingVerificationPassed": true,
+      "hasDebuggableFlag": true,
+      "hasTestOnlyFlag": false,
+      "instrumentationDeclared": false,
+      "accessFineLocationDeclared": false,
+      "accessCoarseLocationDeclared": false,
+      "dexFiles": [
+        "classes.dex",
+        "classes14.dex",
+        "classes15.dex",
+        "classes16.dex",
+        "classes2.dex",
+        "classes4.dex",
+        "classes5.dex",
+        "classes7.dex",
+        "classes8.dex",
+        "classes11.dex",
+        "classes12.dex",
+        "classes3.dex",
+        "classes6.dex",
+        "classes9.dex",
+        "classes10.dex",
+        "classes13.dex"
+      ],
+      "markersFound": {
+        "appMainActivity": true,
+        "qaProbeInstrumentation": false,
+        "qaCredentialSdkChecks": false
+      },
+      "pilotExportBasemapBundled": false,
+      "permissions": [
+        "uses-permission: name='android.permission.INTERNET'",
+        "uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'",
+        "uses-permission: name='me.travel.journal.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+      ],
+      "allowBackup": false,
+      "fileProviderExported": false,
+      "fileProviderTemporaryUriGrants": true
+    },
+    "instrumentationComparison": {
+      "file": "TravelJournal-debug-androidTest.apk",
+      "sha256": "cddaf2589119f2779a3d1add0e8b989b1a72cde3135a46c1160a3f4681448b85",
+      "signingVerificationPassed": true,
+      "hasDebuggableFlag": true,
+      "hasTestOnlyFlag": false,
+      "instrumentationDeclared": true,
+      "accessFineLocationDeclared": false,
+      "accessCoarseLocationDeclared": false,
+      "dexFiles": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "markersFound": {
+        "appMainActivity": true,
+        "qaProbeInstrumentation": true,
+        "qaCredentialSdkChecks": true
+      },
+      "pilotExportBasemapBundled": false
+    },
+    "launcherDoesNotReadTestIntentExtras": true
+  },
+  "emulator": {
+    "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+    "debugApkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+    "profile": "Android API 35 dedicated AVD",
+    "fixture": "public Beijing demo and synthetic unregistered SDK key",
+    "vendorVerificationInvoked": false,
+    "checks": {
+      "01-nokey": "配置高德地图服务后显示地图",
+      "02-saved-key-prompts": "高德地图隐私说明",
+      "03-denial": "高德地图已关闭",
+      "04-denial-cold": "高德地图已关闭",
+      "05-reentry": "高德地图隐私说明",
+      "06-verification-regated": "同意并验证",
+      "storedKeyUnchanged": true
+    },
+    "originalRestored": true
+  },
+  "screenshots": {
+    "02-saved-key-prompts": "q04-current-02-saved-key-prompts.png",
+    "04-denial-cold": "q04-current-04-denial-cold.png",
+    "06-verification-regated": "q04-current-06-verification-regated.png"
+  },
+  "sourceChecks": {
+    "map": "AmapSdkView marks the disclosure and agreement before setApiKey and initialize. MapView is created only after initialization.",
+    "explicitKeyCheck": "verifyAmapSdkKey uses a separate consent gate and, with authorization, runs a fixed public place probe."
+  },
+  "releaseOpen": {
+    "applicationPrivacy": "First-launch application-level privacy notice and consent were not found in the checked Android source. The confirmed map and verification disclosures are scoped to SDK access.",
+    "basis": "https://lbs.amap.com/api/compliance-center/check-and-reference/sdkhgsy",
+    "signedArtifactAndDevices": "Official signing, distribution candidate and same-package device permissions and provider acceptance remain open."
+  }
+}

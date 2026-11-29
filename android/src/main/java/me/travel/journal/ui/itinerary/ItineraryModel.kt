@@ -20,7 +20,7 @@ import org.json.JSONObject
 
 enum class DetailOrigin { H01, M02 }
 data class ActivityRef(val tripId: String, val dayId: String, val eventId: String, val detailOrigin: DetailOrigin = DetailOrigin.H01)
-enum class ItineraryPage { H01, D_SHOW, D_EDIT, E04, A_ICONS, A_CUSTOM, A_SEARCH, A_TIME, A_APPOINTMENT, A_MENU, A_ADD, A_TEXT }
+enum class ItineraryPage { H01, D_SHOW, D_EDIT, E04, A_ICONS, A_CUSTOM, A_SEARCH, A_TIME, A_APPOINTMENT, A_MENU, A_ADD, A_TEXT, A_NOTE, A_STAY }
 enum class IconTarget { activity, custom }
 enum class CustomEditField { NAME, CONTENT }
 enum class TimeCaller { activity, appointment }
@@ -144,8 +144,15 @@ class ItineraryViewModel(
         page = ItineraryPage.A_TEXT
         rememberState()
     }
-    fun finishActivityName(name: String) {
-        updateForm { it.copy(title = name) }
+    fun finishActivityName(name: String) = finishActivityField { it.copy(title = name) }
+    fun openActivityNote() { page = ItineraryPage.A_NOTE; rememberState() }
+    fun openActivityDuration() { page = ItineraryPage.A_STAY; rememberState() }
+    fun finishActivityNote(note: String) = finishActivityField { it.copy(note = note) }
+    fun finishActivityDuration(minimum: String, maximum: String) =
+        finishActivityField { it.copy(minimum = minimum, maximum = maximum) }
+
+    private fun finishActivityField(change: (ActivityForm) -> ActivityForm) {
+        updateForm(change)
         page = ItineraryPage.E04
         rememberState()
     }
@@ -352,7 +359,7 @@ class ItineraryViewModel(
             ItineraryPage.A_SEARCH -> { cancelRequests(); page = searchReturn; if (searchReturn == ItineraryPage.A_ADD) form = null }
             ItineraryPage.A_TIME -> { page = if (time?.caller == TimeCaller.appointment) ItineraryPage.A_APPOINTMENT else ItineraryPage.E04; time = null }
             ItineraryPage.A_APPOINTMENT -> { appointment = null; page = ItineraryPage.E04 }
-            ItineraryPage.A_TEXT -> page = ItineraryPage.E04
+            ItineraryPage.A_TEXT, ItineraryPage.A_NOTE, ItineraryPage.A_STAY -> page = ItineraryPage.E04
             ItineraryPage.E04 -> { form = null; page = editorReturn }
             ItineraryPage.A_MENU -> page = menuReturn
             ItineraryPage.A_ADD -> { form = null; page = addReturn }

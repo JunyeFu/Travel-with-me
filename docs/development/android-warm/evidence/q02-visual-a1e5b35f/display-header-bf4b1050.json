@@ -1,0 +1,107 @@
+{
+  "apkSha256": "bf4b105082766ec8d9f458923f8a3b1e48f65a8f52259e9ece86e3e8c8ad7d91",
+  "scenarios": {
+    "360": {
+      "title": [
+        158,
+        100,
+        745,
+        174
+      ],
+      "reset": [
+        787,
+        106,
+        871,
+        169
+      ],
+      "resetAndApplyReturn": true
+    },
+    "320": {
+      "title": [
+        158,
+        84,
+        808,
+        209
+      ],
+      "reset": [
+        620,
+        251,
+        766,
+        362
+      ],
+      "app130percent": {
+        "title": [
+          158,
+          84,
+          808,
+          219
+        ],
+        "reset": [
+          586,
+          261,
+          766,
+          397
+        ]
+      },
+      "resetAndApplyReturn": true
+    }
+  },
+  "originalRestored": true,
+  "figmaReference": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=955-2806",
+  "screensVisuallyVerified": [
+    "320-app130.png",
+    "360-default.png",
+    "figma-display-narrow-header.png"
+  ],
+  "buildTasks": [
+    "assembleDebug",
+    "assembleRelease",
+    "lintVitalRelease"
+  ],
+  "releaseCheck": {
+    "file": "TravelJournal-release-unsigned.apk",
+    "sha256": "20604f4eb662dd7daf6045fa1b59e54c3794c905702967d7064a7d76f9e6082e",
+    "signingVerificationPassed": false,
+    "hasDebuggableFlag": false,
+    "hasTestOnlyFlag": false,
+    "instrumentationDeclared": false,
+    "accessFineLocationDeclared": false,
+    "accessCoarseLocationDeclared": false,
+    "dexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex"
+    ],
+    "markersFound": {
+      "appMainActivity": true,
+      "qaProbeInstrumentation": false,
+      "qaCredentialSdkChecks": false
+    },
+    "pilotExportBasemapBundled": false
+  },
+  "lintVitalReport": "No issues found.",
+  "baselineTalkBack": {
+    "source": "d91b80c19a0a9f2915c7558a4e06decb786cd107",
+    "apkSha256": "a051d2a49ebafb35e2d9a15516224acad6d41489419c1a0d87fcdb3ac4b0ac05",
+    "focused": true,
+    "talkbackBoundBeforeAndAfter": true,
+    "activatedBy": "emulator physical touchscreen double tap",
+    "target": "显示与排版",
+    "profile": "320dp / 200%",
+    "screenshotsRequireVisualReview": false,
+    "talkBackNotificationPermissionRestored": true,
+    "deviceRestored": true,
+    "visualReview": {
+      "focus": "显示与排版",
+      "activation": "显示与排版",
+      "return": "行程设置",
+      "observedDefect": "标题最后一个字单独换行"
+    }
+  },
+  "evidenceSha256": {
+    "display-header-before-talkback.png": "a9f63c29f1a75bbfa0a6ece04134c295a4239f1a5a7642a5b050db23389299ea",
+    "display-header-narrow.png": "8b5d6408f2d956b99b27ffe9ba0d22f2f0c7c8ca1eefa6ecdad302a998610d08",
+    "display-header-default.png": "bd7ee4b458bad2483be3a1615f6687b32eae8f88a7a8a4e409d3a7e93f4b204a",
+    "display-header-figma.png": "198eac02fd6fa388cd45f767be3b2e01bdff4f9a8e4c8099683a179e43b81403"
+  }
+}

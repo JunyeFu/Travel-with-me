@@ -74,7 +74,7 @@ object WarmSettingsChecks {
     }
     private suspend fun await(condition: () -> Boolean) = withTimeout(5_000) { while (!condition()) delay(20) }
 
-    /** Repeat this same UI entry at real OS 100% / 200%; it never requests a configured provider. */
+    /** Repeat this UI entry at OS 100% / 200%, using an in-process response for manual testing. */
     @JvmStatic fun runUi(instrumentation: Instrumentation): JSONArray {
         val context = instrumentation.targetContext
         val automation = instrumentation.uiAutomation
@@ -86,7 +86,20 @@ object WarmSettingsChecks {
         val root = File(context.filesDir, "qa-settings/ui-${uid()}").apply { mkdirs() }
         val preferences = PreferencesStore(PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + job)) { File(root, "display.preferences_pb") })
         val networkCalls = AtomicInteger()
-        val http = OkHttpClient.Builder().addInterceptor { networkCalls.incrementAndGet(); throw IOException("Unconfigured UI fixture cannot request a service") }.build()
+        val http = OkHttpClient.Builder().addInterceptor { chain ->
+            networkCalls.incrementAndGet()
+            val body = when (chain.request().url.host) {
+                "api.deepseek.com" -> {
+                    val stream = "data: {\"model\":\"fixture-model\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"OK\"},\"finish_reason\":null}]}\n\n" +
+                        "data: {\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"
+                    stream.toResponseBody("text/event-stream".toMediaType())
+                }
+                "restapi.amap.com" -> """{"status":"1","tips":[]}""".toResponseBody("application/json".toMediaType())
+                else -> error("Unexpected service in settings UI fixture")
+            }
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("synthetic")
+                .body(body).build()
+        }.build()
         fun <T> main(action: () -> T): T = AtomicReference<T>().also { result -> instrumentation.runOnMainSync { result.set(action()) } }.get()
         val f = main { Fixture(root, preferences, http).also { it.model.open(it.source, SettingsEntry.Assistant) } }
         val model = f.model
@@ -271,8 +284,11 @@ object WarmSettingsChecks {
                 nodes().single { it.isVisibleToUser && it.isEditable && it.isPassword }
             } else reveal(label, editable = true)
             readyTap(node, deadline)
-            waitFor(deadline) { node.refresh() && node.isVisibleToUser && node.isEditable && node.isFocused && ime() }
-            kotlin.check(node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
+            fun focusedEditor() = if (password) nodes().firstOrNull {
+                it.isVisibleToUser && it.isEditable && it.isFocused && it.isPassword
+            } else node.takeIf { it.refresh() && it.isVisibleToUser && it.isEditable && it.isFocused }
+            waitFor(deadline) { focusedEditor() != null && ime() }
+            kotlin.check(checkNotNull(focusedEditor()).performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply {
                 putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, value)
             }))
             instrumentation.waitForIdleSync()
@@ -303,7 +319,10 @@ object WarmSettingsChecks {
             input("助手的名字", assistant); input("我的名字", "用户独立名字 User")
             waitFor(condition = ::ime)
             check("real-ime-arbitrary-two-names", ime() && model.names[ProfileRole.assistant]?.value == assistant && model.names[ProfileRole.user]?.value == "用户独立名字 User")
-            hideIme(); click("保存设置")
+            hideIme()
+            check("ime-back-keeps-the-profile-draft", returned.get() == null && main { model.names[ProfileRole.assistant]?.value == assistant &&
+                model.names[ProfileRole.user]?.value == "用户独立名字 User" })
+            click("保存设置")
             waitFor { returned.get() != null }
             check("profile-save-source", returned.get() == f.source && f.profiles.profile(ProfileRole.assistant)?.getString("name") == assistant &&
                 f.profiles.profile(ProfileRole.user)?.getString("name") == "用户独立名字 User")
@@ -317,6 +336,11 @@ object WarmSettingsChecks {
             click("模型ID", SettingsPage.A_MODEL)
             input("DeepSeek模型ID", "explicit-ui-model-id"); click("保存模型ID", SettingsPage.K10); hideIme()
             check("model-id-persists-independently", runBlocking { preferences.deepSeekModelId.first() } == "explicit-ui-model-id")
+            click("模型ID", SettingsPage.A_MODEL)
+            click("不选择模型", SettingsPage.K10)
+            check("model-clear-returns-and-persists", runBlocking { preferences.deepSeekModelId.first() }.isEmpty())
+            click("模型ID", SettingsPage.A_MODEL)
+            input("DeepSeek模型ID", "explicit-ui-model-id"); click("保存模型ID", SettingsPage.K10); hideIme()
             click("测试DeepSeek", SettingsPage.A_TEST)
             check("test-page-no-auto-network", networkCalls.get() == 0 && model.test.phase == TestPhase.Idle)
             waitFor { find("连接前需配置凭据") != null }
@@ -358,8 +382,17 @@ object WarmSettingsChecks {
             fun verifyCredentials() = Provider.entries.all { provider ->
                 f.credentials.withCredential(provider) { it } == expectedCredentials[provider]
             }
+            fun openCredential(provider: Provider) {
+                val label = when (provider) {
+                    Provider.DeepSeek -> "API Key"
+                    Provider.AMapWeb -> "Web 服务 Key"
+                    Provider.AMapSdk -> "Android SDK Key"
+                }
+                val status = if (provider in expectedCredentials) "已配置 · 编辑" else "未配置 · 填写"
+                click("$label，$status", SettingsPage.A_KEY)
+            }
             fun saveCredential(provider: Provider, value: String) {
-                click("配置${providerLabel(provider)} Key", SettingsPage.A_KEY)
+                openCredential(provider)
                 input("API Key", value, password = true)
                 hideIme()
                 click("保存凭据", SettingsPage.K10)
@@ -367,29 +400,111 @@ object WarmSettingsChecks {
                 check("key-save-${provider.name}-${value.substringAfterLast('-')}", verifyCredentials())
             }
             Provider.entries.forEach { provider -> saveCredential(provider, "fixture-${provider.name}-initial") }
+            waitFor { find("使用你自己的 API Key") != null }
+            screenshot("services")
+            click("测试DeepSeek", SettingsPage.A_TEST)
+            check("configured-test-still-waits-for-explicit-start", networkCalls.get() == 0)
+            click("开始测试")
+            waitFor { find("连接成功") != null }
+            check("test-success-shows-only-after-a-response", main { model.test.phase == TestPhase.Ready } &&
+                networkCalls.get() == 1 && find("返回型号：fixture-model") != null)
+            screenshot("connection-ready")
+            click("完成", SettingsPage.K10)
+            click("测试地图服务", SettingsPage.A_TEST)
+            waitFor { find("请输入用于实际地点联想的查询词") != null }
+            check("map-test-needs-query-and-manual-start", networkCalls.get() == 1)
+            input("地点查询词", "天坛"); hideIme()
+            click("开始测试")
+            waitFor { find("连接成功") != null }
+            check("map-test-result-shows-the-actual-count", main { model.test.phase == TestPhase.Ready } &&
+                networkCalls.get() == 2 && find("返回 0 个候选") != null)
+            screenshot("map-connection-ready")
+            click("完成", SettingsPage.K10)
             Provider.entries.forEach { provider ->
                 saveCredential(provider, "fixture-${provider.name}-replacement")
-                click("配置${providerLabel(provider)} Key", SettingsPage.A_KEY)
+                openCredential(provider)
                 click("清除${providerLabel(provider)}凭据")
+                if (provider == Provider.DeepSeek) {
+                    click("取消清除")
+                    check("key-clear-cancel-preserves-every-provider", verifyCredentials())
+                    click("清除${providerLabel(provider)}凭据")
+                }
+                click("确认清除")
                 waitFor { f.credentials.states.value[provider] == CredentialState.NotConfigured }
                 expectedCredentials.remove(provider)
                 check("key-clear-isolated-${provider.name}", verifyCredentials())
                 click("取消输入", SettingsPage.K10)
             }
-            check("key-changes-did-not-start-network", networkCalls.get() == 0)
+            click("管理或重置服务凭据", SettingsPage.A_KEY)
+            waitFor { find("服务凭据") != null }
+            check("credential-overview-is-protected",
+                main { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 } && model.keyProvider == null)
+            Provider.entries.forEach { provider ->
+                val editLabel = "填写或替换${providerLabel(provider)}"
+                val value = "fixture-overview-${provider.name}"
+                click(editLabel)
+                input("API Key", "${value}-discarded", password = true)
+                hideIme()
+                if (provider == Provider.DeepSeek) {
+                    waitFor { find("保存凭据") != null && !ime() }
+                    check("credential-keyboard-back-keeps-editor", model.page == SettingsPage.A_KEY && verifyCredentials())
+                    instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+                } else {
+                    click("取消输入")
+                }
+                waitFor { currentControl("保存凭据") == null }
+                check("overview-cancel-keeps-all-credentials-${provider.name}", model.page == SettingsPage.A_KEY && verifyCredentials())
+                click(editLabel)
+                input("API Key", value, password = true)
+                hideIme()
+                click("保存凭据")
+                expectedCredentials[provider] = value
+                waitFor { currentControl("保存凭据") == null && verifyCredentials() }
+                check("overview-save-returns-to-overview-${provider.name}", model.page == SettingsPage.A_KEY && model.keyProvider == null)
+            }
+            click("重置全部服务凭据")
+            click("取消重置")
+            check("overview-reset-cancel-preserves-all", verifyCredentials() && model.page == SettingsPage.A_KEY)
+            click("重置全部服务凭据")
+            click("确认重置全部")
+            expectedCredentials.clear()
+            waitFor { verifyCredentials() && find("确认重置全部") == null }
+            check("overview-explicit-reset-clears-only-credentials",
+                model.page == SettingsPage.A_KEY && model.keyProvider == null &&
+                    runBlocking { preferences.deepSeekModelId.first() } == "explicit-ui-model-id")
+            click("返回", SettingsPage.K10)
+            waitFor { main { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 } == secureBeforeKey }
+            check("overview-returns-to-the-original-service-page",
+                model.source == f.source && verifyCredentials())
+            check("key-changes-did-not-start-network", networkCalls.get() == 2)
             click("完成配置", SettingsPage.P09)
             click("显示与排版", SettingsPage.A_DISPLAY)
+            waitFor { currentControl("文字大小：更大") != null }
+            screenshot("display-default")
             click("文字大小：更大"); click("卡片宽度：88%")
+            click("卡片高度：宽松"); click("横向间距：宽松"); click("纵向间距：标准")
+            check("five-segment-groups-update-independent-drafts", main {
+                model.displayDraft == DisplayPreferences(fontScale = 1.3f, cardWidthRatio = .88f,
+                    cardDensity = CardDensity.roomy, horizontalGapDp = 16, verticalGapDp = 12)
+            })
             screenshot("display-preview")
             check("preview-does-not-write", runBlocking { preferences.display.first() } == DisplayPreferences())
             click("重置"); check("reset-is-draft-only", model.displayDraft == DisplayPreferences() && runBlocking { preferences.display.first() } == DisplayPreferences())
+            waitFor {
+                if (currentControl("文字大小：较大") != null) return@waitFor true
+                nodes().firstOrNull { it.isScrollable }?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                instrumentation.waitForIdleSync()
+                false
+            }
             click("文字大小：较大"); click("应用设置", SettingsPage.P09)
             check("display-applies", runBlocking { preferences.display.first() }.fontScale == 1.15f)
             main { model.open(f.source.copy(route = "qa-trip-origin"), SettingsEntry.Trip) }
             page(SettingsPage.A_SETTINGS); screenshot("trip-settings")
             click("显示与排版", SettingsPage.A_DISPLAY)
             check("trip-entry-copies-shared-preferences", model.displayDraft?.fontScale == 1.15f)
-            click("文字大小：更大"); click("返回", SettingsPage.A_SETTINGS)
+            click("文字大小：更大")
+            instrumentation.sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+            page(SettingsPage.A_SETTINGS)
             check("display-back-discards", runBlocking { preferences.display.first() }.fontScale == 1.15f)
             check("ten-states-observed", SettingsPage.entries.all { it.name in pages })
             complete = true

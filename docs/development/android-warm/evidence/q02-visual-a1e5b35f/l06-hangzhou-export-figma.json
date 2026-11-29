@@ -1,0 +1,150 @@
+{
+  "fixture": "current app API 35 debug candidate 8ed0a4ef, Hangzhou two-day isolated fixture",
+  "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+  "designFile": "p0ZtgkFgjlkdpqworzqkjr",
+  "canvas": "264:2806",
+  "method": "Figma live node readback, prototype reaction replay and screenshot of the editable component; Android visual basis is simulator capture in previous evidence",
+  "mutation": {
+    "vars": {
+      "hz": "VariableID:991:7658",
+      "bj": "VariableID:991:7659",
+      "filename": "VariableID:991:7660"
+    },
+    "component": "990:7658",
+    "inst": [
+      "279:6734",
+      "824:7348",
+      "824:7379"
+    ],
+    "entries": [
+      "264:3152",
+      "279:5488",
+      "279:8451",
+      "354:6144",
+      "296:5963",
+      "675:6909",
+      "675:6952",
+      "264:3134",
+      "290:5915",
+      "290:5917",
+      "335:6104",
+      "678:6871"
+    ]
+  },
+  "title": {
+    "component": "990:7658",
+    "default": "杭州两天慢旅行",
+    "instances": [
+      {
+        "id": "991:7661",
+        "prop": {
+          "boundVariables": {
+            "value": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:981:2815"
+            }
+          },
+          "type": "TEXT",
+          "value": "五一北京行程"
+        }
+      },
+      {
+        "id": "991:7696",
+        "prop": {
+          "boundVariables": {
+            "value": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:981:2815"
+            }
+          },
+          "type": "TEXT",
+          "value": "五一北京行程"
+        }
+      },
+      {
+        "id": "991:7731",
+        "prop": {
+          "boundVariables": {
+            "value": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:981:2815"
+            }
+          },
+          "type": "TEXT",
+          "value": "五一北京行程"
+        }
+      }
+    ]
+  },
+  "replay": {
+    "routes": [
+      {
+        "title": "五一北京行程",
+        "filename": "北京行程 Day 3.png",
+        "selectedDocument": "默认北京样例",
+        "share": "824:7321",
+        "albumReturn": "279:5446",
+        "fileReturn": "279:5446",
+        "previewBack": "BACK",
+        "resetFromExplore": true
+      },
+      {
+        "title": "杭州两天慢旅行",
+        "filename": "杭州两天慢旅行.png",
+        "selectedDocument": "杭州两日",
+        "share": "824:7321",
+        "albumReturn": "279:5446",
+        "fileReturn": "279:5446",
+        "previewBack": "BACK",
+        "resetFromExplore": true
+      }
+    ],
+    "bindings": [
+      {
+        "p": "279:6734",
+        "hz": "991:7661",
+        "bj": "279:6735"
+      },
+      {
+        "p": "824:7348",
+        "hz": "991:7696",
+        "bj": "824:7349"
+      },
+      {
+        "p": "824:7379",
+        "hz": "991:7731",
+        "bj": "824:7380"
+      }
+    ],
+    "filenameNodes": [
+      "279:6827",
+      "279:6893",
+      "824:7325",
+      "842:7532"
+    ]
+  },
+  "surface": {
+    "id": "990:7658",
+    "fill": "VariableID:5:5",
+    "children": 17
+  },
+  "limitation": [
+    "Warm Hangzhou candidate matches the schematic export fixture while retaining #35 formal map dependency.",
+    "Default Beijing same-page export still shows approved Day 3 sample. Historical prototype uses a separate Figma page and remains a legacy sample.",
+    "Prototype does not perform native file writes. A renamed Hangzhou trip renders its updated document title while the demo filename stays at the standard fixture."
+  ],
+  "screenshots": {
+    "figma": {
+      "file": "l06-hangzhou-export-figma.png",
+      "sha256": "c9a6efe31cae241b4c8ab46752e899db7110dcd943d446646c801f1195c29b16",
+      "size": [
+        728,
+        1370
+      ]
+    },
+    "android": {
+      "file": "l06-media-export-preview-8ed0a4ef.png",
+      "sha256": "45c8cb951cb4a20737e0e81f5af4bd85425d8c495cc3f0ba1aad70de07893485"
+    }
+  }
+}

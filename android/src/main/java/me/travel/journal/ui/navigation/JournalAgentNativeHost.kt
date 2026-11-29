@@ -19,6 +19,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -326,16 +327,18 @@ internal fun JournalAgentNativeHost(activity: ComponentActivity, graph: JournalM
                 }, Modifier.fillMaxWidth(), enabled = enabled)
             }
             AgentSystemKind.navigation -> {
-                Text("使用这次请求的真实地点与交通方式打开高德路线")
+                val privacyMode by graph.appPrivacy.mode.collectAsStateWithLifecycle()
+                Text(if (privacyMode.allowsNetwork) "使用这次请求的真实地点与交通方式打开高德路线"
+                    else "仅离线使用，高德导航已暂停")
                 WarmActionButton("打开高德路线", { host.run(request) {
                     val ready = graph.toolRegistry.navigationRequest(request)
                     if (!current()) return@run
-                    val outcome = if (ready !is PreparedNavigation.Ready) AgentLaunchOutcome.notReady else try {
+                    val outcome = if (!graph.appPrivacy.allowsNetwork() || ready !is PreparedNavigation.Ready) AgentLaunchOutcome.notReady else try {
                         activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ready.request.uri)).setPackage(ready.request.packageName))
                         AgentLaunchOutcome.launched
                     } catch (_: ActivityNotFoundException) { AgentLaunchOutcome.appUnavailable }
                     finish(AgentNativeResult.NavigationFinished(outcome))
-                } }, Modifier.fillMaxWidth(), enabled = enabled)
+                } }, Modifier.fillMaxWidth(), enabled = enabled && privacyMode.allowsNetwork)
             }
             else -> error("ExploreNativeHost owns this request kind")
         }

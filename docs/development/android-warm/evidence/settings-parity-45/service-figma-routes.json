@@ -1,0 +1,158 @@
+{
+  "form": {
+    "model": {
+      "id": "279:7127",
+      "labels": [
+        {
+          "characters": "DeepSeek模型ID"
+        },
+        {
+          "characters": "deepseek-flash"
+        }
+      ],
+      "save": [
+        {
+          "characters": "保存模型ID"
+        }
+      ],
+      "clear": [
+        {
+          "characters": "不选择模型"
+        }
+      ],
+      "saveRoutes": [
+        "SET_VARIABLE",
+        "BACK",
+        "CLOSE"
+      ],
+      "clearRoutes": [
+        "SET_VARIABLE",
+        "BACK",
+        "CLOSE"
+      ],
+      "footer": 1691.344482421875,
+      "clearAt": 373.80078125
+    },
+    "services": {
+      "done": [
+        {
+          "characters": "完成配置"
+        }
+      ],
+      "fields": [
+        {
+          "id": "279:3995",
+          "w": 784.933349609375,
+          "destination": "279:7035"
+        },
+        {
+          "id": "279:4008",
+          "w": 784.933349609375,
+          "destination": "279:7035"
+        },
+        {
+          "id": "279:4018",
+          "w": 784.933349609375,
+          "destination": "279:7035"
+        }
+      ],
+      "bindingWidth": 784.933349609375,
+      "binding": [
+        {
+          "characters": "绑定信息与地图验证"
+        }
+      ],
+      "bindingRoute": "279:7149"
+    }
+  },
+  "test": {
+    "providerVariable": "testedService",
+    "pages": {
+      "279:4005": {
+        "name": "Action/K10.testModel",
+        "targets": [
+          "290:5892",
+          "290:5901",
+          "938:7606"
+        ],
+        "texts": [
+          "测试连接"
+        ],
+        "maxH": 112.13330841064453
+      },
+      "279:4016": {
+        "name": "Action/K10.testMap",
+        "targets": [
+          "290:5901",
+          "938:7626"
+        ],
+        "texts": [
+          "测试地图服务"
+        ],
+        "maxH": 112.13330841064453
+      },
+      "938:7606": {
+        "name": "A_TEST_IDLE · DeepSeek 待测试",
+        "targets": [],
+        "texts": [
+          "连接测试",
+          "DeepSeek",
+          "模型ID",
+          "deepseek-flash",
+          "尚未测试"
+        ],
+        "maxH": 1870
+      },
+      "938:7626": {
+        "name": "A_TEST_IDLE · 高德 Web 待测试",
+        "targets": [],
+        "texts": [
+          "连接测试",
+          "高德 Web 服务",
+          "地点查询词",
+          "天坛",
+          "尚未测试"
+        ],
+        "maxH": 1870
+      },
+      "938:7616": {
+        "name": "Action/A_TEST_IDLE.start",
+        "targets": [
+          "279:7138"
+        ],
+        "texts": [
+          "开始测试"
+        ],
+        "maxH": 112.13333129882812
+      },
+      "938:7636": {
+        "name": "Action/A_TEST_IDLE.start",
+        "targets": [
+          "279:7138"
+        ],
+        "texts": [
+          "开始测试"
+        ],
+        "maxH": 112.13333129882812
+      },
+      "279:7140": {
+        "name": "Action/A_TEST.back",
+        "targets": [
+          "279:3983"
+        ],
+        "texts": [],
+        "maxH": 112.13333129882812
+      },
+      "279:7148": {
+        "name": "Action/A_TEST.done",
+        "targets": [
+          "279:3983"
+        ],
+        "texts": [
+          "完成"
+        ],
+        "maxH": 112.13333129882812
+      }
+    }
+  }
+}

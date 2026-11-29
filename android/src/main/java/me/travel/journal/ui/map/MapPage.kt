@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import me.travel.journal.ui.settings.LocalAppPrivacyUi
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,15 +30,19 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import me.travel.journal.application.*
+import me.travel.journal.data.AmapSdkConsent
 import me.travel.journal.data.CredentialStore
 import me.travel.journal.data.Provider
 import me.travel.journal.platform.PreparedNavigation
+import me.travel.journal.services.AmapClient
+import me.travel.journal.services.AmapCoordinate
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.itinerary.ActivityRef
 import me.travel.journal.ui.itinerary.ItineraryIcons
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 
 /** Root owns these IDs and callbacks; this page never stores a second workspace or advances a journey. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MapPage(
     ctx: ComponentActivity,
@@ -55,7 +60,10 @@ fun MapPage(
     sourceRoute: String = "M02",
     onBack: (() -> Unit)? = null,
     bottomBar: @Composable () -> Unit = {},
-    privacyAgreed: MutableState<Boolean> = rememberSaveable { mutableStateOf(false) },
+    sdkConsent: AmapSdkConsent = AmapSdkConsent.Unanswered,
+    sdkConsentBusy: Boolean = false,
+    onSdkPrivacyDecision: (AmapSdkConsent) -> Unit = {},
+    amap: AmapClient? = null,
 ) = key(selection.tripId) {
     val core by actions.workspace.collectAsStateWithLifecycle()
     val snapshot = remember(core, selection) { actions.map(selection) }
@@ -70,10 +78,10 @@ fun MapPage(
     var unavailableEvent by rememberSaveable { mutableStateOf<String?>(null) }
     var unavailableName by rememberSaveable { mutableStateOf("") }
     var unavailableMode by rememberSaveable { mutableStateOf("") }
-    var privacyShown by rememberSaveable { mutableStateOf(false) }
+    var requestPrivacy by rememberSaveable { mutableStateOf(false) }
     var sdkState by remember { mutableStateOf<AmapSdkState?>(null) }
-    val shown = privacyShown || privacyAgreed.value
-    val privacy = AmapPrivacyConsent(shown, shown, privacyAgreed.value)
+    val privacy = sdkConsent.sdkPrivacy()
+    val appPrivacy = LocalAppPrivacyUi.current
     DisposableEffect(selection) { onDispose { navigationJob?.cancel() } }
     fun leave(action: () -> Unit) { navigationJob?.cancel(); action() }
     val back: (() -> Unit)? = onBack?.let { callback -> { leave(callback) } }
@@ -85,6 +93,24 @@ fun MapPage(
         WarmFormPage("地图无法打开", modifier, onBack = back) { Text("该行程或日期已不存在，请返回后重新选择。") }
     } else {
         val map = snapshot
+        val previewSegments = map.content.paths.mapNotNull { it.preview }
+        val webRevision = revisions.getValue(Provider.AMapWeb)
+        val routePreviewsEnabled = sdkState == AmapSdkState.Initialized && privacy.accepted && !sdkConsentBusy &&
+            appPrivacy?.mode?.allowsNetwork != false
+        var previews by remember(previewSegments, webRevision, routePreviewsEnabled) {
+            mutableStateOf<Map<MapPreviewSegment, List<List<AmapCoordinate>>>>(emptyMap())
+        }
+        LaunchedEffect(amap, previewSegments, webRevision, routePreviewsEnabled) {
+            if (amap == null || !routePreviewsEnabled) return@LaunchedEffect
+            for (segment in previewSegments) {
+                val paths = queryMapPreview(segment.input, amap::queryRoad)
+                if (paths.isNotEmpty()) previews = previews + (segment to paths)
+            }
+        }
+        val renderedContent = map.content.copy(paths = map.content.paths.flatMap { segment ->
+            val paths = previews[segment.preview].orEmpty()
+            if (paths.isEmpty()) listOf(segment) else paths.map { AmapRoutePath(it, segment.color) }
+        })
         var scheduleOpen by rememberSaveable { mutableStateOf(false) }
         fun changeSelection(next: MapSelection) {
             navigationJob?.cancel()
@@ -110,6 +136,10 @@ fun MapPage(
         }
         fun navigate(place: MapPlace) {
             if (busy) return
+            if (appPrivacy?.mode?.allowsNetwork == false) {
+                message = "仅离线使用，高德导航已暂停"
+                return
+            }
             busy = true
             navigationJob = scope.launch {
                 try {
@@ -136,8 +166,9 @@ fun MapPage(
 
         BoxWithConstraints(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             // Keep room for the map viewport when the large-text card needs to scroll.
-            val needsConfiguration = sdkState == AmapSdkState.NotConfigured || sdkState == AmapSdkState.RequiresConfiguration
-            val compactSetup = needsConfiguration && (maxWidth <= 320.dp || LocalDensity.current.fontScale * gaps.fontScale >= 1.6f)
+            val needsSetup = sdkState == AmapSdkState.NotConfigured || sdkState == AmapSdkState.RequiresConfiguration ||
+                sdkState == AmapSdkState.PrivacyRequired
+            val compactSetup = needsSetup && (maxWidth <= 320.dp || LocalDensity.current.fontScale * gaps.fontScale >= 1.6f)
             val cardMaxHeight = maxHeight * if (compactSetup) .29f else .40f
             val dates = listOf(null to "全部") + map.days.map { it.id to it.label } +
                 if (map.hasUnscheduled || selection.dayId == "") listOf("" to "未排期") else emptyList()
@@ -156,7 +187,7 @@ fun MapPage(
                     Arrangement.spacedBy(-cardOverlap)) {
                     Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)
                         .clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.primaryContainer)) {
-                        AmapSdkView(sdkSession, sdkRevision, privacy, map.content, Modifier.fillMaxSize(),
+                        if (!sdkConsentBusy) AmapSdkView(sdkSession, sdkRevision, privacy, renderedContent, Modifier.fillMaxSize(),
                             onState = { state ->
                                 sdkState = state
                             }, onPickEvent = { id ->
@@ -165,7 +196,9 @@ fun MapPage(
                                     else select(place)
                                 }
                             }, logoBottomInset = cardOverlap + 4.dp)
-                        if (sdkState != AmapSdkState.Initialized) {
+                        if (sdkConsentBusy) {
+                            CircularProgressIndicator(Modifier.align(Alignment.Center).size(24.dp))
+                        } else if (sdkState != AmapSdkState.Initialized) {
                             Column(Modifier.fillMaxSize().padding(bottom = 56.dp).verticalScroll(rememberScrollState())
                                 .padding(horizontal = 16.dp, vertical = if (compactSetup) 8.dp else 16.dp),
                                 verticalArrangement = Arrangement.spacedBy(
@@ -179,16 +212,34 @@ fun MapPage(
                                             textAlign = TextAlign.Center)
                                         WarmActionButton("服务配置", { leave(onConfigureServices) })
                                     }
+                                    AmapSdkState.Offline -> {
+                                        Text("仅离线使用，高德地图已暂停", style = MaterialTheme.typography.bodyLarge)
+                                        appPrivacy?.let { WarmActionButton("隐私与授权", it.open, style = WarmActionStyle.tonal) }
+                                    }
                                     AmapSdkState.PrivacyRequired -> {
-                                        Text("地图由高德地图 Android SDK（北京高德图强科技有限公司）提供。为展示地图，SDK会按其政策处理设备、应用及网络信息。", style = MaterialTheme.typography.bodySmall)
-                                        WarmActionButton("高德地图开放平台隐私权政策", {
-                                            leave {
-                                                try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://lbs.amap.com/pages/privacy/"))) }
-                                                catch (_: ActivityNotFoundException) { message = "当前设备无法打开隐私政策链接。" }
+                                        if (sdkConsent == AmapSdkConsent.Declined && !requestPrivacy) {
+                                            Text("高德地图已关闭", style = MaterialTheme.typography.titleSmall)
+                                            WarmActionButton("启用高德地图", { requestPrivacy = true }, style = WarmActionStyle.tonal)
+                                        } else {
+                                            Text(AmapPrivacyTitle, style = MaterialTheme.typography.titleSmall)
+                                            Text(AmapPrivacyExplanation, style = MaterialTheme.typography.bodySmall)
+                                            WarmActionButton(AmapPrivacyPolicyLabel, {
+                                                leave {
+                                                    try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(AmapPrivacyPolicy))) }
+                                                    catch (_: ActivityNotFoundException) { message = "当前设备无法打开隐私政策链接。" }
+                                                }
+                                            }, style = WarmActionStyle.text)
+                                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                                WarmActionButton("同意并显示地图", {
+                                                    requestPrivacy = false
+                                                    onSdkPrivacyDecision(AmapSdkConsent.Granted)
+                                                })
+                                                WarmActionButton("暂不启用", {
+                                                    requestPrivacy = false
+                                                    onSdkPrivacyDecision(AmapSdkConsent.Declined)
+                                                }, style = WarmActionStyle.tonal)
                                             }
-                                        }, style = WarmActionStyle.text)
-                                        SideEffect { privacyShown = true }
-                                        WarmActionButton("同意并显示地图", { privacyAgreed.value = true }, enabled = privacyShown)
+                                        }
                                     }
                                     AmapSdkState.RestartRequired -> Text("地图配置已变更，请重新启动应用后查看地图。", style = MaterialTheme.typography.bodyLarge)
                                     AmapSdkState.InitializationFailed -> {

@@ -1,0 +1,432 @@
+{
+  "source": "6c66854eb0fbb762f3402c130626f92341f4a128",
+  "apkSha256": "bf4b105082766ec8d9f458923f8a3b1e48f65a8f52259e9ece86e3e8c8ad7d91",
+  "profile": "API 35 / 360dp / 100%",
+  "checks": {
+    "L06.settings": {
+      "sourceControl": "设置",
+      "expectedTarget": "A_SETTINGS",
+      "observed": [
+        "管理行程",
+        "显示与排版"
+      ],
+      "passed": true
+    },
+    "L06.more1": {
+      "sourceControl": "五一北京行程，更多",
+      "expectedTarget": "A_TRIPMENU",
+      "observed": [
+        "五一北京行程",
+        "取消返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.more2": {
+      "sourceControl": "杭州两天慢旅行，更多",
+      "expectedTarget": "A_TRIPMENU",
+      "observed": [
+        "杭州两天慢旅行",
+        "取消返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.beijing": {
+      "sourceControl": "五一北京行程",
+      "expectedTarget": "H01",
+      "observed": [
+        "五一北京行程",
+        "4 days",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.hangzhou": {
+      "sourceControl": "杭州两天慢旅行",
+      "expectedTarget": "H01",
+      "observed": [
+        "杭州两天慢旅行",
+        "2 days",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.new": {
+      "sourceControl": "新建行程",
+      "expectedTarget": "A_NEW",
+      "observed": [
+        "创建行程"
+      ],
+      "passed": true
+    },
+    "L06.import": {
+      "sourceControl": "导入行程",
+      "expectedTarget": "A_IMPORT",
+      "observed": [
+        "对话创建",
+        "导入示例行程"
+      ],
+      "passed": true
+    },
+    "L06.nav.trip": {
+      "sourceControl": "行程",
+      "expectedTarget": "H01",
+      "observed": [
+        "打开地图",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.nav.map": {
+      "sourceControl": "地图",
+      "expectedTarget": "M02",
+      "observed": [
+        "路线",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.nav.explore": {
+      "sourceControl": "探索",
+      "expectedTarget": "C07",
+      "observed": [
+        "输入消息",
+        "返回行程库"
+      ],
+      "passed": true
+    },
+    "L06.nav.library": {
+      "sourceControl": "行程库",
+      "expectedTarget": "L06",
+      "observed": [
+        "导入行程",
+        "返回行程库"
+      ],
+      "passed": true
+    }
+  },
+  "originalRestored": true,
+  "menuDepth": {
+    "renameWritesOnlySelectedTrip": true,
+    "activeTripUnchangedOnRename": true,
+    "cancelReturnsToLibrary": true,
+    "openTargetsRenamedTrip": true
+  },
+  "figma": {
+    "before": [
+      {
+        "id": "7:681",
+        "name": "L06 · 行程库",
+        "controls": [
+          {
+            "id": "7:684",
+            "n": "Action/L06.settings",
+            "d": [
+              "NAVIGATE",
+              "231:2648"
+            ]
+          },
+          {
+            "id": "7:693",
+            "n": "Action/L06.beijing",
+            "d": [
+              "NAVIGATE",
+              "6:3271"
+            ]
+          },
+          {
+            "id": "7:697",
+            "n": "Action/L06.more1",
+            "d": [
+              "NAVIGATE",
+              "7:1939"
+            ]
+          },
+          {
+            "id": "7:711",
+            "n": "Action/L06.hangzhou",
+            "d": [
+              "NAVIGATE",
+              "6:3271"
+            ]
+          },
+          {
+            "id": "7:715",
+            "n": "Action/L06.more2",
+            "d": [
+              "NAVIGATE",
+              "7:1939"
+            ]
+          },
+          {
+            "id": "7:728",
+            "n": "Action/L06.new",
+            "d": [
+              "NAVIGATE",
+              "7:1976"
+            ]
+          },
+          {
+            "id": "7:734",
+            "n": "Action/L06.import",
+            "d": [
+              "NAVIGATE",
+              "7:2011"
+            ]
+          },
+          {
+            "id": "I7:740;58016:37265",
+            "n": "Action/L06.nav.trip",
+            "d": [
+              "NAVIGATE",
+              "6:3271"
+            ]
+          },
+          {
+            "id": "I7:740;58016:37266",
+            "n": "Action/L06.nav.map",
+            "d": [
+              "NAVIGATE",
+              "6:3499"
+            ]
+          },
+          {
+            "id": "I7:740;58016:37267",
+            "n": "Action/L06.nav.explore",
+            "d": [
+              "NAVIGATE",
+              "7:809"
+            ]
+          },
+          {
+            "id": "I7:740;58016:37268",
+            "n": "Action/L06.nav.library",
+            "d": []
+          }
+        ]
+      },
+      {
+        "id": "264:3051",
+        "name": "L06 · 行程库",
+        "controls": [
+          {
+            "id": "264:3054",
+            "n": "Action/L06.settings",
+            "d": [
+              "NAVIGATE",
+              "279:8436"
+            ]
+          },
+          {
+            "id": "264:3056",
+            "n": "Action/L06.beijing",
+            "d": [
+              "NAVIGATE",
+              "264:2807"
+            ]
+          },
+          {
+            "id": "264:3066",
+            "n": "Action/L06.more1",
+            "d": [
+              "NAVIGATE",
+              "279:5446"
+            ]
+          },
+          {
+            "id": "264:3067",
+            "n": "Action/L06.hangzhou",
+            "d": [
+              "NAVIGATE",
+              "264:2807"
+            ]
+          },
+          {
+            "id": "264:3075",
+            "n": "Action/L06.more2",
+            "d": [
+              "NAVIGATE",
+              "279:5446"
+            ]
+          },
+          {
+            "id": "264:3077",
+            "n": "Action/L06.new",
+            "d": [
+              "NAVIGATE",
+              "290:5802",
+              "NAVIGATE",
+              "279:5504"
+            ]
+          },
+          {
+            "id": "264:3078",
+            "n": "Action/L06.import",
+            "d": [
+              "NAVIGATE",
+              "279:5526"
+            ]
+          },
+          {
+            "id": "268:3319",
+            "n": "Hit/底栏/行程",
+            "d": [
+              "NAVIGATE",
+              "264:2807"
+            ]
+          },
+          {
+            "id": "268:3320",
+            "n": "Hit/底栏/地图",
+            "d": [
+              "NAVIGATE",
+              "290:5757",
+              "NAVIGATE",
+              "264:2930"
+            ]
+          },
+          {
+            "id": "268:3321",
+            "n": "Hit/底栏/探索",
+            "d": [
+              "NAVIGATE",
+              "264:2984",
+              "NAVIGATE",
+              "264:3080"
+            ]
+          }
+        ]
+      }
+    ],
+    "fix": {
+      "report": [
+        {
+          "open": "279:5482",
+          "name": "279:5484",
+          "save": "279:4280",
+          "titleBinding": "279:5480"
+        },
+        {
+          "open": "42:1892",
+          "name": "42:1921",
+          "save": "34:3302",
+          "titleBinding": "42:1891"
+        }
+      ],
+      "key": "VariableID:983:2815",
+      "names": [
+        "VariableID:563:2885",
+        "VariableID:983:2816"
+      ],
+      "title": "VariableID:981:2815"
+    },
+    "replay": [
+      {
+        "entry": "264:3066",
+        "active": "五一北京行程",
+        "selected": "五一北京行程",
+        "renameSavedTo": "VariableID:563:2885",
+        "return": "BACK",
+        "open": "264:2807",
+        "day": "Day 3"
+      },
+      {
+        "entry": "264:3075",
+        "active": "五一北京行程",
+        "selected": "杭州两天慢旅行",
+        "renameSavedTo": "VariableID:983:2816",
+        "return": "BACK",
+        "open": "264:2807",
+        "day": "Day 1"
+      },
+      {
+        "entry": "264:3066",
+        "active": "杭州两天慢旅行",
+        "selected": "五一北京行程",
+        "renameSavedTo": "VariableID:563:2885",
+        "return": "BACK",
+        "open": "264:2807",
+        "day": "Day 3"
+      },
+      {
+        "entry": "264:3075",
+        "active": "杭州两天慢旅行",
+        "selected": "杭州两天慢旅行",
+        "renameSavedTo": "VariableID:983:2816",
+        "return": "BACK",
+        "open": "264:2807",
+        "day": "Day 1"
+      },
+      {
+        "entry": "7:697",
+        "active": "五一北京行程",
+        "selected": "五一北京行程",
+        "renameSavedTo": "VariableID:563:2885",
+        "return": "BACK",
+        "open": "6:3271",
+        "day": "Day 3"
+      },
+      {
+        "entry": "7:715",
+        "active": "五一北京行程",
+        "selected": "杭州两天慢旅行",
+        "renameSavedTo": "VariableID:983:2816",
+        "return": "BACK",
+        "open": "6:3271",
+        "day": "Day 1"
+      },
+      {
+        "entry": "7:697",
+        "active": "杭州两天慢旅行",
+        "selected": "五一北京行程",
+        "renameSavedTo": "VariableID:563:2885",
+        "return": "BACK",
+        "open": "6:3271",
+        "day": "Day 3"
+      },
+      {
+        "entry": "7:715",
+        "active": "杭州两天慢旅行",
+        "selected": "杭州两天慢旅行",
+        "renameSavedTo": "VariableID:983:2816",
+        "return": "BACK",
+        "open": "6:3271",
+        "day": "Day 1"
+      }
+    ],
+    "method": "Live prototype reaction data replayed with both trip selections; no demo clicks."
+  },
+  "remainingParity": [
+    "A_NEW shows an existing named four-day Beijing sample in the prototype. The same entry in Kotlin opens a blank name and destination, one day, and disabled Create.",
+    "Cover and sharing transitions from the trip menu require independent parity coverage."
+  ],
+  "screenshots": {
+    "root": {
+      "file": "l06-root-bf4b1050.png",
+      "sha256": "55f0afdb9052df5d80625884ca33412ea8f01b8d992eca96140ec2b881d787d8"
+    },
+    "beijing-menu": {
+      "file": "l06-beijing-menu-bf4b1050.png",
+      "sha256": "7d8920b5b223075702d92e4b50d25fd09cb63aa3c7e0cc097c82c31220c0cc0a"
+    },
+    "hangzhou-menu": {
+      "file": "l06-hangzhou-menu-bf4b1050.png",
+      "sha256": "fe6d8187edf619fa6dda083d30ec28595fee6b9caab1f11e8b89f25fd1ecf112"
+    },
+    "hangzhou-day1": {
+      "file": "l06-hangzhou-day1-bf4b1050.png",
+      "sha256": "b53c7d6671e12bfae8170ad082d306711a039fdf19d8f8b8e9c3b780154ce913"
+    },
+    "new-empty": {
+      "file": "l06-new-empty-bf4b1050.png",
+      "sha256": "6ca900d950319387892e8c69f7ce38ba1fce3a0ecf349baf81f8cbbeb9c8b0e0"
+    },
+    "renamed-menu": {
+      "file": "l06-renamed-menu-bf4b1050.png",
+      "sha256": "393dcd736a70397946384de2af96401f9a3b5c014bbcc1267b135d4cf2c48922"
+    },
+    "renamed-opened": {
+      "file": "l06-renamed-opened-bf4b1050.png",
+      "sha256": "3ad59e5dd413c66b68628d3007d4e428214d02598e1aeb292ade7e46a7af61c9"
+    }
+  }
+}

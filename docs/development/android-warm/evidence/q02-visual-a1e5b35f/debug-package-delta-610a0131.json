@@ -1,0 +1,9 @@
+{
+  "oldApkSha256": "6540dbb44e7d9541b76e12eb86ca0cabdb72c82fe663e4e96c86a91b7d91fa90",
+  "newApkSha256": "a051d2a49ebafb35e2d9a15516224acad6d41489419c1a0d87fcdb3ac4b0ac05",
+  "changedEntries": [
+    "res/xml/network.xml"
+  ],
+  "newSourceCommit": "d91b80c19a0a9f2915c7558a4e06decb786cd107",
+  "allDexAssetsAndOtherResourcesIdentical": true
+}

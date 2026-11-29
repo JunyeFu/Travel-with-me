@@ -1,0 +1,18 @@
+{
+  "apkSha256": "38ba99f081fc928738ac0f83e79b93f7361cf5bd1bed9cdf8a0618fe27e89c92",
+  "testApkSha256": "58147d786727671ceef275c3dda41666027b0d836c30534018ecb8c55297a0d7",
+  "device": "TravelQa90Api35 Android 15",
+  "probes": {},
+  "importRoute": {
+    "modelCleared": true,
+    "committedCityKept": true,
+    "unsavedCityDiscarded": true,
+    "guideTextKept": true,
+    "returnedToLibraryImport": true,
+    "imageSha256": "300bad7941f57db5e5003852ef7f75c3a0a2b13d85aa24cf6d1fcc010f583652"
+  },
+  "normalRouteExceptions": {},
+  "originalPackagesRestored": true,
+  "originalDirectoriesRestored": true,
+  "originalFontScaleRestored": true
+}

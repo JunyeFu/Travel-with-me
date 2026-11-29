@@ -1,0 +1,32 @@
+{
+  "frame": "279:8436",
+  "row": "933:7593",
+  "labels": [
+    {
+      "characters": "管理当前行程"
+    }
+  ],
+  "sameComponent": true,
+  "sourceReactionsMatch": true,
+  "managementReturn": [
+    "BACK"
+  ],
+  "target": [
+    "675:6656"
+  ],
+  "importTarget": [
+    "279:8485"
+  ],
+  "libraryTarget": [
+    "279:8520"
+  ],
+  "order": [
+    "行程身份",
+    "行程设置项",
+    "Action/A_SETTINGS_LIBRARY.manageCurrent",
+    "探索",
+    "Action/A_SETTINGS.agent",
+    "Action/A_SETTINGS.display"
+  ],
+  "boundWithinFrame": true
+}

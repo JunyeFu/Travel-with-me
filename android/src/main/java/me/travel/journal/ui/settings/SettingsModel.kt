@@ -41,7 +41,8 @@ data class SettingsSource(val route: String, val tripId: String? = null, val day
     val conversationId: String? = null, val runId: String? = null)
 data class NameDraft(val original: String?, val value: String)
 enum class TestPhase { Idle, Running, NotConfigured, NeedsInput, Ready, Cancelled, Failed }
-data class ServiceTest(val provider: Provider, val phase: TestPhase, val message: String, val modelId: String? = null)
+data class ServiceTest(val provider: Provider, val phase: TestPhase, val message: String, val modelId: String? = null,
+    val resultDetail: String? = null)
 
 fun providerLabel(provider: Provider) = when (provider) {
     Provider.DeepSeek -> "DeepSeek"; Provider.AMapWeb -> "高德 Web 服务"; Provider.AMapSdk -> "高德 Android 地图"
@@ -55,6 +56,7 @@ private fun sdkTestResult(result: AmapSdkAuthorization): ServiceTest {
         is AmapSdkAuthorization.Unavailable -> when (result.state) {
             AmapSdkState.NotConfigured, AmapSdkState.RequiresConfiguration -> status(TestPhase.NotConfigured, "请填写可用的 Android SDK Key。")
             AmapSdkState.PrivacyRequired -> status(TestPhase.NeedsInput, "请先确认高德地图隐私说明。")
+            AmapSdkState.Offline -> status(TestPhase.NeedsInput, "仅离线使用，高德 SDK 验证已暂停。")
             AmapSdkState.RestartRequired -> status(TestPhase.Failed, "Android SDK Key 已更换，请重启应用后验证。")
             else -> status(TestPhase.Failed, "无法发起 Android SDK Key 验证。")
         }
@@ -305,8 +307,11 @@ class SettingsViewModel(
                         if (current() && test.modelId == selectedModel) when (event) {
                             DeepSeekEvent.NotConfigured -> test = ServiceTest(provider, TestPhase.NotConfigured, "DeepSeek未配置", selectedModel)
                             is DeepSeekEvent.Failed -> test = ServiceTest(provider, TestPhase.Failed, "DeepSeek ${event.kind}：${event.reason}", selectedModel)
-                            is DeepSeekEvent.Completed -> test = ServiceTest(provider, TestPhase.Ready, "DeepSeek连接成功，完整响应已接收" +
-                                if (event.model.isNotBlank()) "，返回型号：${event.model}" else "", selectedModel)
+                            is DeepSeekEvent.Completed -> {
+                                val detail = event.model.takeIf(String::isNotBlank)?.let { "返回型号：$it" }
+                                test = ServiceTest(provider, TestPhase.Ready, "DeepSeek连接成功，完整响应已接收" +
+                                    (detail?.let { "，$it" } ?: ""), selectedModel, resultDetail = detail)
+                            }
                             else -> Unit
                         }
                     }
@@ -314,7 +319,10 @@ class SettingsViewModel(
                 val result = amap.suggestPlaces(AmapPlaceInput(query))
                 ensureActive()
                 if (current()) test = when (result) {
-                    is AmapResult.Ready -> ServiceTest(provider, TestPhase.Ready, "高德Web连接成功，返回${result.value.size}个候选")
+                    is AmapResult.Ready -> {
+                        val detail = "返回 ${result.value.size} 个候选"
+                        ServiceTest(provider, TestPhase.Ready, "高德Web连接成功，$detail", resultDetail = detail)
+                    }
                     AmapResult.NotConfigured -> ServiceTest(provider, TestPhase.NotConfigured, "高德Web未配置")
                     AmapResult.Cancelled -> ServiceTest(provider, TestPhase.Cancelled, "高德Web查询已取消")
                     is AmapResult.Failed -> ServiceTest(provider, TestPhase.Failed, "高德Web ${result.code.orEmpty()}：${result.reason}")

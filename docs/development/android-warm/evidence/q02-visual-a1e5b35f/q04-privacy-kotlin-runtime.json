@@ -1,0 +1,72 @@
+{
+  "mode": "isolated Android 15 debug, sample policy asset",
+  "apks": {
+    "qa-v1": "6e46be82276cdc38f768f23546a4f808e9b083b8a6230729e0a56a3fcdf94a20",
+    "qa-v2": "e9d9f5c1a10c9a5a92cd249b001b8079abf37da72086a0167744d0c2d58af4b6",
+    "standard": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4"
+  },
+  "stages": {
+    "01-first-launch": "应用隐私政策",
+    "02-local-policy": "版本 qa-v1",
+    "03-back-still-awaits": "同意并继续",
+    "04-offline-map-blocked": "仅离线使用，高德地图已暂停",
+    "05-offline-cold-export": "长图预览",
+    "06-policy-back-to-offline": "查看政策并重新选择",
+    "07-opt-in-returns-settings": "已同意应用隐私政策",
+    "08-withdraw-cancel-keeps-grant": "已同意应用隐私政策",
+    "09-sdk-still-separate": "高德地图隐私说明",
+    "10-withdraw-applies-offline": "查看政策并重新选择",
+    "11-cold-withdraw-kept": "仅离线使用，高德地图已暂停",
+    "12-updated-policy-prompts": "隐私政策已更新",
+    "13-app-accept-keeps-sdk-denial": "高德地图已关闭",
+    "14-v2-grant-kept": "已同意应用隐私政策",
+    "15-standard-debug-no-test-policy": true
+  },
+  "originalRestored": true,
+  "builds": {
+    "debugApplyAssets": "assembleDebug --offline --max-workers=2 with -PappPrivacyAssets",
+    "sharedPayloads": 371,
+    "unsignedReleaseSha256": "3b08e3d4cec04f6d0f44dfc4d84376c11fefb8ea1ae9b784133ac70b280582bc",
+    "releaseTasks": [
+      "assembleRelease",
+      "lintVitalRelease"
+    ]
+  },
+  "scope": "API 35 emulator; sample policy versions and an unregistered SDK key. No real vendor authorization was submitted. Release is unsigned and has no policy asset.",
+  "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=1048-7854",
+  "screenshots": [
+    "q04-app-privacy-01-first-launch.png",
+    "q04-app-privacy-04-offline-map-blocked.png",
+    "q04-app-privacy-10-withdraw-applies-offline.png",
+    "q04-app-privacy-12-updated-policy-prompts.png"
+  ],
+  "figmaReselectReadback": {
+    "frame": "1049:7922",
+    "parent": "1048:7854",
+    "x": 70,
+    "y": 4150,
+    "paths": [
+      {
+        "id": "1048:7986",
+        "to": "1049:7922"
+      },
+      {
+        "id": "1049:7931",
+        "to": "1048:7903"
+      },
+      {
+        "id": "1049:7932",
+        "to": "1048:7951"
+      },
+      {
+        "id": "1049:7933",
+        "to": "1048:7974"
+      },
+      {
+        "id": "1049:7934",
+        "to": "1048:7974"
+      }
+    ],
+    "policyBack": "BACK"
+  }
+}

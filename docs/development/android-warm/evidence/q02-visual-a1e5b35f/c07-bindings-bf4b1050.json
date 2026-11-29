@@ -1,0 +1,1403 @@
+{
+  "source": "6c66854eb0fbb762f3402c130626f92341f4a128",
+  "apkSha256": "bf4b105082766ec8d9f458923f8a3b1e48f65a8f52259e9ece86e3e8c8ad7d91",
+  "profile": "API 35 / 360dp / 100%",
+  "fixture": "controlled local fixture",
+  "checks": {
+    "C07.history": {
+      "sourceControl": "会话历史",
+      "expectedTarget": "A_HISTORY",
+      "observed": [
+        "新建会话"
+      ],
+      "passed": true
+    },
+    "C07.settings": {
+      "sourceControl": "助手设置",
+      "expectedTarget": "P09",
+      "observed": [
+        "保存设置"
+      ],
+      "passed": true
+    },
+    "C07.context": {
+      "sourceControl": "工作目标",
+      "expectedTarget": "H01",
+      "observed": "工作目标打开选择层，取消后保留原行程和日期",
+      "passed": true
+    },
+    "C07.attach": {
+      "sourceControl": "添加内容",
+      "expectedTarget": "A_ATTACH",
+      "observed": "添加内容 → 行程文本 → 添加内容 → 原会话",
+      "passed": true
+    },
+    "C07.nav.trip": {
+      "sourceControl": "行程",
+      "expectedTarget": "H01",
+      "observed": [
+        "打开地图",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.nav.map": {
+      "sourceControl": "地图",
+      "expectedTarget": "M02",
+      "observed": [
+        "路线",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.nav.explore": {
+      "sourceControl": "探索",
+      "expectedTarget": "C07",
+      "observed": [
+        "输入消息",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.nav.library": {
+      "sourceControl": "行程库",
+      "expectedTarget": "L06",
+      "observed": [
+        "导入行程",
+        "返回同一会话"
+      ],
+      "passed": true
+    },
+    "C07.send": {
+      "sourceControl": "发送",
+      "expectedTarget": "R08",
+      "observed": "空草稿时发送按钮的可访问语义禁用",
+      "passed": false
+    },
+    "C07.input": {
+      "sourceControl": "输入消息",
+      "expectedTarget": "A_COMPOSE",
+      "observed": "点正文输入框打开系统键盘，收起后保留未发送文字",
+      "passed": true
+    },
+    "C07.adjust": {
+      "sourceControl": "调整安排",
+      "expectedTarget": "A_ADJUST",
+      "observed": "打开调整草稿，从可见返回按钮回到原草稿",
+      "passed": true
+    },
+    "C07.photo": {
+      "sourceControl": "选草稿封面",
+      "expectedTarget": "A_PHOTO",
+      "observed": "草稿封面打开真实相片选择器，取消回原会话",
+      "passed": true
+    },
+    "C07.create": {
+      "sourceControl": "采用草稿",
+      "expectedTarget": "H01",
+      "observed": "显示确认页，真实入库一次，再通过结果卡打开对应行程",
+      "passed": true
+    }
+  },
+  "counts": {
+    "passed": 12,
+    "totalOriginalControls": 13
+  },
+  "normalUiFixture": [
+    "public Beijing demo",
+    "synthetic conversation",
+    "sample draft persisted as a completed tool receipt and adopted only into isolated emulator data"
+  ],
+  "controlledRunner": {
+    "phase": "explore",
+    "status": "passed",
+    "count": 44,
+    "passed": 44,
+    "checks": [
+      {
+        "id": "A04-transcript-excludes-protocol-and-reasoning",
+        "passed": true
+      },
+      {
+        "id": "A04-card-after-originating-call-once",
+        "passed": true
+      },
+      {
+        "id": "A04-stream-only-receiving-no-duplicate",
+        "passed": true
+      },
+      {
+        "id": "A04-assessment-uses-actual-seconds-array",
+        "passed": true
+      },
+      {
+        "id": "A04-stale-assessment-hides-completion",
+        "passed": true
+      },
+      {
+        "id": "A04-assessment-failure-retains-reason",
+        "passed": true
+      },
+      {
+        "id": "A04-json-null-avatar-is-absent",
+        "passed": true
+      },
+      {
+        "id": "A04-finite-native-labels",
+        "passed": true
+      },
+      {
+        "id": "A04-draft-renders-actual-day-count",
+        "passed": true
+      },
+      {
+        "id": "A04-unverified-navigation-not-launched",
+        "passed": true
+      },
+      {
+        "id": "A04-custom-detail-keeps-actual-name-and-value",
+        "passed": true
+      },
+      {
+        "id": "A04-configuration-keeps-actual-provider-and-state",
+        "passed": true
+      },
+      {
+        "id": "A04-unknown-tool-is-not-displayed-as-waiting",
+        "passed": true
+      },
+      {
+        "id": "A04-bind-does-not-create-conversation",
+        "passed": true
+      },
+      {
+        "id": "A04-no-target-does-not-send-or-default-global",
+        "passed": true
+      },
+      {
+        "id": "A04-private-long-input-restored-not-a-bundle",
+        "passed": true
+      },
+      {
+        "id": "A04-send-does-not-erase-new-input",
+        "passed": true
+      },
+      {
+        "id": "A04-unconfigured-send-retains-real-failure",
+        "passed": true
+      },
+      {
+        "id": "A04-actual-prepared-card-does-not-create-trip",
+        "passed": true
+      },
+      {
+        "id": "A04-retained-receipt-blocks-host-reload-and-duplicate",
+        "passed": true
+      },
+      {
+        "id": "A04-actual-draft-adoption-updates-one-trip",
+        "passed": true
+      },
+      {
+        "id": "A04-adopted-card-cannot-replay",
+        "passed": true
+      },
+      {
+        "id": "A04-file-card-opens-real-core",
+        "passed": true
+      },
+      {
+        "id": "A04-save-card-uses-real-private-io-and-receipt",
+        "passed": true
+      },
+      {
+        "id": "A04-departed-page-does-not-launch-claimed-request",
+        "passed": true
+      },
+      {
+        "id": "A04-media-result-saved-before-close-failure",
+        "passed": true
+      },
+      {
+        "id": "A04-media-retry-only-closes-after-saved-receipt",
+        "passed": true
+      },
+      {
+        "id": "A04-attachment-tap-returns-only-its-own-photo-request",
+        "passed": true
+      },
+      {
+        "id": "A04-attachment-host-leaves-picker-request-recoverable",
+        "passed": true
+      },
+      {
+        "id": "A04-attachment-restores-only-original-request",
+        "passed": true
+      },
+      {
+        "id": "A04-attachment-cancel-retains-panel-and-visible-conversation",
+        "passed": true
+      },
+      {
+        "id": "A04-attachment-early-dismissal-cancels-only-that-launch",
+        "passed": true
+      },
+      {
+        "id": "A04-old-card-cannot-act-in-another-conversation",
+        "passed": true
+      },
+      {
+        "id": "A04-failed-guide-receipt-closes-host-with-reason",
+        "passed": true
+      },
+      {
+        "id": "A04-controlled-c03-produces-real-candidate-not-core",
+        "passed": true
+      },
+      {
+        "id": "A04-assessment-card-from-real-service-without-write",
+        "passed": true
+      },
+      {
+        "id": "A04-stream-reveals-graphemes-with-30ms-stagger-and-90ms-clarity",
+        "passed": true
+      },
+      {
+        "id": "A04-assistant-emphasis-preserves-newlines-emoji-and-literal-stars",
+        "passed": true
+      },
+      {
+        "id": "A04-assistant-stream-emphasis-does-not-show-split-delimiters",
+        "passed": true
+      },
+      {
+        "id": "A04-assistant-emphasis-preserves-literal-examples",
+        "passed": true
+      },
+      {
+        "id": "A04-assistant-emphasis-revision-keeps-reading-position",
+        "passed": true
+      },
+      {
+        "id": "A04-assistant-emphasis-keeps-reveal-annotation-on-the-display-grapheme",
+        "passed": true
+      },
+      {
+        "id": "A04-real-runner-stream-reaches-visible-projection",
+        "passed": true
+      },
+      {
+        "id": "A04-vm-stop-cancels-stream-and-keeps-saved-user-message",
+        "passed": true
+      }
+    ]
+  },
+  "testApkSha256": "cddaf2589119f2779a3d1add0e8b989b1a72cde3135a46c1160a3f4681448b85",
+  "providerLiveRun": "pending same candidate with device receipt",
+  "originalRestored": true,
+  "figma": {
+    "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+    "original": {
+      "id": "7:809",
+      "name": "C07 · 探索·创建行程",
+      "children": [
+        {
+          "id": "7:812",
+          "name": "Action/C07.history",
+          "r": [
+            [
+              [
+                "NODE",
+                "7:2036",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "7:819",
+          "name": "Action/C07.settings",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "7:1130",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "7:871",
+          "name": "Action/C07.attach",
+          "r": [
+            [
+              [
+                "NODE",
+                "7:2108",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "7:878",
+          "name": "Action/C07.input",
+          "r": [
+            [
+              [
+                "NODE",
+                "7:2133",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "7:880",
+          "name": "Action/C07.send",
+          "r": [
+            [
+              [
+                "NODE",
+                "7:956",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "I7:887;58016:37265",
+          "name": "Action/C07.nav.trip",
+          "r": [
+            [
+              [
+                "NODE",
+                "6:3271",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "I7:887;58016:37266",
+          "name": "Action/C07.nav.map",
+          "r": [
+            [
+              [
+                "NODE",
+                "6:3499",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "I7:887;58016:37267",
+          "name": "Action/C07.nav.explore",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "I7:887;58016:37268",
+          "name": "Action/C07.nav.library",
+          "r": [
+            [
+              [
+                "NODE",
+                "7:681",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "14:1430",
+          "name": "Action/C07.context",
+          "r": [
+            [
+              [
+                "NODE",
+                "6:3271",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "7:852",
+          "name": "Action/C07.photo",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "7:1424",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "7:858",
+          "name": "Action/C07.create",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "6:3271",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "7:864",
+          "name": "Action/C07.adjust",
+          "r": [
+            [
+              [
+                "NODE",
+                "7:2067",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "warm": {
+      "id": "264:2984",
+      "name": "C07 · 探索·创建行程",
+      "children": [
+        {
+          "id": "264:2987",
+          "name": "Action/C07.history",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "279:5540",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "264:2988",
+          "name": "Action/C07.settings",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "279:3932",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "264:2993",
+          "name": "Action/C07.input",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "264:2995",
+          "name": "Action/C07.send",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "264:2997",
+          "name": "Action/C07.context",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "335:6077",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "264:3027",
+          "name": "Action/C07.photo",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "279:4134",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "264:3049",
+          "name": "Action/C07.create",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "264:2807",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "264:3050",
+          "name": "Action/C07.adjust",
+          "r": [
+            [
+              [
+                "NODE",
+                "279:5667",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "268:3315",
+          "name": "Hit/底栏/行程",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "264:2807",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "268:3316",
+          "name": "Hit/底栏/地图",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "268:3318",
+          "name": "Hit/底栏/行程库",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "264:3051",
+                "NAVIGATE"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "713:7170",
+          "name": "Action/C07.send",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "713:7248",
+          "name": "系统键盘/示例输入",
+          "r": [
+            [
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ],
+              [
+                "CONDITIONAL",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "713:7250",
+          "name": "系统/收起键盘",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "713:7252",
+          "name": "收起键盘",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "718:2818",
+          "name": "入口/添加内容",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "279:5704",
+                "OVERLAY"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "718:2821",
+          "name": "入口/添加内容",
+          "r": [
+            [
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "SET_VARIABLE",
+                null,
+                null
+              ],
+              [
+                "NODE",
+                "279:5704",
+                "OVERLAY"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    "related": [
+      {
+        "id": "335:6077",
+        "name": "A_TARGET · 选择工作目标",
+        "text": [
+          "选择工作目标",
+          "五一北京行程",
+          "杭州两天慢旅行",
+          "暂不关联行程"
+        ]
+      },
+      {
+        "id": "279:5704",
+        "name": "A_ATTACH · 添加内容",
+        "text": [
+          "添加内容",
+          "照片",
+          "行程文本",
+          "取消"
+        ]
+      },
+      {
+        "id": "709:7163",
+        "name": "A_ATTACH_TEXT · 行程文本",
+        "text": [
+          "行程文本",
+          "输入或粘贴行程文本",
+          "",
+          "放入消息"
+        ]
+      },
+      {
+        "id": "279:5667",
+        "name": "A_ADJUST · 调整草稿",
+        "text": [
+          "调整草稿",
+          "北京四日慢旅行",
+          "北京 · 4天 · 16个地点",
+          "Day 1 · 天坛与老城"
+        ]
+      },
+      {
+        "id": "279:4134",
+        "name": "A_PHOTO · 选择封面",
+        "text": [
+          "选择封面",
+          "天坛",
+          "水岸",
+          "从系统选择照片"
+        ]
+      },
+      {
+        "id": "279:5540",
+        "name": "A_HISTORY · 会话历史",
+        "text": [
+          "会话历史",
+          "搜索会话",
+          "置顶",
+          "14:28"
+        ]
+      },
+      {
+        "id": "279:3932",
+        "name": "P09 · 探索·助手设置",
+        "text": [
+          "助手设置",
+          "保存设置",
+          "助手",
+          "更换头像"
+        ]
+      }
+    ],
+    "method": "Figma live node and action readback; no demonstration-mode taps"
+  },
+  "parityFindings": [
+    {
+      "control": "C07.context",
+      "prototype": "Warm design opens A_TARGET as a separate frame starting at trip selection. Original frame points to H01.",
+      "kotlin": "One work-target dialog displays the selected trip and its dates and has a separate Apply step. Day selection then Cancel preserved the original target."
+    },
+    {
+      "control": "C07.send",
+      "prototype": "Warm design has conditional branches to the target-needed prompt and the sample R08 result.",
+      "kotlin": "Presentation depends on the actual run. Empty compose is unavailable, while the controlled transport separately exercised send, stream and stop."
+    },
+    {
+      "control": "C07.photo / C07.create",
+      "prototype": "Warm draft shortcuts link directly to the cover or trip frame.",
+      "kotlin": "The relevant operation card exposes a second explicit action before the native host. Adoption writes only after confirmation."
+    }
+  ],
+  "screenshots": {
+    "work-target": {
+      "file": "c07-work-target-bf4b1050.png",
+      "sha256": "1137a1d2a7b1565eff5fb9bebd3cf76a3d019aa2488bac1eb31fabf8396b18b5"
+    },
+    "attachment-text": {
+      "file": "c07-attachment-text-bf4b1050.png",
+      "sha256": "2fc4f40a8bd0b7f9aee1f80a6c1fc4d7522db1c0e246c8df79793560a8bce98b"
+    },
+    "real-keyboard": {
+      "file": "c07-real-keyboard-bf4b1050.png",
+      "sha256": "aaf2f9b78494f7b4adc1647fff8df5e863d67251048543484058a9d2222789b9"
+    },
+    "draft-adjust": {
+      "file": "c07-draft-adjust-bf4b1050.png",
+      "sha256": "9b55341bf5d1e81a456939f359aa37b1a0255cb9dec588f5b9350957c061e96d"
+    },
+    "draft-cover-android-picker": {
+      "file": "c07-draft-cover-android-picker-bf4b1050.png",
+      "sha256": "f3cc55a1a3e3c4946b5bf531f35b1c6c56004556d09308ddee4cf3e0709f200a"
+    },
+    "draft-adoption-confirmation": {
+      "file": "c07-draft-adoption-confirmation-bf4b1050.png",
+      "sha256": "18a11c61f00adaea811cd1e0df8763da44829481007fc295436c56e414961662"
+    },
+    "adopted-trip": {
+      "file": "c07-adopted-trip-bf4b1050.png",
+      "sha256": "f8970c7c941fc1105f58336afe33043d09a32505273bd9785acadcddc1e81501"
+    }
+  }
+}

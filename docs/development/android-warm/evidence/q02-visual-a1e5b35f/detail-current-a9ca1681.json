@@ -1,0 +1,305 @@
+{
+  "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+  "apkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+  "profile": "API 35 / 360dp / 100%",
+  "checks": {
+    "D_SHOW.back": {
+      "destination": "H01",
+      "dayRetained": "Day 3"
+    },
+    "D_SHOW.edit": {
+      "destination": "E04",
+      "returnedToSameActivity": true
+    },
+    "D_SHOW.location": {
+      "destination": "M02",
+      "returnedToSameActivity": true,
+      "sdkConfigured": false
+    },
+    "D_SHOW.custom1": {
+      "destination": "D_EDIT",
+      "correctFields": true
+    },
+    "D_EDIT.name": {
+      "destination": "A_CUSTOM",
+      "correctRowRetained": true
+    },
+    "D_EDIT.value": {
+      "destination": "A_CUSTOM",
+      "correctRowRetained": true
+    },
+    "D_EDIT.icon": {
+      "destination": "A_ICONS",
+      "returnsInline": true
+    },
+    "D_EDIT.blank": {
+      "destination": "D_SHOW",
+      "fieldsCollapsed": true
+    },
+    "D_EDIT.back": {
+      "destination": "D_SHOW",
+      "correctActivityRetained": true
+    },
+    "D_EDIT.edit": {
+      "destination": "E04",
+      "returnedToSameActivity": true
+    },
+    "D_EDIT.location": {
+      "destination": "M02",
+      "returnedToSameActivity": true,
+      "sdkConfigured": false
+    },
+    "D_SHOW.custom2": {
+      "destination": "A_CUSTOM",
+      "secondRowIdentified": true
+    },
+    "D_SHOW.add": {
+      "destination": "A_ICONS",
+      "cancelReturnsToDetail": true
+    },
+    "D_EDIT.add": {
+      "destination": "A_ICONS",
+      "existingRowsPreserved": true
+    },
+    "cancelAndReturn": {
+      "presentationRowsPreserved": true,
+      "workspacePreserved": true
+    }
+  },
+  "originalRestored": true,
+  "contractCoverage": {
+    "passed": 14,
+    "total": 14
+  },
+  "extra": {
+    "third": {
+      "threeIndependentRows": true,
+      "iconId": "ticket",
+      "coreIdentical": true
+    },
+    "mapCaller": {
+      "returnsToMap": true,
+      "dateAndSelectedPlacePreserved": true,
+      "sdkMode": "not configured"
+    },
+    "stayCaller": {
+      "returnsToStay": true,
+      "day": "Day 3",
+      "position": "1/6"
+    }
+  },
+  "figma": {
+    "controls": [
+      {
+        "id": "279:3561",
+        "name": "D_EDIT · 地点详情·一条自定义编辑态",
+        "targets": [
+          "279:3617"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3563",
+        "name": "Action/D_EDIT.back",
+        "targets": [
+          "279:3617"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3565",
+        "name": "Action/D_EDIT.edit",
+        "targets": [
+          "279:3669"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3572",
+        "name": "Action/D_EDIT.location",
+        "targets": [
+          "290:5757",
+          "264:2930"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3603",
+        "name": "Action/D_EDIT.name",
+        "targets": [
+          "279:4175"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3608",
+        "name": "Action/D_EDIT.value",
+        "targets": [
+          "279:4175"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3615",
+        "name": "Action/D_EDIT.icon",
+        "targets": [
+          "279:4154"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3616",
+        "name": "Action/D_EDIT.add",
+        "targets": [
+          "279:4154"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3619",
+        "name": "Action/D_SHOW.back",
+        "targets": [
+          "264:2807",
+          "264:2930",
+          "BACK"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3621",
+        "name": "Action/D_SHOW.edit",
+        "targets": [
+          "279:3669"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3628",
+        "name": "Action/D_SHOW.location",
+        "targets": [
+          "290:5757",
+          "264:2930"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3652",
+        "name": "Action/D_SHOW.custom1",
+        "targets": [
+          "279:3561"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3660",
+        "name": "Action/D_SHOW.custom2",
+        "targets": [
+          "279:4175"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3668",
+        "name": "Action/D_SHOW.add",
+        "targets": [
+          "279:4154"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      },
+      {
+        "id": "279:3816",
+        "name": "Action/S05.nextPlace",
+        "targets": [
+          "279:3617"
+        ],
+        "triggers": [
+          "ON_CLICK"
+        ]
+      }
+    ],
+    "detailBack": {
+      "branches": [
+        {
+          "source": "H01",
+          "route": [
+            "264:2807"
+          ],
+          "restoresSource": false
+        },
+        {
+          "source": "M02",
+          "route": [
+            "264:2930"
+          ],
+          "restoresSource": false
+        },
+        {
+          "source": "qa-detail-date",
+          "route": [
+            "BACK"
+          ],
+          "restoresSource": false
+        },
+        {
+          "source": "S05",
+          "route": [
+            "BACK"
+          ],
+          "restoresSource": true
+        }
+      ],
+      "inputs": [
+        "\"S05\""
+      ]
+    },
+    "inspection": "Current Figma reaction readback"
+  },
+  "publishedTestApk": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261129-15e35e4",
+  "scope": "Android 15 default system size, Beijing demo and synthetic presentation rows. Map without configured SDK. No live map claim.",
+  "screenshots": {
+    "two-fields": {
+      "file": "detail-current-two-fields.png",
+      "sha256": "5a30d097fce70f0188753276199debb2f822131f51cc12b153448e8a6ff72ffa"
+    },
+    "third-added": {
+      "file": "detail-current-third-added.png",
+      "sha256": "11da37dac5e928c5cf7bdc76b256e45e381300b2a51da99845a9b95a1ff68904"
+    },
+    "map-return": {
+      "file": "detail-current-map-return.png",
+      "sha256": "90fa50bb97f4093bfa64127bd48540215da5cc3b438c9801f6eb816f744b016f"
+    },
+    "stay-return": {
+      "file": "detail-current-stay-return.png",
+      "sha256": "2a8e5984797399b3af43d0c4ef8cbff6ca58f478c81da78a40ba6919dba03aa2"
+    }
+  }
+}

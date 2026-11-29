@@ -1,0 +1,1212 @@
+{
+  "source": "3cc8e38a5bb01d883da3435be7ed233880e502b2",
+  "apkSha256": "a1e5b35f0e31d9a40d65b1155ecd0b2ee57282da5dffb839859c9fcdb947eef6",
+  "device": "TravelQa90Api35 Android 15",
+  "profile": "360dp / system 100%",
+  "figma": {
+    "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+    "exportedFrames": 65
+  },
+  "actualEntries": 67,
+  "nativeScreenshotStates": 66,
+  "verifiedOriginalFilesByCollector": [
+    {
+      "group": "current_pages",
+      "entryObservations": 25,
+      "originalFilesRestored": true,
+      "collectorSourceField": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+      "initialUnmatchedMarkers": [
+        "A_MENU",
+        "A_ADD",
+        "A_TRIPMENU",
+        "P09"
+      ]
+    },
+    {
+      "group": "deep-entries",
+      "entryObservations": 13,
+      "originalFilesRestored": true,
+      "collectorSourceField": "3cc8e38a5bb01d883da3435be7ed233880e502b2",
+      "initialUnmatchedMarkers": []
+    },
+    {
+      "group": "deep_pages",
+      "entryObservations": 11,
+      "originalFilesRestored": true,
+      "collectorSourceField": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+      "initialUnmatchedMarkers": [
+        "A_APPOINTMENT",
+        "A_TIME"
+      ]
+    },
+    {
+      "group": "media-assessment-navigation_condition",
+      "entryObservations": 4,
+      "originalFilesRestored": true,
+      "collectorSourceField": "3cc8e38a5bb01d883da3435be7ed233880e502b2",
+      "initialUnmatchedMarkers": []
+    },
+    {
+      "group": "media-cover-compose-export-handoff",
+      "entryObservations": 10,
+      "originalFilesRestored": true,
+      "collectorSourceField": "3cc8e38a5bb01d883da3435be7ed233880e502b2",
+      "initialUnmatchedMarkers": []
+    },
+    {
+      "group": "pages_followup",
+      "entryObservations": 4,
+      "originalFilesRestored": true,
+      "collectorSourceField": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+      "initialUnmatchedMarkers": []
+    },
+    {
+      "group": "remaining-entries",
+      "entryObservations": 4,
+      "originalFilesRestored": true,
+      "collectorSourceField": "3cc8e38a5bb01d883da3435be7ed233880e502b2",
+      "initialUnmatchedMarkers": []
+    }
+  ],
+  "visualReview": "App surfaces side by side. Provider data, system input, and conditional frame identity are scoped per row.",
+  "states": [
+    {
+      "page": "H01",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "行程",
+        "screenshotSha256": "8f58ca43d1fef2187ff2c06130cf5719447dba50f34cb12fc229d10b8a6d2f10",
+        "screenshotName": "H01.png"
+      },
+      "state": "H01",
+      "classification": "同场景待补",
+      "observation": "封面、日期栏、时间线和底栏已见。原型固定时间和道路估时，实际示例仍按时段和未查交通。",
+      "figmaSnapshot": "H01.png",
+      "figmaSnapshotSha256": "ec22321dcdd8ac61704b75a1898c6c5b59c78ee05639a5ec351cfbfb9680478b",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "M02",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "路线",
+        "screenshotSha256": "b8c25e1a7288d46fff506429c5ab3864585f97e4667bd5fd4be6928b1a5146c3",
+        "screenshotName": "M02.png"
+      },
+      "state": "M02",
+      "classification": "同场景待补",
+      "observation": "背包浮在地图上及导航卡已核对。本次无 SDK 配置且选择 Day 1，原图地图为 Day 3。",
+      "figmaSnapshot": "M02.png",
+      "figmaSnapshotSha256": "5ce5d8d4c56f2e6896684612a0c04c644196fa62ad767c02c69b0ac8369c1013",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "D_EDIT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3561",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "地点详情",
+        "screenshotSha256": "34e7c87618ffcca17d76732e26a1b332db1c20f4be6782bb40613e78b95a0fc7",
+        "screenshotName": "D_EDIT.png"
+      },
+      "state": "D_EDIT",
+      "classification": "外观对照",
+      "observation": "已设时间、地图和两输入行的层级已看，内容字段焦点可见；夹具保留另一展示行。",
+      "figmaSnapshot": "D_EDIT.png",
+      "figmaSnapshotSha256": "f2396e777abb6be3ae7eda9b72e7bd0b976f43ed1618c526a8a1e96af9e4958d",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "D_SHOW",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3617",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "地点详情",
+        "screenshotSha256": "605e39a1e6bba211ec8869d4c8af7cea6012c1f0f0dfce50839b99776db1e07d",
+        "screenshotName": "D_SHOW.png"
+      },
+      "state": "D_SHOW",
+      "classification": "同场景待补",
+      "observation": "表头、地图和基础四行已核对。原型有两个自定义字段，本次基本入口夹具没有这两行。",
+      "figmaSnapshot": "D_SHOW.png",
+      "figmaSnapshotSha256": "f801c4c7d5e4a8a6523002f2ffbeb41eeb1568154201311a5fadd78b9a6a152e",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "E04",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "编辑地点",
+        "screenshotSha256": "4f668b28556c6e21802282f7468c8741c5013e35d9d859e066814826315b5401",
+        "screenshotName": "E04.png"
+      },
+      "state": "E04",
+      "classification": "已登记业务差异",
+      "observation": "字段和保存位置已核对。原型为已有时间与备注，实际默认未填；按 W-B01 保留活动顺序的其他操作。",
+      "figmaSnapshot": "E04.png",
+      "figmaSnapshotSha256": "0e3141c8a5c645be88a297c1130277114196a7e4328a9c4531a4e4f8f2268edf",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "S05",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "停留与交通",
+        "screenshotSha256": "507dc98e5ce424055bc04a3ed6877901c8ae388bf69c9df6194c1ed682e1e160",
+        "screenshotName": "S05.png"
+      },
+      "state": "S05",
+      "classification": "同场景待补",
+      "observation": "同一停留页的时长、预约、下一站和固定按钮已看，当前为第 1 项，原型第 2 项。",
+      "figmaSnapshot": "S05.png",
+      "figmaSnapshotSha256": "08cb14a4c3d9f679af50ce84a657d9ec1752c5f9fbb9ad4f49633196228b7639",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "T05",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "时间评估",
+        "screenshotSha256": "7026b1ead2ec1b7175d910f7f0ec98d491573096da261a5b18a1bc6323073307",
+        "screenshotName": "T05.png"
+      },
+      "state": "T05",
+      "classification": "同场景待补",
+      "observation": "共用封面与三卡可见。原型已完成当天设置，采集页处于资料待补。",
+      "figmaSnapshot": "T05.png",
+      "figmaSnapshotSha256": "caa2dbacd02fb010c7ae3b6c6d209dc86fee3f08686001ed50c142f595b271dd",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "L06",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "行程库",
+        "screenshotSha256": "24828db82c21181348fd74d594939bf94c70349b162882e2dff8e854199fa223",
+        "screenshotName": "L06.png"
+      },
+      "state": "L06",
+      "classification": "外观对照",
+      "observation": "行程卡缩略图、当前标志、更多及底栏主次已看。原图另有杭州行程。",
+      "figmaSnapshot": "L06.png",
+      "figmaSnapshotSha256": "e057f113f7a7c663e234b120e2fb5b4c022bd310c007ce2fe3f15a061653d065",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "C07",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "探索",
+        "screenshotSha256": "63828001974b70703c63fbf8b864b73d0d4080e59bfd87cd0a167e884cc89293",
+        "screenshotName": "C07.png"
+      },
+      "state": "C07",
+      "classification": "同场景待补",
+      "observation": "当前实拍空会话入口，原型展示含草稿的既有会话，不能据此认定草稿卡一致。",
+      "figmaSnapshot": "C07.png",
+      "figmaSnapshotSha256": "0554ddc000b104d57abe85b69f4412069178f7a24e84ee119ba66635aa8c8435",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "R08",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3080",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "探索",
+        "screenshotSha256": "19bee134ef6c255119ae5847495806aa71ab4d579caa4c4fdbdc5c4cf7b177a9",
+        "screenshotName": "R08.png"
+      },
+      "state": "R08",
+      "classification": "同场景待补",
+      "observation": "实拍文件卡须实际保存和分享，参考为时间充裕、当前为资料待补；长文件名、时间结果分别对照。",
+      "figmaSnapshot": "R08.png",
+      "figmaSnapshotSha256": "1d84a92d7b5b1d256003018a3f2a21943e207b71e5fcf269215dcf337e4a13ba",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "P09",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
+      "receipt": {
+        "group": "pages_followup",
+        "visibleMarker": "助手设置",
+        "screenshotSha256": "70b0bdd0bf0f59666479f1406d7675281f48bc085cb343de8ae7ee6dd9acd361",
+        "screenshotName": "P09.png"
+      },
+      "state": "P09",
+      "classification": "样式缺陷 #45",
+      "observation": "原型角色图标与名片标题并列；Android 头像用大字、姓名区偏高，服务入口与预览首屏也不同。",
+      "figmaSnapshot": "P09.png",
+      "figmaSnapshotSha256": "3ad5e92a8539a0d8e96bc9790540becc79ffe4e5bdcc448072df44b5319757f9",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "K10",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "服务配置",
+        "screenshotSha256": "b680f8ec3296410dd84869c5072ea0339a72d1e15fdc540ecb0891e550e91369",
+        "screenshotName": "K10.png"
+      },
+      "state": "K10",
+      "classification": "样式缺陷 #45",
+      "observation": "三个服务在原型为凭据框与临近操作，Android 截图则为高卡与独立动作，已配置数据亦不同。",
+      "figmaSnapshot": "K10.png",
+      "figmaSnapshotSha256": "603cfffa5d4c7145ab2f8f7dfa3a3aaf61e65f4e92a0429d73cad357bf06e5bb",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "X11",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4027",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "裁剪封面",
+        "screenshotSha256": "cca8887fd7d148ccc858d3e23ebe6dfa5ec5802856793048110e031d9492715c",
+        "screenshotName": "X11.png"
+      },
+      "state": "X11",
+      "classification": "外观对照",
+      "observation": "真实合成色块用于观察 18:7 阴影、网格、重置、尺规、滑块和预览。参考照片和实际图源不同。",
+      "figmaSnapshot": "X11.png",
+      "figmaSnapshotSha256": "3d312c3b64023d746d24bb3376865773658d30d96e58973f9efc07c14c801c4b",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "Y12",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4092",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "封面预览",
+        "screenshotSha256": "d188e74021b9e2f01b57b332f23182a927236b84806a57c4fe40a42b38fd3465",
+        "screenshotName": "Y12.png"
+      },
+      "state": "Y12",
+      "classification": "外观对照",
+      "observation": "共用封面与确认及再调整可见；实际图源与原型不同。",
+      "figmaSnapshot": "Y12.png",
+      "figmaSnapshotSha256": "f6242224024db77d15ec4fe5c82c63b5f3bf591cf55497c061cb17803fc742ae",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_SETTINGS",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "行程设置",
+        "screenshotSha256": "ad802dcf62322bcc99158017081e218e5042049f08a7b6649c5fcadae1d4794f",
+        "screenshotName": "A_SETTINGS.png"
+      },
+      "state": "A_SETTINGS",
+      "classification": "样式缺陷 #45",
+      "observation": "正常入口缺居中标题、图标和四操作分组，设置入口顺序与原型不同。",
+      "figmaSnapshot": "A_SETTINGS.png",
+      "figmaSnapshotSha256": "1b0f0bfd0bbbb3beaf2deb9374a25cb25d44fd03211e59552da49a2d740f16a1",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_PHOTO",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4134",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "选择封面",
+        "screenshotSha256": "f7102340a51c0a00f24a927d5f1fd833f0e1372fa9c112660a006f47a29e5af2",
+        "screenshotName": "A_PHOTO.png"
+      },
+      "state": "A_PHOTO",
+      "classification": "外观对照",
+      "observation": "实际 App 封面入口、居中标题和系统选择动作与原型同类。另有实际系统选择器回执。",
+      "figmaSnapshot": "A_PHOTO.png",
+      "figmaSnapshotSha256": "605803917c693fa44a21989e6985f23937a29d941afe48f80f916f79b49d76d6",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_ICONS",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4154",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "选择图标",
+        "screenshotSha256": "a0c0632f927dfed2ada3524534409012710bf41e09297790b0cc38b98fc58b99",
+        "screenshotName": "A_ICONS.png"
+      },
+      "state": "A_ICONS",
+      "classification": "外观对照",
+      "observation": "2×2 图标组、选择描边和勾可见。样例选中不同图标。",
+      "figmaSnapshot": "A_ICONS.png",
+      "figmaSnapshotSha256": "5e1a72c0e8bd4fe304389e3bbca2670d6d8ca8a88b7b40a2608b36976d3fae07",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_CUSTOM",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4175",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "自定义信息",
+        "screenshotSha256": "dc41646967cbc75fa2fdae0aa2c553d23560e118f7747d803f125d2132231c6d",
+        "screenshotName": "A_CUSTOM.png"
+      },
+      "state": "A_CUSTOM",
+      "classification": "同场景待补",
+      "observation": "标签、焦点圈和完成可见。图标与输入取自所选字段，系统输入法独立。",
+      "figmaSnapshot": "A_CUSTOM.png",
+      "figmaSnapshotSha256": "995f901066d615a55517377d5e473e1e6350c63da46803c01467dba34a1be687",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TEXT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "编辑名称",
+        "screenshotSha256": "77e15cf4dd3c82c93d1b6e7a3dddbe30ef13877d3141d1b6ec9b185396e0b50b",
+        "screenshotName": "A_TEXT.png"
+      },
+      "state": "A_TEXT",
+      "classification": "系统状态分开",
+      "observation": "原型和实际标题、完成及输入焦点一致可见。系统键盘独立。",
+      "figmaSnapshot": "A_TEXT.png",
+      "figmaSnapshotSha256": "9a5d9fa598fc9f025e7c14a251c55f69c511d85456d7dae19737f20a0ec8a56a",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_SEARCH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4365",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "搜索地点",
+        "screenshotSha256": "c36b847e2da0a49ceb6ade22c138e24eb3bba95b842c6c96b24443053693ada3",
+        "screenshotName": "A_SEARCH.png"
+      },
+      "state": "A_SEARCH",
+      "classification": "同场景待补",
+      "observation": "原图返回一个匹配地点与地图，实拍尚未联网查询，互不替代。",
+      "figmaSnapshot": "A_SEARCH.png",
+      "figmaSnapshotSha256": "22c550f03f7b41a79f5f59f5ffe24666e2f7aa1601ccb74c7a74c639dc733d09",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TIME",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4382",
+      "receipt": {
+        "group": "remaining-entries",
+        "visibleMarker": "日期与时间",
+        "screenshotSha256": "1dabeecad4939142675d86bdfb5cf8d05af31e944a2e40e8096572d75384b557",
+        "screenshotName": "A_TIME.png"
+      },
+      "state": "A_TIME",
+      "classification": "同场景待补",
+      "observation": "日期和起止两列已看。实际未选择，原型有已选时刻；不将禁用与已选画面混算。",
+      "figmaSnapshot": "A_TIME.png",
+      "figmaSnapshotSha256": "3ea34c8d377adf08285b9229c4512f86d359a81b9b5e9d1e1a214b7c6b53e985",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_APPOINTMENT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4891",
+      "receipt": {
+        "group": "remaining-entries",
+        "visibleMarker": "预约与固定时间",
+        "screenshotSha256": "f76ea1415fa359c33f53348c02766cf55b7d16575454ccee00228598e6f34d42",
+        "screenshotName": "A_APPOINTMENT.png"
+      },
+      "state": "A_APPOINTMENT",
+      "classification": "同场景待补",
+      "observation": "布局、固定时间开关与保存已看。原型已打开并选择时间，实际夹具未启用。",
+      "figmaSnapshot": "A_APPOINTMENT.png",
+      "figmaSnapshotSha256": "5dd9f16a7087f0be250937513092bed1683bd5d2c46d4b54b517b60c52d3dabc",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DAY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "当天设置",
+        "screenshotSha256": "924f4d98cf5864af42401165df4f1382d6b3384228f781f0782fccd716e03e16",
+        "screenshotName": "A_DAY.png"
+      },
+      "state": "A_DAY",
+      "classification": "同场景待补",
+      "observation": "起点与终点两组和底部确认已核对。原型的地点和日期已有值。",
+      "figmaSnapshot": "A_DAY.png",
+      "figmaSnapshotSha256": "63144ca6d757c588a83a436f6d0e109cb850253a21f029a488272ccd7771db3c",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DAYPLACE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "选择起点",
+        "screenshotSha256": "9ec22b35093b16cfaf7ad7a765df5fe9d16caf96f82ac11823291c3c722d1f72",
+        "screenshotName": "A_DAYPLACE.png"
+      },
+      "state": "A_DAYPLACE",
+      "classification": "同场景待补",
+      "observation": "真实输入焦点与候选入口已看。设备软键盘外观不与示意图画等号；候选和默认搜索框形态继续对照。",
+      "figmaSnapshot": "A_DAYPLACE.png",
+      "figmaSnapshotSha256": "b3fab66477d283e9b058324fe46b13cda38ffd97b7048250ef845dddfb6d032b",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TRANSPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "路段交通",
+        "screenshotSha256": "4ad3f96ab2b288bf047c3fa7a44df6e06dea079e7edb40432e45275cff16cce4",
+        "screenshotName": "A_TRANSPORT.png"
+      },
+      "state": "A_TRANSPORT",
+      "classification": "外观对照",
+      "observation": "两段卡与前后切换已核对。首段选择和估算值来自数据。",
+      "figmaSnapshot": "A_TRANSPORT.png",
+      "figmaSnapshotSha256": "511bd61d1db565e25ed7f60ac0fa3e7ec3f759bdc4391e7597da85e01614b859",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_RESULT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "receipt": {
+        "group": "media-assessment-navigation_condition",
+        "visibleMarker": "时间评估",
+        "screenshotSha256": "db789ab87327a4b50cbf3cba295fa91ae69d39a3aca3b6804e38a3fb548555dc",
+        "screenshotName": "A_RESULT.png"
+      },
+      "state": "A_RESULT",
+      "classification": "外观对照",
+      "observation": "时间充裕、三项指标、三行事项与返回已看。数值和可用的优化动作由当前样例决定。",
+      "figmaSnapshot": "A_RESULT.png",
+      "figmaSnapshotSha256": "27003b0d1e0c9cc7b893f6da6d9b0f12bb31cd48ae83a646c671d29fb266c9b8",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_NAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "高德路线",
+        "screenshotSha256": "2216ac56932722dc273c2589deb9802bb2182cc63e4997c8f2a039e42c89f234",
+        "screenshotName": "A_NAV.png"
+      },
+      "state": "A_NAV",
+      "classification": "同场景待补",
+      "observation": "不可预填、返回停留与交通、逐站和取消均可见。实际 Day 与地点坐标提示使底层卡高度不同。",
+      "figmaSnapshot": "A_NAV.png",
+      "figmaSnapshotSha256": "00716319779c8a3b104ffdf7f3c55032f07840f00e69d36f52cfdc367493b763",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_HANDOFF",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5110",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "打开高德地图",
+        "screenshotSha256": "9bb0b8d81f135b44f55a76cf3da6a7f40e4148dd159342ed2d48d73a05b8321c",
+        "screenshotName": "A_HANDOFF.png"
+      },
+      "state": "A_HANDOFF",
+      "classification": "外观对照",
+      "observation": "未安装高德、两项动作及图标已看，来源地点不同。安装了高德的回程由真机另验。",
+      "figmaSnapshot": "A_HANDOFF.png",
+      "figmaSnapshotSha256": "8ecb150c8f27d455cd661b8e20d735e9c44a7bf5ea99677ac277641d637074b8",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DAYNAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5122",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "当天导航",
+        "screenshotSha256": "defde1340aff24a7d09cac049ed0f4bd5d506b61b5b6ebb1cd0a6f60986cee61",
+        "screenshotName": "A_DAYNAV.png"
+      },
+      "state": "A_DAYNAV",
+      "classification": "同场景待补",
+      "observation": "原型显示已准备队列，实拍为缺地点和方式的恢复页，分开验证。",
+      "figmaSnapshot": "A_DAYNAV.png",
+      "figmaSnapshotSha256": "f53c52e3663566a9c36abc91cabf342eb3a1deb3d4aca259d0d7540483c5cdc9",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_MENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5156",
+      "receipt": {
+        "group": "pages_followup",
+        "visibleMarker": "编辑活动",
+        "screenshotSha256": "9a72b1b0c68736535087bc76e8c11e24f0db1fbe7536d04a408518b79eb40783",
+        "screenshotName": "A_MENU.png"
+      },
+      "state": "A_MENU",
+      "classification": "原型覆盖层",
+      "observation": "三个操作和取消已看。独立原型覆盖层不含背后行程内容。",
+      "figmaSnapshot": "A_MENU.png",
+      "figmaSnapshotSha256": "a77e1865ee3815c30ec01e42a0ed57d93bf02f63964e746ecd098651caa8ab9b",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_ADD",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5301",
+      "receipt": {
+        "group": "pages_followup",
+        "visibleMarker": "添加活动",
+        "screenshotSha256": "f1669d2ebcf8f72eaa2437f37a40e84b6a3c9123cd4538fbf6cd5ccf61081ff0",
+        "screenshotName": "A_ADD.png"
+      },
+      "state": "A_ADD",
+      "classification": "原型覆盖层",
+      "observation": "搜索、手动、交给随行与取消已看，继续按真实返回路径证实。",
+      "figmaSnapshot": "A_ADD.png",
+      "figmaSnapshotSha256": "7131a3307366244f7fd5f7ea72bdf1858fa09e4cc75b0ecc67cc54de8b3754e9",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TRIPMENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5446",
+      "receipt": {
+        "group": "pages_followup",
+        "visibleMarker": "重命名",
+        "screenshotSha256": "bc9936f5f374792bba9a85ee804fedc3fb19dd250fc1f8ad1a632f0da63b9baf",
+        "screenshotName": "A_TRIPMENU.png"
+      },
+      "state": "A_TRIPMENU",
+      "classification": "外观对照",
+      "observation": "四项、取消和来源清单已看。原图背后多一个样例行程。",
+      "figmaSnapshot": "A_TRIPMENU.png",
+      "figmaSnapshotSha256": "c17ec583ed273a8090366b9f2cb683a44a7f78409c08a464bc210e78fc05d0d0",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_NEW",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5504",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "新建行程",
+        "screenshotSha256": "a298a2bf3ee6e6e453e762d7274b4f3e1611947d6a3dfad1bf2492158b5d2a2d",
+        "screenshotName": "A_NEW.png"
+      },
+      "state": "A_NEW",
+      "classification": "同场景待补",
+      "observation": "输入框与行程天数位置已看，原图填好，实际为空且创建禁用。",
+      "figmaSnapshot": "A_NEW.png",
+      "figmaSnapshotSha256": "969d465eb60e754c0bb80937501dd957f94a1a5cf104a21fb911dcdbe3237a5c",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_IMPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5526",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "对话创建",
+        "screenshotSha256": "098f32514f07f770b1f3ff4b8610b55691690fb558fc853af16e9fe81bb390df",
+        "screenshotName": "A_IMPORT.png"
+      },
+      "state": "A_IMPORT",
+      "classification": "外观对照",
+      "observation": "独立两行的图标、文字、触区容器和返回外观已看。",
+      "figmaSnapshot": "A_IMPORT.png",
+      "figmaSnapshotSha256": "1014afc43cac65a93543ace8c80029b70a27e61d52101ee403ac7e16d8b3eae3",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_HISTORY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5540",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "会话历史",
+        "screenshotSha256": "033ee39138c644d563497f31e02f49daa01b5f881ef2f34bb09c06e4801ed00f",
+        "screenshotName": "A_HISTORY.png"
+      },
+      "state": "A_HISTORY",
+      "classification": "外观对照",
+      "observation": "搜索、会话日期分组与更多按钮外观已看。标题、数量和时间由夹具决定。",
+      "figmaSnapshot": "A_HISTORY.png",
+      "figmaSnapshotSha256": "98f82aead72aa39c9cb36a1b622d6a77753fc92c3d5b26967c8c76f977141e71",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_ADJUST",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "调整草稿",
+        "screenshotSha256": "e084841005f6d3ec329ef94c737c704d158009a2b889080237666b83bd2e6ec1",
+        "screenshotName": "A_ADJUST.png"
+      },
+      "state": "A_ADJUST",
+      "classification": "同场景待补",
+      "observation": "封面、四天摘要、继续与确认相近。原图另有逐地点编辑入口，需在同一草稿返回场景核对。",
+      "figmaSnapshot": "A_ADJUST.png",
+      "figmaSnapshotSha256": "bce9b00d7df47faa50034147bc1a4652aec9bfc1f3ae20f7bae81e6309d54430",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_ATTACH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5704",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "行程文本",
+        "screenshotSha256": "132b29d1365729a97311c60b7cee27903809b314107ea832a684fc926003554a",
+        "screenshotName": "A_ATTACH.png"
+      },
+      "state": "A_ATTACH",
+      "classification": "原型覆盖层",
+      "observation": "附件两块卡、取消与分隔已看。独立 Figma 叠层导出没有本地底页，原生保留实际会话。",
+      "figmaSnapshot": "A_ATTACH.png",
+      "figmaSnapshotSha256": "fe08e21c9295034dea66387cb74c31cca10352b12f08234382f741c9d86c189f",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_COMPOSE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "探索",
+        "screenshotSha256": "770e9688d22fed7ff30b50aede9e68242bc760d2f38c6ff37a61b1bc84fed409",
+        "screenshotName": "A_COMPOSE.png"
+      },
+      "state": "A_COMPOSE",
+      "classification": "待样式复核",
+      "observation": "首次会话建议、工作目标和发送区已看。建议宽度及助手欢迎气泡目前与原型不同，另按实际输入和键盘回程验证。",
+      "figmaSnapshot": "A_COMPOSE.png",
+      "figmaSnapshotSha256": "69a24efd174c7f1f4b6a7661ac5b079acc2e385bf5a7c76bb137abc757beecf3",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_EXPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6730",
+      "receipt": {
+        "group": "remaining-entries",
+        "visibleMarker": "长图预览",
+        "screenshotSha256": "555c5f13047b1d19b5493174a7b77627b8062dbb17fd403a93e7ed828412f6b7",
+        "screenshotName": "A_EXPORT.png"
+      },
+      "state": "A_EXPORT",
+      "classification": "#35 底图待验",
+      "observation": "同一 Day 3 的长图、更多、保存及分享外观已看。实际地点示意，原型有地图和已排时间。",
+      "figmaSnapshot": "A_EXPORT.png",
+      "figmaSnapshotSha256": "bb3452c0ade26a11e5a9156d169e92fc62586fb31eeded8dbf368daf521e5c9e",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_SAVED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6761",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "已保存到相册",
+        "screenshotSha256": "97b4b9826832e03bd1d6bd2bf9fcacc89add8a303ea0cfb063409b564917ea18",
+        "screenshotName": "A_SAVED.png"
+      },
+      "state": "A_SAVED",
+      "classification": "同来源待补",
+      "observation": "实际保存到相册回执已看。原生显示返回会话，参考为预览来源的完成按钮，验收须带入同一来源。",
+      "figmaSnapshot": "A_SAVED.png",
+      "figmaSnapshotSha256": "3a58efa466b3037e82711752ab138e20da979b7e086a1469c448a9c84d31f6dc",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_SHARE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "分享行程",
+        "screenshotSha256": "41c48c7539f5c05d6947b97c01ab51870cae38481926efb76bef86c9cd1b849c",
+        "screenshotName": "A_SHARE.png"
+      },
+      "state": "A_SHARE",
+      "classification": "#35 底图待验",
+      "observation": "分享底部面板、复制与系统分享位置已看。长文件名和底图随生成结果。",
+      "figmaSnapshot": "A_SHARE.png",
+      "figmaSnapshotSha256": "70df8505256335fa0ac99d09bab622e7b631155a4be21d1416890acfc47e56df",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_AVATAR",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6903",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "更换头像",
+        "screenshotSha256": "9c2ebba98867870d4fd47ac200027e27f29c11e6f116812812bced68555a4768",
+        "screenshotName": "A_AVATAR.png"
+      },
+      "state": "A_AVATAR",
+      "classification": "样式缺陷 #45",
+      "observation": "原图居中、角色图标和底部固定双按钮，Android 左标题、整宽字母头像与跟随内容滚动按钮。",
+      "figmaSnapshot": "A_AVATAR.png",
+      "figmaSnapshotSha256": "e904b07bd877b33a9311abbc0fcee6146b7bab4a12bb283433c3e7ec26ef5eab",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_NAME",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6913",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "名字",
+        "screenshotSha256": "f979a32d57491141665d6fd3dc20fbee0588c442cf12d02cc229e00c3a5d80d5",
+        "screenshotName": "A_NAME.png"
+      },
+      "state": "A_NAME",
+      "classification": "系统状态分开",
+      "observation": "原型焦点在用户名且示意输入法打开，实拍两个字段均未聚焦。",
+      "figmaSnapshot": "A_NAME.png",
+      "figmaSnapshotSha256": "e1e111bc402e845082d746faa1ff6078c6d999951d296848c502c8573486c5b1",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DEFAULTNAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7009",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "高德导航设置",
+        "screenshotSha256": "e3dcaa5c27a414d6b665000f41f097becbf8d7e70decdfa0fbca63041e85385c",
+        "screenshotName": "A_DEFAULTNAV.png"
+      },
+      "state": "A_DEFAULTNAV",
+      "classification": "外观对照",
+      "observation": "固定高德、三种方式、选中和分割已看。",
+      "figmaSnapshot": "A_DEFAULTNAV.png",
+      "figmaSnapshotSha256": "9d09827c671c4b7d7f6667739b60fdcf42f5c8d9cf9db889f8455f583d321991",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_KEY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7035",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "API Key",
+        "proof": "secure window hierarchy and return; no credential values retained"
+      },
+      "state": "A_KEY",
+      "classification": "安全窗结构核对",
+      "observation": "实际凭据输入安全窗和回程可达并有树证据，未保留屏幕图或字段值。",
+      "figmaSnapshot": "A_KEY.png",
+      "figmaSnapshotSha256": "d4d2e3350674283db7c4b424de21a3f61794071fad8e22003148adf10e1dc5f4",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_MODEL",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7127",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "模型",
+        "screenshotSha256": "a2661085ca1b9fb69c026cdc0ef3dfb5ba694cfa2e1cd103b7d93fbb3ba2438f",
+        "screenshotName": "A_MODEL.png"
+      },
+      "state": "A_MODEL",
+      "classification": "契约与设计待对齐 #45",
+      "observation": "原图单项模型选择和不选择。Android 为用户自填模型 ID、清除和保存，须给同样的原型与回退约定。",
+      "figmaSnapshot": "A_MODEL.png",
+      "figmaSnapshotSha256": "5f5fa8e2218e8fe1f60cfdaa7d3e8338459ae1cd19843a61369b7f74ac604a38",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TEST",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7138",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "连接测试",
+        "screenshotSha256": "549d94c4427036b61732730865c67087a8578182457835c578a2c049f9374d27",
+        "screenshotName": "A_TEST.png"
+      },
+      "state": "A_TEST",
+      "classification": "同场景待补 #45",
+      "observation": "原图是连接成功，实拍处于尚未测试，需实际连接受控结果后比对。",
+      "figmaSnapshot": "A_TEST.png",
+      "figmaSnapshotSha256": "bfe73abb3b2f2a0f6f26ab48bb8f659797041d7477ada5beaea8e55709f20ed9",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_SDK",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7149",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "应用绑定信息",
+        "screenshotSha256": "8a75848ba55db7aef557351f09e9efb67f998b44ca14bd1df8cc7017999a30f6",
+        "screenshotName": "A_SDK.png"
+      },
+      "state": "A_SDK",
+      "classification": "同场景待补",
+      "observation": "包名、SHA-1 与三种操作均可见。验 SDK Key 的启用状态与原型不同，分别核对。",
+      "figmaSnapshot": "A_SDK.png",
+      "figmaSnapshotSha256": "594ee335e4e6b03995f1b028a2f6dd08e083204998193e381cc8adb0098e45f3",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_ROTATED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7165",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "裁剪封面",
+        "screenshotSha256": "f0d4f9bf2fdde0f49f56b3e4037aadfa5028fec9c42001bd5ea41ccaab2c883e",
+        "screenshotName": "A_ROTATED.png"
+      },
+      "state": "A_ROTATED",
+      "classification": "外观对照",
+      "observation": "旋转后裁剪区域、控制和动作已看。场景使用测试图。",
+      "figmaSnapshot": "A_ROTATED.png",
+      "figmaSnapshotSha256": "c0f70f48a840b96cfaf1947b0c329eabe2cfc60e50e7fb052d8b5e868ca860ea",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_ADJUSTED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7226",
+      "receipt": {
+        "group": "media-cover-compose-export-handoff",
+        "visibleMarker": "裁剪封面",
+        "screenshotSha256": "60357e43dfca5ab3b505c48734fffb31ad05a98aeea6e461753342cbf3f106dd",
+        "screenshotName": "A_ADJUSTED.png"
+      },
+      "state": "A_ADJUSTED",
+      "classification": "同场景待补",
+      "observation": "实际缩放与位置调整已看，参考还带 −8°，无法据此认定同角度的对照通过。",
+      "figmaSnapshot": "A_ADJUSTED.png",
+      "figmaSnapshotSha256": "afb6aff86b7d9367ec0fa8814835ee310eade726d20fc191cfbf4400e48172ae",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_HISTORY_SEARCH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7287",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "搜索会话",
+        "screenshotSha256": "7a1903f6385498b43240041c3fce59c67d212ad21ac51f71a89db727714d5b62",
+        "screenshotName": "A_HISTORY_SEARCH.png"
+      },
+      "state": "A_HISTORY_SEARCH",
+      "classification": "同场景待补",
+      "observation": "实拍查询未输入，原型有一项搜索结果，需在同一查询状态比。",
+      "figmaSnapshot": "A_HISTORY_SEARCH.png",
+      "figmaSnapshotSha256": "8bac17292b3ede8f4f52e3242868e6667cfc7bf6f263194e5a8f6775af11bea3",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_HISTORY_MENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7378",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "删除会话",
+        "screenshotSha256": "af43db93168bfb2b322165611a91bda2def417377f497e2a77ae8d8f41eba6d6",
+        "screenshotName": "A_HISTORY_MENU.png"
+      },
+      "state": "A_HISTORY_MENU",
+      "classification": "外观对照",
+      "observation": "置顶、重命名、删除与取消已看。原型有多条历史，实拍是单条。",
+      "figmaSnapshot": "A_HISTORY_MENU.png",
+      "figmaSnapshotSha256": "a733f4fb534ac9b6de1afc9321d5a0ddbf82aa82fdd581037bc4ad7f0cf0b5d3",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_HISTORY_DELETE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7529",
+      "receipt": {
+        "group": "deep_pages",
+        "visibleMarker": "删除会话？",
+        "screenshotSha256": "43182c9eb246b317ef5d13ca2306ed0f5661b33f5043ca2c09bae4805f1c7bc0",
+        "screenshotName": "A_HISTORY_DELETE.png"
+      },
+      "state": "A_HISTORY_DELETE",
+      "classification": "外观对照",
+      "observation": "删除确认框文案、双操作和位置已看。会话标题不同。",
+      "figmaSnapshot": "A_HISTORY_DELETE.png",
+      "figmaSnapshotSha256": "bafe856550a81dc0dc9ab58cc6339b4000bf8a443efb5073bdf77d6515e2baf9",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DISPLAY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "排版预览",
+        "screenshotSha256": "8727f29f812762c26d39937b12389bbfb11fe107ae0b2ed2bbf054ed38120773",
+        "screenshotName": "A_DISPLAY.png"
+      },
+      "state": "A_DISPLAY",
+      "classification": "样式缺陷 #45",
+      "observation": "五组改成了分散胶囊，预览另外使用时间列，与现行分段及整宽预览不符。",
+      "figmaSnapshot": "A_DISPLAY.png",
+      "figmaSnapshotSha256": "ff6badf2b5d5bec86b68568e1c27cd96239e3f29e4c1be9c896c6b117130dff0",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_SETTINGS_LIBRARY",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8436",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "导入文本或文件",
+        "screenshotSha256": "3445aaa9e6d6a4258520356e83537e7ec7f70d3b9d97527a59678d9ce26c65e8",
+        "screenshotName": "A_SETTINGS_LIBRARY.png"
+      },
+      "state": "A_SETTINGS_LIBRARY",
+      "classification": "样式缺陷 #45",
+      "observation": "库来源顶栏未居中，四项与管理当前行程混成五项，行间高度导致底部被挤；额外动作仍有业务用途。",
+      "figmaSnapshot": "A_SETTINGS_LIBRARY.png",
+      "figmaSnapshotSha256": "634264913672221be111005808978fa9d672d499623b4c6a9cc1f35e76019057",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_IMPORT_SOURCE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8485",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "导入文本或文件",
+        "screenshotSha256": "49a3f81be6953c84978eff64240167b05dafcc2d8d8eb79312161baca2b57228",
+        "screenshotName": "A_IMPORT_SOURCE.png"
+      },
+      "state": "A_IMPORT_SOURCE",
+      "classification": "待交互复核",
+      "observation": "四个来源入口外观已看。粘贴和不可提取的配色及两条来源条件有差异。",
+      "figmaSnapshot": "A_IMPORT_SOURCE.png",
+      "figmaSnapshotSha256": "2abd33db9f3ab96423bf80e40ff1a709bb9c8b23f994e1c9e9e2fcf03a617583",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TRIP_MANAGE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520",
+      "receipt": {
+        "group": "current_pages",
+        "visibleMarker": "管理行程",
+        "screenshotSha256": "10b75bfdb550684d495a9a6b0d9cce0c5698628a5320af366e4e5a516cbb7dfb",
+        "screenshotName": "A_TRIP_MANAGE.png"
+      },
+      "state": "A_TRIP_MANAGE",
+      "classification": "外观对照",
+      "observation": "管理行程删除操作的行布局已看；基础样例只有一条行程。",
+      "figmaSnapshot": "A_TRIP_MANAGE.png",
+      "figmaSnapshotSha256": "531dda178c16ee15e3e35ac8a6cc3faa10e4b8d89df8367e5dee7fae6cb9af03",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TRIP_DELETE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8535",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "删除行程？",
+        "screenshotSha256": "31ccd5b330a42e461d4607947024fdbbebe7dd934671d12d34bd7e915168f997",
+        "screenshotName": "A_TRIP_DELETE.png"
+      },
+      "state": "A_TRIP_DELETE",
+      "classification": "外观对照",
+      "observation": "当前行程的二次确认、名称和删除按钮已看。",
+      "figmaSnapshot": "A_TRIP_DELETE.png",
+      "figmaSnapshotSha256": "93cf3991fad2fb77d386a1f74dd759b889ff2b8bcda45a8eaa1d13c34a9d0deb",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_TRIP_DELETE_OTHER",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8558",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "删除行程？",
+        "screenshotSha256": "e8a591435dbb9d1758201ae89384b50dd5703695eea8cbdf61e6f24ddaba2f2e",
+        "screenshotName": "A_TRIP_DELETE_OTHER.png"
+      },
+      "state": "A_TRIP_DELETE_OTHER",
+      "classification": "外观对照",
+      "observation": "同一列表另一行的确认与名称已看，不能以当前行程动作代替。",
+      "figmaSnapshot": "A_TRIP_DELETE_OTHER.png",
+      "figmaSnapshotSha256": "7637af7ac7580645a4bf96ede776eb9bcb5010837614184a70f72b746b23afff",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DRAFT_EDIT",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8581",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "编辑地点与停留",
+        "screenshotSha256": "e8b6c065fa119b6c29f2062581f7ddf3f6ffb2438249fc2bc957a085b6345689",
+        "screenshotName": "A_DRAFT_EDIT.png"
+      },
+      "state": "A_DRAFT_EDIT",
+      "classification": "同场景待补",
+      "observation": "名称、编辑区和固定底栏已看。实际多四项及跨日内容，数据与原型不同。",
+      "figmaSnapshot": "A_DRAFT_EDIT.png",
+      "figmaSnapshotSha256": "6837ffd1d46dc2da0c26418d0d8641c34fdf3e5983d55db838ddc8ea36b434c7",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DRAFT_EDIT_NEXT",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8605",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "编辑地点与停留",
+        "screenshotSha256": "f2b9cbdc99e5b26b3bb956c4e06bcac417c991bd9ec37b300c3029e10c89edf7",
+        "screenshotName": "A_DRAFT_EDIT_NEXT.png"
+      },
+      "state": "A_DRAFT_EDIT_NEXT",
+      "classification": "同场景待补",
+      "observation": "已切到另一地点，页内编辑和底部动作复用，需用相同草稿数据核值。",
+      "figmaSnapshot": "A_DRAFT_EDIT_NEXT.png",
+      "figmaSnapshotSha256": "919f6027fbd4066ff6e266f47961fcf7ede4c19a0b1e022aaf9ea4206b80bcbf",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DRAFT_PICK_PLACE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8629",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "搜索地点",
+        "screenshotSha256": "1fa70cca84b1c8e883209e3f7e205eae5b38f305504ce551b38da738b3f5d6ac",
+        "screenshotName": "A_DRAFT_PICK_PLACE.png"
+      },
+      "state": "A_DRAFT_PICK_PLACE",
+      "classification": "同场景待补",
+      "observation": "实际按上一个地点预填，未加载候选。与原图有两个候选的状态分别验证。",
+      "figmaSnapshot": "A_DRAFT_PICK_PLACE.png",
+      "figmaSnapshotSha256": "366afdaa7e89e4c5fd632a6c17d85b3017f29e082742e8a2d8a6ae7c4a445c3b",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_IMPORT_OPTIONS",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "导入参数",
+        "screenshotSha256": "3f70b4fc0fcc3687102c0223cf5d1af14e675abddc815ad11c2efa7954ab19ab",
+        "screenshotName": "A_IMPORT_OPTIONS.png"
+      },
+      "state": "A_IMPORT_OPTIONS",
+      "classification": "控制差异待原卡核准",
+      "observation": "原型有「不选择模型」的直接入口，实际只显示模型输入与完成。",
+      "figmaSnapshot": "A_IMPORT_OPTIONS.png",
+      "figmaSnapshotSha256": "5f5b775d874da6013407ef7dc9638093f4ca5bfc72e8bc340906495d0c4d9d2e",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_DRAFT_OPTIONS",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8656",
+      "receipt": {
+        "group": "deep-entries",
+        "visibleMarker": "草稿设置",
+        "screenshotSha256": "c3f99829745f3dda94418b23852160ae58a05e66f379dea6543699a5dfe5408e",
+        "screenshotName": "A_DRAFT_OPTIONS.png"
+      },
+      "state": "A_DRAFT_OPTIONS",
+      "classification": "外观对照",
+      "observation": "名称、天数、移动目标和五个选项已看。当前编辑地点来自独立夹具。",
+      "figmaSnapshot": "A_DRAFT_OPTIONS.png",
+      "figmaSnapshotSha256": "141246427003863ad289fd00e09117a6eeed7697d3801078d8335046c3bcc1bc",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "T05",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "receipt": {
+        "group": "media-assessment-navigation_condition",
+        "visibleMarker": "时间评估",
+        "screenshotSha256": "4e145d17a136ab8d0bfc8113a25f7c4a45bfa7470744b9fdac8e9bf6ac33e7fe",
+        "screenshotName": "T05-stale.png"
+      },
+      "state": "T05-stale",
+      "classification": "仅共享原型外壳",
+      "observation": "69 范围对应 T05 同一画板的条件分支。Figma 直接导出显示默认，设备实测过期红字与原日，视觉需点进同条件复核。",
+      "figmaSnapshot": "T05.png",
+      "figmaSnapshotSha256": "caa2dbacd02fb010c7ae3b6c6d209dc86fee3f08686001ed50c142f595b271dd",
+      "figmaState": "default export of shared frame"
+    },
+    {
+      "page": "A_RESULT",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5748",
+      "receipt": {
+        "group": "media-assessment-navigation_condition",
+        "visibleMarker": "时间评估",
+        "screenshotSha256": "79abf62290ad667b1d87e502a24ed32f6003eee71ab67331a765535a223f8133",
+        "screenshotName": "A_RESULT-stale.png"
+      },
+      "state": "A_RESULT-stale",
+      "classification": "同状态已看",
+      "observation": "当前独立过期原型与实际均显示受影响路段、更新和返回，藏起旧结果。",
+      "figmaSnapshot": "A_RESULT-stale.png",
+      "figmaSnapshotSha256": "6ef41a583ff2be2b3061a8acc39f3971f4fc152b64994388a5e05e6028936da3",
+      "figmaState": "state frame"
+    },
+    {
+      "page": "A_NAV",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "receipt": {
+        "group": "media-assessment-navigation_condition",
+        "visibleMarker": "高德路线",
+        "screenshotSha256": "4b874859d7836a084ea33912b3335d70631b933608c589df550d388eafa31974",
+        "screenshotName": "A_NAV-stale.png"
+      },
+      "state": "A_NAV-stale",
+      "classification": "仅共享原型外壳",
+      "observation": "Figma 直接导出是同一画板默认值。设备实测无效首尾、按钮禁用与回原日，视觉需点进同条件复核。",
+      "figmaSnapshot": "A_NAV.png",
+      "figmaSnapshotSha256": "00716319779c8a3b104ffdf7f3c55032f07840f00e69d36f52cfdc367493b763",
+      "figmaState": "default export of shared frame"
+    }
+  ]
+}

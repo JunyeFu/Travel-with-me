@@ -1,0 +1,42 @@
+{
+  "issue": 42,
+  "source": "d881cba16bcc909817eea00167ffd94c5bbe4fe2",
+  "apkSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+  "variant": "debug",
+  "api": 35,
+  "hostPortsChecked": [
+    8080,
+    8193
+  ],
+  "stages": {
+    "offlineEditAndColdRestart": {
+      "status": "passed",
+      "minutes": 30,
+      "coldRestart": "am force-stop followed by normal MainActivity launch",
+      "workspaceBytesEqual": true
+    },
+    "offlineShareAndReturn": {
+      "status": "passed",
+      "width": 900,
+      "height": 1132,
+      "bytes": 69368,
+      "sha256": "1e20e1e7e44c189a1130bd452884bef9bd3a9a94d8a517be986c64eabae6633d",
+      "openedGeneratedPreview": true,
+      "systemChooserOpenedAndCancelled": true,
+      "returnedToSamePreview": true
+    }
+  },
+  "emptyHostListenersAndAdbReverse": [
+    "preflight",
+    "exit"
+  ],
+  "originalRestored": true,
+  "releaseUrl": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261129-d881cba",
+  "downloadSha256": "4bd6cbcc56cbbf7f0a36f823aa422a650a967d869c4492c4002a0e8d3c24a2e4",
+  "screenshots": [
+    "q03-d881cba-cold-reopened.png",
+    "q03-d881cba-system-chooser.png",
+    "q03-d881cba-returned-preview.png"
+  ],
+  "scope": "Android 15 emulator. Wi-Fi and mobile data off; no Android default network, ADB reverse, or listeners on the checked BFF ports. No recipient or vendor selected. Debug pre-release only."
+}

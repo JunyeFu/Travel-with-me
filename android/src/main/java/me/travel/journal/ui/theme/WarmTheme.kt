@@ -25,6 +25,7 @@ import me.travel.journal.data.DisplayPreferences
 object WarmColors {
     val background = Color(0xFFF5F7F6)
     val card = Color(0xFFFFFFFF)
+    val dialog = Color(0xFFFFFCF8)
     val primary = Color(0xFFA94D32)
     val text = Color(0xFF30271F)
     val secondaryText = Color(0xFF6F6256)

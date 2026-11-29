@@ -33,6 +33,7 @@ import me.travel.journal.data.PreferencesStore
 import me.travel.journal.platform.PreparedNavigation
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.theme.LocalDisplayPreferences
+import me.travel.journal.ui.settings.LocalAppPrivacyUi
 
 enum class SingleNavigationLaunch { Launched, AppUnavailable, NotReady }
 
@@ -58,6 +59,7 @@ fun SingleHandoffPage(destination: String, mode: String, onBack: () -> Unit, onR
     modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val gaps = LocalDisplayPreferences.current
+    val networkAllowed = LocalAppPrivacyUi.current?.mode?.allowsNetwork != false
     val amapInstalled = remember(context) {
         try {
             val manager = context.packageManager
@@ -79,7 +81,7 @@ fun SingleHandoffPage(destination: String, mode: String, onBack: () -> Unit, onR
             WarmActionButton("安装高德地图", {
                 try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://wap.amap.com/"))) }
                 catch (_: ActivityNotFoundException) { message = "当前设备无法打开安装页面，请返回地图。" }
-            }, Modifier.fillMaxWidth().heightIn(min = 48.dp))
+            }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = networkAllowed)
         }
     }) {
         Column(Modifier.fillMaxWidth().padding(top = 52.dp), horizontalAlignment = Alignment.CenterHorizontally,

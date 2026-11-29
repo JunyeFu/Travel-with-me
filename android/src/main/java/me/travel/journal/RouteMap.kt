@@ -19,7 +19,7 @@ import org.osmdroid.util.*
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.*
 
-data class Road(val seconds: Int, val meters: Int, val geometry: List<List<GeoPoint>>)
+data class Road(val seconds: Int, val meters: Int, val geometry: List<List<GeoPoint>>, val transitBoardings: Int = 0)
 
 // Web route-guidance.js daylight colors and time-slots.js representative hours.
 private val webRouteHourColors = intArrayOf(0xff31566b.toInt(), 0xff3b657b.toInt(), 0xff47768c.toInt(), 0xff53879b.toInt(), 0xff6196a8.toInt())
@@ -84,13 +84,20 @@ fun parseRoad(body: JSONObject, mode: String): Road {
         paths.add(pts)
     }
     r.optJSONArray("steps")?.let { objects(it).forEach(::line) }
+    var transitBoardings = 0
     r.optJSONArray("segments")?.let { segments ->
         objects(segments).forEach { s ->
             s.optJSONObject("walking")?.optJSONArray("steps")?.let { objects(it).forEach(::line) }
             val walking = s.optJSONObject("walking")
             require(walking == null || walking.optDouble("distance", 0.0) <= 0 || walking.optJSONArray("steps")?.length()?.let { it > 0 } == true) { "步行轨迹不完整" }
-            s.optJSONObject("bus")?.optJSONArray("buslines")?.optJSONObject(0)?.let(::line)
-            s.optJSONObject("railway")?.takeIf { (it.opt("name") as? String)?.isNotBlank() == true || it.optDouble("distance", 0.0) > 0 }?.let(::line)
+            s.optJSONObject("bus")?.optJSONArray("buslines")?.optJSONObject(0)?.let {
+                line(it)
+                transitBoardings++
+            }
+            s.optJSONObject("railway")?.takeIf { (it.opt("name") as? String)?.isNotBlank() == true || it.optDouble("distance", 0.0) > 0 }?.let {
+                line(it)
+                transitBoardings++
+            }
             s.optJSONObject("taxi")?.takeIf { it.optDouble("distance", 0.0) > 0 }?.let(::line)
         }
     }
@@ -98,7 +105,7 @@ fun parseRoad(body: JSONObject, mode: String): Road {
     val seconds = r.getInt("duration")
     val meters = r.getInt("distance")
     require(seconds >= 0 && meters >= 0) { "路线耗时或距离无效" }
-    return Road(seconds, meters, paths)
+    return Road(seconds, meters, paths, transitBoardings)
 }
 
 @Composable

@@ -1,0 +1,49 @@
+{
+  "issue": 41,
+  "apkSha256": "2ddb6dff6d2eb9bda3c37c6c2c9527a93df6b83146b5be01df7deb47fb120b50",
+  "variant": "debug",
+  "avd": "TravelQa90Api35",
+  "results": {
+    "360-100": {
+      "name": "集合点核验",
+      "longLabelBounds": [
+        162,
+        1560,
+        372,
+        1620
+      ],
+      "valueBounds": [
+        162,
+        1620,
+        258,
+        1692
+      ],
+      "stacked": true,
+      "shortLabelBaselinePreserved": true,
+      "sameCustomFieldsReopen": true,
+      "returnToTextDisplay": true
+    },
+    "320-200": {
+      "name": "集合点核验",
+      "longLabelBounds": [
+        162,
+        1646,
+        552,
+        1758
+      ],
+      "valueBounds": [
+        162,
+        1758,
+        330,
+        1884
+      ],
+      "stacked": true,
+      "shortLabelBaselinePreserved": false,
+      "sameCustomFieldsReopen": true,
+      "returnToTextDisplay": true
+    }
+  },
+  "privateFilesRestored": true,
+  "originalApkRestored": true,
+  "displayRestored": true
+}

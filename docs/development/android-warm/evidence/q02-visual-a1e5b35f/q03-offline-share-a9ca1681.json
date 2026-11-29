@@ -1,0 +1,36 @@
+{
+  "issue": 42,
+  "source": "15e35e472d59e28970a8704ba37e58d23c407869",
+  "apkSha256": "a9ca16816f748f417eb98b82b2e264fb744ea168907eb7b8e45b5cd65743f170",
+  "variant": "debug",
+  "api": 35,
+  "hostPortsChecked": [
+    8080,
+    8193
+  ],
+  "stages": {
+    "offlineShareAndReturn": {
+      "status": "passed",
+      "width": 900,
+      "height": 1132,
+      "bytes": 69368,
+      "sha256": "1e20e1e7e44c189a1130bd452884bef9bd3a9a94d8a517be986c64eabae6633d",
+      "openedGeneratedPreview": true,
+      "systemChooserOpenedAndCancelled": true,
+      "returnedToSamePreview": true
+    }
+  },
+  "emptyHostListenersAndAdbReverse": [
+    "preflight",
+    "exit"
+  ],
+  "originalRestored": true,
+  "deliveryUrl": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261129-15e35e4",
+  "executedArtifact": "Debug APK downloaded directly from the GitHub pre-release",
+  "screenshots": [
+    "q03-a9ca1681-offline-system-chooser.png",
+    "q03-a9ca1681-offline-returned-preview.png"
+  ],
+  "networkMode": "Wi-Fi and mobile data disabled with no active Android default network. No listeners at the two checked BFF ports and no ADB reverse before and after.",
+  "scope": "API 35 emulator, public demonstration itinerary. Opened the Android system chooser, cancelled it and returned to the same preview. No target selected and no data sent."
+}
