@@ -1,0 +1,16 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00131111,&H00000000,0,0,0,0,100,100,0,0,1,2.3,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.43,0:00:02.75,C,,0,0,0,,{\an7\move(1368,671,1353,655)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:02.75,0:00:02.89,C,,0,0,0,,{\an7\pos(1353,655)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:02.89,0:00:03.20,C,,0,0,0,,{\an7\pos(1353,655)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:03.20,0:00:03.44,C,,0,0,0,,{\an7\pos(1353,655)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:02.89,0:00:03.27,C,,0,0,0,,{\an7\pos(1342,644)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 3,0:00:00.40,0:00:03.94,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}需要交接行程时，点系统分享
+Dialogue: 3,0:00:03.94,0:00:08.49,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}这里可以核对文件名，再选择接收应用

@@ -1,0 +1,21 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00131111,&H00000000,0,0,0,0,100,100,0,0,1,2.3,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.40,0:00:02.72,C,,0,0,0,,{\an7\move(1413,655,1398,639)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:02.72,0:00:02.86,C,,0,0,0,,{\an7\pos(1398,639)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:02.86,0:00:03.18,C,,0,0,0,,{\an7\pos(1398,639)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:03.18,0:00:03.42,C,,0,0,0,,{\an7\pos(1398,639)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:02.86,0:00:03.24,C,,0,0,0,,{\an7\pos(1387,628)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,0:00:09.13,0:00:09.45,C,,0,0,0,,{\an7\move(1408,691,1393,675)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:09.45,0:00:09.59,C,,0,0,0,,{\an7\pos(1393,675)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:09.59,0:00:09.90,C,,0,0,0,,{\an7\pos(1393,675)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:09.90,0:00:10.14,C,,0,0,0,,{\an7\pos(1393,675)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:09.59,0:00:09.97,C,,0,0,0,,{\an7\pos(1382,664)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 3,0:00:00.40,0:00:03.66,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}粘贴攻略后，点提取并预览
+Dialogue: 3,0:00:03.66,0:00:08.93,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}核对两天的三个地点，确认创建新的北京行程

@@ -1,0 +1,21 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00131111,&H00000000,0,0,0,0,100,100,0,0,1,2.3,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:03.29,0:00:03.61,C,,0,0,0,,{\an7\move(1412,862,1397,846)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:03.61,0:00:03.75,C,,0,0,0,,{\an7\pos(1397,846)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:03.75,0:00:04.06,C,,0,0,0,,{\an7\pos(1397,846)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:04.06,0:00:04.30,C,,0,0,0,,{\an7\pos(1397,846)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:03.75,0:00:04.13,C,,0,0,0,,{\an7\pos(1386,835)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,0:00:05.82,0:00:06.14,C,,0,0,0,,{\an7\move(1421,615,1406,599)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:06.14,0:00:06.28,C,,0,0,0,,{\an7\pos(1406,599)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:06.28,0:00:06.59,C,,0,0,0,,{\an7\pos(1406,599)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:06.59,0:00:06.83,C,,0,0,0,,{\an7\pos(1406,599)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:06.28,0:00:06.66,C,,0,0,0,,{\an7\pos(1395,588)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 3,0:00:00.40,0:00:06.19,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}反过来，选中网页版的三城行程。核对路线名称
+Dialogue: 3,0:00:06.19,0:00:09.35,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}保存恢复点，再导入手机

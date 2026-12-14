@@ -1,0 +1,11 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00131111,&H00000000,0,0,0,0,100,100,0,0,1,2.3,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 3,0:00:00.40,0:00:03.62,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}现在，行程编辑、路线查询
+Dialogue: 3,0:00:03.62,0:00:09.07,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}攻略提取和文件分享，都可以在安卓应用里完成
