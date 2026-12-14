@@ -5,7 +5,7 @@
 - [方案与合并取舍](implementation-plan.md)
 - [监管复查](review.md)／[10变更页视觉检查](visual-review.md)
 - [当前状态](current-state.json)／[验证](verification.json)
-- [中央图集](../安卓前端/README.md)
+- [中央图集](../../01-安卓前端/README.md)
 
 三卡：当天设置、停留与交通、查看评估；无重复Day标题和总览滚动。起终点采用独立草稿与共用选点页，页签保留输入。照片更换叠加按钮和热区删除，设置入口保留。
 

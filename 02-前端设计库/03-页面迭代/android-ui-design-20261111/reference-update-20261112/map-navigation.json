@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-12",
+  "type": "Design images, reusable SVG and navigation contract; not native implementation",
+  "outputs": {
+    "assessment": "05-assessment-map-icon.png",
+    "library": "06-trip-library-ai-import.png",
+    "mapAsset": "map-pin.svg"
+  },
+  "canvas": {
+    "width": 841,
+    "height": 1870
+  },
+  "toolbar": [
+    "返回",
+    "五一北京行程",
+    "地图图标",
+    "设置"
+  ],
+  "mapButton": {
+    "icon": "folded map plus location pin",
+    "asset": "map-pin.svg",
+    "size": 24,
+    "strokeWidth": 1.8,
+    "color": "#24201c",
+    "visibleLabel": null,
+    "accessibilityLabel": "地图",
+    "position": "right-aligned immediately left of settings",
+    "minimumTouchDp": 48
+  },
+  "interactions": {
+    "back": {
+      "destination": "trip-library",
+      "designPage": "06-trip-library-ai-import.png",
+      "preserve": [
+        "activeTripId"
+      ]
+    },
+    "map": {
+      "entryPoints": [
+        "top map icon",
+        "bottom map destination"
+      ],
+      "destination": "trip-map",
+      "designPage": "../unified/02-map.png",
+      "parameters": [
+        "currentTripId",
+        "currentSelectedDayId"
+      ],
+      "example": {
+        "trip": "五一北京行程",
+        "day": "Day 3"
+      },
+      "behavior": "Directly open same trip and selected day route; no trip repicker"
+    },
+    "aiImport": {
+      "owner": "trip-library",
+      "designPage": "06-trip-library-ai-import.png",
+      "placement": "Existing lower-right import action next to 新建行程",
+      "label": "AI导入",
+      "icon": "existing import tray",
+      "duplicateEntry": false
+    },
+    "coverModeSwitch": {
+      "label": "日程安排",
+      "destination": "same-trip itinerary mode",
+      "preserve": [
+        "currentTripId",
+        "currentSelectedDayId"
+      ]
+    }
+  },
+  "preserved": [
+    "assessment content and statuses",
+    "Day 3 selection",
+    "日程安排 pill",
+    "bottom three-item navigation and its 地图 text",
+    "library trip cards and maps"
+  ],
+  "inspection": {
+    "assessment": true,
+    "library": true,
+    "topMapLabelRemoved": true,
+    "mapBesideSettings": true,
+    "aiImportOnlyInLibrary": true,
+    "noShareIconInAssessmentToolbar": true,
+    "svgXmlParsed": true
+  },
+  "runtimeChanges": false,
+  "nativeNavigationTested": false,
+  "note": "The user identified the former share symbol as incorrect for map. A map-pin SVG was drawn; AI images depict its geographic metaphor, not a guarantee of pixel-exact SVG composition. Final user refinement removes only top map label.",
+  "prompts": {
+    "assessment": "Use case: precise-object-edit. Edit the provided TARGET Android assessment screen. Preserve its exact841x1870 (about9:20) very tall canvas, all geometry and content below the toolbar. Output ONE complete screen; no collage or phone frame.\nCORRECTION: The current toolbar icon resembling a box with an upward arrow is SHARE and was a mistake: the user intended a MAP shortcut. REMOVE that share icon and REMOVE the AI导入 text from this screen completely.\nNew toolbar layout: back chevron at far left, full trip title 五一北京行程, then right-aligned MAP button immediately beside the settings gear, with gear at far right. Use a clearly legible folded paper MAP outline with a distinct teardrop LOCATION PIN over its upper-right corner. It must read unequivocally as a geographic map, never a box/upload/share arrow, book, layers or bag. Add the short visible label 地图 next to the icon inside this toolbar action. Make the map+label one compact action with no border and comfortable spacing to the settings gear. Keep the original warm dark ink and24dp outline-icon scale, around14sp label,48dp touch slot intent. Do not put map in the vacated center leaving a wide gap to settings; pack both actions at the right edge with a modest8dp gap.\nVector drawing specification of the matching new SVG asset: a folded three-panel map, outline from(9,4) to(3,6.5) down to(3,21), then(9,18.5),(15,21),(21,18.5) up to(21,13); fold lines atx9 andx15; a teardrop marker centered near(17,6.5) continuing down to(17,14) with a small round hole. Consistent1.8px rounded stroke on24x24 grid. Depict this simple geographic metaphor clearly.\nKeep everything else unchanged: Temple of Heaven cover, 五一北京行程, 北京·4天·16个地点, white 日程安排 capsule, selected Day3, heading and6个活动·7段交通·已完成2/4项, all four step cards/statuses/checks/highlight, exact existing bottom three-item行程/地图/行程库 navigation and its current folded-map center icon. Do not add another map floating button, footer, plus or instructions. The top back returns to trip library and map opens the current trip/day; these are behavioral context only, never print explanatory text on screen. No AI导入 remains on this assessment page. No red markup. Preserve the tall ratio exactly and original whitespace.",
+    "library": "Use case: precise-object-edit. Edit the provided TARGET Android TRIP LIBRARY design screen. Preserve its exact841x1870 about9:20 tall canvas and essentially ALL current visual content.\nThe user's AI导入 entry is being MOVED from the trip detail/assessment toolbar to THIS trip library. This screen already has two side-by-side footer actions: 新建行程 and 导入攻略. Reuse the existing right-hand pale warm-gray 导入攻略 action, at the same position and with the same size/corner radius, as the SINGLE AI import button. Change only its visible label to exactly AI导入. Preserve its existing down-arrow-into-tray import icon; it is appropriate for import, not a map. Keep 新建行程 unchanged and keep both buttons aligned and balanced.\nDo not add an AI导入 toolbar action or explanatory copy; the reused footer button is the only AI import entry on this page.\nKeep title 行程库, settings gear, both trip cards 五一北京行程 and 杭州两天慢旅行, their route-preview images, current-trip badge, city/day/place metadata, warm paper palette, soft card shadows, existing spacing, and bottom navigation行程/地图/行程库 with 行程库 selected completely unchanged.\nNo collage, device bezel, red annotation, borders or guides. Output one841x1870 screen with the original very tall9:20 ratio. All Chinese labels must be clean and readable.",
+    "iconOnlyRefinement": "Edit the provided Android assessment design with ONE narrow change: remove ONLY the visible Chinese word 地图 beside the TOP-RIGHT folded-map-with-location-pin icon. Preserve that exact map-pin icon and the settings gear. Repack these two ICON-ONLY actions as a compact right-aligned group, with the map icon immediately to the left of the gear and the same comfortable button spacing as native app-bar icons. Keep the gear at its original far-right position. No replacement label or other text. Do not alter the bottom-center 地图 label; it MUST remain in the bottom three-item navigation. Keep ALL other geometry, content, colors, whitespace, photo, full toolbar title 五一北京行程, back arrow, 日程安排 capsule, Day3 selection, headings and four cards unchanged. Preserve the exact841x1870 very tall9:20 canvas. No crop, scaling to another ratio, red mark, phone frame or extra UI. There must be no AI导入 or share icon in the top bar. Output ONE complete revised screen."
+  }
+}

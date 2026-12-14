@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-16",
+  "reviewer": "frontend_library_review（独立监管子Agent）",
+  "status": "PASS_DESIGN_REVIEW",
+  "scope": "本批10张清态PNG＋3张dirty状态PNG目视；重点6页及定向Figma只读动作／绑定核对。不是全部53页重新目视。",
+  "mainFocus": [
+    "H01",
+    "T05",
+    "S05",
+    "A_DAY",
+    "A_TRANSPORT",
+    "A_DAYPLACE"
+  ],
+  "inspectedImages": [
+    {
+      "page": "H01",
+      "state": "after",
+      "file": "evidence/after-H01.png"
+    },
+    {
+      "page": "T05",
+      "state": "after",
+      "file": "evidence/after-T05.png"
+    },
+    {
+      "page": "S05",
+      "state": "after",
+      "file": "evidence/after-S05.png"
+    },
+    {
+      "page": "A_DAY",
+      "state": "after",
+      "file": "evidence/after-A_DAY.png"
+    },
+    {
+      "page": "A_TRANSPORT",
+      "state": "after",
+      "file": "evidence/after-A_TRANSPORT.png"
+    },
+    {
+      "page": "A_DAYPLACE",
+      "state": "after",
+      "file": "evidence/after-A_DAYPLACE.png"
+    },
+    {
+      "page": "A_RESULT",
+      "state": "after",
+      "file": "evidence/after-A_RESULT.png"
+    },
+    {
+      "page": "A_NAV",
+      "state": "after",
+      "file": "evidence/after-A_NAV.png"
+    },
+    {
+      "page": "A_MENU",
+      "state": "after",
+      "file": "evidence/after-A_MENU.png"
+    },
+    {
+      "page": "A_ADD",
+      "state": "after",
+      "file": "evidence/after-A_ADD.png"
+    },
+    {
+      "page": "T05",
+      "state": "dirty",
+      "file": "evidence/dirty-T05.png"
+    },
+    {
+      "page": "A_RESULT",
+      "state": "dirty",
+      "file": "evidence/dirty-A_RESULT.png"
+    },
+    {
+      "page": "A_NAV",
+      "state": "dirty",
+      "file": "evidence/dirty-A_NAV.png"
+    }
+  ],
+  "passedChecks": [
+    "T05恰为当天设置／停留与交通／查看评估三卡；重复Day 3 · 时间评估标题与纵向滚动均不存在。",
+    "T05实读卡片y284/400/492dp，高104/80/96dp；均在重新评估按钮前完整显示。",
+    "H01/T05与A_MENU/A_ADD背景均无更换封面按钮；旧透明热区14:1418、14:1428真实已删除，原控件绑定已移除；设置封面入口保留。",
+    "停留／交通页签均为真实I110实例触区；切换只写页签变量与页面跳转，不清空活动、时长和交通单选。",
+    "A_DAY四字段读独立draft变量；T05、交通首尾与结果读正式当天边界，16sp值／14sp摘要。",
+    "选点仅按start/end目标写相应草稿；选点返回不提交；A_DAY取消恢复四草稿，确认才应用，按caller返回。",
+    "保存地点或时间差异先置dayRouteDirty=true、dayRouteReady=false，再提交四正式值；交通确认不重置该过期状态。",
+    "dirty T05、A_RESULT真实隐藏旧余量／结果；更新路线路径返回停留与交通。其可见性分别绑定ready与dirty。",
+    "交通确认按钮40:1709真实在画布内y1691.34/h112.13；原PNG底部像素经仅内存局部查看确认为‘确认安排’，无缺失，不生成额外图片。",
+    "最终导航独立使用dayNavReady/dayNavPending：默认false/true；旧URL须dayNavReady=true，当前默认与边界变更均被阻止；待更新面板保留真实逐站入口与取消。"
+  ],
+  "findings": [
+    {
+      "id": "NAV-START",
+      "status": "RESOLVED",
+      "observed": "清态当天起点为汉庭酒店，但A_NAV面板与旧URL从亮马河开始，缺少当天起点。",
+      "required": "取得可靠坐标后纳入正确起终点，或阻止这条旧整天URL，明确首尾路线待更新；保留单点能力。",
+      "parentResponse": "已落实并独立读回：dayNavReady默认false、dayNavPending默认true；旧整天URL条件改为dayNavReady，旧面板不可见；四个边界差异分支均置导航未就绪／待更新。after与dirty导航PNG均已重新目视；待更新面板的逐站入口动作与旧完整初始化一致，逐站及取消触区均在1870px画布内。未伪造酒店坐标或调用路线服务。"
+    }
+  ],
+  "prototypeEvidence": {
+    "record": "verification.json",
+    "recordProducer": "主Agent反应图模拟",
+    "recordedScreens": 53,
+    "recordedControls": 331,
+    "recordedBindings": 348,
+    "recordedScenarios": 52,
+    "recordedPasses": 52,
+    "independentlyRerun": false
+  },
+  "notExecuted": [
+    "真实Android/API/高德Intent",
+    "任意搜索、真实坐标和路线服务",
+    "TalkBack、字体缩放、系统键盘与设备验收"
+  ],
+  "editsByReviewer": "仅本批review.md/json；不改UI或方案。"
+}

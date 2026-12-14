@@ -1,0 +1,3442 @@
+{
+  "version": "2026-11-16-assessment-three-cards",
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "figmaUrl": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr",
+  "canvas": {
+    "width": 841,
+    "height": 1870
+  },
+  "pages": [
+    {
+      "id": "H01",
+      "name": "行程首页",
+      "source": "01-行程首页.png",
+      "purpose": "查看当前行程并进入地点、地图、评估与封面编辑。",
+      "layout": [
+        "顶部行程标题；右侧折叠地图与齿轮。地图图标与底栏地图完全复用同一矢量组件，无分享符号。",
+        "18:7照片封面独立承载标题、城市／天数／地点数与时间评估、更换封面。",
+        "日期切换、Day 3标题、时间线、交通胶囊、右下添加按钮；底栏四项。"
+      ],
+      "states": [
+        "当前Day 3；切换日期同步标题和地图上下文。",
+        "封面仅应用后更新；离开裁剪不替换旧照片。",
+        "时间线内容支持纵向滚动；底栏与添加入口固定。"
+      ],
+      "entry": "行程库卡片、根导航行程、创建行程成功。",
+      "back": "根页返回遵循Android系统；子流程返回保留tripId、dayId和滚动位置。",
+      "controls": [
+        {
+          "key": "H01.map",
+          "label": "顶部地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.assessment",
+          "label": "时间评估",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.activity1",
+          "label": "从酒店出发",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.activity2",
+          "label": "亮马河漫步",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.activity3",
+          "label": "蓝色港湾午餐",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.more1",
+          "label": "酒店更多",
+          "to": "A_MENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.more2",
+          "label": "漫步更多",
+          "to": "A_MENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.more3",
+          "label": "午餐更多",
+          "to": "A_MENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.transport1",
+          "label": "打车约35分钟",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.transport2",
+          "label": "步行约12分钟",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.add",
+          "label": "添加活动",
+          "to": "A_ADD",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "formatRevision": "活动标题18sp，时间／地址／交通14sp；加号移至日标题右侧，避免压住卡片。时间线、轨迹、节点和交通触区在同一纵向滚动容器，底栏72dp固定。更换封面和时间评估触区仍至少48dp。"
+    },
+    {
+      "id": "M02",
+      "name": "地图半屏",
+      "source": "02-地图半屏.png",
+      "purpose": "查看当天地点与路线并交接外部导航。",
+      "layout": [
+        "标题、齿轮、日期切换。",
+        "地图区域为内容素材，地图控制／选中标记为可编辑矢量；底部半屏地点卡。",
+        "卡片含地点、到达与停留、下一站、打开导航及详情；地图底栏选中。"
+      ],
+      "states": [
+        "单点打开导航直接交给高德；整天路线从顶栏路线独立进入。",
+        "高德支持目的地、起终点／途经点预填；整天预约与混合交通仍由本App管理。"
+      ],
+      "entry": "顶部地图、底栏地图、详情位置。",
+      "back": "根页保持地图选择；从外部导航回来停在本页。",
+      "controls": [
+        {
+          "key": "M02.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.marker",
+          "label": "亮马河标记",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedPlace=亮马河"
+        },
+        {
+          "key": "M02.nav",
+          "label": "打开导航",
+          "to": "AMAP_EXTERNAL",
+          "kind": "EXTERNAL",
+          "effect": "直接高德外链，预填当前目的地和出行方式；原生Intent待实现"
+        },
+        {
+          "key": "M02.detail",
+          "label": "地点详情",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.next",
+          "label": "下一站",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedPlace=蓝色港湾午餐"
+        },
+        {
+          "key": "M02.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.routes",
+          "label": "路线",
+          "to": "A_NAV",
+          "kind": "NAVIGATE",
+          "effect": "打开独立整天路线面板，保留当前行程／日期"
+        }
+      ],
+      "formatRevision": "次要文字14sp、主要地点16–20sp、按钮16sp；保留地图与半屏地点卡层级。单点直接高德，顶栏路线独立。底栏72dp，触区48dp。"
+    },
+    {
+      "id": "D_EDIT",
+      "name": "地点详情·一条自定义编辑态",
+      "source": "03-地点详情-编辑态.png",
+      "purpose": "给地点添加带图标的自定义名称与内容。",
+      "layout": [
+        "返回、地点详情、编辑；标题、位置、日期标签、地图保持原预览。",
+        "计划时间、停留时长、地点、地址四行；自定义一行图标＋名称与内容双输入框。",
+        "信息列表末尾一个加号；移除旧查看地图／打开导航双按钮。"
+      ],
+      "states": [
+        "编辑态显示两个独立输入框；名称与内容各有焦点。",
+        "点空白收起输入框并保存当前本地自定义值；再次点图标或文字恢复编辑。",
+        "新增一条后沿用选中的图标；图标选择不覆盖其他行。"
+      ],
+      "entry": "展示态点击自定义行、图标库选择第一条。",
+      "back": "返回原始行程或地图；保留已提交自定义信息。",
+      "controls": [
+        {
+          "key": "D_EDIT.back",
+          "label": "返回",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "H01",
+            "M02"
+          ],
+          "routeBy": "按detailOrigin返回打开详情的根页"
+        },
+        {
+          "key": "D_EDIT.edit",
+          "label": "编辑地点",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_EDIT.location",
+          "label": "位置地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_EDIT.icon",
+          "label": "自定义图标",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=first；仅修改第一条图标"
+        },
+        {
+          "key": "D_EDIT.name",
+          "label": "自定义名称输入框",
+          "to": "A_CUSTOM",
+          "kind": "NAVIGATE",
+          "effect": "customTarget=first；从第一条名称载入草稿"
+        },
+        {
+          "key": "D_EDIT.value",
+          "label": "自定义内容输入框",
+          "to": "A_CUSTOM",
+          "kind": "NAVIGATE",
+          "effect": "customTarget=first；从第一条内容载入草稿"
+        },
+        {
+          "key": "D_EDIT.blank",
+          "label": "空白处收起输入框",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_EDIT.add",
+          "label": "新增自定义信息",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=second；新增第二条自定义"
+        }
+      ],
+      "formatRevision": "地点24sp，字段标签14sp／内容16sp；信息行56dp，地图150dp高。双输入保持独立，仅内容字段显示与文字末尾对齐的光标和双环焦点。末尾加号、空白失焦与原调用返回保留；长列表可滚动。"
+    },
+    {
+      "id": "D_SHOW",
+      "name": "地点详情·两条自定义展示态",
+      "source": "03-地点详情-展示态.png",
+      "purpose": "以一致的文字样式显示自定义详情。",
+      "layout": [
+        "整体与详情编辑态同结构，四条原生信息不变。",
+        "两行自定义：门票／免费开放，预约／无需预约；图标与原生信息行对齐。",
+        "名称与内容为普通文字，无输入边框；末尾加号一直可见。"
+      ],
+      "states": [
+        "点文字或图标重新出现双输入框。",
+        "加号→自定义图标库→新增行编辑；原行保持。"
+      ],
+      "entry": "行程活动、地图详情、保存地点、编辑态点空白。",
+      "back": "动态返回真正的调用页，不固定回行程。",
+      "controls": [
+        {
+          "key": "D_SHOW.back",
+          "label": "返回",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "H01",
+            "M02"
+          ],
+          "routeBy": "按detailOrigin返回打开详情的根页"
+        },
+        {
+          "key": "D_SHOW.edit",
+          "label": "编辑",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_SHOW.location",
+          "label": "地图内容",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_SHOW.custom1",
+          "label": "门票图标或文字",
+          "to": "D_EDIT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_SHOW.custom2",
+          "label": "预约图标或文字",
+          "to": "A_CUSTOM",
+          "kind": "NAVIGATE",
+          "effect": "customTarget=second；从第二条名称／内容载入草稿"
+        },
+        {
+          "key": "D_SHOW.add",
+          "label": "新增自定义信息",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=second；新增第二条自定义"
+        }
+      ],
+      "formatRevision": "与编辑态共用24／16／14sp层级和56dp信息行；两条自定义仍为普通文字，无输入边框。默认显示两条自定义和末尾加号，长内容可滚动，点原行重开编辑；不恢复底部地图／导航双按钮。"
+    },
+    {
+      "id": "E04",
+      "name": "编辑地点",
+      "source": "04-编辑地点.png",
+      "purpose": "编辑活动名称、位置、日期时间和停留安排。",
+      "layout": [
+        "返回＋编辑地点；活动图标与名称、位置更换。",
+        "日期与起止时间；30／60／90分钟／自定义选项。",
+        "预约与固定时间折叠项、备注、底部保存修改。"
+      ],
+      "states": [
+        "输入值形成草稿；保存后才写回地点。",
+        "预约展开显示预约时间与固定时间选项；返回不应用未保存草稿。"
+      ],
+      "entry": "详情编辑、活动更多菜单。",
+      "back": "取消返回调用页；保存返回详情展示态并保留同一placeId。",
+      "controls": [
+        {
+          "key": "E04.back",
+          "label": "返回不保存",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "E04.icon",
+          "label": "活动图标",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=activity；仅修改活动图标"
+        },
+        {
+          "key": "E04.name",
+          "label": "活动名称",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.location",
+          "label": "更换地点",
+          "to": "A_SEARCH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.date",
+          "label": "日期与起止时间",
+          "to": "A_TIME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.stay30",
+          "label": "30分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=30分钟"
+        },
+        {
+          "key": "E04.stay60",
+          "label": "60分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=60分钟"
+        },
+        {
+          "key": "E04.stay90",
+          "label": "90分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=90分钟"
+        },
+        {
+          "key": "E04.stayCustom",
+          "label": "自定义时长",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.appointment",
+          "label": "预约与固定时间",
+          "to": "A_APPOINTMENT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.note",
+          "label": "备注输入",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.save",
+          "label": "保存修改",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": "保存当前名称与停留时长，返回同一地点详情"
+        }
+      ],
+      "formatRevision": "字段值16sp／标签14sp，日期和备注使用完整可用宽度；信息行64dp。删除重复停留小字，快捷时长视觉与stay变量同步，保存固定48dp；长表单可滚动。"
+    },
+    {
+      "id": "S05",
+      "name": "安排停留内页",
+      "source": "05-安排停留内页.png",
+      "purpose": "逐地点确认停留时长并进入交通确认。",
+      "layout": [
+        "返回、时间评估2/4、日期；活动2/6卡片与前后切换。",
+        "停留分钟输入与快捷时间；时间区间、预约固定时间折叠行。",
+        "下一站摘要、底部确认并下一站。"
+      ],
+      "states": [
+        "前后切换在同一页面更新活动计数。",
+        "最后一个地点确认后进入交通页；90分钟是当前示例。"
+      ],
+      "entry": "时间评估第2步。",
+      "back": "返回时间评估总览；保留已经确认的停留值。",
+      "controls": [
+        {
+          "key": "S05.back",
+          "label": "返回总览",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": "保留当前停留和交通选择。"
+        },
+        {
+          "key": "S05.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.prev",
+          "label": "上一个活动",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "activity=1/6"
+        },
+        {
+          "key": "S05.next",
+          "label": "下一个活动",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "activity=3/6"
+        },
+        {
+          "key": "S05.duration",
+          "label": "分钟输入",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.stay30",
+          "label": "30分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=30分钟"
+        },
+        {
+          "key": "S05.stay60",
+          "label": "60分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=60分钟"
+        },
+        {
+          "key": "S05.stay90",
+          "label": "90分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=90分钟"
+        },
+        {
+          "key": "S05.stay120",
+          "label": "120分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=120分钟"
+        },
+        {
+          "key": "S05.interval",
+          "label": "时间区间",
+          "to": "A_TIME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.appointment",
+          "label": "预约与固定时间",
+          "to": "A_APPOINTMENT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.nextPlace",
+          "label": "下一站信息",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.confirm",
+          "label": "继续确认交通",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": "保留时长，切至路段交通。"
+        },
+        {
+          "key": "S05.tabStay",
+          "label": "停留时长页签",
+          "to": "S05",
+          "kind": "STATE",
+          "effect": "保留时长与路段选择。"
+        },
+        {
+          "key": "S05.tabTransport",
+          "label": "路段交通页签",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": "保留时长与路段选择。"
+        }
+      ],
+      "formatRevision": "安排停留标题20sp、活动20sp、正文16sp／辅助14sp。删重复提问，分钟输入与快捷选中状态同步；三类信息行64dp，表单可滚动，确认位于安全底部。"
+    },
+    {
+      "id": "T05",
+      "name": "时间评估总览",
+      "source": "05-时间评估总览.png",
+      "purpose": "用四步流程安排当天并查看时间是否合理。",
+      "layout": [
+        "返回行程库、行程名、与底栏复用的折叠地图图标、设置。",
+        "与首页相同18:7封面，左下日程安排切换；日期选择。",
+        "四步卡：设置当天、安排停留、确认交通、查看评估；行程底栏选中。"
+      ],
+      "states": [
+        "完成／当前／待处理三种步骤状态；交通是当前示例。",
+        "点击日程安排回首页并保留当前日期。"
+      ],
+      "entry": "首页时间评估、Agent查看当天安排。",
+      "back": "顶部返回行程库；日程安排回首页。",
+      "controls": [
+        {
+          "key": "T05.back",
+          "label": "返回行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.map",
+          "label": "顶部地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.schedule",
+          "label": "日程安排",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.step1",
+          "label": "当天设置",
+          "to": "A_DAY",
+          "kind": "NAVIGATE",
+          "effect": "初始化独立草稿，确认后应用起终点和时间。"
+        },
+        {
+          "key": "T05.step2",
+          "label": "停留与交通",
+          "to": "S05",
+          "kind": "NAVIGATE",
+          "effect": "进入合并流程的停留页签，路段交通同层切换。"
+        },
+        {
+          "key": "T05.step4",
+          "label": "查看评估",
+          "to": "A_RESULT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.confirm",
+          "label": "重新评估",
+          "to": "A_RESULT",
+          "kind": "NAVIGATE",
+          "effect": "边界过期时显示需更新路线，不显示旧余量为当前结果。"
+        },
+        {
+          "key": "T05.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "formatRevision": "顶栏改时间评估，行程名保留在18:7封面；步骤标题16sp／说明14sp，步骤卡至少76dp。步骤区域独立滚动，开始评估固定48dp，底栏72dp。"
+    },
+    {
+      "id": "L06",
+      "name": "行程库",
+      "source": "06-行程库.png",
+      "purpose": "查找已有行程、新建行程或从AI导入。",
+      "layout": [
+        "行程库标题与齿轮。",
+        "北京和杭州卡片使用路线地图缩略图、名称、城市／天数／地点数与更多。",
+        "底部新建行程、AI导入；四项底栏行程库选中。"
+      ],
+      "states": [
+        "当前行程标记与卡片数据分离。",
+        "新建／导入成功后进入新行程；取消不增加空行程。"
+      ],
+      "entry": "根导航、评估页顶部返回。",
+      "back": "根页保持列表滚动位置。",
+      "controls": [
+        {
+          "key": "L06.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.beijing",
+          "label": "五一北京行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.hangzhou",
+          "label": "杭州两天慢旅行",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "载入杭州两日上下文，默认Day 1；隐藏Day 3／4"
+        },
+        {
+          "key": "L06.more1",
+          "label": "北京行程更多",
+          "to": "A_TRIPMENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.more2",
+          "label": "杭州行程更多",
+          "to": "A_TRIPMENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.new",
+          "label": "新建行程",
+          "to": "A_NEW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.import",
+          "label": "导入行程",
+          "to": "A_IMPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "formatRevision": "行程标题20sp、元信息和当前标记14sp；保留两张卡片与路线缩略图，导入入口改导入行程，原跳转不变；底栏72dp。"
+    },
+    {
+      "id": "C07",
+      "name": "探索·创建行程",
+      "source": "07-探索-创建行程.png",
+      "purpose": "通过对话获得行程草稿，审核后创建。",
+      "layout": [
+        "探索标题、历史和齿轮；当前行程上下文。",
+        "Agent随行和用户小林的名字／头像；用户请求与照片、带封面的四日草稿卡。",
+        "卡片创建行程／调整安排；附件、输入与发送；四项底栏探索选中。"
+      ],
+      "states": [
+        "未配置Key通过设置入口配置；本原型以固定示例展示，不调用真实模型。",
+        "草稿、执行中、执行成功分别呈现；卡片按钮与手动业务入口一致。"
+      ],
+      "entry": "底栏探索、行程库AI导入、历史会话。",
+      "back": "根切换保留会话与输入草稿。",
+      "controls": [
+        {
+          "key": "C07.history",
+          "label": "会话历史",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.settings",
+          "label": "助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.context",
+          "label": "当前行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.photo",
+          "label": "草稿封面照片",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.create",
+          "label": "创建行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "创建示例行程；成功后可返回探索继续"
+        },
+        {
+          "key": "C07.adjust",
+          "label": "调整安排",
+          "to": "A_ADJUST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.attach",
+          "label": "添加附件",
+          "to": "A_ATTACH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.input",
+          "label": "消息输入",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.send",
+          "label": "发送评估与导出请求",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "formatRevision": "会话16sp、姓名／元信息14sp；用简明请求消除末尾孤字，去重复助手口播。草稿封面精确18:7、四日摘要16sp；会话可滚动，输入栏与72dp底栏固定。"
+    },
+    {
+      "id": "R08",
+      "name": "探索·评估与导出",
+      "source": "08-探索-评估与导出.png",
+      "purpose": "让Agent评估时间并返回可操作的长图文件卡片。",
+      "layout": [
+        "与探索创建态共享顶栏、会话头像和输入栏。",
+        "时间评估结果卡显示19:20结束、20:00目标、40分钟余量与查看安排。",
+        "长图文件卡显示预览、保存、分享三种独立动作。"
+      ],
+      "states": [
+        "执行结果与建议分别标识；生成文件不等于已保存。",
+        "原型展示示例评估、文件预览和系统交接页，真实API与系统操作由后续开发实现。"
+      ],
+      "entry": "探索发送、历史评估会话。",
+      "back": "根切换保留会话；文件预览返回本会话原消息位置。",
+      "controls": [
+        {
+          "key": "R08.history",
+          "label": "会话历史",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.settings",
+          "label": "助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.context",
+          "label": "当前行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.viewDay",
+          "label": "查看当天安排",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.preview",
+          "label": "预览长图",
+          "to": "A_EXPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.save",
+          "label": "保存长图",
+          "to": "A_SAVED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.share",
+          "label": "分享长图",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.attach",
+          "label": "添加附件",
+          "to": "A_ATTACH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.input",
+          "label": "消息输入",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.send",
+          "label": "发送新请求",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "formatRevision": "结果标题18sp、数字22sp／标签14sp，固定宽度三列；文件名16sp／状态14sp。删重复解释，保留查看当天和预览／保存／分享；会话滚动，输入固定。"
+    },
+    {
+      "id": "P09",
+      "name": "探索·助手设置",
+      "source": "09-探索-助手设置.png",
+      "purpose": "分别设置Agent与用户的名字、头像，并设置高德默认出行方式。",
+      "layout": [
+        "返回与助手设置标题。",
+        "Agent头像／更换／名称，用户头像／更换／名称两组。",
+        "模型与地图服务、高德导航设置、保存设置。"
+      ],
+      "states": [
+        "两个身份独立更新；头像1:1裁剪，名称即时预览。",
+        "服务配置返回此页；保存后会话头部使用新身份。"
+      ],
+      "entry": "探索右上齿轮。",
+      "back": "返回原会话；取消不应用尚未保存资料。",
+      "controls": [
+        {
+          "key": "P09.back",
+          "label": "返回会话",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "C07",
+            "R08"
+          ],
+          "routeBy": "按chatOrigin返回进入设置的会话"
+        },
+        {
+          "key": "P09.agentAvatar",
+          "label": "更换Agent头像",
+          "to": "A_AVATAR",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.agentName",
+          "label": "Agent名字",
+          "to": "A_NAME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.userAvatar",
+          "label": "更换我的头像",
+          "to": "A_AVATAR",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.userName",
+          "label": "我的名字",
+          "to": "A_NAME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.services",
+          "label": "模型与地图服务",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.navigation",
+          "label": "高德导航",
+          "to": "A_DEFAULTNAV",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.save",
+          "label": "保存设置",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "C07",
+            "R08"
+          ],
+          "routeBy": "保存资料后按chatOrigin返回原会话"
+        }
+      ],
+      "formatRevision": "身份标题18sp，字段16sp／14sp，更换头像14sp且48dp可点。服务／高德导航64dp信息行，双身份与字段绑定独立，保存固定48dp。"
+    },
+    {
+      "id": "K10",
+      "name": "探索·服务配置",
+      "source": "10-探索-服务配置.png",
+      "purpose": "配置用户自带的模型和高德凭据，区分三种用途。",
+      "layout": [
+        "返回与服务配置，用户自带Key和本机保存说明。",
+        "DeepSeek Key与模型、测试；高德Web服务Key与测试。",
+        "高德Android SDK Key、绑定信息；保存配置。"
+      ],
+      "states": [
+        "Key默认脱敏；显示／隐藏切换；空值与连接结果在对应区域显示。",
+        "Web服务与Android SDK Key不能互换；测试只对应当前服务。",
+        "Figma使用占位凭据与示例结果，绝不收集或测试真实Key。"
+      ],
+      "entry": "助手设置中的模型与地图服务。",
+      "back": "返回助手设置；配置仅保存后生效。",
+      "controls": [
+        {
+          "key": "K10.back",
+          "label": "返回助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.deepseek",
+          "label": "DeepSeek Key输入",
+          "to": "A_KEY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.deepseekEye",
+          "label": "显示／隐藏DeepSeek Key",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "keyVisible切换；占位凭据"
+        },
+        {
+          "key": "K10.model",
+          "label": "模型选择",
+          "to": "A_MODEL",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.testModel",
+          "label": "测试DeepSeek",
+          "to": "A_TEST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.amap",
+          "label": "高德Web服务Key输入",
+          "to": "A_KEY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.amapEye",
+          "label": "显示／隐藏高德Web Key",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "keyVisible切换；占位凭据"
+        },
+        {
+          "key": "K10.testMap",
+          "label": "测试高德Web服务",
+          "to": "A_TEST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.sdk",
+          "label": "Android SDK Key输入",
+          "to": "A_KEY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.sdkInfo",
+          "label": "查看绑定信息",
+          "to": "A_SDK",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.save",
+          "label": "保存配置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "formatRevision": "顶栏／页面标题20sp、服务分组18sp、必要用户自备Key说明14sp。三类Key值16sp／标签14sp且独立，眼睛／测试48dp，表单滚动，保存固定。"
+    },
+    {
+      "id": "X11",
+      "name": "封面·旋转裁剪",
+      "source": "11-封面-旋转裁剪.png",
+      "purpose": "选择照片后旋转、平移、缩放，在固定18:7取景框内裁剪。",
+      "layout": [
+        "返回／裁剪封面／重置。",
+        "原图暗色遮罩、固定18:7框与九宫格，照片在框下移动，不改变照片长宽比。",
+        "角度刻度、90°旋转、缩放滑杆、预览封面按钮。"
+      ],
+      "states": [
+        "连续旋转−45°～45°；90°按象限叠加；重置回初始取景。",
+        "原型以原图、旋转、平移缩放三个离散状态示范手势；不是设备照片处理器。",
+        "预览不保存；应用才更新行程封面；头像不复用18:7。"
+      ],
+      "entry": "系统选图确认后的封面流程、Agent封面卡。",
+      "back": "返回调用入口，原封面保持；预览返回保留取景参数。",
+      "controls": [
+        {
+          "key": "X11.back",
+          "label": "取消裁剪",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "H01",
+            "T05",
+            "C07",
+            "A_ADJUST",
+            "A_SETTINGS",
+            "A_TRIPMENU",
+            "A_ATTACH"
+          ],
+          "routeBy": "按coverCaller返回，取消不应用"
+        },
+        {
+          "key": "X11.reset",
+          "label": "重置取景",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.rotate",
+          "label": "旋转90°",
+          "to": "A_ROTATED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.angle",
+          "label": "连续角度刻度",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.pan",
+          "label": "拖动照片",
+          "to": "A_ADJUSTED",
+          "kind": "DRAG",
+          "effect": ""
+        },
+        {
+          "key": "X11.zoom",
+          "label": "双指缩放／滑杆",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.preview",
+          "label": "预览封面",
+          "to": "Y12",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "formatRevision": "复用已审核的可编辑原生尺规、旋转按钮、缩放轨道和滑块；原图0°、18:7取景与原反应动作保留，辅助14sp，预览48dp。不用字符拼接滑杆。"
+    },
+    {
+      "id": "Y12",
+      "name": "封面·效果预览",
+      "source": "12-封面-效果预览.png",
+      "purpose": "在真实封面布局中确认裁剪，应用后回到调用页。",
+      "layout": [
+        "返回和封面预览。",
+        "18:7照片、标题、城市／天数／地点数与时间评估胶囊分层；比例提示。",
+        "重新调整、应用封面两个动作。"
+      ],
+      "states": [
+        "重新调整保留角度和缩放；应用成功更新封面引用。",
+        "调用源可以是首页或Agent卡片；原型主流程演示首页返回，规范要求按调用源返回。"
+      ],
+      "entry": "裁剪页预览。",
+      "back": "返回裁剪；应用返回原始调用页并刷新封面。",
+      "controls": [
+        {
+          "key": "Y12.back",
+          "label": "返回裁剪",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "X11",
+            "A_ROTATED",
+            "A_ADJUSTED"
+          ],
+          "routeBy": "按cropState回到同一取景状态"
+        },
+        {
+          "key": "Y12.adjust",
+          "label": "重新调整",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "X11",
+            "A_ROTATED",
+            "A_ADJUSTED"
+          ],
+          "routeBy": "按cropState回到同一取景状态"
+        },
+        {
+          "key": "Y12.apply",
+          "label": "应用封面",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "coverApplied=true；照片不烘焙文字",
+          "targetOptions": [
+            "H01",
+            "T05",
+            "C07",
+            "A_ADJUST",
+            "A_SETTINGS",
+            "A_TRIPMENU",
+            "A_ATTACH"
+          ],
+          "routeBy": "按coverCaller应用并返回"
+        }
+      ],
+      "formatRevision": "保留单一顶栏、18:7真实分层封面、14sp比例和重新调整／应用两个48dp操作；删除重复大标题及实现解释，不用无关说明填留白。"
+    }
+  ],
+  "aux": [
+    {
+      "id": "A_SETTINGS",
+      "originalName": "行程设置",
+      "title": "行程设置",
+      "layout": "settings",
+      "purpose": "用常规设置列表管理当前行程。",
+      "composition": "A compact paper-white identity card without any image: 五一北京行程 / 北京 · 4天. Below grouped flat rows 更换封面, 行程名称, 当天安排, 分享行程; separate 探索 section with 助手设置. No hero photograph or decorative artwork.",
+      "controls": [
+        {
+          "key": "A_SETTINGS.back",
+          "label": "返回来源",
+          "to": "H01/M02/T05/L06",
+          "kind": "CONDITIONAL",
+          "effect": "按settingsCaller返回，封面应用后仍回原根页。"
+        },
+        {
+          "key": "A_SETTINGS.cover",
+          "label": "更换行程封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.name",
+          "label": "行程名称",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.day",
+          "label": "当天设置",
+          "to": "A_DAY",
+          "kind": "NAVIGATE",
+          "effect": "设置调用源并初始化当天边界草稿。"
+        },
+        {
+          "key": "A_SETTINGS.share",
+          "label": "分享行程",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.agent",
+          "label": "探索助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_SETTINGS.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A compact trip identity card 五一北京行程 / 北京 · 4天, then flat rows with leading line icons and right chevrons: 更换封面, 行程名称, 当天安排, 分享行程. A separated section 探索 with row 助手设置. No giant pills and no introductory paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "行程设置",
+      "figmaNodeId": "7:1381"
+    },
+    {
+      "id": "A_PHOTO",
+      "originalName": "选择封面照片",
+      "title": "选择封面",
+      "layout": "gallery",
+      "purpose": "从照片中选择封面，不烘焙行程文字。",
+      "composition": "A natural photo picker. Two large 2-column photo tiles: Temple of Heaven photograph and a riverside photograph, each with a small corner selection circle and below-photo labels 天坛 / 水岸. Top back arrow and title 选择封面. Photos dominate, no sample/implementation text, no duplicate gallery heading. The whole tiles are tappable.",
+      "controls": [
+        {
+          "key": "A_PHOTO.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_PHOTO.temple",
+          "label": "选择天坛照片",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_PHOTO.river",
+          "label": "选择另一张照片",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_PHOTO.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A natural photo picker. Two large 2-column photo tiles: Temple of Heaven photograph and a riverside photograph, each with a small corner selection circle and below-photo labels 天坛 / 水岸. Top back arrow and title 选择封面. Photos dominate, no sample/implementation text, no duplicate gallery heading. The whole tiles are tappable. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+      "name": "选择封面",
+      "figmaNodeId": "7:1424"
+    },
+    {
+      "id": "A_ICONS",
+      "originalName": "自定义图标库",
+      "title": "选择图标",
+      "layout": "icons",
+      "purpose": "图标库以图形和名称为主要信息。",
+      "composition": "A 2×2 spacious icon selection grid, each tile approximately 132dp square: 门票 with outlined ticket, 预约 with outlined calendar, 餐饮 with fork and knife, 备注 with outlined file. Warm pale tile surfaces, selected calendar has terracotta border and small tick. Single topbar 选择图标, no separate huge heading, no explanatory copy.",
+      "controls": [
+        {
+          "key": "A_ICONS.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_ICONS.ticket",
+          "label": "门票图标",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        },
+        {
+          "key": "A_ICONS.calendar",
+          "label": "预约图标",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        },
+        {
+          "key": "A_ICONS.food",
+          "label": "餐饮图标",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        },
+        {
+          "key": "A_ICONS.note",
+          "label": "备注图标",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_ICONS.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A 2×2 spacious icon selection grid, each tile approximately 132dp square: 门票 with outlined ticket, 预约 with outlined calendar, 餐饮 with fork and knife, 备注 with outlined file. Warm pale tile surfaces, selected calendar has terracotta border and small tick. Single topbar 选择图标, no separate huge heading, no explanatory copy. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "选择图标",
+      "figmaNodeId": "7:1451"
+    },
+    {
+      "id": "A_CUSTOM",
+      "originalName": "编辑自定义信息",
+      "title": "自定义信息",
+      "layout": "custom",
+      "purpose": "名称和内容各自可编辑，空白处收起。",
+      "composition": "Single topbar 自定义信息 and right text action 完成. A compact location context row with waves icon and 亮马河漫步. One selected calendar icon and two independent labeled inputs 名称 with 预约, 内容 with 无需预约. Inputs readable 16sp, labels14sp. Android keyboard at bottom with generous readable keys. No explanatory paragraph, no giant sample text or special demo buttons.",
+      "controls": [
+        {
+          "key": "A_CUSTOM.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_CUSTOM.done",
+          "label": "完成",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": "按customTarget分别保存第一条或第二条；收起输入框"
+        },
+        {
+          "key": "A_CUSTOM.icon",
+          "label": "更换图标",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "按当前自定义行选择图标"
+        },
+        {
+          "key": "A_CUSTOM.name",
+          "label": "名称输入框",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "customDraftName=预约；仅修改当前草稿"
+        },
+        {
+          "key": "A_CUSTOM.value",
+          "label": "内容输入框",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "customDraftValue=无需预约；仅修改当前草稿"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_CUSTOM.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 自定义信息 and right text action 完成. A compact location context row with waves icon and 亮马河漫步. One selected calendar icon and two independent labeled inputs 名称 with 预约, 内容 with 无需预约. Inputs readable 16sp, labels14sp. Android keyboard at bottom with generous readable keys. No explanatory paragraph, no giant sample text or special demo buttons. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "自定义信息",
+      "figmaNodeId": "7:1488",
+      "formatRevision": "当前内容字段显示主色双环与光标，名称字段保持未聚焦；光标按实际字形宽度贴文本末尾。"
+    },
+    {
+      "id": "A_TEXT",
+      "originalName": "编辑字段",
+      "title": "编辑名称",
+      "layout": "text",
+      "purpose": "正常字段编辑器，完成操作位于顶栏。",
+      "composition": "Topbar back arrow, 编辑名称 and right text action 完成. One large outlined field labeled 活动名称, value 亮马河漫步, caret active. Android keyboard at bottom. Spacious blank paper between field and keyboard. No second headline, no Fill example button or input tutorial.",
+      "controls": [
+        {
+          "key": "A_TEXT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TEXT.done",
+          "label": "完成输入",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TEXT.sample",
+          "label": "活动名称输入框",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "fieldText=亮马河漫步"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_TEXT.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar back arrow, 编辑名称 and right text action 完成. One large outlined field labeled 活动名称, value 亮马河漫步, caret active. Android keyboard at bottom. Spacious blank paper between field and keyboard. No second headline, no Fill example button or input tutorial. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "编辑名称",
+      "figmaNodeId": "7:1543",
+      "formatRevision": "当前单字段16sp值／14sp标签，主色2dp轮廓和柔环置于M3背景上方；光标贴文字末尾。"
+    },
+    {
+      "id": "A_SEARCH",
+      "originalName": "搜索地点",
+      "title": "搜索地点",
+      "layout": "placeSearch",
+      "purpose": "搜索框、地点名称与地址分层展示。",
+      "composition": "Topbar 搜索地点 with back. Below a search input with search icon, value 亮马河. Results show one clear flat row with pin icon, primary name 亮马河国际风情水岸, address 朝阳公园路6号蓝色港湾 and trailing 250m; body16sp, address14sp. Subtle divider, no oversized button or paragraph. Small river map preview may sit below the result as content.",
+      "controls": [
+        {
+          "key": "A_SEARCH.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SEARCH.query",
+          "label": "搜索亮马河",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "searchQuery=亮马河"
+        },
+        {
+          "key": "A_SEARCH.clear",
+          "label": "清空地点搜索",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "searchQuery为空且隐藏结果"
+        },
+        {
+          "key": "A_SEARCH.result",
+          "label": "亮马河国际风情水岸",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_SEARCH.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 搜索地点 with back. Below a search input with search icon, value 亮马河. Results show one clear flat row with pin icon, primary name 亮马河国际风情水岸, address 朝阳公园路6号蓝色港湾 and trailing 250m; body16sp, address14sp. Subtle divider, no oversized button or paragraph. Small river map preview may sit below the result as content. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "搜索地点",
+      "figmaNodeId": "7:1582"
+    },
+    {
+      "id": "A_TIME",
+      "originalName": "选择日期与时间",
+      "title": "日期与时间",
+      "layout": "time",
+      "purpose": "用日期、开始和结束三块选择控件。",
+      "composition": "Topbar 日期与时间. A date field 日期 / Day 3. Two side-by-side time selectors labeled 开始 and 结束 with large selected 09:15 and10:45, adjacent subtle wheel values above and below, not a list of big text buttons. Fixed primary 确认 button near bottom. No explanatory subtitle.",
+      "controls": [
+        {
+          "key": "A_TIME.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TIME.day",
+          "label": "日期",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3"
+        },
+        {
+          "key": "A_TIME.start",
+          "label": "开始时间",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "startTime=09:15"
+        },
+        {
+          "key": "A_TIME.end",
+          "label": "结束时间",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "endTime=10:45"
+        },
+        {
+          "key": "A_TIME.done",
+          "label": "确认",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_TIME.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 日期与时间. A date field 日期 / Day 3. Two side-by-side time selectors labeled 开始 and 结束 with large selected 09:15 and10:45, adjacent subtle wheel values above and below, not a list of big text buttons. Fixed primary 确认 button near bottom. No explanatory subtitle. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "日期与时间",
+      "figmaNodeId": "7:1611"
+    },
+    {
+      "id": "A_APPOINTMENT",
+      "originalName": "预约与固定时间",
+      "title": "预约与固定时间",
+      "layout": "appointment",
+      "purpose": "开关和值同行，提供清楚保存动作。",
+      "composition": "Topbar 预约与固定时间 only. A clean switch row 固定到达时间 with switch ON terracotta. A white settings row 到达时间 with 09:15 at right. One primary 保存 button near bottom. No large duplicate heading or instructions; readable 16sp rows.",
+      "controls": [
+        {
+          "key": "A_APPOINTMENT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_APPOINTMENT.switch",
+          "label": "固定到达09:15",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "appointment=固定到达09:15"
+        },
+        {
+          "key": "A_APPOINTMENT.time",
+          "label": "到达时间",
+          "to": "A_TIME",
+          "kind": "NAVIGATE",
+          "effect": "编辑当前固定到达时间，返回预约页"
+        },
+        {
+          "key": "A_APPOINTMENT.done",
+          "label": "保存",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_APPOINTMENT.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 预约与固定时间 only. A clean switch row 固定到达时间 with switch ON terracotta. A white settings row 到达时间 with 09:15 at right. One primary 保存 button near bottom. No large duplicate heading or instructions; readable 16sp rows. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "预约与固定时间",
+      "figmaNodeId": "7:1652"
+    },
+    {
+      "id": "A_DAY",
+      "originalName": "设置当天",
+      "title": "当天安排",
+      "layout": "day",
+      "purpose": "出发与结束时间是两个主要字段。",
+      "composition": "Topbar 当天安排 only. A muted Day 3 section label14sp. Two large settings fields: 出发时间 / 08:30 with clock, 目标结束 /20:00 with clock. Trailing chevrons. Primary 确认安排 near bottom. No second heading or tutorial.",
+      "controls": [
+        {
+          "key": "A_DAY.back",
+          "label": "取消安排",
+          "to": "T05/A_SETTINGS",
+          "kind": "CONDITIONAL",
+          "effect": "重置草稿，不写正式值，按来源返回。"
+        },
+        {
+          "key": "A_DAY.start",
+          "label": "出发时间",
+          "to": "A_DAY",
+          "kind": "STATE",
+          "effect": "仅编辑draftDayStart，原型预置09:00。"
+        },
+        {
+          "key": "A_DAY.end",
+          "label": "目标结束",
+          "to": "A_DAY",
+          "kind": "STATE",
+          "effect": "仅编辑draftDayEnd，原型预置20:30。"
+        },
+        {
+          "key": "A_DAY.done",
+          "label": "确认安排",
+          "to": "T05/A_SETTINGS",
+          "kind": "CONDITIONAL",
+          "effect": "比较并提交四个草稿；变化使时间/完整导航路线失效；按daySettingsCaller返回。"
+        },
+        {
+          "key": "A_DAY.startPoint",
+          "label": "起点输入",
+          "to": "A_DAYPLACE",
+          "kind": "NAVIGATE",
+          "effect": "target=start；只写起点草稿。"
+        },
+        {
+          "key": "A_DAY.endPoint",
+          "label": "终点输入",
+          "to": "A_DAYPLACE",
+          "kind": "NAVIGATE",
+          "effect": "target=end；只写终点草稿。"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_DAY.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 当天安排 only. A muted Day 3 section label14sp. Two large settings fields: 出发时间 / 08:30 with clock, 目标结束 /20:00 with clock. Trailing chevrons. Primary 确认安排 near bottom. No second heading or tutorial. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "当天安排",
+      "figmaNodeId": "7:1681",
+      "formatRevision": "出发／目标结束两时间行补尾部chevron，值区留出图标空间，触区不变。"
+    },
+    {
+      "id": "A_TRANSPORT",
+      "originalName": "确认交通",
+      "title": "确认交通",
+      "layout": "transport",
+      "purpose": "逐段列出交通方式与耗时。",
+      "composition": "Topbar 确认交通 only. Day 3 label14sp. Two route panels: 从酒店出发 → 亮马河漫步 with car icon and selected option 打车 / 约35分钟; 亮马河漫步 → 蓝色港湾午餐 with walk icon and selected option 步行 / 约12分钟. Modest choice circles, not full-page pill menu. Primary 确认并评估 at bottom.",
+      "controls": [
+        {
+          "key": "A_TRANSPORT.back",
+          "label": "返回总览",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": "保留草稿。"
+        },
+        {
+          "key": "A_TRANSPORT.taxi",
+          "label": "酒店到水岸：打车35分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "transport=打车·约35分钟"
+        },
+        {
+          "key": "A_TRANSPORT.firstWalk",
+          "label": "酒店到水岸：步行80分钟",
+          "to": "SELF",
+          "kind": "STATE"
+        },
+        {
+          "key": "A_TRANSPORT.walk",
+          "label": "水岸到蓝港：步行12分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "transport=步行·约12分钟"
+        },
+        {
+          "key": "A_TRANSPORT.secondTaxi",
+          "label": "水岸到蓝港：打车5分钟",
+          "to": "SELF",
+          "kind": "STATE"
+        },
+        {
+          "key": "A_TRANSPORT.done",
+          "label": "确认安排",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": "仅预置边界下演示两路段差量；边界过期不复活旧结果。"
+        },
+        {
+          "key": "A_TRANSPORT.tabStay",
+          "label": "停留时长页签",
+          "to": "S05",
+          "kind": "NAVIGATE",
+          "effect": "保留时长与路段选择。"
+        },
+        {
+          "key": "A_TRANSPORT.tabTransport",
+          "label": "路段交通页签",
+          "to": "A_TRANSPORT",
+          "kind": "STATE",
+          "effect": "保留时长与路段选择。"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_TRANSPORT.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 确认交通 only. Day 3 label14sp. Two route panels: 从酒店出发 → 亮马河漫步 with car icon and selected option 打车 / 约35分钟; 亮马河漫步 → 蓝色港湾午餐 with walk icon and selected option 步行 / 约12分钟. Modest choice circles, not full-page pill menu. Primary 确认并评估 at bottom. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "确认交通",
+      "figmaNodeId": "7:1716"
+    },
+    {
+      "id": "A_RESULT",
+      "originalName": "当天评估结果",
+      "title": "时间评估",
+      "layout": "assessment",
+      "purpose": "让结束时间与余量成为视觉重点。",
+      "composition": "Topbar 时间评估 only. Green status 时间充裕, large metric 19:20 with meaningful label 预计结束. Two equal metrics 目标结束20:00 and 可用余量40分钟. A compact simple timeline with 地点停留 / 交通 / 机动时间. Primary 查看日程, secondary 优化安排, modest text 返回评估总览. No repeated 时间评估 big heading or any demo/AI/tool explanation.",
+      "controls": [
+        {
+          "key": "A_RESULT.back",
+          "label": "返回总览",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": "不应用新调整。"
+        },
+        {
+          "key": "A_RESULT.schedule",
+          "label": "查看日程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_RESULT.agent",
+          "label": "优化安排",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_RESULT.done",
+          "label": "返回评估总览",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_RESULT.updateRoute",
+          "label": "返回停留与交通",
+          "to": "S05",
+          "kind": "NAVIGATE",
+          "effect": "旧评估过期态，不把旧数字当新结果。"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_RESULT.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 时间评估 only. Green status 时间充裕, large metric 19:20 with meaningful label 预计结束. Two equal metrics 目标结束20:00 and 可用余量40分钟. A compact simple timeline with 地点停留 / 交通 / 机动时间. Primary 查看日程, secondary 优化安排, modest text 返回评估总览. No repeated 时间评估 big heading or any demo/AI/tool explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "时间评估",
+      "figmaNodeId": "7:1751"
+    },
+    {
+      "id": "A_NAV",
+      "originalName": "选择导航方式",
+      "title": "高德路线",
+      "layout": "navSheet",
+      "purpose": "预览整天路线并预填至高德，或进入应用内逐站队列。",
+      "composition": "A native bottom sheet over the dimmed existing trip map. ONE sheet title 高德路线. Destination summary Day 3 · 朝阳水岸. Three small read-only stop rows 亮马河漫步, 蓝色港湾午餐, 朝阳公园 with slim route dots. Two actions: 在高德查看路线 (primary), 当天逐站导航 (secondary flat row). Bottom 取消. No map app chooser, no 百度, no 每次询问. Do not show instructions or technical notes. This screen is the optional whole-day route entry, not an interstitial for single-place navigation.",
+      "controls": [
+        {
+          "key": "A_NAV.amap",
+          "label": "完整路线预填（未就绪）",
+          "to": "S05/AMAP_EXTERNAL",
+          "kind": "CONDITIONAL",
+          "effect": "当前酒店缺核实坐标，dayNavReady=false阻止旧三点URL；完整首尾点序/坐标核实并生成新URI后方可启用。"
+        },
+        {
+          "key": "A_NAV.day",
+          "label": "当天逐站导航",
+          "to": "A_DAYNAV",
+          "kind": "NAVIGATE"
+        },
+        {
+          "key": "A_NAV.back",
+          "label": "取消",
+          "to": "BACK",
+          "kind": "BACK"
+        },
+        {
+          "key": "A_NAV.updateRoute",
+          "label": "返回停留与交通",
+          "to": "S05",
+          "kind": "NAVIGATE",
+          "effect": "首尾路线未就绪，先调整安排；逐站导航仍可用。"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_NAV.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A native bottom sheet over the dimmed existing trip map. ONE sheet title 高德路线. Destination summary Day 3 · 朝阳水岸. Three small read-only stop rows 亮马河漫步, 蓝色港湾午餐, 朝阳公园 with slim route dots. Two actions: 在高德查看路线 (primary), 当天逐站导航 (secondary flat row). Bottom 取消. No map app chooser, no 百度, no 每次询问. Do not show instructions or technical notes. This screen is the optional whole-day route entry, not an interstitial for single-place navigation. One screen only, exact Chinese labels. Warm plain paper, no unrequested photo or decorative artwork.",
+      "name": "高德路线",
+      "figmaNodeId": "7:1786",
+      "formatRevision": "标题高德驾车路线，按钮预填高德驾车路线；不改变用户已保存的步行／骑行偏好，混合交通仍走逐站。"
+    },
+    {
+      "id": "A_HANDOFF",
+      "originalName": "导航交接",
+      "title": "打开高德地图",
+      "layout": "handoff",
+      "purpose": "高德未安装时提供安装入口与返回地图。",
+      "composition": "A real error recovery state, ONE topbar title 打开高德地图 and back arrow. Center outlined map icon, concise status 未安装高德地图24sp. One destination context row 亮马河漫步16sp. Bottom primary 安装高德地图 and secondary 返回地图. This is only shown if the target Android app is missing. No fake navigation engine, no 准备出发 or in-app navigation simulation, no architecture/intent/prototype explanation.",
+      "controls": [
+        {
+          "key": "A_HANDOFF.back",
+          "label": "返回",
+          "to": "BACK",
+          "kind": "BACK"
+        },
+        {
+          "key": "A_HANDOFF.return",
+          "label": "返回地图",
+          "to": "M02",
+          "kind": "NAVIGATE"
+        },
+        {
+          "key": "A_HANDOFF.install",
+          "label": "安装高德地图",
+          "to": "AMAP_DOWNLOAD",
+          "kind": "EXTERNAL",
+          "effect": "打开高德官方下载入口；不自动安装"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_HANDOFF.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A real error recovery state, ONE topbar title 打开高德地图 and back arrow. Center outlined map icon, concise status 未安装高德地图24sp. One destination context row 亮马河漫步16sp. Bottom primary 安装高德地图 and secondary 返回地图. This is only shown if the target Android app is missing. No fake navigation engine, no 准备出发 or in-app navigation simulation, no architecture/intent/prototype explanation. One screen only, exact Chinese labels. Warm plain paper, no unrequested photo or decorative artwork.",
+      "name": "打开高德地图",
+      "figmaNodeId": "7:1817"
+    },
+    {
+      "id": "A_DAYNAV",
+      "originalName": "当天逐站导航",
+      "title": "当天导航",
+      "layout": "dayNav",
+      "purpose": "当前目的地与后续站点组成顺序队列。",
+      "composition": "Topbar 当天导航 only. Progress Day 3 · 1/3. A current-stop card 亮马河漫步, next rows along a slim vertical timeline 蓝色港湾午餐 and 朝阳公园. Bottom actions primary 开始导航, secondary 已到达，下一站, subtle 结束导航. No implementation explanation or large duplicate title.",
+      "controls": [
+        {
+          "key": "A_DAYNAV.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_DAYNAV.first",
+          "label": "开始导航",
+          "to": "AMAP_EXTERNAL",
+          "kind": "EXTERNAL",
+          "effect": "跳转高德当前站；保持本App队列进度"
+        },
+        {
+          "key": "A_DAYNAV.next",
+          "label": "已到达，下一站",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": "navStop=当前行程下一站"
+        },
+        {
+          "key": "A_DAYNAV.exit",
+          "label": "结束导航",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_DAYNAV.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 当天导航 only. Progress Day 3 · 1/3. A current-stop card 亮马河漫步, next rows along a slim vertical timeline 蓝色港湾午餐 and 朝阳公园. Bottom actions primary 开始导航, secondary 已到达，下一站, subtle 结束导航. No implementation explanation or large duplicate title. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "当天导航",
+      "figmaNodeId": "7:1842",
+      "formatRevision": "增加绑定navStop的‘当前目的地’文字状态，不仅靠颜色区分。"
+    },
+    {
+      "id": "A_MENU",
+      "originalName": "活动更多",
+      "title": "亮马河漫步",
+      "layout": "activitySheet",
+      "purpose": "活动操作放进紧凑底部菜单。",
+      "composition": "Native bottom sheet over dimmed itinerary timeline. Single sheet heading 亮马河漫步18–20sp. Three flat 56dp rows with icons: 查看详情, 编辑活动, 在后面添加活动. Bottom 取消 separated. No page header 活动更多 and no explanatory paragraph.",
+      "controls": [
+        {
+          "key": "A_MENU.detail",
+          "label": "查看详情",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_MENU.edit",
+          "label": "编辑活动",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_MENU.add",
+          "label": "在后面添加活动",
+          "to": "A_ADD",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_MENU.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_MENU.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed itinerary timeline. Single sheet heading 亮马河漫步18–20sp. Three flat 56dp rows with icons: 查看详情, 编辑活动, 在后面添加活动. Bottom 取消 separated. No page header 活动更多 and no explanatory paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "亮马河漫步",
+      "figmaNodeId": "7:1877"
+    },
+    {
+      "id": "A_ADD",
+      "originalName": "添加活动",
+      "title": "添加活动",
+      "layout": "addSheet",
+      "purpose": "搜索、手动和对话三个入口平行呈现。",
+      "composition": "Native bottom sheet over dimmed itinerary page. Single heading 添加活动. Three generous icon rows 搜索地点, 手动添加, 交给随行. Cancel at bottom. Do not use a separate full page with repeated 添加活动 heading.",
+      "controls": [
+        {
+          "key": "A_ADD.search",
+          "label": "搜索地点",
+          "to": "A_SEARCH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADD.manual",
+          "label": "手动添加",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADD.agent",
+          "label": "让探索安排",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADD.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_ADD.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed itinerary page. Single heading 添加活动. Three generous icon rows 搜索地点, 手动添加, 交给随行. Cancel at bottom. Do not use a separate full page with repeated 添加活动 heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "添加活动",
+      "figmaNodeId": "7:1908"
+    },
+    {
+      "id": "A_TRIPMENU",
+      "originalName": "行程更多",
+      "title": "五一北京行程",
+      "layout": "tripSheet",
+      "purpose": "行程操作收在同一底部菜单。",
+      "composition": "Native bottom sheet over dimmed itinerary library. Single sheet heading 五一北京行程. Flat icon rows 打开行程, 重命名, 更换封面, 分享行程. Cancel row at bottom. No repeated 行程更多 topbar.",
+      "controls": [
+        {
+          "key": "A_TRIPMENU.open",
+          "label": "打开行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.name",
+          "label": "重命名",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.cover",
+          "label": "更换封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.share",
+          "label": "分享行程",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_TRIPMENU.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed itinerary library. Single sheet heading 五一北京行程. Flat icon rows 打开行程, 重命名, 更换封面, 分享行程. Cancel row at bottom. No repeated 行程更多 topbar. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "五一北京行程",
+      "figmaNodeId": "7:1939"
+    },
+    {
+      "id": "A_NEW",
+      "originalName": "新建行程",
+      "title": "新建行程",
+      "layout": "newTrip",
+      "purpose": "将名称与天数做成真正的表单。",
+      "composition": "Single topbar 新建行程. Two clean editable fields: 行程名称 / 五一北京行程, 行程天数 /4天 with a chevron. A quiet city context 北京 with pin icon can appear as plain information. Primary 创建行程 pinned near bottom. No descriptive text and no giant same-name hero heading.",
+      "controls": [
+        {
+          "key": "A_NEW.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_NEW.name",
+          "label": "行程名称输入框",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_NEW.days",
+          "label": "行程天数",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "tripDays=4天"
+        },
+        {
+          "key": "A_NEW.create",
+          "label": "创建行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_NEW.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 新建行程. Two clean editable fields: 行程名称 / 五一北京行程, 行程天数 /4天 with a chevron. A quiet city context 北京 with pin icon can appear as plain information. Primary 创建行程 pinned near bottom. No descriptive text and no giant same-name hero heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "新建行程",
+      "figmaNodeId": "7:1976",
+      "formatRevision": "天数行增加chevron，名称输入和只读目的地保持原语义。"
+    },
+    {
+      "id": "A_IMPORT",
+      "originalName": "AI导入",
+      "title": "导入行程",
+      "layout": "import",
+      "purpose": "使用明确的导入方式选项。",
+      "composition": "Single topbar 导入行程. Two calm white option cards, each with outlined icon and 16sp title: 对话创建 (compass icon) and 粘贴行程 (clipboard icon). They are list choices, not giant orange pills. No AI import tutorial or internal ownership text, no duplicated headline.",
+      "controls": [
+        {
+          "key": "A_IMPORT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_IMPORT.chat",
+          "label": "对话创建",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_IMPORT.paste",
+          "label": "导入示例行程",
+          "to": "A_ADJUST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_IMPORT.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 导入行程. Two calm white option cards, each with outlined icon and 16sp title: 对话创建 (compass icon) and 粘贴行程 (clipboard icon). They are list choices, not giant orange pills. No AI import tutorial or internal ownership text, no duplicated headline. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "导入行程",
+      "figmaNodeId": "7:2011",
+      "formatRevision": "原型只能进入既定草稿，入口准确标为‘导入示例行程’；真实剪贴板→文本编辑→解析→草稿确认仍待原生实现。"
+    },
+    {
+      "id": "A_HISTORY",
+      "originalName": "会话历史",
+      "title": "会话历史",
+      "layout": "history",
+      "purpose": "会话采用时间分组、搜索与列表。",
+      "composition": "Single topbar 会话历史, back and compose icon. Search 搜索会话. Groups 今天 / 昨天 / 过去7天. Flat conversation rows 北京四日慢旅行 (14:28, 想把第三天安排得再轻松一点), Day 3 时间评估与长图 (10:16, 长图已生成，随时可以查看), 杭州两天慢旅行 (19:42, 从西湖开始的周末计划), 周末去哪里 (11月13日, 找一个不用早起的目的地), 旅行物品清单 (11月10日, 证件、充电器与雨伞). Bubble icon left, more icon right. No big new-chat button and no duplicate headline.",
+      "controls": [
+        {
+          "key": "A_HISTORY.back",
+          "label": "返回／取消",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "R08",
+            "C07"
+          ]
+        },
+        {
+          "key": "A_HISTORY.new",
+          "label": "新建会话",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY.search",
+          "label": "搜索会话",
+          "to": "A_HISTORY_SEARCH",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.create",
+          "label": "北京四日慢旅行",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY.more1",
+          "label": "会话更多1",
+          "to": "A_HISTORY_MENU",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.result",
+          "label": "Day 3时间评估与长图",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY.more2",
+          "label": "会话更多2",
+          "to": "A_HISTORY_MENU",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.hangzhou",
+          "label": "杭州两天慢旅行",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.more3",
+          "label": "会话更多3",
+          "to": "A_HISTORY_MENU",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.weekend",
+          "label": "周末去哪里",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.more4",
+          "label": "会话更多4",
+          "to": "A_HISTORY_MENU",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.packing",
+          "label": "旅行物品清单",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        },
+        {
+          "key": "A_HISTORY.more5",
+          "label": "会话更多5",
+          "to": "A_HISTORY_MENU",
+          "kind": "NAVIGATE",
+          "effect": "按当前会话设置上下文"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_HISTORY.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 会话历史, back and compose icon. Search 搜索会话. Groups 今天 / 昨天 / 过去7天. Flat conversation rows 北京四日慢旅行 (14:28, 想把第三天安排得再轻松一点), Day 3 时间评估与长图 (10:16, 长图已生成，随时可以查看), 杭州两天慢旅行 (昨天, 从西湖开始的周末计划), 周末去哪里 (找一个不用早起的目的地), 旅行物品清单 (证件、充电器与雨伞). Bubble icon left, more icon right. No big new-chat button and no duplicate headline. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "会话历史",
+      "figmaNodeId": "7:2036"
+    },
+    {
+      "id": "A_ADJUST",
+      "originalName": "调整行程草稿",
+      "title": "调整草稿",
+      "layout": "draft",
+      "purpose": "用封面、逐日概要和确认动作组织草稿。",
+      "composition": "Single topbar 调整草稿. A Temple of Heaven cover with discrete edit-photo icon, below 北京四日慢旅行18sp and 北京 · 4天 · 16个地点14sp. Four short day summaries Day1天坛与老城 / Day2故宫与景山 / Day3朝阳水岸 / Day4颐和园. A checkbox row 留出更多休息时间. Primary 确认创建 and secondary 继续对话. No prototype status explanation.",
+      "controls": [
+        {
+          "key": "A_ADJUST.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUST.cover",
+          "label": "更换草稿封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUST.relax",
+          "label": "每天减少一个景点",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "draftChange=已减少一个景点"
+        },
+        {
+          "key": "A_ADJUST.apply",
+          "label": "确认创建",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUST.chat",
+          "label": "继续对话",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_ADJUST.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 调整草稿. A Temple of Heaven cover with discrete edit-photo icon, below 北京四日慢旅行18sp and 北京 · 4天 · 16个地点14sp. Four short day summaries Day1天坛与老城 / Day2故宫与景山 / Day3朝阳水岸 / Day4颐和园. A checkbox row 留出更多休息时间. Primary 确认创建 and secondary 继续对话. No prototype status explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. The actual itinerary cover MUST be exactly18:7, wide and shallow, not a portrait postcard. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+      "name": "调整草稿",
+      "figmaNodeId": "7:2067"
+    },
+    {
+      "id": "A_ATTACH",
+      "originalName": "添加附件",
+      "title": "添加内容",
+      "layout": "attachSheet",
+      "purpose": "附件选择是会话上的轻量面板。",
+      "composition": "Native bottom sheet over dimmed warm Agent conversation, no full page header duplication. Single title 添加内容. Two large icon choices 照片 and 行程文本, calm flat tiles. 取消 below. No instructions about systems or attachments.",
+      "controls": [
+        {
+          "key": "A_ATTACH.photo",
+          "label": "照片",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ATTACH.text",
+          "label": "行程文本",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ATTACH.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_ATTACH.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed warm Agent conversation, no full page header duplication. Single title 添加内容. Two large icon choices 照片 and 行程文本, calm flat tiles. 取消 below. No instructions about systems or attachments. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "添加内容",
+      "figmaNodeId": "7:2108"
+    },
+    {
+      "id": "A_COMPOSE",
+      "originalName": "消息输入",
+      "title": "探索",
+      "layout": "compose",
+      "purpose": "输入态仍保留真实会话结构。",
+      "composition": "An active Agent conversation screen with back arrow and single topbar 探索. A visible warm chat bubble from 随行: 想去哪里走走？ One readable message input with text 帮我安排北京四天 and send arrow above a normal Android keyboard. Above input two modest suggestion chips 创建四日行程 and 评估并导出. No standalone page called 消息输入, no duplicate title and no explanatory paragraph. Child keyboard state hides root bottom tabs.",
+      "controls": [
+        {
+          "key": "A_COMPOSE.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_COMPOSE.trip",
+          "label": "创建四日行程",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_COMPOSE.assess",
+          "label": "评估并导出",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_COMPOSE.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. An active Agent conversation screen with back arrow and single topbar 探索. A visible warm chat bubble from 随行: 想去哪里走走？ One readable message input with text 帮我安排北京四天 and send arrow above a normal Android keyboard. Above input two modest suggestion chips 创建四日行程 and 评估并导出. No standalone page called 消息输入, no duplicate title and no explanatory paragraph. Child keyboard state hides root bottom tabs. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "探索",
+      "figmaNodeId": "7:2133",
+      "formatRevision": "当前消息输入保留键盘上方位置，加主色焦点与文字末尾光标。"
+    },
+    {
+      "id": "A_EXPORT",
+      "originalName": "行程长图预览",
+      "title": "长图预览",
+      "layout": "export",
+      "purpose": "让长图内容占主体，保存分享独立。",
+      "composition": "Single topbar 长图预览 with back. A tall scrollable white export document preview showing 五一北京行程 · Day3, a river map and a legible itinerary timeline hotel08:30, 亮马河09:15—10:45, 蓝色港湾午餐11:00—12:00, 朝阳公园13:00, 咖啡休息15:00, 晚餐17:30. Content body14–16sp. Fixed footer has 保存图片 and 分享 two buttons. No preview tutorial or oversized duplicate page heading.",
+      "controls": [
+        {
+          "key": "A_EXPORT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_EXPORT.save",
+          "label": "保存图片",
+          "to": "A_SAVED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_EXPORT.share",
+          "label": "分享长图",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_EXPORT.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 长图预览 with back. A tall scrollable white export document preview showing 五一北京行程 · Day3, a river map and a legible itinerary timeline hotel08:30, 亮马河09:15—10:45, 蓝色港湾午餐11:00—12:00, 朝阳公园13:00, 咖啡休息15:00, 晚餐17:30. Content body14–16sp. Fixed footer has 保存图片 and 分享 two buttons. No preview tutorial or oversized duplicate page heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+      "name": "长图预览",
+      "figmaNodeId": "7:2168"
+    },
+    {
+      "id": "A_SAVED",
+      "originalName": "保存结果",
+      "title": "已保存到相册",
+      "layout": "savedSheet",
+      "purpose": "保存成功仅呈现状态与文件。",
+      "composition": "A focused success sheet on dimmed conversation. Green check circle, one status title 已保存到相册22sp, file tile 北京行程 Day3.png16sp with small image icon, primary 返回会话. Top X closes sheet. No topbar 保存结果 plus duplicate heading, no 示例 or 原型 text.",
+      "controls": [
+        {
+          "key": "A_SAVED.return",
+          "label": "返回会话",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SAVED.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_SAVED.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A focused success sheet on dimmed conversation. Green check circle, one status title 已保存到相册22sp, file tile 北京行程 Day3.png16sp with small image icon, primary 返回会话. Top X closes sheet. No topbar 保存结果 plus duplicate heading, no 示例 or 原型 text. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "已保存到相册",
+      "figmaNodeId": "7:2199"
+    },
+    {
+      "id": "A_SHARE",
+      "originalName": "系统分享",
+      "title": "分享行程",
+      "layout": "shareSheet",
+      "purpose": "分享目标与文件预览直接呈现。",
+      "composition": "A native bottom sheet over dimmed itinerary or conversation. Single sheet heading 分享行程. File preview tile 北京行程 Day3.png16sp. One action row with link icon 复制分享信息, plus bottom 完成 / close action. No 系统分享 duplicated topbar, no demo explanation or AI help paragraph.",
+      "controls": [
+        {
+          "key": "A_SHARE.copy",
+          "label": "复制分享信息",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "显示已复制反馈；真实系统剪贴板留给Android"
+        },
+        {
+          "key": "A_SHARE.done",
+          "label": "完成",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SHARE.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_SHARE.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A native bottom sheet over dimmed itinerary or conversation. Single sheet heading 分享行程. File preview tile 北京行程 Day3.png16sp. One action row with link icon 复制分享信息, plus bottom 完成 / close action. No 系统分享 duplicated topbar, no demo explanation or AI help paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "分享行程",
+      "figmaNodeId": "7:2224"
+    },
+    {
+      "id": "A_AVATAR",
+      "originalName": "更换头像",
+      "title": "更换头像",
+      "layout": "avatar",
+      "purpose": "头像裁切是1:1，与行程封面区分。",
+      "composition": "Single topbar 更换头像 and back. A large circular 1:1 landscape-photo avatar crop on paper, fixed round boundary, no labels printed over image. Two clear actions 设为助手头像 and 设为我的头像 near bottom. Body16sp, no instructional paragraph or duplicated huge heading.",
+      "controls": [
+        {
+          "key": "A_AVATAR.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_AVATAR.agent",
+          "label": "设为助手头像",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": "agentAvatar=山间"
+        },
+        {
+          "key": "A_AVATAR.user",
+          "label": "设为我的头像",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": "userAvatar=旅行"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_AVATAR.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 更换头像 and back. A large circular 1:1 landscape-photo avatar crop on paper, fixed round boundary, no labels printed over image. Two clear actions 设为助手头像 and 设为我的头像 near bottom. Body16sp, no instructional paragraph or duplicated huge heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+      "name": "更换头像",
+      "figmaNodeId": "7:2253"
+    },
+    {
+      "id": "A_NAME",
+      "originalName": "编辑名字",
+      "title": "名字",
+      "layout": "names",
+      "purpose": "两个身份各自拥有独立输入。",
+      "composition": "Single topbar 名字 with back and right 保存 action. Two clearly labeled text fields: 助手名字 value 随行; 我的名字 value 小林. Fields16sp, labels14sp, no same-name title repeated below. A normal Android keyboard at bottom, no preset sample-text buttons or identity explanation.",
+      "controls": [
+        {
+          "key": "A_NAME.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_NAME.done",
+          "label": "保存",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_NAME.agent",
+          "label": "助手名字输入框",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "agentName=阿游"
+        },
+        {
+          "key": "A_NAME.user",
+          "label": "我的名字输入框",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "userName=小林同学"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_NAME.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 名字 with back and right 保存 action. Two clearly labeled text fields: 助手名字 value 随行; 我的名字 value 小林. Fields16sp, labels14sp, no same-name title repeated below. A normal Android keyboard at bottom, no preset sample-text buttons or identity explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "名字",
+      "figmaNodeId": "7:2280",
+      "formatRevision": "两身份字段独立，仅当前‘我的名字’聚焦；主色轮廓与光标实际可见。"
+    },
+    {
+      "id": "A_DEFAULTNAV",
+      "originalName": "默认导航软件",
+      "title": "高德导航设置",
+      "layout": "defaultNav",
+      "purpose": "导航应用固定为高德，单独设置默认出行方式。",
+      "composition": "One topbar 高德导航设置 with back arrow. Read-only compact setting row 导航应用 / 高德地图. Section 默认出行方式. Three flat independent radio options 驾车 selected, 步行, 骑行; 16sp labels. No app chooser, no 百度地图, no 每次询问, no explanatory subtitle or implementation text.",
+      "controls": [
+        {
+          "key": "A_DEFAULTNAV.back",
+          "label": "返回",
+          "to": "BACK",
+          "kind": "BACK"
+        },
+        {
+          "key": "A_DEFAULTNAV.car",
+          "label": "驾车",
+          "to": "SELF",
+          "kind": "STATE"
+        },
+        {
+          "key": "A_DEFAULTNAV.walk",
+          "label": "步行",
+          "to": "SELF",
+          "kind": "STATE"
+        },
+        {
+          "key": "A_DEFAULTNAV.ride",
+          "label": "骑行",
+          "to": "SELF",
+          "kind": "STATE"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_DEFAULTNAV.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. One topbar 高德导航设置 with back arrow. Read-only compact setting row 导航应用 / 高德地图. Section 默认出行方式. Three flat independent radio options 驾车 selected, 步行, 骑行; 16sp labels. No app chooser, no 百度地图, no 每次询问, no explanatory subtitle or implementation text. One screen only, exact Chinese labels. Warm plain paper, no unrequested photo or decorative artwork.",
+      "name": "高德导航设置",
+      "figmaNodeId": "7:2325"
+    },
+    {
+      "id": "A_KEY",
+      "originalName": "输入服务Key",
+      "title": "API Key",
+      "layout": "key",
+      "purpose": "凭据使用真正的输入控件。",
+      "composition": "Single topbar API Key with back and right 保存 action. Service label DeepSeek16sp. One outlined password field API Key with masked bullets and focused caret. A discreet normal text action 粘贴 beside the field can be part of same field control. Normal Android keyboard at bottom. No 填入占位凭据 button, no credentials disclaimer or demo explanation.",
+      "controls": [
+        {
+          "key": "A_KEY.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_KEY.done",
+          "label": "保存",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": "按keyTarget仅保存当前服务的占位凭据"
+        },
+        {
+          "key": "A_KEY.example",
+          "label": "API Key输入框",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "keyStatus=已填写占位凭据"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_KEY.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar API Key with back and right 保存 action. Service label DeepSeek16sp. One outlined password field API Key with masked bullets and focused caret. A discreet normal text action 粘贴 beside the field can be part of same field control. Normal Android keyboard at bottom. No 填入占位凭据 button, no credentials disclaimer or demo explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "API Key",
+      "figmaNodeId": "7:2360",
+      "formatRevision": "当前遮罩字段聚焦，轮廓在实例背景之上；只用占位值。"
+    },
+    {
+      "id": "A_MODEL",
+      "originalName": "选择模型",
+      "title": "模型",
+      "layout": "model",
+      "purpose": "模型选项采用单选行。",
+      "composition": "Single topbar 模型. One selected list row deepseek-flash16sp with terracotta check at right, comfortable64dp height, subtle bottom divider. Remaining canvas calm blank paper. No large duplicate 模型 heading, no (预览示例), no compatibility explanation.",
+      "controls": [
+        {
+          "key": "A_MODEL.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_MODEL.select",
+          "label": "deepseek-flash",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_MODEL.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 模型. One selected list row deepseek-flash16sp with terracotta check at right, comfortable64dp height, subtle bottom divider. Remaining canvas calm blank paper. No large duplicate 模型 heading, no (预览示例), no compatibility explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "模型",
+      "figmaNodeId": "7:2399"
+    },
+    {
+      "id": "A_TEST",
+      "originalName": "连接测试结果",
+      "title": "连接测试",
+      "layout": "test",
+      "purpose": "成功状态与服务名称清楚分层。",
+      "composition": "Single topbar 连接测试. Center green check icon, status 连接成功24sp, service DeepSeek16sp below. Primary 完成 button near bottom. No duplicated 测试结果 heading, no 示例测试成功 or 原型不产生网络请求 or tiny paragraphs.",
+      "controls": [
+        {
+          "key": "A_TEST.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TEST.done",
+          "label": "完成",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_TEST.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 连接测试. Center green check icon, status 连接成功24sp, service DeepSeek16sp below. Primary 完成 button near bottom. No duplicated 测试结果 heading, no 示例测试成功 or 原型不产生网络请求 or tiny paragraphs. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "连接测试",
+      "figmaNodeId": "7:2418"
+    },
+    {
+      "id": "A_SDK",
+      "originalName": "Android SDK绑定信息",
+      "title": "应用绑定信息",
+      "layout": "sdk",
+      "purpose": "真实字段与缺失状态各自展示。",
+      "composition": "Single topbar 应用绑定信息. Two clean information rows/cards: label 包名14sp and monospaced value me.travel.journal16sp; label 签名指纹14sp and clear empty value 未生成16sp. Primary 返回服务配置 near bottom. No huge same heading, no implementation tutorial, no fake long SHA string.",
+      "controls": [
+        {
+          "key": "A_SDK.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SDK.done",
+          "label": "返回服务配置",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_SDK.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 应用绑定信息. Two clean information rows/cards: label 包名14sp and monospaced value me.travel.journal16sp; label 签名指纹14sp and clear empty value 未生成16sp. Primary 返回服务配置 near bottom. No huge same heading, no implementation tutorial, no fake long SHA string. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "packageId": "me.travel.journal",
+      "name": "应用绑定信息",
+      "figmaNodeId": "7:2443"
+    },
+    {
+      "id": "A_ROTATED",
+      "originalName": "封面·旋转90°状态",
+      "title": "裁剪封面",
+      "layout": "crop90",
+      "purpose": "旋转后保持同一18:7取景框。",
+      "composition": "Single topbar 裁剪封面, back left and 重置 right. Dark photo stage with Temple of Heaven rotated exactly90° under a fixed horizontal 18:7 crop rectangle with 3×3 grid. Angle ruler selected0° below, rotate90° action and zoom slider, primary 预览封面 near bottom. No explanatory captions, no second title, no tiny text. Ratio label18:7 readable14sp.",
+      "controls": [
+        {
+          "key": "A_ROTATED.back",
+          "label": "返回／取消",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.reset",
+          "label": "重置",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.pan",
+          "label": "拖动取景",
+          "to": "A_ADJUSTED",
+          "kind": "DRAG",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.angle",
+          "label": "微调角度",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.rotate",
+          "label": "继续旋转",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.zoom",
+          "label": "调整缩放",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.preview",
+          "label": "预览封面",
+          "to": "Y12",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_ROTATED.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 裁剪封面, back left and 重置 right. Dark photo stage with Temple of Heaven rotated exactly90° under a fixed horizontal 18:7 crop rectangle with 3×3 grid. Angle ruler selected0° below, rotate90° action and zoom slider, primary 预览封面 near bottom. No explanatory captions, no second title, no tiny text. Ratio label18:7 readable14sp. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+      "name": "裁剪封面",
+      "figmaNodeId": "7:2462"
+    },
+    {
+      "id": "A_ADJUSTED",
+      "originalName": "封面·平移缩放状态",
+      "title": "裁剪封面",
+      "layout": "cropAdjusted",
+      "purpose": "微调角度、缩放和重置保持一致。",
+      "composition": "Single topbar 裁剪封面 with back and 重置. Dark photo stage showing Temple of Heaven slightly rotated−8° and zoomed, fixed horizontal18:7 crop rectangle and 3×3 grid. Angle ruler prominently−8°, rotate90° action and zoom slider, bottom primary 预览封面. Ratio18:7 readable14sp, no tutorial paragraph, no repeat headline.",
+      "controls": [
+        {
+          "key": "A_ADJUSTED.back",
+          "label": "返回／取消",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.reset",
+          "label": "重置",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.pan",
+          "label": "继续拖动",
+          "to": "X11",
+          "kind": "DRAG",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.angle",
+          "label": "微调角度",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.rotate",
+          "label": "旋转90°",
+          "to": "A_ROTATED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.zoom",
+          "label": "调整缩放",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.preview",
+          "label": "预览封面",
+          "to": "Y12",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_ADJUSTED.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 裁剪封面 with back and 重置. Dark photo stage showing Temple of Heaven slightly rotated−8° and zoomed, fixed horizontal18:7 crop rectangle and 3×3 grid. Angle ruler prominently−8°, rotate90° action and zoom slider, bottom primary 预览封面. Ratio18:7 readable14sp, no tutorial paragraph, no repeat headline. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+      "name": "裁剪封面",
+      "figmaNodeId": "7:2506"
+    },
+    {
+      "id": "A_HISTORY_SEARCH",
+      "originalName": "搜索会话",
+      "title": "搜索会话",
+      "layout": "historySearch",
+      "purpose": "搜索结果保留会话标题与摘要。",
+      "composition": "Single topbar 搜索会话 with back. Focused search input value 北京, a small 搜索结果 section label14sp. One flat result row with bubble icon 北京四日慢旅行18sp, preview 想把第三天安排得再轻松一点16sp, time14:28 and trailing chevron. Normal keyboard below. No huge duplicate search heading or how-to explanation.",
+      "controls": [
+        {
+          "key": "A_HISTORY_SEARCH.back",
+          "label": "返回历史",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY_SEARCH.query",
+          "label": "搜索会话",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY_SEARCH.clear",
+          "label": "清空会话搜索",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "historyQuery为空且隐藏结果"
+        },
+        {
+          "key": "A_HISTORY_SEARCH.result",
+          "label": "北京四日慢旅行",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_HISTORY_SEARCH.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 搜索会话 with back. Focused search input value 北京, a small 搜索结果 section label14sp. One flat result row with bubble icon 北京四日慢旅行18sp, preview 想把第三天安排得再轻松一点16sp, time14:28 and trailing chevron. Normal keyboard below. No huge duplicate search heading or how-to explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "搜索会话",
+      "figmaNodeId": "44:2084",
+      "formatRevision": "当前搜索聚焦，主色轮廓与搜索胶囊同18dp圆角，光标贴词尾；结果16/14sp。"
+    },
+    {
+      "id": "A_HISTORY_MENU",
+      "originalName": "北京四日慢旅行",
+      "title": "北京四日慢旅行",
+      "layout": "historyMenu",
+      "purpose": "会话管理放在紧凑菜单。",
+      "composition": "Bottom sheet over dimmed warm conversation history list. One sheet heading 北京四日慢旅行18sp. Flat56dp icon rows 置顶会话, 重命名, 删除会话 (red), plus 取消 below divider. No topbar 会话选项, no repeated heading, no explanation paragraph.",
+      "controls": [
+        {
+          "key": "A_HISTORY_MENU.pin",
+          "label": "置顶会话",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": "仅切换当前所选会话置顶状态，并更新分组"
+        },
+        {
+          "key": "A_HISTORY_MENU.rename",
+          "label": "重命名",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": "会话名称独立写回，不修改行程／地点名称"
+        },
+        {
+          "key": "A_HISTORY_MENU.delete",
+          "label": "删除会话",
+          "to": "A_HISTORY_DELETE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY_MENU.back",
+          "label": "取消",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_HISTORY_MENU.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Bottom sheet over dimmed warm conversation history list. One sheet heading 北京四日慢旅行18sp. Flat56dp icon rows 置顶会话, 重命名, 删除会话 (red), plus 取消 below divider. No topbar 会话选项, no repeated heading, no explanation paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "北京四日慢旅行",
+      "figmaNodeId": "45:2327"
+    },
+    {
+      "id": "A_HISTORY_DELETE",
+      "originalName": "删除会话？",
+      "title": "删除会话？",
+      "layout": "historyDelete",
+      "purpose": "删除前只保留必要确认。",
+      "composition": "A centered native confirmation dialog over dimmed history list. Single dialog title 删除会话？20sp, name 北京四日慢旅行16sp, necessary consequence 删除后无法恢复此会话。14sp, buttons 取消 and 删除16sp. Red destructive action, warm paper dialog18dp corners, no other page title or explanatory implementation text.",
+      "controls": [
+        {
+          "key": "A_HISTORY_DELETE.back",
+          "label": "取消",
+          "to": "A_HISTORY_MENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY_DELETE.confirm",
+          "label": "删除",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": "仅隐藏原型中的所选会话；未删除真实用户数据"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "aiPreview": "../aux-design-revision-20261115/ai-previews/A_HISTORY_DELETE.png",
+      "reviewStatus": "PASS",
+      "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A centered native confirmation dialog over dimmed history list. Single dialog title 删除会话？20sp, name 北京四日慢旅行16sp, necessary consequence 删除后无法恢复此会话。14sp, buttons 取消 and 删除16sp. Red destructive action, warm paper dialog18dp corners, no other page title or explanatory implementation text. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+      "name": "删除会话？",
+      "figmaNodeId": "45:2633"
+    },
+    {
+      "id": "A_DAYPLACE",
+      "name": "选择起终点",
+      "title": "选择起点／终点",
+      "layout": "placeSearch",
+      "purpose": "为当天边界选择独立起点或终点。",
+      "composition": [
+        "单一动态顶栏与返回",
+        "搜索、清除与常用地点",
+        "系统键盘上方完整显示结果"
+      ],
+      "controls": [
+        {
+          "key": "A_DAYPLACE.back",
+          "label": "取消选点",
+          "to": "A_DAY",
+          "kind": "NAVIGATE",
+          "effect": "不写入草稿。"
+        },
+        {
+          "key": "A_DAYPLACE.query",
+          "label": "地点搜索输入",
+          "to": "A_DAYPLACE",
+          "kind": "STATE",
+          "effect": "原型预置朝阳公园查询；真实高德联想待原生。"
+        },
+        {
+          "key": "A_DAYPLACE.clear",
+          "label": "清除查询",
+          "to": "A_DAYPLACE",
+          "kind": "STATE",
+          "effect": "恢复常用地点，不修改起终点。"
+        },
+        {
+          "key": "A_DAYPLACE.hotel",
+          "label": "选择汉庭酒店",
+          "to": "A_DAY",
+          "kind": "CONDITIONAL",
+          "effect": "根据target只写独立起点或终点草稿。"
+        },
+        {
+          "key": "A_DAYPLACE.park",
+          "label": "选择朝阳公园",
+          "to": "A_DAY",
+          "kind": "CONDITIONAL",
+          "effect": "根据target只写独立起点或终点草稿。"
+        }
+      ],
+      "canvas": {
+        "width": 841,
+        "height": 1870
+      },
+      "figmaNodeId": "110:3047",
+      "reviewStatus": "本轮可编辑搜索版式复用，独立结果复查",
+      "designBasis": "复用已审搜索组件与键盘版式；本轮方案先经监管审查再实施。"
+    }
+  ],
+  "controls": 331,
+  "bindings": 348,
+  "scenarios": 52
+}

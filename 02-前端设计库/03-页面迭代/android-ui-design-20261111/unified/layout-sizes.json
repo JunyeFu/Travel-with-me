@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-12",
+  "status": "shared implementation size specification; AI bitmaps are approximate",
+  "canvas": {
+    "widthPx": 841,
+    "heightPx": 1870,
+    "logicalWidthDp": 360,
+    "logicalHeightDp": 800
+  },
+  "typographySp": {
+    "appBarTitle": 20,
+    "prominentPlaceTitle": 24,
+    "sectionAndLibraryTitle": 18,
+    "activityTitle": 16,
+    "fieldValue": 16,
+    "body": 16,
+    "fieldLabelAndDescription": 14,
+    "metadataAndNavigation": 12,
+    "actionLabel": 16,
+    "coverTitle": 22,
+    "workflowStepTitle": 18
+  },
+  "dimensionsDp": {
+    "pageMargin": 16,
+    "appBarHeight": 56,
+    "rootNavigationHeight": 80,
+    "rootNavigationIcon": 24,
+    "actionIcon": 24,
+    "minTouchTarget": 48,
+    "visualActionButtonHeight": 44,
+    "singleLineInputHeight": 56,
+    "choiceChipHeight": 36,
+    "cardPadding": 16,
+    "cardCornerRadius": 16,
+    "fieldCornerRadius": 12,
+    "sheetTopCornerRadius": 24,
+    "topInset": 24,
+    "bottomInset": 24,
+    "fab": 56,
+    "libraryThumbnailHeight": 160,
+    "tripCoverHeight": 128,
+    "workflowStepMinHeight": 72,
+    "workflowStepGap": 12,
+    "workflowMarkerSize": 16
+  },
+  "spacingDp": [
+    8,
+    16,
+    24
+  ],
+  "rules": [
+    "Same role uses the same size across pages",
+    "Fields may scroll; fixed controls must not cover content",
+    "Minimum touch target and visible shape are separate",
+    "Root pages share three navigation items; child pages use back headers",
+    "Exact native geometry is verified during Compose implementation, not inferred from raster images"
+  ],
+  "latestReferenceRevision": "../reference-update-20261112/README.md",
+  "navigationContract": "../reference-update-20261112/map-navigation.json",
+  "tripViewModes": {
+    "sharedShell": "Trip cover, day selector and root navigation",
+    "itineraryBody": "Activity timeline",
+    "assessmentBody": "Four-step assessment overview",
+    "coverModeSwitch": {
+      "assessment": "日程安排",
+      "itinerary": "时间评估"
+    },
+    "stepEditors": "Child pages with back headers"
+  }
+}

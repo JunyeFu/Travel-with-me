@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-16",
+  "reviewer": "aux_density_audit 独立视觉子 Agent",
+  "result": "PASS_DESIGN_VISUAL",
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "sessionId": "c5057fd9-89d5-479a-abae-5b2f1b526318",
+  "scope": "10变更默认页与3张过期/待更新条件状态实际目视；43未变页沿用上一批。未修改Figma UI或变量。",
+  "registry": {
+    "roots": 53,
+    "main": 14,
+    "aux": 39,
+    "controlKeys": 331,
+    "bindings": 348,
+    "source": "current-state.json；登记值，不是本视觉复核重新运行完整结构审计。"
+  },
+  "evidence": {
+    "count": 13,
+    "width": 841,
+    "height": 1870,
+    "capture": "每页本批新get_screenshot inline base64，48000字符分块保存。",
+    "contactSheets": [
+      "evidence/contact-1.png",
+      "evidence/contact-2.png"
+    ],
+    "nativeReviewed": [
+      "S05",
+      "A_TRANSPORT",
+      "A_DAYPLACE",
+      "A_NAV"
+    ],
+    "visuallyReviewed": 13,
+    "finalRecheckedAfterChanges": [
+      "T05",
+      "S05",
+      "A_DAY",
+      "A_TRANSPORT"
+    ],
+    "cleanCount": 10,
+    "dirtyCount": 3,
+    "latestANav": "NAV-START修复后由父Agent重新导出，本Agent原尺寸实际复看；3张dirty也在本地实际复看。"
+  },
+  "pages": [
+    {
+      "id": "H01",
+      "nodeId": "6:3271",
+      "status": "PASS",
+      "finding": "首页封面已无“更换封面”按钮；时间评估入口、日标题加号、时间线与底栏保持完整。",
+      "evidence": "evidence/after-H01.png",
+      "visualReview": "等比联系表"
+    },
+    {
+      "id": "T05",
+      "nodeId": "7:502",
+      "status": "PASS",
+      "finding": "当天设置／停留与交通／查看评估三卡同屏，没有重复Day3大标题；预计结束／剩余时间标签与数值成对清楚，日期及重新评估按钮完整。",
+      "evidence": "evidence/after-T05.png",
+      "visualReview": "等比联系表"
+    },
+    {
+      "id": "S05",
+      "nodeId": "7:402",
+      "status": "PASS",
+      "finding": "停留／交通页签与交通页垂直对齐且无紫底；同名顶栏均左对齐。当前活动、时长输入／四个快捷项、时间／预约／下一站及底部动作均无裁切。",
+      "evidence": "evidence/after-S05.png",
+      "visualReview": "联系表及原尺寸"
+    },
+    {
+      "id": "A_DAY",
+      "nodeId": "7:1681",
+      "status": "PASS",
+      "finding": "顶栏实际为“当天设置”；起点／出发时间与终点／目标结束为两组独立字段，字段内容和确认按钮完整。",
+      "evidence": "evidence/after-A_DAY.png",
+      "visualReview": "等比联系表"
+    },
+    {
+      "id": "A_TRANSPORT",
+      "nodeId": "7:1716",
+      "status": "PASS",
+      "finding": "同名顶栏已与S05统一左对齐；两页页签垂直对齐且按文字居中，无紫底。两段卡片、单选项及确认按钮完整，无裁切；长酒店名正常省略。",
+      "evidence": "evidence/after-A_TRANSPORT.png",
+      "visualReview": "联系表及原尺寸"
+    },
+    {
+      "id": "A_DAYPLACE",
+      "nodeId": "110:3047",
+      "status": "PASS",
+      "finding": "本轮整页原尺寸中左上返回箭头清楚可见；选择起点标题、聚焦搜索、常用地点和键盘层级清楚，候选未被键盘遮挡。",
+      "evidence": "evidence/after-A_DAYPLACE.png",
+      "visualReview": "联系表及原尺寸"
+    },
+    {
+      "id": "A_RESULT",
+      "nodeId": "7:1751",
+      "status": "PASS",
+      "finding": "当前已评估的结果、目标／余量、依据及三个主次动作完整；未将其当作dirty状态证据。",
+      "evidence": "evidence/after-A_RESULT.png",
+      "visualReview": "等比联系表"
+    },
+    {
+      "id": "A_NAV",
+      "nodeId": "7:1786",
+      "status": "PASS",
+      "finding": "NAV-START最终修复后显示路线需要更新、正确酒店起点与公园终点、返回停留与交通／当天逐站／取消；默认缺核实酒店坐标时未展示旧整天预填。",
+      "evidence": "evidence/after-A_NAV.png",
+      "visualReview": "等比联系表"
+    },
+    {
+      "id": "A_MENU",
+      "nodeId": "7:1877",
+      "status": "PASS",
+      "finding": "活动菜单和取消完整；背景首页封面不再显示“更换封面”按钮。",
+      "evidence": "evidence/after-A_MENU.png",
+      "visualReview": "等比联系表"
+    },
+    {
+      "id": "A_ADD",
+      "nodeId": "7:1908",
+      "status": "PASS",
+      "finding": "搜索／手动／助手三个添加入口完整；背景首页封面不再显示“更换封面”按钮。",
+      "evidence": "evidence/after-A_ADD.png",
+      "visualReview": "等比联系表"
+    }
+  ],
+  "nonblockingFindings": [],
+  "passedVisualChecks": [
+    "T05三张任务卡同屏，无重复Day3大标题。",
+    "S05与A_TRANSPORT页签和选中线实际垂直对齐。",
+    "S05与A_TRANSPORT原尺寸没有内容或底部按钮裁切。",
+    "起点/终点独立输入组实际可见；选点页返回箭头实际可见。",
+    "H01、T05及A_MENU/A_ADD背景封面均未显示更换封面按钮。",
+    "最终四页修订后重新取图复看：T05结果标签、A_DAY当天设置标题、两页签去紫底与文字居中均实际渲染。"
+  ],
+  "notVerified": [
+    "隐藏热区是否已删除、T05滚动属性、共用选点页调用与返回绑定须由监管结构读回／原型流程验证；截图不代称这些检查。",
+    "实际Android输入、剪贴板、地图API与高德Intent未执行。"
+  ],
+  "next": "监管已最终PASS，归集按53默认页＋3条件预览；真实原生能力仍待开发。",
+  "fixesVerified": [
+    {
+      "code": "TAB_PAGE_HEADER_ALIGNMENT",
+      "result": "最初S05左对齐、A_TRANSPORT居中。主Agent修正后，最终四页重取，A_TRANSPORT已和S05统一左对齐，本P2关闭。"
+    }
+  ],
+  "verificationReadback": {
+    "source": "verification.json",
+    "scenarios": 52,
+    "scenarioRecords": 52,
+    "failed": 0,
+    "badTargets": 0,
+    "small": 0,
+    "outside": 0,
+    "method": "读取当前落盘记录；没有重复运行脚本或计为实际设备验证。",
+    "bindings": 348,
+    "roots": 53
+  },
+  "dirtyReviews": [
+    {
+      "pageId": "T05",
+      "status": "PASS",
+      "evidence": "evidence/dirty-T05.png",
+      "finding": "正式起终点已更改，旧评估作废；总览隐藏旧结果并提示更新路线后评估。"
+    },
+    {
+      "pageId": "A_RESULT",
+      "status": "PASS",
+      "evidence": "evidence/dirty-A_RESULT.png",
+      "finding": "起终点变更后结果已过期；显示正式起终点与返回安排，不显示旧结束时间或余量。"
+    },
+    {
+      "pageId": "A_NAV",
+      "status": "PASS",
+      "evidence": "evidence/dirty-A_NAV.png",
+      "finding": "首尾路段待更新或酒店坐标未核实；完整整天旧URI不可用，保留逐站与取消。"
+    }
+  ]
+}

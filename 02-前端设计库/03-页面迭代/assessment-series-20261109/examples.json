@@ -1,0 +1,232 @@
+{
+  "evidence": "Synthetic layout examples evaluated by the existing pure day-plan model; no provider query or LIVE result.",
+  "counts": [
+    {
+      "day": "入住与晚餐",
+      "activities": 2,
+      "legs": 3
+    },
+    {
+      "day": "吃喝与逛校园",
+      "activities": 6,
+      "legs": 7
+    },
+    {
+      "day": "朝阳水岸休闲",
+      "activities": 6,
+      "legs": 7
+    },
+    {
+      "day": "踏青休闲",
+      "activities": 2,
+      "legs": 3
+    }
+  ],
+  "visits": [
+    [
+      0,
+      0
+    ],
+    [
+      45,
+      60
+    ],
+    [
+      60,
+      60
+    ],
+    [
+      180,
+      210
+    ],
+    [
+      60,
+      60
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "transportMinutes": [
+    0,
+    40,
+    5,
+    15,
+    15,
+    45,
+    0
+  ],
+  "baseline": {
+    "status": "within-window",
+    "completion": "19:00—19:30",
+    "slackMinutes": [
+      30,
+      60
+    ],
+    "transportMinutes": 120,
+    "activityMinutes": [
+      345,
+      390
+    ],
+    "waitingMinutes": [
+      15,
+      0
+    ],
+    "conflicts": [],
+    "stops": [
+      {
+        "title": "从酒店出发",
+        "arrival": "11:00",
+        "start": "11:00",
+        "departure": "11:00"
+      },
+      {
+        "title": "亮马河漫步",
+        "arrival": "11:40",
+        "start": "11:40",
+        "departure": "12:25—12:40"
+      },
+      {
+        "title": "蓝色港湾午餐",
+        "arrival": "12:30—12:45",
+        "start": "12:45",
+        "departure": "13:45"
+      },
+      {
+        "title": "逛商场 + 朝阳公园",
+        "arrival": "14:00",
+        "start": "14:00",
+        "departure": "17:00—17:30"
+      },
+      {
+        "title": "蓝色港湾晚餐",
+        "arrival": "17:15—17:45",
+        "start": "17:15—17:45",
+        "departure": "18:15—18:45"
+      },
+      {
+        "title": "回酒店休息",
+        "arrival": "19:00—19:30",
+        "start": "19:00—19:30",
+        "departure": "19:00—19:30"
+      }
+    ]
+  },
+  "conflict": {
+    "status": "overrun",
+    "completion": "19:45—20:30",
+    "slackMinutes": [
+      -90,
+      -45
+    ],
+    "transportMinutes": 120,
+    "activityMinutes": [
+      345,
+      390
+    ],
+    "waitingMinutes": [
+      0,
+      0
+    ],
+    "conflicts": [
+      {
+        "eventId": "d3-e2",
+        "lateMinutes": [
+          45,
+          60
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "title": "从酒店出发",
+        "arrival": "12:00",
+        "start": "12:00",
+        "departure": "12:00"
+      },
+      {
+        "title": "亮马河漫步",
+        "arrival": "12:40",
+        "start": "12:40",
+        "departure": "13:25—13:40"
+      },
+      {
+        "title": "蓝色港湾午餐",
+        "arrival": "13:30—13:45",
+        "start": "13:30—13:45",
+        "departure": "14:30—14:45"
+      },
+      {
+        "title": "逛商场 + 朝阳公园",
+        "arrival": "14:45—15:00",
+        "start": "14:45—15:00",
+        "departure": "17:45—18:30"
+      },
+      {
+        "title": "蓝色港湾晚餐",
+        "arrival": "18:00—18:45",
+        "start": "18:00—18:45",
+        "departure": "19:00—19:45"
+      },
+      {
+        "title": "回酒店休息",
+        "arrival": "19:45—20:30",
+        "start": "19:45—20:30",
+        "departure": "19:45—20:30"
+      }
+    ]
+  },
+  "partial": {
+    "status": "incomplete",
+    "completion": null,
+    "transportMinutes": 100,
+    "activityMinutes": [
+      345,
+      390
+    ],
+    "waitingMinutes": [
+      0,
+      0
+    ],
+    "conflicts": [],
+    "stops": [
+      {
+        "title": "从酒店出发",
+        "arrival": "11:00",
+        "start": "11:00",
+        "departure": "11:00"
+      },
+      {
+        "title": "亮马河漫步",
+        "arrival": "11:40",
+        "start": "11:40",
+        "departure": "12:25—12:40"
+      },
+      {
+        "title": "蓝色港湾午餐",
+        "arrival": "待计算",
+        "start": "待计算",
+        "departure": "待计算"
+      },
+      {
+        "title": "逛商场 + 朝阳公园",
+        "arrival": "待计算",
+        "start": "待计算",
+        "departure": "待计算"
+      },
+      {
+        "title": "蓝色港湾晚餐",
+        "arrival": "待计算",
+        "start": "待计算",
+        "departure": "待计算"
+      },
+      {
+        "title": "回酒店休息",
+        "arrival": "待计算",
+        "start": "待计算",
+        "departure": "待计算"
+      }
+    ]
+  }
+}

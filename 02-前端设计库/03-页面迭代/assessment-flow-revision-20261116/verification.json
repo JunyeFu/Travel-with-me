@@ -1,0 +1,1504 @@
+{
+  "audit": {
+    "screens": 53,
+    "controls": 331,
+    "bindings": 348,
+    "counts": {
+      "FRAME": 2445,
+      "TEXT": 1031,
+      "INSTANCE": 831,
+      "VECTOR": 615,
+      "RECTANGLE": 149,
+      "ELLIPSE": 16,
+      "SLOT": 48
+    },
+    "fontFamilies": [
+      "Noto Sans SC"
+    ],
+    "imageNodes": [
+      {
+        "screen": "H01",
+        "id": "6:3292",
+        "name": "内容照片 · 天坛",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "H01",
+        "id": "10:1386",
+        "name": "内容照片 · applied · adjusted",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "H01",
+        "id": "10:1385",
+        "name": "内容照片 · applied · rotated",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "H01",
+        "id": "10:1384",
+        "name": "内容照片 · applied · normal",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "H01",
+        "id": "14:1412",
+        "name": "内容地图 · 杭州默认封面",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "H01",
+        "id": "50:2483",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 575
+      },
+      {
+        "screen": "H01",
+        "id": "50:2485",
+        "name": "独立照片 · 保持原比例",
+        "width": 365,
+        "height": 458
+      },
+      {
+        "screen": "H01",
+        "id": "50:2487",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 778
+      },
+      {
+        "screen": "H01",
+        "id": "50:2490",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 573
+      },
+      {
+        "screen": "H01",
+        "id": "50:2492",
+        "name": "独立照片 · 保持原比例",
+        "width": 366,
+        "height": 458
+      },
+      {
+        "screen": "H01",
+        "id": "50:2494",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 776
+      },
+      {
+        "screen": "M02",
+        "id": "6:3527",
+        "name": "内容地图 · 亮马河",
+        "width": 785,
+        "height": 841
+      },
+      {
+        "screen": "M02",
+        "id": "14:1415",
+        "name": "内容地图 · 杭州行程",
+        "width": 785,
+        "height": 841
+      },
+      {
+        "screen": "D_EDIT",
+        "id": "6:3654",
+        "name": "内容地图 · 亮马河",
+        "width": 776,
+        "height": 350
+      },
+      {
+        "screen": "D_SHOW",
+        "id": "7:263",
+        "name": "内容地图 · 亮马河",
+        "width": 776,
+        "height": 350
+      },
+      {
+        "screen": "T05",
+        "id": "7:529",
+        "name": "内容照片 · 天坛",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "T05",
+        "id": "10:1389",
+        "name": "内容照片 · applied · adjusted",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "T05",
+        "id": "10:1388",
+        "name": "内容照片 · applied · rotated",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "T05",
+        "id": "10:1387",
+        "name": "内容照片 · applied · normal",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "T05",
+        "id": "14:1413",
+        "name": "内容地图 · 杭州默认封面",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "T05",
+        "id": "50:2498",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 575
+      },
+      {
+        "screen": "T05",
+        "id": "50:2500",
+        "name": "独立照片 · 保持原比例",
+        "width": 365,
+        "height": 458
+      },
+      {
+        "screen": "T05",
+        "id": "50:2502",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 778
+      },
+      {
+        "screen": "T05",
+        "id": "50:2505",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 573
+      },
+      {
+        "screen": "T05",
+        "id": "50:2507",
+        "name": "独立照片 · 保持原比例",
+        "width": 366,
+        "height": 458
+      },
+      {
+        "screen": "T05",
+        "id": "50:2509",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 776
+      },
+      {
+        "screen": "L06",
+        "id": "7:708",
+        "name": "内容地图 · 路线预览",
+        "width": 701,
+        "height": 276
+      },
+      {
+        "screen": "L06",
+        "id": "7:726",
+        "name": "内容地图 · 路线预览",
+        "width": 701,
+        "height": 276
+      },
+      {
+        "screen": "C07",
+        "id": "10:1364",
+        "name": "我的自定义头像照片",
+        "width": 65,
+        "height": 65
+      },
+      {
+        "screen": "C07",
+        "id": "10:1365",
+        "name": "助手自定义头像照片",
+        "width": 65,
+        "height": 65
+      },
+      {
+        "screen": "C07",
+        "id": "7:853",
+        "name": "内容照片 · 草稿封面",
+        "width": 367,
+        "height": 273
+      },
+      {
+        "screen": "C07",
+        "id": "50:2513",
+        "name": "独立照片 · 保持原比例",
+        "width": 367,
+        "height": 460
+      },
+      {
+        "screen": "C07",
+        "id": "50:2515",
+        "name": "独立照片 · 保持原比例",
+        "width": 292,
+        "height": 367
+      },
+      {
+        "screen": "C07",
+        "id": "50:2517",
+        "name": "独立照片 · 保持原比例",
+        "width": 500,
+        "height": 627
+      },
+      {
+        "screen": "C07",
+        "id": "50:2520",
+        "name": "独立照片 · 保持原比例",
+        "width": 367,
+        "height": 459
+      },
+      {
+        "screen": "C07",
+        "id": "50:2522",
+        "name": "独立照片 · 保持原比例",
+        "width": 293,
+        "height": 367
+      },
+      {
+        "screen": "C07",
+        "id": "50:2524",
+        "name": "独立照片 · 保持原比例",
+        "width": 500,
+        "height": 626
+      },
+      {
+        "screen": "R08",
+        "id": "10:1366",
+        "name": "我的自定义头像照片",
+        "width": 65,
+        "height": 65
+      },
+      {
+        "screen": "R08",
+        "id": "10:1367",
+        "name": "助手自定义头像照片",
+        "width": 70,
+        "height": 70
+      },
+      {
+        "screen": "P09",
+        "id": "10:1362",
+        "name": "助手自定义头像照片",
+        "width": 126,
+        "height": 126
+      },
+      {
+        "screen": "P09",
+        "id": "10:1363",
+        "name": "我的自定义头像照片",
+        "width": 126,
+        "height": 126
+      },
+      {
+        "screen": "X11",
+        "id": "7:1312",
+        "name": "原始照片 · 不拉伸",
+        "width": 729,
+        "height": 666
+      },
+      {
+        "screen": "X11",
+        "id": "50:2471",
+        "name": "独立照片 · 保持原比例",
+        "width": 785,
+        "height": 983
+      },
+      {
+        "screen": "X11",
+        "id": "50:2469",
+        "name": "独立照片 · 保持原比例",
+        "width": 785,
+        "height": 985
+      },
+      {
+        "screen": "Y12",
+        "id": "7:1353",
+        "name": "内容照片 · 天坛",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "Y12",
+        "id": "10:1392",
+        "name": "内容照片 · preview · adjusted",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "Y12",
+        "id": "10:1391",
+        "name": "内容照片 · preview · rotated",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "Y12",
+        "id": "10:1390",
+        "name": "内容照片 · preview · normal",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "Y12",
+        "id": "14:1414",
+        "name": "内容地图 · 杭州默认封面",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "Y12",
+        "id": "50:2528",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 575
+      },
+      {
+        "screen": "Y12",
+        "id": "50:2530",
+        "name": "独立照片 · 保持原比例",
+        "width": 365,
+        "height": 458
+      },
+      {
+        "screen": "Y12",
+        "id": "50:2532",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 778
+      },
+      {
+        "screen": "Y12",
+        "id": "50:2535",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 573
+      },
+      {
+        "screen": "Y12",
+        "id": "50:2537",
+        "name": "独立照片 · 保持原比例",
+        "width": 366,
+        "height": 458
+      },
+      {
+        "screen": "Y12",
+        "id": "50:2539",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 776
+      },
+      {
+        "screen": "A_PHOTO",
+        "id": "38:1507",
+        "name": "内容照片",
+        "width": 369,
+        "height": 570
+      },
+      {
+        "screen": "A_PHOTO",
+        "id": "38:1513",
+        "name": "内容照片",
+        "width": 369,
+        "height": 570
+      },
+      {
+        "screen": "A_SEARCH",
+        "id": "38:1748",
+        "name": "内容照片",
+        "width": 766,
+        "height": 486
+      },
+      {
+        "screen": "A_NAV",
+        "id": "55:4902",
+        "name": "内容地图 · 亮马河",
+        "width": 785,
+        "height": 841
+      },
+      {
+        "screen": "A_NAV",
+        "id": "55:4903",
+        "name": "内容地图 · 杭州行程",
+        "width": 785,
+        "height": 841
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:4994",
+        "name": "内容照片 · 天坛",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:4995",
+        "name": "内容照片 · applied · adjusted",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:4996",
+        "name": "内容照片 · applied · rotated",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:4997",
+        "name": "内容照片 · applied · normal",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:4998",
+        "name": "内容地图 · 杭州默认封面",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:5002",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 575
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:5004",
+        "name": "独立照片 · 保持原比例",
+        "width": 365,
+        "height": 458
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:5006",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 778
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:5009",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 573
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:5011",
+        "name": "独立照片 · 保持原比例",
+        "width": 366,
+        "height": 458
+      },
+      {
+        "screen": "A_MENU",
+        "id": "55:5013",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 776
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5212",
+        "name": "内容照片 · 天坛",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5213",
+        "name": "内容照片 · applied · adjusted",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5214",
+        "name": "内容照片 · applied · rotated",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5215",
+        "name": "内容照片 · applied · normal",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5216",
+        "name": "内容地图 · 杭州默认封面",
+        "width": 458,
+        "height": 305
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5220",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 575
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5222",
+        "name": "独立照片 · 保持原比例",
+        "width": 365,
+        "height": 458
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5224",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 778
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5227",
+        "name": "独立照片 · 保持原比例",
+        "width": 458,
+        "height": 573
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5229",
+        "name": "独立照片 · 保持原比例",
+        "width": 366,
+        "height": 458
+      },
+      {
+        "screen": "A_ADD",
+        "id": "55:5231",
+        "name": "独立照片 · 保持原比例",
+        "width": 620,
+        "height": 776
+      },
+      {
+        "screen": "A_TRIPMENU",
+        "id": "55:5435",
+        "name": "内容地图 · 路线预览",
+        "width": 701,
+        "height": 276
+      },
+      {
+        "screen": "A_TRIPMENU",
+        "id": "55:5445",
+        "name": "内容地图 · 路线预览",
+        "width": 701,
+        "height": 276
+      },
+      {
+        "screen": "A_ADJUST",
+        "id": "42:2042",
+        "name": "内容照片",
+        "width": 766,
+        "height": 298
+      },
+      {
+        "screen": "A_ADJUST",
+        "id": "50:2543",
+        "name": "独立照片 · 保持原比例",
+        "width": 766,
+        "height": 962
+      },
+      {
+        "screen": "A_ADJUST",
+        "id": "50:2545",
+        "name": "独立照片 · 保持原比例",
+        "width": 610,
+        "height": 766
+      },
+      {
+        "screen": "A_ADJUST",
+        "id": "50:2547",
+        "name": "独立照片 · 保持原比例",
+        "width": 1000,
+        "height": 1256
+      },
+      {
+        "screen": "A_ADJUST",
+        "id": "50:2550",
+        "name": "独立照片 · 保持原比例",
+        "width": 766,
+        "height": 960
+      },
+      {
+        "screen": "A_ADJUST",
+        "id": "50:2552",
+        "name": "独立照片 · 保持原比例",
+        "width": 612,
+        "height": 766
+      },
+      {
+        "screen": "A_ADJUST",
+        "id": "50:2554",
+        "name": "独立照片 · 保持原比例",
+        "width": 1000,
+        "height": 1253
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5535",
+        "name": "我的自定义头像照片",
+        "width": 65,
+        "height": 65
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5543",
+        "name": "助手自定义头像照片",
+        "width": 65,
+        "height": 65
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5551",
+        "name": "内容照片 · 草稿封面",
+        "width": 367,
+        "height": 262
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5555",
+        "name": "独立照片 · 保持原比例",
+        "width": 367,
+        "height": 460
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5557",
+        "name": "独立照片 · 保持原比例",
+        "width": 292,
+        "height": 367
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5559",
+        "name": "独立照片 · 保持原比例",
+        "width": 500,
+        "height": 627
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5562",
+        "name": "独立照片 · 保持原比例",
+        "width": 367,
+        "height": 459
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5564",
+        "name": "独立照片 · 保持原比例",
+        "width": 293,
+        "height": 367
+      },
+      {
+        "screen": "A_ATTACH",
+        "id": "55:5566",
+        "name": "独立照片 · 保持原比例",
+        "width": 500,
+        "height": 626
+      },
+      {
+        "screen": "A_EXPORT",
+        "id": "43:2103",
+        "name": "内容照片",
+        "width": 691,
+        "height": 369
+      },
+      {
+        "screen": "A_SAVED",
+        "id": "55:5680",
+        "name": "我的自定义头像照片",
+        "width": 65,
+        "height": 65
+      },
+      {
+        "screen": "A_SAVED",
+        "id": "55:5688",
+        "name": "助手自定义头像照片",
+        "width": 70,
+        "height": 70
+      },
+      {
+        "screen": "A_SHARE",
+        "id": "55:5827",
+        "name": "我的自定义头像照片",
+        "width": 65,
+        "height": 65
+      },
+      {
+        "screen": "A_SHARE",
+        "id": "55:5835",
+        "name": "助手自定义头像照片",
+        "width": 70,
+        "height": 70
+      },
+      {
+        "screen": "A_AVATAR",
+        "id": "44:1933",
+        "name": "内容照片",
+        "width": 701,
+        "height": 701
+      },
+      {
+        "screen": "A_ROTATED",
+        "id": "46:2716",
+        "name": "内容照片",
+        "width": 934,
+        "height": 1075
+      },
+      {
+        "screen": "A_ROTATED",
+        "id": "50:2475",
+        "name": "独立照片 · 保持原比例",
+        "width": 981,
+        "height": 1229
+      },
+      {
+        "screen": "A_ROTATED",
+        "id": "50:2473",
+        "name": "独立照片 · 保持原比例",
+        "width": 981,
+        "height": 1232
+      },
+      {
+        "screen": "A_ADJUSTED",
+        "id": "46:2788",
+        "name": "内容照片",
+        "width": 934,
+        "height": 1075
+      },
+      {
+        "screen": "A_ADJUSTED",
+        "id": "50:2479",
+        "name": "独立照片 · 保持原比例",
+        "width": 1142,
+        "height": 1431
+      },
+      {
+        "screen": "A_ADJUSTED",
+        "id": "50:2477",
+        "name": "独立照片 · 保持原比例",
+        "width": 1142,
+        "height": 1434
+      }
+    ],
+    "badTargets": [],
+    "small": [],
+    "outside": [],
+    "scenarioCount": 52,
+    "scenarios": [
+      {
+        "name": "地图详情编辑并返回地图",
+        "steps": 7,
+        "route": [
+          "H01",
+          "M02",
+          "M02",
+          "D_SHOW",
+          "E04",
+          "E04",
+          "D_SHOW",
+          "M02"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "午餐详情返回原行程",
+        "steps": 2,
+        "route": [
+          "H01",
+          "D_SHOW",
+          "H01"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "自定义图标与输入重开",
+        "steps": 7,
+        "route": [
+          "D_SHOW",
+          "A_ICONS",
+          "A_CUSTOM",
+          "A_CUSTOM",
+          "A_CUSTOM",
+          "D_SHOW",
+          "A_CUSTOM",
+          "D_SHOW"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "Agent封面旋转预览应用回会话",
+        "steps": 7,
+        "route": [
+          "C07",
+          "A_PHOTO",
+          "X11",
+          "A_ROTATED",
+          "Y12",
+          "A_ROTATED",
+          "Y12",
+          "C07"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "取消裁剪保留旧封面",
+        "steps": 4,
+        "route": [
+          "H01",
+          "A_SETTINGS",
+          "A_PHOTO",
+          "X11",
+          "A_SETTINGS"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "自带Key与独立测试",
+        "steps": 10,
+        "route": [
+          "C07",
+          "P09",
+          "K10",
+          "A_KEY",
+          "A_KEY",
+          "K10",
+          "K10",
+          "A_TEST",
+          "K10",
+          "P09",
+          "C07"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "资料名字独立更改",
+        "steps": 6,
+        "route": [
+          "C07",
+          "P09",
+          "A_NAME",
+          "A_NAME",
+          "A_NAME",
+          "P09",
+          "C07"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "长图预览保存分享返回",
+        "steps": 6,
+        "route": [
+          "R08",
+          "A_EXPORT",
+          "A_SAVED",
+          "R08",
+          "A_SHARE",
+          "A_SHARE",
+          "R08"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "当天逐站导航交接返回",
+        "steps": 6,
+        "route": [
+          "H01",
+          "M02",
+          "A_NAV",
+          "A_DAYNAV",
+          "A_DAYNAV",
+          "A_DAYNAV",
+          "M02"
+        ],
+        "externalCount": 1,
+        "passed": true
+      },
+      {
+        "name": "杭州日期与地点上下文",
+        "steps": 6,
+        "route": [
+          "L06",
+          "H01",
+          "H01",
+          "M02",
+          "M02",
+          "D_SHOW",
+          "M02"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "时间评估三卡闭环",
+        "steps": 5,
+        "route": [
+          "S05",
+          "A_TRANSPORT",
+          "T05",
+          "A_RESULT",
+          "T05",
+          "L06"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "封面返回来源：C07",
+        "steps": 4,
+        "route": [
+          "C07",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "C07"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "封面返回来源：A_SETTINGS",
+        "steps": 4,
+        "route": [
+          "A_SETTINGS",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "A_SETTINGS"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "封面返回来源：A_ADJUST",
+        "steps": 4,
+        "route": [
+          "A_ADJUST",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "A_ADJUST"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "封面返回来源：A_TRIPMENU",
+        "steps": 4,
+        "route": [
+          "A_TRIPMENU",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "A_TRIPMENU"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "封面返回来源：A_ATTACH",
+        "steps": 4,
+        "route": [
+          "A_ATTACH",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "A_ATTACH"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "微调裁剪回到相同取景",
+        "steps": 3,
+        "route": [
+          "X11",
+          "A_ADJUSTED",
+          "Y12",
+          "A_ADJUSTED"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "Android SDK凭据独立保存",
+        "steps": 3,
+        "route": [
+          "K10",
+          "A_KEY",
+          "A_KEY",
+          "K10"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "Web服务凭据独立保存",
+        "steps": 3,
+        "route": [
+          "K10",
+          "A_KEY",
+          "A_KEY",
+          "K10"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "活动图标选择回原编辑页",
+        "steps": 3,
+        "route": [
+          "E04",
+          "A_ICONS",
+          "E04",
+          "D_SHOW"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "第一条文字修改不覆盖第二条",
+        "steps": 3,
+        "route": [
+          "D_EDIT",
+          "A_CUSTOM",
+          "A_CUSTOM",
+          "D_SHOW"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "点击背景收起双输入框",
+        "steps": 1,
+        "route": [
+          "D_EDIT",
+          "D_SHOW"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "历史搜索清除与返回当前会话",
+        "steps": 4,
+        "route": [
+          "A_HISTORY",
+          "A_HISTORY_SEARCH",
+          "A_HISTORY_SEARCH",
+          "A_HISTORY_SEARCH",
+          "C07"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "所选会话置顶重命名写回",
+        "steps": 7,
+        "route": [
+          "A_HISTORY",
+          "A_HISTORY_MENU",
+          "A_HISTORY",
+          "A_HISTORY_MENU",
+          "A_TEXT",
+          "A_TEXT",
+          "A_HISTORY_MENU",
+          "A_HISTORY"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "删除先取消再确认所选会话",
+        "steps": 5,
+        "route": [
+          "A_HISTORY",
+          "A_HISTORY_MENU",
+          "A_HISTORY_DELETE",
+          "A_HISTORY_MENU",
+          "A_HISTORY_DELETE",
+          "A_HISTORY"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "杭州历史显示杭州会话内容",
+        "steps": 1,
+        "route": [
+          "A_HISTORY",
+          "C07"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "行程重命名不写入会话或地点",
+        "steps": 3,
+        "route": [
+          "A_SETTINGS",
+          "A_TEXT",
+          "A_TEXT",
+          "A_SETTINGS"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "新建使用当前名称输入",
+        "steps": 4,
+        "route": [
+          "A_NEW",
+          "A_TEXT",
+          "A_TEXT",
+          "A_NEW",
+          "H01"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "地点搜索清除后重新查询",
+        "steps": 3,
+        "route": [
+          "A_SEARCH",
+          "A_SEARCH",
+          "A_SEARCH",
+          "E04"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "预约时间行返回和关闭开关",
+        "steps": 4,
+        "route": [
+          "A_APPOINTMENT",
+          "A_TIME",
+          "A_TIME",
+          "A_APPOINTMENT",
+          "A_APPOINTMENT"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "交通35加5分钟同步评估",
+        "steps": 3,
+        "route": [
+          "A_TRANSPORT",
+          "A_TRANSPORT",
+          "T05",
+          "A_RESULT"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "交通80加12分钟同步超时",
+        "steps": 3,
+        "route": [
+          "A_TRANSPORT",
+          "A_TRANSPORT",
+          "T05",
+          "A_RESULT"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "交通80加5分钟同步紧张状态",
+        "steps": 4,
+        "route": [
+          "A_TRANSPORT",
+          "A_TRANSPORT",
+          "A_TRANSPORT",
+          "T05",
+          "A_RESULT"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "水岸照片贯穿预览与应用",
+        "steps": 6,
+        "route": [
+          "H01",
+          "A_SETTINGS",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "A_SETTINGS",
+          "H01"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "高德设置固定应用并修改方式",
+        "steps": 3,
+        "route": [
+          "P09",
+          "A_DEFAULTNAV",
+          "A_DEFAULTNAV",
+          "P09"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "地图单点直接高德外链",
+        "steps": 2,
+        "route": [
+          "M02",
+          "M02",
+          "M02"
+        ],
+        "externalCount": 1,
+        "passed": true
+      },
+      {
+        "name": "整天缺起点坐标阻止旧外链",
+        "steps": 2,
+        "route": [
+          "M02",
+          "A_NAV",
+          "S05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "逐站进度三站结束",
+        "steps": 7,
+        "route": [
+          "M02",
+          "A_NAV",
+          "A_DAYNAV",
+          "A_DAYNAV",
+          "A_DAYNAV",
+          "A_DAYNAV",
+          "A_DAYNAV",
+          "M02"
+        ],
+        "externalCount": 2,
+        "passed": true
+      },
+      {
+        "name": "停留30选中同步",
+        "steps": 1,
+        "route": [
+          "E04",
+          "E04"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "停留自定义120选中同步",
+        "steps": 1,
+        "route": [
+          "S05",
+          "S05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "示例导入到草稿待确认",
+        "steps": 1,
+        "route": [
+          "A_IMPORT",
+          "A_ADJUST"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "整天待更新不改步行偏好",
+        "steps": 7,
+        "route": [
+          "P09",
+          "A_DEFAULTNAV",
+          "A_DEFAULTNAV",
+          "P09",
+          "C07",
+          "M02",
+          "A_NAV",
+          "S05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "设置封面返回来源：H01",
+        "steps": 6,
+        "route": [
+          "H01",
+          "A_SETTINGS",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "A_SETTINGS",
+          "H01"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "设置封面返回来源：T05",
+        "steps": 6,
+        "route": [
+          "T05",
+          "A_SETTINGS",
+          "A_PHOTO",
+          "X11",
+          "Y12",
+          "A_SETTINGS",
+          "T05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "起点与终点独立草稿取消不应用",
+        "steps": 4,
+        "route": [
+          "T05",
+          "A_DAY",
+          "A_DAYPLACE",
+          "A_DAY",
+          "T05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "选点页取消保留原草稿",
+        "steps": 4,
+        "route": [
+          "T05",
+          "A_DAY",
+          "A_DAYPLACE",
+          "A_DAYPLACE",
+          "A_DAY"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "搜索清除并写入独立终点",
+        "steps": 6,
+        "route": [
+          "T05",
+          "A_DAY",
+          "A_DAYPLACE",
+          "A_DAYPLACE",
+          "A_DAYPLACE",
+          "A_DAY",
+          "T05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "边界保存使旧评估过期",
+        "steps": 6,
+        "route": [
+          "T05",
+          "A_DAY",
+          "A_DAYPLACE",
+          "A_DAY",
+          "T05",
+          "A_RESULT",
+          "S05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "过期路线阻止旧高德外链",
+        "steps": 7,
+        "route": [
+          "T05",
+          "A_DAY",
+          "A_DAYPLACE",
+          "A_DAY",
+          "T05",
+          "M02",
+          "A_NAV",
+          "S05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "同层页签保留停留和交通选择",
+        "steps": 5,
+        "route": [
+          "T05",
+          "S05",
+          "S05",
+          "A_TRANSPORT",
+          "A_TRANSPORT",
+          "S05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "交通确认返回三卡总览",
+        "steps": 3,
+        "route": [
+          "S05",
+          "A_TRANSPORT",
+          "A_TRANSPORT",
+          "T05"
+        ],
+        "externalCount": 0,
+        "passed": true
+      },
+      {
+        "name": "设置来源取消当天草稿",
+        "steps": 5,
+        "route": [
+          "H01",
+          "A_SETTINGS",
+          "A_DAY",
+          "A_DAYPLACE",
+          "A_DAY",
+          "A_SETTINGS"
+        ],
+        "externalCount": 0,
+        "passed": true
+      }
+    ]
+  }
+}

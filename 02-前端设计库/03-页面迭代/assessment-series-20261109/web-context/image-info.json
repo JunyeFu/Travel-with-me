@@ -1,0 +1,97 @@
+{
+  "desktopReference": {
+    "viewportWidth": 1280,
+    "viewportHeight": 720,
+    "sidebarWidth": 448,
+    "mapWidth": 832,
+    "sidebarCss": "clamp(340px, 35vw, 520px)",
+    "review": "Left sidebar and right map composition visually reviewed in all 9 desktop images."
+  },
+  "mobileReference": {
+    "viewportWidth": 390,
+    "viewportHeight": 844,
+    "mapBehavior": "Map accessed through list/map switch."
+  },
+  "images": [
+    {
+      "file": "01-day-setup.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1620723,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "02-stay-duration.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1791119,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "03-appointment-details.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1782077,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "04-transport-confirmation.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1758391,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "05-route-recovery.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1770148,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "06-result-within-window.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1801262,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "07-result-conflict.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1816707,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "08-return-save-confirmation.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1814504,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "09-short-day-two-activities.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1724721,
+      "aspectRatio": 1.776833,
+      "mobile": false
+    },
+    {
+      "file": "10-mobile-stay-focus.png",
+      "width": 852,
+      "height": 1846,
+      "bytes": 1333933,
+      "aspectRatio": 0.461538,
+      "mobile": true
+    }
+  ]
+}

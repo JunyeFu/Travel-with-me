@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-11",
+  "task": "Review and unify six Android design image sizes",
+  "mode": "built-in image_gen edits",
+  "finalPages": 6,
+  "canvasPixels": {
+    "width": 841,
+    "height": 1870
+  },
+  "aspect": "approximately 9:20",
+  "logicalViewport": "360x800dp",
+  "strictCanvasEquality": true,
+  "strictRasterComponentEquality": false,
+  "review": {
+    "detailPage": "Original accepted after an enlarged-button draft was rejected",
+    "findings": [
+      "Map action buttons were visually shorter",
+      "Assessment duration choice styling differed from edit form",
+      "Library preview heights were inconsistent"
+    ],
+    "limitations": "AI bitmap geometry remains approximate; native dp/sp sizes are authoritative in layout-sizes.json",
+    "corrections": [
+      "Shared title/body/metadata size hierarchy specified",
+      "FAB and page margins reviewed",
+      "Duration selection aligned to edit form",
+      "Library first preview reduced toward common height"
+    ]
+  },
+  "rejected": [
+    {
+      "height": 1695,
+      "width": 928,
+      "reason": "wrong canvas"
+    },
+    {
+      "coloredCoreHeight": 122,
+      "reason": "detail action buttons over-enlarged"
+    }
+  ],
+  "files": [
+    {
+      "file": "01-itinerary.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1306697,
+      "visuallyInspected": true
+    },
+    {
+      "file": "02-map.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1750858,
+      "visuallyInspected": true
+    },
+    {
+      "file": "03-place-detail.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1292877,
+      "visuallyInspected": true
+    },
+    {
+      "file": "04-place-edit.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1147859,
+      "visuallyInspected": true
+    },
+    {
+      "file": "05-time-assessment.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1535929,
+      "visuallyInspected": true
+    },
+    {
+      "file": "06-trip-library.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1664362,
+      "visuallyInspected": true
+    }
+  ],
+  "previousCompleteSet": "Parent directory original six images",
+  "quarantinedFiles": 6,
+  "runtimeChanges": false,
+  "latestReferenceRevision": "../reference-update-20261112/design-review.json"
+}

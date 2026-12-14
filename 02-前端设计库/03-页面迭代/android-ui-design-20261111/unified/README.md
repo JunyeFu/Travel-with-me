@@ -1,6 +1,6 @@
 # 安卓六页 · 统一尺寸版
 
-**当前统一入口：[安卓前端完整图集](../../安卓前端/README.md)**。2026-11-15更新为14张841×1870图，保留探索／设置及四项根导航，增加封面旋转裁剪和效果预览；以下保留前序修订记录，当前稿以新文件夹为准。
+**当前统一入口：[安卓前端完整图集](../../../01-安卓前端/README.md)**。2026-11-15更新为14张841×1870图，保留探索／设置及四项根导航，增加封面旋转裁剪和效果预览；以下保留前序修订记录，当前稿以新文件夹为准。
 
 **2026-11-12当前修订：[红圈参考与导航定点修改](../reference-update-20261112/README.md)**。首页使用照片封面，评估使用四步总览及地图纯图标入口，行程库承接AI导入；最新[地点详情自定义信息两态](../custom-info-20261112/README.md)使用列表内加号。
 
@@ -10,7 +10,7 @@
 | --- | --- |
 | 行程首页 | [01-itinerary-cover.png](../reference-update-20261112/01-itinerary-cover.png) |
 | 地图半屏 | [02-map.png](02-map.png) |
-| 地点详情 | [自定义信息展示态](../../安卓前端/03-地点详情-展示态.png) · [编辑态](../../安卓前端/03-地点详情-编辑态.png) |
+| 地点详情 | [自定义信息展示态](../../../01-安卓前端/03-地点详情-展示态.png) · [编辑态](../../../01-安卓前端/03-地点详情-编辑态.png) |
 | 地点编辑 | [04-place-edit.png](04-place-edit.png) |
 | 时间评估 | [05-assessment-map-icon.png](../reference-update-20261112/05-assessment-map-icon.png) |
 | 行程库 | [06-trip-library-ai-import.png](../reference-update-20261112/06-trip-library-ai-import.png) |
@@ -46,4 +46,4 @@
 - 位图仍有控件像素偏差。Compose实现时以[layout-sizes.json](layout-sizes.json)为尺寸来源，再验证实际点击区、键盘和系统安全区。
 - 地图、时间与路线保持设计示意属性，不作为实时计算或APK验收证据。
 
-[本轮提示词](../reference-update-20261112/prompts.json) · [当前六图尺寸核验](../reference-update-20261112/design-review.json) · [上一轮尺寸审查](size-review.json) · [旧稿候删清单](quarantine-inventory.json)。上一完整六页保留在父目录；更早的局部旧稿已同卷移入候删区，未删除文件。
+[本轮提示词](../reference-update-20261112/prompts.json) · [当前六图尺寸核验](../reference-update-20261112/design-review.json) · [上一轮尺寸审查](size-review.json) · 旧稿候删清单（本地制作记录）。上一完整六页保留在父目录；更早的局部旧稿已同卷移入候删区，未删除文件。

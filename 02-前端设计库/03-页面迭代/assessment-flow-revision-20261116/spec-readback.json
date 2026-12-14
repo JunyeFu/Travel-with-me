@@ -1,0 +1,14 @@
+{
+  "createdNodeIds": [],
+  "mutatedNodeIds": [
+    "11:1363",
+    "11:1528"
+  ],
+  "verified": true,
+  "screens": 53,
+  "controls": 331,
+  "bindings": 348,
+  "scenarios": 52,
+  "designEdits": 9,
+  "buttonEdits": 22
+}
