@@ -1,0 +1,1314 @@
+{
+  "candidate": "06ebd1d245a28ea0b7be1f1b93c5d60a8cb6e511",
+  "sha256": "aa1dff809dfefe0d6156cda733d730bfd8008206e605372a4795445a8edd8e95",
+  "device": "Pixel_9a Android 15 emulator-5586",
+  "package": "me.travel.journal",
+  "variant": "Debug",
+  "default": "1080x2400 480dpi 360dp 100%",
+  "large": "960x2400 480dpi 320dp 200%",
+  "fixture": "北京、杭州示例和受控对话。高德初始未配置，未调用 LIVE。",
+  "records": [
+    {
+      "design": "01-行程首页.png",
+      "id": "H01",
+      "group": "files",
+      "status": "已采",
+      "image": "native/01-H01-Day1.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "02-地图半屏.png",
+      "id": "M02",
+      "group": "files",
+      "status": "已采",
+      "image": "native/19-M02-Day3.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "03-地点详情-编辑态.png",
+      "id": "D_EDIT",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/itinerary-figma/figma-d_edit.png",
+      "source": "同 APK，原生探针页面夹具",
+      "reason": ""
+    },
+    {
+      "design": "03-地点详情-展示态.png",
+      "id": "D_SHOW",
+      "group": "files",
+      "status": "已采",
+      "image": "native/17-D_SHOW-H01.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "04-编辑地点.png",
+      "id": "E04",
+      "group": "files",
+      "status": "已采",
+      "image": "native/34-E04-name.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "05-安排停留内页.png",
+      "id": "S05",
+      "group": "files",
+      "status": "已采",
+      "image": "native/stay.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "05-时间评估总览.png",
+      "id": "T05",
+      "group": "files",
+      "status": "已采",
+      "image": "native/02-T05-Day1.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "06-行程库.png",
+      "id": "L06",
+      "group": "files",
+      "status": "已采",
+      "image": "native/08-L06.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "07-探索-创建行程.png",
+      "id": "C07",
+      "group": "files",
+      "status": "已采",
+      "image": "native/28-C07-top.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "08-探索-评估与导出.png",
+      "id": "R08",
+      "group": "files",
+      "status": "已采",
+      "image": "native/result-chat.png",
+      "source": "原 APK，实际入口，已采长图回执，评估卡同屏仍待补",
+      "reason": ""
+    },
+    {
+      "design": "09-探索-助手设置.png",
+      "id": "P09",
+      "group": "files",
+      "status": "已采",
+      "image": "native/40-profile-settings.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "10-探索-服务配置.png",
+      "id": "K10",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-services.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "11-封面-旋转裁剪.png",
+      "id": "X11",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/visual-media-figma/X11.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "12-封面-效果预览.png",
+      "id": "Y12",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/visual-media-figma/Y12.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_SETTINGS-行程设置.png",
+      "id": "A_SETTINGS",
+      "group": "files",
+      "status": "已采",
+      "image": "native/12-H01-settings.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_PHOTO-选择封面.png",
+      "id": "A_PHOTO",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-photo.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_ICONS-选择图标.png",
+      "id": "A_ICONS",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/itinerary-figma/figma-a_icons.png",
+      "source": "同 APK，原生探针页面夹具",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_CUSTOM-自定义信息.png",
+      "id": "A_CUSTOM",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/itinerary-figma/figma-a_custom.png",
+      "source": "同 APK，原生探针页面夹具",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_TEXT-编辑名称.png",
+      "id": "A_TEXT",
+      "group": "files",
+      "status": "已采",
+      "image": "native/11-L06-rename.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_SEARCH-搜索地点.png",
+      "id": "A_SEARCH",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/itinerary-figma/figma-a_search.png",
+      "source": "同 APK，原生探针页面夹具",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_TIME-日期与时间.png",
+      "id": "A_TIME",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/itinerary-figma/figma-a_time.png",
+      "source": "同 APK，原生探针页面夹具",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_APPOINTMENT-预约与固定时间.png",
+      "id": "A_APPOINTMENT",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/itinerary-figma/figma-a_appointment.png",
+      "source": "同 APK，原生探针页面夹具",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_DAY-当天安排.png",
+      "id": "A_DAY",
+      "group": "files",
+      "status": "已采",
+      "image": "native/03-A_DAY.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_DAYPLACE-选择起终点.png",
+      "id": "A_DAYPLACE",
+      "group": "files",
+      "status": "已采",
+      "image": "native/37-A_DAYPLACE.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_TRANSPORT-确认交通.png",
+      "id": "A_TRANSPORT",
+      "group": "files",
+      "status": "已采",
+      "image": "native/transport.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_RESULT-时间评估.png",
+      "id": "A_RESULT",
+      "group": "files",
+      "status": "已采",
+      "image": "native/assessment-default-result.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_NAV-高德路线.png",
+      "id": "A_NAV",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-routes.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_HANDOFF-打开高德地图.png",
+      "id": "A_HANDOFF",
+      "group": "files",
+      "status": "已采",
+      "image": "native/follow-handoff.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_DAYNAV-当天导航.png",
+      "id": "A_DAYNAV",
+      "group": "files",
+      "status": "已采",
+      "image": "native/follow-daynav.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_MENU-亮马河漫步.png",
+      "id": "A_MENU",
+      "group": "files",
+      "status": "已采",
+      "image": "native/15-H01-menu.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_ADD-添加活动.png",
+      "id": "A_ADD",
+      "group": "files",
+      "status": "已采",
+      "image": "native/16-H01-add.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_TRIPMENU-五一北京行程.png",
+      "id": "A_TRIPMENU",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-tripmenu.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_NEW-新建行程.png",
+      "id": "A_NEW",
+      "group": "files",
+      "status": "已采",
+      "image": "native/09-A_NEW.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_IMPORT-导入行程.png",
+      "id": "A_IMPORT",
+      "group": "files",
+      "status": "已采",
+      "image": "native/22-A_IMPORT.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_HISTORY-会话历史.png",
+      "id": "A_HISTORY",
+      "group": "files",
+      "status": "已采",
+      "image": "native/31-history.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_ADJUST-调整草稿.png",
+      "id": "A_ADJUST",
+      "group": "files",
+      "status": "已采",
+      "image": "native/24-A_ADJUST-library.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_ATTACH-添加内容.png",
+      "id": "A_ATTACH",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-attach.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_COMPOSE-探索.png",
+      "id": "A_COMPOSE",
+      "group": "files",
+      "status": "已采",
+      "image": "native/30-C07-keyboard.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_EXPORT-长图预览.png",
+      "id": "A_EXPORT",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-share.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_SAVED-已保存到相册.png",
+      "id": "A_SAVED",
+      "group": "files",
+      "status": "已采",
+      "image": "native/follow-save-preview.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_SHARE-分享行程.png",
+      "id": "A_SHARE",
+      "group": "files",
+      "status": "已采",
+      "image": "native/follow-share-sheet.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_AVATAR-更换头像.png",
+      "id": "A_AVATAR",
+      "group": "files",
+      "status": "已采",
+      "image": "native/follow-avatar.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_NAME-名字.png",
+      "id": "A_NAME",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-name.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_DEFAULTNAV-高德导航设置.png",
+      "id": "A_DEFAULTNAV",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-defaultnav.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_KEY-API Key.png",
+      "id": "A_KEY",
+      "group": "files",
+      "status": "已采",
+      "image": "native/credential-A_KEY.png",
+      "source": "专用 visualqa Debug 截图包，实际入口，无凭据",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_MODEL-模型.png",
+      "id": "A_MODEL",
+      "group": "files",
+      "status": "已采",
+      "image": "native/follow-model.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_TEST-连接测试.png",
+      "id": "A_TEST",
+      "group": "files",
+      "status": "已采",
+      "image": "native/follow-test.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_SDK-应用绑定信息.png",
+      "id": "A_SDK",
+      "group": "files",
+      "status": "已采",
+      "image": "native/credential-A_SDK.png",
+      "source": "专用 visualqa Debug 截图包，实际入口，无凭据",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_ROTATED-裁剪封面.png",
+      "id": "A_ROTATED",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/visual-media-figma/A_ROTATED.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_ADJUSTED-裁剪封面.png",
+      "id": "A_ADJUSTED",
+      "group": "files",
+      "status": "已采",
+      "image": "probe/visual-media-figma/A_ADJUSTED.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_HISTORY_SEARCH-搜索会话.png",
+      "id": "A_HISTORY_SEARCH",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-history-search.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_HISTORY_MENU-北京四日慢旅行.png",
+      "id": "A_HISTORY_MENU",
+      "group": "files",
+      "status": "已采",
+      "image": "native/32-history-menu.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_HISTORY_DELETE-删除会话？.png",
+      "id": "A_HISTORY_DELETE",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-history-delete.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "配套页面/A_DISPLAY-显示与排版.png",
+      "id": "A_DISPLAY",
+      "group": "files",
+      "status": "已采",
+      "image": "native/extra-display.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_SETTINGS_LIBRARY.png",
+      "id": "A_SETTINGS_LIBRARY",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_IMPORT_SOURCE.png",
+      "id": "A_IMPORT_SOURCE",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_TRIP_MANAGE.png",
+      "id": "A_TRIP_MANAGE",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_TRIP_DELETE.png",
+      "id": "A_TRIP_DELETE",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_TRIP_DELETE_OTHER.png",
+      "id": "A_TRIP_DELETE_OTHER",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_DRAFT_EDIT.png",
+      "id": "A_DRAFT_EDIT",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_DRAFT_EDIT_NEXT.png",
+      "id": "A_DRAFT_EDIT_NEXT",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_DRAFT_PICK_PLACE.png",
+      "id": "A_DRAFT_PICK_PLACE",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_IMPORT_OPTIONS.png",
+      "id": "A_IMPORT_OPTIONS",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "补充状态-行程库/A_DRAFT_OPTIONS.png",
+      "id": "A_DRAFT_OPTIONS",
+      "group": "supplementalStates",
+      "status": "已采",
+      "image": "probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png",
+      "source": "同源码 visualqa 专用包，探针实图，生产入口预留复验",
+      "reason": ""
+    },
+    {
+      "design": "条件状态/T05-评估过期.png",
+      "id": "T05",
+      "group": "conditionalStates",
+      "status": "已采",
+      "image": "native/assessment-expired-overview.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "条件状态/A_RESULT-评估过期.png",
+      "id": "A_RESULT",
+      "group": "conditionalStates",
+      "status": "已采",
+      "image": "native/assessment-expired-result.png",
+      "source": "原 APK，实际入口",
+      "reason": ""
+    },
+    {
+      "design": "条件状态/A_NAV-路线待更新.png",
+      "id": "A_NAV",
+      "group": "conditionalStates",
+      "status": "已采",
+      "image": "native/routes-stale.png",
+      "source": "原 APK，实际入口，首尾路线坐标待核实的待更新态",
+      "reason": ""
+    }
+  ],
+  "quick": [
+    "quick-new.png",
+    "quick-next-day.png",
+    "quick-return.png",
+    "quick-time.png",
+    "quick-地图.png",
+    "quick-探索.png",
+    "quick-行程.png",
+    "quick-行程库.png"
+  ],
+  "largeCaptures": [
+    "large-new.png",
+    "large-地图.png",
+    "large-探索.png",
+    "large-行程.png",
+    "large-行程库.png"
+  ],
+  "screenshots": [
+    {
+      "path": "native/01-H01-Day1.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/02-T05-Day1.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/03-A_DAY.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/04-departure-empty.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/05-departure-valid.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/06-A_DAY-draft.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/07-end-empty.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/07b-incomplete-save.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/08-L06.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/09-A_NEW.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/10-A_NEW-focus.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/11-L06-rename.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/12-H01-settings.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/13-settings-rename.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/14-H01-Day3.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/15-H01-menu.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/16-H01-add.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/17-D_SHOW-H01.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/18-H01-return.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/19-M02-Day3.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/20-D_SHOW-M02.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/21-M02-return.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/22-A_IMPORT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/23-import-chat.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/24-A_ADJUST-library.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/25-adjust-chat.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/26-C07-bottom.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/27-C07-mid-scroll.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/28-C07-top.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/29-A_ADJUST-explore.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/30-C07-keyboard.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/31-history.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/32-history-menu.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/33-history-rename.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/34-E04-name.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/35-menu-hotel.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/36-menu-lunch.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/37-A_DAYPLACE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/38-A_DAY-complete.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/39-A_DAY-reopened.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/40-profile-settings.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/assessment-default-overview.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/assessment-default-result.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/assessment-expired-overview.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/assessment-expired-result.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/credential-A_KEY.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/credential-A_SDK.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-attach.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-defaultnav.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-display.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-history-delete.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-history-search.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-history.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-name.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-photo.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-routes.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-services.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-settings.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-share.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/extra-tripmenu.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-avatar.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-daynav.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-export-generated.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-handoff.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-model.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-save-preview.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-share-sheet.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/follow-test.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/large-new.png",
+      "width": 960,
+      "height": 2400
+    },
+    {
+      "path": "native/large-地图.png",
+      "width": 960,
+      "height": 2400
+    },
+    {
+      "path": "native/large-探索.png",
+      "width": 960,
+      "height": 2400
+    },
+    {
+      "path": "native/large-行程.png",
+      "width": 960,
+      "height": 2400
+    },
+    {
+      "path": "native/large-行程库.png",
+      "width": 960,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-new.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-next-day.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-return.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-time.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-地图.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-探索.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-行程.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/quick-行程库.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/replacement-source.png",
+      "width": 2160,
+      "height": 4800
+    },
+    {
+      "path": "native/result-chat.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/routes-stale-return.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/routes-stale.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/stay.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "native/transport.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-a_add.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-a_appointment.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-a_custom.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-a_icons.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-a_menu.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-a_search.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-a_time.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-d_edit.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-d_show.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-e04.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/itinerary-figma/figma-h01.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/settings-ui/system1.0-display-preview.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/settings-ui/system1.0-profiles.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/settings-ui/system1.0-trip-settings.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_ADJUST.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_IMPORT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_NEW.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_TEXT.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/A_TRIPMENU.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-library-figma-ui/L06.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/A_ADJUSTED.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/A_PHOTO.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/A_ROTATED.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/X11.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "path": "probe/visual-media-figma/Y12.png",
+      "width": 1080,
+      "height": 2400
+    }
+  ],
+  "visualQa": {
+    "package": "me.travel.journal.visualqa",
+    "source": "same source as ordinary Debug",
+    "sha256": "8bf7acdd68e8d58c92d1238e6e05437fc8251888c72947118f5f8dbf58f52be2"
+  },
+  "credentialQa": {
+    "package": "me.travel.journal.visualqa",
+    "source": "ordinary source with screenshot restriction disabled only in debuggable visualqa",
+    "sha256": "0456e9c036dad2ca1e4f667b5ec6bba3057c026671593fbb4a10f5b0048968d6",
+    "credentials": "empty"
+  },
+  "quickClickBoundsPx": {
+    "行程": {
+      "时间评估": [
+        [
+          84,
+          440,
+          420,
+          584
+        ]
+      ]
+    },
+    "地图": {
+      "路线": [
+        [
+          660,
+          84,
+          852,
+          228
+        ]
+      ],
+      "配置高德地图服务后显示地图": []
+    },
+    "探索": {
+      "工作目标": [
+        [
+          84,
+          264,
+          996,
+          444
+        ]
+      ],
+      "输入消息": [
+        [
+          192,
+          1896,
+          840,
+          2088
+        ]
+      ]
+    },
+    "行程库": {
+      "新建行程": [
+        [
+          48,
+          1902,
+          522,
+          2046
+        ]
+      ],
+      "导入行程": [
+        [
+          558,
+          1902,
+          1032,
+          2046
+        ]
+      ]
+    }
+  }
+}

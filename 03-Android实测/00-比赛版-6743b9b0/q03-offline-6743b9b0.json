@@ -1,0 +1,34 @@
+{
+  "issue": 42,
+  "source": "01b5aa24b4e6a479c62bd98d97c076e9a6aa8b01",
+  "apkSha256": "6743b9b050bd25f52fcb045984cd9ddf6d5cd52481269036fabc674cc33a7ce7",
+  "variant": "debug",
+  "api": 35,
+  "hostPortsChecked": [
+    8080,
+    8193
+  ],
+  "stages": {
+    "offlineEditAndColdRestart": {
+      "status": "passed",
+      "minutes": 30,
+      "coldRestart": "am force-stop followed by normal MainActivity launch",
+      "workspaceBytesEqual": true
+    },
+    "offlineShareAndReturn": {
+      "status": "passed",
+      "width": 900,
+      "height": 1132,
+      "bytes": 69368,
+      "sha256": "1e20e1e7e44c189a1130bd452884bef9bd3a9a94d8a517be986c64eabae6633d",
+      "openedGeneratedPreview": true,
+      "systemChooserOpenedAndCancelled": true,
+      "returnedToSamePreview": true
+    }
+  },
+  "emptyHostListenersAndAdbReverse": [
+    "preflight",
+    "exit"
+  ],
+  "originalRestored": true
+}

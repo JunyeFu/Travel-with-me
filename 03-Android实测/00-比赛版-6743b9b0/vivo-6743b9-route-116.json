@@ -1,0 +1,26 @@
+{
+  "apkSha256": "6743b9b050bd25f52fcb045984cd9ddf6d5cd52481269036fabc674cc33a7ce7",
+  "device": "vivo V2055A",
+  "api": 34,
+  "actions": [
+    "map",
+    "all",
+    "Day 1"
+  ],
+  "screens": [
+    {
+      "file": "vivo-6743b9-day2.png",
+      "observed": "Day 2: live SDK tiles, route follows road bends, white outline and arrows."
+    },
+    {
+      "file": "vivo-6743b9-all.png",
+      "observed": "All: place markers and no itinerary route overlay."
+    },
+    {
+      "file": "vivo-6743b9-day1.png",
+      "observed": "Day 1 has two activities. The road route from hotel to sushi follows the visible street and turns, with arrows; no time-assessment action was taken in this run."
+    }
+  ],
+  "source": "01b5aa24b4e6a479c62bd98d97c076e9a6aa8b01",
+  "installedInPlace": true
+}
