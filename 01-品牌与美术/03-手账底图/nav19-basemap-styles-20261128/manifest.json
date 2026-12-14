@@ -1,0 +1,117 @@
+{
+  "mapFrame": [
+    836,
+    424
+  ],
+  "osmSource": "https://download.geofabrik.de/asia/china/beijing/beijing-261126.osm.pbf",
+  "pbfSha256": "a7a5626284609fb5ca92eed0bb40838e2c22a86ff4bd04689e9feb094e3e530c",
+  "pilotGeometrySha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+  "viewportWgs84": [
+    116.44561336602409,
+    39.89328767400312,
+    116.6924186860738,
+    39.98925893286048
+  ],
+  "fixtureSha256": "b83a6d2d8e2d71024e3a37472517ea452ddad16f3ed39142e409f6e7bfdddb83",
+  "layerCounts": {
+    "1": 1129,
+    "2": 523,
+    "3": 378,
+    "4": 231,
+    "5": 181,
+    "6": 44,
+    "7": 140
+  },
+  "attribution": "© OpenStreetMap contributors  ·  openstreetmap.org/copyright",
+  "themes": {
+    "01-warm": {
+      "name": "暖白手账",
+      "paper": "01-warm-paper.png",
+      "ground": "#F4EBDB",
+      "water": "#9ABFC9",
+      "river": "#86AEBF",
+      "water_ink": "#2E626D",
+      "road_case": "#D6C9B4",
+      "roads": [
+        "#FCF9EF",
+        "#FFFCF3",
+        "#F5E5BE",
+        "#EDD6A5",
+        "#EACB91"
+      ],
+      "ink": "#553E31",
+      "pin": "#A9482D"
+    },
+    "02-riverside": {
+      "name": "溪岸蓝绿",
+      "paper": "02-riverside-paper.png",
+      "ground": "#E9F2EB",
+      "water": "#82B9D0",
+      "river": "#73ADC7",
+      "water_ink": "#27576E",
+      "road_case": "#C6D5CD",
+      "roads": [
+        "#F7FCF8",
+        "#FFFFFC",
+        "#F4E7C4",
+        "#E8D8AF",
+        "#E8D1A0"
+      ],
+      "ink": "#2E4849",
+      "pin": "#285B6C"
+    },
+    "03-print": {
+      "name": "黑白轻印",
+      "paper": "03-print-paper.png",
+      "ground": "#F8F8F3",
+      "water": "#B8BEC0",
+      "river": "#939D9F",
+      "water_ink": "#3A3D3D",
+      "road_case": "#CFD0CD",
+      "roads": [
+        "#FCFCF9",
+        "#FFFFFF",
+        "#E8E8E3",
+        "#DCDDDA",
+        "#D7D8D4"
+      ],
+      "ink": "#282A2A",
+      "pin": "#323434"
+    }
+  },
+  "paperSha256": {
+    "01-warm-paper.png": "3ebc7d604d91791b12103247c5150506f5a72ad6316e184e97181cca52837f6d",
+    "02-riverside-paper.png": "0567c727be389fe468411446e026b318f88ca8591b5529ed8e4ed4ef6869536e",
+    "03-print-paper.png": "05e39793546c0581f9585c626fb3013e96e09abb10a04f58cc11bf9f67797d36"
+  },
+  "pngRender": "draw.io embedded PNG export, cropped to the original map frame without resizing",
+  "png": [
+    {
+      "name": "暖白手账",
+      "path": "png/01-warm.png",
+      "width": 1672,
+      "height": 848,
+      "editableMapObjects": 5068,
+      "mapGeometrySha256": "168dd33bcf987f42542c9d7344dd54df6623d7b8632e0c23fe969af8b74589ca",
+      "sha256": "d37b7de13fb43331349380423ba088de853038babe471941e6d63c37ec19f5ab"
+    },
+    {
+      "name": "溪岸蓝绿",
+      "path": "png/02-riverside.png",
+      "width": 1672,
+      "height": 848,
+      "editableMapObjects": 5068,
+      "mapGeometrySha256": "168dd33bcf987f42542c9d7344dd54df6623d7b8632e0c23fe969af8b74589ca",
+      "sha256": "2b410b970918080bbd38e24bc2c7f53f9e62176dd207627329a6295089c10c1d"
+    },
+    {
+      "name": "黑白轻印",
+      "path": "png/03-print.png",
+      "width": 1672,
+      "height": 848,
+      "editableMapObjects": 5068,
+      "mapGeometrySha256": "168dd33bcf987f42542c9d7344dd54df6623d7b8632e0c23fe969af8b74589ca",
+      "sha256": "ade591efee3dbf3ded527a4b62fdf5b71fce9bedf7672eb42e3d2a059b851d3c"
+    }
+  ]
+}

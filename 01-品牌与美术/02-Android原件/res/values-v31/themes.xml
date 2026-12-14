@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TravelJournal.Starting" parent="Theme.TravelJournal.LaunchBase">
+        <item name="android:windowSplashScreenBackground">@color/brand_launch_surface</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>
