@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:05.07,C,,0,0,0,,探索页保留对话的上下文，也把提取出的行程做成卡片
+Dialogue: 2,00:00:05.58,00:00:11.19,C,,0,0,0,,读者先看天数、地点和样例安排，然后才选择创建或调整
+Dialogue: 2,00:00:11.69,00:00:16.10,C,,0,0,0,,这样，攻略里的建议和自己的决定有清楚的先后

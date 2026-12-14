@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:03.69,C,,0,0,0,,助手设置把会话之外的选择集中起来
+Dialogue: 2,00:00:04.20,00:00:11.15,C,,0,0,0,,上半部分区分助手和使用者的资料，下半部分列出服务、功能模式和显示偏好
+Dialogue: 2,00:00:11.66,00:00:14.58,C,,0,0,0,,需要调整时可以按目的寻找对应入口

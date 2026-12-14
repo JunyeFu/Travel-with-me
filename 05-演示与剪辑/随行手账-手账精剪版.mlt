@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mlt title="随行手账" producer="tractor0">
+  <profile description="1600x900 30fps" width="1600" height="900" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="30" frame_rate_den="1" colorspace="709" />
+  <chain id="c0" out="295">
+    <property name="resource">制作/手账精剪/首页引言-动态预览.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">首页引言-动态预览</property>
+  </chain>
+  <chain id="c1" out="434">
+    <property name="resource">制作/手账精剪/day.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">day</property>
+  </chain>
+  <chain id="c2" out="452">
+    <property name="resource">制作/手账精剪/edit.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">edit</property>
+  </chain>
+  <chain id="c3" out="354">
+    <property name="resource">制作/手账精剪/map.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">map</property>
+  </chain>
+  <chain id="c4" out="423">
+    <property name="resource">制作/手账精剪/time.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">time</property>
+  </chain>
+  <chain id="c5" out="359">
+    <property name="resource">制作/手账精剪/explore.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">explore</property>
+  </chain>
+  <chain id="c6" out="374">
+    <property name="resource">制作/手账精剪/guide.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">guide</property>
+  </chain>
+  <chain id="c7" out="367">
+    <property name="resource">制作/手账精剪/offline.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">offline</property>
+  </chain>
+  <chain id="c8" out="479">
+    <property name="resource">制作/手账精剪/share.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">share</property>
+  </chain>
+  <chain id="c9" out="321">
+    <property name="resource">制作/手账精剪/file.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">file</property>
+  </chain>
+  <chain id="c10" out="431">
+    <property name="resource">制作/手账精剪/design.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">design</property>
+  </chain>
+  <chain id="c11" out="281">
+    <property name="resource">制作/手账精剪/end.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">end</property>
+  </chain>
+  <producer id="black">
+    <property name="resource">0</property>
+    <property name="mlt_service">color</property>
+    <property name="length">4582</property>
+  </producer>
+  <playlist id="background">
+    <entry producer="black" out="4581" />
+  </playlist>
+  <playlist id="video">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">发布会剪辑</property>
+    <entry producer="c0" out="295" />
+    <entry producer="c1" out="434" />
+    <entry producer="c2" out="452" />
+    <entry producer="c3" out="354" />
+    <entry producer="c4" out="423" />
+    <entry producer="c5" out="359" />
+    <entry producer="c6" out="374" />
+    <entry producer="c7" out="367" />
+    <entry producer="c8" out="479" />
+    <entry producer="c9" out="321" />
+    <entry producer="c10" out="431" />
+    <entry producer="c11" out="281" />
+  </playlist>
+  <tractor id="tractor0" out="4581">
+    <property name="shotcut">1</property>
+    <track producer="background" />
+    <track producer="video" />
+  </tractor>
+</mlt>

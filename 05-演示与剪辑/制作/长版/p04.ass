@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:02.81,C,,0,0,0,,同一个地点还有编辑状态
+Dialogue: 2,00:00:03.33,00:00:07.80,C,,0,0,0,,看这张设计稿里的门票一栏，输入框直接出现在原来的位置
+Dialogue: 2,00:00:08.31,00:00:14.36,C,,0,0,0,,修改时仍能对照地图、日期和备注，能看清自己正在补哪一项

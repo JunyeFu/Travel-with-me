@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:05.48,C,,0,0,0,,看到一段喜欢的游记，通常先收藏，出发前还得重新整理
+Dialogue: 2,00:00:05.99,00:00:11.01,C,,0,0,0,,在探索里先看提取出来的日期和地点，核对后再建行程
+Dialogue: 2,00:00:11.52,00:00:15.12,C,,0,0,0,,下一次打开行程库，还能继续完善这趟旅行

@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mlt title="随行手账" producer="tractor0">
+  <profile description="1600x900 30fps" width="1600" height="900" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="30" frame_rate_den="1" colorspace="709" />
+  <chain id="c0" out="380">
+    <property name="resource">制作/长版/剪辑/intro.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">随行手账</property>
+  </chain>
+  <chain id="c1" out="454">
+    <property name="resource">制作/长版/剪辑/solo.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">第一次自己排旅行</property>
+  </chain>
+  <chain id="c2" out="484">
+    <property name="resource">制作/长版/剪辑/group.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">给同行人一份看得懂的安排</property>
+  </chain>
+  <chain id="c3" out="495">
+    <property name="resource">制作/长版/剪辑/collector.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">把收藏的攻略变成草稿</property>
+  </chain>
+  <chain id="c4" out="464">
+    <property name="resource">制作/长版/剪辑/p01.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">行程首页</property>
+  </chain>
+  <chain id="c5" out="441">
+    <property name="resource">制作/长版/剪辑/p02.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">地图半屏</property>
+  </chain>
+  <chain id="c6" out="482">
+    <property name="resource">制作/长版/剪辑/p03.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">地点详情</property>
+  </chain>
+  <chain id="c7" out="472">
+    <property name="resource">制作/长版/剪辑/p04.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">地点详情编辑态</property>
+  </chain>
+  <chain id="c8" out="502">
+    <property name="resource">制作/长版/剪辑/p05.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">编辑地点</property>
+  </chain>
+  <chain id="c9" out="506">
+    <property name="resource">制作/长版/剪辑/p06.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">停留与交通</property>
+  </chain>
+  <chain id="c10" out="451">
+    <property name="resource">制作/长版/剪辑/p07.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">时间评估</property>
+  </chain>
+  <chain id="c11" out="534">
+    <property name="resource">制作/长版/剪辑/p08.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">行程库</property>
+  </chain>
+  <chain id="c12" out="524">
+    <property name="resource">制作/长版/剪辑/p09.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">探索中的创建预览</property>
+  </chain>
+  <chain id="c13" out="493">
+    <property name="resource">制作/长版/剪辑/p10.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">探索中的评估与导出</property>
+  </chain>
+  <chain id="c14" out="478">
+    <property name="resource">制作/长版/剪辑/p11.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">助手设置</property>
+  </chain>
+  <chain id="c15" out="492">
+    <property name="resource">制作/长版/剪辑/p12.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">服务配置</property>
+  </chain>
+  <chain id="c16" out="492">
+    <property name="resource">制作/长版/剪辑/p13.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">封面裁剪</property>
+  </chain>
+  <chain id="c17" out="512">
+    <property name="resource">制作/长版/剪辑/p14.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">封面预览</property>
+  </chain>
+  <chain id="c18" out="493">
+    <property name="resource">制作/长版/剪辑/palette.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">让动作先被看见</property>
+  </chain>
+  <chain id="c19" out="559">
+    <property name="resource">制作/长版/剪辑/type.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">一眼找到地点和时间</property>
+  </chain>
+  <chain id="c20" out="580">
+    <property name="resource">制作/长版/剪辑/symbols.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">给每种信息一种形状</property>
+  </chain>
+  <chain id="c21" out="551">
+    <property name="resource">制作/长版/剪辑/nav.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">翻到另一页仍知道自己在哪</property>
+  </chain>
+  <chain id="c22" out="524">
+    <property name="resource">制作/长版/剪辑/cover.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">把旅行自己的照片放在封面</property>
+  </chain>
+  <chain id="c23" out="434">
+    <property name="resource">制作/长版/剪辑/op-day.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">第二天，从哪一站开始？</property>
+  </chain>
+  <chain id="c24" out="452">
+    <property name="resource">制作/长版/剪辑/op-edit.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">把出发挪到中午</property>
+  </chain>
+  <chain id="c25" out="354">
+    <property name="resource">制作/长版/剪辑/op-map.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">日期一换，路线也换</property>
+  </chain>
+  <chain id="c26" out="423">
+    <property name="resource">制作/长版/剪辑/op-time.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">这一天，排得下吗？</property>
+  </chain>
+  <chain id="c27" out="359">
+    <property name="resource">制作/长版/剪辑/op-explore.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">把行程带进对话</property>
+  </chain>
+  <chain id="c28" out="374">
+    <property name="resource">制作/长版/剪辑/op-guide.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">一段攻略，两天安排</property>
+  </chain>
+  <chain id="c29" out="367">
+    <property name="resource">制作/长版/剪辑/op-offline.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">重开后，安排还在</property>
+  </chain>
+  <chain id="c30" out="479">
+    <property name="resource">制作/长版/剪辑/op-share.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">给同行人，一张长图</property>
+  </chain>
+  <chain id="c31" out="321">
+    <property name="resource">制作/长版/剪辑/op-file.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">给共同编辑的人，一份行程</property>
+  </chain>
+  <chain id="c32" out="353">
+    <property name="resource">制作/长版/剪辑/end.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="shotcut:caption">把想去的地方排进每一天</property>
+  </chain>
+  <producer id="black">
+    <property name="resource">0</property>
+    <property name="mlt_service">color</property>
+    <property name="length">15312</property>
+  </producer>
+  <playlist id="background">
+    <entry producer="black" out="15311" />
+  </playlist>
+  <playlist id="video">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">发布会剪辑</property>
+    <entry producer="c0" out="380" />
+    <entry producer="c1" out="454" />
+    <entry producer="c2" out="484" />
+    <entry producer="c3" out="495" />
+    <entry producer="c4" out="464" />
+    <entry producer="c5" out="441" />
+    <entry producer="c6" out="482" />
+    <entry producer="c7" out="472" />
+    <entry producer="c8" out="502" />
+    <entry producer="c9" out="506" />
+    <entry producer="c10" out="451" />
+    <entry producer="c11" out="534" />
+    <entry producer="c12" out="524" />
+    <entry producer="c13" out="493" />
+    <entry producer="c14" out="478" />
+    <entry producer="c15" out="492" />
+    <entry producer="c16" out="492" />
+    <entry producer="c17" out="512" />
+    <entry producer="c18" out="493" />
+    <entry producer="c19" out="559" />
+    <entry producer="c20" out="580" />
+    <entry producer="c21" out="551" />
+    <entry producer="c22" out="524" />
+    <entry producer="c23" out="434" />
+    <entry producer="c24" out="452" />
+    <entry producer="c25" out="354" />
+    <entry producer="c26" out="423" />
+    <entry producer="c27" out="359" />
+    <entry producer="c28" out="374" />
+    <entry producer="c29" out="367" />
+    <entry producer="c30" out="479" />
+    <entry producer="c31" out="321" />
+    <entry producer="c32" out="353" />
+  </playlist>
+  <tractor id="tractor0" out="15311">
+    <property name="shotcut">1</property>
+    <track producer="background" />
+    <track producer="video" />
+  </tractor>
+</mlt>

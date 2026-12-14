@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:02.18,C,,0,0,0,,把目光移到一天的总览
+Dialogue: 2,00:00:02.69,00:00:07.79,C,,0,0,0,,页面把当天概况、遗漏的停留和时间冲突排成几张卡
+Dialogue: 2,00:00:08.29,00:00:13.66,C,,0,0,0,,旅行者可以先看哪一处需要处理，再决定返回编辑还是重新评估

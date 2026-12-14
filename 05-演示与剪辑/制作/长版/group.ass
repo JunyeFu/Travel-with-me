@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:07.18,C,,0,0,0,,几个人一起出门，负责规划的人想核对时间，同伴可能只想知道午饭后去哪儿
+Dialogue: 2,00:00:07.69,00:00:11.64,C,,0,0,0,,前者可以打开当天评估，后者可以看分享长图
+Dialogue: 2,00:00:12.15,00:00:14.76,C,,0,0,0,,同一份安排，照顾两种阅读需要

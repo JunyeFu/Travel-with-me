@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:03.88,C,,0,0,0,,同一套对话布局也能容纳评估与文件
+Dialogue: 2,00:00:04.39,00:00:10.35,C,,0,0,0,,上方卡片呈现当天安排的评估，下方卡片给出文件和操作入口
+Dialogue: 2,00:00:10.86,00:00:15.08,C,,0,0,0,,看过结果之后，可以就地选择预览、保存或分享

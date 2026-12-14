@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:02.26,C,,0,0,0,,封面从照片开始
+Dialogue: 2,00:00:02.77,00:00:09.10,C,,0,0,0,,裁剪时，建筑主体保留在取景框内，下面的角度控制可以微调倾斜
+Dialogue: 2,00:00:09.60,00:00:15.05,C,,0,0,0,,先在这里决定保留哪一部分，再去预览首页里真正会出现的画幅
