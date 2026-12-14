@@ -1,0 +1,334 @@
+{
+  "date": "2026-11-16",
+  "scope": "仅3张独立配色预览；不纳入正式53页，不修改APK业务源码",
+  "canvas": {
+    "width": 841,
+    "height": 1870,
+    "method": "Native Figma frame screenshots; no stretching"
+  },
+  "figma": {
+    "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+    "pageId": "129:2534",
+    "frames": [
+      {
+        "sourceId": "6:3271",
+        "id": "129:2535",
+        "name": "H01 · 行程首页 · 云雾白海盐蓝预览"
+      },
+      {
+        "sourceId": "7:502",
+        "id": "129:2745",
+        "name": "T05 · 时间评估总览 · 云雾白海盐蓝预览"
+      },
+      {
+        "sourceId": "7:809",
+        "id": "129:2925",
+        "name": "C07 · 探索·创建行程 · 云雾白海盐蓝预览"
+      }
+    ]
+  },
+  "palette": {
+    "cloud": {
+      "id": "VariableID:129:2527",
+      "hex": "#F5F7F6"
+    },
+    "sea": {
+      "id": "VariableID:129:2528",
+      "hex": "#AFCBDA"
+    },
+    "shell": {
+      "id": "VariableID:129:2529",
+      "hex": "#C9D2D5"
+    },
+    "ink": {
+      "id": "VariableID:129:2530",
+      "hex": "#25353E"
+    },
+    "muted": {
+      "id": "VariableID:129:2531",
+      "hex": "#586873"
+    },
+    "primary": {
+      "id": "VariableID:129:2532",
+      "hex": "#365D72"
+    },
+    "surface": {
+      "id": "VariableID:129:2533",
+      "hex": "#FFFFFF"
+    }
+  },
+  "contrast": [
+    {
+      "fg": "365D72",
+      "bg": "F5F7F6",
+      "contrast": 6.58
+    },
+    {
+      "fg": "365D72",
+      "bg": "AFCBDA",
+      "contrast": 4.17
+    },
+    {
+      "fg": "365D72",
+      "bg": "C9D2D5",
+      "contrast": 4.61
+    },
+    {
+      "fg": "365D72",
+      "bg": "FFFFFF",
+      "contrast": 7.08
+    },
+    {
+      "fg": "25353E",
+      "bg": "F5F7F6",
+      "contrast": 11.78
+    },
+    {
+      "fg": "25353E",
+      "bg": "AFCBDA",
+      "contrast": 7.47
+    },
+    {
+      "fg": "25353E",
+      "bg": "C9D2D5",
+      "contrast": 8.24
+    },
+    {
+      "fg": "25353E",
+      "bg": "FFFFFF",
+      "contrast": 12.67
+    },
+    {
+      "fg": "586873",
+      "bg": "F5F7F6",
+      "contrast": 5.36
+    },
+    {
+      "fg": "586873",
+      "bg": "AFCBDA",
+      "contrast": 3.4
+    },
+    {
+      "fg": "586873",
+      "bg": "C9D2D5",
+      "contrast": 3.75
+    },
+    {
+      "fg": "586873",
+      "bg": "FFFFFF",
+      "contrast": 5.77
+    }
+  ],
+  "validation": {
+    "previewPageId": "129:2534",
+    "previewRootCount": 3,
+    "officialRootCount": 53,
+    "sources": [
+      {
+        "id": "6:3271",
+        "width": 841,
+        "height": 1870,
+        "background": "#FAF8F5",
+        "name": "H01 · 行程首页"
+      },
+      {
+        "id": "7:502",
+        "width": 841,
+        "height": 1870,
+        "background": "#FAF8F5",
+        "name": "T05 · 时间评估总览"
+      },
+      {
+        "id": "7:809",
+        "width": 841,
+        "height": 1870,
+        "background": "#FAF8F5",
+        "name": "C07 · 探索·创建行程"
+      }
+    ],
+    "rows": [
+      {
+        "id": "129:2535",
+        "name": "H01 · 行程首页 · 云雾白海盐蓝预览",
+        "width": 841,
+        "height": 1870,
+        "editableTextCount": 29,
+        "nodes": 205,
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "solidColors": [
+          "#F5F7F6",
+          "#25353E",
+          "#AFCBDA",
+          "#FFFFFF",
+          "#586873",
+          "#365D72",
+          "#C9D2D5"
+        ],
+        "oldColors": [],
+        "boundColors": [
+          "VariableID:129:2527",
+          "VariableID:129:2530",
+          "VariableID:129:2528",
+          "VariableID:129:2533",
+          "VariableID:129:2531",
+          "VariableID:129:2532",
+          "VariableID:129:2529"
+        ],
+        "reactions": 0,
+        "wholeScreenImageNodes": []
+      },
+      {
+        "id": "129:2745",
+        "name": "T05 · 时间评估总览 · 云雾白海盐蓝预览",
+        "width": 841,
+        "height": 1870,
+        "editableTextCount": 34,
+        "nodes": 179,
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "solidColors": [
+          "#F5F7F6",
+          "#25353E",
+          "#AFCBDA",
+          "#FFFFFF",
+          "#586873",
+          "#365D72",
+          "#C9D2D5"
+        ],
+        "oldColors": [],
+        "boundColors": [
+          "VariableID:129:2527",
+          "VariableID:129:2530",
+          "VariableID:129:2528",
+          "VariableID:129:2533",
+          "VariableID:129:2531",
+          "VariableID:129:2532",
+          "VariableID:129:2529"
+        ],
+        "reactions": 0,
+        "wholeScreenImageNodes": []
+      },
+      {
+        "id": "129:2925",
+        "name": "C07 · 探索·创建行程 · 云雾白海盐蓝预览",
+        "width": 841,
+        "height": 1870,
+        "editableTextCount": 20,
+        "nodes": 144,
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "solidColors": [
+          "#F5F7F6",
+          "#25353E",
+          "#C9D2D5",
+          "#365D72",
+          "#586873",
+          "#FFFFFF",
+          "#AFCBDA"
+        ],
+        "oldColors": [],
+        "boundColors": [
+          "VariableID:129:2527",
+          "VariableID:129:2530",
+          "VariableID:129:2529",
+          "VariableID:129:2532",
+          "VariableID:129:2531",
+          "VariableID:129:2533",
+          "VariableID:129:2528"
+        ],
+        "reactions": 0,
+        "wholeScreenImageNodes": []
+      }
+    ],
+    "allTopLevelFrameCount": 56,
+    "excludedAssetFrameIds": [
+      "4:3366",
+      "5:2",
+      "32:1404"
+    ],
+    "officialCountNote": "56个顶层Frame中3个为既有素材/组件框；实际正式页面53，独立预览页另有3张。"
+  },
+  "files": [
+    {
+      "id": "129:2535",
+      "file": "01-行程首页.png",
+      "path": "output/配色预览-云雾白海盐蓝-20261116/01-行程首页.png"
+    },
+    {
+      "id": "129:2745",
+      "file": "02-时间评估.png",
+      "path": "output/配色预览-云雾白海盐蓝-20261116/02-时间评估.png"
+    },
+    {
+      "id": "129:2925",
+      "file": "03-探索对话.png",
+      "path": "output/配色预览-云雾白海盐蓝-20261116/03-探索对话.png"
+    }
+  ],
+  "actualTextPairs": [
+    {
+      "foreground": "#25353E",
+      "background": "#F5F7F6",
+      "contrast": 11.78,
+      "usage": "标题/正文"
+    },
+    {
+      "foreground": "#586873",
+      "background": "#F5F7F6",
+      "contrast": 5.36,
+      "usage": "辅助文字"
+    },
+    {
+      "foreground": "#25353E",
+      "background": "#AFCBDA",
+      "contrast": 7.47,
+      "usage": "选中日期/用户消息/对话封面"
+    },
+    {
+      "foreground": "#365D72",
+      "background": "#C9D2D5",
+      "contrast": 4.61,
+      "usage": "次按钮/会话上下文"
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#365D72",
+      "contrast": 7.08,
+      "usage": "主按钮"
+    }
+  ],
+  "independentReview": {
+    "status": "PASS",
+    "report": "review.md",
+    "scope": "three preview PNGs; visual and PNG dimensions"
+  },
+  "homeRevision": {
+    "date": "2026-11-16",
+    "summaryRemoved": true,
+    "addPosition": "bottom-right above navigation",
+    "review": "../home-simplification-20261116/review.md",
+    "record": "../home-simplification-20261116/README.md",
+    "gapRatio": 0.7,
+    "gapPx": {
+      "before": 214.6444854736328,
+      "after": 150.2511444091797
+    },
+    "cardWidthRatio": 0.8,
+    "cardWidthPx": {
+      "before": 607.388916015625,
+      "after": 485.9111328125
+    }
+  },
+  "currentRevision": "2026-11-16 density layout,3 previews only",
+  "review": "../frontend-density-settings-20261116/library-review.md",
+  "roles": {
+    "background": "#F5F7F6",
+    "selectedDate": "sea fill / ink text",
+    "secondaryAction": "shell fill / primary text",
+    "primaryAction": "primary fill / white text"
+  }
+}
