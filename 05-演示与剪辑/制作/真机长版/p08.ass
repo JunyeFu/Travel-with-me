@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:03.12,C,,0,0,0,,行程库把当前旅行放在卡片里
+Dialogue: 2,00:00:03.62,00:00:09.51,C,,0,0,0,,北京、四天、十六个地点，这些信息帮助我们确认现在打开的是哪一趟
+Dialogue: 2,00:00:10.01,00:00:16.38,C,,0,0,0,,下面分开摆着新建和导入，下一次可以从空白开始，也可以接手一份现成的计划

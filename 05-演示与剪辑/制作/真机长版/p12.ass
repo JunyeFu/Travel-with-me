@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:02.86,C,,0,0,0,,在线能力有各自的前提
+Dialogue: 2,00:00:03.38,00:00:12.07,C,,0,0,0,,这个服务配置页把模型、高德网页服务和安卓地图分开\N显示配置状态，并提供对应的测试入口
+Dialogue: 2,00:00:12.58,00:00:15.78,C,,0,0,0,,截图保留的是配置状态，没有展开密钥

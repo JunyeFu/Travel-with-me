@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:02.79,C,,0,0,0,,探索也可以把结果放回对话
+Dialogue: 2,00:00:03.30,00:00:11.27,C,,0,0,0,,眼前这张行程文件卡列出了北京行程、日期范围和文件类型\N状态显示已经返回结果
+Dialogue: 2,00:00:11.78,00:00:16.07,C,,0,0,0,,看完卡片，就知道这一份文件属于哪一天

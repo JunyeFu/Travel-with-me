@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:05.48,C,,0,0,0,,探索页里，这条北京四日慢旅行草稿还在等待确认
+Dialogue: 2,00:00:05.99,00:00:10.75,C,,0,0,0,,界面列出了天坛、故宫和前门大街的停留与路程
+Dialogue: 2,00:00:11.26,00:00:16.24,C,,0,0,0,,可以先预览，再选择采用；觉得不合适，也可以调整天数

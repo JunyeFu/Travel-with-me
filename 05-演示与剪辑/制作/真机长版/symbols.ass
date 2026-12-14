@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:06.01,C,,0,0,0,,地点用轮廓标记，停留用时钟，交通和住宿也各有图形
+Dialogue: 2,00:00:06.52,00:00:10.60,C,,0,0,0,,细线保留轻松的手账感，图标旁仍有文字可读
+Dialogue: 2,00:00:11.10,00:00:17.95,C,,0,0,0,,可点击区域按至少四十八个密度无关像素设计，让手指比图形本身有更多余地

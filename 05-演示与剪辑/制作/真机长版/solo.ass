@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.50,00:00:05.05,C,,0,0,0,,第一次自己排四天的旅行，最难的是决定哪些地点放在同一天
+Dialogue: 2,00:00:05.55,00:00:10.05,C,,0,0,0,,先从首页选定日期，再看这些站点在地图上的位置
+Dialogue: 2,00:00:10.57,00:00:13.78,C,,0,0,0,,走得顺不顺，比收藏了多少家店更有用
