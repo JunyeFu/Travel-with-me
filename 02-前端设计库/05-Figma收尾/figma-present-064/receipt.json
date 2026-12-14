@@ -1,0 +1,83 @@
+{
+  "issue": 41,
+  "method": "Live clicks in Figma Present in a 1280 by 720 in-app browser viewport, scale down mode",
+  "prototype": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr/?node-id=264-2984&scaling=scale-down&content-scaling=fixed",
+  "flow": "C07 / Work target and attachment return",
+  "nativeReference": "../c07-target-attachment-6743b9b0.json",
+  "screens": [
+    {
+      "file": "01-target-open.jpg",
+      "observation": "探索打开工作目标，默认选择五一北京行程和全部日期。",
+      "sha256": "ca4ffab3ca692c6bc0bfb7305a51eb304aa2805af562ab13ff0321a3b2f9dcc9"
+    },
+    {
+      "file": "02-day2-selected.jpg",
+      "observation": "点选 Day 2，浮层单选标记切换，原会话摘要仍保持已应用值。",
+      "sha256": "020af67bab5a38e2d508b8cdd14df5f3ee6dd6a345cef2977ee564d9c63db06b"
+    },
+    {
+      "file": "03-day2-applied.jpg",
+      "observation": "应用关闭浮层，原会话摘要显示正在协助 · 五一北京行程 · Day 2。",
+      "sha256": "f853fd705145b9da2b0f58ac5d3bafda1f8f3ed3e99b8ccf8dc25d956028aa5c"
+    },
+    {
+      "file": "04-day3-draft.jpg",
+      "observation": "重新打开后选 Day 3，底层仍显示已应用的 Day 2。",
+      "sha256": "c525a3e32c70041ce19fdb165b259f7855400a912c07a94ae99efb92c19a6248"
+    },
+    {
+      "file": "05-cancel-kept-day2.jpg",
+      "observation": "取消关闭浮层，回到同一会话，摘要保留 Day 2。",
+      "sha256": "f853fd705145b9da2b0f58ac5d3bafda1f8f3ed3e99b8ccf8dc25d956028aa5c"
+    },
+    {
+      "file": "06-reopen-kept-day2.jpg",
+      "observation": "再打开时单选 Day 2，确认未提交的 Day 3 已丢弃。",
+      "sha256": "ff613c968ee5efb5e0373624778bc98b1a7d50faed62b9acda157928061a8ffe"
+    },
+    {
+      "file": "07-attachment-menu.jpg",
+      "observation": "点消息框左侧加号，打开添加内容菜单。",
+      "sha256": "a8853fa4654407f2ac594223e12f94cdf77b8779daa33296a3c7a69100e77e83"
+    },
+    {
+      "file": "08-trip-text.jpg",
+      "observation": "点击行程文本，打开空态文本页。",
+      "sha256": "9f5a528762f8dcbcb2bdde6f688e839accbddf88f9705cea5c7b0f406e625616"
+    },
+    {
+      "file": "09-back-to-attachment.jpg",
+      "observation": "文本页左上返回，恢复添加内容菜单。",
+      "sha256": "a8853fa4654407f2ac594223e12f94cdf77b8779daa33296a3c7a69100e77e83"
+    },
+    {
+      "file": "10-back-to-conversation.jpg",
+      "observation": "取消菜单回原会话，工作目标仍为北京 Day 2。",
+      "sha256": "f853fd705145b9da2b0f58ac5d3bafda1f8f3ed3e99b8ccf8dc25d956028aa5c"
+    },
+    {
+      "file": "11-hangzhou-date-options.jpg",
+      "observation": "选杭州后默认全部日期，只有 Day 1、Day 2。",
+      "sha256": "1c8f5218669227d4c48f6e7427a16b4afd96a089b579918b25112237b2e71770"
+    },
+    {
+      "file": "12-hangzhou-day2-applied.jpg",
+      "observation": "应用杭州 Day 2 后，原会话显示对应行程及日期。",
+      "sha256": "198e16678031ef98ca1b570ed0b2924268dcfc3df3d3286f4c22b61f92917643"
+    },
+    {
+      "file": "13-global-hides-dates.jpg",
+      "observation": "选全局任务后收起日期列表。",
+      "sha256": "b967fee1229b25a2b7e4973dea740597bbff39278e9a3e2aa49b5af65e723b3a"
+    },
+    {
+      "file": "14-global-applied.jpg",
+      "observation": "应用后显示全局任务并返回原会话。",
+      "sha256": "486f4ee420b48ca0932640b8290e8001cb4febb6975c514a7f97f0a487488fbe"
+    }
+  ],
+  "remainingInIssue": [
+    "Controls outside the verified paths",
+    "Same-data and same-state visual comparisons"
+  ]
+}
