@@ -1,0 +1,1975 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "fileUrl": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr",
+  "prototypeUrl": "https://www.figma.com/proto/p0ZtgkFgjlkdpqworzqkjr?node-id=6-3271&starting-point-node-id=6%3A3271&scaling=scale-down",
+  "sessionId": "2c416e80-4d51-41fc-aa99-bfd6af9558ee",
+  "linkId": "link_6acef34b11808191a0d9efdf66d4118f",
+  "roots": {
+    "H01": "6:3271",
+    "M02": "6:3499",
+    "D_EDIT": "6:3628",
+    "D_SHOW": "7:235",
+    "E04": "7:319",
+    "S05": "7:402",
+    "T05": "7:502",
+    "L06": "7:681",
+    "C07": "7:809",
+    "R08": "7:956",
+    "P09": "7:1130",
+    "K10": "7:1205",
+    "X11": "7:1295",
+    "Y12": "7:1339",
+    "A_SETTINGS": "7:1381",
+    "A_PHOTO": "7:1424",
+    "A_ICONS": "7:1451",
+    "A_CUSTOM": "7:1488",
+    "A_TEXT": "7:1543",
+    "A_SEARCH": "7:1582",
+    "A_TIME": "7:1611",
+    "A_APPOINTMENT": "7:1652",
+    "A_DAY": "7:1681",
+    "A_TRANSPORT": "7:1716",
+    "A_RESULT": "7:1751",
+    "A_NAV": "7:1786",
+    "A_HANDOFF": "7:1817",
+    "A_DAYNAV": "7:1842",
+    "A_MENU": "7:1877",
+    "A_ADD": "7:1908",
+    "A_TRIPMENU": "7:1939",
+    "A_NEW": "7:1976",
+    "A_IMPORT": "7:2011",
+    "A_HISTORY": "7:2036",
+    "A_ADJUST": "7:2067",
+    "A_ATTACH": "7:2108",
+    "A_COMPOSE": "7:2133",
+    "A_EXPORT": "7:2168",
+    "A_SAVED": "7:2199",
+    "A_SHARE": "7:2224",
+    "A_AVATAR": "7:2253",
+    "A_NAME": "7:2280",
+    "A_DEFAULTNAV": "7:2325",
+    "A_KEY": "7:2360",
+    "A_MODEL": "7:2399",
+    "A_TEST": "7:2418",
+    "A_SDK": "7:2443",
+    "A_ROTATED": "7:2462",
+    "A_ADJUSTED": "7:2506"
+  },
+  "bindings": [
+    {
+      "key": "H01.map",
+      "nodeId": "6:3274"
+    },
+    {
+      "key": "H01.settings",
+      "nodeId": "6:3283"
+    },
+    {
+      "key": "H01.assessment",
+      "nodeId": "14:1416",
+      "visualNodeId": "6:3297"
+    },
+    {
+      "key": "H01.cover",
+      "nodeId": "14:1418",
+      "visualNodeId": "6:3304"
+    },
+    {
+      "key": "H01.day0",
+      "nodeId": "6:3313"
+    },
+    {
+      "key": "H01.day1",
+      "nodeId": "6:3316"
+    },
+    {
+      "key": "H01.day2",
+      "nodeId": "6:3319"
+    },
+    {
+      "key": "H01.day3",
+      "nodeId": "6:3322"
+    },
+    {
+      "key": "H01.day4",
+      "nodeId": "6:3325"
+    },
+    {
+      "key": "H01.more1",
+      "nodeId": "6:3344"
+    },
+    {
+      "key": "H01.activity1",
+      "nodeId": "6:3336"
+    },
+    {
+      "key": "H01.transport1",
+      "nodeId": "14:1420",
+      "visualNodeId": "6:3354"
+    },
+    {
+      "key": "H01.more2",
+      "nodeId": "6:3369"
+    },
+    {
+      "key": "H01.activity2",
+      "nodeId": "6:3361"
+    },
+    {
+      "key": "H01.transport2",
+      "nodeId": "14:1422",
+      "visualNodeId": "6:3379"
+    },
+    {
+      "key": "H01.more3",
+      "nodeId": "6:3395"
+    },
+    {
+      "key": "H01.activity3",
+      "nodeId": "6:3387"
+    },
+    {
+      "key": "H01.add",
+      "nodeId": "6:3405"
+    },
+    {
+      "key": "H01.nav.trip",
+      "nodeId": "I6:3412;58016:37265"
+    },
+    {
+      "key": "H01.nav.map",
+      "nodeId": "I6:3412;58016:37266"
+    },
+    {
+      "key": "H01.nav.explore",
+      "nodeId": "I6:3412;58016:37267"
+    },
+    {
+      "key": "H01.nav.library",
+      "nodeId": "I6:3412;58016:37268"
+    },
+    {
+      "key": "M02.settings",
+      "nodeId": "6:3502"
+    },
+    {
+      "key": "M02.day0",
+      "nodeId": "6:3511"
+    },
+    {
+      "key": "M02.day1",
+      "nodeId": "6:3514"
+    },
+    {
+      "key": "M02.day2",
+      "nodeId": "6:3517"
+    },
+    {
+      "key": "M02.day3",
+      "nodeId": "6:3520"
+    },
+    {
+      "key": "M02.day4",
+      "nodeId": "6:3523"
+    },
+    {
+      "key": "M02.marker",
+      "nodeId": "6:3526"
+    },
+    {
+      "key": "M02.next",
+      "nodeId": "6:3538"
+    },
+    {
+      "key": "M02.nav",
+      "nodeId": "6:3546"
+    },
+    {
+      "key": "M02.detail",
+      "nodeId": "6:3553"
+    },
+    {
+      "key": "M02.nav.trip",
+      "nodeId": "I6:3559;58016:37265"
+    },
+    {
+      "key": "M02.nav.map",
+      "nodeId": "I6:3559;58016:37266"
+    },
+    {
+      "key": "M02.nav.explore",
+      "nodeId": "I6:3559;58016:37267"
+    },
+    {
+      "key": "M02.nav.library",
+      "nodeId": "I6:3559;58016:37268"
+    },
+    {
+      "key": "D_EDIT.back",
+      "nodeId": "6:3630"
+    },
+    {
+      "key": "D_EDIT.edit",
+      "nodeId": "6:3638"
+    },
+    {
+      "key": "D_EDIT.location",
+      "nodeId": "6:3653"
+    },
+    {
+      "key": "D_EDIT.icon",
+      "nodeId": "14:1424",
+      "visualNodeId": "6:3689"
+    },
+    {
+      "key": "D_EDIT.name",
+      "nodeId": "6:3693"
+    },
+    {
+      "key": "D_EDIT.value",
+      "nodeId": "6:3703"
+    },
+    {
+      "key": "D_EDIT.blank",
+      "nodeId": "6:3628",
+      "visualNodeId": "6:3713"
+    },
+    {
+      "key": "D_EDIT.add",
+      "nodeId": "6:3714"
+    },
+    {
+      "key": "D_SHOW.back",
+      "nodeId": "7:237"
+    },
+    {
+      "key": "D_SHOW.edit",
+      "nodeId": "7:246"
+    },
+    {
+      "key": "D_SHOW.location",
+      "nodeId": "7:262"
+    },
+    {
+      "key": "D_SHOW.custom1",
+      "nodeId": "7:297"
+    },
+    {
+      "key": "D_SHOW.custom2",
+      "nodeId": "7:304"
+    },
+    {
+      "key": "D_SHOW.add",
+      "nodeId": "7:312"
+    },
+    {
+      "key": "E04.back",
+      "nodeId": "7:321"
+    },
+    {
+      "key": "E04.icon",
+      "nodeId": "7:331"
+    },
+    {
+      "key": "E04.name",
+      "nodeId": "7:335"
+    },
+    {
+      "key": "E04.location",
+      "nodeId": "7:345"
+    },
+    {
+      "key": "E04.date",
+      "nodeId": "7:353"
+    },
+    {
+      "key": "E04.stay30",
+      "nodeId": "7:365"
+    },
+    {
+      "key": "E04.stay60",
+      "nodeId": "7:368"
+    },
+    {
+      "key": "E04.stay90",
+      "nodeId": "7:371"
+    },
+    {
+      "key": "E04.stayCustom",
+      "nodeId": "7:374"
+    },
+    {
+      "key": "E04.appointment",
+      "nodeId": "7:378"
+    },
+    {
+      "key": "E04.note",
+      "nodeId": "7:386"
+    },
+    {
+      "key": "E04.save",
+      "nodeId": "7:396"
+    },
+    {
+      "key": "S05.back",
+      "nodeId": "7:404"
+    },
+    {
+      "key": "S05.day0",
+      "nodeId": "7:413"
+    },
+    {
+      "key": "S05.day1",
+      "nodeId": "7:416"
+    },
+    {
+      "key": "S05.day2",
+      "nodeId": "7:419"
+    },
+    {
+      "key": "S05.day3",
+      "nodeId": "7:422"
+    },
+    {
+      "key": "S05.day4",
+      "nodeId": "7:425"
+    },
+    {
+      "key": "S05.prev",
+      "nodeId": "7:433"
+    },
+    {
+      "key": "S05.next",
+      "nodeId": "7:441"
+    },
+    {
+      "key": "S05.duration",
+      "nodeId": "7:450"
+    },
+    {
+      "key": "S05.stay30",
+      "nodeId": "7:461"
+    },
+    {
+      "key": "S05.stay60",
+      "nodeId": "7:464"
+    },
+    {
+      "key": "S05.stay90",
+      "nodeId": "7:467"
+    },
+    {
+      "key": "S05.stay120",
+      "nodeId": "7:470"
+    },
+    {
+      "key": "S05.interval",
+      "nodeId": "7:473"
+    },
+    {
+      "key": "S05.appointment",
+      "nodeId": "7:481"
+    },
+    {
+      "key": "S05.nextPlace",
+      "nodeId": "7:489"
+    },
+    {
+      "key": "S05.confirm",
+      "nodeId": "7:496"
+    },
+    {
+      "key": "T05.back",
+      "nodeId": "7:504"
+    },
+    {
+      "key": "T05.map",
+      "nodeId": "7:512"
+    },
+    {
+      "key": "T05.settings",
+      "nodeId": "7:520"
+    },
+    {
+      "key": "T05.schedule",
+      "nodeId": "14:1426",
+      "visualNodeId": "7:534"
+    },
+    {
+      "key": "T05.cover",
+      "nodeId": "14:1428",
+      "visualNodeId": "7:541"
+    },
+    {
+      "key": "T05.day0",
+      "nodeId": "7:550"
+    },
+    {
+      "key": "T05.day1",
+      "nodeId": "7:553"
+    },
+    {
+      "key": "T05.day2",
+      "nodeId": "7:556"
+    },
+    {
+      "key": "T05.day3",
+      "nodeId": "7:559"
+    },
+    {
+      "key": "T05.day4",
+      "nodeId": "7:562"
+    },
+    {
+      "key": "T05.step1",
+      "nodeId": "7:567"
+    },
+    {
+      "key": "T05.step2",
+      "nodeId": "7:577"
+    },
+    {
+      "key": "T05.step3",
+      "nodeId": "7:587"
+    },
+    {
+      "key": "T05.step4",
+      "nodeId": "7:597"
+    },
+    {
+      "key": "T05.confirm",
+      "nodeId": "7:608"
+    },
+    {
+      "key": "T05.nav.trip",
+      "nodeId": "I7:614;58016:37265"
+    },
+    {
+      "key": "T05.nav.map",
+      "nodeId": "I7:614;58016:37266"
+    },
+    {
+      "key": "T05.nav.explore",
+      "nodeId": "I7:614;58016:37267"
+    },
+    {
+      "key": "T05.nav.library",
+      "nodeId": "I7:614;58016:37268"
+    },
+    {
+      "key": "L06.settings",
+      "nodeId": "7:684"
+    },
+    {
+      "key": "L06.more1",
+      "nodeId": "7:697"
+    },
+    {
+      "key": "L06.beijing",
+      "nodeId": "7:693"
+    },
+    {
+      "key": "L06.more2",
+      "nodeId": "7:715"
+    },
+    {
+      "key": "L06.hangzhou",
+      "nodeId": "7:711"
+    },
+    {
+      "key": "L06.new",
+      "nodeId": "7:728"
+    },
+    {
+      "key": "L06.import",
+      "nodeId": "7:734"
+    },
+    {
+      "key": "L06.nav.trip",
+      "nodeId": "I7:740;58016:37265"
+    },
+    {
+      "key": "L06.nav.map",
+      "nodeId": "I7:740;58016:37266"
+    },
+    {
+      "key": "L06.nav.explore",
+      "nodeId": "I7:740;58016:37267"
+    },
+    {
+      "key": "L06.nav.library",
+      "nodeId": "I7:740;58016:37268"
+    },
+    {
+      "key": "C07.history",
+      "nodeId": "7:812"
+    },
+    {
+      "key": "C07.settings",
+      "nodeId": "7:819"
+    },
+    {
+      "key": "C07.context",
+      "nodeId": "14:1430",
+      "visualNodeId": "7:827"
+    },
+    {
+      "key": "C07.photo",
+      "nodeId": "7:852"
+    },
+    {
+      "key": "C07.create",
+      "nodeId": "7:858"
+    },
+    {
+      "key": "C07.adjust",
+      "nodeId": "7:864"
+    },
+    {
+      "key": "C07.attach",
+      "nodeId": "7:871"
+    },
+    {
+      "key": "C07.input",
+      "nodeId": "7:878"
+    },
+    {
+      "key": "C07.send",
+      "nodeId": "7:880"
+    },
+    {
+      "key": "C07.nav.trip",
+      "nodeId": "I7:887;58016:37265"
+    },
+    {
+      "key": "C07.nav.map",
+      "nodeId": "I7:887;58016:37266"
+    },
+    {
+      "key": "C07.nav.explore",
+      "nodeId": "I7:887;58016:37267"
+    },
+    {
+      "key": "C07.nav.library",
+      "nodeId": "I7:887;58016:37268"
+    },
+    {
+      "key": "R08.history",
+      "nodeId": "7:959"
+    },
+    {
+      "key": "R08.settings",
+      "nodeId": "7:966"
+    },
+    {
+      "key": "R08.context",
+      "nodeId": "14:1432",
+      "visualNodeId": "7:974"
+    },
+    {
+      "key": "R08.viewDay",
+      "nodeId": "7:1008"
+    },
+    {
+      "key": "R08.preview",
+      "nodeId": "7:1026"
+    },
+    {
+      "key": "R08.save",
+      "nodeId": "7:1032"
+    },
+    {
+      "key": "R08.share",
+      "nodeId": "7:1038"
+    },
+    {
+      "key": "R08.attach",
+      "nodeId": "7:1045"
+    },
+    {
+      "key": "R08.input",
+      "nodeId": "7:1052"
+    },
+    {
+      "key": "R08.send",
+      "nodeId": "7:1054"
+    },
+    {
+      "key": "R08.nav.trip",
+      "nodeId": "I7:1061;58016:37265"
+    },
+    {
+      "key": "R08.nav.map",
+      "nodeId": "I7:1061;58016:37266"
+    },
+    {
+      "key": "R08.nav.explore",
+      "nodeId": "I7:1061;58016:37267"
+    },
+    {
+      "key": "R08.nav.library",
+      "nodeId": "I7:1061;58016:37268"
+    },
+    {
+      "key": "P09.back",
+      "nodeId": "7:1132"
+    },
+    {
+      "key": "P09.agentAvatar",
+      "nodeId": "7:1144"
+    },
+    {
+      "key": "P09.agentAvatar",
+      "nodeId": "14:1434",
+      "visualNodeId": "7:1151"
+    },
+    {
+      "key": "P09.agentName",
+      "nodeId": "7:1152"
+    },
+    {
+      "key": "P09.userAvatar",
+      "nodeId": "7:1165"
+    },
+    {
+      "key": "P09.userAvatar",
+      "nodeId": "14:1436",
+      "visualNodeId": "7:1172"
+    },
+    {
+      "key": "P09.userName",
+      "nodeId": "7:1173"
+    },
+    {
+      "key": "P09.services",
+      "nodeId": "7:1183"
+    },
+    {
+      "key": "P09.navigation",
+      "nodeId": "7:1191"
+    },
+    {
+      "key": "P09.save",
+      "nodeId": "7:1199"
+    },
+    {
+      "key": "K10.back",
+      "nodeId": "7:1207"
+    },
+    {
+      "key": "K10.deepseek",
+      "nodeId": "7:1220"
+    },
+    {
+      "key": "K10.deepseekEye",
+      "nodeId": "7:1230"
+    },
+    {
+      "key": "K10.model",
+      "nodeId": "7:1239"
+    },
+    {
+      "key": "K10.testModel",
+      "nodeId": "7:1245"
+    },
+    {
+      "key": "K10.amap",
+      "nodeId": "7:1253"
+    },
+    {
+      "key": "K10.amapEye",
+      "nodeId": "7:1263"
+    },
+    {
+      "key": "K10.testMap",
+      "nodeId": "7:1271"
+    },
+    {
+      "key": "K10.sdk",
+      "nodeId": "7:1278"
+    },
+    {
+      "key": "K10.sdkInfo",
+      "nodeId": "14:1438",
+      "visualNodeId": "7:1288"
+    },
+    {
+      "key": "K10.save",
+      "nodeId": "7:1289"
+    },
+    {
+      "key": "X11.back",
+      "nodeId": "7:1297"
+    },
+    {
+      "key": "X11.reset",
+      "nodeId": "7:1305"
+    },
+    {
+      "key": "X11.pan",
+      "nodeId": "7:1311"
+    },
+    {
+      "key": "X11.angle",
+      "nodeId": "7:1322"
+    },
+    {
+      "key": "X11.rotate",
+      "nodeId": "7:1325"
+    },
+    {
+      "key": "X11.zoom",
+      "nodeId": "7:1331"
+    },
+    {
+      "key": "X11.preview",
+      "nodeId": "7:1333"
+    },
+    {
+      "key": "Y12.back",
+      "nodeId": "7:1341"
+    },
+    {
+      "key": "Y12.adjust",
+      "nodeId": "7:1369"
+    },
+    {
+      "key": "Y12.apply",
+      "nodeId": "7:1375"
+    },
+    {
+      "key": "A_SETTINGS.back",
+      "nodeId": "7:1383"
+    },
+    {
+      "key": "A_SETTINGS.cover",
+      "nodeId": "7:1394"
+    },
+    {
+      "key": "A_SETTINGS.name",
+      "nodeId": "7:1400"
+    },
+    {
+      "key": "A_SETTINGS.day",
+      "nodeId": "7:1406"
+    },
+    {
+      "key": "A_SETTINGS.share",
+      "nodeId": "7:1412"
+    },
+    {
+      "key": "A_SETTINGS.agent",
+      "nodeId": "7:1418"
+    },
+    {
+      "key": "A_PHOTO.back",
+      "nodeId": "7:1426"
+    },
+    {
+      "key": "A_PHOTO.temple",
+      "nodeId": "7:1439"
+    },
+    {
+      "key": "A_PHOTO.river",
+      "nodeId": "7:1445"
+    },
+    {
+      "key": "A_ICONS.back",
+      "nodeId": "7:1453"
+    },
+    {
+      "key": "A_ICONS.ticket",
+      "nodeId": "7:1464"
+    },
+    {
+      "key": "A_ICONS.calendar",
+      "nodeId": "7:1470"
+    },
+    {
+      "key": "A_ICONS.food",
+      "nodeId": "7:1476"
+    },
+    {
+      "key": "A_ICONS.note",
+      "nodeId": "7:1482"
+    },
+    {
+      "key": "A_CUSTOM.back",
+      "nodeId": "7:1490"
+    },
+    {
+      "key": "A_CUSTOM.icon",
+      "nodeId": "14:1440",
+      "visualNodeId": "7:1501"
+    },
+    {
+      "key": "A_CUSTOM.name",
+      "nodeId": "7:1506"
+    },
+    {
+      "key": "A_CUSTOM.value",
+      "nodeId": "7:1516"
+    },
+    {
+      "key": "A_CUSTOM.done",
+      "nodeId": "7:1527"
+    },
+    {
+      "key": "A_TEXT.back",
+      "nodeId": "7:1545"
+    },
+    {
+      "key": "A_TEXT.sample",
+      "nodeId": "7:1560"
+    },
+    {
+      "key": "A_TEXT.done",
+      "nodeId": "7:1566"
+    },
+    {
+      "key": "A_SEARCH.back",
+      "nodeId": "7:1584"
+    },
+    {
+      "key": "A_SEARCH.query",
+      "nodeId": "7:1599"
+    },
+    {
+      "key": "A_SEARCH.result",
+      "nodeId": "7:1605"
+    },
+    {
+      "key": "A_TIME.back",
+      "nodeId": "7:1613"
+    },
+    {
+      "key": "A_TIME.day",
+      "nodeId": "7:1628"
+    },
+    {
+      "key": "A_TIME.start",
+      "nodeId": "7:1634"
+    },
+    {
+      "key": "A_TIME.end",
+      "nodeId": "7:1640"
+    },
+    {
+      "key": "A_TIME.done",
+      "nodeId": "7:1646"
+    },
+    {
+      "key": "A_APPOINTMENT.back",
+      "nodeId": "7:1654"
+    },
+    {
+      "key": "A_APPOINTMENT.switch",
+      "nodeId": "7:1669"
+    },
+    {
+      "key": "A_APPOINTMENT.done",
+      "nodeId": "7:1675"
+    },
+    {
+      "key": "A_DAY.back",
+      "nodeId": "7:1683"
+    },
+    {
+      "key": "A_DAY.start",
+      "nodeId": "7:1698"
+    },
+    {
+      "key": "A_DAY.end",
+      "nodeId": "7:1704"
+    },
+    {
+      "key": "A_DAY.done",
+      "nodeId": "7:1710"
+    },
+    {
+      "key": "A_TRANSPORT.back",
+      "nodeId": "7:1718"
+    },
+    {
+      "key": "A_TRANSPORT.taxi",
+      "nodeId": "7:1733"
+    },
+    {
+      "key": "A_TRANSPORT.walk",
+      "nodeId": "7:1739"
+    },
+    {
+      "key": "A_TRANSPORT.done",
+      "nodeId": "7:1745"
+    },
+    {
+      "key": "A_RESULT.back",
+      "nodeId": "7:1753"
+    },
+    {
+      "key": "A_RESULT.schedule",
+      "nodeId": "7:1768"
+    },
+    {
+      "key": "A_RESULT.agent",
+      "nodeId": "7:1774"
+    },
+    {
+      "key": "A_RESULT.done",
+      "nodeId": "7:1780"
+    },
+    {
+      "key": "A_NAV.back",
+      "nodeId": "7:1788"
+    },
+    {
+      "key": "A_NAV.amap",
+      "nodeId": "7:1799"
+    },
+    {
+      "key": "A_NAV.baidu",
+      "nodeId": "7:1805"
+    },
+    {
+      "key": "A_NAV.day",
+      "nodeId": "7:1811"
+    },
+    {
+      "key": "A_HANDOFF.back",
+      "nodeId": "7:1819"
+    },
+    {
+      "key": "A_HANDOFF.return",
+      "nodeId": "7:1836"
+    },
+    {
+      "key": "A_DAYNAV.back",
+      "nodeId": "7:1844"
+    },
+    {
+      "key": "A_DAYNAV.first",
+      "nodeId": "7:1859"
+    },
+    {
+      "key": "A_DAYNAV.next",
+      "nodeId": "7:1865"
+    },
+    {
+      "key": "A_DAYNAV.exit",
+      "nodeId": "7:1871"
+    },
+    {
+      "key": "A_MENU.back",
+      "nodeId": "7:1879"
+    },
+    {
+      "key": "A_MENU.detail",
+      "nodeId": "7:1890"
+    },
+    {
+      "key": "A_MENU.edit",
+      "nodeId": "7:1896"
+    },
+    {
+      "key": "A_MENU.add",
+      "nodeId": "7:1902"
+    },
+    {
+      "key": "A_ADD.back",
+      "nodeId": "7:1910"
+    },
+    {
+      "key": "A_ADD.search",
+      "nodeId": "7:1921"
+    },
+    {
+      "key": "A_ADD.manual",
+      "nodeId": "7:1927"
+    },
+    {
+      "key": "A_ADD.agent",
+      "nodeId": "7:1933"
+    },
+    {
+      "key": "A_TRIPMENU.back",
+      "nodeId": "7:1941"
+    },
+    {
+      "key": "A_TRIPMENU.open",
+      "nodeId": "7:1952"
+    },
+    {
+      "key": "A_TRIPMENU.name",
+      "nodeId": "7:1958"
+    },
+    {
+      "key": "A_TRIPMENU.share",
+      "nodeId": "7:1964"
+    },
+    {
+      "key": "A_TRIPMENU.cover",
+      "nodeId": "7:1970"
+    },
+    {
+      "key": "A_NEW.back",
+      "nodeId": "7:1978"
+    },
+    {
+      "key": "A_NEW.name",
+      "nodeId": "7:1993"
+    },
+    {
+      "key": "A_NEW.days",
+      "nodeId": "7:1999"
+    },
+    {
+      "key": "A_NEW.create",
+      "nodeId": "7:2005"
+    },
+    {
+      "key": "A_IMPORT.back",
+      "nodeId": "7:2013"
+    },
+    {
+      "key": "A_IMPORT.chat",
+      "nodeId": "7:2024"
+    },
+    {
+      "key": "A_IMPORT.paste",
+      "nodeId": "7:2030"
+    },
+    {
+      "key": "A_HISTORY.back",
+      "nodeId": "7:2038"
+    },
+    {
+      "key": "A_HISTORY.create",
+      "nodeId": "7:2049"
+    },
+    {
+      "key": "A_HISTORY.result",
+      "nodeId": "7:2055"
+    },
+    {
+      "key": "A_HISTORY.new",
+      "nodeId": "7:2061"
+    },
+    {
+      "key": "A_ADJUST.back",
+      "nodeId": "7:2069"
+    },
+    {
+      "key": "A_ADJUST.relax",
+      "nodeId": "7:2084"
+    },
+    {
+      "key": "A_ADJUST.cover",
+      "nodeId": "7:2090"
+    },
+    {
+      "key": "A_ADJUST.apply",
+      "nodeId": "7:2096"
+    },
+    {
+      "key": "A_ADJUST.chat",
+      "nodeId": "7:2102"
+    },
+    {
+      "key": "A_ATTACH.back",
+      "nodeId": "7:2110"
+    },
+    {
+      "key": "A_ATTACH.photo",
+      "nodeId": "7:2121"
+    },
+    {
+      "key": "A_ATTACH.text",
+      "nodeId": "7:2127"
+    },
+    {
+      "key": "A_COMPOSE.back",
+      "nodeId": "7:2135"
+    },
+    {
+      "key": "A_COMPOSE.trip",
+      "nodeId": "7:2146"
+    },
+    {
+      "key": "A_COMPOSE.assess",
+      "nodeId": "7:2152"
+    },
+    {
+      "key": "A_EXPORT.back",
+      "nodeId": "7:2170"
+    },
+    {
+      "key": "A_EXPORT.save",
+      "nodeId": "7:2187"
+    },
+    {
+      "key": "A_EXPORT.share",
+      "nodeId": "7:2193"
+    },
+    {
+      "key": "A_SAVED.back",
+      "nodeId": "7:2201"
+    },
+    {
+      "key": "A_SAVED.return",
+      "nodeId": "7:2218"
+    },
+    {
+      "key": "A_SHARE.back",
+      "nodeId": "7:2226"
+    },
+    {
+      "key": "A_SHARE.copy",
+      "nodeId": "7:2241"
+    },
+    {
+      "key": "A_SHARE.done",
+      "nodeId": "7:2247"
+    },
+    {
+      "key": "A_AVATAR.back",
+      "nodeId": "7:2255"
+    },
+    {
+      "key": "A_AVATAR.agent",
+      "nodeId": "7:2268"
+    },
+    {
+      "key": "A_AVATAR.user",
+      "nodeId": "7:2274"
+    },
+    {
+      "key": "A_NAME.back",
+      "nodeId": "7:2282"
+    },
+    {
+      "key": "A_NAME.agent",
+      "nodeId": "7:2297"
+    },
+    {
+      "key": "A_NAME.user",
+      "nodeId": "7:2303"
+    },
+    {
+      "key": "A_NAME.done",
+      "nodeId": "7:2309"
+    },
+    {
+      "key": "A_DEFAULTNAV.back",
+      "nodeId": "7:2327"
+    },
+    {
+      "key": "A_DEFAULTNAV.ask",
+      "nodeId": "7:2342"
+    },
+    {
+      "key": "A_DEFAULTNAV.amap",
+      "nodeId": "7:2348"
+    },
+    {
+      "key": "A_DEFAULTNAV.baidu",
+      "nodeId": "7:2354"
+    },
+    {
+      "key": "A_KEY.back",
+      "nodeId": "7:2362"
+    },
+    {
+      "key": "A_KEY.example",
+      "nodeId": "7:2377"
+    },
+    {
+      "key": "A_KEY.done",
+      "nodeId": "7:2383"
+    },
+    {
+      "key": "A_MODEL.back",
+      "nodeId": "7:2401"
+    },
+    {
+      "key": "A_MODEL.select",
+      "nodeId": "7:2412"
+    },
+    {
+      "key": "A_TEST.back",
+      "nodeId": "7:2420"
+    },
+    {
+      "key": "A_TEST.done",
+      "nodeId": "7:2437"
+    },
+    {
+      "key": "A_SDK.back",
+      "nodeId": "7:2445"
+    },
+    {
+      "key": "A_SDK.done",
+      "nodeId": "7:2456"
+    },
+    {
+      "key": "A_ROTATED.back",
+      "nodeId": "7:2464"
+    },
+    {
+      "key": "A_ROTATED.reset",
+      "nodeId": "7:2472"
+    },
+    {
+      "key": "A_ROTATED.pan",
+      "nodeId": "7:2478"
+    },
+    {
+      "key": "A_ROTATED.angle",
+      "nodeId": "7:2489"
+    },
+    {
+      "key": "A_ROTATED.rotate",
+      "nodeId": "7:2492"
+    },
+    {
+      "key": "A_ROTATED.zoom",
+      "nodeId": "7:2498"
+    },
+    {
+      "key": "A_ROTATED.preview",
+      "nodeId": "7:2500"
+    },
+    {
+      "key": "A_ADJUSTED.back",
+      "nodeId": "7:2508"
+    },
+    {
+      "key": "A_ADJUSTED.reset",
+      "nodeId": "7:2516"
+    },
+    {
+      "key": "A_ADJUSTED.pan",
+      "nodeId": "7:2522"
+    },
+    {
+      "key": "A_ADJUSTED.angle",
+      "nodeId": "7:2533"
+    },
+    {
+      "key": "A_ADJUSTED.rotate",
+      "nodeId": "7:2536"
+    },
+    {
+      "key": "A_ADJUSTED.zoom",
+      "nodeId": "7:2542"
+    },
+    {
+      "key": "A_ADJUSTED.preview",
+      "nodeId": "7:2544"
+    },
+    {
+      "key": "A_CUSTOM.done",
+      "nodeId": "7:1488",
+      "visualNodeId": "7:1527",
+      "gesture": "background"
+    }
+  ],
+  "foundations": {
+    "createdNodeIds": [
+      "5:2",
+      "5:43",
+      "5:44",
+      "5:45",
+      "5:46",
+      "5:47",
+      "5:48",
+      "5:49",
+      "5:50",
+      "5:51",
+      "5:52",
+      "5:53",
+      "5:54",
+      "5:55",
+      "5:56",
+      "5:57",
+      "5:58",
+      "5:59",
+      "5:60",
+      "5:61",
+      "5:62",
+      "5:63",
+      "5:64",
+      "5:65",
+      "5:66",
+      "5:67",
+      "5:68",
+      "5:69",
+      "5:70",
+      "5:71",
+      "5:72",
+      "5:73",
+      "5:74",
+      "5:75",
+      "5:76",
+      "5:77",
+      "5:78",
+      "5:79",
+      "5:80",
+      "5:81",
+      "5:82",
+      "5:83",
+      "5:84",
+      "5:85",
+      "5:86",
+      "5:87",
+      "5:88",
+      "5:89",
+      "5:90",
+      "5:91",
+      "5:92",
+      "5:93",
+      "5:94",
+      "5:95",
+      "5:96",
+      "5:97",
+      "5:98",
+      "5:99",
+      "5:100",
+      "5:101",
+      "5:102",
+      "5:103",
+      "5:104",
+      "5:105",
+      "5:106",
+      "5:107",
+      "5:108",
+      "5:109",
+      "5:110",
+      "5:111",
+      "5:112",
+      "5:113",
+      "5:114",
+      "5:115",
+      "5:116",
+      "5:117",
+      "5:118",
+      "5:119",
+      "5:120",
+      "5:121",
+      "5:122",
+      "5:123",
+      "5:124",
+      "5:125",
+      "5:126",
+      "5:127",
+      "5:128",
+      "5:129",
+      "5:130",
+      "5:131",
+      "5:132",
+      "5:133",
+      "5:134",
+      "5:135",
+      "5:136",
+      "5:147",
+      "5:156"
+    ],
+    "panelId": "5:2",
+    "icons": {
+      "map": "5:43",
+      "calendar": "5:47",
+      "compass": "5:51",
+      "layers": "5:55",
+      "back": "5:58",
+      "settings": "5:61",
+      "plus": "5:65",
+      "clock": "5:68",
+      "pin": "5:72",
+      "bed": "5:76",
+      "waves": "5:79",
+      "food": "5:82",
+      "car": "5:85",
+      "walk": "5:88",
+      "more": "5:92",
+      "history": "5:97",
+      "send": "5:100",
+      "photo": "5:103",
+      "rotate": "5:108",
+      "ticket": "5:111",
+      "check": "5:114",
+      "chevron": "5:117",
+      "share": "5:120",
+      "search": "5:123",
+      "eye": "5:127",
+      "download": "5:131",
+      "file": "5:134"
+    },
+    "colors": {
+      "paper": "VariableID:5:4",
+      "surface": "VariableID:5:5",
+      "ink": "VariableID:5:6",
+      "muted": "VariableID:5:7",
+      "primary": "VariableID:5:8",
+      "tint": "VariableID:5:9",
+      "line": "VariableID:5:10",
+      "green": "VariableID:5:11",
+      "blue": "VariableID:5:12"
+    },
+    "states": {
+      "selectedDay": "VariableID:5:14",
+      "tripName": "VariableID:5:15",
+      "selectedPlace": "VariableID:5:16",
+      "stay": "VariableID:5:17",
+      "activity": "VariableID:5:18",
+      "customName": "VariableID:5:19",
+      "customValue": "VariableID:5:20",
+      "fieldText": "VariableID:5:21",
+      "searchQuery": "VariableID:5:22",
+      "startTime": "VariableID:5:23",
+      "endTime": "VariableID:5:24",
+      "appointment": "VariableID:5:25",
+      "dayStart": "VariableID:5:26",
+      "dayEnd": "VariableID:5:27",
+      "transport": "VariableID:5:28",
+      "navStop": "VariableID:5:29",
+      "tripDays": "VariableID:5:30",
+      "draftChange": "VariableID:5:31",
+      "shareStatus": "VariableID:5:32",
+      "agentName": "VariableID:5:33",
+      "userName": "VariableID:5:34",
+      "defaultNav": "VariableID:5:35",
+      "keyStatus": "VariableID:5:36",
+      "keyVisible": "VariableID:5:37",
+      "coverApplied": "VariableID:5:38",
+      "agentAvatar": "VariableID:5:39",
+      "userAvatar": "VariableID:5:40"
+    },
+    "whiteId": "VariableID:43e2fa808c95da8ac12fd3eddae33367c25249ed/57299:22455",
+    "cardId": "5:156",
+    "componentKeys": {
+      "button": "763f95a1decd8f44cddd6b74cd16d72c258fe2e8",
+      "field": "f41b9ee4dc7205072384ffee2c363bad609759e1",
+      "navigation": "45015cd25841f9f854984924eeb4438c2e0f885f",
+      "iconButton": "6f870af1b761969e9ca19f9ee5eb6ec8cfd76783"
+    },
+    "pageId": "0:1"
+  },
+  "wire": {
+    "mutatedNodeIds": [
+      "6:3274",
+      "6:3283",
+      "6:3297",
+      "6:3304",
+      "6:3313",
+      "6:3316",
+      "6:3319",
+      "6:3322",
+      "6:3325",
+      "6:3344",
+      "6:3336",
+      "6:3354",
+      "6:3369",
+      "6:3361",
+      "6:3379",
+      "6:3395",
+      "6:3387",
+      "6:3405",
+      "I6:3412;58016:37265",
+      "I6:3412;58016:37266",
+      "I6:3412;58016:37267",
+      "I6:3412;58016:37268",
+      "6:3502",
+      "6:3511",
+      "6:3514",
+      "6:3517",
+      "6:3520",
+      "6:3523",
+      "6:3526",
+      "6:3538",
+      "6:3546",
+      "6:3553",
+      "I6:3559;58016:37265",
+      "I6:3559;58016:37266",
+      "I6:3559;58016:37267",
+      "I6:3559;58016:37268",
+      "6:3630",
+      "6:3638",
+      "6:3653",
+      "6:3689",
+      "6:3693",
+      "6:3703",
+      "6:3713",
+      "6:3714",
+      "7:237",
+      "7:246",
+      "7:262",
+      "7:297",
+      "7:304",
+      "7:312",
+      "7:321",
+      "7:331",
+      "7:335",
+      "7:345",
+      "7:353",
+      "7:365",
+      "7:368",
+      "7:371",
+      "7:374",
+      "7:378",
+      "7:386",
+      "7:396",
+      "7:404",
+      "7:413",
+      "7:416",
+      "7:419",
+      "7:422",
+      "7:425",
+      "7:433",
+      "7:441",
+      "7:450",
+      "7:461",
+      "7:464",
+      "7:467",
+      "7:470",
+      "7:473",
+      "7:481",
+      "7:489",
+      "7:496",
+      "7:504",
+      "7:512",
+      "7:520",
+      "7:534",
+      "7:541",
+      "7:550",
+      "7:553",
+      "7:556",
+      "7:559",
+      "7:562",
+      "7:567",
+      "7:577",
+      "7:587",
+      "7:597",
+      "7:608",
+      "I7:614;58016:37265",
+      "I7:614;58016:37266",
+      "I7:614;58016:37267",
+      "I7:614;58016:37268",
+      "7:684",
+      "7:697",
+      "7:693",
+      "7:715",
+      "7:711",
+      "7:728",
+      "7:734",
+      "I7:740;58016:37265",
+      "I7:740;58016:37266",
+      "I7:740;58016:37267",
+      "I7:740;58016:37268",
+      "7:812",
+      "7:819",
+      "7:827",
+      "7:852",
+      "7:858",
+      "7:864",
+      "7:871",
+      "7:878",
+      "7:880",
+      "I7:887;58016:37265",
+      "I7:887;58016:37266",
+      "I7:887;58016:37267",
+      "I7:887;58016:37268",
+      "7:959",
+      "7:966",
+      "7:974",
+      "7:1008",
+      "7:1026",
+      "7:1032",
+      "7:1038",
+      "7:1045",
+      "7:1052",
+      "7:1054",
+      "I7:1061;58016:37265",
+      "I7:1061;58016:37266",
+      "I7:1061;58016:37267",
+      "I7:1061;58016:37268",
+      "7:1132",
+      "7:1144",
+      "7:1151",
+      "7:1152",
+      "7:1165",
+      "7:1172",
+      "7:1173",
+      "7:1183",
+      "7:1191",
+      "7:1199",
+      "7:1207",
+      "7:1220",
+      "7:1230",
+      "7:1239",
+      "7:1245",
+      "7:1253",
+      "7:1263",
+      "7:1271",
+      "7:1278",
+      "7:1288",
+      "7:1289",
+      "7:1297",
+      "7:1305",
+      "7:1311",
+      "7:1322",
+      "7:1325",
+      "7:1331",
+      "7:1333",
+      "7:1341",
+      "7:1369",
+      "7:1375",
+      "7:1383",
+      "7:1394",
+      "7:1400",
+      "7:1406",
+      "7:1412",
+      "7:1418",
+      "7:1426",
+      "7:1439",
+      "7:1445",
+      "7:1453",
+      "7:1464",
+      "7:1470",
+      "7:1476",
+      "7:1482",
+      "7:1490",
+      "7:1501",
+      "7:1506",
+      "7:1516",
+      "7:1527",
+      "7:1545",
+      "7:1560",
+      "7:1566",
+      "7:1584",
+      "7:1599",
+      "7:1605",
+      "7:1613",
+      "7:1628",
+      "7:1634",
+      "7:1640",
+      "7:1646",
+      "7:1654",
+      "7:1669",
+      "7:1675",
+      "7:1683",
+      "7:1698",
+      "7:1704",
+      "7:1710",
+      "7:1718",
+      "7:1733",
+      "7:1739",
+      "7:1745",
+      "7:1753",
+      "7:1768",
+      "7:1774",
+      "7:1780",
+      "7:1788",
+      "7:1799",
+      "7:1805",
+      "7:1811",
+      "7:1819",
+      "7:1836",
+      "7:1844",
+      "7:1859",
+      "7:1865",
+      "7:1871",
+      "7:1879",
+      "7:1890",
+      "7:1896",
+      "7:1902",
+      "7:1910",
+      "7:1921",
+      "7:1927",
+      "7:1933",
+      "7:1941",
+      "7:1952",
+      "7:1958",
+      "7:1964",
+      "7:1970",
+      "7:1978",
+      "7:1993",
+      "7:1999",
+      "7:2005",
+      "7:2013",
+      "7:2024",
+      "7:2030",
+      "7:2038",
+      "7:2049",
+      "7:2055",
+      "7:2061",
+      "7:2069",
+      "7:2084",
+      "7:2090",
+      "7:2096",
+      "7:2102",
+      "7:2110",
+      "7:2121",
+      "7:2127",
+      "7:2135",
+      "7:2146",
+      "7:2152",
+      "7:2170",
+      "7:2187",
+      "7:2193",
+      "7:2201",
+      "7:2218",
+      "7:2226",
+      "7:2241",
+      "7:2247",
+      "7:2255",
+      "7:2268",
+      "7:2274",
+      "7:2282",
+      "7:2297",
+      "7:2303",
+      "7:2309",
+      "7:2327",
+      "7:2342",
+      "7:2348",
+      "7:2354",
+      "7:2362",
+      "7:2377",
+      "7:2383",
+      "7:2401",
+      "7:2412",
+      "7:2420",
+      "7:2437",
+      "7:2445",
+      "7:2456",
+      "7:2464",
+      "7:2472",
+      "7:2478",
+      "7:2489",
+      "7:2492",
+      "7:2498",
+      "7:2500",
+      "7:2508",
+      "7:2516",
+      "7:2522",
+      "7:2533",
+      "7:2536",
+      "7:2542",
+      "7:2544",
+      "7:260",
+      "7:272",
+      "7:280",
+      "7:288",
+      "7:296",
+      "6:3651",
+      "6:3663",
+      "6:3671",
+      "6:3679",
+      "6:3687",
+      "7:310",
+      "7:311",
+      "I7:1220;52798:24402",
+      "I7:1253;52798:24402",
+      "I7:1278;52798:24402",
+      "7:1198",
+      "6:3313",
+      "6:3314",
+      "6:3315",
+      "6:3316",
+      "6:3317",
+      "6:3318",
+      "6:3319",
+      "6:3320",
+      "6:3321",
+      "6:3322",
+      "6:3323",
+      "6:3324",
+      "6:3325",
+      "6:3326",
+      "6:3327",
+      "6:3511",
+      "6:3512",
+      "6:3513",
+      "6:3514",
+      "6:3515",
+      "6:3516",
+      "6:3517",
+      "6:3518",
+      "6:3519",
+      "6:3520",
+      "6:3521",
+      "6:3522",
+      "6:3523",
+      "6:3524",
+      "6:3525",
+      "7:413",
+      "7:414",
+      "7:415",
+      "7:416",
+      "7:417",
+      "7:418",
+      "7:419",
+      "7:420",
+      "7:421",
+      "7:422",
+      "7:423",
+      "7:424",
+      "7:425",
+      "7:426",
+      "7:427",
+      "7:550",
+      "7:551",
+      "7:552",
+      "7:553",
+      "7:554",
+      "7:555",
+      "7:556",
+      "7:557",
+      "7:558",
+      "7:559",
+      "7:560",
+      "7:561",
+      "7:562",
+      "7:563",
+      "7:564"
+    ],
+    "createdNodeIds": [
+      "8:2101",
+      "8:2102",
+      "8:2104",
+      "8:2105",
+      "8:2107",
+      "8:2108",
+      "8:2110",
+      "8:2111",
+      "8:2113",
+      "8:2114",
+      "8:2116",
+      "8:2117",
+      "8:2119",
+      "8:2120",
+      "8:2122",
+      "8:2123",
+      "8:2125",
+      "8:2126",
+      "8:2128",
+      "8:2129",
+      "8:2131",
+      "8:2132",
+      "8:2134",
+      "8:2135",
+      "8:2137",
+      "8:2138",
+      "8:2140",
+      "8:2141",
+      "8:2143",
+      "8:2144",
+      "8:2146",
+      "8:2147",
+      "8:2149",
+      "8:2150",
+      "8:2152",
+      "8:2153",
+      "8:2155",
+      "8:2156",
+      "8:2158",
+      "8:2159"
+    ],
+    "createdVars": {
+      "detailOrigin": "VariableID:8:1776",
+      "chatOrigin": "VariableID:8:1777",
+      "coverCaller": "VariableID:8:1778",
+      "cropState": "VariableID:8:1779",
+      "keyTarget": "VariableID:8:1780",
+      "testedService": "VariableID:8:1781",
+      "detailLocation": "VariableID:8:1782",
+      "detailTime": "VariableID:8:1783",
+      "detailDuration": "VariableID:8:1784",
+      "detailAddress": "VariableID:8:1785",
+      "ticketName": "VariableID:8:1786",
+      "ticketValue": "VariableID:8:1787",
+      "deepseekDisplay": "VariableID:8:1788",
+      "amapDisplay": "VariableID:8:1789",
+      "sdkDisplay": "VariableID:8:1790",
+      "deepseekShown": "VariableID:8:1791",
+      "amapShown": "VariableID:8:1792",
+      "agentPhoto": "VariableID:8:1793",
+      "userPhoto": "VariableID:8:1794",
+      "avatarTarget": "VariableID:8:1795",
+      "iconCaller": "VariableID:8:1796",
+      "daySelected0": "VariableID:8:2096",
+      "daySelected1": "VariableID:8:2097",
+      "daySelected2": "VariableID:8:2098",
+      "daySelected3": "VariableID:8:2099",
+      "daySelected4": "VariableID:8:2100"
+    },
+    "controlCount": 297,
+    "bindings": 299,
+    "flows": 4
+  },
+  "coverFlags": {
+    "preview_normal": "VariableID:10:1378",
+    "preview_rotated": "VariableID:10:1379",
+    "preview_adjusted": "VariableID:10:1380",
+    "applied_normal": "VariableID:10:1381",
+    "applied_rotated": "VariableID:10:1382",
+    "applied_adjusted": "VariableID:10:1383"
+  },
+  "tripVariables": {
+    "tripMeta": "VariableID:14:1367",
+    "dayTheme": "VariableID:14:1368",
+    "dayStats": "VariableID:14:1369",
+    "assessmentTitle": "VariableID:14:1370",
+    "fourDayTrip": "VariableID:14:1371",
+    "isHangzhou": "VariableID:14:1372",
+    "itemName1": "VariableID:14:1373",
+    "itemName2": "VariableID:14:1374",
+    "itemName3": "VariableID:14:1375",
+    "itemLocation1": "VariableID:14:1376",
+    "itemLocation2": "VariableID:14:1377",
+    "itemLocation3": "VariableID:14:1378",
+    "itemTime1": "VariableID:14:1379",
+    "itemTime2": "VariableID:14:1380",
+    "itemTime3": "VariableID:14:1381",
+    "itemDuration1": "VariableID:14:1382",
+    "itemDuration2": "VariableID:14:1383",
+    "itemDuration3": "VariableID:14:1384"
+  },
+  "specs": {
+    "pageId": "11:1362",
+    "specIds": [
+      "11:1363",
+      "11:1528"
+    ],
+    "createdNodeIds": [
+      "11:1362",
+      "11:1363",
+      "11:1528"
+    ],
+    "designChars": 5237,
+    "navigationChars": 20176
+  },
+  "verificationFile": "verification.json",
+  "customVariables": {
+    "iconTarget": "VariableID:20:1363",
+    "customTarget": "VariableID:20:1364",
+    "customDraftName": "VariableID:20:1365",
+    "customDraftValue": "VariableID:20:1366",
+    "activityWaves": "VariableID:20:1367",
+    "activity_ticket": "VariableID:20:1368",
+    "activity_calendar": "VariableID:20:1369",
+    "activity_food": "VariableID:20:1370",
+    "activity_file": "VariableID:20:1371",
+    "first_ticket": "VariableID:20:1372",
+    "first_calendar": "VariableID:20:1373",
+    "first_food": "VariableID:20:1374",
+    "first_file": "VariableID:20:1375",
+    "second_ticket": "VariableID:20:1376",
+    "second_calendar": "VariableID:20:1377",
+    "second_food": "VariableID:20:1378",
+    "second_file": "VariableID:20:1379"
+  },
+  "prototypeRouting": "Independent conditional actions are used for three or more routes; nested and multi-block branches are not supported reliably by the connected Figma runtime.",
+  "backgroundGestures": [
+    "D_EDIT.blank: non-interactive page background",
+    "A_CUSTOM.done: visible button and non-interactive page background"
+  ]
+}

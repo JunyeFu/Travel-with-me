@@ -1,0 +1,83 @@
+{
+  "fields": [
+    {
+      "id": "74:2474",
+      "widthDp": 328.000000580596,
+      "textWidthDp": 296.000001161192,
+      "fits": true
+    },
+    {
+      "id": "74:2479",
+      "widthDp": 328.000000580596,
+      "textWidthDp": 296.000001161192,
+      "fits": true
+    },
+    {
+      "id": "74:2485",
+      "widthDp": 328.000000580596,
+      "textWidthDp": 296.000001161192,
+      "fits": true
+    }
+  ],
+  "details": [
+    {
+      "key": "D_EDIT",
+      "addVisible": true
+    },
+    {
+      "key": "D_SHOW",
+      "addVisible": true
+    }
+  ],
+  "focus": [
+    {
+      "key": "D_EDIT",
+      "id": "83:2481",
+      "strokeDp": 1.9999997595969616,
+      "radiusDp": 11.999998965813345,
+      "textAbove": true
+    },
+    {
+      "key": "A_CUSTOM",
+      "id": "83:2475",
+      "strokeDp": 1.9999999637127488,
+      "radiusDp": 11.999999782276493,
+      "textAbove": true
+    },
+    {
+      "key": "A_TEXT",
+      "id": "83:2476",
+      "strokeDp": 1.9999999637127488,
+      "radiusDp": 11.999999782276493,
+      "textAbove": true
+    },
+    {
+      "key": "A_NAME",
+      "id": "83:2477",
+      "strokeDp": 1.9999999637127488,
+      "radiusDp": 11.999999782276493,
+      "textAbove": true
+    },
+    {
+      "key": "A_KEY",
+      "id": "83:2478",
+      "strokeDp": 1.9999999637127488,
+      "radiusDp": 11.999999782276493,
+      "textAbove": true
+    },
+    {
+      "key": "A_COMPOSE",
+      "id": "83:2479",
+      "strokeDp": 1.9999999637127488,
+      "radiusDp": 11.999999782276493,
+      "textAbove": true
+    },
+    {
+      "key": "A_HISTORY_SEARCH",
+      "id": "83:2480",
+      "strokeDp": 1.9999999637127488,
+      "radiusDp": 17.999999673414738,
+      "textAbove": true
+    }
+  ]
+}

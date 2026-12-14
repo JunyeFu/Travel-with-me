@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-15",
+  "scope": "Design and development planning, not APK implementation",
+  "reference": "reference.jpg",
+  "targetCollection": "../安卓前端",
+  "expectedCurrentImageCount": 14,
+  "canvas": {
+    "width": 841,
+    "height": 1870
+  },
+  "selection": [
+    {
+      "file": "01-行程首页.png",
+      "role": "replace-current",
+      "visuallyInspected": true,
+      "width": 841,
+      "height": 1870,
+      "currentFile": "../安卓前端/01-行程首页.png"
+    },
+    {
+      "file": "11-封面-旋转裁剪.png",
+      "role": "new-child-page",
+      "visuallyInspected": true,
+      "width": 841,
+      "height": 1870,
+      "currentFile": "../安卓前端/11-封面-旋转裁剪.png"
+    },
+    {
+      "file": "12-封面-效果预览.png",
+      "role": "new-child-page",
+      "visuallyInspected": true,
+      "width": 841,
+      "height": 1870,
+      "currentFile": "../安卓前端/12-封面-效果预览.png"
+    }
+  ],
+  "coverCrop": {
+    "aspectWidth": 18,
+    "aspectHeight": 7,
+    "approxReferenceRatio": 2.58,
+    "referencePhotoBoundsApprox": {
+      "x": 26,
+      "y": 167,
+      "width": 789,
+      "height": 306
+    },
+    "layoutRule": "coverHeight = availableCoverWidth * 7 / 18;128dp is only the nominal360dp-wide layout reference",
+    "maxOutputPixels": {
+      "width": 1440,
+      "height": 560
+    },
+    "pan": true,
+    "pinchZoom": true,
+    "rotation90": true,
+    "fineRotationDegrees": {
+      "min": -45,
+      "max": 45
+    },
+    "reset": true,
+    "sourceImageUnchanged": true,
+    "applyAfterPreview": true,
+    "photoLocalOnly": true,
+    "avatarAspectUnchanged": "1:1"
+  },
+  "interactions": {
+    "existingCover": "Tap 更换封面 or photo area outside functional overlays to launch system photo picker.",
+    "noCover": "Use 上传封面 entry in empty cover slot.",
+    "crop": "Fixed18:7 level frame; move/zoom/rotate image beneath it; frame must stay filled, no stretching.",
+    "preview": "Show actual title, metadata and 时间评估 overlay separately; 重新调整 returns to same draft.",
+    "apply": "Only 应用封面 persists derived asset and trip reference; failure/cancel preserves previous cover.",
+    "agent": "Agent uses same picker/crop/preview/apply service and waits for user photo/preview actions."
+  },
+  "review": {
+    "homeFourTabsPreserved": true,
+    "timeAssessmentPillPreserved": true,
+    "cropShowsRotation90AndAngle": true,
+    "previewShowsReAdjustAndApply": true,
+    "noProgrammaticStretchCropOrResample": true,
+    "pixelExactInternalControls": false
+  },
+  "nativePlan": {
+    "picker": "Android PickVisualMedia / system picker",
+    "cropCandidate": "Yalantis uCrop2.2.11, adoption pending current compileSdk35/AGP8.7/minSdk26 compatibility validation; no dependency installed"
+  },
+  "planningDocuments": [
+    "../../docs/design/cover-upload-crop.md",
+    "../../docs/product/android-feature-list.md",
+    "../../docs/product/explore-agent-plan.md",
+    "../../docs/product/kotlin-native-migration-plan.md",
+    "../../TODO.md"
+  ],
+  "runtimeChanges": false,
+  "collectionState": "integrated",
+  "independentReview": "library-review.md"
+}

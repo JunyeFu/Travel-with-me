@@ -1,0 +1,613 @@
+{
+  "reviewDate": "2026-11-15",
+  "scope": "AI预览逐张目视审查；通过后才进入Figma复刻",
+  "reviews": [
+    {
+      "id": "A_HISTORY",
+      "file": "ai-previews/A_HISTORY.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一顶栏标题、搜索及今天/昨天/过去7天分组清楚",
+        "会话以标题与预览的列表呈现，具有更多操作，未使用大药丸按钮拼页",
+        "暖纸白、暖灰及陶土橙延续；未见重复大小标题或AI/原型/实现解释小字",
+        "修订后昨天19:42、过去7天11月13日/11月10日均已目视确认，五条会话时间信息完整"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "日期/时间置于更多图标左侧并统一对齐，不能挤压标题和预览。",
+        "预览图尺寸仅用于视觉参考；Figma须按841×1870原生排版，正文16sp、辅助14sp，不直接拉伸。"
+      ]
+    },
+    {
+      "id": "A_SETTINGS",
+      "file": "ai-previews/A_SETTINGS.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "行程设置只有一个页面标题；行程名是身份信息，不算重复页面标题",
+        "更换封面/行程名称/当天安排/分享行程为清楚的设置行，探索分组与助手设置独立",
+        "未出现实现解释、原型说明或无意义小字",
+        "修订后已去除照片，顶部为紧凑纯文字身份卡，不再违反封面18:7比例"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "保留纯文字身份卡，不在复刻时重新引入不符合18:7的照片封面。"
+      ]
+    },
+    {
+      "id": "A_PHOTO",
+      "file": "ai-previews/A_PHOTO.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一标题、两列照片、照片下方天坛/水岸标签、角落选择圈明确",
+        "照片主导页面，无重复标题或说明小字；照片选择器允许展示原图比例"
+      ],
+      "requiredChanges": [],
+      "photoAssetRegions": [
+        {
+          "name": "天坛",
+          "bbox": { "x": 26, "y": 250, "width": 427, "height": 536 }
+        },
+        {
+          "name": "水岸",
+          "bbox": { "x": 476, "y": 250, "width": 428, "height": 536 }
+        }
+      ],
+      "implementationNotes": [
+        "bbox为当前928×1695预览的零基像素坐标，已避开选择圈、文字与圆角边界，是纯照片安全局部，不是完整原始照片。",
+        "Figma按841×1870重新排版；照片标签正文16sp，选择控件重建，照片作为独立资产。"
+      ]
+    },
+    {
+      "id": "A_ICONS",
+      "file": "ai-previews/A_ICONS.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一选择图标标题，门票/预约/餐饮/备注四宫格各有可辨图形与名称",
+        "预约选中态由陶土橙描边与勾共同表达，未以大药丸菜单替代图标库",
+        "无重复标题、无内部说明或无意义小字"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "Figma按841×1870原生排版，顶栏20sp、标签16sp；图标与选择勾需独立可编辑，四格整体均可点击。"
+      ]
+    },
+    {
+      "id": "A_CUSTOM",
+      "file": "ai-previews/A_CUSTOM.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一顶栏与完成操作明确，亮马河漫步是地点上下文而非重复页面标题",
+        "名称/内容为两个独立输入框，内容焦点与底部键盘可辨，无内部说明小字",
+        "修订后选中日历已是独立图标选择块，错误日期与下拉箭头均已去除"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "图标选择块仅用于打开图标库，不附加日期语义；Figma实际点击区域至少48dp。"
+      ]
+    },
+    {
+      "id": "A_TEXT",
+      "file": "ai-previews/A_TEXT.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一编辑名称顶栏与右上完成操作清楚",
+        "活动名称标签、真实值亮马河漫步、聚焦描边和光标明确，键盘独立位于底部",
+        "无重复大标题、填入示例按钮或输入教程等多余文案"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "Figma按841×1870原生布局，正文16sp、字段标签14sp；键盘展示仅为设计状态，原生开发调用系统输入法。"
+      ]
+    },
+    {
+      "id": "A_SEARCH",
+      "file": "ai-previews/A_SEARCH.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一搜索地点标题、搜索值亮马河、地点名/地址/距离结果层级清楚",
+        "结果为列表行，地图作为内容预览，未出现重复标题或内部说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "搜索框清除X是可见功能控件，Figma复刻须绑定真实清空输入并更新结果状态，不保留死按钮。",
+        "视觉通过不代表地图地理准确性、定位或搜索API已经验收。"
+      ]
+    },
+    {
+      "id": "A_TIME",
+      "file": "ai-previews/A_TIME.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一日期与时间标题、Day 3字段、开始/结束两列滚轮与当前09:15/10:45选中态清楚",
+        "底部确认操作突出，无额外日期、教程或机制说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "下部低对比山水仅为非功能装饰，不影响操作辨识；Figma复刻明确省略，保留纸白留白，不新增素材需求。",
+        "滚轮选中值可大于正文，邻值和标签保持可读；按841×1870原生布局，不拉伸预览。"
+      ]
+    },
+    {
+      "id": "A_APPOINTMENT",
+      "file": "ai-previews/A_APPOINTMENT.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一预约与固定时间顶栏，固定到达时间开关开启态清楚",
+        "到达时间09:15与底部保存层级直接，无重复标题或解释小字"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "到达时间行的chevron须绑定A_APPOINTMENT.time→A_TIME，并在返回后更新到达时间，不能保留死入口。",
+        "视觉通过仅覆盖当前开启态；开关与保存的实际行为由父Agent复刻并验证。"
+      ]
+    },
+    {
+      "id": "A_DAY",
+      "file": "ai-previews/A_DAY.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一当天安排顶栏、Day 3分组、出发08:30/目标结束20:00两字段与确认安排功能结构清楚",
+        "无重复页面标题、未计划日期或内部说明文案"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "顶部水乡照片是AI擅自添加的非功能装饰，批准范围明确不含该照片；复刻时整块省略，Day 3及时间字段顺次上移，不需要重生或寻找/提取照片素材。",
+        "保留两行chevron的实际时间编辑入口；按841×1870原生排版，正文16sp、Day 3辅助14sp。"
+      ]
+    },
+    {
+      "id": "A_TRANSPORT",
+      "file": "ai-previews/A_TRANSPORT.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一确认交通顶栏，两段路线的起终点与选项分组清楚",
+        "第一段打车35分钟/步行1小时20分钟、第二段步行12分钟/打车5分钟有独立单选圆点，当前选中态可辨",
+        "确认并评估为明确主操作，无重复标题或实现解释"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "四个交通选项均需真实独立选择绑定，每段单选，不能仅让初始选中项可点击；确认后将两段选择与时长带入评估。",
+        "本次仅为视觉批准，不代表交通估时已经通过地图API验证。"
+      ]
+    },
+    {
+      "id": "A_RESULT",
+      "file": "ai-previews/A_RESULT.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一时间评估标题，状态/预计结束/目标结束/余量及三个动作层级清楚",
+        "19:20至20:00差40分钟，该顶部指标关系正确",
+        "修订后已去除装饰照片与五个矛盾时长，明细仅呈现地点停留已安排/交通已确认/机动时间已预留三类状态"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "本次批准当前35/12分钟基准的可见结果；交通选择变化时结束时刻、余量和充裕/超时状态必须共同更新。差量计算规则写设计方案，不印到产品页。",
+        "三类定性状态不构成全日耗时核验；真实评估算法仍需原生开发验证。"
+      ]
+    },
+    {
+      "id": "A_NAV",
+      "file": "ai-previews/A_NAV.png",
+      "status": "PASS",
+      "revision": "高德整天路线专用入口；覆盖已停用的软件选择器",
+      "visuallyInspected": true,
+      "passed": [
+        "单一高德路线面板标题，Day 3·朝阳水岸及三站路线清楚",
+        "在高德查看路线主操作、当天逐站导航与取消层级明确，未再保留高德/百度选择器",
+        "无机制解释、重复大标题或单点内部假导航说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖面板；AI北京旅行5天4晚/Day5背景排除，用正确M02可编辑地图背景并阻断交互。",
+        "本页为整天路线独立入口，单点导航按钮直接绑定外部高德URL，不经过本面板。",
+        "在高德查看路线需真实外部URL绑定，逐站导航进入既有队列；路线数据来自当前所选天，不固定为AI三站。"
+      ]
+    },
+    {
+      "id": "A_HANDOFF",
+      "file": "ai-previews/A_HANDOFF.png",
+      "status": "PASS",
+      "revision": "未安装高德恢复页；覆盖旧准备出发内部页",
+      "visuallyInspected": true,
+      "passed": [
+        "单一打开高德地图顶栏，未安装高德地图是必要恢复状态",
+        "亮马河漫步目的地、安装高德地图与返回地图两个动作清楚，无APP内部假导航或机制解释"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "目的地行chevron为AI擅加，明确排除批准复刻范围，目的地仅只读上下文。",
+        "仅未安装/无法解析高德应用时进入恢复页；正常单点按钮直接交接外部高德，安装动作需真实商店/安装来源绑定。"
+      ]
+    },
+    {
+      "id": "A_DAYNAV",
+      "file": "ai-previews/A_DAYNAV.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一当天导航顶栏，Day 3·1/3与进度条、当前地点及后续两站的层级清楚",
+        "开始导航/已到达下一站/结束导航三个动作主次明确，无内部说明小字"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "三个队列节点末尾的chevron是AI擅自添加，明确不在批准复刻范围；复刻时全部省略，节点保持只读，不新增详情跳转。",
+        "开始/下一站/结束绑定真实状态；下一站需同步当前高亮、站序和进度，末站结束另有真实状态。"
+      ]
+    },
+    {
+      "id": "A_MENU",
+      "file": "ai-previews/A_MENU.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "底部面板以亮马河漫步为单一标题，查看详情/编辑活动/在后面添加活动/取消结构清楚",
+        "三行chevron均对应计划中的真实跳转，无额外无计划箭头或解释小字"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖面板；AI背景行程与09:00/11:00/15:00/19:00内容均不复刻，使用原有正确H01可编辑页面加遮罩，背景阻断交互。",
+        "在后面添加活动须保留当前活动与插入位置上下文。"
+      ]
+    },
+    {
+      "id": "A_ADD",
+      "file": "ai-previews/A_ADD.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一添加活动面板标题，搜索地点/手动添加/交给随行三条入口与取消清楚",
+        "各行图标与chevron对应已计划入口，未新增功能按钮或机制解释"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖面板；京都4日行程等AI背景全部排除，复刻背景用原有正确H01可编辑页面并阻断交互。",
+        "交给随行对应既有A_ADD.agent，合同文案与当前助手名称保持一致，不新增第二个Agent入口。"
+      ]
+    },
+    {
+      "id": "A_TRIPMENU",
+      "file": "ai-previews/A_TRIPMENU.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "面板以五一北京行程为单一标题，打开行程/重命名/更换封面/分享行程四行与取消清楚",
+        "四行chevron均对应既有计划操作，无无需求新入口或内部说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖面板；背景‘行程更多’顶栏、空白缩略图和AI列表不复刻，使用原有正确L06可编辑行程库页面加遮罩。",
+        "各操作保留所选行程上下文；重命名进入行程名编辑，不写入活动名称。"
+      ]
+    },
+    {
+      "id": "A_NEW",
+      "file": "ai-previews/A_NEW.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一新建行程顶栏，城市北京是普通上下文，行程名/天数两字段与创建行程主操作清楚",
+        "只有计划中的行程天数chevron，无重复大标题、未计划日期或多余解释"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "行程名称需真实可编辑，天数chevron需真实选择绑定；创建使用当前字段值，不固定为初始值。"
+      ]
+    },
+    {
+      "id": "A_IMPORT",
+      "file": "ai-previews/A_IMPORT.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一导入行程顶栏，对话创建/粘贴行程两个平静白色选项层级清楚",
+        "图标与箭头分别对应计划入口，无教程、重复大标题或内部解释"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "两项需分别绑定对话创建与行程文本粘贴流程。"
+      ]
+    },
+    {
+      "id": "A_ADJUST",
+      "file": "ai-previews/A_ADJUST.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一调整草稿顶栏，封面编辑入口、行程身份与四日概要层级清楚",
+        "休息偏好复选框、确认创建/继续对话主次明确，无原型状态解释"
+      ],
+      "requiredChanges": [],
+      "photoAssetRegions": [
+        {
+          "name": "天坛封面安全局部",
+          "bbox": { "x": 32, "y": 180, "width": 756, "height": 294 }
+        }
+      ],
+      "implementationNotes": [
+        "AI封面框约884×320，存在几何近似；批准以既有18:7合同为准，复刻使用固定18:7容器与照片裁剪，不能拉伸。",
+        "bbox为928×1695预览的零基像素坐标，纯照片局部，避开右下编辑按钮并符合18:7；编辑按钮独立重建。",
+        "四个逐日chevron为AI擅自添加，明确排除批准范围；复刻全部去掉，四日概要只读，不新增详情跳转。"
+      ]
+    },
+    {
+      "id": "A_ATTACH",
+      "file": "ai-previews/A_ATTACH.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "面板单一添加内容标题，照片/行程文本两格与取消操作清楚",
+        "图标与名称主导面板，无系统机制或附件教程说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖面板；AI背景‘旅行顾问’及日本旅行对话不复刻，使用原有正确C07可编辑页面并阻断背景交互。"
+      ]
+    },
+    {
+      "id": "A_COMPOSE",
+      "file": "ai-previews/A_COMPOSE.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一探索顶栏，随行对话、两项建议和真实输入‘帮我安排北京四天’清楚",
+        "发送箭头位于输入框旁，键盘状态不显示根底栏，无重复页面标题或解释段落"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "新增可见发送箭头的真实绑定，进入创建四日行程流程，与当前输入文义一致，不能误走评估导出。",
+        "键盘区系统图标归OS输入法，不计App功能控件；原生使用系统键盘，Figma仅展示该输入状态。"
+      ]
+    },
+    {
+      "id": "A_EXPORT",
+      "file": "ai-previews/A_EXPORT.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一长图预览顶栏，文档内行程身份、路线地图与六项时间清单层级清楚",
+        "酒店08:30、水岸09:15—10:45、午餐11:00—12:00及后三项时间符合方案，无明显前后冲突",
+        "固定底栏保存图片/分享动作明确，无教程或内部机制解释"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "顶部河岸照片为AI擅加的非功能装饰，明确排除批准复刻范围；省略并让文档标题/地图上移，不新增照片素材。",
+        "文档预览可滚动，底栏固定；地图与时间清单作为导出内容，按钮和App顶栏不进入导出图片。"
+      ]
+    },
+    {
+      "id": "A_SAVED",
+      "file": "ai-previews/A_SAVED.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "前面板以绿色勾与单一已保存到相册状态明确表达成功",
+        "文件名北京行程Day3.png、返回会话与右上关闭X清楚，无重复结果顶栏"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖前面板；旅游代理/正在保存等AI背景对话不复刻，改用正确R08可编辑背景并阻断交互。",
+        "关闭X与返回会话须各有真实绑定，文件信息块只读。"
+      ]
+    },
+    {
+      "id": "A_SHARE",
+      "file": "ai-previews/A_SHARE.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "分享面板只有一个分享行程标题，文件信息/复制分享信息/完成层级清楚",
+        "未出现系统分享重复顶栏或AI/原型说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖面板；AI背景Day3天坛/前门/故宫列表不复刻，使用当前真实来源页面加遮罩。",
+        "文件行chevron明确排除，文件块只读；复制是即时动作，其chevron也省略，避免暗示无计划子页。",
+        "复制需真实写入当前分享信息并反馈结果；完成与back/关闭均需真实收起绑定，不新增无需求文件详情页。"
+      ]
+    },
+    {
+      "id": "A_AVATAR",
+      "file": "ai-previews/A_AVATAR.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一更换头像顶栏，圆形照片预览无文字烘焙",
+        "设为助手头像/设为我的头像两个目标动作清楚，无重复标题或教程"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "复刻使用严格1:1圆形图像容器，可复用已批准A_PHOTO天坛纯照片资产，不需抽取这张圆形UI图或新增素材。",
+        "两个动作分别更新助手/用户头像，不能共用写入目标。"
+      ]
+    },
+    {
+      "id": "A_NAME",
+      "file": "ai-previews/A_NAME.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一名字顶栏与保存动作，助手名字随行/我的名字小林两个独立字段清楚",
+        "当前我的名字焦点、光标和键盘可辨，无预设示例按钮或身份说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "保存使用两个当前字段值；助手名和用户名写入目标分别保留。键盘区按OS输入法处理。"
+      ]
+    },
+    {
+      "id": "A_KEY",
+      "file": "ai-previews/A_KEY.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一API Key顶栏、DeepSeek服务上下文与保存动作清楚",
+        "密码字段仅显示遮蔽圆点、焦点光标与粘贴入口，没有可见真实密钥或内部说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "字段与粘贴可作为同一A_KEY.example交互key的两处绑定；字段聚焦/输入与粘贴操作须有各自真实表现，不暴露实际密钥。",
+        "键盘与系统导航栏属于OS，不新增App功能控件；本次未读写或验证任何真实凭据。"
+      ]
+    },
+    {
+      "id": "A_MODEL",
+      "file": "ai-previews/A_MODEL.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一模型顶栏，一条deepseek-flash列表项与陶土橙选中勾清楚",
+        "其余纸白留白，无重复大标题、预览示例或兼容性解释"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "deepseek-flash沿用既有字段；本次仅视觉批准，不代表模型名称或API可用性已经核验。"
+      ]
+    },
+    {
+      "id": "A_HISTORY_SEARCH",
+      "file": "ai-previews/A_HISTORY_SEARCH.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一搜索会话顶栏、查询北京、搜索结果分组与单条结果层级清楚",
+        "北京四日慢旅行的预览与14:28时间同已批准历史页一致，结果箭头对应打开会话",
+        "输入光标、清除X与键盘清楚，无重复标题或使用教程"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "清除X需清空当前查询与对应筛选结果；结果点击保留所选会话上下文。键盘候选词为OS内容，不计App控件。"
+      ]
+    },
+    {
+      "id": "A_HISTORY_MENU",
+      "file": "ai-previews/A_HISTORY_MENU.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "面板以北京四日慢旅行为单一标题，置顶/重命名/红色删除与取消清楚",
+        "删除有图标与文字区分，无额外无计划箭头或内部机制说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖前面板；旅行代理人标题与旧会话列表背景不复刻，使用已复刻A_HISTORY并阻断背景交互。",
+        "所有操作绑定当前所选会话；重命名编辑会话标题，不写入行程名/活动名/个人名，置顶后列表与状态同步。"
+      ]
+    },
+    {
+      "id": "A_HISTORY_DELETE",
+      "file": "ai-previews/A_HISTORY_DELETE.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一删除会话确认标题、所选北京四日慢旅行名称、必要删除后果文案清楚",
+        "取消与红色删除并列明确，无重复顶栏或实现说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖确认框；AI旧列表与历史会话顶栏不复刻，背景使用已复刻A_HISTORY。",
+        "本轮确认仅改变设计原型变量与可见列表，不删除项目文件或真实用户数据；取消保持当前会话不变，确认只影响当前所选会话。"
+      ]
+    },
+    {
+      "id": "A_DEFAULTNAV",
+      "file": "ai-previews/A_DEFAULTNAV.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一高德导航设置顶栏，导航应用高德地图为只读固定信息，无软件选择器",
+        "默认出行方式的驾车/步行/骑行三项单选与当前驾车选中态清楚，无重复标题或解释小字"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "三项出行方式分别绑定真实独立单选状态，并影响外部高德预输入；固定导航应用行不设选择跳转。",
+        "旧每次询问/百度等控件与文案在方案/合同同步替换，不能沿用旧软件选择语义。"
+      ]
+    },
+    {
+      "id": "A_TEST",
+      "file": "ai-previews/A_TEST.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一连接测试顶栏，绿色成功图标/连接成功状态/DeepSeek服务与完成动作清楚",
+        "无重复测试结果大标题、示例说明或无意义小字"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "当前仅连接成功的设计状态，未进行联网/API实测；开发后成功状态只能由真实请求结果驱动。"
+      ]
+    },
+    {
+      "id": "A_SDK",
+      "file": "ai-previews/A_SDK.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一应用绑定信息顶栏，包名me.travel.journal与签名指纹未生成两行清楚",
+        "返回服务配置操作明确，无重复大标题、凭据内容或无意义技术解释段落"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "包名采用父Agent已从代码确认的值；未生成是当前签名展示状态，不伪造指纹，真实构建信息由原生开发提供。"
+      ]
+    },
+    {
+      "id": "A_ROTATED",
+      "file": "ai-previews/A_ROTATED.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一裁剪封面顶栏，照片90°方向变化、裁剪网格及遮罩状态可辨",
+        "0°细调状态、旋转90°、18:7、缩放滑杆、重置与预览封面结构清楚"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "AI裁剪框几何近似只作视觉参考；Figma固定18:7框，独立照片按变换裁剪，不直接拉伸。",
+        "缩放两端+/-符号按钮明确省略，仅保留可操作滑杆，避免增加同义点击控件。",
+        "照片复用已批准纯照片资产，不从带网格、遮罩或手柄的整张UI抽图。角度/缩放/旋转/重置/预览均需真实状态绑定。"
+      ]
+    },
+    {
+      "id": "A_ADJUSTED",
+      "file": "ai-previews/A_ADJUSTED.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "单一裁剪封面顶栏，照片倾斜状态与-8°读数、角度刻度对应清楚",
+        "缩放、18:7比例、旋转90°、重置与预览封面层级清楚，无教程或机制说明"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "Figma严格18:7裁剪框，照片独立旋转-8°并保持裁剪区有图，不拉伸AI位图或烘焙控件。",
+        "复用已批准照片资产；连续角度/缩放/90°旋转/重置/预览需实际绑定，18:7仅为固定比例显示。"
+      ]
+    },
+    {
+      "id": "M02_ROUTE",
+      "file": "ai-previews/M02_ROUTE.png",
+      "status": "PASS",
+      "visuallyInspected": true,
+      "passed": [
+        "顶栏齿轮左侧路线文字按钮清楚，陶土橙表达可操作性，与标题及齿轮有明确间隔"
+      ],
+      "requiredChanges": [],
+      "implementationNotes": [
+        "批准仅覆盖新增路线按钮；AI地图、卡片、时间和底栏等其余内容不复刻，保留原M02可编辑内容。",
+        "M02.routes绑定整天高德路线入口；卡片打开导航保持直接外部高德URL，二者不可混用。",
+        "在既有M02上修改并替换对应主图，不新增第53个页面；按钮点击区域至少48dp。"
+      ]
+    }
+  ]
+}

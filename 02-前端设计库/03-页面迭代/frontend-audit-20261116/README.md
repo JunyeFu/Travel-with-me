@@ -1,8 +1,8 @@
 # 前端信息量与格式整改 · 2026-11-16
 
-当前交付为原Figma内的52页可编辑设计，14主＋38配套，321控件键、336绑定、44条反应图模拟。当前中央图集在[安卓前端](../安卓前端/README.md)。
+当前交付为原Figma内的52页可编辑设计，14主＋38配套，321控件键、336绑定、44条反应图模拟。当前中央图集在[安卓前端](../../01-安卓前端/README.md)。
 
-- [正式评估与52页表](../../docs/design/android-layout-typography-audit.md)
+- [正式评估与52页表](../../../06-设计与技术依据/docs/design/android-layout-typography-audit.md)
 - [先审后改方案](implementation-plan.md)
 - [主14独立复查](main-review.md)／[配套38独立复查](aux-after-review.md)
 - [中央库与开发控制复核](library-review.md)

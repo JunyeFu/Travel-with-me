@@ -1,0 +1,354 @@
+[
+  {
+    "id": "A_HISTORY",
+    "prompt": "Precise-object-edit. Edit this supplied conversation-history UI image in exactly THREE metadata positions. Keep all composition, font sizes, palette, conversation titles, previews, icons, search, single topbar and empty space unchanged. In the 昨天 group replace the right-hand duplicate 昨天 timestamp with 19:42. In 过去7天, add 11月13日 as right-aligned readable timestamp for 周末去哪里, and add 11月10日 for 旅行物品清单. Match the existing 14:28/10:16 timestamp font, colour and size. Keep each three-dot menu to the right of its timestamp and don't overlap any text. Do not add any explanatory text, subtitle or duplicate large title. Preserve natural aspect ratio and edge-to-edge app canvas. Output one complete corrected screen.",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-322d6b8e-d890-4449-83f8-8f5c6ea184dd.png",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_HISTORY.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_SETTINGS",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A compact trip identity card 五一北京行程 / 北京 · 4天, then flat rows with leading line icons and right chevrons: 更换封面, 行程名称, 当天安排, 分享行程. A separated section 探索 with row 助手设置. No giant pills and no introductory paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas.",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-d5a4e835-2032-4914-b2b4-912357ad5514.png",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_SETTINGS.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_PHOTO",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A natural photo picker. Two large 2-column photo tiles: Temple of Heaven photograph and a riverside photograph, each with a small corner selection circle and below-photo labels 天坛 / 水岸. Top back arrow and title 选择封面. Photos dominate, no sample/implementation text, no duplicate gallery heading. The whole tiles are tappable. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas.",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-067d0597-4740-46da-babb-d140f78fb14f.png",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_PHOTO.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_ICONS",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A 2×2 spacious icon selection grid, each tile approximately 132dp square: 门票 with outlined ticket, 预约 with outlined calendar, 餐饮 with fork and knife, 备注 with outlined file. Warm pale tile surfaces, selected calendar has terracotta border and small tick. Single topbar 选择图标, no separate huge heading, no explanatory copy. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas.",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-9f2843c6-7569-493e-a005-31d2aceb48fb.png",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_ICONS.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_CUSTOM",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 自定义信息 and right text action 完成. A compact location context row with waves icon and 亮马河漫步. One selected calendar icon and two independent labeled inputs 名称 with 预约, 内容 with 无需预约. Inputs readable 16sp, labels14sp. Android keyboard at bottom with generous readable keys. No explanatory paragraph, no giant sample text or special demo buttons. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_CUSTOM.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-6d03d311-c19e-43f8-b755-04eeff121417.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_TEXT",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar back arrow, 编辑名称 and right text action 完成. One large outlined field labeled 活动名称, value 亮马河漫步, caret active. Android keyboard at bottom. Spacious blank paper between field and keyboard. No second headline, no Fill example button or input tutorial. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_TEXT.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-e595f0f0-bdab-418b-ac2e-002fc0fb6d50.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_SEARCH",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 搜索地点 with back. Below a search input with search icon, value 亮马河. Results show one clear flat row with pin icon, primary name 亮马河国际风情水岸, address 朝阳公园路6号蓝色港湾 and trailing 250m; body16sp, address14sp. Subtle divider, no oversized button or paragraph. Small river map preview may sit below the result as content. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_SEARCH.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-f015e646-c4dd-4cc9-86e6-729d93ccbcd2.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_TIME",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 日期与时间. A date field 日期 / Day 3. Two side-by-side time selectors labeled 开始 and 结束 with large selected 09:15 and10:45, adjacent subtle wheel values above and below, not a list of big text buttons. Fixed primary 确认 button near bottom. No explanatory subtitle. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_TIME.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-aecd5108-3f06-42f7-a802-a99371d108f4.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_SETTINGS",
+    "prompt": "Precise-object-edit of this supplied Android settings screen. Replace ONLY the oversized Temple photo hero at top with a compact plain paper-white identity card containing 五一北京行程 (bold readable18sp) and 北京 · 4天 (14sp). The identity card has no photograph, no flowers, no illustration, no cover image, height about80dp. Move the existing settings list and 探索 section upward to follow with normal20dp gaps, avoiding the removed-photo blank gap. Preserve single topbar 行程设置, back arrow, all existing five rows with their icons and chevrons, palette and typography. Do not add duplicate page heading, explanations or small captions. Keep complete portrait canvas unchanged.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_SETTINGS.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-199697e5-322b-4a5b-9ce5-bd5c52352966.png",
+    "method": "built-in image_gen edit",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_CUSTOM",
+    "prompt": "Precise-object-edit of this supplied custom-information editor. Remove the ENTIRE erroneous date row containing 2025年6月15日（周日）, its long background and dropdown arrow. In that area put only a compact standalone square calendar ICON selection tile, approximately40dp×40dp, pale warm background, no date text and no dropdown. This selects an icon, it is NOT a date picker. Keep the two independent editable fields 名称=预约 and 内容=无需预约, active caret, topbar 自定义信息 with 完成, location context 亮马河漫步 and native keyboard unchanged. No actual date anywhere, no introductory paragraph, no duplicate heading. Preserve all other styling and full portrait canvas.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_CUSTOM.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-6a021bf6-ecec-4573-8a3a-b4d67d96973f.png",
+    "method": "built-in image_gen edit",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_APPOINTMENT",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 预约与固定时间 only. A clean switch row 固定到达时间 with switch ON terracotta. A white settings row 到达时间 with 09:15 at right. One primary 保存 button near bottom. No large duplicate heading or instructions; readable 16sp rows. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_APPOINTMENT.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-49981711-1eb8-49fb-b225-abe3c49b5253.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_DAY",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 当天安排 only. A muted Day 3 section label14sp. Two large settings fields: 出发时间 / 08:30 with clock, 目标结束 /20:00 with clock. Trailing chevrons. Primary 确认安排 near bottom. No second heading or tutorial. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_DAY.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-f82ff421-d8bc-4402-a42b-c86929f35ca0.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_TRANSPORT",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 确认交通 only. Day 3 label14sp. Two route panels: 从酒店出发 → 亮马河漫步 with car icon and selected option 打车 / 约35分钟; 亮马河漫步 → 蓝色港湾午餐 with walk icon and selected option 步行 / 约12分钟. Modest choice circles, not full-page pill menu. Primary 确认并评估 at bottom. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_TRANSPORT.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-34b1ada0-f733-4b36-86c5-77e5dd0ac551.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_RESULT",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 时间评估 only. Green status 时间充裕, large metric 19:20 with meaningful label 预计结束. Two equal metrics 目标结束20:00 and 可用余量40分钟. A compact simple timeline with 地点停留 / 交通 / 机动时间. Primary 查看日程, secondary 优化安排, modest text 返回评估总览. No repeated 时间评估 big heading or any demo/AI/tool explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_RESULT.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-a25df691-2b6e-4909-b0b0-abbd0f431b38.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_RESULT",
+    "prompt": "Precisely correct this Android assessment screen. REMOVE the decorative water-town photograph at top. REMOVE ALL invented numeric durations in the detail list (2小时30分钟,50分钟,3小时,30分钟,40分钟). Replace that five-row list with exactly THREE flat readable rows: 地点停留 — 已安排, 交通 — 已确认, 机动时间 — 已预留, each with a matching pin/car/clock icon. Do not show any duration number in this detail list. Keep topbar 时间评估 once; green 时间充裕; main 预计结束19:20; 目标结束20:00; 可用余量40分钟; and the actions 查看日程 / 优化安排 / 返回评估总览. These three top metrics are internally consistent. Move content upward normally after removing photo; no duplicate heading, no explanation, no tiny captions, no new photos or art. Preserve palette and complete portrait app canvas.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_RESULT.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-3e497997-7f79-4485-812a-01fba20d39d4.png",
+    "method": "built-in image_gen edit",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_NAV",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A native bottom sheet over a dimmed warm map screen, no duplicate top page title. Single sheet title 选择导航, destination 亮马河漫步 in a readable context row. Three flat rows with clear icons: 高德地图, 百度地图, 当天逐站导航, plus 取消. No arrows explaining intents, no architecture or import limitations in UI. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_NAV.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-20e9fdd9-4f0b-4897-9a1c-564f624a9093.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_HANDOFF",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 导航 with back. Center a terracotta navigation arrow icon, status 准备出发 (24sp, not duplicate title), selected place 亮马河漫步18sp, location 亮马河国际风情水岸16sp. One primary 返回地图 button near bottom. No simulated handoff or Android Intent wording. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_HANDOFF.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-2a50ee4e-c710-4107-bd4e-b8bfc016e4c8.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_DAYNAV",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Topbar 当天导航 only. Progress Day 3 · 1/3. A current-stop card 亮马河漫步, next rows along a slim vertical timeline 蓝色港湾午餐 and 朝阳公园. Bottom actions primary 开始导航, secondary 已到达，下一站, subtle 结束导航. No implementation explanation or large duplicate title. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_DAYNAV.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-5bbf53c4-fc4a-4035-bca0-f6d92b9cf639.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_MENU",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed itinerary timeline. Single sheet heading 亮马河漫步18–20sp. Three flat 56dp rows with icons: 查看详情, 编辑活动, 在后面添加活动. Bottom 取消 separated. No page header 活动更多 and no explanatory paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_MENU.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-4d0819ef-9b27-435a-8c7d-804bcb80da0e.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_ADD",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed itinerary page. Single heading 添加活动. Three generous icon rows 搜索地点, 手动添加, 交给随行. Cancel at bottom. Do not use a separate full page with repeated 添加活动 heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_ADD.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-b85d9cce-11ec-4d1b-b093-450693d6bcb2.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_TRIPMENU",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed itinerary library. Single sheet heading 五一北京行程. Flat icon rows 打开行程, 重命名, 更换封面, 分享行程. Cancel row at bottom. No repeated 行程更多 topbar. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_TRIPMENU.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-08dbf163-1b53-4624-bed0-257db71be622.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_NEW",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 新建行程. Two clean editable fields: 行程名称 / 五一北京行程, 行程天数 /4天 with a chevron. A quiet city context 北京 with pin icon can appear as plain information. Primary 创建行程 pinned near bottom. No descriptive text and no giant same-name hero heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_NEW.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-0550b4ec-40d7-4dec-80cc-9c35c741aa7b.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_IMPORT",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 导入行程. Two calm white option cards, each with outlined icon and 16sp title: 对话创建 (compass icon) and 粘贴行程 (clipboard icon). They are list choices, not giant orange pills. No AI import tutorial or internal ownership text, no duplicated headline. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_IMPORT.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-0b5ecad3-8ca2-47db-ac63-f30000cf3183.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_ADJUST",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 调整草稿. A Temple of Heaven cover with discrete edit-photo icon, below 北京四日慢旅行18sp and 北京 · 4天 · 16个地点14sp. Four short day summaries Day1天坛与老城 / Day2故宫与景山 / Day3朝阳水岸 / Day4颐和园. A checkbox row 留出更多休息时间. Primary 确认创建 and secondary 继续对话. No prototype status explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. The actual itinerary cover MUST be exactly18:7, wide and shallow, not a portrait postcard. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_ADJUST.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-7be8b7b4-7b51-4627-98ec-a494a2089634.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_ATTACH",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Native bottom sheet over dimmed warm Agent conversation, no full page header duplication. Single title 添加内容. Two large icon choices 照片 and 行程文本, calm flat tiles. 取消 below. No instructions about systems or attachments. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_ATTACH.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-620669f8-4766-47d4-86be-5ba3dbc1bb6d.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_COMPOSE",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. An active Agent conversation screen with back arrow and single topbar 探索. A visible warm chat bubble from 随行: 想去哪里走走？ One readable message input with text 帮我安排北京四天 and send arrow above a normal Android keyboard. Above input two modest suggestion chips 创建四日行程 and 评估并导出. No standalone page called 消息输入, no duplicate title and no explanatory paragraph. Child keyboard state hides root bottom tabs. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_COMPOSE.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-86eeec91-949f-4f00-b7a6-1855dbc87d87.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_EXPORT",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 长图预览 with back. A tall scrollable white export document preview showing 五一北京行程 · Day3, a river map and a legible itinerary timeline hotel08:30, 亮马河09:15—10:45, 蓝色港湾午餐11:00—12:00, 朝阳公园13:00, 咖啡休息15:00, 晚餐17:30. Content body14–16sp. Fixed footer has 保存图片 and 分享 two buttons. No preview tutorial or oversized duplicate page heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_EXPORT.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-424d7db7-075d-4b24-9d0b-e86dcd109a44.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_SAVED",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A focused success sheet on dimmed conversation. Green check circle, one status title 已保存到相册22sp, file tile 北京行程 Day3.png16sp with small image icon, primary 返回会话. Top X closes sheet. No topbar 保存结果 plus duplicate heading, no 示例 or 原型 text. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_SAVED.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-534ab28d-a74f-418e-a0c8-d43e35b1deee.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_SHARE",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A native bottom sheet over dimmed itinerary or conversation. Single sheet heading 分享行程. File preview tile 北京行程 Day3.png16sp. One action row with link icon 复制分享信息, plus bottom 完成 / close action. No 系统分享 duplicated topbar, no demo explanation or AI help paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_SHARE.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-adcfbdd8-e64e-407a-a663-333f0d3f99f7.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_AVATAR",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 更换头像 and back. A large circular 1:1 landscape-photo avatar crop on paper, fixed round boundary, no labels printed over image. Two clear actions 设为助手头像 and 设为我的头像 near bottom. Body16sp, no instructional paragraph or duplicated huge heading. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_AVATAR.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-c2394ad5-aed9-4cfd-bc3a-a3d6b954386c.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_NAME",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 名字 with back and right 保存 action. Two clearly labeled text fields: 助手名字 value 随行; 我的名字 value 小林. Fields16sp, labels14sp, no same-name title repeated below. A normal Android keyboard at bottom, no preset sample-text buttons or identity explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_NAME.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-8aa9c557-88db-4bc3-b217-eb2df0fe6b68.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_KEY",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar API Key with back and right 保存 action. Service label DeepSeek16sp. One outlined password field API Key with masked bullets and focused caret. A discreet normal text action 粘贴 beside the field can be part of same field control. Normal Android keyboard at bottom. No 填入占位凭据 button, no credentials disclaimer or demo explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_KEY.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-a9e6e65a-7ac1-4e40-88d6-c9427b1931b0.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_MODEL",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 模型. One selected list row deepseek-flash16sp with terracotta check at right, comfortable64dp height, subtle bottom divider. Remaining canvas calm blank paper. No large duplicate 模型 heading, no (预览示例), no compatibility explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_MODEL.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-3e5fe62b-323b-408e-aaa4-42c7be2aa382.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_HISTORY_SEARCH",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 搜索会话 with back. Focused search input value 北京, a small 搜索结果 section label14sp. One flat result row with bubble icon 北京四日慢旅行18sp, preview 想把第三天安排得再轻松一点16sp, time14:28 and trailing chevron. Normal keyboard below. No huge duplicate search heading or how-to explanation. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_HISTORY_SEARCH.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-05f7134f-d7f5-4158-8363-65ff01e50a6b.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_HISTORY_MENU",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Bottom sheet over dimmed warm conversation history list. One sheet heading 北京四日慢旅行18sp. Flat56dp icon rows 置顶会话, 重命名, 删除会话 (red), plus 取消 below divider. No topbar 会话选项, no repeated heading, no explanation paragraph. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_HISTORY_MENU.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-3d611908-5182-4ff8-b664-8eb7e3f4e168.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_HISTORY_DELETE",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A centered native confirmation dialog over dimmed history list. Single dialog title 删除会话？20sp, name 北京四日慢旅行16sp, necessary consequence 删除后无法恢复此会话。14sp, buttons 取消 and 删除16sp. Red destructive action, warm paper dialog18dp corners, no other page title or explanatory implementation text. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_HISTORY_DELETE.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-6e5b15bf-0dc1-4468-815e-84de6a87290d.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_NAV",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A native bottom sheet over the dimmed existing trip map. ONE sheet title 高德路线. Destination summary Day 3 · 朝阳水岸. Three small read-only stop rows 亮马河漫步, 蓝色港湾午餐, 朝阳公园 with slim route dots. Two actions: 在高德查看路线 (primary), 当天逐站导航 (secondary flat row). Bottom 取消. No map app chooser, no 百度, no 每次询问. Do not show instructions or technical notes. This screen is the optional whole-day route entry, not an interstitial for single-place navigation. One screen only, exact Chinese labels. Warm plain paper, no unrequested photo or decorative artwork.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_NAV.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-fbfbc286-ce96-41a3-a85f-075216e397d2.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_HANDOFF",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. A real error recovery state, ONE topbar title 打开高德地图 and back arrow. Center outlined map icon, concise status 未安装高德地图24sp. One destination context row 亮马河漫步16sp. Bottom primary 安装高德地图 and secondary 返回地图. This is only shown if the target Android app is missing. No fake navigation engine, no 准备出发 or in-app navigation simulation, no architecture/intent/prototype explanation. One screen only, exact Chinese labels. Warm plain paper, no unrequested photo or decorative artwork.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_HANDOFF.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-2dee5998-f937-4702-87eb-fde55a650f7f.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_DEFAULTNAV",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. One topbar 高德导航设置 with back arrow. Read-only compact setting row 导航应用 / 高德地图. Section 默认出行方式. Three flat independent radio options 驾车 selected, 步行, 骑行; 16sp labels. No app chooser, no 百度地图, no 每次询问, no explanatory subtitle or implementation text. One screen only, exact Chinese labels. Warm plain paper, no unrequested photo or decorative artwork.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_DEFAULTNAV.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-a9c2bd4f-4ae0-4c98-9856-c0146f1056af.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_TEST",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 连接测试. Center green check icon, status 连接成功24sp, service DeepSeek16sp below. Primary 完成 button near bottom. No duplicated 测试结果 heading, no 示例测试成功 or 原型不产生网络请求 or tiny paragraphs. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_TEST.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-8304f1a8-eb92-4919-970b-920dc390fc69.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_SDK",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 应用绑定信息. Two clean information rows/cards: label 包名14sp and monospaced value me.travel.journal16sp; label 签名指纹14sp and clear empty value 未生成16sp. Primary 返回服务配置 near bottom. No huge same heading, no implementation tutorial, no fake long SHA string. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1. ABSOLUTELY NO photograph, cover banner or decorative illustration on this screen; use plain paper around the functional UI.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_SDK.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-56768df6-d526-470a-b2fc-60ee4b852e2f.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_ROTATED",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 裁剪封面, back left and 重置 right. Dark photo stage with Temple of Heaven rotated exactly90° under a fixed horizontal 18:7 crop rectangle with 3×3 grid. Angle ruler selected0° below, rotate90° action and zoom slider, primary 预览封面 near bottom. No explanatory captions, no second title, no tiny text. Ratio label18:7 readable14sp. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_ROTATED.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-86e70744-65b6-424a-bb1e-4b8f900570f2.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "A_ADJUSTED",
+    "prompt": "Use case: ui-mockup. Generate ONE polished Chinese Android travel Agent app screen, portrait target841×1870, edge-to-edge without device bezel or black border. Existing warm minimalist design: paper #FAF8F5, ink #30271F, muted #75695D, terracotta #C7613F, pale #F4E7DF, subtle dividers #E6DED6. Crisp Noto Sans SC typography. Single topbar20sp only (or ONE sheet title for modal). Main body16sp, secondary labels14sp minimum, comfortable48dp targets. No duplicate large body headline repeating the topbar. No instructional paragraph, no AI/design/implementation/prototype/示例/示意 text or technical placeholder buttons. No microscopic captions, no excessive large pill menus. Do not print asset IDs or design notes. Render only actual user-facing app UI. Single topbar 裁剪封面 with back and 重置. Dark photo stage showing Temple of Heaven slightly rotated−8° and zoomed, fixed horizontal18:7 crop rectangle and 3×3 grid. Angle ruler prominently−8°, rotate90° action and zoom slider, bottom primary 预览封面. Ratio18:7 readable14sp, no tutorial paragraph, no repeat headline. One screen only. Exact Chinese labels as specified. Keep content comfortably within the canvas. Do not invent additional date fields, extra text, flowers, landscapes or decorative illustrations unless specifically required by the layout. Actual trip cover displays are18:7; avatar displays are1:1.",
+    "file": "output/aux-design-revision-20261115/ai-previews/A_ADJUSTED.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-6262f20c-3d8f-4613-aace-4b2b0c77eaaa.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "M02_ROUTE",
+    "prompt": "Edit this existing Chinese Android map screen with minimal changes. Keep all existing content, map, dates, selected Day3, card and four bottom nav tabs and warm styling. Add one terracotta text action 路线 in the top bar immediately left of the gear icon; fit it without overlapping trip title. Do not change the card's 打开导航 label. No explanatory text, no duplicate title, no app chooser. Output ONE edge-to-edge portrait screen, target841x1870. Do not stretch the source.",
+    "file": "output/aux-design-revision-20261115/ai-previews/M02_ROUTE.png",
+    "sourceFile": "~/.codex\\generated_images\\01a1cf44-120d-79b3-b23d-426b282d840e\\exec-b71df7bd-c612-4768-8f88-14a99ea6350f.png",
+    "method": "built-in image_gen",
+    "reviewStatus": "pending"
+  }
+]

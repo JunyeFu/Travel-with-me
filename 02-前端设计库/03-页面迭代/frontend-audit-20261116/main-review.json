@@ -1,0 +1,249 @@
+{
+  "date": "2026-11-16",
+  "reviewer": "frontend_library_review（独立子Agent）",
+  "result": "PASS_DESIGN_REVIEW",
+  "scope": "14主页面最终静态设计与定向Figma读回；不覆盖38配套页的逐页审图。",
+  "basis": [
+    "implementation-plan.md",
+    "current-state.json",
+    "14张after PNG",
+    "独立只读Figma读回"
+  ],
+  "viewed": {
+    "uniquePages": 14,
+    "pages": [
+      "H01",
+      "M02",
+      "D_EDIT",
+      "D_SHOW",
+      "E04",
+      "S05",
+      "T05",
+      "L06",
+      "C07",
+      "R08",
+      "P09",
+      "K10",
+      "X11",
+      "Y12"
+    ],
+    "recheckedAfterChanges": [
+      "D_EDIT",
+      "D_SHOW",
+      "E04",
+      "S05",
+      "C07",
+      "R08"
+    ],
+    "detailFinalRowHeightDp": 56
+  },
+  "pages": [
+    {
+      "id": "H01",
+      "status": "PASS",
+      "image": "evidence/after-H01.png",
+      "note": "加号与列表分开；时间线可滚动；交通图标与文字均落在真实触区内。"
+    },
+    {
+      "id": "M02",
+      "status": "PASS",
+      "image": "evidence/after-M02.png",
+      "note": "地图信息层级清楚；单点导航和整天路线入口分开。"
+    },
+    {
+      "id": "D_EDIT",
+      "status": "PASS",
+      "image": "evidence/after-D_EDIT.png",
+      "note": "56dp信息行；一条自定义双输入；内容焦点环及随文光标可见；加号完整。"
+    },
+    {
+      "id": "D_SHOW",
+      "status": "PASS",
+      "image": "evidence/after-D_SHOW.png",
+      "note": "4原生信息＋2自定义和加号同屏；继续保留纵向滚动。"
+    },
+    {
+      "id": "E04",
+      "status": "PASS",
+      "image": "evidence/after-E04.png",
+      "note": "日期、备注已恢复16sp全宽原生文字，没有溢出或逐字竖排。"
+    },
+    {
+      "id": "S05",
+      "status": "PASS",
+      "image": "evidence/after-S05.png",
+      "note": "时长输入恢复16sp全宽；快捷选项与字段一致；底部确认在画布内。"
+    },
+    {
+      "id": "T05",
+      "status": "PASS",
+      "image": "evidence/after-T05.png",
+      "note": "步骤标题16sp、辅助14sp；第四步属于真实滚动内容；固定开始评估独立。"
+    },
+    {
+      "id": "L06",
+      "status": "PASS",
+      "image": "evidence/after-L06.png",
+      "note": "两张行程卡及创建、导入入口清楚；标签和元信息可读。"
+    },
+    {
+      "id": "C07",
+      "status": "PASS",
+      "image": "evidence/after-C07.png",
+      "note": "请求已消除孤字；四日卡、双操作与固定输入分层；封面18:7。"
+    },
+    {
+      "id": "R08",
+      "status": "PASS",
+      "image": "evidence/after-R08.png",
+      "note": "请求已消除孤字；时间指标与文件卡层级清楚；预览、保存、分享可区分。"
+    },
+    {
+      "id": "P09",
+      "status": "PASS",
+      "image": "evidence/after-P09.png",
+      "note": "双身份字段与头像操作清楚；固定高德导航口径一致。"
+    },
+    {
+      "id": "K10",
+      "status": "PASS",
+      "image": "evidence/after-K10.png",
+      "note": "服务说明、独立密钥输入与测试清楚；底部保存完整；字段文字16/14sp。"
+    },
+    {
+      "id": "X11",
+      "status": "PASS",
+      "image": "evidence/after-X11.png",
+      "note": "角度尺规、旋转、缩放有实际原生图层；18:7裁剪框与预览操作清楚。"
+    },
+    {
+      "id": "Y12",
+      "status": "PASS",
+      "image": "evidence/after-Y12.png",
+      "note": "单一封面预览标题；分层封面18:7；重新调整和应用按钮完整。"
+    }
+  ],
+  "fixesVerified": [
+    {
+      "pages": [
+        "E04",
+        "S05"
+      ],
+      "issue": "字段wrapper被误判为信息行，值被缩至64dp而溢出。",
+      "resolution": "排除浮动标签输入wrapper；恢复值16sp全宽、标签14sp；目视及Figma读回通过。"
+    },
+    {
+      "pages": [
+        "D_EDIT"
+      ],
+      "issue": "初版焦点环/光标位置不清楚。",
+      "resolution": "原生焦点轮廓置于背景之上，光标紧接真实文字；最终PNG通过。"
+    },
+    {
+      "pages": [
+        "C07",
+        "R08"
+      ],
+      "issue": "会话请求末行出现孤字。",
+      "resolution": "同义精简文案；最终PNG通过。"
+    },
+    {
+      "pages": [
+        "D_SHOW"
+      ],
+      "issue": "前版默认加号需要滚动才可见。",
+      "resolution": "信息行56dp，视口358dp/432dp；两条自定义及加号同屏。"
+    }
+  ],
+  "figmaReadback": {
+    "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+    "sessionId": "8d169ad4-7988-4404-8156-37d1551f1a1a",
+    "changedControlsRead": 15,
+    "visualNodeMappingsRead": 13,
+    "scrollPages": [
+      "H01",
+      "D_EDIT",
+      "D_SHOW",
+      "T05",
+      "C07",
+      "R08",
+      "K10"
+    ],
+    "fixedButtonsInsideRoot": [
+      "S05.confirm",
+      "T05.confirm",
+      "K10.save",
+      "Y12.adjust",
+      "Y12.apply"
+    ],
+    "fixedBottomExamplePx": {
+      "x": 37.38,
+      "y": 1691.34,
+      "width": 766.24,
+      "height": 112.13,
+      "bottom": 1803.47,
+      "rootHeight": 1870
+    },
+    "fieldValueFontPx": 37.37778,
+    "fieldLabelFontPx": 32.70555,
+    "logicalScale": "841px = 360dp；值16sp，标签14sp",
+    "transportHitCheck": "H01两个透明Visual frame有左留白；真实图标x219.59、文字x285.01，均被x200.91..808.29触区包含。不是点击层偏移缺陷。",
+    "photoCheck": {
+      "gradientPages": [
+        "H01",
+        "T05",
+        "Y12"
+      ],
+      "gradientStopsAlpha": [
+        1,
+        0.98,
+        0
+      ],
+      "c07TitleSp": 20,
+      "c07TitleWeight": 700,
+      "c07SolidBackground": "#558DA8",
+      "c07WhiteContrast": 3.644795,
+      "threshold": 3,
+      "note": "C07为20sp粗体标题；3:1采用Android大字规则。渐变图片以实际PNG目视和背景层读回确认，不将纯色比值冒充整张照片的测量。"
+    }
+  },
+  "historicalTen": "只对照仓库11月6日历史验收表；未恢复用户当时逐字原话。动态项目保留运行待验，未全部标PASS。",
+  "sources": [
+    {
+      "title": "Android无障碍：文字对比度与48dp触区",
+      "url": "https://developer.android.com/guide/topics/ui/accessibility/apps"
+    },
+    {
+      "title": "实施方案及其官方依据",
+      "path": "implementation-plan.md"
+    }
+  ],
+  "notExecuted": [
+    "真实Android运行与APK验收",
+    "业务API或高德Intent实调",
+    "TalkBack与系统字体缩放",
+    "流式文字、折叠、弹簧、反馈自熄等运行计时",
+    "任意上传照片及动态超长内容的运行态可读性"
+  ],
+  "remainingDesignBlockers": [],
+  "next": "中央52图、52份方案／根节点链接及开发控制入口已独立检查，见final-review.md；P0—P4仍待原生开发。",
+  "registryInspection": {
+    "roots": 52,
+    "main": 14,
+    "aux": 38,
+    "uniqueKeys": 321,
+    "bindings": 336,
+    "method": "独立读取current-state.json并计算roots长度、bindings长度与key去重数。"
+  },
+  "prototypeEvidence": {
+    "file": "verification.json",
+    "producer": "主Agent只读反应图脚本",
+    "inspectedScenarios": 44,
+    "recordedPasses": 44,
+    "badTargets": 0,
+    "small": 0,
+    "outside": 0,
+    "independentlyRerun": false,
+    "note": "独立读取已落盘结果；未把反应图模拟称为浏览器点击、API、Intent或真机验收。"
+  }
+}

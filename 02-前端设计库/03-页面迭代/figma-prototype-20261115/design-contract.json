@@ -1,0 +1,2718 @@
+{
+  "version": "2026-11-15",
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "figmaUrl": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr",
+  "canvas": {
+    "width": 841,
+    "height": 1870
+  },
+  "pages": [
+    {
+      "id": "H01",
+      "name": "行程首页",
+      "source": "01-行程首页.png",
+      "purpose": "查看当前行程并进入地点、地图、评估与封面编辑。",
+      "layout": [
+        "顶部行程标题；右侧折叠地图与齿轮。地图图标与底栏地图完全复用同一矢量组件，无分享符号。",
+        "18:7照片封面独立承载标题、城市／天数／地点数与时间评估、更换封面。",
+        "日期切换、Day 3标题、时间线、交通胶囊、右下添加按钮；底栏四项。"
+      ],
+      "states": [
+        "当前Day 3；切换日期同步标题和地图上下文。",
+        "封面仅应用后更新；离开裁剪不替换旧照片。",
+        "时间线内容支持纵向滚动；底栏与添加入口固定。"
+      ],
+      "entry": "行程库卡片、根导航行程、创建行程成功。",
+      "back": "根页返回遵循Android系统；子流程返回保留tripId、dayId和滚动位置。",
+      "controls": [
+        {
+          "key": "H01.map",
+          "label": "顶部地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.cover",
+          "label": "更换封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.assessment",
+          "label": "时间评估",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "H01.activity1",
+          "label": "从酒店出发",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.activity2",
+          "label": "亮马河漫步",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.activity3",
+          "label": "蓝色港湾午餐",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.more1",
+          "label": "酒店更多",
+          "to": "A_MENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.more2",
+          "label": "漫步更多",
+          "to": "A_MENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.more3",
+          "label": "午餐更多",
+          "to": "A_MENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.transport1",
+          "label": "打车约35分钟",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.transport2",
+          "label": "步行约12分钟",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.add",
+          "label": "添加活动",
+          "to": "A_ADD",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "H01.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "地图半屏",
+      "source": "02-地图半屏.png",
+      "purpose": "查看当天地点与路线并交接外部导航。",
+      "layout": [
+        "标题、齿轮、日期切换。",
+        "地图区域为内容素材，地图控制／选中标记为可编辑矢量；底部半屏地点卡。",
+        "卡片含地点、到达与停留、下一站、打开导航及详情；地图底栏选中。"
+      ],
+      "states": [
+        "所选地点与行程页一致；切换日期更新路线范围。",
+        "导航先选择单点或当天队列以及地图软件。"
+      ],
+      "entry": "顶部地图、底栏地图、详情位置。",
+      "back": "根页保持地图选择；从外部导航回来停在本页。",
+      "controls": [
+        {
+          "key": "M02.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "M02.marker",
+          "label": "亮马河标记",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedPlace=亮马河"
+        },
+        {
+          "key": "M02.nav",
+          "label": "打开导航",
+          "to": "A_NAV",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.detail",
+          "label": "地点详情",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.next",
+          "label": "下一站",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedPlace=蓝色港湾午餐"
+        },
+        {
+          "key": "M02.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "M02.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "D_EDIT",
+      "name": "地点详情·一条自定义编辑态",
+      "source": "03-地点详情-编辑态.png",
+      "purpose": "给地点添加带图标的自定义名称与内容。",
+      "layout": [
+        "返回、地点详情、编辑；标题、位置、日期标签、地图保持原预览。",
+        "计划时间、停留时长、地点、地址四行；自定义一行图标＋名称与内容双输入框。",
+        "信息列表末尾一个加号；移除旧查看地图／打开导航双按钮。"
+      ],
+      "states": [
+        "编辑态显示两个独立输入框；名称与内容各有焦点。",
+        "点空白收起输入框并保存当前本地自定义值；再次点图标或文字恢复编辑。",
+        "新增一条后沿用选中的图标；图标选择不覆盖其他行。"
+      ],
+      "entry": "展示态点击自定义行、图标库选择第一条。",
+      "back": "返回原始行程或地图；保留已提交自定义信息。",
+      "controls": [
+        {
+          "key": "D_EDIT.back",
+          "label": "返回",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "H01",
+            "M02"
+          ],
+          "routeBy": "按detailOrigin返回打开详情的根页"
+        },
+        {
+          "key": "D_EDIT.edit",
+          "label": "编辑地点",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_EDIT.location",
+          "label": "位置地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_EDIT.icon",
+          "label": "自定义图标",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=first；仅修改第一条图标"
+        },
+        {
+          "key": "D_EDIT.name",
+          "label": "自定义名称输入框",
+          "to": "A_CUSTOM",
+          "kind": "NAVIGATE",
+          "effect": "customTarget=first；从第一条名称载入草稿"
+        },
+        {
+          "key": "D_EDIT.value",
+          "label": "自定义内容输入框",
+          "to": "A_CUSTOM",
+          "kind": "NAVIGATE",
+          "effect": "customTarget=first；从第一条内容载入草稿"
+        },
+        {
+          "key": "D_EDIT.blank",
+          "label": "空白处收起输入框",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_EDIT.add",
+          "label": "新增自定义信息",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=second；新增第二条自定义"
+        }
+      ]
+    },
+    {
+      "id": "D_SHOW",
+      "name": "地点详情·两条自定义展示态",
+      "source": "03-地点详情-展示态.png",
+      "purpose": "以一致的文字样式显示自定义详情。",
+      "layout": [
+        "整体与详情编辑态同结构，四条原生信息不变。",
+        "两行自定义：门票／免费开放，预约／无需预约；图标与原生信息行对齐。",
+        "名称与内容为普通文字，无输入边框；末尾加号一直可见。"
+      ],
+      "states": [
+        "点文字或图标重新出现双输入框。",
+        "加号→自定义图标库→新增行编辑；原行保持。"
+      ],
+      "entry": "行程活动、地图详情、保存地点、编辑态点空白。",
+      "back": "动态返回真正的调用页，不固定回行程。",
+      "controls": [
+        {
+          "key": "D_SHOW.back",
+          "label": "返回",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "H01",
+            "M02"
+          ],
+          "routeBy": "按detailOrigin返回打开详情的根页"
+        },
+        {
+          "key": "D_SHOW.edit",
+          "label": "编辑",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_SHOW.location",
+          "label": "地图内容",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_SHOW.custom1",
+          "label": "门票图标或文字",
+          "to": "D_EDIT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "D_SHOW.custom2",
+          "label": "预约图标或文字",
+          "to": "A_CUSTOM",
+          "kind": "NAVIGATE",
+          "effect": "customTarget=second；从第二条名称／内容载入草稿"
+        },
+        {
+          "key": "D_SHOW.add",
+          "label": "新增自定义信息",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=second；新增第二条自定义"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "编辑地点",
+      "source": "04-编辑地点.png",
+      "purpose": "编辑活动名称、位置、日期时间和停留安排。",
+      "layout": [
+        "返回＋编辑地点；活动图标与名称、位置更换。",
+        "日期与起止时间；30／60／90分钟／自定义选项。",
+        "预约与固定时间折叠项、备注、底部保存修改。"
+      ],
+      "states": [
+        "输入值形成草稿；保存后才写回地点。",
+        "预约展开显示预约时间与固定时间选项；返回不应用未保存草稿。"
+      ],
+      "entry": "详情编辑、活动更多菜单。",
+      "back": "取消返回调用页；保存返回详情展示态并保留同一placeId。",
+      "controls": [
+        {
+          "key": "E04.back",
+          "label": "返回不保存",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "E04.icon",
+          "label": "活动图标",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "iconTarget=activity；仅修改活动图标"
+        },
+        {
+          "key": "E04.name",
+          "label": "活动名称",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.location",
+          "label": "更换地点",
+          "to": "A_SEARCH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.date",
+          "label": "日期与起止时间",
+          "to": "A_TIME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.stay30",
+          "label": "30分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=30分钟"
+        },
+        {
+          "key": "E04.stay60",
+          "label": "60分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=60分钟"
+        },
+        {
+          "key": "E04.stay90",
+          "label": "90分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=90分钟"
+        },
+        {
+          "key": "E04.stayCustom",
+          "label": "自定义时长",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.appointment",
+          "label": "预约与固定时间",
+          "to": "A_APPOINTMENT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.note",
+          "label": "备注输入",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "E04.save",
+          "label": "保存修改",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": "保存当前名称与停留时长，返回同一地点详情"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "安排停留内页",
+      "source": "05-安排停留内页.png",
+      "purpose": "逐地点确认停留时长并进入交通确认。",
+      "layout": [
+        "返回、时间评估2/4、日期；活动2/6卡片与前后切换。",
+        "停留分钟输入与快捷时间；时间区间、预约固定时间折叠行。",
+        "下一站摘要、底部确认并下一站。"
+      ],
+      "states": [
+        "前后切换在同一页面更新活动计数。",
+        "最后一个地点确认后进入交通页；90分钟是当前示例。"
+      ],
+      "entry": "时间评估第2步。",
+      "back": "返回时间评估总览；保留已经确认的停留值。",
+      "controls": [
+        {
+          "key": "S05.back",
+          "label": "返回总览",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "S05.prev",
+          "label": "上一个活动",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "activity=1/6"
+        },
+        {
+          "key": "S05.next",
+          "label": "下一个活动",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "activity=3/6"
+        },
+        {
+          "key": "S05.duration",
+          "label": "分钟输入",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.stay30",
+          "label": "30分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=30分钟"
+        },
+        {
+          "key": "S05.stay60",
+          "label": "60分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=60分钟"
+        },
+        {
+          "key": "S05.stay90",
+          "label": "90分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=90分钟"
+        },
+        {
+          "key": "S05.stay120",
+          "label": "120分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "stay=120分钟"
+        },
+        {
+          "key": "S05.interval",
+          "label": "时间区间",
+          "to": "A_TIME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.appointment",
+          "label": "预约与固定时间",
+          "to": "A_APPOINTMENT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.nextPlace",
+          "label": "下一站信息",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "S05.confirm",
+          "label": "确认并下一站",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "时间评估总览",
+      "source": "05-时间评估总览.png",
+      "purpose": "用四步流程安排当天并查看时间是否合理。",
+      "layout": [
+        "返回行程库、行程名、与底栏复用的折叠地图图标、设置。",
+        "与首页相同18:7封面，左下日程安排切换；日期选择。",
+        "四步卡：设置当天、安排停留、确认交通、查看评估；行程底栏选中。"
+      ],
+      "states": [
+        "完成／当前／待处理三种步骤状态；交通是当前示例。",
+        "点击日程安排回首页并保留当前日期。"
+      ],
+      "entry": "首页时间评估、Agent查看当天安排。",
+      "back": "顶部返回行程库；日程安排回首页。",
+      "controls": [
+        {
+          "key": "T05.back",
+          "label": "返回行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.map",
+          "label": "顶部地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.cover",
+          "label": "更换封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.schedule",
+          "label": "日程安排",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.day0",
+          "label": "全部",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=全部；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day1",
+          "label": "Day 1",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day2",
+          "label": "Day 2",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day3",
+          "label": "Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.day4",
+          "label": "Day 4",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题"
+        },
+        {
+          "key": "T05.step1",
+          "label": "设置当天",
+          "to": "A_DAY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.step2",
+          "label": "安排停留",
+          "to": "S05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.step3",
+          "label": "确认交通",
+          "to": "A_TRANSPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.step4",
+          "label": "查看评估",
+          "to": "A_RESULT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.confirm",
+          "label": "开始评估",
+          "to": "A_RESULT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "T05.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "name": "行程库",
+      "source": "06-行程库.png",
+      "purpose": "查找已有行程、新建行程或从AI导入。",
+      "layout": [
+        "行程库标题与齿轮。",
+        "北京和杭州卡片使用路线地图缩略图、名称、城市／天数／地点数与更多。",
+        "底部新建行程、AI导入；四项底栏行程库选中。"
+      ],
+      "states": [
+        "当前行程标记与卡片数据分离。",
+        "新建／导入成功后进入新行程；取消不增加空行程。"
+      ],
+      "entry": "根导航、评估页顶部返回。",
+      "back": "根页保持列表滚动位置。",
+      "controls": [
+        {
+          "key": "L06.settings",
+          "label": "设置",
+          "to": "A_SETTINGS",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.beijing",
+          "label": "五一北京行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.hangzhou",
+          "label": "杭州两天慢旅行",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "载入杭州两日上下文，默认Day 1；隐藏Day 3／4"
+        },
+        {
+          "key": "L06.more1",
+          "label": "北京行程更多",
+          "to": "A_TRIPMENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.more2",
+          "label": "杭州行程更多",
+          "to": "A_TRIPMENU",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.new",
+          "label": "新建行程",
+          "to": "A_NEW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.import",
+          "label": "AI导入",
+          "to": "A_IMPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "L06.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "探索·创建行程",
+      "source": "07-探索-创建行程.png",
+      "purpose": "通过对话获得行程草稿，审核后创建。",
+      "layout": [
+        "探索标题、历史和齿轮；当前行程上下文。",
+        "Agent随行和用户小林的名字／头像；用户请求与照片、带封面的四日草稿卡。",
+        "卡片创建行程／调整安排；附件、输入与发送；四项底栏探索选中。"
+      ],
+      "states": [
+        "未配置Key通过设置入口配置；本原型以固定示例展示，不调用真实模型。",
+        "草稿、执行中、执行成功分别呈现；卡片按钮与手动业务入口一致。"
+      ],
+      "entry": "底栏探索、行程库AI导入、历史会话。",
+      "back": "根切换保留会话与输入草稿。",
+      "controls": [
+        {
+          "key": "C07.history",
+          "label": "会话历史",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.settings",
+          "label": "助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.context",
+          "label": "当前行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.photo",
+          "label": "草稿封面照片",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.create",
+          "label": "创建行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "创建示例行程；成功后可返回探索继续"
+        },
+        {
+          "key": "C07.adjust",
+          "label": "调整安排",
+          "to": "A_ADJUST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.attach",
+          "label": "添加附件",
+          "to": "A_ATTACH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.input",
+          "label": "消息输入",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.send",
+          "label": "发送评估与导出请求",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "C07.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "探索·评估与导出",
+      "source": "08-探索-评估与导出.png",
+      "purpose": "让Agent评估时间并返回可操作的长图文件卡片。",
+      "layout": [
+        "与探索创建态共享顶栏、会话头像和输入栏。",
+        "时间评估结果卡显示19:20结束、20:00目标、40分钟余量与查看安排。",
+        "长图文件卡显示预览、保存、分享三种独立动作。"
+      ],
+      "states": [
+        "执行结果与建议分别标识；生成文件不等于已保存。",
+        "原型展示示例评估、文件预览和系统交接页，真实API与系统操作由后续开发实现。"
+      ],
+      "entry": "探索发送、历史评估会话。",
+      "back": "根切换保留会话；文件预览返回本会话原消息位置。",
+      "controls": [
+        {
+          "key": "R08.history",
+          "label": "会话历史",
+          "to": "A_HISTORY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.settings",
+          "label": "助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.context",
+          "label": "当前行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.viewDay",
+          "label": "查看当天安排",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.preview",
+          "label": "预览长图",
+          "to": "A_EXPORT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.save",
+          "label": "保存长图",
+          "to": "A_SAVED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.share",
+          "label": "分享长图",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.attach",
+          "label": "添加附件",
+          "to": "A_ATTACH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.input",
+          "label": "消息输入",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.send",
+          "label": "发送新请求",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.trip",
+          "label": "行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.map",
+          "label": "地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.explore",
+          "label": "探索",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "R08.nav.library",
+          "label": "行程库",
+          "to": "L06",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "探索·助手设置",
+      "source": "09-探索-助手设置.png",
+      "purpose": "分别设置Agent和用户的名字、头像与默认导航偏好。",
+      "layout": [
+        "返回与助手设置标题。",
+        "Agent头像／更换／名称，用户头像／更换／名称两组。",
+        "模型与地图服务、默认导航软件、保存设置。"
+      ],
+      "states": [
+        "两个身份独立更新；头像1:1裁剪，名称即时预览。",
+        "服务配置返回此页；保存后会话头部使用新身份。"
+      ],
+      "entry": "探索右上齿轮。",
+      "back": "返回原会话；取消不应用尚未保存资料。",
+      "controls": [
+        {
+          "key": "P09.back",
+          "label": "返回会话",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "C07",
+            "R08"
+          ],
+          "routeBy": "按chatOrigin返回进入设置的会话"
+        },
+        {
+          "key": "P09.agentAvatar",
+          "label": "更换Agent头像",
+          "to": "A_AVATAR",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.agentName",
+          "label": "Agent名字",
+          "to": "A_NAME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.userAvatar",
+          "label": "更换我的头像",
+          "to": "A_AVATAR",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.userName",
+          "label": "我的名字",
+          "to": "A_NAME",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.services",
+          "label": "模型与地图服务",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.navigation",
+          "label": "默认导航软件",
+          "to": "A_DEFAULTNAV",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "P09.save",
+          "label": "保存设置",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "C07",
+            "R08"
+          ],
+          "routeBy": "保存资料后按chatOrigin返回原会话"
+        }
+      ]
+    },
+    {
+      "id": "K10",
+      "name": "探索·服务配置",
+      "source": "10-探索-服务配置.png",
+      "purpose": "配置用户自带的模型和高德凭据，区分三种用途。",
+      "layout": [
+        "返回与服务配置，用户自带Key和本机保存说明。",
+        "DeepSeek Key与模型、测试；高德Web服务Key与测试。",
+        "高德Android SDK Key、绑定信息；保存配置。"
+      ],
+      "states": [
+        "Key默认脱敏；显示／隐藏切换；空值与连接结果在对应区域显示。",
+        "Web服务与Android SDK Key不能互换；测试只对应当前服务。",
+        "Figma使用占位凭据与示例结果，绝不收集或测试真实Key。"
+      ],
+      "entry": "助手设置中的模型与地图服务。",
+      "back": "返回助手设置；配置仅保存后生效。",
+      "controls": [
+        {
+          "key": "K10.back",
+          "label": "返回助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.deepseek",
+          "label": "DeepSeek Key输入",
+          "to": "A_KEY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.deepseekEye",
+          "label": "显示／隐藏DeepSeek Key",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "keyVisible切换；占位凭据"
+        },
+        {
+          "key": "K10.model",
+          "label": "模型选择",
+          "to": "A_MODEL",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.testModel",
+          "label": "测试DeepSeek",
+          "to": "A_TEST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.amap",
+          "label": "高德Web服务Key输入",
+          "to": "A_KEY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.amapEye",
+          "label": "显示／隐藏高德Web Key",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "keyVisible切换；占位凭据"
+        },
+        {
+          "key": "K10.testMap",
+          "label": "测试高德Web服务",
+          "to": "A_TEST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.sdk",
+          "label": "Android SDK Key输入",
+          "to": "A_KEY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.sdkInfo",
+          "label": "查看绑定信息",
+          "to": "A_SDK",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "K10.save",
+          "label": "保存配置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "X11",
+      "name": "封面·旋转裁剪",
+      "source": "11-封面-旋转裁剪.png",
+      "purpose": "选择照片后旋转、平移、缩放，在固定18:7取景框内裁剪。",
+      "layout": [
+        "返回／裁剪封面／重置。",
+        "原图暗色遮罩、固定18:7框与九宫格，照片在框下移动，不改变照片长宽比。",
+        "角度刻度、90°旋转、缩放滑杆、预览封面按钮。"
+      ],
+      "states": [
+        "连续旋转−45°～45°；90°按象限叠加；重置回初始取景。",
+        "原型以原图、旋转、平移缩放三个离散状态示范手势；不是设备照片处理器。",
+        "预览不保存；应用才更新行程封面；头像不复用18:7。"
+      ],
+      "entry": "系统选图确认后的封面流程、Agent封面卡。",
+      "back": "返回调用入口，原封面保持；预览返回保留取景参数。",
+      "controls": [
+        {
+          "key": "X11.back",
+          "label": "取消裁剪",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "H01",
+            "T05",
+            "C07",
+            "A_ADJUST",
+            "A_SETTINGS",
+            "A_TRIPMENU",
+            "A_ATTACH"
+          ],
+          "routeBy": "按coverCaller返回，取消不应用"
+        },
+        {
+          "key": "X11.reset",
+          "label": "重置取景",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.rotate",
+          "label": "旋转90°",
+          "to": "A_ROTATED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.angle",
+          "label": "连续角度刻度",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.pan",
+          "label": "拖动照片",
+          "to": "A_ADJUSTED",
+          "kind": "DRAG",
+          "effect": ""
+        },
+        {
+          "key": "X11.zoom",
+          "label": "双指缩放／滑杆",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "X11.preview",
+          "label": "预览封面",
+          "to": "Y12",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "Y12",
+      "name": "封面·效果预览",
+      "source": "12-封面-效果预览.png",
+      "purpose": "在真实封面布局中确认裁剪，应用后回到调用页。",
+      "layout": [
+        "返回和封面预览。",
+        "18:7照片、标题、城市／天数／地点数与时间评估胶囊分层；比例提示。",
+        "重新调整、应用封面两个动作。"
+      ],
+      "states": [
+        "重新调整保留角度和缩放；应用成功更新封面引用。",
+        "调用源可以是首页或Agent卡片；原型主流程演示首页返回，规范要求按调用源返回。"
+      ],
+      "entry": "裁剪页预览。",
+      "back": "返回裁剪；应用返回原始调用页并刷新封面。",
+      "controls": [
+        {
+          "key": "Y12.back",
+          "label": "返回裁剪",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": "",
+          "targetOptions": [
+            "X11",
+            "A_ROTATED",
+            "A_ADJUSTED"
+          ],
+          "routeBy": "按cropState回到同一取景状态"
+        },
+        {
+          "key": "Y12.adjust",
+          "label": "重新调整",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "X11",
+            "A_ROTATED",
+            "A_ADJUSTED"
+          ],
+          "routeBy": "按cropState回到同一取景状态"
+        },
+        {
+          "key": "Y12.apply",
+          "label": "应用封面",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": "coverApplied=true；照片不烘焙文字",
+          "targetOptions": [
+            "H01",
+            "T05",
+            "C07",
+            "A_ADJUST",
+            "A_SETTINGS",
+            "A_TRIPMENU",
+            "A_ATTACH"
+          ],
+          "routeBy": "按coverCaller应用并返回"
+        }
+      ]
+    }
+  ],
+  "aux": [
+    {
+      "id": "A_SETTINGS",
+      "name": "行程设置",
+      "description": "行程信息、封面和分享的统一设置入口。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_SETTINGS.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.cover",
+          "label": "更换行程封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.name",
+          "label": "编辑行程名称",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.day",
+          "label": "当天设置",
+          "to": "A_DAY",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.share",
+          "label": "分享行程",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_SETTINGS.agent",
+          "label": "探索助手设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_PHOTO",
+      "name": "选择封面照片",
+      "description": "Android系统照片选择器的原型示意；照片仅在本机处理。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_PHOTO.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_PHOTO.temple",
+          "label": "选择天坛照片",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_PHOTO.river",
+          "label": "选择另一张照片",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_ICONS",
+      "name": "自定义图标库",
+      "description": "从图标库选中后新增一行；已有信息不变。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_ICONS.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_ICONS.ticket",
+          "label": "门票图标",
+          "to": "D_EDIT",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        },
+        {
+          "key": "A_ICONS.calendar",
+          "label": "预约图标",
+          "to": "A_CUSTOM",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        },
+        {
+          "key": "A_ICONS.food",
+          "label": "餐饮图标",
+          "to": "D_EDIT",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        },
+        {
+          "key": "A_ICONS.note",
+          "label": "备注图标",
+          "to": "D_EDIT",
+          "kind": "NAVIGATE",
+          "effect": "",
+          "targetOptions": [
+            "E04",
+            "D_EDIT",
+            "A_CUSTOM"
+          ],
+          "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑"
+        }
+      ]
+    },
+    {
+      "id": "A_CUSTOM",
+      "name": "编辑自定义信息",
+      "description": "名称和内容两个独立输入框；示例预约／无需预约。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_CUSTOM.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_CUSTOM.name",
+          "label": "选择名称：预约",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "customDraftName=预约；仅修改当前草稿"
+        },
+        {
+          "key": "A_CUSTOM.value",
+          "label": "选择内容：无需预约",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "customDraftValue=无需预约；仅修改当前草稿"
+        },
+        {
+          "key": "A_CUSTOM.icon",
+          "label": "更换图标",
+          "to": "A_ICONS",
+          "kind": "NAVIGATE",
+          "effect": "按当前自定义行选择图标"
+        },
+        {
+          "key": "A_CUSTOM.done",
+          "label": "点击空白完成",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": "按customTarget分别保存第一条或第二条；收起输入框"
+        }
+      ]
+    },
+    {
+      "id": "A_TEXT",
+      "name": "编辑字段",
+      "description": "输入焦点与键盘状态；原型用预置值演示，不接收真实数据。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_TEXT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TEXT.sample",
+          "label": "填入示例文本",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "fieldText=亮马河漫步"
+        },
+        {
+          "key": "A_TEXT.done",
+          "label": "完成输入",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_SEARCH",
+      "name": "搜索地点",
+      "description": "地点搜索结果与选择状态。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_SEARCH.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SEARCH.query",
+          "label": "搜索亮马河",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "searchQuery=亮马河"
+        },
+        {
+          "key": "A_SEARCH.result",
+          "label": "亮马河国际风情水岸",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_TIME",
+      "name": "选择日期与时间",
+      "description": "Day 3／09:15—10:45；确认后回到来源字段。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_TIME.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TIME.day",
+          "label": "选择Day 3",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "selectedDay=Day 3"
+        },
+        {
+          "key": "A_TIME.start",
+          "label": "选择09:15",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "startTime=09:15"
+        },
+        {
+          "key": "A_TIME.end",
+          "label": "选择10:45",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "endTime=10:45"
+        },
+        {
+          "key": "A_TIME.done",
+          "label": "确认时间",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_APPOINTMENT",
+      "name": "预约与固定时间",
+      "description": "预约信息与锁定到达时间的展开状态。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_APPOINTMENT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_APPOINTMENT.switch",
+          "label": "固定到达09:15",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "appointment=固定到达09:15"
+        },
+        {
+          "key": "A_APPOINTMENT.done",
+          "label": "保存预约安排",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_DAY",
+      "name": "设置当天",
+      "description": "出发08:30／目标结束20:00，保持当前Day 3。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_DAY.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_DAY.start",
+          "label": "08:30出发",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "dayStart=08:30"
+        },
+        {
+          "key": "A_DAY.end",
+          "label": "20:00结束",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "dayEnd=20:00"
+        },
+        {
+          "key": "A_DAY.done",
+          "label": "确认当天设置",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_TRANSPORT",
+      "name": "确认交通",
+      "description": "酒店→亮马河：打车35分钟；亮马河→蓝色港湾：步行12分钟。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_TRANSPORT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TRANSPORT.taxi",
+          "label": "酒店到水岸：打车35分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "transport=打车·约35分钟"
+        },
+        {
+          "key": "A_TRANSPORT.walk",
+          "label": "水岸到蓝港：步行12分钟",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "transport=步行·约12分钟"
+        },
+        {
+          "key": "A_TRANSPORT.done",
+          "label": "确认并评估",
+          "to": "A_RESULT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_RESULT",
+      "name": "当天评估结果",
+      "description": "预计19:20结束，比20:00目标提前40分钟；结果为示例。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_RESULT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_RESULT.schedule",
+          "label": "查看日程安排",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_RESULT.agent",
+          "label": "交给探索继续调整",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_RESULT.done",
+          "label": "返回评估总览",
+          "to": "T05",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_NAV",
+      "name": "选择导航方式",
+      "description": "先确定单点或当天逐站，再选择已安装的导航软件。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_NAV.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_NAV.amap",
+          "label": "高德·导航到所选地点",
+          "to": "A_HANDOFF",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_NAV.baidu",
+          "label": "百度·导航到所选地点",
+          "to": "A_HANDOFF",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_NAV.day",
+          "label": "当天行程逐站导航",
+          "to": "A_DAYNAV",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_HANDOFF",
+      "name": "导航交接",
+      "description": "示意已将单个目的地交给用户选择的地图App。真实跳转由Android Intent实现。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_HANDOFF.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_HANDOFF.return",
+          "label": "模拟从地图App返回",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_DAYNAV",
+      "name": "当天逐站导航",
+      "description": "应用内保留队列；每次将下一站交给地图App，不宣称整天路线已一次导入。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_DAYNAV.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_DAYNAV.first",
+          "label": "导航到当前站",
+          "to": "A_HANDOFF",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_DAYNAV.next",
+          "label": "标记到达，前往下一站",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "navStop=当前行程下一站"
+        },
+        {
+          "key": "A_DAYNAV.exit",
+          "label": "结束队列返回地图",
+          "to": "M02",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_MENU",
+      "name": "活动更多",
+      "description": "当前选中活动的编辑和添加操作。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_MENU.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_MENU.detail",
+          "label": "查看详情",
+          "to": "D_SHOW",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_MENU.edit",
+          "label": "编辑活动",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_MENU.add",
+          "label": "在后面添加活动",
+          "to": "A_ADD",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_ADD",
+      "name": "添加活动",
+      "description": "选择地点后编辑活动信息。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_ADD.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_ADD.search",
+          "label": "搜索地点",
+          "to": "A_SEARCH",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADD.manual",
+          "label": "手动添加",
+          "to": "E04",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADD.agent",
+          "label": "让探索安排",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_TRIPMENU",
+      "name": "行程更多",
+      "description": "当前选中行程的管理入口。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_TRIPMENU.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.open",
+          "label": "打开行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.name",
+          "label": "重命名",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.share",
+          "label": "分享行程",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_TRIPMENU.cover",
+          "label": "更换封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_NEW",
+      "name": "新建行程",
+      "description": "名称、城市和天数输入后创建示例行程。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_NEW.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_NEW.name",
+          "label": "编辑名称：五一北京行程",
+          "to": "A_TEXT",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_NEW.days",
+          "label": "选择4天",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "tripDays=4天"
+        },
+        {
+          "key": "A_NEW.create",
+          "label": "创建并打开行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_IMPORT",
+      "name": "AI导入",
+      "description": "行程库唯一AI导入入口；对话导入或粘贴内容预览后创建。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_IMPORT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_IMPORT.chat",
+          "label": "通过探索创建",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_IMPORT.paste",
+          "label": "粘贴行程并预览",
+          "to": "A_ADJUST",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_HISTORY",
+      "name": "会话历史",
+      "description": "打开已有会话或新建会话。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_HISTORY.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY.create",
+          "label": "北京四日慢旅行",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY.result",
+          "label": "Day 3时间评估与长图",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_HISTORY.new",
+          "label": "新建会话",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_ADJUST",
+      "name": "调整行程草稿",
+      "description": "卡片草稿预览；确认之前不写入正式行程。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_ADJUST.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUST.relax",
+          "label": "每天减少一个景点",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "draftChange=已减少一个景点"
+        },
+        {
+          "key": "A_ADJUST.cover",
+          "label": "更换草稿封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUST.apply",
+          "label": "确认创建行程",
+          "to": "H01",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUST.chat",
+          "label": "返回对话继续调整",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_ATTACH",
+      "name": "添加附件",
+      "description": "按用途选择封面照片或导入行程内容。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_ATTACH.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_ATTACH.photo",
+          "label": "选择照片作为封面",
+          "to": "A_PHOTO",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ATTACH.text",
+          "label": "粘贴行程内容",
+          "to": "A_COMPOSE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_COMPOSE",
+      "name": "消息输入",
+      "description": "聚焦输入框与键盘；提供可点选的原型示例请求。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_COMPOSE.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_COMPOSE.trip",
+          "label": "帮我创建北京四日行程",
+          "to": "C07",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_COMPOSE.assess",
+          "label": "评估Day 3并导出长图",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_EXPORT",
+      "name": "行程长图预览",
+      "description": "可滚动查看当天行程长图；预览后独立保存或分享。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_EXPORT.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_EXPORT.save",
+          "label": "保存长图",
+          "to": "A_SAVED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_EXPORT.share",
+          "label": "分享长图",
+          "to": "A_SHARE",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_SAVED",
+      "name": "保存结果",
+      "description": "原型示例：已保存到相册。真实保存须由设备媒体API完成。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_SAVED.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SAVED.return",
+          "label": "返回会话",
+          "to": "R08",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_SHARE",
+      "name": "系统分享",
+      "description": "系统分享面板示意；本原型不发送给任何联系人。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_SHARE.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SHARE.copy",
+          "label": "复制分享信息",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "shareStatus=已复制示例内容"
+        },
+        {
+          "key": "A_SHARE.done",
+          "label": "完成演示返回",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_AVATAR",
+      "name": "更换头像",
+      "description": "头像按1:1取景，与行程18:7封面分开。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_AVATAR.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_AVATAR.agent",
+          "label": "应用到助手头像",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": "agentAvatar=山间"
+        },
+        {
+          "key": "A_AVATAR.user",
+          "label": "应用到我的头像",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": "userAvatar=旅行"
+        }
+      ]
+    },
+    {
+      "id": "A_NAME",
+      "name": "编辑名字",
+      "description": "Agent和用户独立名字字段；预设昵称演示输入状态。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_NAME.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_NAME.agent",
+          "label": "助手名字：阿游",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "agentName=阿游"
+        },
+        {
+          "key": "A_NAME.user",
+          "label": "我的名字：小林同学",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "userName=小林同学"
+        },
+        {
+          "key": "A_NAME.done",
+          "label": "确认并返回设置",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_DEFAULTNAV",
+      "name": "默认导航软件",
+      "description": "每次询问／高德／百度三种偏好。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_DEFAULTNAV.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_DEFAULTNAV.ask",
+          "label": "每次询问",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": "defaultNav=每次询问"
+        },
+        {
+          "key": "A_DEFAULTNAV.amap",
+          "label": "高德地图",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": "defaultNav=高德地图"
+        },
+        {
+          "key": "A_DEFAULTNAV.baidu",
+          "label": "百度地图",
+          "to": "P09",
+          "kind": "NAVIGATE",
+          "effect": "defaultNav=百度地图"
+        }
+      ]
+    },
+    {
+      "id": "A_KEY",
+      "name": "输入服务Key",
+      "description": "只用占位符演示输入，不填写真实凭据。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_KEY.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_KEY.example",
+          "label": "填入占位凭据",
+          "to": "SELF",
+          "kind": "STATE",
+          "effect": "keyStatus=已填写占位凭据"
+        },
+        {
+          "key": "A_KEY.done",
+          "label": "确认并返回",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": "按keyTarget仅保存当前服务的占位凭据"
+        }
+      ]
+    },
+    {
+      "id": "A_MODEL",
+      "name": "选择模型",
+      "description": "模型选项需以后续官方接口与P0兼容验证为准。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_MODEL.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_MODEL.select",
+          "label": "deepseek-flash（预览示例）",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_TEST",
+      "name": "连接测试结果",
+      "description": "示例成功状态；原型不产生网络请求，不代表实际凭据可用。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_TEST.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_TEST.done",
+          "label": "知道了，返回服务配置",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_SDK",
+      "name": "Android SDK绑定信息",
+      "description": "显示包名／签名指纹的说明位置，实际绑定值由开发构建提供。",
+      "back": "BACK",
+      "controls": [
+        {
+          "key": "A_SDK.back",
+          "label": "返回／取消",
+          "to": "BACK",
+          "kind": "BACK",
+          "effect": ""
+        },
+        {
+          "key": "A_SDK.done",
+          "label": "返回服务配置",
+          "to": "K10",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_ROTATED",
+      "name": "封面·旋转90°状态",
+      "description": "照片旋转，18:7取景框保持；可继续调角度或预览。",
+      "back": "X11",
+      "controls": [
+        {
+          "key": "A_ROTATED.back",
+          "label": "返回／取消",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.reset",
+          "label": "重置",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.rotate",
+          "label": "继续旋转",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.angle",
+          "label": "微调角度",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.pan",
+          "label": "拖动取景",
+          "to": "A_ADJUSTED",
+          "kind": "DRAG",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.zoom",
+          "label": "调整缩放",
+          "to": "A_ADJUSTED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ROTATED.preview",
+          "label": "预览封面",
+          "to": "Y12",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    },
+    {
+      "id": "A_ADJUSTED",
+      "name": "封面·平移缩放状态",
+      "description": "−8°与放大取景的离散手势示例。",
+      "back": "X11",
+      "controls": [
+        {
+          "key": "A_ADJUSTED.back",
+          "label": "返回／取消",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.reset",
+          "label": "重置",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.rotate",
+          "label": "旋转90°",
+          "to": "A_ROTATED",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.angle",
+          "label": "微调角度",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.pan",
+          "label": "继续拖动",
+          "to": "X11",
+          "kind": "DRAG",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.zoom",
+          "label": "调整缩放",
+          "to": "X11",
+          "kind": "NAVIGATE",
+          "effect": ""
+        },
+        {
+          "key": "A_ADJUSTED.preview",
+          "label": "预览封面",
+          "to": "Y12",
+          "kind": "NAVIGATE",
+          "effect": ""
+        }
+      ]
+    }
+  ]
+}

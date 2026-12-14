@@ -1,0 +1,470 @@
+[
+  {
+    "id": "H01",
+    "node": "6:3271",
+    "filename": "01-行程首页.png",
+    "path": "output/安卓前端/01-行程首页.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "M02",
+    "node": "6:3499",
+    "filename": "02-地图半屏.png",
+    "path": "output/安卓前端/02-地图半屏.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "D_EDIT",
+    "node": "6:3628",
+    "filename": "03-地点详情-编辑态.png",
+    "path": "output/安卓前端/03-地点详情-编辑态.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "D_SHOW",
+    "node": "7:235",
+    "filename": "03-地点详情-展示态.png",
+    "path": "output/安卓前端/03-地点详情-展示态.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "E04",
+    "node": "7:319",
+    "filename": "04-编辑地点.png",
+    "path": "output/安卓前端/04-编辑地点.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "S05",
+    "node": "7:402",
+    "filename": "05-安排停留内页.png",
+    "path": "output/安卓前端/05-安排停留内页.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "T05",
+    "node": "7:502",
+    "filename": "05-时间评估总览.png",
+    "path": "output/安卓前端/05-时间评估总览.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "L06",
+    "node": "7:681",
+    "filename": "06-行程库.png",
+    "path": "output/安卓前端/06-行程库.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "C07",
+    "node": "7:809",
+    "filename": "07-探索-创建行程.png",
+    "path": "output/安卓前端/07-探索-创建行程.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "R08",
+    "node": "7:956",
+    "filename": "08-探索-评估与导出.png",
+    "path": "output/安卓前端/08-探索-评估与导出.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "P09",
+    "node": "7:1130",
+    "filename": "09-探索-助手设置.png",
+    "path": "output/安卓前端/09-探索-助手设置.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "K10",
+    "node": "7:1205",
+    "filename": "10-探索-服务配置.png",
+    "path": "output/安卓前端/10-探索-服务配置.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "X11",
+    "node": "7:1295",
+    "filename": "11-封面-旋转裁剪.png",
+    "path": "output/安卓前端/11-封面-旋转裁剪.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "Y12",
+    "node": "7:1339",
+    "filename": "12-封面-效果预览.png",
+    "path": "output/安卓前端/12-封面-效果预览.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_SETTINGS",
+    "node": "7:1381",
+    "filename": "A_SETTINGS-行程设置.png",
+    "path": "output/安卓前端/配套页面/A_SETTINGS-行程设置.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_PHOTO",
+    "node": "7:1424",
+    "filename": "A_PHOTO-选择封面.png",
+    "path": "output/安卓前端/配套页面/A_PHOTO-选择封面.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_ICONS",
+    "node": "7:1451",
+    "filename": "A_ICONS-选择图标.png",
+    "path": "output/安卓前端/配套页面/A_ICONS-选择图标.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_CUSTOM",
+    "node": "7:1488",
+    "filename": "A_CUSTOM-自定义信息.png",
+    "path": "output/安卓前端/配套页面/A_CUSTOM-自定义信息.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_TEXT",
+    "node": "7:1543",
+    "filename": "A_TEXT-编辑名称.png",
+    "path": "output/安卓前端/配套页面/A_TEXT-编辑名称.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_SEARCH",
+    "node": "7:1582",
+    "filename": "A_SEARCH-搜索地点.png",
+    "path": "output/安卓前端/配套页面/A_SEARCH-搜索地点.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_TIME",
+    "node": "7:1611",
+    "filename": "A_TIME-日期与时间.png",
+    "path": "output/安卓前端/配套页面/A_TIME-日期与时间.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_APPOINTMENT",
+    "node": "7:1652",
+    "filename": "A_APPOINTMENT-预约与固定时间.png",
+    "path": "output/安卓前端/配套页面/A_APPOINTMENT-预约与固定时间.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_DAY",
+    "node": "7:1681",
+    "filename": "A_DAY-当天安排.png",
+    "path": "output/安卓前端/配套页面/A_DAY-当天安排.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_TRANSPORT",
+    "node": "7:1716",
+    "filename": "A_TRANSPORT-确认交通.png",
+    "path": "output/安卓前端/配套页面/A_TRANSPORT-确认交通.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_RESULT",
+    "node": "7:1751",
+    "filename": "A_RESULT-时间评估.png",
+    "path": "output/安卓前端/配套页面/A_RESULT-时间评估.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_NAV",
+    "node": "7:1786",
+    "filename": "A_NAV-高德路线.png",
+    "path": "output/安卓前端/配套页面/A_NAV-高德路线.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_HANDOFF",
+    "node": "7:1817",
+    "filename": "A_HANDOFF-打开高德地图.png",
+    "path": "output/安卓前端/配套页面/A_HANDOFF-打开高德地图.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_DAYNAV",
+    "node": "7:1842",
+    "filename": "A_DAYNAV-当天导航.png",
+    "path": "output/安卓前端/配套页面/A_DAYNAV-当天导航.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_MENU",
+    "node": "7:1877",
+    "filename": "A_MENU-亮马河漫步.png",
+    "path": "output/安卓前端/配套页面/A_MENU-亮马河漫步.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_ADD",
+    "node": "7:1908",
+    "filename": "A_ADD-添加活动.png",
+    "path": "output/安卓前端/配套页面/A_ADD-添加活动.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_TRIPMENU",
+    "node": "7:1939",
+    "filename": "A_TRIPMENU-五一北京行程.png",
+    "path": "output/安卓前端/配套页面/A_TRIPMENU-五一北京行程.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_NEW",
+    "node": "7:1976",
+    "filename": "A_NEW-新建行程.png",
+    "path": "output/安卓前端/配套页面/A_NEW-新建行程.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_IMPORT",
+    "node": "7:2011",
+    "filename": "A_IMPORT-导入行程.png",
+    "path": "output/安卓前端/配套页面/A_IMPORT-导入行程.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_HISTORY",
+    "node": "7:2036",
+    "filename": "A_HISTORY-会话历史.png",
+    "path": "output/安卓前端/配套页面/A_HISTORY-会话历史.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_ADJUST",
+    "node": "7:2067",
+    "filename": "A_ADJUST-调整草稿.png",
+    "path": "output/安卓前端/配套页面/A_ADJUST-调整草稿.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_ATTACH",
+    "node": "7:2108",
+    "filename": "A_ATTACH-添加内容.png",
+    "path": "output/安卓前端/配套页面/A_ATTACH-添加内容.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_COMPOSE",
+    "node": "7:2133",
+    "filename": "A_COMPOSE-探索.png",
+    "path": "output/安卓前端/配套页面/A_COMPOSE-探索.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_EXPORT",
+    "node": "7:2168",
+    "filename": "A_EXPORT-长图预览.png",
+    "path": "output/安卓前端/配套页面/A_EXPORT-长图预览.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_SAVED",
+    "node": "7:2199",
+    "filename": "A_SAVED-已保存到相册.png",
+    "path": "output/安卓前端/配套页面/A_SAVED-已保存到相册.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_SHARE",
+    "node": "7:2224",
+    "filename": "A_SHARE-分享行程.png",
+    "path": "output/安卓前端/配套页面/A_SHARE-分享行程.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_AVATAR",
+    "node": "7:2253",
+    "filename": "A_AVATAR-更换头像.png",
+    "path": "output/安卓前端/配套页面/A_AVATAR-更换头像.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_NAME",
+    "node": "7:2280",
+    "filename": "A_NAME-名字.png",
+    "path": "output/安卓前端/配套页面/A_NAME-名字.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_DEFAULTNAV",
+    "node": "7:2325",
+    "filename": "A_DEFAULTNAV-高德导航设置.png",
+    "path": "output/安卓前端/配套页面/A_DEFAULTNAV-高德导航设置.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_KEY",
+    "node": "7:2360",
+    "filename": "A_KEY-API Key.png",
+    "path": "output/安卓前端/配套页面/A_KEY-API Key.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_MODEL",
+    "node": "7:2399",
+    "filename": "A_MODEL-模型.png",
+    "path": "output/安卓前端/配套页面/A_MODEL-模型.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_TEST",
+    "node": "7:2418",
+    "filename": "A_TEST-连接测试.png",
+    "path": "output/安卓前端/配套页面/A_TEST-连接测试.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_SDK",
+    "node": "7:2443",
+    "filename": "A_SDK-应用绑定信息.png",
+    "path": "output/安卓前端/配套页面/A_SDK-应用绑定信息.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_ROTATED",
+    "node": "7:2462",
+    "filename": "A_ROTATED-裁剪封面.png",
+    "path": "output/安卓前端/配套页面/A_ROTATED-裁剪封面.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_ADJUSTED",
+    "node": "7:2506",
+    "filename": "A_ADJUSTED-裁剪封面.png",
+    "path": "output/安卓前端/配套页面/A_ADJUSTED-裁剪封面.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_HISTORY_SEARCH",
+    "node": "44:2084",
+    "filename": "A_HISTORY_SEARCH-搜索会话.png",
+    "path": "output/安卓前端/配套页面/A_HISTORY_SEARCH-搜索会话.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_HISTORY_MENU",
+    "node": "45:2327",
+    "filename": "A_HISTORY_MENU-北京四日慢旅行.png",
+    "path": "output/安卓前端/配套页面/A_HISTORY_MENU-北京四日慢旅行.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  },
+  {
+    "id": "A_HISTORY_DELETE",
+    "node": "45:2633",
+    "filename": "A_HISTORY_DELETE-删除会话？.png",
+    "path": "output/安卓前端/配套页面/A_HISTORY_DELETE-删除会话？.png",
+    "width": 841,
+    "height": 1870,
+    "exportMode": "sequential full render"
+  }
+]

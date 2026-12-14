@@ -1,0 +1,46 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "readbackDate": "2026-11-15",
+  "specs": [
+    {
+      "specNodeId": "11:1363",
+      "title": "# 随行手账 · Android逐页设计方案",
+      "characters": 17822,
+      "auxPageSections": 38,
+      "has52": true,
+      "has321": true,
+      "has40": true,
+      "containsOldBaiduControl": false,
+      "queryKeys": [
+        {
+          "key": "A_SEARCH.query",
+          "documented": false
+        },
+        {
+          "key": "A_HISTORY_SEARCH.query",
+          "documented": false
+        }
+      ]
+    },
+    {
+      "specNodeId": "11:1528",
+      "title": "# 随行手账 · 按钮与页面跳转规范",
+      "characters": 22659,
+      "auxPageSections": 0,
+      "has52": true,
+      "has321": true,
+      "has40": true,
+      "containsOldBaiduControl": false,
+      "queryKeys": [
+        {
+          "key": "A_SEARCH.query",
+          "documented": true
+        },
+        {
+          "key": "A_HISTORY_SEARCH.query",
+          "documented": true
+        }
+      ]
+    }
+  ]
+}

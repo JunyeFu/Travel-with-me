@@ -1,0 +1,18 @@
+{
+  "createdNodeIds": [],
+  "mutatedNodeIds": [
+    "11:1363",
+    "11:1528"
+  ],
+  "verified": true,
+  "counts": {
+    "11:1363": {
+      "edits": 2,
+      "has44": true
+    },
+    "11:1528": {
+      "edits": 3,
+      "has44": true
+    }
+  }
+}

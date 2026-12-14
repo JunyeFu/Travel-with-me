@@ -1,0 +1,557 @@
+{
+  "date": "2026-11-16",
+  "reviewer": "aux_density_audit 独立子 Agent",
+  "mode": "只读复核；UI 由主 Agent 修改",
+  "scope": "38 个 A_ 配套页面，14 个主页面由主 Agent 另行复核",
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "sessionId": "f9fc5682-299c-4ba9-8c40-33c4041b6d99",
+  "overall": "PASS_DESIGN_WITH_IMPLEMENTATION_TODO",
+  "counts": {
+    "pages": 38,
+    "freshAfterScreenshots": 38,
+    "visuallyReviewed": 38,
+    "passDesign": 37,
+    "passDesignScoped": 1,
+    "unresolvedVisualP1": 0
+  },
+  "evidence": {
+    "dimensions": [
+      841,
+      1870
+    ],
+    "logicalWidthDp": 360,
+    "source": "本轮新 get_screenshot inline base64，直接保存；38 个页面均逐页目视，没有沿用 before 的通过结论。",
+    "contactSheets": 7,
+    "nativeReview": [
+      "A_CUSTOM",
+      "A_TEXT",
+      "A_HISTORY_SEARCH"
+    ],
+    "failedIntermediateAfter": "焦点问题修复后覆盖同一 after 文件；保留原始 before，不增加旧失败图副本。"
+  },
+  "contrast": {
+    "whiteOnPrimary": 5.534162656987145,
+    "primaryOnTint": 4.570303243543404,
+    "mutedOnTint": 4.8751232390698815,
+    "greenOnTint": 4.962562760825143,
+    "primary": "#A94D32",
+    "muted": "#6F6256",
+    "green": "#466B55",
+    "tint": "#F4E7DF",
+    "paper": "#FAF8F5",
+    "method": "按 sRGB 相对亮度复算；截图像素抽样确认 primary、tint 和 paper。上述四个文字配对均大于 4.5:1。"
+  },
+  "closedFindings": [
+    {
+      "code": "INPUT_FOCUS",
+      "pages": [
+        "A_CUSTOM",
+        "A_TEXT",
+        "A_COMPOSE",
+        "A_NAME",
+        "A_KEY",
+        "A_HISTORY_SEARCH"
+      ],
+      "result": "当前输入才显示主色轮廓、柔环及文本末尾 caret；非当前输入保持普通边。"
+    },
+    {
+      "code": "EDIT_AFFORDANCE",
+      "pages": [
+        "A_DAY",
+        "A_NEW"
+      ],
+      "result": "时间行和天数行尾部 chevron 实际可见。"
+    },
+    {
+      "code": "NAV_MODE",
+      "pages": [
+        "A_NAV"
+      ],
+      "result": "驾车路线及驾车预填文案实际可见，独立导航偏好没有被改成仅驾车。"
+    },
+    {
+      "code": "NAV_CURRENT_STOP",
+      "pages": [
+        "A_DAYNAV"
+      ],
+      "result": "当前目的地文本实际显示，与当前1/3进度一致。静态图不代称 navStop 动态绑定测试。"
+    },
+    {
+      "code": "IMPORT_COPY",
+      "pages": [
+        "A_IMPORT"
+      ],
+      "result": "示例入口改为准确的“导入示例行程”；真实文本粘贴仍是原生实现待办。"
+    }
+  ],
+  "reviewCaughtAndRepaired": [
+    "最初新增 caret 远离左侧文字，主 Agent 按原生文字宽度改至文字末尾。",
+    "最初焦点绘制在父框后被内部白底遮挡，主 Agent 改为背景之上的独立轮廓；最终原尺寸可见。",
+    "搜索外框与内层胶囊圆角不一致，主 Agent 统一圆角；最终轮廓贴合。"
+  ],
+  "pages": [
+    {
+      "id": "A_SETTINGS",
+      "nodeId": "7:1381",
+      "title": "行程设置",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "分组列表、行程概况与助手设置层级保持清楚；共享色更新未引入挤压。",
+      "evidence": "evidence/after-A_SETTINGS.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_PHOTO",
+      "nodeId": "7:1424",
+      "title": "选择封面",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "两张封面照片及选择控件保持等比布局，名称清楚。",
+      "evidence": "evidence/after-A_PHOTO.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_ICONS",
+      "nodeId": "7:1451",
+      "title": "选择图标",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "四个图标的图形/标签层级保持清楚，勾选与主色边框共同表明选择。",
+      "evidence": "evidence/after-A_ICONS.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_CUSTOM",
+      "nodeId": "7:1488",
+      "title": "自定义信息",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "当前内容框显示主色轮廓和双柔环，名称框保持普通边；caret 紧随“无需预约”末尾，两个输入框仍独立。",
+      "evidence": "evidence/after-A_CUSTOM.png",
+      "reviewMethod": "最终联系表及原尺寸",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_TEXT",
+      "nodeId": "7:1543",
+      "title": "编辑名称",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "名称框显示完整焦点轮廓与双柔环，caret 紧随当前名称末尾；没有增加重复标题。",
+      "evidence": "evidence/after-A_TEXT.png",
+      "reviewMethod": "最终联系表及原尺寸",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_SEARCH",
+      "nodeId": "7:1582",
+      "title": "搜索地点",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "搜索、地点名称、地址距离及地图层级保持清楚。",
+      "evidence": "evidence/after-A_SEARCH.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_TIME",
+      "nodeId": "7:1611",
+      "title": "日期与时间",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "大号选中时间与相邻候选关系清楚，日期和底部确认布局保持。",
+      "evidence": "evidence/after-A_TIME.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_APPOINTMENT",
+      "nodeId": "7:1652",
+      "title": "预约与固定时间",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "固定时间开关、进入时间行和保存动作完整，短表单留白合理。",
+      "evidence": "evidence/after-A_APPOINTMENT.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_DAY",
+      "nodeId": "7:1681",
+      "title": "当天安排",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "出发与目标结束两行实际显示尾部 chevron；值、说明和确认按钮没有挤压。",
+      "evidence": "evidence/after-A_DAY.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_TRANSPORT",
+      "nodeId": "7:1716",
+      "title": "确认交通",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "两路段卡片和各自单选项保持清楚，主确认动作唯一。",
+      "evidence": "evidence/after-A_TRANSPORT.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_RESULT",
+      "nodeId": "7:1751",
+      "title": "时间评估",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "结果数字、目标/余量和三条依据层级清楚；共享状态绿和主次动作色已更新。",
+      "evidence": "evidence/after-A_RESULT.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_NAV",
+      "nodeId": "7:1786",
+      "title": "高德路线",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "面板标题实际为“高德驾车路线”，主动作实际为“预填高德驾车路线”；单点/当天逐站入口语义区分清楚。",
+      "evidence": "evidence/after-A_NAV.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_HANDOFF",
+      "nodeId": "7:1817",
+      "title": "打开高德地图",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "未安装状态、目的地及安装/返回动作完整。",
+      "evidence": "evidence/after-A_HANDOFF.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_DAYNAV",
+      "nodeId": "7:1842",
+      "title": "当天导航",
+      "beforeSeverity": "P2",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "实际显示“当前目的地 亮马河漫步”，与 1/3 进度和路线卡一致，三站及底部动作仍完整。",
+      "evidence": "evidence/after-A_DAYNAV.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_MENU",
+      "nodeId": "7:1877",
+      "title": "活动菜单",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "活动上下文、三项操作和取消完整，底部面板保持紧凑。",
+      "evidence": "evidence/after-A_MENU.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_ADD",
+      "nodeId": "7:1908",
+      "title": "添加活动",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "三个添加入口与取消完整；遮罩下原页面不算面板重复标题。",
+      "evidence": "evidence/after-A_ADD.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_TRIPMENU",
+      "nodeId": "7:1939",
+      "title": "行程菜单",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "行程上下文、四项操作和取消完整。",
+      "evidence": "evidence/after-A_TRIPMENU.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_NEW",
+      "nodeId": "7:1976",
+      "title": "新建行程",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "行程天数实际显示尾部 chevron；名称输入与只读城市保持不同表达。",
+      "evidence": "evidence/after-A_NEW.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_IMPORT",
+      "nodeId": "7:2011",
+      "title": "导入行程",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN_SCOPED",
+      "disposition": "入口语义已修正；真实粘贴保留原生待办",
+      "conclusion": "当前入口实际改为“导入示例行程”，与示例草稿演示行为相符；不再把示例演示称为已完成文本粘贴导入。",
+      "evidence": "evidence/after-A_IMPORT.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_HISTORY",
+      "nodeId": "7:2036",
+      "title": "会话历史",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "单标题、搜索、日期分组及五条会话的标题/预览/时间清楚，没有恢复大胶囊列表。",
+      "evidence": "evidence/after-A_HISTORY.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_ADJUST",
+      "nodeId": "7:2067",
+      "title": "调整草稿",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "封面、概况、四天摘要及创建/继续对话主次关系保持；留出更多休息时间为单独操作项。",
+      "evidence": "evidence/after-A_ADJUST.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_ATTACH",
+      "nodeId": "7:2108",
+      "title": "添加内容",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "照片/行程文本两入口及取消完整，没有堆叠多余解释卡。",
+      "evidence": "evidence/after-A_ATTACH.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_COMPOSE",
+      "nodeId": "7:2133",
+      "title": "探索输入",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "聊天输入的主色焦点轮廓和末尾 caret 可见，建议指令、发送和输入均位于键盘上方。",
+      "evidence": "evidence/after-A_COMPOSE.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_EXPORT",
+      "nodeId": "7:2168",
+      "title": "长图预览",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "长图预览仍为独立滚动窗口，保存/分享位于窗口外；可见内容的底部截断不等于导出文件丢失。",
+      "evidence": "evidence/after-A_EXPORT.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_SAVED",
+      "nodeId": "7:2199",
+      "title": "保存成功",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "成功图标、结果、文件名、返回和关闭保持完整。",
+      "evidence": "evidence/after-A_SAVED.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_SHARE",
+      "nodeId": "7:2224",
+      "title": "分享行程",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "文件名、复制分享信息及完成层级清楚；当前截图不代替系统文件分享验收。",
+      "evidence": "evidence/after-A_SHARE.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_AVATAR",
+      "nodeId": "7:2253",
+      "title": "更换头像",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "圆形头像预览及两个应用目标完整，未出现等比破坏。",
+      "evidence": "evidence/after-A_AVATAR.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_NAME",
+      "nodeId": "7:2280",
+      "title": "名字",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "仅“我的名字”当前框显示焦点及末尾 caret，助手名字保持普通边，两个字段层级清楚。",
+      "evidence": "evidence/after-A_NAME.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_DEFAULTNAV",
+      "nodeId": "7:2325",
+      "title": "高德导航设置",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "固定高德应用与驾车/步行/骑行三个单选项清楚，偏好项没有被驾车预填文案替代。",
+      "evidence": "evidence/after-A_DEFAULTNAV.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_KEY",
+      "nodeId": "7:2360",
+      "title": "API Key",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "遮罩值保持不暴露密钥，当前框焦点与末尾 caret 可见，粘贴和保存未被键盘遮挡。",
+      "evidence": "evidence/after-A_KEY.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_MODEL",
+      "nodeId": "7:2399",
+      "title": "模型",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "单一模型行和勾选保持简洁；截图未证明该模型已联通。",
+      "evidence": "evidence/after-A_MODEL.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_TEST",
+      "nodeId": "7:2418",
+      "title": "连接测试",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "成功状态、服务名及完成动作完整；为设计成功状态。",
+      "evidence": "evidence/after-A_TEST.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_SDK",
+      "nodeId": "7:2443",
+      "title": "应用绑定信息",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "包名、签名指纹未生成及返回配置层级清楚。",
+      "evidence": "evidence/after-A_SDK.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_ROTATED",
+      "nodeId": "7:2462",
+      "title": "裁剪封面·旋转",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "90°旋转状态、固定18:7选区、三等分线、微调/缩放和预览完整。",
+      "evidence": "evidence/after-A_ROTATED.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_ADJUSTED",
+      "nodeId": "7:2506",
+      "title": "裁剪封面·微调",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "−8°微调与固定18:7选区清楚；选区未碰到旋转图片的黑色空角。",
+      "evidence": "evidence/after-A_ADJUSTED.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_HISTORY_SEARCH",
+      "nodeId": "44:2084",
+      "title": "搜索会话",
+      "beforeSeverity": "P1",
+      "status": "PASS_DESIGN",
+      "disposition": "已修正",
+      "conclusion": "搜索胶囊的焦点轮廓与内层圆角一致，caret 在“北京”之后；结果字号、预览及时间保持清楚。",
+      "evidence": "evidence/after-A_HISTORY_SEARCH.png",
+      "reviewMethod": "最终联系表及原尺寸",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_HISTORY_MENU",
+      "nodeId": "45:2327",
+      "title": "会话操作",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "当前会话上下文、置顶/重命名/删除及取消完整。",
+      "evidence": "evidence/after-A_HISTORY_MENU.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    },
+    {
+      "id": "A_HISTORY_DELETE",
+      "nodeId": "45:2633",
+      "title": "删除会话确认",
+      "beforeSeverity": "保留",
+      "status": "PASS_DESIGN",
+      "disposition": "保留",
+      "conclusion": "会话名、不可恢复后果、取消/删除完整；必要后果说明保留。",
+      "evidence": "evidence/after-A_HISTORY_DELETE.png",
+      "reviewMethod": "最终等比联系表",
+      "runtimeVerified": false
+    }
+  ],
+  "implementationTodo": [
+    {
+      "page": "A_IMPORT",
+      "task": "真实文本粘贴、编辑、确认与导入，不得把示例草稿当作已实现能力。"
+    }
+  ],
+  "limitations": "本报告通过的是当前设计视觉和信息表达；未操作原生系统键盘、TalkBack、动态字号、高德真机拉起、相册写入、系统文件分享或 API 联通，也未以截图证明 navStop 动态绑定。"
+}
