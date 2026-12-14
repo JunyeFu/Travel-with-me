@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-12",
+  "tool": "built-in image_gen",
+  "type": "AI design states; no native implementation",
+  "source": "../unified/03-place-detail.png",
+  "outputs": {
+    "edit": "03-place-detail-custom-edit.png",
+    "display": "03-place-detail-custom-display.png"
+  },
+  "canvas": {
+    "width": 928,
+    "height": 1695,
+    "previousWidth": 841,
+    "previousHeight": 1870,
+    "unifiedWithPrevious": false,
+    "reason": "Image generation changed the requested canvas despite exact-size prompts. Selected pair has the same actual dimensions; no programmatic crop/stretch."
+  },
+  "customRows": {
+    "edit": [
+      {
+        "icon": "ticket",
+        "label": "门票",
+        "value": "免费开放",
+        "twoSeparateInputs": true,
+        "valueFocused": true
+      }
+    ],
+    "display": [
+      {
+        "icon": "ticket",
+        "label": "门票",
+        "value": "免费开放"
+      },
+      {
+        "icon": "calendar-check",
+        "label": "预约",
+        "value": "无需预约"
+      }
+    ]
+  },
+  "interactions": {
+    "add": "Tap trailing + to open the custom icon library; choosing an icon creates one row with separate label and value inputs.",
+    "outside": "Tap noninteractive blank space to dismiss keyboard and input chrome and display the current values in the same label/value text style as standard detail rows.",
+    "reopen": "Tap either custom row text or its icon to reveal that row's label/value inputs again.",
+    "repeat": "Keep a single trailing + available to create more custom rows."
+  },
+  "removed": [
+    "查看地图 footer button",
+    "打开导航 footer button"
+  ],
+  "preserved": [
+    "Place detail header and 编辑 action",
+    "Place name and subtitle",
+    "Day 3 / 上午 context",
+    "Map preview",
+    "Four standard information rows"
+  ],
+  "review": {
+    "visuallyInspected": true,
+    "editHasExactlyOneCustomRow": true,
+    "editHasTwoIndependentInputs": true,
+    "displayHasExactlyTwoCustomRows": true,
+    "displayHasNoInputsOrCaret": true,
+    "plusAfterRows": true,
+    "noFooterButtons": true,
+    "noKeyboardOrPickerOverlay": true,
+    "strictOriginalCanvas": false,
+    "pixelExactUnchangedGeometry": false
+  },
+  "illustrative": "门票/免费开放 and 预约/无需预约 are design example values, not verified venue policies.",
+  "runtimeChanges": false,
+  "nativeInteractionsTested": false,
+  "prompts": {
+    "editing": "Use case: precise-object-edit. Make the EDITING STATE of this exact screen. Use input image1 as the edit target. Keep its entire upper screen, header, map, all four standard information rows, colors, font sizes, column widths, margins and spacing IDENTICAL. Do not redesign anything.\n\nMake exactly these changes at the bottom:\n1. Keep the 门票 custom row's TICKET icon in the same left pale icon tile.\n2. Replace only the plain label 门票 with a small rounded input box containing 门票. It begins at the same x coordinate as the gray labels 计划时间/停留时长/地点/地址 above. Keep it inside the label column, with a thin warm-gray outline.\n3. Replace only the plain bold 免费开放 with a wider rounded input box containing 免费开放. It begins at the same x coordinate as all the black bold values above. Thin terracotta outline and a text caret after 免费开放. These are two clearly separate name and value input fields, with a gap, aligned in the same row. Don't enclose the whole row inside one long input. Use the same text size as the standard detail rows.\n4. REMOVE the entire second custom row 预约 / 无需预约 including its calendar icon, so the screenshot has exactly ONE custom row. Move the existing little PLUS icon tile up to the next row position immediately below the active 门票 row.\n5. Preserve calm blank space below the plus and system bottom safe area.\n\nExactly ONE custom row with TWO input boxes; one small plus add button below. No keyboard, icon-library popup, tooltip, extra explanation, footer, Save/Cancel buttons, phone frame, or markings. The removed 查看地图 and 打开导航 buttons must stay absent. Keep the top 编辑 action and all original Chinese words in the top/standard rows unchanged. Preserve the input image canvas and phone portrait ratio exactly. Output ONE screen.",
+    "display": "Use case: precise-object-edit. This is an existing 841×1870px ultra-tall portrait Android design. Preserve its 841×1870px image dimensions and its ORIGINAL 9:20 aspect ratio. Render one complete screenshot without phone frame.\n\nCreate the READ / UNFOCUSED version of this place detail page. Keep the original header, place name, subtitle, Day 3 pill, map preview, and all FOUR existing information rows. Their exact values stay:\n计划时间 — 09:15 – 10:45\n停留时长 — 90分钟\n地点 — 亮马河国际风情水岸\n地址 — 朝阳公园路6号蓝色港湾\n\nREMOVE 查看地图 and 打开导航 from the bottom. Add exactly TWO custom-information rows immediately after 地址:\nrow 5: left outlined admission TICKET icon in a softly rounded warm-gray pale tile, label 门票, value 免费开放.\nrow 6: left outlined CHECKED CALENDAR icon in the same tile style, label 预约, value 无需预约.\nEach new row must look EXACTLY like the existing four rows: same three aligned columns, soft icon tile at left, muted warm-gray label at middle, dark bold value at right, same font size and baseline. The text must be plain inline typography. NO INPUT BOXES, no outlines around label or value, no underline, no caret, no focused styling. These rows are what remain after tapping blank space to finish inline editing.\n\nAdd a single small rounded pale PLUS icon tile after both rows, aligned in the left icon column. Same tile size as existing info icons, clear terracotta + only, no text. This allows another custom entry. No other new button.\n\nMaintain the original vertical composition: original header centered near y125, title near y266, chip near y417, map TOP at y500 and BOTTOM at y890, existing row centers near y990/y1110/y1230/y1350. New row centers near y1470 and y1590, plus near y1710, bottom blank safe area. Do not move the map up to y450 or compress the page into 1695px height. Exact original 841px width and1870px height. Calm warm white/gray/terracotta aesthetic as source.\n\nNo icon-library popup or keyboard in this read-state frame. No explanatory text, new navigation, red markup, Save/Cancel, or footer actions. The two new rows should appear as integrated native info, not form widgets. All content is illustrative design text. ONE 841x1870 image only."
+  },
+  "unusedAttempts": [
+    {
+      "prompt": "Use case: precise-object-edit.\nAsset type: Android place-detail UI design, editing state.\nInput image 1 is the EDIT TARGET and visual source. Output ONE complete native Android screen at exactly 841 x 1870 pixels, original tall 9:20 aspect, no collage/device frame/annotations.\nPrimary request: replace the two bottom buttons 查看地图 and 打开导航 with inline custom-information editing inside the detail list. Preserve the entire original screen ABOVE and INCLUDING the 地址 row, including the original toolbar 地点详情 / 编辑, place title 亮马河漫步, subtitle, Day 3 · 上午 chip, existing map preview and four standard data rows and their text, warm off-white palette, typography, icon style and spacing. Do not distort or redraw the existing map content or change any standard data.\n\nBelow 地址, add exactly ONE new custom-information row, in active EDIT mode, using the same three columns as the four rows above: icon at x~72, field label at x~140, value at x~307 (on the 841px raster). Match the icon tile size, soft pale warm background, and rounded outline icon treatment already used in the rows above.\nThe new row's chosen icon is a simple warm-gray outlined admission-ticket icon in the left icon tile (represents an icon already chosen from the custom icon library). Its middle column is a compact clearly visible rounded text input with the actual typed value 门票. Its right column is a wider rounded text input with the actual typed value 免费开放. These are TWO independent input boxes, not a single long field. Keep column alignment: first input begins at the same x as 计划时间/停留时长/地点/地址 labels; second input begins at the same x as their bold values. Middle input ~145px wide, right input ~500px wide, with comfortable ~16px gap. Use very subtle warm-gray fill, thin terracotta outline ONLY on the currently focused value input, a small caret after 免费开放, and neutral unobtrusive outline on label input. Normal body text size matching existing rows, no large form labels. New row centered around y1475; allow generous padding.\n\nBelow this new row, around y1615, place ONE compact ADD icon button aligned with the LEFT icon column. The button is a softly rounded pale warm tile of the same visible size as the standard icon tiles with a clear terracotta PLUS, not a large floating circular button, no word label. It remains available to add the next custom row.\nRemove the original bottom two buttons completely; leave calm whitespace and system gesture safe area at the bottom.\nInteraction context, do NOT print instructions in the image: plus first opens a custom icon library; choosing an icon creates a row with label and value inputs. Tapping any noninteractive blank area dismisses inputs into standard inline text, keeping the values. Tapping a custom row's text or icon restores edit mode. Do NOT display icon-picker modal, keyboard, tooltip, Save/Cancel buttons, instructional text, nav footer, or a second selected icon. Exactly one custom row is present in this editing-state screenshot.\nKeep the original header 编辑 action. No red hand-drawn marks. Preserve original 841x1870 geometry and existing content as faithfully as possible.",
+      "reason": "Image canvas changed to 928x1695; superseded by matched edit/read pair."
+    },
+    {
+      "prompt": "Edit the provided place-detail screen, preserving its ORIGINAL EXACT 841×1870 pixel canvas and extra-tall 9:20 shape. This is a precise UI edit, NOT a redesign or a wider 928×1695 screen. Keep everything from the top through the fourth standard info row 地址 in EXACTLY its existing position, scale, font size, spacing, colors, map image and Chinese text. Keep the original generous vertical spacing and narrow portrait format. Do not shrink or reposition existing UI to fit a wider frame.\n\nRemove the two footer buttons 查看地图 and 打开导航 entirely.\n\nUse the existing blank region BELOW 地址 to show ONE new custom info row IN EDIT MODE, aligned to the same three columns as the rows above:\nleft: an outlined admission-ticket icon inside the same soft warm square tile as existing row icons;\nmiddle: a small rounded TEXT INPUT containing 门票;\nright: a wider rounded TEXT INPUT containing 免费开放.\nThe two boxes must be visibly separate and horizontally aligned, with a gap. Label and value begin in the same respective columns as existing labels and values. Give the active value input a fine terracotta border and a text caret after 免费开放, while the label input has a fine warm-gray border. Both use normal 16sp-size text matching existing detail values. Exactly ONE additional custom row, no second row.\n\nImmediately below this row, aligned to the left icon tile column, put ONE small softly rounded pale tile with a terracotta PLUS (+). It is the next-add action, same size as existing row-icon tiles, no button label. It must remain inside the information list, not floating at the bottom.\n\nKeep the original 地点详情 title, 编辑 action, 亮马河漫步, map and standard data unchanged. Leave whitespace below the + and a bottom system safe area. No keyboard, icon library popup, instruction copy, arrows explaining interaction, red scribble, phone frame, bottom navigation, Save or Cancel controls.\nThe image should depict a custom icon already chosen from the library, then separate name/value inputs. Native interactions are not printed. ONE image only. OUTPUT EXACTLY 841 WIDE ×1870 TALL, same aspect and same original content positions as the edit target.",
+      "reason": "Image canvas remained928x1695; superseded."
+    },
+    {
+      "prompt": "Precise edit of this Android screenshot. Produce an EXTRA-TALL NARROW PORTRAIT image with aspect ratio 9:20 (width:height = 0.45). Canvas requested 896×2000 pixels. The source's phone-screen proportion is mandatory. Do not use the wider 928×1695 format. Do not crop the top or compress the existing content vertically. Keep original rows large and spaced like the source, using the full tall height.\n\nKeep the screenshot unchanged from its top through the 地址 row. Remove only the bottom 查看地图 and 打开导航 buttons.\n\nIn the space below 地址 put exactly ONE extra information row, aligned to the existing icon / label / value columns:\n- a warm-gray outlined ticket icon in the existing pale icon tile style;\n- a small outlined input box containing 门票 in the label column;\n- a separate wider outlined input box containing 免费开放 in the value column.\nUse TWO independent input boxes with a visible gap, matching the original 16sp text scale. The value input is active with a thin terracotta outline and text caret; the label input has a fine warm-gray outline.\n\nDirectly below this custom row, put a small rounded pale PLUS icon tile aligned to the left icon column, same size as the other row-icon tiles. This is the single add action. No text next to this +. Leave the rest of the bottom area clean with comfortable system safe space. No keyboard, icon-picker popup, explanation, extra footer, red markup or phone frame. No Save/Cancel. Preserve 地点详情, 编辑, the place name, the same map and all four original row values. ONE extra-tall 9:20 image only.",
+      "reason": "Requested896x2000 output not followed; inconsistent with selected pair, not copied into project."
+    }
+  ]
+}

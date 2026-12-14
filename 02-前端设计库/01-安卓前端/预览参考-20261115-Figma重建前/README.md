@@ -17,4 +17,4 @@
 - [11-封面-旋转裁剪.png](11-%E5%B0%81%E9%9D%A2-%E6%97%8B%E8%BD%AC%E8%A3%81%E5%89%AA.png)
 - [12-封面-效果预览.png](12-%E5%B0%81%E9%9D%A2-%E6%95%88%E6%9E%9C%E9%A2%84%E8%A7%88.png)
 
-原路径：output/安卓前端/各同名PNG；保留入口：本目录与[逐页方案](../../../docs/design/android-pages/README.md)。
+原路径：output/安卓前端/各同名PNG；保留入口：本目录与[逐页方案](../../../06-设计与技术依据/docs/design/android-pages/README.md)。

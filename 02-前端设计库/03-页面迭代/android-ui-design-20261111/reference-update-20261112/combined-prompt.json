@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-12",
+  "mode": "built-in image_gen edit",
+  "base": "01-itinerary-cover.png",
+  "stepSource": "05-assessment-overview.png",
+  "output": "05-assessment-combined.png",
+  "intent": "Replace the itinerary body with assessment steps while keeping cover/day/navigation; change cover pill to 日程安排",
+  "prompt": "Precise UI compositing edit. IMAGE1 is the BASE PHOTO-COVER ITINERARY SCREEN, corresponding to the user's second marked picture. IMAGE2 is the FOUR-STEP ASSESSMENT SOURCE, corresponding to the user's first marked picture.\nCreate ONE combined time-assessment MODE inside IMAGE1. Preserve IMAGE1's exact841x1870 VERY TALL9:20 phone canvas, header 行程, share/settings icons, Temple of Heaven cover photograph, trip title/metadata, horizontal date selector with Day3 selected, warm-white/terracotta style, and bottom navigation 行程/地图/行程库 with行程 selected.\nREPLACE THE MIDDLE CONTENT ONLY: remove IMAGE1's activity timeline (hotel departure, riverside walk, lunch cards, transport rows, clock times, and floating plus button). In that same area beneath the date selector, keep the contextual heading Day3 · 朝阳水岸休闲 and show concise metadata6个活动 · 7段交通 · 已完成2/4项. Under it insert IMAGE2's vertical step connector and FOUR cards, in order:\n1 设置当天 / 08:30出发 · 20:00结束 / calendar icon / green check.\n2 安排停留 / 6个活动 · 已设置 / clock icon / green check.\n3 确认交通 / 7段交通 · 待确认 / car icon / pale terracotta current-card highlight and terracotta chevron.\n4 查看评估 / 待计算 / chart icon / neutral pending card and gray chevron.\nUse the same thin vertical line,1–4 circular markers, soft white cards, aligned icons/statuses and typography from IMAGE2, fitting all four naturally ABOVE IMAGE1's bottom navigation. Do NOT copy IMAGE2's standalone header/back arrow or its bottom 继续确认交通 button. Do not duplicate day headings. No plus FAB anywhere in assessment mode.\nTHE MODE-SWITCH BUTTON: change ONLY the text of the white pill ON THE PHOTO from 时间评估 to 日程安排. Keep its current white fill, clock outline icon, size, rounded capsule shape, type, position and padding unchanged. The new label must be exactly 日程安排, four Chinese characters; no old 时间评估 text in that pill. It now returns to itinerary scheduling because the main body is already assessment.\nThis is a targeted combination, not a new design. No red annotations, phone frame, OS/browser chrome, extra nav destinations, new guidance paragraphs, AI text or new controls. Keep all outside-region elements from IMAGE1 unchanged. Most important: extremely tall9:20 frame,841x1870; photo cover + day selector + four assessment steps + original three-item bottom navigation in one coherent page.",
+  "visuallyChecked": [
+    "Photo, date selector and three root navigation destinations retained",
+    "Activity/transport timeline and FAB replaced by four steps",
+    "Cover pill reads 日程安排 in the same white capsule style",
+    "1–4 markers and completed/current/pending states intact",
+    "No standalone assessment header or Continue CTA copied"
+  ],
+  "runtimeChanges": false
+}

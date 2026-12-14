@@ -23,10 +23,10 @@
 | X11 | [11-封面-旋转裁剪](11-%E5%B0%81%E9%9D%A2-%E6%97%8B%E8%BD%AC%E8%A3%81%E5%89%AA.png) |
 | Y12 | [12-封面-效果预览](12-%E5%B0%81%E9%9D%A2-%E6%95%88%E6%9E%9C%E9%A2%84%E8%A7%88.png) |
 
-[40配套页](配套页面/README.md) · [54份方案](../../docs/design/android-pages/README.md) · [351控件/368绑定](../../docs/design/android-navigation-contract.md) · [60条原型流程](../frontend-density-settings-20261116/verification.json) · [监管与归集](../frontend-density-settings-20261116/library-review.md) · [配套逐页复核](../frontend-density-settings-20261116/aux-visual-review.md) · [本轮方案](../frontend-density-settings-20261116/implementation-plan.md)。
+[40配套页](配套页面/README.md) · [54份方案](../../06-设计与技术依据/docs/design/android-pages/README.md) · [351控件/368绑定](../../06-设计与技术依据/docs/design/android-navigation-contract.md) · [60条原型流程](../03-页面迭代/frontend-density-settings-20261116/verification.json) · [监管与归集](../03-页面迭代/frontend-density-settings-20261116/library-review.md) · [配套逐页复核](../03-页面迭代/frontend-density-settings-20261116/aux-visual-review.md) · [本轮方案](../03-页面迭代/frontend-density-settings-20261116/implementation-plan.md)。
 
-[3张过期条件状态](条件状态/README.md)与[3张海盐蓝预览](../配色预览-云雾白海盐蓝-20261116/README.md)单独登记。高德完整路线须真实起终点坐标就绪；默认酒店坐标未核实，旧完整路线被阻止，单点/逐站保留。
+[3张过期条件状态](条件状态/README.md)与[3张海盐蓝预览](../02-配色探索/README.md)单独登记。高德完整路线须真实起终点坐标就绪；默认酒店坐标未核实，旧完整路线被阻止，单点/逐站保留。
 
-2026-11-19 新增[行程库独立补充状态](../../docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md)。10 帧 Figma 原生导出均为 841×1870，按原库现有清单的 `supplementalStates` 登记。
+2026-11-19 新增[行程库独立补充状态](../../06-设计与技术依据/docs/design/android-aux-pages/A_LIBRARY_SUPPLEMENT.md)。10 帧 Figma 原生导出均为 841×1870，按原库现有清单的 `supplementalStates` 登记。
 
-本批完成设计与可编辑原型；真实输入、DataStore、系统200%字号、TalkBack、API/媒体/高德Intent仍按[开发计划P0—P4](../../docs/product/kotlin-native-migration-plan.md)实现和验收。原14张AI参考在预览参考子目录保留。
+本批完成设计与可编辑原型；真实输入、DataStore、系统200%字号、TalkBack、API/媒体/高德Intent仍按[开发计划P0—P4](../../06-设计与技术依据/docs/product/kotlin-native-migration-plan.md)实现和验收。原14张AI参考在预览参考子目录保留。

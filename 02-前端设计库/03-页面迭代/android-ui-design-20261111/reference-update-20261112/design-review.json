@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-12",
+  "type": "Targeted AI design revision from user red-circled reference",
+  "reference": "marked-reference.png",
+  "mainPages": [
+    {
+      "page": "行程首页",
+      "file": "../../安卓前端/01-行程首页.png",
+      "changed": true,
+      "width": 841,
+      "height": 1870,
+      "visuallyInspected": true
+    },
+    {
+      "page": "地图半屏",
+      "file": "../../安卓前端/02-地图半屏.png",
+      "changed": false,
+      "width": 841,
+      "height": 1870,
+      "visuallyInspected": true
+    },
+    {
+      "page": "地点详情",
+      "file": "../../安卓前端/03-地点详情-展示态.png",
+      "changed": true,
+      "width": 841,
+      "height": 1870,
+      "visuallyInspected": true
+    },
+    {
+      "page": "地点编辑",
+      "file": "../../安卓前端/04-编辑地点.png",
+      "changed": false,
+      "width": 841,
+      "height": 1870,
+      "visuallyInspected": true
+    },
+    {
+      "page": "行程内时间评估",
+      "file": "../../安卓前端/05-时间评估总览.png",
+      "changed": true,
+      "width": 841,
+      "height": 1870,
+      "visuallyInspected": true
+    },
+    {
+      "page": "行程库",
+      "file": "../../安卓前端/06-行程库.png",
+      "changed": true,
+      "width": 841,
+      "height": 1870,
+      "visuallyInspected": true
+    }
+  ],
+  "changedPages": 4,
+  "unchangedPages": 2,
+  "retainedDetailState": "../../安卓前端/05-安排停留内页.png",
+  "review": {
+    "noInstructionOrAIParagraphs": true,
+    "assessment": "Embedded assessment within the itinerary cover/date/navigation shell; four step cards replace the activity timeline; cover switch is 日程安排; plus FAB and standalone footer CTA removed.",
+    "strictCanvasEquality": true,
+    "noRedAnnotationsOrPhoneFrame": true,
+    "home": "Photo cover, single trip title, compact toolbar, assessment pill, selected day, original activities and three root destinations",
+    "pixelExactComponents": false,
+    "assessmentHeader": "Back, 五一北京行程, icon-only map shortcut, settings; map next to settings; no top 地图 label or AI import; 日程安排 and four steps preserved",
+    "mapButton": "New self-drawn map-pin.svg for top shortcut; original bottom three-item navigation and 地图 label retained",
+    "libraryImport": "Existing right-hand import action relabeled AI导入; create-trip action, cards and selected library navigation preserved"
+  },
+  "illustrative": "Example times, completion states, photographic cover and maps are design content, not live app data or native acceptance",
+  "runtimeChanges": false,
+  "previousStandaloneOverview": "05-assessment-overview.png",
+  "previousCombinedAssessment": "05-assessment-combined.png",
+  "latestRevisionChangedPages": 2,
+  "navigationContract": "map-navigation.json",
+  "previousHeaderRevision": "05-assessment-header-nav.png",
+  "previousLabeledMapRevision": "05-assessment-map-settings.png",
+  "modeSwitchLabels": {
+    "itinerary": "时间评估",
+    "assessment": "日程安排"
+  },
+  "customInfoStateContract": "../../安卓前端/design-manifest.json",
+  "canvasException": null,
+  "currentCollection": "../../安卓前端/README.md"
+}

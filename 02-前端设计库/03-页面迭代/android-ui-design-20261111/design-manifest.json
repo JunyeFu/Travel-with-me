@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-11",
+  "mode": "built-in image_gen",
+  "type": "AI native Android design concepts",
+  "currentDateAnchor": "2026-11-11",
+  "finalPages": 6,
+  "targetRatio": "9:20",
+  "logicalViewport": "360x800dp",
+  "files": [
+    {
+      "file": "01-itinerary.png",
+      "width": 841,
+      "height": 1870,
+      "ratio": 0.4497326203208556,
+      "bytes": 1437683,
+      "visuallyInspected": true
+    },
+    {
+      "file": "02-map-v2.png",
+      "width": 841,
+      "height": 1870,
+      "ratio": 0.4497326203208556,
+      "bytes": 1709383,
+      "visuallyInspected": true
+    },
+    {
+      "file": "03-place-detail.png",
+      "width": 841,
+      "height": 1870,
+      "ratio": 0.4497326203208556,
+      "bytes": 1292877,
+      "visuallyInspected": true
+    },
+    {
+      "file": "04-place-edit.png",
+      "width": 841,
+      "height": 1870,
+      "ratio": 0.4497326203208556,
+      "bytes": 1506159,
+      "visuallyInspected": true
+    },
+    {
+      "file": "05-time-assessment.png",
+      "width": 841,
+      "height": 1870,
+      "ratio": 0.4497326203208556,
+      "bytes": 1555176,
+      "visuallyInspected": true
+    },
+    {
+      "file": "06-trip-library.png",
+      "width": 841,
+      "height": 1870,
+      "ratio": 0.4497326203208556,
+      "bytes": 1522053,
+      "visuallyInspected": true
+    }
+  ],
+  "review": {
+    "childNavigation": "back header; no root tabs",
+    "edits": [
+      "Map secondary action changed to borderless fill",
+      "Unnecessary edit field icons removed",
+      "Desktop numeric spinner removed from assessment"
+    ],
+    "chineseLabels": "visually checked",
+    "uiGuidanceOrAIExplanations": "absent",
+    "nativeTouchTargetsAndKeyboard": "design intent only; requires Compose implementation and device validation",
+    "rootNavigation": "行程/地图/行程库; correct selected state"
+  },
+  "illustrativeData": "Times, route durations and map geometry are design examples, not live route results",
+  "runtimeChanges": false,
+  "previousDrafts": "previous/",
+  "prompts": "prompts.json"
+}
