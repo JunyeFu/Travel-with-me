@@ -1,0 +1,499 @@
+{
+  "source": "1a6309dd81614c1be40ff2e7031d7869c54a3505",
+  "payloads": {
+    "standardApkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+    "regionApkSha256": "5f7e523257fc5efbb972e17c7d84a6ce8fd3d36b356a5595c5f940442076472e",
+    "sharedPayloads": 371,
+    "addedAsset": "assets/export-basemap-osm.dat",
+    "addedAssetSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+    "changedCommonPayloads": []
+  },
+  "provenance": {
+    "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+    "sizeBytes": 651607,
+    "sourcePbfSha256": "a7a5626284609fb5ca92eed0bb40838e2c22a86ff4bd04689e9feb094e3e530c",
+    "sourceOutlineSha256": "11d8225f08bda6eeaee9b21337e96d718c66e772a5ce6920d7ebaada72b5422d",
+    "boundsWgs84": [
+      116.31,
+      39.8,
+      116.755,
+      40.03
+    ],
+    "featuresByLayer": {
+      "0": 10397,
+      "1": 6183,
+      "2": 3165,
+      "3": 2347,
+      "4": 1426,
+      "5": 848,
+      "6": 262,
+      "7": 649
+    }
+  },
+  "region": {
+    "apkSha256": "5f7e523257fc5efbb972e17c7d84a6ce8fd3d36b356a5595c5f940442076472e",
+    "device": "TravelQa90Api35",
+    "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+    "cases": {
+      "full-trip": {
+        "mode": "dynamic",
+        "pngSha256": "5534145d8f05d5782d3b2ce7fc479a5e91da808f5c78f724c8a6a7925d682bb5",
+        "dimensions": [
+          900,
+          4790
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              3,
+              8,
+              9,
+              14,
+              15
+            ],
+            "pixel": [
+              620,
+              142
+            ]
+          },
+          {
+            "visitNumbers": [
+              2,
+              7
+            ],
+            "pixel": [
+              770,
+              245
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              628,
+              276
+            ]
+          },
+          {
+            "visitNumbers": [
+              5
+            ],
+            "pixel": [
+              727,
+              107
+            ]
+          },
+          {
+            "visitNumbers": [
+              6
+            ],
+            "pixel": [
+              800,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              10
+            ],
+            "pixel": [
+              135,
+              101
+            ]
+          },
+          {
+            "visitNumbers": [
+              11,
+              13
+            ],
+            "pixel": [
+              128,
+              101
+            ]
+          },
+          {
+            "visitNumbers": [
+              12
+            ],
+            "pixel": [
+              134,
+              144
+            ]
+          },
+          {
+            "visitNumbers": [
+              16
+            ],
+            "pixel": [
+              778,
+              323
+            ]
+          }
+        ]
+      },
+      "unscheduled": {
+        "mode": "dynamic",
+        "pngSha256": "962ca54067a5a5f9948dc1f22fb55c7a60ea3eb1169cf19892009bef07a12131",
+        "dimensions": [
+          900,
+          1132
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1
+            ],
+            "pixel": [
+              464,
+              214
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              372,
+              210
+            ]
+          }
+        ]
+      },
+      "viewport-edge": {
+        "mode": "schematic",
+        "pngSha256": "b7721d2104594e4b358101511d3a2148c3ec0f471917e6100a00902fe298d2ea",
+        "dimensions": [
+          900,
+          2080
+        ]
+      },
+      "day3": {
+        "mode": "dynamic",
+        "pngSha256": "b429f9b43959ff186d21cdcf8ceaa427f3557dfb1b2620187fd319b12ba7b3a1",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              92,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              3,
+              5
+            ],
+            "pixel": [
+              82,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              90,
+              242
+            ]
+          }
+        ],
+        "fileActions": "not exercised in the map-scope rerun"
+      },
+      "day3-reorder": {
+        "mode": "dynamic",
+        "pngSha256": "74871f547fe35629588692b15c12b559e9c43174c3e41c9a47749b032af07e77",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              2,
+              5
+            ],
+            "pixel": [
+              82,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              3
+            ],
+            "pixel": [
+              92,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              90,
+              242
+            ]
+          }
+        ]
+      },
+      "day3-move": {
+        "mode": "dynamic",
+        "pngSha256": "cfae5a51a49e73e4973db029dbf415242ad1a8c9d4a29bbc7d96e424ff253ebb",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              270
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              82,
+              152
+            ]
+          },
+          {
+            "visitNumbers": [
+              3,
+              5
+            ],
+            "pixel": [
+              144,
+              218
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              151,
+              272
+            ]
+          }
+        ]
+      },
+      "mixed-city": {
+        "mode": "schematic",
+        "pngSha256": "ea742b120555e82c5f131f28cf047d69fe703945406e40edc2becdc990253475",
+        "dimensions": [
+          900,
+          2080
+        ]
+      },
+      "unknown-datum": {
+        "mode": "schematic",
+        "pngSha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f",
+        "dimensions": [
+          900,
+          2080
+        ]
+      },
+      "missing-coordinate": {
+        "mode": "dynamic",
+        "pngSha256": "79b86a412f62c43d7af63a2d204f100b86f5f199bd2ec9dc2587757b53a64a0a",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              754,
+              239
+            ]
+          },
+          {
+            "visitNumbers": [
+              3,
+              5
+            ],
+            "pixel": [
+              82,
+              182
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              90,
+              242
+            ]
+          }
+        ]
+      },
+      "together": {
+        "mode": "dynamic",
+        "pngSha256": "4fa5c2f69c6994638d63d07a6c87d4ee99563d7eadab0faa14d87f8ebed4d3b8",
+        "dimensions": [
+          900,
+          1132
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              2
+            ],
+            "pixel": [
+              418,
+              212
+            ]
+          }
+        ]
+      },
+      "only-one": {
+        "mode": "none",
+        "pngSha256": "31154103d703d5ab92daa23bc4d4aa6539932ea39235f3cfdb5d42600cfcc374",
+        "dimensions": [
+          900,
+          450
+        ]
+      },
+      "day2": {
+        "mode": "dynamic",
+        "pngSha256": "481d44855020447b221ff2680b6dbdf4395c0de72b6b6e83f5a3df108f7cbef7",
+        "dimensions": [
+          900,
+          2080
+        ],
+        "matchedMarkerCenters": [
+          {
+            "visitNumbers": [
+              1,
+              6
+            ],
+            "pixel": [
+              463,
+              127
+            ]
+          },
+          {
+            "visitNumbers": [
+              2
+            ],
+            "pixel": [
+              477,
+              358
+            ]
+          },
+          {
+            "visitNumbers": [
+              3
+            ],
+            "pixel": [
+              648,
+              66
+            ]
+          },
+          {
+            "visitNumbers": [
+              4
+            ],
+            "pixel": [
+              773,
+              294
+            ]
+          },
+          {
+            "visitNumbers": [
+              5
+            ],
+            "pixel": [
+              721,
+              305
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "standard": {
+    "apkSha256": "8ed0a4ef8d81fd5b62f7798643e624e44777bf820ef02df91cf41bb502333041",
+    "device": "TravelQa90Api35",
+    "dataSha256": null,
+    "cases": {
+      "day3": {
+        "mode": "schematic",
+        "pngSha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f",
+        "dimensions": [
+          900,
+          2080
+        ]
+      }
+    }
+  },
+  "observedCount": {
+    "dynamic": 8,
+    "schematic": 3,
+    "none": 1
+  },
+  "restoredBeforeAfter": true,
+  "localImages": {
+    "北京 Day 3 底图": {
+      "file": "北京 Day 3 底图.png",
+      "sha256": "b429f9b43959ff186d21cdcf8ceaa427f3557dfb1b2620187fd319b12ba7b3a1"
+    },
+    "跨城地点示意": {
+      "file": "跨城地点示意.png",
+      "sha256": "ea742b120555e82c5f131f28cf047d69fe703945406e40edc2becdc990253475"
+    },
+    "默认包地点示意": {
+      "file": "默认包地点示意.png",
+      "sha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f"
+    }
+  },
+  "stillPending": [
+    "approved distribution coverage",
+    "public map review or applicable exception",
+    "formal approval of actual map imagery"
+  ],
+  "earlierSameFileEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/7fa06e3591b87f7e43883b74a5624a4f6aca60dc/docs/development/android-warm/evidence/ui-90/final-four/nav19-export-35/release-review.md"
+}

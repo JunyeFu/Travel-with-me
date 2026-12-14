@@ -1,0 +1,22 @@
+{
+  "dataSha256": "0c81f02aa8af89c3772305fc00d86e6a131b65bd48195f57e59635562b6ac0ce",
+  "sizeBytes": 651607,
+  "sourcePbfSha256": "a7a5626284609fb5ca92eed0bb40838e2c22a86ff4bd04689e9feb094e3e530c",
+  "sourceOutlineSha256": "11d8225f08bda6eeaee9b21337e96d718c66e772a5ce6920d7ebaada72b5422d",
+  "boundsWgs84": [
+    116.31,
+    39.8,
+    116.755,
+    40.03
+  ],
+  "featuresByLayer": {
+    "0": 10397,
+    "1": 6183,
+    "2": 3165,
+    "3": 2347,
+    "4": 1426,
+    "5": 848,
+    "6": 262,
+    "7": 649
+  }
+}
