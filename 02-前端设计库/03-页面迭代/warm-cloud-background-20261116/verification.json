@@ -1,0 +1,1049 @@
+{
+  "date": "2026-11-16",
+  "scope": "Warm theme background only: #FAF8F5 -> #F5F7F6",
+  "figma": {
+    "mutatedVariableIds": [
+      "VariableID:5:4"
+    ],
+    "mutatedNodeIds": [
+      "64:2477",
+      "64:2482",
+      "64:2472",
+      "64:2487",
+      "64:2492",
+      "64:2497",
+      "64:2502"
+    ],
+    "before": {
+      "5:0": {
+        "r": 0.9803921580314636,
+        "g": 0.9725490212440491,
+        "b": 0.9607843160629272,
+        "a": 1
+      }
+    },
+    "after": {
+      "5:0": {
+        "r": 0.9607843160629272,
+        "g": 0.9686274528503418,
+        "b": 0.9647058844566345,
+        "a": 1
+      }
+    },
+    "layoutContentVisibilityInteractionsChanged": [],
+    "remainingOldPaper": [],
+    "unchangedOtherPalette": {
+      "surface": {
+        "5:0": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      },
+      "ink": {
+        "5:0": {
+          "r": 0.1882352977991104,
+          "g": 0.15294118225574493,
+          "b": 0.12156862765550613,
+          "a": 1
+        }
+      },
+      "muted": {
+        "5:0": {
+          "r": 0.43529412150382996,
+          "g": 0.3843137323856354,
+          "b": 0.33725491166114807,
+          "a": 1
+        }
+      },
+      "primary": {
+        "5:0": {
+          "r": 0.6627451181411743,
+          "g": 0.3019607961177826,
+          "b": 0.19607843458652496,
+          "a": 1
+        }
+      },
+      "tint": {
+        "5:0": {
+          "r": 0.95686274766922,
+          "g": 0.9058823585510254,
+          "b": 0.8745098114013672,
+          "a": 1
+        }
+      },
+      "line": {
+        "5:0": {
+          "r": 0.9019607901573181,
+          "g": 0.8705882430076599,
+          "b": 0.8392156958580017,
+          "a": 1
+        }
+      },
+      "green": {
+        "5:0": {
+          "r": 0.27450981736183167,
+          "g": 0.41960784792900085,
+          "b": 0.3333333432674408,
+          "a": 1
+        }
+      },
+      "blue": {
+        "5:0": {
+          "r": 0.3333333432674408,
+          "g": 0.5529412031173706,
+          "b": 0.658823549747467,
+          "a": 1
+        }
+      }
+    },
+    "checkedSceneNodes": 5310
+  },
+  "coverage": {
+    "roots": 53,
+    "allRootsBefore": "#FAF8F5",
+    "sharedPaperPaints": 360,
+    "unboundBackgroundLabels": 7,
+    "method": "All old background paints read back after mutation; remainingOldPaper is empty; no geometry/content/visibility/interaction differences"
+  },
+  "defaultExports": [
+    {
+      "pageId": "H01",
+      "file": "01-行程首页.png",
+      "nodeId": "6:3271",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "M02",
+      "file": "02-地图半屏.png",
+      "nodeId": "6:3499",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "D_EDIT",
+      "file": "03-地点详情-编辑态.png",
+      "nodeId": "6:3628",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "E04",
+      "file": "04-编辑地点.png",
+      "nodeId": "7:319",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "D_SHOW",
+      "file": "03-地点详情-展示态.png",
+      "nodeId": "7:235",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "S05",
+      "file": "05-安排停留内页.png",
+      "nodeId": "7:402",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "T05",
+      "file": "05-时间评估总览.png",
+      "nodeId": "7:502",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "L06",
+      "file": "06-行程库.png",
+      "nodeId": "7:681",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "C07",
+      "file": "07-探索-创建行程.png",
+      "nodeId": "7:809",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "R08",
+      "file": "08-探索-评估与导出.png",
+      "nodeId": "7:956",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "X11",
+      "file": "11-封面-旋转裁剪.png",
+      "nodeId": "7:1295",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "K10",
+      "file": "10-探索-服务配置.png",
+      "nodeId": "7:1205",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "P09",
+      "file": "09-探索-助手设置.png",
+      "nodeId": "7:1130",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "Y12",
+      "file": "12-封面-效果预览.png",
+      "nodeId": "7:1339",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_SETTINGS",
+      "file": "配套页面/A_SETTINGS-行程设置.png",
+      "nodeId": "7:1381",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_PHOTO",
+      "file": "配套页面/A_PHOTO-选择封面.png",
+      "nodeId": "7:1424",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_CUSTOM",
+      "file": "配套页面/A_CUSTOM-自定义信息.png",
+      "nodeId": "7:1488",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_ICONS",
+      "file": "配套页面/A_ICONS-选择图标.png",
+      "nodeId": "7:1451",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_TEXT",
+      "file": "配套页面/A_TEXT-编辑名称.png",
+      "nodeId": "7:1543",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_TIME",
+      "file": "配套页面/A_TIME-日期与时间.png",
+      "nodeId": "7:1611",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_SEARCH",
+      "file": "配套页面/A_SEARCH-搜索地点.png",
+      "nodeId": "7:1582",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_APPOINTMENT",
+      "file": "配套页面/A_APPOINTMENT-预约与固定时间.png",
+      "nodeId": "7:1652",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_DAY",
+      "file": "配套页面/A_DAY-当天安排.png",
+      "nodeId": "7:1681",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_DAYPLACE",
+      "file": "配套页面/A_DAYPLACE-选择起终点.png",
+      "nodeId": "110:3047",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_TRANSPORT",
+      "file": "配套页面/A_TRANSPORT-确认交通.png",
+      "nodeId": "7:1716",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_RESULT",
+      "file": "配套页面/A_RESULT-时间评估.png",
+      "nodeId": "7:1751",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_NAV",
+      "file": "配套页面/A_NAV-高德路线.png",
+      "nodeId": "7:1786",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_DAYNAV",
+      "file": "配套页面/A_DAYNAV-当天导航.png",
+      "nodeId": "7:1842",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_HANDOFF",
+      "file": "配套页面/A_HANDOFF-打开高德地图.png",
+      "nodeId": "7:1817",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_MENU",
+      "file": "配套页面/A_MENU-亮马河漫步.png",
+      "nodeId": "7:1877",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_ADD",
+      "file": "配套页面/A_ADD-添加活动.png",
+      "nodeId": "7:1908",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_TRIPMENU",
+      "file": "配套页面/A_TRIPMENU-五一北京行程.png",
+      "nodeId": "7:1939",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_NEW",
+      "file": "配套页面/A_NEW-新建行程.png",
+      "nodeId": "7:1976",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_IMPORT",
+      "file": "配套页面/A_IMPORT-导入行程.png",
+      "nodeId": "7:2011",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_ADJUST",
+      "file": "配套页面/A_ADJUST-调整草稿.png",
+      "nodeId": "7:2067",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_HISTORY",
+      "file": "配套页面/A_HISTORY-会话历史.png",
+      "nodeId": "7:2036",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_COMPOSE",
+      "file": "配套页面/A_COMPOSE-探索.png",
+      "nodeId": "7:2133",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_ATTACH",
+      "file": "配套页面/A_ATTACH-添加内容.png",
+      "nodeId": "7:2108",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_EXPORT",
+      "file": "配套页面/A_EXPORT-长图预览.png",
+      "nodeId": "7:2168",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_SAVED",
+      "file": "配套页面/A_SAVED-已保存到相册.png",
+      "nodeId": "7:2199",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_SHARE",
+      "file": "配套页面/A_SHARE-分享行程.png",
+      "nodeId": "7:2224",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_AVATAR",
+      "file": "配套页面/A_AVATAR-更换头像.png",
+      "nodeId": "7:2253",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_NAME",
+      "file": "配套页面/A_NAME-名字.png",
+      "nodeId": "7:2280",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_DEFAULTNAV",
+      "file": "配套页面/A_DEFAULTNAV-高德导航设置.png",
+      "nodeId": "7:2325",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_KEY",
+      "file": "配套页面/A_KEY-API Key.png",
+      "nodeId": "7:2360",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_MODEL",
+      "file": "配套页面/A_MODEL-模型.png",
+      "nodeId": "7:2399",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_SDK",
+      "file": "配套页面/A_SDK-应用绑定信息.png",
+      "nodeId": "7:2443",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_TEST",
+      "file": "配套页面/A_TEST-连接测试.png",
+      "nodeId": "7:2418",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_ROTATED",
+      "file": "配套页面/A_ROTATED-裁剪封面.png",
+      "nodeId": "7:2462",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_HISTORY_SEARCH",
+      "file": "配套页面/A_HISTORY_SEARCH-搜索会话.png",
+      "nodeId": "44:2084",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_ADJUSTED",
+      "file": "配套页面/A_ADJUSTED-裁剪封面.png",
+      "nodeId": "7:2506",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_HISTORY_MENU",
+      "file": "配套页面/A_HISTORY_MENU-北京四日慢旅行.png",
+      "nodeId": "45:2327",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_HISTORY_DELETE",
+      "file": "配套页面/A_HISTORY_DELETE-删除会话？.png",
+      "nodeId": "45:2633",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    }
+  ],
+  "conditionalExports": [
+    {
+      "pageId": "A_RESULT",
+      "file": "条件状态/A_RESULT-评估过期.png",
+      "nodeId": "7:1751",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "A_NAV",
+      "file": "条件状态/A_NAV-路线待更新.png",
+      "nodeId": "7:1786",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    },
+    {
+      "pageId": "T05",
+      "file": "条件状态/T05-评估过期.png",
+      "nodeId": "7:502",
+      "width": 841,
+      "height": 1870,
+      "success": true
+    }
+  ],
+  "temporaryStateRestore": {
+    "mutatedVariableIds": [
+      "VariableID:110:2491",
+      "VariableID:110:2492",
+      "VariableID:110:2477",
+      "VariableID:110:2478"
+    ],
+    "restored": {
+      "VariableID:110:2491": {
+        "5:1": false
+      },
+      "VariableID:110:2492": {
+        "5:1": true
+      },
+      "VariableID:110:2477": {
+        "5:1": "汉庭酒店（通州会议中心店）"
+      },
+      "VariableID:110:2478": {
+        "5:1": "朝阳公园"
+      }
+    }
+  },
+  "nativeSpec": {
+    "id": "11:1363",
+    "updated": true,
+    "verified": true
+  },
+  "independentReview": "review.md",
+  "postExportAdditionalReadback": "Transport unavailable; completed mutation readback, export success, local PNG verification and independent review retained",
+  "pngVerification": {
+    "count": 56,
+    "failures": 0,
+    "cornerCounts": {
+      "#F5F7F6": 46,
+      "#B1B2B2": 10
+    },
+    "files": [
+      {
+        "file": "01-行程首页.png",
+        "pageId": "H01",
+        "width": 841,
+        "height": 1870,
+        "bytes": 405290,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "02-地图半屏.png",
+        "pageId": "M02",
+        "width": 841,
+        "height": 1870,
+        "bytes": 408591,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "03-地点详情-编辑态.png",
+        "pageId": "D_EDIT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 405306,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "03-地点详情-展示态.png",
+        "pageId": "D_SHOW",
+        "width": 841,
+        "height": 1870,
+        "bytes": 402715,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "04-编辑地点.png",
+        "pageId": "E04",
+        "width": 841,
+        "height": 1870,
+        "bytes": 83176,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "05-安排停留内页.png",
+        "pageId": "S05",
+        "width": 841,
+        "height": 1870,
+        "bytes": 101525,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "05-时间评估总览.png",
+        "pageId": "T05",
+        "width": 841,
+        "height": 1870,
+        "bytes": 414519,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "06-行程库.png",
+        "pageId": "L06",
+        "width": 841,
+        "height": 1870,
+        "bytes": 602952,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "07-探索-创建行程.png",
+        "pageId": "C07",
+        "width": 841,
+        "height": 1870,
+        "bytes": 285617,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "08-探索-评估与导出.png",
+        "pageId": "R08",
+        "width": 841,
+        "height": 1870,
+        "bytes": 121687,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "09-探索-助手设置.png",
+        "pageId": "P09",
+        "width": 841,
+        "height": 1870,
+        "bytes": 84996,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "10-探索-服务配置.png",
+        "pageId": "K10",
+        "width": 841,
+        "height": 1870,
+        "bytes": 95641,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "11-封面-旋转裁剪.png",
+        "pageId": "X11",
+        "width": 841,
+        "height": 1870,
+        "bytes": 447395,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "12-封面-效果预览.png",
+        "pageId": "Y12",
+        "width": 841,
+        "height": 1870,
+        "bytes": 320442,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_SETTINGS-行程设置.png",
+        "pageId": "A_SETTINGS",
+        "width": 841,
+        "height": 1870,
+        "bytes": 41616,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_PHOTO-选择封面.png",
+        "pageId": "A_PHOTO",
+        "width": 841,
+        "height": 1870,
+        "bytes": 813612,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_ICONS-选择图标.png",
+        "pageId": "A_ICONS",
+        "width": 841,
+        "height": 1870,
+        "bytes": 30640,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_CUSTOM-自定义信息.png",
+        "pageId": "A_CUSTOM",
+        "width": 841,
+        "height": 1870,
+        "bytes": 64850,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_TEXT-编辑名称.png",
+        "pageId": "A_TEXT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 53426,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_SEARCH-搜索地点.png",
+        "pageId": "A_SEARCH",
+        "width": 841,
+        "height": 1870,
+        "bytes": 390147,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_TIME-日期与时间.png",
+        "pageId": "A_TIME",
+        "width": 841,
+        "height": 1870,
+        "bytes": 42804,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_APPOINTMENT-预约与固定时间.png",
+        "pageId": "A_APPOINTMENT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 31429,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_DAY-当天安排.png",
+        "pageId": "A_DAY",
+        "width": 841,
+        "height": 1870,
+        "bytes": 50821,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_DAYPLACE-选择起终点.png",
+        "pageId": "A_DAYPLACE",
+        "width": 841,
+        "height": 1870,
+        "bytes": 70141,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_TRANSPORT-确认交通.png",
+        "pageId": "A_TRANSPORT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 74478,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_RESULT-时间评估.png",
+        "pageId": "A_RESULT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 66249,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_NAV-高德路线.png",
+        "pageId": "A_NAV",
+        "width": 841,
+        "height": 1870,
+        "bytes": 248581,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_HANDOFF-打开高德地图.png",
+        "pageId": "A_HANDOFF",
+        "width": 841,
+        "height": 1870,
+        "bytes": 38852,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_DAYNAV-当天导航.png",
+        "pageId": "A_DAYNAV",
+        "width": 841,
+        "height": 1870,
+        "bytes": 51383,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_MENU-亮马河漫步.png",
+        "pageId": "A_MENU",
+        "width": 841,
+        "height": 1870,
+        "bytes": 362459,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_ADD-添加活动.png",
+        "pageId": "A_ADD",
+        "width": 841,
+        "height": 1870,
+        "bytes": 378131,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_TRIPMENU-五一北京行程.png",
+        "pageId": "A_TRIPMENU",
+        "width": 841,
+        "height": 1870,
+        "bytes": 300775,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_NEW-新建行程.png",
+        "pageId": "A_NEW",
+        "width": 841,
+        "height": 1870,
+        "bytes": 35914,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_IMPORT-导入行程.png",
+        "pageId": "A_IMPORT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 24064,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_HISTORY-会话历史.png",
+        "pageId": "A_HISTORY",
+        "width": 841,
+        "height": 1870,
+        "bytes": 95727,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_ADJUST-调整草稿.png",
+        "pageId": "A_ADJUST",
+        "width": 841,
+        "height": 1870,
+        "bytes": 414223,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_ATTACH-添加内容.png",
+        "pageId": "A_ATTACH",
+        "width": 841,
+        "height": 1870,
+        "bytes": 243761,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_COMPOSE-探索.png",
+        "pageId": "A_COMPOSE",
+        "width": 841,
+        "height": 1870,
+        "bytes": 64991,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_EXPORT-长图预览.png",
+        "pageId": "A_EXPORT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 357471,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_SAVED-已保存到相册.png",
+        "pageId": "A_SAVED",
+        "width": 841,
+        "height": 1870,
+        "bytes": 104272,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_SHARE-分享行程.png",
+        "pageId": "A_SHARE",
+        "width": 841,
+        "height": 1870,
+        "bytes": 132497,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_AVATAR-更换头像.png",
+        "pageId": "A_AVATAR",
+        "width": 841,
+        "height": 1870,
+        "bytes": 660943,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_NAME-名字.png",
+        "pageId": "A_NAME",
+        "width": 841,
+        "height": 1870,
+        "bytes": 54061,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_DEFAULTNAV-高德导航设置.png",
+        "pageId": "A_DEFAULTNAV",
+        "width": 841,
+        "height": 1870,
+        "bytes": 36200,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_KEY-API Key.png",
+        "pageId": "A_KEY",
+        "width": 841,
+        "height": 1870,
+        "bytes": 53290,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_MODEL-模型.png",
+        "pageId": "A_MODEL",
+        "width": 841,
+        "height": 1870,
+        "bytes": 16605,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_TEST-连接测试.png",
+        "pageId": "A_TEST",
+        "width": 841,
+        "height": 1870,
+        "bytes": 28521,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_SDK-应用绑定信息.png",
+        "pageId": "A_SDK",
+        "width": 841,
+        "height": 1870,
+        "bytes": 35788,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_ROTATED-裁剪封面.png",
+        "pageId": "A_ROTATED",
+        "width": 841,
+        "height": 1870,
+        "bytes": 323816,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_ADJUSTED-裁剪封面.png",
+        "pageId": "A_ADJUSTED",
+        "width": 841,
+        "height": 1870,
+        "bytes": 591219,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_HISTORY_SEARCH-搜索会话.png",
+        "pageId": "A_HISTORY_SEARCH",
+        "width": 841,
+        "height": 1870,
+        "bytes": 68372,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "配套页面/A_HISTORY_MENU-北京四日慢旅行.png",
+        "pageId": "A_HISTORY_MENU",
+        "width": 841,
+        "height": 1870,
+        "bytes": 88190,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "配套页面/A_HISTORY_DELETE-删除会话？.png",
+        "pageId": "A_HISTORY_DELETE",
+        "width": 841,
+        "height": 1870,
+        "bytes": 88945,
+        "corner": "#B1B2B2"
+      },
+      {
+        "file": "条件状态/T05-评估过期.png",
+        "pageId": "T05",
+        "width": 841,
+        "height": 1870,
+        "bytes": 414573,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "条件状态/A_RESULT-评估过期.png",
+        "pageId": "A_RESULT",
+        "width": 841,
+        "height": 1870,
+        "bytes": 54234,
+        "corner": "#F5F7F6"
+      },
+      {
+        "file": "条件状态/A_NAV-路线待更新.png",
+        "pageId": "A_NAV",
+        "width": 841,
+        "height": 1870,
+        "bytes": 248558,
+        "corner": "#B1B2B2"
+      }
+    ]
+  }
+}

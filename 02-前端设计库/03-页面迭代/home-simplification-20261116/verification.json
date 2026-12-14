@@ -1,0 +1,663 @@
+{
+  "date": "2026-11-16",
+  "scope": "Remove redundant selected-day summary; anchor add button bottom-right in official and cloud H01; sync menu backdrops",
+  "figma": {
+    "rootId": "6:3271",
+    "width": 841,
+    "height": 1870,
+    "nodeCount": 205,
+    "summaryTextCount": 0,
+    "add": {
+      "id": "6:3405",
+      "position": {
+        "x": 682.1444702148438,
+        "y": 1499.7833251953125
+      },
+      "size": {
+        "width": 126.14997863769531,
+        "height": 126.14997863769531
+      },
+      "rightGapDp": 13.999998113062945,
+      "bottomNavigationGapDp": 16.000032368227927,
+      "target": "7:1908"
+    },
+    "viewport": {
+      "y": 616.7333374023438,
+      "height": 883.0499877929688,
+      "bottom": 1499.7833251953125,
+      "addTop": 1499.7833251953125,
+      "clipsContent": true,
+      "overflowDirection": "VERTICAL"
+    },
+    "liveDayControls": [
+      {
+        "id": "6:3313",
+        "name": "Action/H01.day0",
+        "reactionCount": 1
+      },
+      {
+        "id": "6:3316",
+        "name": "Action/H01.day1",
+        "reactionCount": 1
+      },
+      {
+        "id": "6:3319",
+        "name": "Action/H01.day2",
+        "reactionCount": 1
+      },
+      {
+        "id": "6:3322",
+        "name": "Action/H01.day3",
+        "reactionCount": 1
+      },
+      {
+        "id": "6:3325",
+        "name": "Action/H01.day4",
+        "reactionCount": 1
+      }
+    ],
+    "liveReactionNodes": 21,
+    "backgroundSummaryCounts": [
+      {
+        "id": "55:4987",
+        "count": 0
+      },
+      {
+        "id": "55:5205",
+        "count": 0
+      }
+    ]
+  },
+  "exports": [
+    {
+      "nodeId": "6:3271",
+      "file": "H01.png",
+      "width": 841,
+      "height": 1870
+    },
+    {
+      "nodeId": "7:1877",
+      "file": "A_MENU.png",
+      "width": 841,
+      "height": 1870
+    },
+    {
+      "nodeId": "7:1908",
+      "file": "A_ADD.png",
+      "width": 841,
+      "height": 1870
+    },
+    {
+      "nodeId": "129:2535",
+      "file": "H01-cloud.png",
+      "width": 841,
+      "height": 1870
+    }
+  ],
+  "visualReview": {
+    "main": "PASS all four exports",
+    "independent": "Previous summary/FAB revision only; latest spacing revision visually inspected by main agent",
+    "record": "review.md",
+    "previousIndependent": "PASS H01 official and cloud"
+  },
+  "nativeSpec": {
+    "id": "11:1363",
+    "updated": true,
+    "readback": true
+  },
+  "runtimeChanged": false,
+  "spacingRevision": {
+    "ratio": 0.7,
+    "reports": [
+      {
+        "rootId": "6:3271",
+        "timelineId": "6:3333",
+        "beforeGapsPx": [
+          214.6444854736328,
+          214.6444854736328
+        ],
+        "afterGapsPx": [
+          150.2511444091797,
+          150.2511444091797
+        ],
+        "ratios": [
+          0.7000000213265983,
+          0.7000000213265983
+        ],
+        "spacingPx": 23.8700008392334,
+        "transportHeightPx": 56.06666564941406,
+        "cardSizesUnchanged": true,
+        "cards": [
+          {
+            "id": "6:3336",
+            "w": 607.388916015625,
+            "h": 233.8888702392578
+          },
+          {
+            "id": "6:3361",
+            "w": 607.388916015625,
+            "h": 233.8888702392578
+          },
+          {
+            "id": "6:3387",
+            "w": 607.388916015625,
+            "h": 233.8888702392578
+          }
+        ],
+        "transportTouchHeights": [
+          {
+            "id": "14:1420",
+            "height": 112.13333129882812
+          },
+          {
+            "id": "14:1422",
+            "height": 112.13333129882812
+          }
+        ],
+        "timelineHeight": 1085.9910888671875
+      },
+      {
+        "rootId": "55:4987",
+        "timelineId": "55:5057",
+        "beforeGapsPx": [
+          102.78887939453125,
+          102.78887939453125
+        ],
+        "afterGapsPx": [
+          71.95220947265625,
+          71.95220947265625
+        ],
+        "ratios": [
+          0.6999999406208565,
+          0.6999999406208565
+        ],
+        "spacingPx": 12.614996910095215,
+        "transportHeightPx": 46.72222137451172,
+        "cardSizesUnchanged": true,
+        "cards": [
+          {
+            "id": "55:5060",
+            "w": 607.388916015625,
+            "h": 224.26666259765625
+          },
+          {
+            "id": "55:5073",
+            "w": 607.388916015625,
+            "h": 224.26666259765625
+          },
+          {
+            "id": "55:5086",
+            "w": 607.388916015625,
+            "h": 224.26666259765625
+          }
+        ],
+        "transportTouchHeights": [
+          {
+            "id": "55:5101",
+            "height": 112.13333129882812
+          },
+          {
+            "id": "55:5102",
+            "height": 112.13333129882812
+          }
+        ],
+        "timelineHeight": 816.7044067382812
+      },
+      {
+        "rootId": "55:5205",
+        "timelineId": "55:5275",
+        "beforeGapsPx": [
+          102.78887939453125,
+          102.78887939453125
+        ],
+        "afterGapsPx": [
+          71.95220947265625,
+          71.95220947265625
+        ],
+        "ratios": [
+          0.6999999406208565,
+          0.6999999406208565
+        ],
+        "spacingPx": 12.614996910095215,
+        "transportHeightPx": 46.72222137451172,
+        "cardSizesUnchanged": true,
+        "cards": [
+          {
+            "id": "55:5278",
+            "w": 607.388916015625,
+            "h": 224.26666259765625
+          },
+          {
+            "id": "55:5291",
+            "w": 607.388916015625,
+            "h": 224.26666259765625
+          },
+          {
+            "id": "55:5304",
+            "w": 607.388916015625,
+            "h": 224.26666259765625
+          }
+        ],
+        "transportTouchHeights": [
+          {
+            "id": "55:5319",
+            "height": 112.13333129882812
+          },
+          {
+            "id": "55:5320",
+            "height": 112.13333129882812
+          }
+        ],
+        "timelineHeight": 816.7044067382812
+      },
+      {
+        "rootId": "129:2535",
+        "timelineId": "129:2604",
+        "beforeGapsPx": [
+          214.6444854736328,
+          214.6444854736328
+        ],
+        "afterGapsPx": [
+          150.2511444091797,
+          150.2511444091797
+        ],
+        "ratios": [
+          0.7000000213265983,
+          0.7000000213265983
+        ],
+        "spacingPx": 23.8700008392334,
+        "transportHeightPx": 56.06666564941406,
+        "cardSizesUnchanged": true,
+        "cards": [
+          {
+            "id": "129:2607",
+            "w": 607.388916015625,
+            "h": 233.8888702392578
+          },
+          {
+            "id": "129:2620",
+            "w": 607.388916015625,
+            "h": 233.8888702392578
+          },
+          {
+            "id": "129:2633",
+            "w": 607.388916015625,
+            "h": 233.8888702392578
+          }
+        ],
+        "transportTouchHeights": [
+          {
+            "id": "129:2645",
+            "height": 112.13333129882812
+          },
+          {
+            "id": "129:2646",
+            "height": 112.13333129882812
+          }
+        ],
+        "timelineHeight": 1085.9910888671875
+      }
+    ],
+    "visualReview": "Main agent inspected all four current PNGs; third card continues within vertical scroll viewport"
+  },
+  "widthRevision": {
+    "ratio": 0.8,
+    "reports": [
+      {
+        "rootId": "6:3271",
+        "beforeGapsPx": [
+          150.2511444091797,
+          150.2511444091797
+        ],
+        "afterGapsPx": [
+          150.25115203857422,
+          150.25111389160156
+        ],
+        "cards": [
+          {
+            "id": "6:3336",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 233.8888702392578,
+            "afterHeight": 280.8888854980469,
+            "xPreserved": true,
+            "title": {
+              "text": "从酒店出发",
+              "width": 256.9722595214844,
+              "height": 57,
+              "fontSize": 42.04999923706055
+            },
+            "body": {
+              "text": "汉庭酒店（通州会议中心店）",
+              "width": 420.5000305175781,
+              "height": 94,
+              "fontSize": 32.7055549621582
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "6:3361",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 233.8888702392578,
+            "afterHeight": 233.8888702392578,
+            "xPreserved": true,
+            "title": {
+              "text": "亮马河漫步",
+              "width": 256.9722595214844,
+              "height": 57,
+              "fontSize": 42.04999923706055
+            },
+            "body": {
+              "text": "亮马河国际风情水岸",
+              "width": 420.5000305175781,
+              "height": 47,
+              "fontSize": 32.7055549621582
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "6:3387",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 233.8888702392578,
+            "afterHeight": 233.8888702392578,
+            "xPreserved": true,
+            "title": {
+              "text": "蓝色港湾午餐",
+              "width": 256.9722595214844,
+              "height": 57,
+              "fontSize": 42.04999923706055
+            },
+            "body": {
+              "text": "SOLANA蓝色港湾",
+              "width": 420.5000305175781,
+              "height": 47,
+              "fontSize": 32.7055549621582
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          }
+        ]
+      },
+      {
+        "rootId": "55:4987",
+        "beforeGapsPx": [
+          71.95220947265625,
+          71.95220947265625
+        ],
+        "afterGapsPx": [
+          71.95220947265625,
+          71.95220947265625
+        ],
+        "cards": [
+          {
+            "id": "55:5060",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 224.26666259765625,
+            "afterHeight": 223.88888549804688,
+            "xPreserved": true,
+            "title": {
+              "text": "从酒店出发",
+              "width": 256.97222900390625,
+              "height": 58,
+              "fontSize": 39.713890075683594
+            },
+            "body": {
+              "text": "汉庭酒店（通州会议中心店）",
+              "width": 420.5000305175781,
+              "height": 37,
+              "fontSize": 25.697221755981445
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "55:5073",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 224.26666259765625,
+            "afterHeight": 223.88888549804688,
+            "xPreserved": true,
+            "title": {
+              "text": "亮马河漫步",
+              "width": 256.97222900390625,
+              "height": 58,
+              "fontSize": 39.713890075683594
+            },
+            "body": {
+              "text": "亮马河国际风情水岸",
+              "width": 420.5000305175781,
+              "height": 37,
+              "fontSize": 25.697221755981445
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "55:5086",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 224.26666259765625,
+            "afterHeight": 223.88888549804688,
+            "xPreserved": true,
+            "title": {
+              "text": "蓝色港湾午餐",
+              "width": 256.97222900390625,
+              "height": 58,
+              "fontSize": 39.713890075683594
+            },
+            "body": {
+              "text": "SOLANA蓝色港湾",
+              "width": 420.5000305175781,
+              "height": 37,
+              "fontSize": 25.697221755981445
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          }
+        ]
+      },
+      {
+        "rootId": "55:5205",
+        "beforeGapsPx": [
+          71.95220947265625,
+          71.95220947265625
+        ],
+        "afterGapsPx": [
+          71.95220947265625,
+          71.95220947265625
+        ],
+        "cards": [
+          {
+            "id": "55:5278",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 224.26666259765625,
+            "afterHeight": 223.88888549804688,
+            "xPreserved": true,
+            "title": {
+              "text": "从酒店出发",
+              "width": 256.97222900390625,
+              "height": 58,
+              "fontSize": 39.713890075683594
+            },
+            "body": {
+              "text": "汉庭酒店（通州会议中心店）",
+              "width": 420.5000305175781,
+              "height": 37,
+              "fontSize": 25.697221755981445
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "55:5291",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 224.26666259765625,
+            "afterHeight": 223.88888549804688,
+            "xPreserved": true,
+            "title": {
+              "text": "亮马河漫步",
+              "width": 256.97222900390625,
+              "height": 58,
+              "fontSize": 39.713890075683594
+            },
+            "body": {
+              "text": "亮马河国际风情水岸",
+              "width": 420.5000305175781,
+              "height": 37,
+              "fontSize": 25.697221755981445
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "55:5304",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 224.26666259765625,
+            "afterHeight": 223.88888549804688,
+            "xPreserved": true,
+            "title": {
+              "text": "蓝色港湾午餐",
+              "width": 256.97222900390625,
+              "height": 58,
+              "fontSize": 39.713890075683594
+            },
+            "body": {
+              "text": "SOLANA蓝色港湾",
+              "width": 420.5000305175781,
+              "height": 37,
+              "fontSize": 25.697221755981445
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          }
+        ]
+      },
+      {
+        "rootId": "129:2535",
+        "beforeGapsPx": [
+          150.2511444091797,
+          150.2511444091797
+        ],
+        "afterGapsPx": [
+          150.25115203857422,
+          150.25111389160156
+        ],
+        "cards": [
+          {
+            "id": "129:2607",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 233.8888702392578,
+            "afterHeight": 280.8888854980469,
+            "xPreserved": true,
+            "title": {
+              "text": "从酒店出发",
+              "width": 256.9722595214844,
+              "height": 57,
+              "fontSize": 42.04999923706055
+            },
+            "body": {
+              "text": "汉庭酒店（通州会议中心店）",
+              "width": 420.5000305175781,
+              "height": 94,
+              "fontSize": 32.7055549621582
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "129:2620",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 233.8888702392578,
+            "afterHeight": 233.8888702392578,
+            "xPreserved": true,
+            "title": {
+              "text": "亮马河漫步",
+              "width": 256.9722595214844,
+              "height": 57,
+              "fontSize": 42.04999923706055
+            },
+            "body": {
+              "text": "亮马河国际风情水岸",
+              "width": 420.5000305175781,
+              "height": 47,
+              "fontSize": 32.7055549621582
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          },
+          {
+            "id": "129:2633",
+            "beforeWidth": 607.388916015625,
+            "afterWidth": 485.9111328125,
+            "ratio": 0.8,
+            "beforeHeight": 233.8888702392578,
+            "afterHeight": 233.8888702392578,
+            "xPreserved": true,
+            "title": {
+              "text": "蓝色港湾午餐",
+              "width": 256.9722595214844,
+              "height": 57,
+              "fontSize": 42.04999923706055
+            },
+            "body": {
+              "text": "SOLANA蓝色港湾",
+              "width": 420.5000305175781,
+              "height": 47,
+              "fontSize": 32.7055549621582
+            },
+            "fontSizesPreserved": true,
+            "iconSizePreserved": true,
+            "moreSizePreserved": true,
+            "moreRightEdgeInCard": true
+          }
+        ]
+      }
+    ],
+    "hotelWrap": "汉庭酒店\n（通州会议中心店）",
+    "nativeSpecUpdated": true,
+    "visualReview": "Main agent inspected updated homepage exports and menu backdrops"
+  }
+}

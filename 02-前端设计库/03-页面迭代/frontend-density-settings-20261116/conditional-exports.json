@@ -1,0 +1,26 @@
+[
+  {
+    "pageId": "A_RESULT",
+    "file": "条件状态/A_RESULT-评估过期.png",
+    "nodeId": "7:1751",
+    "width": 841,
+    "height": 1870,
+    "success": true
+  },
+  {
+    "pageId": "A_NAV",
+    "file": "条件状态/A_NAV-路线待更新.png",
+    "nodeId": "7:1786",
+    "width": 841,
+    "height": 1870,
+    "success": true
+  },
+  {
+    "pageId": "T05",
+    "file": "条件状态/T05-评估过期.png",
+    "nodeId": "7:502",
+    "width": 841,
+    "height": 1870,
+    "success": true
+  }
+]

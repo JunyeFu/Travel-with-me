@@ -1,0 +1,736 @@
+{
+  "createdVariableIds": [
+    "VariableID:156:2527",
+    "VariableID:156:2528",
+    "VariableID:156:2529",
+    "VariableID:156:2530",
+    "VariableID:156:2531",
+    "VariableID:156:2532",
+    "VariableID:156:2533",
+    "VariableID:156:2534",
+    "VariableID:156:2535",
+    "VariableID:156:2536",
+    "VariableID:156:2537",
+    "VariableID:156:2538",
+    "VariableID:156:2539",
+    "VariableID:156:2540",
+    "VariableID:156:2541",
+    "VariableID:156:2542",
+    "VariableID:156:2543",
+    "VariableID:156:2544",
+    "VariableID:156:2545",
+    "VariableID:156:2546",
+    "VariableID:156:2547",
+    "VariableID:156:2548",
+    "VariableID:156:2549",
+    "VariableID:156:2550",
+    "VariableID:156:2551",
+    "VariableID:156:2552",
+    "VariableID:156:2553",
+    "VariableID:156:2554",
+    "VariableID:156:2555",
+    "VariableID:156:2556",
+    "VariableID:156:2557",
+    "VariableID:156:2558",
+    "VariableID:156:2559",
+    "VariableID:156:2560",
+    "VariableID:156:2561",
+    "VariableID:156:2562",
+    "VariableID:156:2563",
+    "VariableID:156:2564",
+    "VariableID:156:2565",
+    "VariableID:156:2566",
+    "VariableID:156:2567",
+    "VariableID:156:2568",
+    "VariableID:156:2569",
+    "VariableID:156:2570",
+    "VariableID:156:2571",
+    "VariableID:156:2572",
+    "VariableID:156:2573",
+    "VariableID:156:2574",
+    "VariableID:156:2575",
+    "VariableID:156:2576",
+    "VariableID:156:2577",
+    "VariableID:156:2578",
+    "VariableID:156:2579",
+    "VariableID:156:2580",
+    "VariableID:156:2581",
+    "VariableID:156:2582"
+  ],
+  "collectionId": "VariableCollectionId:156:2526",
+  "modeId": "156:0",
+  "active": {
+    "fontBody": {
+      "id": "VariableID:156:2527",
+      "value": 37.37777777777778
+    },
+    "fontAux": {
+      "id": "VariableID:156:2529",
+      "value": 32.705555555555556
+    },
+    "fontCard": {
+      "id": "VariableID:156:2531",
+      "value": 37.37777777777778
+    },
+    "fontPage": {
+      "id": "VariableID:156:2533",
+      "value": 46.72222222222223
+    },
+    "fontValue": {
+      "id": "VariableID:156:2535",
+      "value": 51.394444444444446
+    },
+    "lineBody": {
+      "id": "VariableID:156:2537",
+      "value": 56.06666666666667
+    },
+    "lineAux": {
+      "id": "VariableID:156:2539",
+      "value": 46.72222222222223
+    },
+    "lineCard": {
+      "id": "VariableID:156:2541",
+      "value": 56.06666666666667
+    },
+    "linePage": {
+      "id": "VariableID:156:2543",
+      "value": 65.41111111111111
+    },
+    "lineValue": {
+      "id": "VariableID:156:2545",
+      "value": 65.41111111111111
+    },
+    "fontMultiplier": {
+      "id": "VariableID:156:2547",
+      "value": 1
+    },
+    "cardWidthPct": {
+      "id": "VariableID:156:2549",
+      "value": 100
+    },
+    "cardMinHeight": {
+      "id": "VariableID:156:2551",
+      "value": 149.51111111111112
+    },
+    "cardPadV": {
+      "id": "VariableID:156:2553",
+      "value": 18.68888888888889
+    },
+    "gapH": {
+      "id": "VariableID:156:2555",
+      "value": 18.68888888888889
+    },
+    "gapV": {
+      "id": "VariableID:156:2557",
+      "value": 18.68888888888889
+    },
+    "homeCardWidth": {
+      "id": "VariableID:156:2559",
+      "value": 607.3888888888889
+    },
+    "contentCardWidth": {
+      "id": "VariableID:156:2561",
+      "value": 784.9333333333334
+    },
+    "libraryCardWidth": {
+      "id": "VariableID:156:2563",
+      "value": 383.12222222222226
+    },
+    "trafficHeight": {
+      "id": "VariableID:156:2565",
+      "value": 112.13333333333334
+    },
+    "rawFontBody": {
+      "id": "VariableID:162:2526",
+      "value": 16
+    },
+    "rawFontAux": {
+      "id": "VariableID:162:2528",
+      "value": 14
+    },
+    "rawFontCard": {
+      "id": "VariableID:162:2530",
+      "value": 16
+    },
+    "rawFontPage": {
+      "id": "VariableID:162:2532",
+      "value": 20
+    },
+    "rawFontValue": {
+      "id": "VariableID:162:2534",
+      "value": 22
+    },
+    "rawLineBody": {
+      "id": "VariableID:162:2536",
+      "value": 24
+    },
+    "rawLineAux": {
+      "id": "VariableID:162:2538",
+      "value": 20
+    },
+    "rawLineCard": {
+      "id": "VariableID:162:2540",
+      "value": 24
+    },
+    "rawLinePage": {
+      "id": "VariableID:162:2542",
+      "value": 28
+    },
+    "rawLineValue": {
+      "id": "VariableID:162:2544",
+      "value": 28
+    }
+  },
+  "draft": {
+    "fontBody": {
+      "id": "VariableID:156:2528",
+      "value": 37.37777777777778
+    },
+    "fontAux": {
+      "id": "VariableID:156:2530",
+      "value": 32.705555555555556
+    },
+    "fontCard": {
+      "id": "VariableID:156:2532",
+      "value": 37.37777777777778
+    },
+    "fontPage": {
+      "id": "VariableID:156:2534",
+      "value": 46.72222222222223
+    },
+    "fontValue": {
+      "id": "VariableID:156:2536",
+      "value": 51.394444444444446
+    },
+    "lineBody": {
+      "id": "VariableID:156:2538",
+      "value": 56.06666666666667
+    },
+    "lineAux": {
+      "id": "VariableID:156:2540",
+      "value": 46.72222222222223
+    },
+    "lineCard": {
+      "id": "VariableID:156:2542",
+      "value": 56.06666666666667
+    },
+    "linePage": {
+      "id": "VariableID:156:2544",
+      "value": 65.41111111111111
+    },
+    "lineValue": {
+      "id": "VariableID:156:2546",
+      "value": 65.41111111111111
+    },
+    "fontMultiplier": {
+      "id": "VariableID:156:2548",
+      "value": 1
+    },
+    "cardWidthPct": {
+      "id": "VariableID:156:2550",
+      "value": 100
+    },
+    "cardMinHeight": {
+      "id": "VariableID:156:2552",
+      "value": 149.51111111111112
+    },
+    "cardPadV": {
+      "id": "VariableID:156:2554",
+      "value": 18.68888888888889
+    },
+    "gapH": {
+      "id": "VariableID:156:2556",
+      "value": 18.68888888888889
+    },
+    "gapV": {
+      "id": "VariableID:156:2558",
+      "value": 18.68888888888889
+    },
+    "homeCardWidth": {
+      "id": "VariableID:156:2560",
+      "value": 607.3888888888889
+    },
+    "contentCardWidth": {
+      "id": "VariableID:156:2562",
+      "value": 784.9333333333334
+    },
+    "libraryCardWidth": {
+      "id": "VariableID:156:2564",
+      "value": 383.12222222222226
+    },
+    "trafficHeight": {
+      "id": "VariableID:156:2566",
+      "value": 112.13333333333334
+    },
+    "rawFontBody": {
+      "id": "VariableID:162:2527",
+      "value": 16
+    },
+    "rawFontAux": {
+      "id": "VariableID:162:2529",
+      "value": 14
+    },
+    "rawFontCard": {
+      "id": "VariableID:162:2531",
+      "value": 16
+    },
+    "rawFontPage": {
+      "id": "VariableID:162:2533",
+      "value": 20
+    },
+    "rawFontValue": {
+      "id": "VariableID:162:2535",
+      "value": 22
+    },
+    "rawLineBody": {
+      "id": "VariableID:162:2537",
+      "value": 24
+    },
+    "rawLineAux": {
+      "id": "VariableID:162:2539",
+      "value": 20
+    },
+    "rawLineCard": {
+      "id": "VariableID:162:2541",
+      "value": 24
+    },
+    "rawLinePage": {
+      "id": "VariableID:162:2543",
+      "value": 28
+    },
+    "rawLineValue": {
+      "id": "VariableID:162:2545",
+      "value": 28
+    }
+  },
+  "selected": {
+    "font100": {
+      "id": "VariableID:156:2567",
+      "value": true
+    },
+    "font115": {
+      "id": "VariableID:156:2568",
+      "value": false
+    },
+    "font130": {
+      "id": "VariableID:156:2569",
+      "value": false
+    },
+    "width88": {
+      "id": "VariableID:156:2570",
+      "value": false
+    },
+    "width94": {
+      "id": "VariableID:156:2571",
+      "value": false
+    },
+    "width100": {
+      "id": "VariableID:156:2572",
+      "value": true
+    },
+    "height64": {
+      "id": "VariableID:156:2573",
+      "value": true
+    },
+    "height76": {
+      "id": "VariableID:156:2574",
+      "value": false
+    },
+    "height88": {
+      "id": "VariableID:156:2575",
+      "value": false
+    },
+    "hgap8": {
+      "id": "VariableID:156:2576",
+      "value": true
+    },
+    "hgap12": {
+      "id": "VariableID:156:2577",
+      "value": false
+    },
+    "hgap16": {
+      "id": "VariableID:156:2578",
+      "value": false
+    },
+    "vgap8": {
+      "id": "VariableID:156:2579",
+      "value": true
+    },
+    "vgap12": {
+      "id": "VariableID:156:2580",
+      "value": false
+    },
+    "vgap16": {
+      "id": "VariableID:156:2581",
+      "value": false
+    }
+  },
+  "caller": {
+    "id": "VariableID:156:2582",
+    "value": "A_SETTINGS"
+  },
+  "common": {
+    "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+    "link_id": "link_6acef34b11808191a0d9efdf66d4118f",
+    "sessionId": "f7e377e3-2af2-4a64-9cd5-eeb78127047d"
+  },
+  "ui": {
+    "rootId": "170:3049",
+    "previewId": "170:3065",
+    "viewportId": "170:3063",
+    "contentId": "170:3064",
+    "backId": "170:3051",
+    "resetId": "170:3058",
+    "applyId": "170:3701",
+    "groups": [
+      {
+        "key": "font",
+        "rootId": "170:3531",
+        "controlId": "170:3535",
+        "options": [
+          {
+            "key": "font100",
+            "label": "标准",
+            "name": "Action/A_DISPLAY.font100"
+          },
+          {
+            "key": "font115",
+            "label": "较大",
+            "name": "Action/A_DISPLAY.font115"
+          },
+          {
+            "key": "font130",
+            "label": "更大",
+            "name": "Action/A_DISPLAY.font130"
+          }
+        ]
+      },
+      {
+        "key": "width",
+        "rootId": "170:3577",
+        "controlId": "170:3580",
+        "options": [
+          {
+            "key": "width88",
+            "label": "88%",
+            "name": "Action/A_DISPLAY.width88"
+          },
+          {
+            "key": "width94",
+            "label": "94%",
+            "name": "Action/A_DISPLAY.width94"
+          },
+          {
+            "key": "width100",
+            "label": "100%",
+            "name": "Action/A_DISPLAY.width100"
+          }
+        ]
+      },
+      {
+        "key": "height",
+        "rootId": "170:3608",
+        "controlId": "170:3611",
+        "options": [
+          {
+            "key": "height64",
+            "label": "紧凑",
+            "name": "Action/A_DISPLAY.height64"
+          },
+          {
+            "key": "height76",
+            "label": "舒适",
+            "name": "Action/A_DISPLAY.height76"
+          },
+          {
+            "key": "height88",
+            "label": "宽松",
+            "name": "Action/A_DISPLAY.height88"
+          }
+        ]
+      },
+      {
+        "key": "hgap",
+        "rootId": "170:3639",
+        "controlId": "170:3642",
+        "options": [
+          {
+            "key": "hgap8",
+            "label": "紧凑",
+            "name": "Action/A_DISPLAY.hgap8"
+          },
+          {
+            "key": "hgap12",
+            "label": "标准",
+            "name": "Action/A_DISPLAY.hgap12"
+          },
+          {
+            "key": "hgap16",
+            "label": "宽松",
+            "name": "Action/A_DISPLAY.hgap16"
+          }
+        ]
+      },
+      {
+        "key": "vgap",
+        "rootId": "170:3670",
+        "controlId": "170:3673",
+        "options": [
+          {
+            "key": "vgap8",
+            "label": "紧凑",
+            "name": "Action/A_DISPLAY.vgap8"
+          },
+          {
+            "key": "vgap12",
+            "label": "标准",
+            "name": "Action/A_DISPLAY.vgap12"
+          },
+          {
+            "key": "vgap16",
+            "label": "宽松",
+            "name": "Action/A_DISPLAY.vgap16"
+          }
+        ]
+      }
+    ],
+    "colorVariables": {
+      "font100": {
+        "id": "VariableID:170:3562"
+      },
+      "font115": {
+        "id": "VariableID:170:3569"
+      },
+      "font130": {
+        "id": "VariableID:170:3576"
+      },
+      "width88": {
+        "id": "VariableID:170:3595"
+      },
+      "width94": {
+        "id": "VariableID:170:3601"
+      },
+      "width100": {
+        "id": "VariableID:170:3607"
+      },
+      "height64": {
+        "id": "VariableID:170:3626"
+      },
+      "height76": {
+        "id": "VariableID:170:3632"
+      },
+      "height88": {
+        "id": "VariableID:170:3638"
+      },
+      "hgap8": {
+        "id": "VariableID:170:3657"
+      },
+      "hgap12": {
+        "id": "VariableID:170:3663"
+      },
+      "hgap16": {
+        "id": "VariableID:170:3669"
+      },
+      "vgap8": {
+        "id": "VariableID:170:3688"
+      },
+      "vgap12": {
+        "id": "VariableID:170:3694"
+      },
+      "vgap16": {
+        "id": "VariableID:170:3700"
+      }
+    },
+    "createdNodeIds": [
+      "170:3049",
+      "170:3050",
+      "170:3057",
+      "170:3063",
+      "170:3064",
+      "170:3065",
+      "170:3531",
+      "170:3532",
+      "170:3533",
+      "170:3534",
+      "170:3535",
+      "170:3577",
+      "170:3578",
+      "170:3579",
+      "170:3580",
+      "170:3608",
+      "170:3609",
+      "170:3610",
+      "170:3611",
+      "170:3639",
+      "170:3640",
+      "170:3641",
+      "170:3642",
+      "170:3670",
+      "170:3671",
+      "170:3672",
+      "170:3673",
+      "170:3701",
+      "170:3051",
+      "I170:3051;58665:41011",
+      "I170:3051;58665:41012",
+      "I170:3051;58665:41013",
+      "I170:3051;58665:41013;5:59",
+      "I170:3051;58665:41013;5:60",
+      "170:3058",
+      "I170:3058;58653:14016",
+      "I170:3058;58653:14017",
+      "I170:3058;58653:14019",
+      "170:3066",
+      "170:3067",
+      "170:3068",
+      "170:3069",
+      "170:3070",
+      "170:3071",
+      "I170:3535;53923:36682",
+      "I170:3535;53923:36682;53923:36939",
+      "I170:3535;53923:36682;53923:36940",
+      "I170:3535;53923:36682;53923:36941",
+      "I170:3535;53923:36682;53923:36941;54616:25404",
+      "I170:3535;53923:36682;53923:36942",
+      "I170:3535;53923:36683",
+      "I170:3535;53923:36683;53923:36808",
+      "I170:3535;53923:36683;53923:36809",
+      "I170:3535;53923:36683;53923:36811",
+      "I170:3535;53923:36684",
+      "I170:3535;53923:36684;53923:37065",
+      "I170:3535;53923:36684;53923:37066",
+      "I170:3535;53923:36684;53923:37068",
+      "I170:3580;53923:36682",
+      "I170:3580;53923:36682;53923:36939",
+      "I170:3580;53923:36682;53923:36940",
+      "I170:3580;53923:36682;53923:36942",
+      "I170:3580;53923:36683",
+      "I170:3580;53923:36683;53923:36808",
+      "I170:3580;53923:36683;53923:36809",
+      "I170:3580;53923:36683;53923:36811",
+      "I170:3580;53923:36684",
+      "I170:3580;53923:36684;53923:37065",
+      "I170:3580;53923:36684;53923:37066",
+      "I170:3580;53923:36684;53923:37067",
+      "I170:3580;53923:36684;53923:37067;54616:25404",
+      "I170:3580;53923:36684;53923:37068",
+      "I170:3611;53923:36682",
+      "I170:3611;53923:36682;53923:36939",
+      "I170:3611;53923:36682;53923:36940",
+      "I170:3611;53923:36682;53923:36941",
+      "I170:3611;53923:36682;53923:36941;54616:25404",
+      "I170:3611;53923:36682;53923:36942",
+      "I170:3611;53923:36683",
+      "I170:3611;53923:36683;53923:36808",
+      "I170:3611;53923:36683;53923:36809",
+      "I170:3611;53923:36683;53923:36811",
+      "I170:3611;53923:36684",
+      "I170:3611;53923:36684;53923:37065",
+      "I170:3611;53923:36684;53923:37066",
+      "I170:3611;53923:36684;53923:37068",
+      "I170:3642;53923:36682",
+      "I170:3642;53923:36682;53923:36939",
+      "I170:3642;53923:36682;53923:36940",
+      "I170:3642;53923:36682;53923:36941",
+      "I170:3642;53923:36682;53923:36941;54616:25404",
+      "I170:3642;53923:36682;53923:36942",
+      "I170:3642;53923:36683",
+      "I170:3642;53923:36683;53923:36808",
+      "I170:3642;53923:36683;53923:36809",
+      "I170:3642;53923:36683;53923:36811",
+      "I170:3642;53923:36684",
+      "I170:3642;53923:36684;53923:37065",
+      "I170:3642;53923:36684;53923:37066",
+      "I170:3642;53923:36684;53923:37068",
+      "I170:3673;53923:36682",
+      "I170:3673;53923:36682;53923:36939",
+      "I170:3673;53923:36682;53923:36940",
+      "I170:3673;53923:36682;53923:36941",
+      "I170:3673;53923:36682;53923:36941;54616:25404",
+      "I170:3673;53923:36682;53923:36942",
+      "I170:3673;53923:36683",
+      "I170:3673;53923:36683;53923:36808",
+      "I170:3673;53923:36683;53923:36809",
+      "I170:3673;53923:36683;53923:36811",
+      "I170:3673;53923:36684",
+      "I170:3673;53923:36684;53923:37065",
+      "I170:3673;53923:36684;53923:37066",
+      "I170:3673;53923:36684;53923:37068",
+      "I170:3701;58653:14016",
+      "I170:3701;58653:14017",
+      "I170:3701;58653:14019"
+    ],
+    "width": 841,
+    "height": 1870
+  },
+  "entries": {
+    "createdNodeIds": [
+      "172:2628",
+      "172:2642"
+    ],
+    "mutatedNodeIds": [
+      "34:2728",
+      "34:2729",
+      "34:2733",
+      "34:2768",
+      "34:2791",
+      "34:2815",
+      "34:2839",
+      "7:1140"
+    ],
+    "entrySettings": "172:2628",
+    "entryAgent": "172:2642",
+    "p09Body": {
+      "id": "7:1140",
+      "name": "身份设置",
+      "h": 1168.0555419921875,
+      "children": [
+        {
+          "id": "7:1141",
+          "name": "助手资料",
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "w": 766.2444458007812,
+          "h": 341.0722351074219
+        },
+        {
+          "id": "7:1162",
+          "name": "我资料",
+          "type": "FRAME",
+          "x": 0,
+          "y": 359.7611083984375,
+          "w": 766.2444458007812,
+          "h": 341.0722351074219
+        },
+        {
+          "id": "7:1183",
+          "name": "Action/P09.services",
+          "type": "FRAME",
+          "x": 0,
+          "y": 719.522216796875,
+          "w": 766.2444458007812,
+          "h": 149.5111083984375
+        },
+        {
+          "id": "7:1191",
+          "name": "Action/P09.navigation",
+          "type": "FRAME",
+          "x": 0,
+          "y": 887.7222290039062,
+          "w": 766.2444458007812,
+          "h": 149.5111083984375
+        },
+        {
+          "id": "172:2642",
+          "name": "Action/P09.display",
+          "type": "INSTANCE",
+          "x": 0,
+          "y": 1055.9222412109375,
+          "w": 766.2444458007812,
+          "h": 112.13333129882812
+        }
+      ]
+    }
+  }
+}

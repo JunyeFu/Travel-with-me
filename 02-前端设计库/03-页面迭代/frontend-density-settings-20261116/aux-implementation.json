@@ -1,0 +1,6606 @@
+{
+  "date": "2026-11-16",
+  "status": "IMPLEMENTED_STRUCTURALLY_CHECKED_PENDING_PARENT_FULL_EXPORT",
+  "scope": {
+    "roots": 35,
+    "excluded": [
+      "A_SETTINGS",
+      "A_MENU",
+      "A_ADD",
+      "A_ATTACH"
+    ],
+    "addedMainSix": "单独后续main-six-implementation记录，不计入本35页。",
+    "sessionId": "f7e377e3-2af2-4a64-9cd5-eeb78127047d"
+  },
+  "skills": [
+    "figma-use",
+    "figma-generate-design"
+  ],
+  "discovery": {
+    "font": "Noto Sans SC",
+    "library": "Material 3 Design Kit",
+    "codeConnect": "本项目未发现匹配CodeConnect文件；复用现有M3实例、本地SVG与既有变量，无新增共享组件。"
+  },
+  "defaults": {
+    "page": "20/28",
+    "card": "16/24",
+    "body": "16/24",
+    "aux": "14/20",
+    "value": "22/28",
+    "contentWidthDp": 336,
+    "sideInsetDp": 12,
+    "gapVDp": 8,
+    "gapHDp": 8,
+    "minTouchDp": 48,
+    "inputMinDp": 56,
+    "cardMinDp": 64
+  },
+  "preservation": {
+    "rootIds": true,
+    "controlKeysAndReactions": true,
+    "businessVariableBindings": true,
+    "sharedComponentsNotEdited": true,
+    "oldGlobalColorsNotEdited": true,
+    "globalPrototypeDefaultsNotSet": true,
+    "backdropSubtreesSkipped": true,
+    "centralPngsNotExportedOrEdited": true
+  },
+  "typography": {
+    "boundTextNodes": 274,
+    "nativeScaled": 209,
+    "localSlotScaledRange": 36,
+    "m3InheritedRawRange": 29,
+    "rule": "不能只按INSTANCE祖先判断；本地SLOT leaf节点使用实际像素scaled-range，远端M3继承leaf用raw-range。普通原生TEXT用scaled。",
+    "bindings": [
+      {
+        "id": "38:1502",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "38:1510",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "38:1516",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "38:1525",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "38:1532",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "38:1538",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "38:1547",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "38:1552",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "38:1561",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "38:1563",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "38:1569",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "64:2476",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "64:2475",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "64:2481",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "64:2480",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "34:3301",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "34:3303",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "64:2471",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "64:2470",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "38:1675",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "62:2469",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "I38:1717;59340:5255;38:1744",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I38:1717;59340:5255;38:1746",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "40:1496",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I40:1517;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "40:1499",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "40:1500",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "40:1503",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "40:1505",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "40:1507",
+        "kind": "scaled-native",
+        "role": "fontValue",
+        "line": "lineValue",
+        "variableId": "VariableID:156:2535",
+        "lineVariableId": "VariableID:156:2545"
+      },
+      {
+        "id": "40:1508",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "40:1510",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "40:1512",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "40:1514",
+        "kind": "scaled-native",
+        "role": "fontValue",
+        "line": "lineValue",
+        "variableId": "VariableID:156:2535",
+        "lineVariableId": "VariableID:156:2545"
+      },
+      {
+        "id": "40:1515",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "40:1532",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I40:1546;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "40:1535",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "40:1536",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "40:1540",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "40:1541",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "40:1560",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I40:1570;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "40:1562",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "110:3250",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3251",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "40:1564",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "40:1565",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3267",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3268",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "40:1567",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "40:1568",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3057",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "110:3093",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3101",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I110:3102;59340:5255;110:3129",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I110:3102;59340:5255;110:3131",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I110:3134;59340:5255;110:3152",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I110:3134;59340:5255;110:3154",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "40:1584",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I40:1709;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "40:1586",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I110:2998;54563:40048;110:3028",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I110:2998;54563:40048;110:3033",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3039",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3040",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3041",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I40:1590;59340:5255;40:1617",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I40:1626;59340:5255;40:1644",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3043",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3044",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3045",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I40:1655;59340:5255;40:1673",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I40:1682;59340:5255;40:1700",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:1518",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "110:3276",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3277",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3279",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3280",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3282",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3283",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:1524",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:1525",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "41:1526",
+        "kind": "scaled-native",
+        "role": "fontValue",
+        "line": "lineValue",
+        "variableId": "VariableID:156:2535",
+        "lineVariableId": "VariableID:156:2545"
+      },
+      {
+        "id": "47:2484",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:1529",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "41:1530",
+        "kind": "scaled-native",
+        "role": "fontValue",
+        "line": "lineValue",
+        "variableId": "VariableID:156:2535",
+        "lineVariableId": "VariableID:156:2545"
+      },
+      {
+        "id": "41:1532",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "41:1533",
+        "kind": "scaled-native",
+        "role": "fontValue",
+        "line": "lineValue",
+        "variableId": "VariableID:156:2535",
+        "lineVariableId": "VariableID:156:2545"
+      },
+      {
+        "id": "41:1539",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:1540",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "41:1545",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:1546",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "41:1552",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:1553",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I41:1554;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I41:1561;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "41:1568",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2522",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2523",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2529",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2535",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2541",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2578",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3294",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3295",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3297",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3298",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3300",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "110:3301",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I110:3302;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I121:2541;59340:5255;121:2544",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "110:3310",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2588",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "46:2595",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2596",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "I46:2598;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I46:2604;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "42:1754",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I42:1772;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I42:1779;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "42:1786",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "42:1757",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "42:1758",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "42:1759",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "77:2485",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "77:2486",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "42:1764",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "42:1767",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "42:1770",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "42:1891",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I42:1892;59340:5255;42:1919",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I42:1921;59340:5255;42:1939",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I42:1941;59340:5255;42:1959",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I42:1961;59340:5255;42:1979",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "42:1982",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:2124",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I41:2146;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "64:2486",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "64:2485",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "41:2137",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "41:2138",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "41:2144",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "42:1991",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I42:1993;59340:5255;42:2011",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I42:2012;59340:5255;42:2030",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "34:2871",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I34:2881;52977:33952",
+        "kind": "raw-range",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:162:2526",
+        "lineVariableId": "VariableID:162:2536"
+      },
+      {
+        "id": "34:2919",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:2948",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:2987",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3022",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3057",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3092",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3103",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I34:3107;59340:5255;34:3125",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I34:3107;59340:5255;34:3127",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3133",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I34:3146;59340:5255;34:3164",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I34:3146;59340:5255;34:3166",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3172",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3183",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I34:3187;59340:5255;34:3205",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I34:3187;59340:5255;34:3207",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3209",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3220",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I34:3224;59340:5255;34:3242",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I34:3224;59340:5255;34:3244",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3246",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I34:3259;59340:5255;34:3277",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I34:3259;59340:5255;34:3279",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "34:3281",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "42:2039",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "42:2048",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "42:2049",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "42:2051",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "42:2052",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "42:2053",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "42:2054",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "42:2059",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I42:2060;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "42:2067",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "43:1988",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I43:1999;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I43:2006;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "43:2013",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "43:1995",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "43:1997",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "43:2097",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "43:2100",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "43:2101",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "43:2104",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "43:2105",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "43:2107",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "43:2108",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "43:2110",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "43:2111",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "43:2113",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "43:2114",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "43:2116",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "43:2117",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "43:2119",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "43:2120",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I43:2123;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I43:2129;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "45:2113",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "45:2118",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "I45:2119;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "45:2284",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "45:2285",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "I45:2286;59340:5255;45:2313",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "45:2316",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "44:1930",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I44:1935;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I44:1942;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "43:2143",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "43:2145",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "64:2491",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "64:2490",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "64:2496",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "64:2495",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2618",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "46:2621",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2622",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2623",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "46:2632",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2642",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2652",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "44:1956",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "44:1958",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "44:1960",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "64:2501",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "64:2500",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "44:1972",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "44:2053",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I44:2055;59340:5255;44:2082",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2662",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "46:2668",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2669",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "I46:2671;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "46:2688",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "I46:2697;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "46:2690",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "46:2692",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2693",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "46:2695",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "46:2711",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "46:2713",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2726",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "46:2728",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I46:2759;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I46:2769;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "46:2783",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "46:2785",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "46:2798",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "46:2800",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I46:2831;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I46:2841;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "44:2093",
+        "kind": "scaled-native",
+        "role": "fontPage",
+        "line": "linePage",
+        "variableId": "VariableID:156:2533",
+        "lineVariableId": "VariableID:156:2543"
+      },
+      {
+        "id": "62:2472",
+        "kind": "scaled-native",
+        "role": "fontBody",
+        "line": "lineBody",
+        "variableId": "VariableID:156:2527",
+        "lineVariableId": "VariableID:156:2537"
+      },
+      {
+        "id": "44:2135",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I44:2136;59340:5255;44:2154",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I44:2136;59340:5255;44:2156",
+        "kind": "scaled-range-local-slot",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "47:2481",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "45:2570",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I45:2571;59340:5255;45:2589",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I45:2591;59340:5255;45:2609",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "I45:2611;59340:5255;45:2629",
+        "kind": "scaled-range-local-slot",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "45:2632",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "45:2875",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "45:2876",
+        "kind": "scaled-native",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:156:2531",
+        "lineVariableId": "VariableID:156:2541"
+      },
+      {
+        "id": "45:2877",
+        "kind": "scaled-native",
+        "role": "fontAux",
+        "line": "lineAux",
+        "variableId": "VariableID:156:2529",
+        "lineVariableId": "VariableID:156:2539"
+      },
+      {
+        "id": "I45:2879;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      },
+      {
+        "id": "I45:2885;58653:14019",
+        "kind": "raw-range",
+        "role": "fontCard",
+        "line": "lineCard",
+        "variableId": "VariableID:162:2530",
+        "lineVariableId": "VariableID:162:2540"
+      }
+    ]
+  },
+  "createdNodeIds": [
+    "162:2546",
+    "162:2547",
+    "162:2548",
+    "162:2549",
+    "162:2550",
+    "162:2551",
+    "162:2552",
+    "162:2553",
+    "162:2554",
+    "162:2555",
+    "162:2556",
+    "162:2557",
+    "162:2558",
+    "162:2559",
+    "162:2560",
+    "162:2561",
+    "162:2562",
+    "162:2563",
+    "162:2564",
+    "163:2526",
+    "163:2527",
+    "163:2528",
+    "163:2529",
+    "163:2530",
+    "163:2531",
+    "164:2526",
+    "164:2527",
+    "164:2528",
+    "164:2529",
+    "164:2530",
+    "164:2531",
+    "164:2532",
+    "164:2533",
+    "164:2534",
+    "164:2535",
+    "164:2536",
+    "164:2537",
+    "164:2538",
+    "164:2539",
+    "164:2540",
+    "164:2541",
+    "165:2526",
+    "165:2527",
+    "165:2528",
+    "165:2529",
+    "165:2530",
+    "165:2531",
+    "165:2532",
+    "166:2782",
+    "166:2783",
+    "166:2784",
+    "166:2785",
+    "166:2786",
+    "167:2526",
+    "167:2527",
+    "167:2528",
+    "167:2529",
+    "167:2530",
+    "167:2531",
+    "167:2532",
+    "168:2526",
+    "168:2527",
+    "168:2528",
+    "168:2529"
+  ],
+  "mutatedNodeIds": [
+    "38:1561",
+    "38:1563",
+    "38:1569",
+    "64:2475",
+    "64:2476",
+    "64:2480",
+    "64:2481",
+    "I38:1554;58665:41011",
+    "I38:1554;58665:41012",
+    "38:1564",
+    "I38:1575;52798:24398",
+    "I38:1575;52798:24399",
+    "I38:1575;52798:24400",
+    "I38:1575;52798:24401",
+    "I38:1575;52798:24403",
+    "I38:1585;52798:24398",
+    "I38:1585;52798:24399",
+    "I38:1585;52798:24400",
+    "I38:1585;52798:24401",
+    "I38:1585;52798:24403",
+    "38:1565",
+    "64:2474",
+    "38:1575",
+    "64:2479",
+    "38:1585",
+    "83:2475",
+    "64:2477",
+    "162:2546",
+    "162:2547",
+    "64:2482",
+    "162:2548",
+    "77:2469",
+    "162:2549",
+    "38:1566",
+    "38:1570",
+    "162:2550",
+    "34:3301",
+    "34:3303",
+    "64:2470",
+    "64:2471",
+    "I34:3293;58665:41011",
+    "I34:3293;58665:41012",
+    "34:3305",
+    "I34:3306;52798:24398",
+    "I34:3306;52798:24399",
+    "I34:3306;52798:24400",
+    "I34:3306;52798:24401",
+    "I34:3306;52798:24403",
+    "64:2469",
+    "34:3306",
+    "83:2476",
+    "64:2472",
+    "162:2551",
+    "77:2470",
+    "162:2552",
+    "162:2553",
+    "40:1560",
+    "40:1562",
+    "110:3250",
+    "110:3251",
+    "40:1564",
+    "40:1565",
+    "110:3267",
+    "110:3268",
+    "40:1567",
+    "40:1568",
+    "I40:1553;58665:41011",
+    "I40:1553;58665:41012",
+    "40:1561",
+    "110:3238",
+    "I110:3240;52798:24398",
+    "I110:3240;52798:24399",
+    "I110:3240;52798:24400",
+    "I110:3240;52798:24401",
+    "I110:3240;52798:24403",
+    "40:1563",
+    "110:3255",
+    "I110:3257;52798:24398",
+    "I110:3257;52798:24399",
+    "I110:3257;52798:24400",
+    "I110:3257;52798:24401",
+    "I110:3257;52798:24403",
+    "40:1566",
+    "40:1569",
+    "I40:1570;58653:14016",
+    "I40:1570;58653:14017",
+    "110:3239",
+    "110:3240",
+    "77:2475",
+    "110:3256",
+    "110:3257",
+    "77:2478",
+    "40:1570",
+    "162:2554",
+    "162:2555",
+    "162:2556",
+    "43:2143",
+    "43:2145",
+    "64:2490",
+    "64:2491",
+    "64:2495",
+    "64:2496",
+    "I43:2136;58665:41011",
+    "I43:2136;58665:41012",
+    "43:2146",
+    "I43:2147;52798:24398",
+    "I43:2147;52798:24399",
+    "I43:2147;52798:24400",
+    "I43:2147;52798:24401",
+    "I43:2147;52798:24403",
+    "I43:2157;52798:24398",
+    "I43:2157;52798:24399",
+    "I43:2157;52798:24400",
+    "I43:2157;52798:24401",
+    "I43:2157;52798:24403",
+    "64:2489",
+    "43:2147",
+    "64:2494",
+    "43:2157",
+    "83:2477",
+    "64:2492",
+    "162:2557",
+    "162:2558",
+    "64:2497",
+    "162:2559",
+    "77:2471",
+    "162:2560",
+    "162:2561",
+    "44:1956",
+    "44:1958",
+    "44:1960",
+    "64:2500",
+    "64:2501",
+    "44:1972",
+    "I44:1949;58665:41011",
+    "I44:1949;58665:41012",
+    "44:1959",
+    "I44:1961;52798:24398",
+    "I44:1961;52798:24399",
+    "I44:1961;52798:24400",
+    "I44:1961;52798:24401",
+    "I44:1961;52798:24403",
+    "64:2499",
+    "44:1961",
+    "83:2478",
+    "64:2502",
+    "162:2562",
+    "77:2472",
+    "162:2563",
+    "162:2564",
+    "38:1502",
+    "38:1510",
+    "38:1516",
+    "I38:1494;58665:41011",
+    "I38:1494;58665:41012",
+    "38:1503",
+    "38:1504",
+    "38:1505",
+    "38:1511",
+    "38:1506",
+    "38:1508",
+    "38:1509",
+    "38:1507",
+    "38:1512",
+    "38:1514",
+    "38:1515",
+    "38:1513",
+    "163:2526",
+    "38:1525",
+    "38:1532",
+    "38:1538",
+    "38:1547",
+    "38:1552",
+    "I38:1518;58665:41011",
+    "I38:1518;58665:41012",
+    "38:1526",
+    "38:1527",
+    "38:1542",
+    "38:1528",
+    "38:1529",
+    "38:1533",
+    "38:1534",
+    "38:1539",
+    "38:1543",
+    "38:1544",
+    "38:1548",
+    "38:1549",
+    "163:2527",
+    "38:1675",
+    "62:2469",
+    "I38:1668;58665:41011",
+    "I38:1668;58665:41012",
+    "38:1676",
+    "I38:1677;52977:33949",
+    "I38:1677;52977:33950;58665:37347",
+    "I38:1677;52977:33950;58665:37348",
+    "I38:1677;52977:33951",
+    "I38:1677;52977:33953",
+    "I38:1710;58665:41011",
+    "I38:1710;58665:41012",
+    "I38:1717;59106:13185",
+    "I38:1717;59340:5255;38:1742",
+    "62:2468",
+    "38:1677",
+    "38:1710",
+    "38:1717",
+    "38:1747",
+    "163:2528",
+    "40:1496",
+    "40:1499",
+    "40:1500",
+    "40:1503",
+    "40:1505",
+    "40:1507",
+    "40:1508",
+    "40:1510",
+    "40:1512",
+    "40:1514",
+    "40:1515",
+    "I40:1488;58665:41011",
+    "I40:1488;58665:41012",
+    "40:1497",
+    "40:1498",
+    "40:1501",
+    "40:1502",
+    "40:1504",
+    "40:1509",
+    "40:1511",
+    "40:1516",
+    "I40:1517;58653:14016",
+    "I40:1517;58653:14017",
+    "40:1517",
+    "40:1506",
+    "40:1513",
+    "163:2529",
+    "40:1532",
+    "40:1535",
+    "40:1536",
+    "40:1540",
+    "40:1541",
+    "I40:1525;58665:41011",
+    "I40:1525;58665:41012",
+    "40:1533",
+    "40:1534",
+    "40:1539",
+    "40:1545",
+    "I40:1546;58653:14016",
+    "I40:1546;58653:14017",
+    "40:1537",
+    "47:2482",
+    "40:1546",
+    "163:2530",
+    "110:3057",
+    "110:3093",
+    "110:3101",
+    "I110:3049;58665:41011",
+    "I110:3049;58665:41012",
+    "110:3058",
+    "I110:3060;52977:33949",
+    "I110:3060;52977:33950;58665:37347",
+    "I110:3060;52977:33950;58665:37348",
+    "I110:3060;52977:33951",
+    "I110:3060;52977:33953",
+    "I110:3094;58665:41011",
+    "I110:3094;58665:41012",
+    "I110:3102;59106:13185",
+    "I110:3102;59340:5255;110:3127",
+    "I110:3134;59106:13185",
+    "I110:3134;59340:5255;110:3150",
+    "110:3059",
+    "110:3060",
+    "110:3235",
+    "110:3094",
+    "110:3102",
+    "110:3134",
+    "163:2531",
+    "40:1584",
+    "110:3039",
+    "110:3040",
+    "110:3041",
+    "110:3043",
+    "110:3044",
+    "110:3045",
+    "40:1586",
+    "I40:1577;58665:41011",
+    "I40:1577;58665:41012",
+    "40:1585",
+    "40:1587",
+    "110:3038",
+    "I40:1590;59106:13185",
+    "I40:1590;59340:5255;40:1615",
+    "I40:1626;59106:13185",
+    "I40:1626;59340:5255;40:1642",
+    "40:1652",
+    "110:3042",
+    "I40:1655;59106:13185",
+    "I40:1655;59340:5255;40:1671",
+    "I40:1682;59106:13185",
+    "I40:1682;59340:5255;40:1698",
+    "40:1708",
+    "I40:1709;58653:14016",
+    "I40:1709;58653:14017",
+    "40:1589",
+    "40:1618",
+    "40:1621",
+    "40:1625",
+    "40:1645",
+    "40:1648",
+    "40:1654",
+    "40:1674",
+    "40:1677",
+    "40:1681",
+    "40:1701",
+    "40:1704",
+    "40:1709",
+    "110:2998",
+    "40:1590",
+    "40:1626",
+    "40:1655",
+    "40:1682",
+    "164:2526",
+    "164:2527",
+    "164:2528",
+    "41:1518",
+    "41:1524",
+    "41:1525",
+    "41:1526",
+    "47:2484",
+    "41:1529",
+    "41:1530",
+    "41:1532",
+    "41:1533",
+    "41:1539",
+    "41:1540",
+    "41:1545",
+    "41:1546",
+    "41:1552",
+    "41:1553",
+    "41:1568",
+    "110:3276",
+    "110:3277",
+    "110:3279",
+    "110:3280",
+    "110:3282",
+    "110:3283",
+    "I41:1510;58665:41011",
+    "I41:1510;58665:41012",
+    "41:1519",
+    "41:1527",
+    "41:1528",
+    "41:1531",
+    "41:1534",
+    "41:1541",
+    "41:1547",
+    "I41:1554;58653:14016",
+    "I41:1554;58653:14017",
+    "I41:1561;58653:14016",
+    "I41:1561;58653:14017",
+    "110:3275",
+    "110:3278",
+    "110:3281",
+    "41:1520",
+    "41:1554",
+    "41:1561",
+    "41:1567",
+    "110:3284",
+    "41:1521",
+    "164:2529",
+    "164:2530",
+    "164:2531",
+    "164:2532",
+    "46:2522",
+    "46:2523",
+    "46:2529",
+    "46:2535",
+    "46:2541",
+    "46:2578",
+    "110:3294",
+    "110:3295",
+    "110:3297",
+    "110:3298",
+    "110:3300",
+    "110:3301",
+    "110:3310",
+    "46:2521",
+    "46:2524",
+    "46:2530",
+    "46:2536",
+    "110:3293",
+    "110:3296",
+    "110:3299",
+    "I110:3302;58653:14016",
+    "I110:3302;58653:14017",
+    "I121:2541;59106:13185",
+    "I121:2541;59340:5255;121:2543",
+    "46:2542",
+    "46:2549",
+    "46:2577",
+    "110:3302",
+    "121:2541",
+    "110:3309",
+    "164:2533",
+    "164:2534",
+    "164:2535",
+    "46:2588",
+    "46:2595",
+    "46:2596",
+    "I46:2580;58665:41011",
+    "I46:2580;58665:41012",
+    "46:2589",
+    "46:2597",
+    "I46:2598;58653:14016",
+    "I46:2598;58653:14017",
+    "I46:2604;58653:14016",
+    "I46:2604;58653:14017",
+    "46:2590",
+    "46:2598",
+    "46:2604",
+    "46:2591",
+    "42:1754",
+    "42:1757",
+    "42:1758",
+    "42:1759",
+    "77:2485",
+    "77:2486",
+    "42:1764",
+    "42:1767",
+    "42:1770",
+    "42:1786",
+    "I42:1746;58665:41011",
+    "I42:1746;58665:41012",
+    "42:1755",
+    "42:1756",
+    "42:1771",
+    "I42:1772;58653:14016",
+    "I42:1772;58653:14017",
+    "I42:1779;58653:14016",
+    "I42:1779;58653:14017",
+    "77:2484",
+    "42:1760",
+    "55:6442",
+    "42:1762",
+    "42:1763",
+    "42:1765",
+    "42:1766",
+    "42:1768",
+    "42:1769",
+    "42:1772",
+    "42:1779",
+    "42:1785",
+    "164:2536",
+    "164:2537",
+    "164:2538",
+    "164:2539",
+    "42:1891",
+    "42:1982",
+    "42:1889",
+    "42:1890",
+    "I42:1892;59106:13185",
+    "I42:1892;59340:5255;42:1917",
+    "I42:1921;59106:13185",
+    "I42:1921;59340:5255;42:1937",
+    "I42:1941;59106:13185",
+    "I42:1941;59340:5255;42:1957",
+    "I42:1961;59106:13185",
+    "I42:1961;59340:5255;42:1977",
+    "42:1892",
+    "42:1920",
+    "42:1921",
+    "42:1940",
+    "42:1941",
+    "42:1960",
+    "42:1961",
+    "42:1980",
+    "42:1981",
+    "164:2540",
+    "164:2541",
+    "41:2124",
+    "64:2485",
+    "64:2486",
+    "41:2137",
+    "41:2138",
+    "41:2144",
+    "I41:2117;58665:41011",
+    "I41:2117;58665:41012",
+    "41:2125",
+    "I41:2126;52798:24398",
+    "I41:2126;52798:24399",
+    "I41:2126;52798:24400",
+    "I41:2126;52798:24401",
+    "I41:2126;52798:24403",
+    "41:2136",
+    "41:2139",
+    "41:2145",
+    "I41:2146;58653:14016",
+    "I41:2146;58653:14017",
+    "64:2484",
+    "41:2126",
+    "77:2481",
+    "41:2146",
+    "64:2487",
+    "165:2526",
+    "165:2527",
+    "165:2528",
+    "42:1991",
+    "I42:1984;58665:41011",
+    "I42:1984;58665:41012",
+    "42:1992",
+    "I42:1993;59106:13185",
+    "I42:1993;59340:5255;42:2009",
+    "I42:2012;59106:13185",
+    "I42:2012;59340:5255;42:2028",
+    "42:1993",
+    "42:2012",
+    "165:2529",
+    "34:2871",
+    "34:2919",
+    "34:2948",
+    "34:2987",
+    "34:3022",
+    "34:3057",
+    "34:3092",
+    "34:3103",
+    "34:3133",
+    "34:3172",
+    "34:3183",
+    "34:3209",
+    "34:3220",
+    "34:3246",
+    "34:3281",
+    "I34:2863;58665:41011",
+    "I34:2863;58665:41012",
+    "I34:2872;58665:41011",
+    "I34:2872;58665:41012",
+    "34:2880",
+    "I34:2881;52977:33949",
+    "I34:2881;52977:33950;58665:37347",
+    "I34:2881;52977:33950;58665:37348",
+    "I34:2881;52977:33951",
+    "I34:2881;52977:33953",
+    "34:2917",
+    "34:2918",
+    "34:2920",
+    "34:2921",
+    "34:2959",
+    "34:2960",
+    "34:2998",
+    "34:2999",
+    "34:3033",
+    "34:3034",
+    "34:3068",
+    "34:3069",
+    "34:3104",
+    "34:3105",
+    "34:3106",
+    "I34:3107;59106:13185",
+    "I34:3107;59340:5255;34:3123",
+    "I34:3134;58665:41011",
+    "I34:3134;58665:41012",
+    "34:3144",
+    "34:3145",
+    "I34:3146;59106:13185",
+    "I34:3146;59340:5255;34:3162",
+    "I34:3173;58665:41011",
+    "I34:3173;58665:41012",
+    "34:3184",
+    "34:3185",
+    "34:3186",
+    "I34:3187;59106:13185",
+    "I34:3187;59340:5255;34:3203",
+    "I34:3210;58665:41011",
+    "I34:3210;58665:41012",
+    "34:3221",
+    "34:3222",
+    "34:3223",
+    "I34:3224;59106:13185",
+    "I34:3224;59340:5255;34:3240",
+    "I34:3247;58665:41011",
+    "I34:3247;58665:41012",
+    "34:3257",
+    "34:3258",
+    "I34:3259;59106:13185",
+    "I34:3259;59340:5255;34:3275",
+    "I34:3282;58665:41011",
+    "I34:3282;58665:41012",
+    "34:2881",
+    "34:2958",
+    "34:2997",
+    "34:3032",
+    "34:3067",
+    "34:3102",
+    "34:3143",
+    "34:3182",
+    "34:3219",
+    "34:3256",
+    "34:3291",
+    "34:2922",
+    "34:2947",
+    "34:2949",
+    "34:2961",
+    "34:2986",
+    "34:2988",
+    "34:3000",
+    "34:3021",
+    "34:3023",
+    "34:3035",
+    "34:3056",
+    "34:3058",
+    "34:3070",
+    "34:3091",
+    "34:3093",
+    "34:3107",
+    "34:3132",
+    "34:3134",
+    "34:3146",
+    "34:3171",
+    "34:3173",
+    "34:3187",
+    "34:3208",
+    "34:3210",
+    "34:3224",
+    "34:3245",
+    "34:3247",
+    "34:3259",
+    "34:3280",
+    "34:3282",
+    "165:2530",
+    "42:2039",
+    "42:2048",
+    "42:2049",
+    "42:2051",
+    "42:2052",
+    "42:2053",
+    "42:2054",
+    "42:2059",
+    "42:2067",
+    "I42:2032;58665:41011",
+    "I42:2032;58665:41012",
+    "42:2040",
+    "42:2050",
+    "I42:2060;58653:14016",
+    "I42:2060;58653:14017",
+    "42:2041",
+    "50:2540",
+    "50:2541",
+    "50:2542",
+    "50:2544",
+    "50:2546",
+    "50:2548",
+    "50:2549",
+    "50:2551",
+    "50:2553",
+    "42:2043",
+    "42:2055",
+    "42:2060",
+    "42:2066",
+    "42:2042",
+    "42:2056",
+    "165:2531",
+    "43:1988",
+    "43:1995",
+    "43:1997",
+    "43:2013",
+    "I43:1980;58665:41011",
+    "I43:1980;58665:41012",
+    "43:1989",
+    "43:1990",
+    "43:1998",
+    "I43:1999;58653:14016",
+    "I43:1999;58653:14017",
+    "I43:2006;58653:14016",
+    "I43:2006;58653:14017",
+    "43:1996",
+    "43:2012",
+    "83:2479",
+    "43:2014",
+    "43:1999",
+    "43:2006",
+    "77:2473",
+    "165:2532",
+    "43:2097",
+    "43:2100",
+    "43:2101",
+    "43:2104",
+    "43:2105",
+    "43:2107",
+    "43:2108",
+    "43:2110",
+    "43:2111",
+    "43:2113",
+    "43:2114",
+    "43:2116",
+    "43:2117",
+    "43:2119",
+    "43:2120",
+    "I43:2090;58665:41011",
+    "I43:2090;58665:41012",
+    "43:2099",
+    "43:2122",
+    "I43:2123;58653:14016",
+    "I43:2123;58653:14017",
+    "I43:2129;58653:14016",
+    "I43:2129;58653:14017",
+    "43:2098",
+    "43:2102",
+    "43:2106",
+    "43:2109",
+    "43:2112",
+    "43:2115",
+    "43:2118",
+    "43:2121",
+    "43:2123",
+    "43:2129",
+    "45:2113",
+    "45:2118",
+    "45:2108",
+    "45:2114",
+    "I45:2119;58653:14016",
+    "I45:2119;58653:14017",
+    "I45:2126;58665:41011",
+    "I45:2126;58665:41012",
+    "45:2109",
+    "45:2119",
+    "45:2110",
+    "45:2126",
+    "166:2782",
+    "45:2284",
+    "45:2285",
+    "45:2316",
+    "45:2326",
+    "45:2282",
+    "45:2283",
+    "I45:2286;59106:13185",
+    "I45:2286;59340:5255;45:2311",
+    "I45:2319;58665:41011",
+    "I45:2319;58665:41012",
+    "45:2286",
+    "45:2314",
+    "45:2315",
+    "45:2319",
+    "166:2783",
+    "44:1930",
+    "I44:1922;58665:41011",
+    "I44:1922;58665:41012",
+    "44:1931",
+    "44:1934",
+    "I44:1935;58653:14016",
+    "I44:1935;58653:14017",
+    "I44:1942;58653:14016",
+    "I44:1942;58653:14017",
+    "44:1935",
+    "44:1942",
+    "44:1932",
+    "46:2618",
+    "46:2621",
+    "46:2622",
+    "46:2623",
+    "46:2632",
+    "46:2642",
+    "46:2652",
+    "I46:2611;58665:41011",
+    "I46:2611;58665:41012",
+    "46:2619",
+    "46:2620",
+    "46:2624",
+    "46:2633",
+    "46:2634",
+    "46:2643",
+    "46:2644",
+    "46:2653",
+    "46:2625",
+    "46:2628",
+    "46:2635",
+    "46:2638",
+    "46:2645",
+    "46:2648",
+    "166:2784",
+    "166:2785",
+    "44:2053",
+    "I44:2046;58665:41011",
+    "I44:2046;58665:41012",
+    "44:2054",
+    "I44:2055;59106:13185",
+    "I44:2055;59340:5255;44:2080",
+    "44:2055",
+    "44:2083",
+    "166:2786",
+    "46:2662",
+    "46:2668",
+    "46:2669",
+    "I46:2655;58665:41011",
+    "I46:2655;58665:41012",
+    "46:2663",
+    "46:2670",
+    "I46:2671;58653:14016",
+    "I46:2671;58653:14017",
+    "46:2664",
+    "46:2671",
+    "46:2665",
+    "46:2688",
+    "46:2690",
+    "46:2692",
+    "46:2693",
+    "46:2695",
+    "I46:2681;58665:41011",
+    "I46:2681;58665:41012",
+    "46:2689",
+    "46:2696",
+    "I46:2697;58653:14016",
+    "I46:2697;58653:14017",
+    "46:2691",
+    "46:2694",
+    "46:2697",
+    "167:2526",
+    "167:2527",
+    "167:2528",
+    "46:2711",
+    "46:2713",
+    "46:2726",
+    "46:2728",
+    "I46:2704;58665:41011",
+    "I46:2704;58665:41012",
+    "46:2758",
+    "I46:2759;58653:14016",
+    "I46:2759;58653:14017",
+    "46:2768",
+    "I46:2769;58653:14016",
+    "I46:2769;58653:14017",
+    "46:2727",
+    "46:2757",
+    "46:2769",
+    "46:2714",
+    "46:2783",
+    "46:2785",
+    "46:2798",
+    "46:2800",
+    "I46:2776;58665:41011",
+    "I46:2776;58665:41012",
+    "46:2830",
+    "I46:2831;58653:14016",
+    "I46:2831;58653:14017",
+    "46:2840",
+    "I46:2841;58653:14016",
+    "I46:2841;58653:14017",
+    "46:2799",
+    "46:2829",
+    "46:2841",
+    "46:2786",
+    "44:2093",
+    "62:2472",
+    "44:2135",
+    "47:2481",
+    "I44:2086;58665:41011",
+    "I44:2086;58665:41012",
+    "44:2094",
+    "I44:2095;52977:33949",
+    "I44:2095;52977:33950;58665:37347",
+    "I44:2095;52977:33950;58665:37348",
+    "I44:2095;52977:33951",
+    "I44:2095;52977:33953",
+    "I44:2128;58665:41011",
+    "I44:2128;58665:41012",
+    "I44:2136;59106:13185",
+    "I44:2136;59340:5255;44:2152",
+    "62:2471",
+    "44:2095",
+    "83:2480",
+    "44:2128",
+    "44:2136",
+    "167:2529",
+    "45:2570",
+    "45:2632",
+    "45:2568",
+    "45:2569",
+    "I45:2571;59106:13185",
+    "I45:2571;59340:5255;45:2587",
+    "I45:2591;59106:13185",
+    "I45:2591;59340:5255;45:2607",
+    "I45:2611;59106:13185",
+    "I45:2611;59340:5255;45:2627",
+    "45:2571",
+    "45:2590",
+    "45:2591",
+    "45:2610",
+    "45:2611",
+    "45:2630",
+    "45:2631",
+    "167:2530",
+    "167:2531",
+    "45:2875",
+    "45:2876",
+    "45:2877",
+    "45:2874",
+    "45:2878",
+    "I45:2879;58653:14016",
+    "I45:2879;58653:14017",
+    "I45:2885;58653:14016",
+    "I45:2885;58653:14017",
+    "45:2879",
+    "45:2885",
+    "167:2532",
+    "I38:1717;59340:5255;38:1744",
+    "I38:1717;59340:5255;38:1746",
+    "I40:1517;58653:14019",
+    "I40:1546;58653:14019",
+    "I40:1570;58653:14019",
+    "110:3252",
+    "168:2526",
+    "168:2527",
+    "110:3269",
+    "168:2528",
+    "168:2529",
+    "I110:3102;59340:5255;110:3129",
+    "I110:3102;59340:5255;110:3131",
+    "I110:3134;59340:5255;110:3152",
+    "I110:3134;59340:5255;110:3154",
+    "I40:1709;58653:14019",
+    "I110:2998;54563:40048;110:3028",
+    "I110:2998;54563:40048;110:3033",
+    "I40:1590;59340:5255;40:1617",
+    "I40:1626;59340:5255;40:1644",
+    "I40:1655;59340:5255;40:1673",
+    "I40:1682;59340:5255;40:1700",
+    "I41:1554;58653:14019",
+    "I41:1561;58653:14019",
+    "I110:3302;58653:14019",
+    "I121:2541;59340:5255;121:2544",
+    "I46:2598;58653:14019",
+    "I46:2604;58653:14019",
+    "I42:1772;58653:14019",
+    "I42:1779;58653:14019",
+    "I42:1892;59340:5255;42:1919",
+    "I42:1921;59340:5255;42:1939",
+    "I42:1941;59340:5255;42:1959",
+    "I42:1961;59340:5255;42:1979",
+    "I41:2146;58653:14019",
+    "I42:1993;59340:5255;42:2011",
+    "I42:2012;59340:5255;42:2030",
+    "I34:2881;52977:33952",
+    "I34:3107;59340:5255;34:3125",
+    "I34:3107;59340:5255;34:3127",
+    "I34:3146;59340:5255;34:3164",
+    "I34:3146;59340:5255;34:3166",
+    "I34:3187;59340:5255;34:3205",
+    "I34:3187;59340:5255;34:3207",
+    "I34:3224;59340:5255;34:3242",
+    "I34:3224;59340:5255;34:3244",
+    "I34:3259;59340:5255;34:3277",
+    "I34:3259;59340:5255;34:3279",
+    "I42:2060;58653:14019",
+    "I43:1999;58653:14019",
+    "I43:2006;58653:14019",
+    "I43:2123;58653:14019",
+    "I43:2129;58653:14019",
+    "I45:2119;58653:14019",
+    "I45:2286;59340:5255;45:2313",
+    "I44:1935;58653:14019",
+    "I44:1942;58653:14019",
+    "I44:2055;59340:5255;44:2082",
+    "I46:2671;58653:14019",
+    "I46:2697;58653:14019",
+    "I46:2759;58653:14019",
+    "I46:2769;58653:14019",
+    "I46:2831;58653:14019",
+    "I46:2841;58653:14019",
+    "I44:2136;59340:5255;44:2154",
+    "I44:2136;59340:5255;44:2156",
+    "I45:2571;59340:5255;45:2589",
+    "I45:2591;59340:5255;45:2609",
+    "I45:2611;59340:5255;45:2629",
+    "I45:2879;58653:14019",
+    "I45:2885;58653:14019"
+  ],
+  "structuralChecks": {
+    "rootsReadBack": 35,
+    "allFontsNotoSansSC": true,
+    "reactionSetsPreserved": true,
+    "smallActiveActions": [],
+    "nativeFieldHugCount": 9,
+    "discreteImageNodes": 18,
+    "notes": "35根前景结构读回并记录后，字段背景/交通上下文及只读卡有局部修复；局部回读见repairReadbacks。无全局变量赋值或Backdrop几何改动。"
+  },
+  "repairReadbacks": [
+    {
+      "mutatedNodeIds": [
+        "I38:1717;59340:5255;38:1744",
+        "I38:1717;59340:5255;38:1746",
+        "I110:3102;59340:5255;110:3129",
+        "I110:3102;59340:5255;110:3131",
+        "I110:3134;59340:5255;110:3152",
+        "I110:3134;59340:5255;110:3154",
+        "I110:2998;54563:40048;110:3028",
+        "I110:2998;54563:40048;110:3033",
+        "I40:1590;59340:5255;40:1617",
+        "I40:1626;59340:5255;40:1644",
+        "I40:1655;59340:5255;40:1673",
+        "I40:1682;59340:5255;40:1700",
+        "I121:2541;59340:5255;121:2544",
+        "I42:1892;59340:5255;42:1919",
+        "I42:1921;59340:5255;42:1939",
+        "I42:1941;59340:5255;42:1959",
+        "I42:1961;59340:5255;42:1979",
+        "I42:1993;59340:5255;42:2011",
+        "I42:2012;59340:5255;42:2030",
+        "I34:3107;59340:5255;34:3125",
+        "I34:3107;59340:5255;34:3127",
+        "I34:3146;59340:5255;34:3164",
+        "I34:3146;59340:5255;34:3166",
+        "I34:3187;59340:5255;34:3205",
+        "I34:3187;59340:5255;34:3207",
+        "I34:3224;59340:5255;34:3242",
+        "I34:3224;59340:5255;34:3244",
+        "I34:3259;59340:5255;34:3277",
+        "I34:3259;59340:5255;34:3279",
+        "I45:2286;59340:5255;45:2313",
+        "I44:2055;59340:5255;44:2082",
+        "I44:2136;59340:5255;44:2154",
+        "I44:2136;59340:5255;44:2156",
+        "I45:2571;59340:5255;45:2589",
+        "I45:2591;59340:5255;45:2609",
+        "I45:2611;59340:5255;45:2629",
+        "110:3039",
+        "110:3040",
+        "110:3041",
+        "110:3043",
+        "110:3044",
+        "110:3045"
+      ]
+    },
+    {
+      "mutatedNodeIds": [
+        "40:1587",
+        "110:3038",
+        "110:3039",
+        "110:3040",
+        "110:3041",
+        "40:1652",
+        "110:3042",
+        "110:3043",
+        "110:3044",
+        "110:3045"
+      ],
+      "rows": [
+        {
+          "id": "40:1587",
+          "h": 136.00000406417212,
+          "children": [
+            {
+              "id": "110:3038",
+              "h": 23.999999564552986,
+              "name": "首尾交通上下文"
+            },
+            {
+              "id": "40:1589",
+              "h": 47.99999912910597,
+              "name": "Action/A_TRANSPORT.taxi"
+            },
+            {
+              "id": "40:1625",
+              "h": 47.99999912910597,
+              "name": "Action/A_TRANSPORT.firstWalk"
+            }
+          ]
+        },
+        {
+          "id": "40:1652",
+          "h": 136.00000406417212,
+          "children": [
+            {
+              "id": "110:3042",
+              "h": 23.999999564552986,
+              "name": "首尾交通上下文"
+            },
+            {
+              "id": "40:1654",
+              "h": 47.99999912910597,
+              "name": "Action/A_TRANSPORT.walk"
+            },
+            {
+              "id": "40:1681",
+              "h": 47.99999912910597,
+              "name": "Action/A_TRANSPORT.secondTaxi"
+            }
+          ]
+        }
+      ],
+      "bodyHeight": 280.0000145149004
+    },
+    {
+      "mutatedNodeIds": [
+        "38:1575",
+        "38:1585",
+        "83:2475",
+        "34:3306",
+        "83:2476",
+        "110:3240",
+        "110:3257",
+        "41:2126",
+        "43:2147",
+        "43:2157",
+        "83:2477",
+        "44:1961",
+        "83:2478"
+      ],
+      "fields": [
+        {
+          "id": "64:2474",
+          "h": 130.8222198486328,
+          "w": 784.933349609375,
+          "backgrounds": [
+            {
+              "id": "38:1575",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "64:2479",
+          "h": 130.8222198486328,
+          "w": 784.933349609375,
+          "backgrounds": [
+            {
+              "id": "38:1585",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            },
+            {
+              "id": "83:2475",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "64:2469",
+          "h": 130.8222198486328,
+          "w": 784.933349609375,
+          "backgrounds": [
+            {
+              "id": "34:3306",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            },
+            {
+              "id": "83:2476",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "110:3239",
+          "h": 130.8222198486328,
+          "w": 728.8666381835938,
+          "backgrounds": [
+            {
+              "id": "110:3240",
+              "x": 0,
+              "y": 0,
+              "w": 728.8666381835938,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "110:3256",
+          "h": 130.8222198486328,
+          "w": 728.8666381835938,
+          "backgrounds": [
+            {
+              "id": "110:3257",
+              "x": 0,
+              "y": 0,
+              "w": 728.8666381835938,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "64:2484",
+          "h": 130.8222198486328,
+          "w": 784.933349609375,
+          "backgrounds": [
+            {
+              "id": "41:2126",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "64:2489",
+          "h": 130.8222198486328,
+          "w": 784.933349609375,
+          "backgrounds": [
+            {
+              "id": "43:2147",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "64:2494",
+          "h": 130.8222198486328,
+          "w": 784.933349609375,
+          "backgrounds": [
+            {
+              "id": "43:2157",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            },
+            {
+              "id": "83:2477",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            }
+          ]
+        },
+        {
+          "id": "64:2499",
+          "h": 130.8222198486328,
+          "w": 784.933349609375,
+          "backgrounds": [
+            {
+              "id": "44:1961",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            },
+            {
+              "id": "83:2478",
+              "x": 0,
+              "y": 0,
+              "w": 784.933349609375,
+              "h": 130.8222198486328
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mutatedNodeIds": [
+        "64:2474",
+        "38:1575",
+        "162:2546",
+        "64:2479",
+        "38:1585",
+        "83:2475",
+        "162:2548",
+        "64:2469",
+        "34:3306",
+        "83:2476",
+        "162:2551",
+        "34:3305",
+        "110:3239",
+        "110:3240",
+        "168:2526",
+        "110:3256",
+        "110:3257",
+        "168:2528",
+        "64:2484",
+        "41:2126",
+        "165:2526",
+        "41:2125",
+        "64:2489",
+        "43:2147",
+        "162:2557",
+        "64:2494",
+        "43:2157",
+        "83:2477",
+        "162:2559",
+        "43:2146",
+        "64:2499",
+        "44:1961",
+        "83:2478",
+        "162:2562"
+      ],
+      "fields": [
+        {
+          "id": "64:2474",
+          "focus": false,
+          "w": 336.00000696715216,
+          "h": 55.99999898395697,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "64:2479",
+          "focus": true,
+          "w": 336.00000696715216,
+          "h": 56.39952379514714,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "64:2469",
+          "focus": true,
+          "w": 336.00000696715216,
+          "h": 56.39952379514714,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "110:3239",
+          "focus": false,
+          "w": 311.99998780748365,
+          "h": 55.99999898395697,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "110:3256",
+          "focus": false,
+          "w": 311.99998780748365,
+          "h": 55.99999898395697,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "64:2484",
+          "focus": false,
+          "w": 336.00000696715216,
+          "h": 55.99999898395697,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "64:2489",
+          "focus": false,
+          "w": 336.00000696715216,
+          "h": 55.99999898395697,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "64:2494",
+          "focus": true,
+          "w": 336.00000696715216,
+          "h": 56.39952379514714,
+          "fillCount": 1,
+          "strokeCount": 1
+        },
+        {
+          "id": "64:2499",
+          "focus": true,
+          "w": 336.00000696715216,
+          "h": 56.39952379514714,
+          "fillCount": 1,
+          "strokeCount": 1
+        }
+      ]
+    },
+    {
+      "mutatedNodeIds": [
+        "41:1520",
+        "46:2620",
+        "46:2691",
+        "46:2694"
+      ],
+      "cards": [
+        {
+          "id": "110:3278",
+          "name": "字段行",
+          "previous": "VariableID:156:2551",
+          "minHeight": 63.99999883880796,
+          "h": 63.99999883880796
+        },
+        {
+          "id": "110:3281",
+          "name": "字段行",
+          "previous": "VariableID:156:2551",
+          "minHeight": 63.99999883880796,
+          "h": 63.99999883880796
+        },
+        {
+          "id": "41:1520",
+          "name": "评估结论",
+          "previous": null,
+          "minHeight": 63.99999883880796,
+          "h": 95.99999825821195
+        },
+        {
+          "id": "110:3296",
+          "name": "字段行",
+          "previous": "VariableID:156:2551",
+          "minHeight": 63.99999883880796,
+          "h": 63.99999883880796
+        },
+        {
+          "id": "110:3299",
+          "name": "字段行",
+          "previous": "VariableID:156:2551",
+          "minHeight": 63.99999883880796,
+          "h": 63.99999883880796
+        },
+        {
+          "id": "46:2620",
+          "name": "字段行",
+          "previous": null,
+          "minHeight": 63.99999883880796,
+          "h": 63.99999883880796
+        },
+        {
+          "id": "46:2691",
+          "name": "应用包名",
+          "previous": null,
+          "minHeight": 63.99999883880796,
+          "h": 55.99999898395697
+        },
+        {
+          "id": "46:2694",
+          "name": "应用签名",
+          "previous": null,
+          "minHeight": 63.99999883880796,
+          "h": 55.99999898395697
+        }
+      ]
+    },
+    {
+      "mutatedNodeIds": [
+        "46:2692",
+        "46:2691",
+        "46:2695",
+        "46:2694",
+        "42:1764",
+        "42:1762",
+        "42:1767",
+        "42:1765",
+        "42:1770",
+        "42:1768",
+        "46:2621",
+        "46:2622",
+        "46:2620"
+      ],
+      "cards": [
+        {
+          "id": "46:2691",
+          "w": 336.00000696715216,
+          "h": 63.99999883880796,
+          "minHeight": 63.99999883880796,
+          "sizing": "HUG"
+        },
+        {
+          "id": "46:2694",
+          "w": 336.00000696715216,
+          "h": 63.99999883880796,
+          "minHeight": 63.99999883880796,
+          "sizing": "HUG"
+        },
+        {
+          "id": "42:1762",
+          "w": 336.00000696715216,
+          "h": 120.3995226339551,
+          "minHeight": 63.99999883880796,
+          "sizing": "HUG"
+        },
+        {
+          "id": "42:1765",
+          "w": 336.00000696715216,
+          "h": 63.99999883880796,
+          "minHeight": 63.99999883880796,
+          "sizing": "HUG"
+        },
+        {
+          "id": "42:1768",
+          "w": 336.00000696715216,
+          "h": 63.99999883880796,
+          "minHeight": 63.99999883880796,
+          "sizing": "HUG"
+        },
+        {
+          "id": "46:2620",
+          "w": 336.00000696715216,
+          "h": 63.99999883880796,
+          "minHeight": 63.99999883880796,
+          "sizing": "HUG"
+        }
+      ]
+    },
+    {
+      "mutatedNodeIds": [
+        "42:1762",
+        "42:1764",
+        "42:1765",
+        "42:1767",
+        "42:1768",
+        "42:1770"
+      ],
+      "cards": [
+        {
+          "id": "42:1762",
+          "h": 63.99999883880796,
+          "variants": [
+            {
+              "id": "42:1764",
+              "visible": true,
+              "opacity": 1,
+              "text": "亮马河漫步"
+            }
+          ]
+        },
+        {
+          "id": "42:1765",
+          "h": 63.99999883880796,
+          "variants": [
+            {
+              "id": "42:1767",
+              "visible": true,
+              "opacity": 1,
+              "text": "蓝色港湾午餐"
+            }
+          ]
+        },
+        {
+          "id": "42:1768",
+          "h": 63.99999883880796,
+          "variants": [
+            {
+              "id": "42:1770",
+              "visible": true,
+              "opacity": 1,
+              "text": "朝阳公园"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mutatedNodeIds": [
+        "42:1764",
+        "42:1767",
+        "42:1770"
+      ],
+      "rows": [
+        {
+          "id": "42:1764",
+          "h": 23.999999564552986,
+          "y": 19.999999637127488,
+          "cardHeight": 63.99999883880796
+        },
+        {
+          "id": "42:1767",
+          "h": 23.999999564552986,
+          "y": 19.999999637127488,
+          "cardHeight": 63.99999883880796
+        },
+        {
+          "id": "42:1770",
+          "h": 23.999999564552986,
+          "y": 19.999999637127488,
+          "cardHeight": 63.99999883880796
+        }
+      ]
+    }
+  ],
+  "inlineVisualChecks": [
+    {
+      "key": "A_TRANSPORT",
+      "nodeId": "7:1716",
+      "result": "PASS after local SLOT repair and 136dp cards",
+      "source": "本轮get_screenshot inline；未另写中央PNG"
+    },
+    {
+      "key": "A_CUSTOM",
+      "nodeId": "7:1488",
+      "result": "PASS after HUG field paint fix; name/value visible, only content focused",
+      "source": "本轮get_screenshot inline"
+    },
+    {
+      "key": "A_HISTORY",
+      "nodeId": "7:2036",
+      "result": "PASS normal-font list, timestamp and more",
+      "source": "本轮get_screenshot inline"
+    },
+    {
+      "key": "A_NAV",
+      "nodeId": "7:1786",
+      "result": "PASS compact pending panel; route gate preserved",
+      "source": "本轮get_screenshot inline"
+    }
+  ],
+  "pages": [
+    {
+      "key": "A_PHOTO",
+      "rootId": "7:1424",
+      "planPath": "docs/design/android-aux-pages/A_PHOTO.md",
+      "plan": "照片选项改为164dp宽、208dp照片区与32dp标签，两列间距8dp；原照片保持FILL取景，不拉伸。",
+      "beforeBodyDp": 287.99999477463587,
+      "structure": {
+        "key": "A_PHOTO",
+        "id": "7:1424",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 24,
+        "types": {
+          "FRAME": 14,
+          "INSTANCE": 2,
+          "VECTOR": 1,
+          "TEXT": 3,
+          "RECTANGLE": 2,
+          "ELLIPSE": 2
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [
+          {
+            "id": "38:1507",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 383.1222229003906,
+            "h": 485.9111022949219
+          },
+          {
+            "id": "38:1513",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 383.1222229003906,
+            "h": 485.9111022949219
+          }
+        ],
+        "reactionNodeIds": [
+          "38:1494",
+          "38:1505",
+          "38:1511"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "163:2526",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "38:1503",
+            "w": 336.00000696715216,
+            "h": 239.9999825821195,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "38:1493",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "163:2526",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_ICONS",
+      "rootId": "7:1451",
+      "planPath": "docs/design/android-aux-pages/A_ICONS.md",
+      "plan": "四图标卡改164×88dp，两行间距8dp；图标32dp、标题16/24，整卡触区保留。",
+      "beforeBodyDp": 304.0000075477482,
+      "structure": {
+        "key": "A_ICONS",
+        "id": "7:1451",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 37,
+        "types": {
+          "FRAME": 18,
+          "INSTANCE": 7,
+          "VECTOR": 7,
+          "TEXT": 5
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "38:1518",
+          "38:1528",
+          "38:1533",
+          "38:1543",
+          "38:1548"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "163:2527",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "38:1526",
+            "w": 336.00000696715216,
+            "h": 183.9999901298677,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "38:1517",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "163:2527",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_CUSTOM",
+      "rootId": "7:1488",
+      "planPath": "docs/design/android-aux-pages/A_CUSTOM.md",
+      "plan": "上下文与选图标合并为48dp横行；两字段为HUG/min56，浮动标签paper-HUG、值与caret横向Auto Layout，内容区约268→176dp。",
+      "beforeBodyDp": 267.99999187165577,
+      "structure": {
+        "key": "A_CUSTOM",
+        "id": "7:1488",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 49,
+        "types": {
+          "FRAME": 29,
+          "INSTANCE": 6,
+          "VECTOR": 4,
+          "TEXT": 7,
+          "RECTANGLE": 3
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "7:1488",
+          "38:1554",
+          "38:1562",
+          "38:1570",
+          "64:2474",
+          "64:2479"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "162:2550",
+            "w": 336.00000696715216,
+            "h": 459.99998838807966,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "38:1564",
+            "w": 336.00000696715216,
+            "h": 176.3995150862069,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [
+          {
+            "id": "64:2474",
+            "w": 336.00000696715216,
+            "h": 55.99999898395697,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          },
+          {
+            "id": "64:2479",
+            "w": 336.00000696715216,
+            "h": 56.39952379514714,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "38:1553",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "162:2550",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 459.99998838807966
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_TEXT",
+      "rootId": "7:1543",
+      "planPath": "docs/design/android-aux-pages/A_TEXT.md",
+      "plan": "单字段加宽336dp，HUG/min56；标签paper-HUG与caret随文流动，首字段上方留10dp防遮切。",
+      "beforeBodyDp": 59.99999564552988,
+      "structure": {
+        "key": "A_TEXT",
+        "id": "7:1543",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 27,
+        "types": {
+          "FRAME": 17,
+          "INSTANCE": 3,
+          "VECTOR": 1,
+          "TEXT": 4,
+          "RECTANGLE": 2
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "34:3293",
+          "34:3302",
+          "64:2469"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "162:2553",
+            "w": 336.00000696715216,
+            "h": 459.99998838807966,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "34:3305",
+            "w": 336.00000696715216,
+            "h": 66.39952524663718,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [
+          {
+            "id": "64:2469",
+            "w": 336.00000696715216,
+            "h": 56.39952379514714,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "34:3292",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "162:2553",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 459.99998838807966
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_SEARCH",
+      "rootId": "7:1582",
+      "planPath": "docs/design/android-aux-pages/A_SEARCH.md",
+      "plan": "搜索、结果和地图以336dp宽及8dp组距重排；本地SLOT结果文字用scaled-range。",
+      "beforeBodyDp": 361.2342310121879,
+      "structure": {
+        "key": "A_SEARCH",
+        "id": "7:1582",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 43,
+        "types": {
+          "FRAME": 21,
+          "INSTANCE": 10,
+          "VECTOR": 6,
+          "TEXT": 4,
+          "SLOT": 1,
+          "RECTANGLE": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [
+          {
+            "id": "38:1748",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 766.2444458007812,
+            "h": 485.9111022949219
+          }
+        ],
+        "reactionNodeIds": [
+          "38:1668",
+          "62:2468",
+          "I38:1677;52977:33950",
+          "I38:1677;52977:33951",
+          "38:1710",
+          "38:1717"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "163:2528",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "38:1676",
+            "w": 336.00000696715216,
+            "h": 346.5184298593564,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "38:1667",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "163:2528",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_TIME",
+      "rootId": "7:1611",
+      "planPath": "docs/design/android-aux-pages/A_TIME.md",
+      "plan": "日期行56dp，开始/结束两列164dp、横距8dp；选中数字22/28，滚轮候选保留可读性。",
+      "beforeBodyDp": 301.331753725104,
+      "structure": {
+        "key": "A_TIME",
+        "id": "7:1611",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 34,
+        "types": {
+          "FRAME": 18,
+          "INSTANCE": 3,
+          "VECTOR": 1,
+          "TEXT": 12
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "40:1488",
+          "40:1517",
+          "40:1498",
+          "40:1504",
+          "40:1511"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "163:2529",
+            "w": 336.00000696715216,
+            "h": 620.0000116119203,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "40:1497",
+            "w": 336.00000696715216,
+            "h": 257.1985632570972,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "40:1487",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "40:1516",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "163:2529",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 620.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_APPOINTMENT",
+      "rootId": "7:1652",
+      "planPath": "docs/design/android-aux-pages/A_APPOINTMENT.md",
+      "plan": "开关与时间行56dp、组距8dp，保存48dp固定；内容144→120dp。",
+      "beforeBodyDp": 143.99999738731793,
+      "structure": {
+        "key": "A_APPOINTMENT",
+        "id": "7:1652",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 29,
+        "types": {
+          "FRAME": 15,
+          "INSTANCE": 4,
+          "VECTOR": 2,
+          "TEXT": 6,
+          "ELLIPSE": 2
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "40:1525",
+          "40:1546",
+          "40:1534",
+          "40:1539"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "163:2530",
+            "w": 336.00000696715216,
+            "h": 620.0000116119203,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "40:1533",
+            "w": 336.00000696715216,
+            "h": 119.99999129105974,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "40:1524",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "40:1545",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "163:2530",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 620.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_DAY",
+      "rootId": "7:1681",
+      "planPath": "docs/design/android-aux-pages/A_DAY.md",
+      "plan": "起终点边界卡HUG/min64，字段HUG/min56、时间行48dp；独立四字段、草稿与取消合同保留。",
+      "beforeBodyDp": 396.11891883732164,
+      "structure": {
+        "key": "A_DAY",
+        "id": "7:1681",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 57,
+        "types": {
+          "FRAME": 36,
+          "INSTANCE": 7,
+          "VECTOR": 3,
+          "TEXT": 11
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "40:1553",
+          "40:1570",
+          "110:3239",
+          "110:3240",
+          "40:1563",
+          "110:3256",
+          "110:3257",
+          "40:1566"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "162:2554",
+            "w": 336.00000696715216,
+            "h": 620.0000116119203,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "40:1561",
+            "w": 336.00000696715216,
+            "h": 292.1189141925535,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [
+          {
+            "id": "110:3239",
+            "w": 311.99998780748365,
+            "h": 55.99999898395697,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          },
+          {
+            "id": "110:3256",
+            "w": 311.99998780748365,
+            "h": 55.99999898395697,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "40:1552",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "40:1569",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.999992597400784
+          },
+          {
+            "id": "162:2554",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 620.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_DAYPLACE",
+      "rootId": "110:3047",
+      "planPath": "docs/design/android-aux-pages/A_DAYPLACE.md",
+      "plan": "共用选点页加宽336dp，查询/常用地点缩组距8dp；本地SLOT候选保留16/14层级与键盘上方视口。",
+      "beforeBodyDp": 248.58739827957788,
+      "structure": {
+        "key": "A_DAYPLACE",
+        "id": "110:3047",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 55,
+        "types": {
+          "FRAME": 25,
+          "INSTANCE": 13,
+          "VECTOR": 7,
+          "TEXT": 7,
+          "RECTANGLE": 1,
+          "SLOT": 2
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "110:3049",
+          "110:3059",
+          "I110:3060;52977:33950",
+          "I110:3060;52977:33951",
+          "110:3094",
+          "110:3102",
+          "110:3134"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "163:2531",
+            "w": 336.00000696715216,
+            "h": 459.99998838807966,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "110:3058",
+            "w": 336.00000696715216,
+            "h": 233.1557483650416,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "110:3048",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "163:2531",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 459.99998838807966
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_TRANSPORT",
+      "rootId": "7:1716",
+      "planPath": "docs/design/android-aux-pages/A_TRANSPORT.md",
+      "plan": "每段136dp HUG卡：单行上下文24dp＋两个连续48dp选择槽＋上下8dp；两卡内容350→280dp。标题允许单行省略，完整地点保留在边界输入。",
+      "beforeBodyDp": 350.23065918549344,
+      "structure": {
+        "key": "A_TRANSPORT",
+        "id": "7:1716",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 100,
+        "types": {
+          "FRAME": 41,
+          "INSTANCE": 24,
+          "VECTOR": 15,
+          "TEXT": 15,
+          "SLOT": 5
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "40:1577",
+          "40:1709",
+          "I110:2998;54563:40048;110:3026",
+          "I110:2998;54563:40048;110:3031",
+          "40:1589",
+          "40:1590",
+          "40:1625",
+          "40:1626",
+          "40:1654",
+          "40:1655",
+          "40:1681",
+          "40:1682"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "164:2526",
+            "w": 336.00000696715216,
+            "h": 516.0000069671522,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "40:1585",
+            "w": 336.00000696715216,
+            "h": 280.0000145149004,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "40:1576",
+            "name": "顶栏",
+            "x": 11.999999782276493,
+            "y": 23.999999564552986,
+            "w": 336.00000696715216,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "40:1708",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99998933154819
+          },
+          {
+            "id": "40:1586",
+            "name": "Day 3",
+            "x": 11.999999782276493,
+            "y": 100.00000145149004,
+            "w": 336.00000696715216,
+            "h": 20.118906064209273
+          },
+          {
+            "id": "110:2998",
+            "name": "停留与交通页签",
+            "x": 11.999999782276493,
+            "y": 136.00000406417212,
+            "w": 336.00000696715216,
+            "h": 47.999992597400784
+          },
+          {
+            "id": "164:2526",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 191.9999965164239,
+            "w": 336.00000696715216,
+            "h": 516.0000069671522
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_RESULT",
+      "rootId": "7:1751",
+      "planPath": "docs/design/android-aux-pages/A_RESULT.md",
+      "plan": "结果主数值22/28、卡标题16/24；结论96dp、双指标64dp，事实与动作组距8dp；有效与过期状态均紧凑。",
+      "beforeBodyDp": 554.2235457230975,
+      "structure": {
+        "key": "A_RESULT",
+        "id": "7:1751",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 69,
+        "types": {
+          "FRAME": 29,
+          "INSTANCE": 9,
+          "VECTOR": 7,
+          "TEXT": 24
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "41:1510",
+          "110:3284",
+          "41:1554",
+          "41:1561",
+          "41:1567"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "164:2529",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "41:1519",
+            "w": 336.00000696715216,
+            "h": 433.19857312722945,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "41:1509",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "164:2529",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_NAV",
+      "rootId": "7:1786",
+      "planPath": "docs/design/android-aux-pages/A_NAV.md",
+      "plan": "完整路线与待更新两面板均HUG贴底；端点卡可调宽/min64，三主次动作48dp，缺酒店坐标的整天URI门槛保留。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_NAV",
+        "id": "7:1786",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 46,
+        "types": {
+          "FRAME": 19,
+          "TEXT": 15,
+          "INSTANCE": 9,
+          "VECTOR": 2,
+          "SLOT": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "46:2542",
+          "46:2549",
+          "46:2577",
+          "110:3302",
+          "121:2541",
+          "110:3309"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "164:2533",
+            "name": "面板自适应锚定",
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 800.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_HANDOFF",
+      "rootId": "7:1817",
+      "planPath": "docs/design/android-aux-pages/A_HANDOFF.md",
+      "plan": "状态图标区48dp、状态标题16/24，内容182→约113dp；返回/安装48dp。",
+      "beforeBodyDp": 181.78834169004534,
+      "structure": {
+        "key": "A_HANDOFF",
+        "id": "7:1817",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 26,
+        "types": {
+          "FRAME": 13,
+          "INSTANCE": 5,
+          "VECTOR": 3,
+          "TEXT": 5
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "46:2580",
+          "46:2598",
+          "46:2604"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [
+          {
+            "id": "46:2589",
+            "w": 336.00000696715216,
+            "h": 112.79904759029428,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "46:2579",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "46:2589",
+            "name": "页面内容",
+            "x": 11.999999782276493,
+            "y": 139.99999419403983,
+            "w": 336.00000696715216,
+            "h": 112.79904759029428
+          },
+          {
+            "id": "46:2597",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 662.0000255462247,
+            "w": 336.00000696715216,
+            "h": 103.99999811306294
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_DAYNAV",
+      "rootId": "7:1842",
+      "planPath": "docs/design/android-aux-pages/A_DAYNAV.md",
+      "plan": "队列卡默认64dp并绑定可调卡高，当前目的地48dp，内容与操作组距8dp；navStop及站序绑定保留。",
+      "beforeBodyDp": 390.11531507784633,
+      "structure": {
+        "key": "A_DAYNAV",
+        "id": "7:1842",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 45,
+        "types": {
+          "FRAME": 28,
+          "INSTANCE": 4,
+          "VECTOR": 1,
+          "TEXT": 12
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "42:1746",
+          "42:1772",
+          "42:1779",
+          "42:1785"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "164:2536",
+            "w": 336.00000696715216,
+            "h": 620.0000116119203,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "42:1755",
+            "w": 336.00000696715216,
+            "h": 309.3995069578626,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "42:1745",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "42:1771",
+            "name": "导航操作",
+            "x": 11.999999782276493,
+            "y": 618.000003483576,
+            "w": 336.00000696715216,
+            "h": 159.99998403360954
+          },
+          {
+            "id": "164:2536",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 620.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_TRIPMENU",
+      "rootId": "7:1939",
+      "planPath": "docs/design/android-aux-pages/A_TRIPMENU.md",
+      "plan": "标题16/24，四操作压48dp并收进零间距列表；面板HUG贴底，约392→307dp。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_TRIPMENU",
+        "id": "7:1939",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 52,
+        "types": {
+          "FRAME": 23,
+          "TEXT": 6,
+          "INSTANCE": 12,
+          "VECTOR": 7,
+          "SLOT": 4
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "42:1892",
+          "42:1921",
+          "42:1941",
+          "42:1961",
+          "42:1981"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "164:2541",
+            "name": "面板自适应锚定",
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 800.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_NEW",
+      "rootId": "7:1976",
+      "planPath": "docs/design/android-aux-pages/A_NEW.md",
+      "plan": "名称字段HUG/min56、天数行56dp、组距8dp，名称/天数/只读城市仍分明。",
+      "beforeBodyDp": 179.11533278602482,
+      "structure": {
+        "key": "A_NEW",
+        "id": "7:1976",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 40,
+        "types": {
+          "FRAME": 22,
+          "INSTANCE": 6,
+          "VECTOR": 4,
+          "TEXT": 7,
+          "RECTANGLE": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "41:2117",
+          "41:2146",
+          "64:2484",
+          "41:2136"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "165:2528",
+            "w": 336.00000696715216,
+            "h": 620.0000116119203,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "41:2125",
+            "w": 336.00000696715216,
+            "h": 162.39952350484913,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [
+          {
+            "id": "64:2484",
+            "w": 336.00000696715216,
+            "h": 55.99999898395697,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "41:2116",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "41:2145",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "165:2528",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 12.000048770065398,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 620.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_IMPORT",
+      "rootId": "7:2011",
+      "planPath": "docs/design/android-aux-pages/A_IMPORT.md",
+      "plan": "两入口48dp、间距8dp，内容128→104dp；示例导入范围不扩大。",
+      "beforeBodyDp": 127.99999767761594,
+      "structure": {
+        "key": "A_IMPORT",
+        "id": "7:2011",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 30,
+        "types": {
+          "FRAME": 13,
+          "INSTANCE": 8,
+          "VECTOR": 4,
+          "TEXT": 3,
+          "SLOT": 2
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "42:1984",
+          "42:1993",
+          "42:2012"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "165:2529",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "42:1992",
+            "w": 336.00000696715216,
+            "h": 103.99999811306294,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "42:1983",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "165:2529",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 12.000048770065398,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_HISTORY",
+      "rootId": "7:2036",
+      "planPath": "docs/design/android-aux-pages/A_HISTORY.md",
+      "plan": "会话行min64dp，正文/预览16/14；右侧更多独立48dp且留在原行；搜索336dp、日期分组紧凑，正文滚动。",
+      "beforeBodyDp": 599.9999825821195,
+      "structure": {
+        "key": "A_HISTORY",
+        "id": "7:2036",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 193,
+        "types": {
+          "FRAME": 91,
+          "INSTANCE": 42,
+          "VECTOR": 29,
+          "TEXT": 26,
+          "SLOT": 5
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "34:2863",
+          "34:2872",
+          "34:2881",
+          "I34:2881;52977:33950",
+          "I34:2881;52977:33951",
+          "34:2922",
+          "34:2949",
+          "34:2961",
+          "34:2988",
+          "34:3000",
+          "34:3023",
+          "34:3035",
+          "34:3058",
+          "34:3070",
+          "34:3093",
+          "34:3107",
+          "34:3134",
+          "34:3146",
+          "34:3173",
+          "34:3187",
+          "34:3210",
+          "34:3224",
+          "34:3247",
+          "34:3259",
+          "34:3282"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "165:2530",
+            "w": 336.00000696715216,
+            "h": 623.9999756149673,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "34:2917",
+            "w": 336.00000696715216,
+            "h": 433.3567187732238,
+            "gap": 9.999999818563744
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "34:2862",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "34:2872",
+            "name": "Action/A_HISTORY.new",
+            "x": 296.000001161192,
+            "y": 27.999999491978485,
+            "w": 47.99999912910597,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "34:2880",
+            "name": "搜索入口",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "165:2530",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 152.0000037738741,
+            "w": 336.00000696715216,
+            "h": 623.9999756149673
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_ADJUST",
+      "rootId": "7:2067",
+      "planPath": "docs/design/android-aux-pages/A_ADJUST.md",
+      "plan": "18:7封面336dp宽；标题16/24、逐日摘要8dp间距，休息动作48dp，长内容独立滚动。",
+      "beforeBodyDp": 544.247594010107,
+      "structure": {
+        "key": "A_ADJUST",
+        "id": "7:2067",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 49,
+        "types": {
+          "FRAME": 23,
+          "INSTANCE": 5,
+          "VECTOR": 4,
+          "TEXT": 10,
+          "RECTANGLE": 7
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [
+          {
+            "id": "42:2042",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 784.933349609375,
+            "h": 305.2518615722656
+          },
+          {
+            "id": "50:2543",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 766.2444458007812,
+            "h": 961.8431396484375
+          },
+          {
+            "id": "50:2545",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 610.42236328125,
+            "h": 766.2444458007812
+          },
+          {
+            "id": "50:2547",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 1000.3234252929688,
+            "h": 1255.67529296875
+          },
+          {
+            "id": "50:2550",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 766.2444458007812,
+            "h": 959.5958251953125
+          },
+          {
+            "id": "50:2552",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 611.8519287109375,
+            "h": 766.2444458007812
+          },
+          {
+            "id": "50:2554",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 1000.3234252929688,
+            "h": 1252.741455078125
+          }
+        ],
+        "reactionNodeIds": [
+          "42:2032",
+          "42:2041",
+          "42:2055",
+          "42:2060",
+          "42:2066"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "165:2531",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "42:2040",
+            "w": 336.00000696715216,
+            "h": 488.7831752563912,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "42:2031",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "165:2531",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999944262782401,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_COMPOSE",
+      "rootId": "7:2133",
+      "planPath": "docs/design/android-aux-pages/A_COMPOSE.md",
+      "plan": "会话与建议加宽336dp，建议两列164dp；键盘固定，输入56dp、建议/输入间距8dp，当前焦点及caret保留。",
+      "beforeBodyDp": 107.99999477463585,
+      "structure": {
+        "key": "A_COMPOSE",
+        "id": "7:2133",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 35,
+        "types": {
+          "FRAME": 18,
+          "INSTANCE": 6,
+          "VECTOR": 4,
+          "TEXT": 6,
+          "RECTANGLE": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "43:1980",
+          "43:1999",
+          "43:2006",
+          "43:2012"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "165:2532",
+            "w": 336.00000696715216,
+            "h": 336.00000696715216,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "43:1989",
+            "w": 336.00000696715216,
+            "h": 100.00000145149004,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "43:1979",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "43:1998",
+            "name": "建议指令",
+            "x": 11.999999782276493,
+            "y": 435.9999953552318,
+            "w": 336.00000696715216,
+            "h": 47.999992597400784
+          },
+          {
+            "id": "43:2012",
+            "name": "Action/A_COMPOSE.trip",
+            "x": 11.999996516423899,
+            "y": 492.0002229488704,
+            "w": 336.00000696715216,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "165:2532",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999996516423899,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 336.00000696715216
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_EXPORT",
+      "rootId": "7:2168",
+      "planPath": "docs/design/android-aux-pages/A_EXPORT.md",
+      "plan": "长图视口336×620dp、内文312dp，组距8dp，保存/分享48dp固定；地图/照片不拉伸。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_EXPORT",
+        "id": "7:2168",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 42,
+        "types": {
+          "FRAME": 19,
+          "INSTANCE": 4,
+          "VECTOR": 1,
+          "TEXT": 17,
+          "RECTANGLE": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [
+          {
+            "id": "43:2103",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 691.4888916015625,
+            "h": 369.1055603027344
+          }
+        ],
+        "reactionNodeIds": [
+          "43:2090",
+          "43:2123",
+          "43:2129"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "43:2098",
+            "w": 336.00000696715216,
+            "h": 620.0000116119203,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "43:2089",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "43:2098",
+            "name": "长图滚动预览",
+            "x": 11.999996516423899,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 620.0000116119203
+          },
+          {
+            "id": "43:2122",
+            "name": "文件操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_SAVED",
+      "rootId": "7:2199",
+      "planPath": "docs/design/android-aux-pages/A_SAVED.md",
+      "plan": "成功图标32dp、标题16/24、文件与返回48dp按8dp组距，面板HUG贴底，约332→178dp。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_SAVED",
+        "id": "7:2199",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 24,
+        "types": {
+          "FRAME": 13,
+          "INSTANCE": 5,
+          "VECTOR": 3,
+          "TEXT": 3
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "45:2119",
+          "45:2126"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "166:2782",
+            "name": "面板自适应锚定",
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 800.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_SHARE",
+      "rootId": "7:2224",
+      "planPath": "docs/design/android-aux-pages/A_SHARE.md",
+      "plan": "面板标题16/24、复制/完成48dp、间距8dp；反馈按原可见变量参与HUG，关闭按钮固定于面板右上。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_SHARE",
+        "id": "7:2224",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 26,
+        "types": {
+          "FRAME": 13,
+          "TEXT": 5,
+          "INSTANCE": 5,
+          "VECTOR": 2,
+          "SLOT": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "45:2286",
+          "45:2315",
+          "45:2319"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "166:2783",
+            "name": "面板自适应锚定",
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 800.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_AVATAR",
+      "rootId": "7:2253",
+      "planPath": "docs/design/android-aux-pages/A_AVATAR.md",
+      "plan": "头像1:1与300dp取景保留，内容上移至100dp、两底部操作加宽336dp；媒体不绑卡最小高。",
+      "beforeBodyDp": 299.99999129105976,
+      "structure": {
+        "key": "A_AVATAR",
+        "id": "7:2253",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 21,
+        "types": {
+          "FRAME": 12,
+          "INSTANCE": 4,
+          "VECTOR": 1,
+          "TEXT": 3,
+          "RECTANGLE": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [
+          {
+            "id": "44:1933",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 700.8333129882812,
+            "h": 700.8333129882812
+          }
+        ],
+        "reactionNodeIds": [
+          "44:1922",
+          "44:1935",
+          "44:1942"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [
+          {
+            "id": "44:1931",
+            "w": 336.00000696715216,
+            "h": 299.99999129105976,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "44:1921",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "44:1931",
+            "name": "页面内容",
+            "x": 11.999944262782401,
+            "y": 100.00000145149004,
+            "w": 336.00000696715216,
+            "h": 299.99999129105976
+          },
+          {
+            "id": "44:1934",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 662.0000255462247,
+            "w": 336.00000696715216,
+            "h": 103.99999811306294
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_NAME",
+      "rootId": "7:2280",
+      "planPath": "docs/design/android-aux-pages/A_NAME.md",
+      "plan": "两身份字段独立HUG/min56、间距8dp，标签paper-HUG、仅当前字段焦点与caret。",
+      "beforeBodyDp": 135.99999100076175,
+      "structure": {
+        "key": "A_NAME",
+        "id": "7:2280",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 39,
+        "types": {
+          "FRAME": 25,
+          "INSTANCE": 4,
+          "VECTOR": 1,
+          "TEXT": 6,
+          "RECTANGLE": 3
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "43:2136",
+          "43:2144",
+          "64:2489",
+          "64:2494"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "162:2561",
+            "w": 336.00000696715216,
+            "h": 459.99998838807966,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "43:2146",
+            "w": 336.00000696715216,
+            "h": 130.39952408544514,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [
+          {
+            "id": "64:2489",
+            "w": 336.00000696715216,
+            "h": 55.99999898395697,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          },
+          {
+            "id": "64:2494",
+            "w": 336.00000696715216,
+            "h": 56.39952379514714,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "43:2135",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "162:2561",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999944262782401,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 459.99998838807966
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_DEFAULTNAV",
+      "rootId": "7:2325",
+      "planPath": "docs/design/android-aux-pages/A_DEFAULTNAV.md",
+      "plan": "导航应用只读卡绑定宽/min64，三个偏好行48dp及8dp组距；导航软件和出行方式变量保持原合同。",
+      "beforeBodyDp": 337.91889131707046,
+      "structure": {
+        "key": "A_DEFAULTNAV",
+        "id": "7:2325",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 40,
+        "types": {
+          "FRAME": 19,
+          "INSTANCE": 8,
+          "VECTOR": 6,
+          "TEXT": 7
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "46:2611",
+          "46:2624",
+          "46:2634",
+          "46:2644"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "166:2784",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "46:2619",
+            "w": 336.00000696715216,
+            "h": 277.91890873495095,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "46:2610",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "166:2784",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_KEY",
+      "rootId": "7:2360",
+      "planPath": "docs/design/android-aux-pages/A_KEY.md",
+      "plan": "服务名16/24，遮罩字段HUG/min56、粘贴48dp，字段标签paper-HUG与随文caret。",
+      "beforeBodyDp": 163.11533307632283,
+      "structure": {
+        "key": "A_KEY",
+        "id": "7:2360",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 30,
+        "types": {
+          "FRAME": 18,
+          "INSTANCE": 3,
+          "VECTOR": 1,
+          "TEXT": 6,
+          "RECTANGLE": 2
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "44:1949",
+          "44:1957",
+          "64:2499",
+          "44:1971"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "162:2564",
+            "w": 336.00000696715216,
+            "h": 459.99998838807966,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "44:1959",
+            "w": 336.00000696715216,
+            "h": 144.79904700969826,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [
+          {
+            "id": "64:2499",
+            "w": 336.00000696715216,
+            "h": 56.39952379514714,
+            "min": 55.99999898395697,
+            "layout": "VERTICAL",
+            "vertical": "HUG",
+            "labelHug": true
+          }
+        ],
+        "topLevel": [
+          {
+            "id": "44:1948",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "162:2564",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999996516423899,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 459.99998838807966
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_MODEL",
+      "rootId": "7:2399",
+      "planPath": "docs/design/android-aux-pages/A_MODEL.md",
+      "plan": "单选行48dp、模型文字16/24，本地SLOT用scaled-range；不填解释小字。",
+      "beforeBodyDp": 56.60000142246024,
+      "structure": {
+        "key": "A_MODEL",
+        "id": "7:2399",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 21,
+        "types": {
+          "FRAME": 11,
+          "INSTANCE": 5,
+          "VECTOR": 2,
+          "TEXT": 2,
+          "SLOT": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "44:2046",
+          "44:2055"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "166:2786",
+            "w": 336.00000696715216,
+            "h": 696.0000069671521,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "44:2054",
+            "w": 336.00000696715216,
+            "h": 48.59999830175665,
+            "gap": 0
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "44:2045",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "166:2786",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999996516423899,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 696.0000069671521
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_TEST",
+      "rootId": "7:2418",
+      "planPath": "docs/design/android-aux-pages/A_TEST.md",
+      "plan": "状态图标48dp、状态标题16/24、8dp组距，内容178→约113dp；完成48dp。",
+      "beforeBodyDp": 177.78833849676724,
+      "structure": {
+        "key": "A_TEST",
+        "id": "7:2418",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 21,
+        "types": {
+          "FRAME": 11,
+          "INSTANCE": 4,
+          "VECTOR": 2,
+          "TEXT": 4
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "46:2655",
+          "46:2671"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [
+          {
+            "id": "46:2663",
+            "w": 336.00000696715216,
+            "h": 112.79904759029428,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "46:2654",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "46:2663",
+            "name": "页面内容",
+            "x": 12.000048770065398,
+            "y": 139.99999419403983,
+            "w": 336.00000696715216,
+            "h": 112.79904759029428
+          },
+          {
+            "id": "46:2670",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_SDK",
+      "rootId": "7:2443",
+      "planPath": "docs/design/android-aux-pages/A_SDK.md",
+      "plan": "字段标签14/20、只读信息卡HUG/min64与336dp可调宽；长签名自然换行，返回48dp。",
+      "beforeBodyDp": 216.23780893514046,
+      "structure": {
+        "key": "A_SDK",
+        "id": "7:2443",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 24,
+        "types": {
+          "FRAME": 14,
+          "INSTANCE": 3,
+          "VECTOR": 1,
+          "TEXT": 6
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "46:2681",
+          "46:2697"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "167:2526",
+            "w": 336.00000696715216,
+            "h": 620.0000116119203,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "46:2689",
+            "w": 336.00000696715216,
+            "h": 176.23781619259066,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "46:2680",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "46:2696",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "167:2526",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 12.000048770065398,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 620.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_ROTATED",
+      "rootId": "7:2462",
+      "planPath": "docs/design/android-aux-pages/A_ROTATED.md",
+      "plan": "页标题20/28、角度16/24、比例14/20；媒体/18:7选区与手势不变，只压周边控制间距。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_ROTATED",
+        "id": "7:2462",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 72,
+        "types": {
+          "FRAME": 57,
+          "INSTANCE": 4,
+          "VECTOR": 1,
+          "TEXT": 6,
+          "RECTANGLE": 3,
+          "ELLIPSE": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [
+          {
+            "id": "46:2716",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 934.4444580078125,
+            "h": 1074.611083984375
+          },
+          {
+            "id": "50:2475",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 981.1666870117188,
+            "h": 1228.7508544921875
+          },
+          {
+            "id": "50:2473",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 981.1666870117188,
+            "h": 1231.62841796875
+          }
+        ],
+        "reactionNodeIds": [
+          "46:2704",
+          "46:2712",
+          "46:2714",
+          "46:2727",
+          "46:2759",
+          "46:2765",
+          "46:2769"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "46:2703",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "46:2714",
+            "name": "Action/A_ROTATED.pan",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 420.00000870894024
+          },
+          {
+            "id": "46:2726",
+            "name": "18:7",
+            "x": 11.999999782276493,
+            "y": 516.0000069671522,
+            "w": 336.00000696715216,
+            "h": 20.118906064209273
+          },
+          {
+            "id": "46:2727",
+            "name": "Action/A_ROTATED.angle",
+            "x": 11.999999782276493,
+            "y": 544.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "46:2758",
+            "name": "旋转和缩放",
+            "x": 11.999999782276493,
+            "y": 608.0000150954965,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "46:2768",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_ADJUSTED",
+      "rootId": "7:2506",
+      "planPath": "docs/design/android-aux-pages/A_ADJUSTED.md",
+      "plan": "与旋转态共用控制密度；−8°与18:7取景保留，角度/旋转/缩放均至少48dp。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_ADJUSTED",
+        "id": "7:2506",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 72,
+        "types": {
+          "FRAME": 57,
+          "INSTANCE": 4,
+          "VECTOR": 1,
+          "TEXT": 6,
+          "RECTANGLE": 3,
+          "ELLIPSE": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [
+          {
+            "id": "46:2788",
+            "name": "内容照片",
+            "type": "RECTANGLE",
+            "w": 934.4444580078125,
+            "h": 1074.611083984375
+          },
+          {
+            "id": "50:2479",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 1142.30810546875,
+            "h": 1430.553955078125
+          },
+          {
+            "id": "50:2477",
+            "name": "独立照片 · 保持原比例",
+            "type": "RECTANGLE",
+            "w": 1142.30810546875,
+            "h": 1433.904296875
+          }
+        ],
+        "reactionNodeIds": [
+          "46:2776",
+          "46:2784",
+          "46:2786",
+          "46:2799",
+          "46:2831",
+          "46:2837",
+          "46:2841"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "46:2775",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "46:2786",
+            "name": "Action/A_ADJUSTED.pan",
+            "x": 11.999999782276493,
+            "y": 87.99999840336095,
+            "w": 336.00000696715216,
+            "h": 420.00000870894024
+          },
+          {
+            "id": "46:2798",
+            "name": "18:7",
+            "x": 11.999999782276493,
+            "y": 516.0000069671522,
+            "w": 336.00000696715216,
+            "h": 20.118906064209273
+          },
+          {
+            "id": "46:2799",
+            "name": "Action/A_ADJUSTED.angle",
+            "x": 11.999999782276493,
+            "y": 544.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "46:2830",
+            "name": "旋转和缩放",
+            "x": 11.999999782276493,
+            "y": 608.0000150954965,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          },
+          {
+            "id": "46:2840",
+            "name": "底部操作",
+            "x": 11.999999782276493,
+            "y": 724.0000162566885,
+            "w": 336.00000696715216,
+            "h": 47.99999912910597
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_HISTORY_SEARCH",
+      "rootId": "44:2084",
+      "planPath": "docs/design/android-aux-pages/A_HISTORY_SEARCH.md",
+      "plan": "336dp搜索与8dp结果组距，候选本地SLOT用scaled-range；键盘上方内容滚动。",
+      "beforeBodyDp": 173.35314085027125,
+      "structure": {
+        "key": "A_HISTORY_SEARCH",
+        "id": "44:2084",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 45,
+        "types": {
+          "FRAME": 21,
+          "INSTANCE": 10,
+          "VECTOR": 6,
+          "TEXT": 6,
+          "RECTANGLE": 1,
+          "SLOT": 1
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "44:2086",
+          "62:2471",
+          "I44:2095;52977:33950",
+          "I44:2095;52977:33951",
+          "44:2128",
+          "44:2136"
+        ],
+        "smallActions": [],
+        "viewports": [
+          {
+            "id": "167:2529",
+            "w": 336.00000696715216,
+            "h": 459.99998838807966,
+            "overflow": "VERTICAL"
+          }
+        ],
+        "bodies": [
+          {
+            "id": "44:2094",
+            "w": 336.00000696715216,
+            "h": 158.63732663402942,
+            "gap": 7.999999854850995
+          }
+        ],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "44:2085",
+            "name": "顶栏",
+            "x": 7.999999854850995,
+            "y": 23.999999564552986,
+            "w": 343.99998722688764,
+            "h": 55.99999898395697
+          },
+          {
+            "id": "167:2529",
+            "name": "内容滚动视口 · 密度设置",
+            "x": 11.999999782276493,
+            "y": 88.00014863258026,
+            "w": 336.00000696715216,
+            "h": 459.99998838807966
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_HISTORY_MENU",
+      "rootId": "45:2327",
+      "planPath": "docs/design/android-aux-pages/A_HISTORY_MENU.md",
+      "plan": "会话标题16/24、置顶/重命名/删除48dp紧凑列表，面板HUG贴底，约336→258dp。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_HISTORY_MENU",
+        "id": "45:2327",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 39,
+        "types": {
+          "FRAME": 19,
+          "TEXT": 5,
+          "INSTANCE": 9,
+          "VECTOR": 3,
+          "SLOT": 3
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "45:2571",
+          "45:2591",
+          "45:2611",
+          "45:2631"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "167:2531",
+            "name": "面板自适应锚定",
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 800.0000116119203
+          }
+        ]
+      }
+    },
+    {
+      "key": "A_HISTORY_DELETE",
+      "rootId": "45:2633",
+      "planPath": "docs/design/android-aux-pages/A_HISTORY_DELETE.md",
+      "plan": "对象/必要后果16/14，确认按钮48dp；对话框HUG居中，约214→165dp。",
+      "beforeBodyDp": null,
+      "structure": {
+        "key": "A_HISTORY_DELETE",
+        "id": "45:2633",
+        "canvas": [
+          841,
+          1870
+        ],
+        "nodeCount": 16,
+        "types": {
+          "FRAME": 9,
+          "TEXT": 5,
+          "INSTANCE": 2
+        },
+        "fontFamilies": [
+          "Noto Sans SC"
+        ],
+        "images": [],
+        "reactionNodeIds": [
+          "45:2879",
+          "45:2885"
+        ],
+        "smallActions": [],
+        "viewports": [],
+        "bodies": [],
+        "fields": [],
+        "topLevel": [
+          {
+            "id": "167:2532",
+            "name": "面板自适应锚定",
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 800.0000116119203
+          }
+        ]
+      }
+    }
+  ],
+  "pitfallsFixed": [
+    "有INSTANCE祖先的本地SLOT文字误用raw会缩至约6.8sp；已用实际截图发现并将36节点恢复scaled-range。",
+    "输入重排的ABS/STRETCH背景会在HUG中漂移；改为Action外框直接承接原白底/描边/焦点，原M3组件透明保留ID和反应。",
+    "浮动标签改为纸底HUG包裹，输入值/caret采用Auto Layout。",
+    "交通卡上下文只在紧凑标题处单行省略；普通长字段和文案禁用截断、保留自然换行。"
+  ],
+  "next": "父Agent统一刷新Backdrop并导出完整前端与100/115/130设置态；本报告不把4页实图抽查称为35页最终逐图视审。"
+}

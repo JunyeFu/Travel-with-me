@@ -1,0 +1,488 @@
+{
+  "date": "2026-11-16",
+  "scope": "39 auxiliary default pages, excluding new A_DISPLAY",
+  "source": "Current central native Figma PNGs after 54-default export and nine refreshed Backdrop copies",
+  "method": "All 39 default PNGs opened individually. Nine revised/flagged pages reread from current fs bytes and emitted directly; A_NAME/A_KEY checked once more after final label fix. Final A_MENU/A_ADD/A_ATTACH foreground typography binding update: three current files reread from fs bytes and visually passed.",
+  "status": "PASS",
+  "reviewed": 39,
+  "pass": 39,
+  "openIssues": 0,
+  "issues": [
+    {
+      "id": "AV1",
+      "pages": [
+        "A_DAYNAV"
+      ],
+      "severity": "P2",
+      "description": "首站选中背景相对队列卡右下偏移并裁切",
+      "status": "RESOLVED_AFTER_REEXPORT_REVIEW"
+    },
+    {
+      "id": "AV2",
+      "pages": [
+        "A_NAME",
+        "A_KEY"
+      ],
+      "severity": "P2",
+      "description": "旧底部标签遮罩及焦点标签衬底问题已修复",
+      "status": "RESOLVED_AFTER_REEXPORT_REVIEW",
+      "resolution": "Final fs-bytes review confirms HUG paper labels cover the top focus line and bottom border remains intact."
+    },
+    {
+      "id": "AV3",
+      "pages": [
+        "A_SAVED"
+      ],
+      "severity": "P2",
+      "description": "成功面板与尚未保存背景状态矛盾",
+      "status": "RESOLVED_AFTER_REEXPORT_REVIEW"
+    },
+    {
+      "id": "AV4",
+      "pages": [
+        "A_HISTORY_DELETE"
+      ],
+      "severity": "P2",
+      "description": "历史背景记录文字叠写与重复",
+      "status": "WITHDRAWN_AFTER_CURRENT_BYTES_REVIEW",
+      "resolution": "Direct fs bytes image showed no duplicate text. Earlier same-path displayed image was misread; no Figma change required."
+    },
+    {
+      "id": "AV5",
+      "pages": [
+        "A_ROTATED",
+        "A_ADJUSTED"
+      ],
+      "severity": "P3",
+      "description": "角度刻度与X11同类48dp下缘轻微裁切，需与已修主页面一致",
+      "status": "RESOLVED_AFTER_REEXPORT_REVIEW"
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "A_SETTINGS",
+      "rootId": "7:1381",
+      "path": "output/安卓前端/配套页面/A_SETTINGS-行程设置.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "单一页标题，行程摘要与设置分组清楚；菜单整行可点，新增显示与排版入口可见，无重复解释。"
+    },
+    {
+      "pageId": "A_PHOTO",
+      "rootId": "7:1424",
+      "path": "output/安卓前端/配套页面/A_PHOTO-选择封面.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "双列照片等宽，比例由裁切展示、未拉伸；图片与名称辨识清楚。"
+    },
+    {
+      "pageId": "A_ICONS",
+      "rootId": "7:1451",
+      "path": "output/安卓前端/配套页面/A_ICONS-选择图标.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "2×2图标库，选中预约使用描边与勾选双重提示；名称与图标居中、无裁切。"
+    },
+    {
+      "pageId": "A_CUSTOM",
+      "rootId": "7:1488",
+      "path": "output/安卓前端/配套页面/A_CUSTOM-自定义信息.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "上下文合并一行；名称与内容输入标签完整，仅内容有焦点和末尾光标，键盘未遮挡字段。"
+    },
+    {
+      "pageId": "A_TEXT",
+      "rootId": "7:1543",
+      "path": "output/安卓前端/配套页面/A_TEXT-编辑名称.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "单一活动名称输入，浮动标签/焦点轮廓清楚，末尾光标正确，完成动作位于键盘外。"
+    },
+    {
+      "pageId": "A_SEARCH",
+      "rootId": "7:1582",
+      "path": "output/安卓前端/配套页面/A_SEARCH-搜索地点.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "搜索、地点主名/地址和地图层级清楚，查询与关闭按钮完整，地图未遮盖结果。"
+    },
+    {
+      "pageId": "A_TIME",
+      "rootId": "7:1611",
+      "path": "output/安卓前端/配套页面/A_TIME-日期与时间.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "日期与起止时间分组清楚；选中时间22sp与相邻候选14/16sp有层级，确认48dp置底。"
+    },
+    {
+      "pageId": "A_APPOINTMENT",
+      "rootId": "7:1652",
+      "path": "output/安卓前端/配套页面/A_APPOINTMENT-预约与固定时间.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "开关与到达时间两项简明，时间入口带箭头，未增加重复说明，保存动作明确。"
+    },
+    {
+      "pageId": "A_DAY",
+      "rootId": "7:1681",
+      "path": "output/安卓前端/配套页面/A_DAY-当天安排.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "起终点独立输入与各自时间组成两组；浮动标签、时间值和箭头完整，底部确认无重叠。"
+    },
+    {
+      "pageId": "A_DAYPLACE",
+      "rootId": "110:3047",
+      "path": "output/安卓前端/配套页面/A_DAYPLACE-选择起终点.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "标题含选择起点语境，返回箭头可见；搜索焦点与常用地点双行列表清楚，键盘不遮挡可见条目。"
+    },
+    {
+      "pageId": "A_TRANSPORT",
+      "rootId": "7:1716",
+      "path": "output/安卓前端/配套页面/A_TRANSPORT-确认交通.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "页签16sp同位；两段交通卡各两条48dp独立选择行，方式/时长与单选对齐；长起点作可识别省略，完整地点保留在当天设置。"
+    },
+    {
+      "pageId": "A_RESULT",
+      "rootId": "7:1751",
+      "path": "output/安卓前端/配套页面/A_RESULT-时间评估.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "状态、预计结束/目标/余量三卡层级清楚；停留/交通/机动状态行紧凑，三个动作清晰，无重复日标题。"
+    },
+    {
+      "pageId": "A_NAV",
+      "rootId": "7:1786",
+      "path": "output/安卓前端/配套页面/A_NAV-高德路线.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "最新地图背景已更新；门槛提示、起终点卡、返回安排与逐站动作均完整，底部取消不被裁切。"
+    },
+    {
+      "pageId": "A_HANDOFF",
+      "rootId": "7:1817",
+      "path": "output/安卓前端/配套页面/A_HANDOFF-打开高德地图.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "未安装高德状态单独呈现，地点上下文与返回/安装主次按钮清楚；留白服务于状态页，未硬填说明。"
+    },
+    {
+      "pageId": "A_DAYNAV",
+      "rootId": "7:1842",
+      "path": "output/安卓前端/配套页面/A_DAYNAV-当天导航.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "复看新PNG：首站暖色背景与卡片同位，三站卡片64dp，目的地/进度与导航动作完整，无边缘裁切。"
+    },
+    {
+      "pageId": "A_MENU",
+      "rootId": "7:1877",
+      "path": "output/安卓前端/配套页面/A_MENU-亮马河漫步.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "最新H01背景已刷新；活动名作为底部菜单标题，三条完整操作行与取消分层，未压缩点击区。 最终前景共享字号/行高补绑定后，最新bytes复看通过；默认菜单文字完整，无重叠或裁切。"
+    },
+    {
+      "pageId": "A_ADD",
+      "rootId": "7:1908",
+      "path": "output/安卓前端/配套页面/A_ADD-添加活动.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "最新H01背景已刷新；搜索/手动/交给随行三条整行入口清楚，底部取消完整。 最终前景共享字号/行高补绑定后，最新bytes复看通过；默认菜单文字完整，无重叠或裁切。"
+    },
+    {
+      "pageId": "A_TRIPMENU",
+      "rootId": "7:1939",
+      "path": "output/安卓前端/配套页面/A_TRIPMENU-五一北京行程.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "最新L06横向卡背景已刷新；行程上下文与打开/重命名/封面/分享四行菜单清楚，取消不裁切。"
+    },
+    {
+      "pageId": "A_NEW",
+      "rootId": "7:1976",
+      "path": "output/安卓前端/配套页面/A_NEW-新建行程.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "名称56dp输入、天数带箭头与城市语义完整；表单精简且创建动作明确，未填无用卡片。"
+    },
+    {
+      "pageId": "A_IMPORT",
+      "rootId": "7:2011",
+      "path": "output/安卓前端/配套页面/A_IMPORT-导入行程.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "对话创建与导入示例两条简洁入口，图标和文本一致对齐，单一页标题，无实现说明。"
+    },
+    {
+      "pageId": "A_HISTORY",
+      "rootId": "7:2036",
+      "path": "output/安卓前端/配套页面/A_HISTORY-会话历史.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "今天/昨天/过去7天分组，标题16sp、预览14sp，右侧时间/更多各自有位置；五条记录一屏清楚，无重复大标题。"
+    },
+    {
+      "pageId": "A_ADJUST",
+      "rootId": "7:2067",
+      "path": "output/安卓前端/配套页面/A_ADJUST-调整草稿.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "封面、行程概要与四天摘要按顺序排列，调整意图与确认/继续对话动作清楚，无AI解释小字。"
+    },
+    {
+      "pageId": "A_ATTACH",
+      "rootId": "7:2108",
+      "path": "output/安卓前端/配套页面/A_ATTACH-添加内容.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "复看新PNG：最新C07背景卡宽336dp完整，照片/行程文本双选项与取消完整，无左右裁切。 最终前景共享字号/行高补绑定后，最新bytes复看通过；默认菜单文字完整，无重叠或裁切。"
+    },
+    {
+      "pageId": "A_COMPOSE",
+      "rootId": "7:2133",
+      "path": "output/安卓前端/配套页面/A_COMPOSE-探索.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "问候、双建议与输入行层级清楚；输入末尾光标与发送按钮可见，键盘顶边未遮挡建议或输入。"
+    },
+    {
+      "pageId": "A_EXPORT",
+      "rootId": "7:2168",
+      "path": "output/安卓前端/配套页面/A_EXPORT-长图预览.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "标题/日主题、地图和时间地点顺序明确，长图在预览视口中连续展示；底部保存/分享独立，最后一行部分露出对应滚动长内容。"
+    },
+    {
+      "pageId": "A_SAVED",
+      "rootId": "7:2199",
+      "path": "output/安卓前端/配套页面/A_SAVED-已保存到相册.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "复看新PNG：背景卡宽336dp且状态为已保存，与前景成功面板一致，文件名及返回会话完整。"
+    },
+    {
+      "pageId": "A_SHARE",
+      "rootId": "7:2224",
+      "path": "output/安卓前端/配套页面/A_SHARE-分享行程.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "复看新PNG：最新R08背景卡宽336dp完整，文件名与复制入口、完成/关闭清楚。"
+    },
+    {
+      "pageId": "A_AVATAR",
+      "rootId": "7:2253",
+      "path": "output/安卓前端/配套页面/A_AVATAR-更换头像.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "圆形照片裁切自然，助手与我的头像两条动作明确，照片未拉伸。"
+    },
+    {
+      "pageId": "A_NAME",
+      "rootId": "7:2280",
+      "path": "output/安卓前端/配套页面/A_NAME-名字.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "最终bytes复看：两项HUG标签均有paper衬底，当前标签不再被焦点线穿过；旧底部遮罩已清除，末尾光标与保存完整。"
+    },
+    {
+      "pageId": "A_DEFAULTNAV",
+      "rootId": "7:2325",
+      "path": "output/安卓前端/配套页面/A_DEFAULTNAV-高德导航设置.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "高德应用卡、默认出行方式与三项单选列表层级清楚；选择状态同时用描边和实心，行间距紧凑。"
+    },
+    {
+      "pageId": "A_KEY",
+      "rootId": "7:2360",
+      "path": "output/安卓前端/配套页面/A_KEY-API Key.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "最终bytes复看：API Key标签有HUG纸底且覆盖焦点上边线，底部描边完整；光标、粘贴与保存完整。"
+    },
+    {
+      "pageId": "A_MODEL",
+      "rootId": "7:2399",
+      "path": "output/安卓前端/配套页面/A_MODEL-模型.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "模型单行选择与勾选清楚，无多余卡片或重复说明，行间距适合单项任务。"
+    },
+    {
+      "pageId": "A_TEST",
+      "rootId": "7:2418",
+      "path": "output/安卓前端/配套页面/A_TEST-连接测试.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "状态图标/连接成功/服务名层级清楚，完成动作明确；状态页留白合理。"
+    },
+    {
+      "pageId": "A_SDK",
+      "rootId": "7:2443",
+      "path": "output/安卓前端/配套页面/A_SDK-应用绑定信息.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "包名与签名指纹两块只读信息清楚，未生成状态明确，返回服务配置动作完整。"
+    },
+    {
+      "pageId": "A_ROTATED",
+      "rootId": "7:2462",
+      "path": "output/安卓前端/配套页面/A_ROTATED-裁剪封面.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "复看新PNG：90度照片与18:7框正确，角度刻度统一y32dp完整置于48dp控件内，旋转/缩放和预览清楚。"
+    },
+    {
+      "pageId": "A_ADJUSTED",
+      "rootId": "7:2506",
+      "path": "output/安卓前端/配套页面/A_ADJUSTED-裁剪封面.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "复看新PNG：−8°与缩放状态可辨，18:7框独立于照片；刻度统一y32dp完整置于控件内，操作及预览完整。"
+    },
+    {
+      "pageId": "A_HISTORY_SEARCH",
+      "rootId": "44:2084",
+      "path": "output/安卓前端/配套页面/A_HISTORY_SEARCH-搜索会话.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "搜索框16sp与末尾光标清楚，结果标题/预览/时间分层；键盘不遮挡当前结果，无重复标题。"
+    },
+    {
+      "pageId": "A_HISTORY_MENU",
+      "rootId": "45:2327",
+      "path": "output/安卓前端/配套页面/A_HISTORY_MENU-北京四日慢旅行.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "最新历史背景正常；会话名、置顶/重命名/删除与取消整行分层，删除以文字色区别。"
+    },
+    {
+      "pageId": "A_HISTORY_DELETE",
+      "rootId": "45:2633",
+      "path": "output/安卓前端/配套页面/A_HISTORY_DELETE-删除会话？.png",
+      "width": 841,
+      "height": 1870,
+      "actuallyViewed": true,
+      "status": "PASS",
+      "conclusion": "直接读取当前PNG bytes复看，历史背景无重复文字；前次同路径显示误判已撤回，弹窗上下为不同历史记录。删除确认与主次动作完整。"
+    }
+  ],
+  "boundaries": "Visual review of current default exports. Touch target dimensions and bindings are recorded separately in implementation/verification; this report does not claim native Android runtime testing.",
+  "recheckedPages": [
+    "A_DAYNAV",
+    "A_NAME",
+    "A_KEY",
+    "A_SAVED",
+    "A_ROTATED",
+    "A_ADJUSTED",
+    "A_ATTACH",
+    "A_SHARE",
+    "A_HISTORY_DELETE"
+  ],
+  "finalLabelRecheck": [
+    "A_NAME",
+    "A_KEY"
+  ],
+  "closedFindings": 4,
+  "withdrawnFindings": 1,
+  "latestForegroundBindingRecheck": {
+    "pages": [
+      "A_MENU",
+      "A_ADD",
+      "A_ATTACH"
+    ],
+    "foregroundTextsBound": 14,
+    "bindingRoles": [
+      "fontPage",
+      "fontBody",
+      "linePage",
+      "lineBody"
+    ],
+    "implementationSource": "Main Agent binding update; default size unchanged, line-height normalized",
+    "actualReview": "Current PNG fs bytes displayed individually after re-export; all three passed with no clipping or label/card overlap",
+    "status": "PASS"
+  }
+}

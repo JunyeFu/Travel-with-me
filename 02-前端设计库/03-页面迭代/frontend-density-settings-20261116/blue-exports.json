@@ -1,0 +1,26 @@
+[
+  {
+    "pageId": "H01_BLUE",
+    "file": "../配色预览-云雾白海盐蓝-20261116/01-行程首页.png",
+    "nodeId": "129:2535",
+    "width": 841,
+    "height": 1870,
+    "success": true
+  },
+  {
+    "pageId": "C07_BLUE",
+    "file": "../配色预览-云雾白海盐蓝-20261116/03-探索对话.png",
+    "nodeId": "129:2925",
+    "width": 841,
+    "height": 1870,
+    "success": true
+  },
+  {
+    "pageId": "T05_BLUE",
+    "file": "../配色预览-云雾白海盐蓝-20261116/02-时间评估.png",
+    "nodeId": "129:2745",
+    "width": 841,
+    "height": 1870,
+    "success": true
+  }
+]

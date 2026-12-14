@@ -2,7 +2,7 @@
 
 2026-11-16。用户确认“横向加长、纵向变薄”。当前54默认页（14主＋40配套）、3过期条件状态及3海盐蓝预览已更新为原生841×1870导出，没有拉伸。
 
-[Figma](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr) · [当前图库](../安卓前端/README.md) · [方案](implementation-plan.md) · [显示页方案](../../docs/design/android-aux-pages/A_DISPLAY.md)。
+[Figma](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr) · [当前图库](../../01-安卓前端/README.md) · [方案](implementation-plan.md) · [显示页方案](../../../06-设计与技术依据/docs/design/android-aux-pages/A_DISPLAY.md)。
 
 卡标题16/24、正文16/24、辅助14/20，页面20/28；首页260dp卡宽、min64dp、56dp时间列、48dp交通槽。默认三张活动完整显示；行程库横向卡、详情112dp地图、紧凑评估与Agent卡同步。云雾白暖色保留，蓝色仍只有三张预览。
 
