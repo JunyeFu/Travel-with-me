@@ -1,0 +1,31 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00131111,&H00000000,0,0,0,0,100,100,0,0,1,2.3,0,7,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.40,0:00:02.72,C,,0,0,0,,{\an7\move(1463,306,1448,290)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:02.72,0:00:02.86,C,,0,0,0,,{\an7\pos(1448,290)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:02.86,0:00:03.17,C,,0,0,0,,{\an7\pos(1448,290)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:03.17,0:00:03.41,C,,0,0,0,,{\an7\pos(1448,290)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:02.86,0:00:03.24,C,,0,0,0,,{\an7\pos(1437,279)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,0:00:05.12,0:00:05.44,C,,0,0,0,,{\an7\move(1363,671,1348,655)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:05.44,0:00:05.58,C,,0,0,0,,{\an7\pos(1348,655)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:05.58,0:00:05.90,C,,0,0,0,,{\an7\pos(1348,655)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:05.90,0:00:06.14,C,,0,0,0,,{\an7\pos(1348,655)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:05.58,0:00:05.96,C,,0,0,0,,{\an7\pos(1337,644)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,0:00:07.84,0:00:08.16,C,,0,0,0,,{\an7\move(1448,369,1433,353)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:08.16,0:00:08.30,C,,0,0,0,,{\an7\pos(1433,353)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:08.30,0:00:08.61,C,,0,0,0,,{\an7\pos(1433,353)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:08.61,0:00:08.85,C,,0,0,0,,{\an7\pos(1433,353)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:08.30,0:00:08.68,C,,0,0,0,,{\an7\pos(1422,342)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,0:00:10.80,0:00:11.12,C,,0,0,0,,{\an7\move(1398,420,1383,404)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:11.12,0:00:11.26,C,,0,0,0,,{\an7\pos(1383,404)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:11.26,0:00:11.57,C,,0,0,0,,{\an7\pos(1383,404)\p1\fscx50\fscy50\1c&H235AE2&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 1,0:00:11.57,0:00:11.81,C,,0,0,0,,{\an7\pos(1383,404)\p1\fscx50\fscy50\1c&HFFFFFF&\bord1.4}m 0 0 l 3 42 14 31 23 50 31 46 21 28 37 26
+Dialogue: 0,0:00:11.26,0:00:11.64,C,,0,0,0,,{\an7\pos(1372,393)\p1\1a&HFF&\3c&H235AE2&\bord2}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 3,0:00:00.40,0:00:04.44,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}在工具页打开分享长图，勾选交通
+Dialogue: 3,0:00:04.44,0:00:09.99,C,,0,0,0,,{\an2\pos(960,1059)\fs38\bord0\1c&H354032&}预览随之更新。点保存图片，就能选定文件位置
