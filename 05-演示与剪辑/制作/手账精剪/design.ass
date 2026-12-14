@@ -1,0 +1,12 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.45,00:00:02.42,C,,0,0,0,,最后看一眼设计
+Dialogue: 2,00:00:02.42,00:00:05.86,C,,0,0,0,,陶土橙把注意力带到当前操作
+Dialogue: 2,00:00:05.86,00:00:13.72,C,,0,0,0,,地点、交通和停留用不同的线形图标表示，翻行程时，扫一眼就能分清

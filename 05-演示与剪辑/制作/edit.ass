@@ -1,0 +1,19 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.45,00:00:02.76,C,,0,0,0,,临时想晚一点出门？
+Dialogue: 2,00:00:02.76,00:00:04.30,C,,0,0,0,,点开这张卡，
+Dialogue: 2,00:00:04.30,00:00:06.35,C,,0,0,0,,把上午换成中午，
+Dialogue: 2,00:00:06.35,00:00:07.38,C,,0,0,0,,再保存。
+Dialogue: 2,00:00:07.38,00:00:10.97,C,,0,0,0,,改变的是行程里这一站的安排。
+Dialogue: 1,00:00:02.87,00:00:03.49,C,,0,0,0,,{\an7\pos(1063,262)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:05.56,00:00:06.18,C,,0,0,0,,{\an7\pos(1029,400)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:08.23,00:00:08.85,C,,0,0,0,,{\an7\pos(1054,384)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:10.95,00:00:11.57,C,,0,0,0,,{\an7\pos(1039,465)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:13.42,00:00:14.04,C,,0,0,0,,{\an7\pos(1059,515)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0

@@ -1,0 +1,15 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.45,00:00:02.80,C,,0,0,0,,如果对方还要继续改，
+Dialogue: 2,00:00:02.80,00:00:04.91,C,,0,0,0,,就导出工作区文件。
+Dialogue: 2,00:00:04.91,00:00:06.56,C,,0,0,0,,长图适合阅读，
+Dialogue: 2,00:00:06.56,00:00:10.08,C,,0,0,0,,文件保留了可以接着编辑的行程。
+Dialogue: 1,00:00:02.85,00:00:03.47,C,,0,0,0,,{\an7\pos(1032,483)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:06.00,00:00:06.62,C,,0,0,0,,{\an7\pos(1244,756)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0

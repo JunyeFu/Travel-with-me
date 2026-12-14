@@ -1,0 +1,19 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.45,00:00:02.84,C,,0,0,0,,只想让同伴看安排，
+Dialogue: 2,00:00:02.84,00:00:04.69,C,,0,0,0,,就做一张长图。
+Dialogue: 2,00:00:04.69,00:00:06.29,C,,0,0,0,,把交通勾上，
+Dialogue: 2,00:00:06.29,00:00:08.14,C,,0,0,0,,预览跟着更新。
+Dialogue: 2,00:00:08.14,00:00:09.47,C,,0,0,0,,确认内容，
+Dialogue: 2,00:00:09.47,00:00:11.06,C,,0,0,0,,再保存图片。
+Dialogue: 1,00:00:02.86,00:00:03.48,C,,0,0,0,,{\an7\pos(1106,221)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:05.58,00:00:06.20,C,,0,0,0,,{\an7\pos(1022,526)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:08.30,00:00:08.92,C,,0,0,0,,{\an7\pos(1093,273)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:11.26,00:00:11.88,C,,0,0,0,,{\an7\pos(1051,316)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0

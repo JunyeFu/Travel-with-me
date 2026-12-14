@@ -1,0 +1,15 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.45,00:00:03.04,C,,0,0,0,,如果起点是一段攻略，
+Dialogue: 2,00:00:03.04,00:00:04.07,C,,0,0,0,,先提取，
+Dialogue: 2,00:00:04.07,00:00:05.36,C,,0,0,0,,再看预览。
+Dialogue: 2,00:00:05.36,00:00:08.99,C,,0,0,0,,这里识别出了两天、三个地点。
+Dialogue: 2,00:00:08.99,00:00:10.28,C,,0,0,0,,核对之后，
+Dialogue: 2,00:00:10.28,00:00:11.83,C,,0,0,0,,再创建行程。

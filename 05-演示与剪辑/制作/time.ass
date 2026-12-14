@@ -1,0 +1,18 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: C,Microsoft YaHei,35,&H002B2730,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,2,40,40,23,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,00:00:00.45,00:00:01.70,C,,0,0,0,,路线有了，
+Dialogue: 2,00:00:01.70,00:00:03.95,C,,0,0,0,,还得看时间够不够。
+Dialogue: 2,00:00:03.95,00:00:05.70,C,,0,0,0,,打开当天评估，
+Dialogue: 2,00:00:05.70,00:00:07.71,C,,0,0,0,,核对起点和终点。
+Dialogue: 2,00:00:07.71,00:00:10.46,C,,0,0,0,,缺少交通或停留数据时，
+Dialogue: 2,00:00:10.46,00:00:13.46,C,,0,0,0,,页面会指出需要补哪一项。
+Dialogue: 1,00:00:02.85,00:00:03.47,C,,0,0,0,,{\an7\pos(1078,331)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:05.47,00:00:06.09,C,,0,0,0,,{\an7\pos(1064,529)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
+Dialogue: 1,00:00:10.95,00:00:11.57,C,,0,0,0,,{\an7\pos(1050,626)\p1\bord3\3c&H3254AA&\1a&HFF&}m 11 0 b 17 0 22 5 22 11 b 22 17 17 22 11 22 b 5 22 0 17 0 11 b 0 5 5 0 11 0
