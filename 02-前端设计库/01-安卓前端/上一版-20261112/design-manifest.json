@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-12",
+  "status": "current Android frontend design collection; not an implemented APK",
+  "canvas": {
+    "width": 841,
+    "height": 1870,
+    "allFilesVerified": true
+  },
+  "files": [
+    {
+      "file": "01-行程首页.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1628659,
+      "role": "main-page"
+    },
+    {
+      "file": "02-地图半屏.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1750858,
+      "role": "main-page"
+    },
+    {
+      "file": "03-地点详情-编辑态.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1420239,
+      "role": "place-detail-state"
+    },
+    {
+      "file": "03-地点详情-展示态.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1296273,
+      "role": "place-detail-state"
+    },
+    {
+      "file": "04-编辑地点.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1147859,
+      "role": "main-page"
+    },
+    {
+      "file": "05-安排停留内页.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1535929,
+      "role": "assessment-child-page"
+    },
+    {
+      "file": "05-时间评估总览.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1738461,
+      "role": "main-page"
+    },
+    {
+      "file": "06-行程库.png",
+      "width": 841,
+      "height": 1870,
+      "bytes": 1682244,
+      "role": "main-page"
+    }
+  ],
+  "verification": {
+    "imageCount": 8,
+    "totalImageBytes": 12200522,
+    "allCanvasMatch": true,
+    "newDetailStatesVisuallyInspected": true,
+    "unreplacedImagesCopiedUnchanged": true,
+    "noProgrammaticStretchCropOrResample": true,
+    "editCustomRows": 1,
+    "editInputs": 2,
+    "displayCustomRows": 2,
+    "displayInputs": 0,
+    "bottomMapAndNavigateButtonsRemoved": true,
+    "trailingAddButtonPresent": true
+  },
+  "editingMethod": "Built-in image_gen re-layout of the two 928x1695 custom-detail screens; preserved current text, icons, map concept and warm-paper style, redistributed spacing for841x1870. All other PNGs are unchanged copies of the selected prior images.",
+  "interactions": {
+    "customAdd": "点信息列表末尾加号，打开自定义图标库；选图标后新增名称与内容两个输入框。",
+    "customBlur": "点非交互空白处收起键盘和输入框，保留内容，显示为与标准信息行一致的普通文字。",
+    "customReopen": "再次点自定义行的文字或图标，重新显示该行名称与内容输入框。",
+    "back": "行程或评估页顶部返回行程库，保留当前行程。",
+    "map": "地图入口打开当前行程与所选日期；顶部地图入口仅图标并紧邻设置。",
+    "aiImport": "AI导入仅放行程库原导入按钮位。",
+    "modeSwitch": {
+      "itinerary": "时间评估",
+      "assessment": "日程安排"
+    }
+  },
+  "implementationSizeTargets": {
+    "logicalCanvasDp": {
+      "width": 360,
+      "height": 800
+    },
+    "typographySp": {
+      "appBarTitle": 20,
+      "prominentPlaceTitle": 24,
+      "sectionAndLibraryTitle": 18,
+      "activityTitle": 16,
+      "fieldValue": 16,
+      "body": 16,
+      "fieldLabelAndDescription": 14,
+      "metadataAndNavigation": 12,
+      "actionLabel": 16,
+      "coverTitle": 22,
+      "workflowStepTitle": 18
+    },
+    "dimensionsDp": {
+      "pageMargin": 16,
+      "appBarHeight": 56,
+      "rootNavigationHeight": 80,
+      "rootNavigationIcon": 24,
+      "actionIcon": 24,
+      "minTouchTarget": 48,
+      "visualActionButtonHeight": 44,
+      "singleLineInputHeight": 56,
+      "choiceChipHeight": 36,
+      "cardPadding": 16,
+      "cardCornerRadius": 16,
+      "fieldCornerRadius": 12,
+      "sheetTopCornerRadius": 24,
+      "topInset": 24,
+      "bottomInset": 24,
+      "fab": 56,
+      "libraryThumbnailHeight": 160,
+      "tripCoverHeight": 128,
+      "workflowStepMinHeight": 72,
+      "workflowStepGap": 12,
+      "workflowMarkerSize": 16
+    },
+    "spacingDp": [
+      8,
+      16,
+      24
+    ]
+  },
+  "mapIcon": "map-pin.svg",
+  "runtimeChanges": false,
+  "nativeInteractionsTested": false,
+  "illustrative": "地图、时间、门票与预约信息为设计示意。"
+}
