@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-labelledby="title desc">
+<title id="title">Travel With Me · 随行手账</title>
+<desc id="desc">把想去的地方，排进每一天。浅灰层级、陶土红点缀的产品封面；右侧为行程与路线示意，不代表路线查询结果。</desc>
+<rect width="1600" height="720" rx="24" fill="#f5f5f3"/><g font-family="Segoe UI, Microsoft YaHei, Noto Sans SC, sans-serif">
+<rect x="64" y="58" width="44" height="44" rx="10" fill="#c95f4a"/><path d="m76 81 10 9 9-23-19 14Z" fill="none" stroke="#fcfcfb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="125" y="80" fill="#24201c" font-size="22" font-weight="700" letter-spacing="2">TRAVEL WITH ME</text>
+<text x="126" y="108" fill="#776f66" font-size="17">随行手账</text>
+<text x="834" y="87" text-anchor="end" fill="#776f66" font-size="18">Web · Android</text>
+<text x="60" y="294" fill="#24201c" font-size="78" font-weight="700">把想去的地方，</text>
+<text x="60" y="399" fill="#24201c" font-size="78" font-weight="700">排进每一天。</text>
+<text x="66" y="474" fill="#776f66" font-size="26">攻略、地点与每天的安排，终于在同一处。</text>
+<g fill="#fcfcfb"><rect x="64" y="565" width="242" height="96" rx="16"/><rect x="328" y="565" width="242" height="96" rx="16"/><rect x="592" y="565" width="242" height="96" rx="16"/></g>
+<g fill="#24201c" font-size="25" font-weight="600"><text x="90" y="605">整理攻略</text><text x="354" y="605">评估时间</text><text x="618" y="605">带走计划</text></g>
+<g fill="#776f66" font-size="17"><text x="90" y="636">先核对，再安排</text><text x="354" y="636">看清停留与路程</text><text x="618" y="636">导出长图与 JSON</text></g>
+<rect x="918" y="36" width="646" height="648" rx="24" fill="#fcfcfb"/>
+<text x="960" y="94" fill="#24201c" font-size="26" font-weight="600">北京 · 水岸漫游</text>
+<rect x="960" y="120" width="92" height="38" rx="12" fill="#f5f5f3"/><text x="981" y="145" fill="#c95f4a" font-size="18" font-weight="600">Day 3</text>
+<rect x="960" y="188" width="562" height="76" rx="14" fill="#f5f5f3"/><circle cx="995" cy="226" r="15" fill="#fcfcfb"/><text x="995" y="232" text-anchor="middle" fill="#c95f4a" font-size="16" font-weight="600">1</text><text x="1028" y="221" fill="#24201c" font-size="22" font-weight="600">亮马河漫步</text><text x="1028" y="246" fill="#776f66" font-size="16">上午</text>
+<rect x="960" y="280" width="562" height="76" rx="14" fill="#f5f5f3"/><circle cx="995" cy="318" r="15" fill="#fcfcfb"/><text x="995" y="324" text-anchor="middle" fill="#c95f4a" font-size="16" font-weight="600">2</text><text x="1028" y="313" fill="#24201c" font-size="22" font-weight="600">蓝色港湾午餐</text><text x="1028" y="338" fill="#776f66" font-size="16">中午</text>
+<rect x="960" y="372" width="562" height="76" rx="14" fill="#f5f5f3"/><circle cx="995" cy="410" r="15" fill="#fcfcfb"/><text x="995" y="416" text-anchor="middle" fill="#c95f4a" font-size="16" font-weight="600">3</text><text x="1028" y="405" fill="#24201c" font-size="22" font-weight="600">朝阳公园</text><text x="1028" y="430" fill="#776f66" font-size="16">下午</text>
+<rect x="960" y="488" width="562" height="154" rx="14" fill="#f5f5f3"/>
+<path d="m975 526 200 80 150-90 188 77M1023 637l120-131 126 118 159-121" stroke="#e6e6e3" stroke-width="17" fill="none"/>
+<path d="M1000 594c64-91 144-96 203-23s191 37 278-48" stroke="#c95f4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#c95f4a"><circle cx="1000" cy="594" r="8"/><circle cx="1203" cy="571" r="8"/><circle cx="1481" cy="523" r="8"/></g>
+</g></svg>
