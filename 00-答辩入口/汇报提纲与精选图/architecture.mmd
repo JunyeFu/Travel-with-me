@@ -1,0 +1,8 @@
+flowchart LR
+    UI[Compose 手动操作] --> Ops[共享业务操作]
+    Chat[探索会话] --> Agent[AgentRunner]
+    Agent --> Ops
+    Agent --> DS[DeepSeek 用户配置]
+    Ops --> Store[本地工作区]
+    Ops --> Amap[高德 Web 与 Android SDK]
+    Ops --> Android[Android 文件分享与导航交接]
