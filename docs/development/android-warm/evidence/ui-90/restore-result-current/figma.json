@@ -1,0 +1,24 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "page": "264:2806",
+  "method": "Figma Present 实际点测，另读回可编辑文字",
+  "zip": {
+    "tools": "335:6102",
+    "picker": "335:6087",
+    "invalidFile": "335:6095",
+    "preview": "513:6306",
+    "result": "513:6290",
+    "itinerary": "264:2807",
+    "invalidFileShowsErrorAndRetryReturnsToZipPicker": true,
+    "validFileShowsPreview": true,
+    "confirmShowsOneSummaryAndRecoveryHint": true,
+    "viewPointShowsPreviousWorkspace": true,
+    "pointCancelReturnsToSameResult": true,
+    "returnToItineraryOpensH01": true
+  },
+  "json": {
+    "importSource": "279:8485",
+    "showsJsonFileType": true,
+    "sampleOpensEditDraft": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "case": "core",
+  "authority": "Android real DocumentsUI",
+  "systemSelections": 1,
+  "rawDuplicateAcceptedByRegistry": true,
+  "registrySavedBeforeDisposalAndRestored": true,
+  "firstSystemBackLeavesImport": true,
+  "formalCoreUnchanged": true,
+  "writes": 0
+}

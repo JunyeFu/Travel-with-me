@@ -1,0 +1,36 @@
+{
+  "apkSha256": "3a60bb99486fb70dae90eb5d505d565e35fe1e688e58f48f632dd7de1b4b675e",
+  "api": 35,
+  "widthDp": 320,
+  "systemFontScale": 2,
+  "d39ConfigFirstViewport": true,
+  "visibleConfigTouchBounds": [
+    232,
+    646,
+    608,
+    799
+  ],
+  "cancelledKeyEditorKeptPoint": true,
+  "detailBackRetainedPoint": true,
+  "amapUninstalledKeptPoint": true,
+  "uninstalledJourneyKeptStationAndPoint": false,
+  "scheduleCounts": {
+    "selectedDay": 2,
+    "emptyDay5": 0,
+    "unscheduled": 1,
+    "all": 9
+  },
+  "bottomIndependentDay": true,
+  "topFollowsItineraryDay": true,
+  "crossTripStalePointCleared": true,
+  "images": [
+    "320-01-day3-backpack.png",
+    "320-02-config-first-viewport.png",
+    "320-03-cancel-configuration-original-point.png",
+    "320-04-gaode-uninstalled.png",
+    "320-05-empty-day5.png",
+    "320-06-unscheduled.png",
+    "320-07-hangzhou-own-point.png",
+    "320-08-top-map-uses-itinerary-day.png"
+  ]
+}

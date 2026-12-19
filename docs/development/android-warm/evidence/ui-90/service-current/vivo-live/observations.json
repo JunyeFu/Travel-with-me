@@ -1,0 +1,15 @@
+{
+  "source": "dac5cb1053b7f1b7352f37cbc8ba3899682f987b",
+  "apkSha256": "6ebff402e007c965d8563d471c5dc7667911ab322c2d17c18ba3ec2db76dc078",
+  "device": "vivo V2055A",
+  "android": "14",
+  "deepSeek": {
+    "state": "success",
+    "completedResponse": true
+  },
+  "amapWeb": {
+    "state": "success",
+    "candidates": 10
+  },
+  "publicAmapQuery": "北京"
+}

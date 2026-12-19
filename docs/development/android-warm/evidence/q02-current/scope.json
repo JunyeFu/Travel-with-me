@@ -1,0 +1,6681 @@
+{
+  "issue": "https://github.com/JunyeFu/Travel-with-me/issues/41",
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "package": "me.travel.journal",
+  "variant": "debug",
+  "baselineDocument": "https://github.com/JunyeFu/Travel-with-me/blob/main/docs/design/android-navigation-contract.md",
+  "originalInventory": {
+    "pages": 54,
+    "librarySupplement": 10,
+    "conditionStates": 3,
+    "controls": 351,
+    "bindings": 368
+  },
+  "bindingHistory": "11-16 原合同 368 项，以原合同键复原。封面系统选取、演示选图和其他 #62 后追加的操作要复核现行行为。",
+  "originalControls": [
+    {
+      "from": "H01",
+      "key": "H01.map",
+      "label": "顶部地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.map",
+          "nodeId": "6:3274",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.settings",
+      "label": "设置",
+      "to": "A_SETTINGS",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.settings",
+          "nodeId": "6:3283",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.assessment",
+      "label": "时间评估",
+      "to": "T05",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.assessment",
+          "nodeId": "14:1416",
+          "visualNodeId": "6:3297",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.day0",
+      "label": "全部",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=全部；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.day0",
+          "nodeId": "6:3313",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.day1",
+      "label": "Day 1",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.day1",
+          "nodeId": "6:3316",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.day2",
+      "label": "Day 2",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.day2",
+          "nodeId": "6:3319",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.day3",
+      "label": "Day 3",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.day3",
+          "nodeId": "6:3322",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.day4",
+      "label": "Day 4",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.day4",
+          "nodeId": "6:3325",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.activity1",
+      "label": "从酒店出发",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.activity1",
+          "nodeId": "6:3336",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.activity2",
+      "label": "亮马河漫步",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.activity2",
+          "nodeId": "6:3361",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.activity3",
+      "label": "蓝色港湾午餐",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.activity3",
+          "nodeId": "6:3387",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.more1",
+      "label": "酒店更多",
+      "to": "A_MENU",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.more1",
+          "nodeId": "6:3344",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.more2",
+      "label": "漫步更多",
+      "to": "A_MENU",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.more2",
+          "nodeId": "6:3369",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.more3",
+      "label": "午餐更多",
+      "to": "A_MENU",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.more3",
+          "nodeId": "6:3395",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.transport1",
+      "label": "打车约35分钟",
+      "to": "A_TRANSPORT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.transport1",
+          "nodeId": "14:1420",
+          "visualNodeId": "6:3354",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.transport2",
+      "label": "步行约12分钟",
+      "to": "A_TRANSPORT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.transport2",
+          "nodeId": "14:1422",
+          "visualNodeId": "6:3379",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.add",
+      "label": "添加活动",
+      "to": "A_ADD",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.add",
+          "nodeId": "6:3405",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.nav.trip",
+      "label": "行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.nav.trip",
+          "nodeId": "I6:3412;58016:37265",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.nav.map",
+      "label": "地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.nav.map",
+          "nodeId": "I6:3412;58016:37266",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.nav.explore",
+      "label": "探索",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.nav.explore",
+          "nodeId": "I6:3412;58016:37267",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "H01",
+      "key": "H01.nav.library",
+      "label": "行程库",
+      "to": "L06",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "H01.nav.library",
+          "nodeId": "I6:3412;58016:37268",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.settings",
+      "label": "设置",
+      "to": "A_SETTINGS",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.settings",
+          "nodeId": "6:3502",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.day0",
+      "label": "全部",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=全部；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.day0",
+          "nodeId": "6:3511",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.day1",
+      "label": "Day 1",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.day1",
+          "nodeId": "6:3514",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.day2",
+      "label": "Day 2",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.day2",
+          "nodeId": "6:3517",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.day3",
+      "label": "Day 3",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.day3",
+          "nodeId": "6:3520",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.day4",
+      "label": "Day 4",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.day4",
+          "nodeId": "6:3523",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.marker",
+      "label": "亮马河标记",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedPlace=亮马河",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.marker",
+          "nodeId": "6:3526",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.nav",
+      "label": "打开导航",
+      "to": "AMAP_EXTERNAL",
+      "kind": "EXTERNAL",
+      "effect": "直接高德外链，预填当前目的地和出行方式；原生Intent待实现",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.nav",
+          "nodeId": "6:3546",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.detail",
+      "label": "地点详情",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.detail",
+          "nodeId": "6:3553",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.next",
+      "label": "下一站",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedPlace=蓝色港湾午餐",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.next",
+          "nodeId": "6:3538",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.nav.trip",
+      "label": "行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.nav.trip",
+          "nodeId": "I6:3559;58016:37265",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.nav.map",
+      "label": "地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.nav.map",
+          "nodeId": "I6:3559;58016:37266",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.nav.explore",
+      "label": "探索",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.nav.explore",
+          "nodeId": "I6:3559;58016:37267",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.nav.library",
+      "label": "行程库",
+      "to": "L06",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.nav.library",
+          "nodeId": "I6:3559;58016:37268",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "M02",
+      "key": "M02.routes",
+      "label": "路线",
+      "to": "A_NAV",
+      "kind": "NAVIGATE",
+      "effect": "打开独立整天路线面板，保留当前行程／日期",
+      "historicalFigmaBindings": [
+        {
+          "key": "M02.routes",
+          "nodeId": "47:2479",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.back",
+      "label": "返回",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "targetOptions": [
+        "H01",
+        "M02"
+      ],
+      "routeBy": "按detailOrigin返回打开详情的根页",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.back",
+          "nodeId": "6:3630",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.edit",
+      "label": "编辑地点",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.edit",
+          "nodeId": "6:3638",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.location",
+      "label": "位置地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.location",
+          "nodeId": "6:3653",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.icon",
+      "label": "自定义图标",
+      "to": "A_ICONS",
+      "kind": "NAVIGATE",
+      "effect": "iconTarget=first；仅修改第一条图标",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.icon",
+          "nodeId": "14:1424",
+          "visualNodeId": "6:3689",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.name",
+      "label": "自定义名称输入框",
+      "to": "A_CUSTOM",
+      "kind": "NAVIGATE",
+      "effect": "customTarget=first；从第一条名称载入草稿",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.name",
+          "nodeId": "73:2470",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.value",
+      "label": "自定义内容输入框",
+      "to": "A_CUSTOM",
+      "kind": "NAVIGATE",
+      "effect": "customTarget=first；从第一条内容载入草稿",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.value",
+          "nodeId": "73:2475",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.blank",
+      "label": "空白处收起输入框",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.blank",
+          "nodeId": "6:3628",
+          "visualNodeId": "6:3713",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_EDIT",
+      "key": "D_EDIT.add",
+      "label": "新增自定义信息",
+      "to": "A_ICONS",
+      "kind": "NAVIGATE",
+      "effect": "iconTarget=second；新增第二条自定义",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_EDIT.add",
+          "nodeId": "6:3714",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_SHOW",
+      "key": "D_SHOW.back",
+      "label": "返回",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "targetOptions": [
+        "H01",
+        "M02"
+      ],
+      "routeBy": "按detailOrigin返回打开详情的根页",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_SHOW.back",
+          "nodeId": "7:237",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_SHOW",
+      "key": "D_SHOW.edit",
+      "label": "编辑",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_SHOW.edit",
+          "nodeId": "7:246",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_SHOW",
+      "key": "D_SHOW.location",
+      "label": "地图内容",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_SHOW.location",
+          "nodeId": "7:262",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_SHOW",
+      "key": "D_SHOW.custom1",
+      "label": "门票图标或文字",
+      "to": "D_EDIT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_SHOW.custom1",
+          "nodeId": "7:297",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_SHOW",
+      "key": "D_SHOW.custom2",
+      "label": "预约图标或文字",
+      "to": "A_CUSTOM",
+      "kind": "NAVIGATE",
+      "effect": "customTarget=second；从第二条名称／内容载入草稿",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_SHOW.custom2",
+          "nodeId": "7:304",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "D_SHOW",
+      "key": "D_SHOW.add",
+      "label": "新增自定义信息",
+      "to": "A_ICONS",
+      "kind": "NAVIGATE",
+      "effect": "iconTarget=second；新增第二条自定义",
+      "historicalFigmaBindings": [
+        {
+          "key": "D_SHOW.add",
+          "nodeId": "7:312",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.back",
+      "label": "返回不保存",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.back",
+          "nodeId": "7:321",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.icon",
+      "label": "活动图标",
+      "to": "A_ICONS",
+      "kind": "NAVIGATE",
+      "effect": "iconTarget=activity；仅修改活动图标",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.icon",
+          "nodeId": "7:331",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.name",
+      "label": "活动名称",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.name",
+          "nodeId": "74:2469",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.location",
+      "label": "更换地点",
+      "to": "A_SEARCH",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.location",
+          "nodeId": "7:345",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.date",
+      "label": "日期与起止时间",
+      "to": "A_TIME",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.date",
+          "nodeId": "74:2474",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.stay30",
+      "label": "30分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "stay=30分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.stay30",
+          "nodeId": "7:365",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.stay60",
+      "label": "60分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "stay=60分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.stay60",
+          "nodeId": "7:368",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.stay90",
+      "label": "90分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "stay=90分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.stay90",
+          "nodeId": "7:371",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.stayCustom",
+      "label": "自定义时长",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.stayCustom",
+          "nodeId": "7:374",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.appointment",
+      "label": "预约与固定时间",
+      "to": "A_APPOINTMENT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.appointment",
+          "nodeId": "7:378",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.note",
+      "label": "备注输入",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.note",
+          "nodeId": "74:2479",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "E04",
+      "key": "E04.save",
+      "label": "保存修改",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "保存当前名称与停留时长，返回同一地点详情",
+      "historicalFigmaBindings": [
+        {
+          "key": "E04.save",
+          "nodeId": "7:396",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.back",
+      "label": "返回总览",
+      "to": "T05",
+      "kind": "NAVIGATE",
+      "effect": "保留当前停留和交通选择。",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.back",
+          "nodeId": "7:404",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.day0",
+      "label": "全部",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=全部；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.day0",
+          "nodeId": "7:413",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.day1",
+      "label": "Day 1",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.day1",
+          "nodeId": "7:416",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.day2",
+      "label": "Day 2",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.day2",
+          "nodeId": "7:419",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.day3",
+      "label": "Day 3",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.day3",
+          "nodeId": "7:422",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.day4",
+      "label": "Day 4",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.day4",
+          "nodeId": "7:425",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.prev",
+      "label": "上一个活动",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "activity=1/6",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.prev",
+          "nodeId": "7:433",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.next",
+      "label": "下一个活动",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "activity=3/6",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.next",
+          "nodeId": "7:441",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.duration",
+      "label": "分钟输入",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.duration",
+          "nodeId": "74:2485",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.stay30",
+      "label": "30分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "stay=30分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.stay30",
+          "nodeId": "7:461",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.stay60",
+      "label": "60分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "stay=60分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.stay60",
+          "nodeId": "7:464",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.stay90",
+      "label": "90分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "stay=90分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.stay90",
+          "nodeId": "7:467",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.stay120",
+      "label": "120分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "stay=120分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.stay120",
+          "nodeId": "7:470",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.interval",
+      "label": "时间区间",
+      "to": "A_TIME",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.interval",
+          "nodeId": "7:473",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.appointment",
+      "label": "预约与固定时间",
+      "to": "A_APPOINTMENT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.appointment",
+          "nodeId": "7:481",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.nextPlace",
+      "label": "下一站信息",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.nextPlace",
+          "nodeId": "7:489",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.confirm",
+      "label": "继续确认交通",
+      "to": "A_TRANSPORT",
+      "kind": "NAVIGATE",
+      "effect": "保留时长，切至路段交通。",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.confirm",
+          "nodeId": "7:496",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.tabStay",
+      "label": "停留时长页签",
+      "to": "S05",
+      "kind": "STATE",
+      "effect": "保留时长与路段选择。",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.tabStay",
+          "nodeId": "I110:2944;54563:40048;110:2986",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "S05",
+      "key": "S05.tabTransport",
+      "label": "路段交通页签",
+      "to": "A_TRANSPORT",
+      "kind": "NAVIGATE",
+      "effect": "保留时长与路段选择。",
+      "historicalFigmaBindings": [
+        {
+          "key": "S05.tabTransport",
+          "nodeId": "I110:2944;54563:40048;110:2993",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.back",
+      "label": "返回行程库",
+      "to": "L06",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.back",
+          "nodeId": "7:504",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.map",
+      "label": "顶部地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.map",
+          "nodeId": "7:512",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.settings",
+      "label": "设置",
+      "to": "A_SETTINGS",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.settings",
+          "nodeId": "7:520",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.schedule",
+      "label": "日程安排",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.schedule",
+          "nodeId": "14:1426",
+          "visualNodeId": "7:534",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.day0",
+      "label": "全部",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=全部；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.day0",
+          "nodeId": "7:550",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.day1",
+      "label": "Day 1",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 1；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.day1",
+          "nodeId": "7:553",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.day2",
+      "label": "Day 2",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 2；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.day2",
+          "nodeId": "7:556",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.day3",
+      "label": "Day 3",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 3；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.day3",
+          "nodeId": "7:559",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.day4",
+      "label": "Day 4",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 4；保持当前页面并同步所选日期标题",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.day4",
+          "nodeId": "7:562",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.step1",
+      "label": "当天设置",
+      "to": "A_DAY",
+      "kind": "NAVIGATE",
+      "effect": "初始化独立草稿，确认后应用起终点和时间。",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.step1",
+          "nodeId": "7:567",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.step2",
+      "label": "停留与交通",
+      "to": "S05",
+      "kind": "NAVIGATE",
+      "effect": "进入合并流程的停留页签，路段交通同层切换。",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.step2",
+          "nodeId": "7:577",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.step4",
+      "label": "查看评估",
+      "to": "A_RESULT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.step4",
+          "nodeId": "7:597",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.confirm",
+      "label": "重新评估",
+      "to": "A_RESULT",
+      "kind": "NAVIGATE",
+      "effect": "边界过期时显示需更新路线，不显示旧余量为当前结果。",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.confirm",
+          "nodeId": "7:608",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.nav.trip",
+      "label": "行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.nav.trip",
+          "nodeId": "I7:614;58016:37265",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.nav.map",
+      "label": "地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.nav.map",
+          "nodeId": "I7:614;58016:37266",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.nav.explore",
+      "label": "探索",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.nav.explore",
+          "nodeId": "I7:614;58016:37267",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "T05",
+      "key": "T05.nav.library",
+      "label": "行程库",
+      "to": "L06",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "T05.nav.library",
+          "nodeId": "I7:614;58016:37268",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.settings",
+      "label": "设置",
+      "to": "A_SETTINGS",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.settings",
+          "nodeId": "7:684",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.beijing",
+      "label": "五一北京行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.beijing",
+          "nodeId": "7:693",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.hangzhou",
+      "label": "杭州两天慢旅行",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "载入杭州两日上下文，默认Day 1；隐藏Day 3／4",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.hangzhou",
+          "nodeId": "7:711",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.more1",
+      "label": "北京行程更多",
+      "to": "A_TRIPMENU",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.more1",
+          "nodeId": "7:697",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.more2",
+      "label": "杭州行程更多",
+      "to": "A_TRIPMENU",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.more2",
+          "nodeId": "7:715",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.new",
+      "label": "新建行程",
+      "to": "A_NEW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.new",
+          "nodeId": "7:728",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.import",
+      "label": "导入行程",
+      "to": "A_IMPORT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.import",
+          "nodeId": "7:734",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.nav.trip",
+      "label": "行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.nav.trip",
+          "nodeId": "I7:740;58016:37265",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.nav.map",
+      "label": "地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.nav.map",
+          "nodeId": "I7:740;58016:37266",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.nav.explore",
+      "label": "探索",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.nav.explore",
+          "nodeId": "I7:740;58016:37267",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "L06",
+      "key": "L06.nav.library",
+      "label": "行程库",
+      "to": "L06",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "L06.nav.library",
+          "nodeId": "I7:740;58016:37268",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.history",
+      "label": "会话历史",
+      "to": "A_HISTORY",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.history",
+          "nodeId": "7:812",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.settings",
+      "label": "助手设置",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.settings",
+          "nodeId": "7:819",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.context",
+      "label": "当前行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.context",
+          "nodeId": "14:1430",
+          "visualNodeId": "7:827",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.photo",
+      "label": "草稿封面照片",
+      "to": "A_PHOTO",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.photo",
+          "nodeId": "7:852",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.create",
+      "label": "创建行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "创建示例行程；成功后可返回探索继续",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.create",
+          "nodeId": "7:858",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.adjust",
+      "label": "调整安排",
+      "to": "A_ADJUST",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.adjust",
+          "nodeId": "7:864",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.attach",
+      "label": "添加附件",
+      "to": "A_ATTACH",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.attach",
+          "nodeId": "7:871",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.input",
+      "label": "消息输入",
+      "to": "A_COMPOSE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.input",
+          "nodeId": "7:878",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.send",
+      "label": "发送评估与导出请求",
+      "to": "R08",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.send",
+          "nodeId": "7:880",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.nav.trip",
+      "label": "行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.nav.trip",
+          "nodeId": "I7:887;58016:37265",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.nav.map",
+      "label": "地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.nav.map",
+          "nodeId": "I7:887;58016:37266",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.nav.explore",
+      "label": "探索",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.nav.explore",
+          "nodeId": "I7:887;58016:37267",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "C07",
+      "key": "C07.nav.library",
+      "label": "行程库",
+      "to": "L06",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "C07.nav.library",
+          "nodeId": "I7:887;58016:37268",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.history",
+      "label": "会话历史",
+      "to": "A_HISTORY",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.history",
+          "nodeId": "7:959",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.settings",
+      "label": "助手设置",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.settings",
+          "nodeId": "7:966",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.context",
+      "label": "当前行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.context",
+          "nodeId": "14:1432",
+          "visualNodeId": "7:974",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.viewDay",
+      "label": "查看当天安排",
+      "to": "T05",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.viewDay",
+          "nodeId": "7:1008",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.preview",
+      "label": "预览长图",
+      "to": "A_EXPORT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.preview",
+          "nodeId": "7:1026",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.save",
+      "label": "保存长图",
+      "to": "A_SAVED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.save",
+          "nodeId": "7:1032",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.share",
+      "label": "分享长图",
+      "to": "A_SHARE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.share",
+          "nodeId": "7:1038",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.attach",
+      "label": "添加附件",
+      "to": "A_ATTACH",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.attach",
+          "nodeId": "7:1045",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.input",
+      "label": "消息输入",
+      "to": "A_COMPOSE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.input",
+          "nodeId": "7:1052",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.send",
+      "label": "发送新请求",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.send",
+          "nodeId": "7:1054",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.nav.trip",
+      "label": "行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.nav.trip",
+          "nodeId": "I7:1061;58016:37265",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.nav.map",
+      "label": "地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.nav.map",
+          "nodeId": "I7:1061;58016:37266",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.nav.explore",
+      "label": "探索",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.nav.explore",
+          "nodeId": "I7:1061;58016:37267",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "R08",
+      "key": "R08.nav.library",
+      "label": "行程库",
+      "to": "L06",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "R08.nav.library",
+          "nodeId": "I7:1061;58016:37268",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.back",
+      "label": "返回会话",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "targetOptions": [
+        "C07",
+        "R08"
+      ],
+      "routeBy": "按chatOrigin返回进入设置的会话",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.back",
+          "nodeId": "7:1132",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.agentAvatar",
+      "label": "更换Agent头像",
+      "to": "A_AVATAR",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.agentAvatar",
+          "nodeId": "7:1144",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "P09.agentAvatar",
+          "nodeId": "14:1434",
+          "visualNodeId": "7:1151",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.agentName",
+      "label": "Agent名字",
+      "to": "A_NAME",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.agentName",
+          "nodeId": "75:2499",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.userAvatar",
+      "label": "更换我的头像",
+      "to": "A_AVATAR",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.userAvatar",
+          "nodeId": "7:1165",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "P09.userAvatar",
+          "nodeId": "14:1436",
+          "visualNodeId": "7:1172",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.userName",
+      "label": "我的名字",
+      "to": "A_NAME",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.userName",
+          "nodeId": "75:2504",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.services",
+      "label": "模型与地图服务",
+      "to": "K10",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.services",
+          "nodeId": "7:1183",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.navigation",
+      "label": "高德导航",
+      "to": "A_DEFAULTNAV",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.navigation",
+          "nodeId": "7:1191",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.save",
+      "label": "保存设置",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "C07",
+        "R08"
+      ],
+      "routeBy": "保存资料后按chatOrigin返回原会话",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.save",
+          "nodeId": "7:1199",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "P09",
+      "key": "P09.display",
+      "label": "显示与排版",
+      "to": "A_DISPLAY",
+      "kind": "NAVIGATE",
+      "effect": "初始化30项草稿并设置caller",
+      "historicalFigmaBindings": [
+        {
+          "key": "P09.display",
+          "nodeId": "172:2642",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.back",
+      "label": "返回助手设置",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.back",
+          "nodeId": "7:1207",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.deepseek",
+      "label": "DeepSeek Key输入",
+      "to": "A_KEY",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.deepseek",
+          "nodeId": "75:2510",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.deepseekEye",
+      "label": "显示／隐藏DeepSeek Key",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "keyVisible切换；占位凭据",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.deepseekEye",
+          "nodeId": "7:1230",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.model",
+      "label": "模型选择",
+      "to": "A_MODEL",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.model",
+          "nodeId": "7:1239",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.testModel",
+      "label": "测试DeepSeek",
+      "to": "A_TEST",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.testModel",
+          "nodeId": "7:1245",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.amap",
+      "label": "高德Web服务Key输入",
+      "to": "A_KEY",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.amap",
+          "nodeId": "75:2515",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.amapEye",
+      "label": "显示／隐藏高德Web Key",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "keyVisible切换；占位凭据",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.amapEye",
+          "nodeId": "7:1263",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.testMap",
+      "label": "测试高德Web服务",
+      "to": "A_TEST",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.testMap",
+          "nodeId": "7:1271",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.sdk",
+      "label": "Android SDK Key输入",
+      "to": "A_KEY",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.sdk",
+          "nodeId": "75:2520",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.sdkInfo",
+      "label": "查看绑定信息",
+      "to": "A_SDK",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.sdkInfo",
+          "nodeId": "75:2525",
+          "visualNodeId": "7:1288",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "K10",
+      "key": "K10.save",
+      "label": "保存配置",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "K10.save",
+          "nodeId": "7:1289",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "X11",
+      "key": "X11.back",
+      "label": "取消裁剪",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "H01",
+        "T05",
+        "C07",
+        "A_ADJUST",
+        "A_SETTINGS",
+        "A_TRIPMENU",
+        "A_ATTACH"
+      ],
+      "routeBy": "按coverCaller返回，取消不应用",
+      "historicalFigmaBindings": [
+        {
+          "key": "X11.back",
+          "nodeId": "248:2826",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "X11",
+      "key": "X11.reset",
+      "label": "重置取景",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "X11.reset",
+          "nodeId": "248:2828",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "X11",
+      "key": "X11.rotate",
+      "label": "旋转90°",
+      "to": "A_ROTATED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "X11.rotate",
+          "nodeId": "76:2501",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "X11",
+      "key": "X11.angle",
+      "label": "连续角度刻度",
+      "to": "A_ADJUSTED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "X11.angle",
+          "nodeId": "76:2469",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "X11",
+      "key": "X11.pan",
+      "label": "拖动照片",
+      "to": "A_ADJUSTED",
+      "kind": "DRAG",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "X11.pan",
+          "nodeId": "7:1311",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "X11",
+      "key": "X11.zoom",
+      "label": "双指缩放／滑杆",
+      "to": "A_ADJUSTED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "X11.zoom",
+          "nodeId": "76:2502",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "X11",
+      "key": "X11.preview",
+      "label": "预览封面",
+      "to": "Y12",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "X11.preview",
+          "nodeId": "7:1333",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "Y12",
+      "key": "Y12.back",
+      "label": "返回裁剪",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "targetOptions": [
+        "X11",
+        "A_ROTATED",
+        "A_ADJUSTED"
+      ],
+      "routeBy": "按cropState回到同一取景状态",
+      "historicalFigmaBindings": [
+        {
+          "key": "Y12.back",
+          "nodeId": "7:1341",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "Y12",
+      "key": "Y12.adjust",
+      "label": "重新调整",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "X11",
+        "A_ROTATED",
+        "A_ADJUSTED"
+      ],
+      "routeBy": "按cropState回到同一取景状态",
+      "historicalFigmaBindings": [
+        {
+          "key": "Y12.adjust",
+          "nodeId": "7:1369",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "Y12",
+      "key": "Y12.apply",
+      "label": "应用封面",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "coverApplied=true；照片不烘焙文字",
+      "targetOptions": [
+        "H01",
+        "T05",
+        "C07",
+        "A_ADJUST",
+        "A_SETTINGS",
+        "A_TRIPMENU",
+        "A_ATTACH"
+      ],
+      "routeBy": "按coverCaller应用并返回",
+      "historicalFigmaBindings": [
+        {
+          "key": "Y12.apply",
+          "nodeId": "7:1375",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SETTINGS",
+      "key": "A_SETTINGS.back",
+      "label": "返回来源",
+      "to": "H01/M02/T05/L06",
+      "kind": "CONDITIONAL",
+      "effect": "按settingsCaller返回，封面应用后仍回原根页。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SETTINGS.back",
+          "nodeId": "34:2718",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SETTINGS",
+      "key": "A_SETTINGS.cover",
+      "label": "更换行程封面",
+      "to": "A_PHOTO",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SETTINGS.cover",
+          "nodeId": "34:2733",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SETTINGS",
+      "key": "A_SETTINGS.name",
+      "label": "行程名称",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SETTINGS.name",
+          "nodeId": "34:2768",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SETTINGS",
+      "key": "A_SETTINGS.day",
+      "label": "当天设置",
+      "to": "A_DAY",
+      "kind": "NAVIGATE",
+      "effect": "设置调用源并初始化当天边界草稿。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SETTINGS.day",
+          "nodeId": "34:2791",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SETTINGS",
+      "key": "A_SETTINGS.share",
+      "label": "分享行程",
+      "to": "A_SHARE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SETTINGS.share",
+          "nodeId": "34:2815",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SETTINGS",
+      "key": "A_SETTINGS.agent",
+      "label": "探索助手设置",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SETTINGS.agent",
+          "nodeId": "34:2839",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SETTINGS",
+      "key": "A_SETTINGS.display",
+      "label": "显示与排版",
+      "to": "A_DISPLAY",
+      "kind": "NAVIGATE",
+      "effect": "初始化30项草稿并设置caller",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SETTINGS.display",
+          "nodeId": "172:2628",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_PHOTO",
+      "key": "A_PHOTO.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_PHOTO.back",
+          "nodeId": "38:1494",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_PHOTO",
+      "key": "A_PHOTO.temple",
+      "label": "选择天坛照片",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_PHOTO.temple",
+          "nodeId": "38:1505",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_PHOTO",
+      "key": "A_PHOTO.river",
+      "label": "选择另一张照片",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_PHOTO.river",
+          "nodeId": "38:1511",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ICONS",
+      "key": "A_ICONS.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ICONS.back",
+          "nodeId": "38:1518",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ICONS",
+      "key": "A_ICONS.ticket",
+      "label": "门票图标",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "E04",
+        "D_EDIT",
+        "A_CUSTOM"
+      ],
+      "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ICONS.ticket",
+          "nodeId": "38:1528",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ICONS",
+      "key": "A_ICONS.calendar",
+      "label": "预约图标",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "E04",
+        "D_EDIT",
+        "A_CUSTOM"
+      ],
+      "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ICONS.calendar",
+          "nodeId": "38:1533",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ICONS",
+      "key": "A_ICONS.food",
+      "label": "餐饮图标",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "E04",
+        "D_EDIT",
+        "A_CUSTOM"
+      ],
+      "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ICONS.food",
+          "nodeId": "38:1543",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ICONS",
+      "key": "A_ICONS.note",
+      "label": "备注图标",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "E04",
+        "D_EDIT",
+        "A_CUSTOM"
+      ],
+      "routeBy": "按iconTarget：activity回活动编辑、first回第一条编辑、second进入第二条编辑",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ICONS.note",
+          "nodeId": "38:1548",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_CUSTOM",
+      "key": "A_CUSTOM.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_CUSTOM.back",
+          "nodeId": "38:1554",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_CUSTOM",
+      "key": "A_CUSTOM.done",
+      "label": "完成",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "按customTarget分别保存第一条或第二条；收起输入框",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_CUSTOM.done",
+          "nodeId": "38:1562",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_CUSTOM.done",
+          "nodeId": "7:1488",
+          "gesture": "background",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_CUSTOM",
+      "key": "A_CUSTOM.icon",
+      "label": "更换图标",
+      "to": "A_ICONS",
+      "kind": "NAVIGATE",
+      "effect": "按当前自定义行选择图标",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_CUSTOM.icon",
+          "nodeId": "38:1570",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_CUSTOM",
+      "key": "A_CUSTOM.name",
+      "label": "名称输入框",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "customDraftName=预约；仅修改当前草稿",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_CUSTOM.name",
+          "nodeId": "64:2474",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_CUSTOM",
+      "key": "A_CUSTOM.value",
+      "label": "内容输入框",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "customDraftValue=无需预约；仅修改当前草稿",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_CUSTOM.value",
+          "nodeId": "64:2479",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TEXT",
+      "key": "A_TEXT.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TEXT.back",
+          "nodeId": "34:3293",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TEXT",
+      "key": "A_TEXT.done",
+      "label": "完成输入",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TEXT.done",
+          "nodeId": "34:3302",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TEXT",
+      "key": "A_TEXT.sample",
+      "label": "活动名称输入框",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "fieldText=亮马河漫步",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TEXT.sample",
+          "nodeId": "64:2469",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SEARCH",
+      "key": "A_SEARCH.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SEARCH.back",
+          "nodeId": "38:1668",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SEARCH",
+      "key": "A_SEARCH.query",
+      "label": "搜索亮马河",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "searchQuery=亮马河",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SEARCH.query",
+          "nodeId": "62:2468",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SEARCH",
+      "key": "A_SEARCH.clear",
+      "label": "清空地点搜索",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "searchQuery为空且隐藏结果",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SEARCH.clear",
+          "nodeId": "38:1710",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SEARCH",
+      "key": "A_SEARCH.result",
+      "label": "亮马河国际风情水岸",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SEARCH.result",
+          "nodeId": "38:1717",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TIME",
+      "key": "A_TIME.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TIME.back",
+          "nodeId": "40:1488",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TIME",
+      "key": "A_TIME.day",
+      "label": "日期",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "selectedDay=Day 3",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TIME.day",
+          "nodeId": "40:1498",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TIME",
+      "key": "A_TIME.start",
+      "label": "开始时间",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "startTime=09:15",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TIME.start",
+          "nodeId": "40:1504",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TIME",
+      "key": "A_TIME.end",
+      "label": "结束时间",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "endTime=10:45",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TIME.end",
+          "nodeId": "40:1511",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TIME",
+      "key": "A_TIME.done",
+      "label": "确认",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TIME.done",
+          "nodeId": "40:1517",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_APPOINTMENT",
+      "key": "A_APPOINTMENT.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_APPOINTMENT.back",
+          "nodeId": "40:1525",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_APPOINTMENT",
+      "key": "A_APPOINTMENT.switch",
+      "label": "固定到达09:15",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "appointment=固定到达09:15",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_APPOINTMENT.switch",
+          "nodeId": "40:1534",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_APPOINTMENT",
+      "key": "A_APPOINTMENT.time",
+      "label": "到达时间",
+      "to": "A_TIME",
+      "kind": "NAVIGATE",
+      "effect": "编辑当前固定到达时间，返回预约页",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_APPOINTMENT.time",
+          "nodeId": "40:1539",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_APPOINTMENT",
+      "key": "A_APPOINTMENT.done",
+      "label": "保存",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_APPOINTMENT.done",
+          "nodeId": "40:1546",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAY",
+      "key": "A_DAY.back",
+      "label": "取消安排",
+      "to": "T05/A_SETTINGS",
+      "kind": "CONDITIONAL",
+      "effect": "重置草稿，不写正式值，按来源返回。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAY.back",
+          "nodeId": "40:1553",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAY",
+      "key": "A_DAY.start",
+      "label": "出发时间",
+      "to": "A_DAY",
+      "kind": "STATE",
+      "effect": "仅编辑draftDayStart，原型预置09:00。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAY.start",
+          "nodeId": "40:1563",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAY",
+      "key": "A_DAY.end",
+      "label": "目标结束",
+      "to": "A_DAY",
+      "kind": "STATE",
+      "effect": "仅编辑draftDayEnd，原型预置20:30。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAY.end",
+          "nodeId": "40:1566",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAY",
+      "key": "A_DAY.done",
+      "label": "确认安排",
+      "to": "T05/A_SETTINGS",
+      "kind": "CONDITIONAL",
+      "effect": "比较并提交四个草稿；变化使时间/完整导航路线失效；按daySettingsCaller返回。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAY.done",
+          "nodeId": "40:1570",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAY",
+      "key": "A_DAY.startPoint",
+      "label": "起点输入",
+      "to": "A_DAYPLACE",
+      "kind": "NAVIGATE",
+      "effect": "target=start；只写起点草稿。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAY.startPoint",
+          "nodeId": "110:3239",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAY",
+      "key": "A_DAY.endPoint",
+      "label": "终点输入",
+      "to": "A_DAYPLACE",
+      "kind": "NAVIGATE",
+      "effect": "target=end；只写终点草稿。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAY.endPoint",
+          "nodeId": "110:3256",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.back",
+      "label": "返回总览",
+      "to": "T05",
+      "kind": "NAVIGATE",
+      "effect": "保留草稿。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.back",
+          "nodeId": "40:1577",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.taxi",
+      "label": "酒店到水岸：打车35分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "transport=打车·约35分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.taxi",
+          "nodeId": "40:1589",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.firstWalk",
+      "label": "酒店到水岸：步行80分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.firstWalk",
+          "nodeId": "40:1625",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.walk",
+      "label": "水岸到蓝港：步行12分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "transport=步行·约12分钟",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.walk",
+          "nodeId": "40:1654",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.secondTaxi",
+      "label": "水岸到蓝港：打车5分钟",
+      "to": "SELF",
+      "kind": "STATE",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.secondTaxi",
+          "nodeId": "40:1681",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.done",
+      "label": "确认安排",
+      "to": "T05",
+      "kind": "NAVIGATE",
+      "effect": "仅预置边界下演示两路段差量；边界过期不复活旧结果。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.done",
+          "nodeId": "40:1709",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.tabStay",
+      "label": "停留时长页签",
+      "to": "S05",
+      "kind": "NAVIGATE",
+      "effect": "保留时长与路段选择。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.tabStay",
+          "nodeId": "I110:2998;54563:40048;110:3026",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRANSPORT",
+      "key": "A_TRANSPORT.tabTransport",
+      "label": "路段交通页签",
+      "to": "A_TRANSPORT",
+      "kind": "STATE",
+      "effect": "保留时长与路段选择。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRANSPORT.tabTransport",
+          "nodeId": "I110:2998;54563:40048;110:3031",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_RESULT",
+      "key": "A_RESULT.back",
+      "label": "返回总览",
+      "to": "T05",
+      "kind": "NAVIGATE",
+      "effect": "不应用新调整。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_RESULT.back",
+          "nodeId": "41:1510",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_RESULT",
+      "key": "A_RESULT.schedule",
+      "label": "查看日程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_RESULT.schedule",
+          "nodeId": "41:1554",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_RESULT",
+      "key": "A_RESULT.agent",
+      "label": "优化安排",
+      "to": "R08",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_RESULT.agent",
+          "nodeId": "41:1561",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_RESULT",
+      "key": "A_RESULT.done",
+      "label": "返回评估总览",
+      "to": "T05",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_RESULT.done",
+          "nodeId": "41:1567",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_RESULT",
+      "key": "A_RESULT.updateRoute",
+      "label": "返回停留与交通",
+      "to": "S05",
+      "kind": "NAVIGATE",
+      "effect": "旧评估过期态，不把旧数字当新结果。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_RESULT.updateRoute",
+          "nodeId": "110:3284",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAV",
+      "key": "A_NAV.amap",
+      "label": "完整路线预填（未就绪）",
+      "to": "S05/AMAP_EXTERNAL",
+      "kind": "CONDITIONAL",
+      "effect": "当前酒店缺核实坐标，dayNavReady=false阻止旧三点URL；完整首尾点序/坐标核实并生成新URI后方可启用。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAV.amap",
+          "nodeId": "46:2542",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAV",
+      "key": "A_NAV.day",
+      "label": "当天逐站导航",
+      "to": "A_DAYNAV",
+      "kind": "NAVIGATE",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAV.day",
+          "nodeId": "46:2549",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_NAV.day",
+          "nodeId": "121:2541",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAV",
+      "key": "A_NAV.back",
+      "label": "取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAV.back",
+          "nodeId": "46:2577",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_NAV.back",
+          "nodeId": "110:3309",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAV",
+      "key": "A_NAV.updateRoute",
+      "label": "返回停留与交通",
+      "to": "S05",
+      "kind": "NAVIGATE",
+      "effect": "首尾路线未就绪，先调整安排；逐站导航仍可用。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAV.updateRoute",
+          "nodeId": "110:3302",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HANDOFF",
+      "key": "A_HANDOFF.back",
+      "label": "返回",
+      "to": "BACK",
+      "kind": "BACK",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HANDOFF.back",
+          "nodeId": "46:2580",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HANDOFF",
+      "key": "A_HANDOFF.return",
+      "label": "返回地图",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HANDOFF.return",
+          "nodeId": "46:2598",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HANDOFF",
+      "key": "A_HANDOFF.install",
+      "label": "安装高德地图",
+      "to": "AMAP_DOWNLOAD",
+      "kind": "EXTERNAL",
+      "effect": "打开高德官方下载入口；不自动安装",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HANDOFF.install",
+          "nodeId": "46:2604",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYNAV",
+      "key": "A_DAYNAV.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYNAV.back",
+          "nodeId": "42:1746",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYNAV",
+      "key": "A_DAYNAV.first",
+      "label": "开始导航",
+      "to": "AMAP_EXTERNAL",
+      "kind": "EXTERNAL",
+      "effect": "跳转高德当前站；保持本App队列进度",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYNAV.first",
+          "nodeId": "42:1772",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYNAV",
+      "key": "A_DAYNAV.next",
+      "label": "已到达，下一站",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "navStop=当前行程下一站",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYNAV.next",
+          "nodeId": "42:1779",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYNAV",
+      "key": "A_DAYNAV.exit",
+      "label": "结束导航",
+      "to": "M02",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYNAV.exit",
+          "nodeId": "42:1785",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_MENU",
+      "key": "A_MENU.detail",
+      "label": "查看详情",
+      "to": "D_SHOW",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_MENU.detail",
+          "nodeId": "41:1776",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_MENU",
+      "key": "A_MENU.edit",
+      "label": "编辑活动",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_MENU.edit",
+          "nodeId": "41:1805",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_MENU",
+      "key": "A_MENU.add",
+      "label": "在后面添加活动",
+      "to": "A_ADD",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_MENU.add",
+          "nodeId": "41:1825",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_MENU",
+      "key": "A_MENU.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_MENU.back",
+          "nodeId": "41:1845",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADD",
+      "key": "A_ADD.search",
+      "label": "搜索地点",
+      "to": "A_SEARCH",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADD.search",
+          "nodeId": "41:2054",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADD",
+      "key": "A_ADD.manual",
+      "label": "手动添加",
+      "to": "E04",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADD.manual",
+          "nodeId": "41:2074",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADD",
+      "key": "A_ADD.agent",
+      "label": "让探索安排",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADD.agent",
+          "nodeId": "41:2094",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADD",
+      "key": "A_ADD.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADD.back",
+          "nodeId": "41:2114",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRIPMENU",
+      "key": "A_TRIPMENU.open",
+      "label": "打开行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRIPMENU.open",
+          "nodeId": "42:1892",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRIPMENU",
+      "key": "A_TRIPMENU.name",
+      "label": "重命名",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRIPMENU.name",
+          "nodeId": "42:1921",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRIPMENU",
+      "key": "A_TRIPMENU.cover",
+      "label": "更换封面",
+      "to": "A_PHOTO",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRIPMENU.cover",
+          "nodeId": "42:1941",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRIPMENU",
+      "key": "A_TRIPMENU.share",
+      "label": "分享行程",
+      "to": "A_SHARE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRIPMENU.share",
+          "nodeId": "42:1961",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TRIPMENU",
+      "key": "A_TRIPMENU.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TRIPMENU.back",
+          "nodeId": "42:1981",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NEW",
+      "key": "A_NEW.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NEW.back",
+          "nodeId": "41:2117",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NEW",
+      "key": "A_NEW.name",
+      "label": "行程名称输入框",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NEW.name",
+          "nodeId": "64:2484",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NEW",
+      "key": "A_NEW.days",
+      "label": "行程天数",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "tripDays=4天",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NEW.days",
+          "nodeId": "41:2136",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NEW",
+      "key": "A_NEW.create",
+      "label": "创建行程",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NEW.create",
+          "nodeId": "41:2146",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_IMPORT",
+      "key": "A_IMPORT.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_IMPORT.back",
+          "nodeId": "42:1984",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_IMPORT",
+      "key": "A_IMPORT.chat",
+      "label": "对话创建",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_IMPORT.chat",
+          "nodeId": "42:1993",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_IMPORT",
+      "key": "A_IMPORT.paste",
+      "label": "导入示例行程",
+      "to": "A_ADJUST",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_IMPORT.paste",
+          "nodeId": "42:2012",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.back",
+      "label": "返回／取消",
+      "to": "R08",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "targetOptions": [
+        "R08",
+        "C07"
+      ],
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.back",
+          "nodeId": "34:2863",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.new",
+      "label": "新建会话",
+      "to": "A_COMPOSE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.new",
+          "nodeId": "34:2872",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.search",
+      "label": "搜索会话",
+      "to": "A_HISTORY_SEARCH",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.search",
+          "nodeId": "34:2881",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.create",
+      "label": "北京四日慢旅行",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.create",
+          "nodeId": "34:2922",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.create",
+          "nodeId": "34:3107",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.more1",
+      "label": "会话更多1",
+      "to": "A_HISTORY_MENU",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.more1",
+          "nodeId": "34:2949",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.more1",
+          "nodeId": "34:3134",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.result",
+      "label": "Day 3时间评估与长图",
+      "to": "R08",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.result",
+          "nodeId": "34:2961",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.result",
+          "nodeId": "34:3146",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.more2",
+      "label": "会话更多2",
+      "to": "A_HISTORY_MENU",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.more2",
+          "nodeId": "34:2988",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.more2",
+          "nodeId": "34:3173",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.hangzhou",
+      "label": "杭州两天慢旅行",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.hangzhou",
+          "nodeId": "34:3000",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.hangzhou",
+          "nodeId": "34:3187",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.more3",
+      "label": "会话更多3",
+      "to": "A_HISTORY_MENU",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.more3",
+          "nodeId": "34:3023",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.more3",
+          "nodeId": "34:3210",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.weekend",
+      "label": "周末去哪里",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.weekend",
+          "nodeId": "34:3035",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.weekend",
+          "nodeId": "34:3224",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.more4",
+      "label": "会话更多4",
+      "to": "A_HISTORY_MENU",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.more4",
+          "nodeId": "34:3058",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.more4",
+          "nodeId": "34:3247",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.packing",
+      "label": "旅行物品清单",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.packing",
+          "nodeId": "34:3070",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.packing",
+          "nodeId": "34:3259",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY",
+      "key": "A_HISTORY.more5",
+      "label": "会话更多5",
+      "to": "A_HISTORY_MENU",
+      "kind": "NAVIGATE",
+      "effect": "按当前会话设置上下文",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY.more5",
+          "nodeId": "34:3093",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_HISTORY.more5",
+          "nodeId": "34:3282",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUST",
+      "key": "A_ADJUST.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUST.back",
+          "nodeId": "42:2032",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUST",
+      "key": "A_ADJUST.cover",
+      "label": "更换草稿封面",
+      "to": "A_PHOTO",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUST.cover",
+          "nodeId": "42:2041",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUST",
+      "key": "A_ADJUST.relax",
+      "label": "每天减少一个景点",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "draftChange=已减少一个景点",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUST.relax",
+          "nodeId": "42:2055",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUST",
+      "key": "A_ADJUST.apply",
+      "label": "确认创建",
+      "to": "H01",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUST.apply",
+          "nodeId": "42:2060",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUST",
+      "key": "A_ADJUST.chat",
+      "label": "继续对话",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUST.chat",
+          "nodeId": "42:2066",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ATTACH",
+      "key": "A_ATTACH.photo",
+      "label": "照片",
+      "to": "A_PHOTO",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ATTACH.photo",
+          "nodeId": "43:1964",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ATTACH",
+      "key": "A_ATTACH.text",
+      "label": "行程文本",
+      "to": "A_COMPOSE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ATTACH.text",
+          "nodeId": "43:1971",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ATTACH",
+      "key": "A_ATTACH.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ATTACH.back",
+          "nodeId": "43:1977",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_COMPOSE",
+      "key": "A_COMPOSE.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_COMPOSE.back",
+          "nodeId": "43:1980",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_COMPOSE",
+      "key": "A_COMPOSE.trip",
+      "label": "创建四日行程",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_COMPOSE.trip",
+          "nodeId": "43:1999",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_COMPOSE.trip",
+          "nodeId": "43:2012",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_COMPOSE",
+      "key": "A_COMPOSE.assess",
+      "label": "评估并导出",
+      "to": "R08",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_COMPOSE.assess",
+          "nodeId": "43:2006",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_EXPORT",
+      "key": "A_EXPORT.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_EXPORT.back",
+          "nodeId": "43:2090",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_EXPORT",
+      "key": "A_EXPORT.save",
+      "label": "保存图片",
+      "to": "A_SAVED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_EXPORT.save",
+          "nodeId": "43:2123",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_EXPORT",
+      "key": "A_EXPORT.share",
+      "label": "分享长图",
+      "to": "A_SHARE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_EXPORT.share",
+          "nodeId": "43:2129",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SAVED",
+      "key": "A_SAVED.return",
+      "label": "返回会话",
+      "to": "R08",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SAVED.return",
+          "nodeId": "45:2119",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SAVED",
+      "key": "A_SAVED.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SAVED.back",
+          "nodeId": "45:2126",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SHARE",
+      "key": "A_SHARE.copy",
+      "label": "复制分享信息",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "显示已复制反馈；真实系统剪贴板留给Android",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SHARE.copy",
+          "nodeId": "45:2286",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SHARE",
+      "key": "A_SHARE.done",
+      "label": "完成",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SHARE.done",
+          "nodeId": "45:2315",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SHARE",
+      "key": "A_SHARE.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SHARE.back",
+          "nodeId": "45:2319",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_AVATAR",
+      "key": "A_AVATAR.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_AVATAR.back",
+          "nodeId": "44:1922",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_AVATAR",
+      "key": "A_AVATAR.agent",
+      "label": "设为助手头像",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "agentAvatar=山间",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_AVATAR.agent",
+          "nodeId": "44:1935",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_AVATAR",
+      "key": "A_AVATAR.user",
+      "label": "设为我的头像",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "userAvatar=旅行",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_AVATAR.user",
+          "nodeId": "44:1942",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAME",
+      "key": "A_NAME.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAME.back",
+          "nodeId": "43:2136",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAME",
+      "key": "A_NAME.done",
+      "label": "保存",
+      "to": "P09",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAME.done",
+          "nodeId": "43:2144",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAME",
+      "key": "A_NAME.agent",
+      "label": "助手名字输入框",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "agentName=阿游",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAME.agent",
+          "nodeId": "64:2489",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_NAME",
+      "key": "A_NAME.user",
+      "label": "我的名字输入框",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "userName=小林同学",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_NAME.user",
+          "nodeId": "64:2494",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DEFAULTNAV",
+      "key": "A_DEFAULTNAV.back",
+      "label": "返回",
+      "to": "BACK",
+      "kind": "BACK",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DEFAULTNAV.back",
+          "nodeId": "46:2611",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DEFAULTNAV",
+      "key": "A_DEFAULTNAV.car",
+      "label": "驾车",
+      "to": "SELF",
+      "kind": "STATE",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DEFAULTNAV.car",
+          "nodeId": "46:2624",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DEFAULTNAV",
+      "key": "A_DEFAULTNAV.walk",
+      "label": "步行",
+      "to": "SELF",
+      "kind": "STATE",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DEFAULTNAV.walk",
+          "nodeId": "46:2634",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DEFAULTNAV",
+      "key": "A_DEFAULTNAV.ride",
+      "label": "骑行",
+      "to": "SELF",
+      "kind": "STATE",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DEFAULTNAV.ride",
+          "nodeId": "46:2644",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_KEY",
+      "key": "A_KEY.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_KEY.back",
+          "nodeId": "44:1949",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_KEY",
+      "key": "A_KEY.done",
+      "label": "保存",
+      "to": "K10",
+      "kind": "NAVIGATE",
+      "effect": "按keyTarget仅保存当前服务的占位凭据",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_KEY.done",
+          "nodeId": "44:1957",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_KEY",
+      "key": "A_KEY.example",
+      "label": "API Key输入框",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "keyStatus=已填写占位凭据",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_KEY.example",
+          "nodeId": "64:2499",
+          "sameCandidateRuntime": null
+        },
+        {
+          "key": "A_KEY.example",
+          "nodeId": "44:1971",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_MODEL",
+      "key": "A_MODEL.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_MODEL.back",
+          "nodeId": "44:2046",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_MODEL",
+      "key": "A_MODEL.select",
+      "label": "deepseek-flash",
+      "to": "K10",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_MODEL.select",
+          "nodeId": "44:2055",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TEST",
+      "key": "A_TEST.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TEST.back",
+          "nodeId": "46:2655",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_TEST",
+      "key": "A_TEST.done",
+      "label": "完成",
+      "to": "K10",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_TEST.done",
+          "nodeId": "46:2671",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SDK",
+      "key": "A_SDK.back",
+      "label": "返回／取消",
+      "to": "BACK",
+      "kind": "BACK",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SDK.back",
+          "nodeId": "46:2681",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_SDK",
+      "key": "A_SDK.done",
+      "label": "返回服务配置",
+      "to": "K10",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_SDK.done",
+          "nodeId": "46:2697",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ROTATED",
+      "key": "A_ROTATED.back",
+      "label": "返回／取消",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ROTATED.back",
+          "nodeId": "46:2704",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ROTATED",
+      "key": "A_ROTATED.reset",
+      "label": "重置",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ROTATED.reset",
+          "nodeId": "46:2712",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ROTATED",
+      "key": "A_ROTATED.pan",
+      "label": "拖动取景",
+      "to": "A_ADJUSTED",
+      "kind": "DRAG",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ROTATED.pan",
+          "nodeId": "46:2714",
+          "gesture": "drag",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ROTATED",
+      "key": "A_ROTATED.angle",
+      "label": "微调角度",
+      "to": "A_ADJUSTED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ROTATED.angle",
+          "nodeId": "46:2727",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ROTATED",
+      "key": "A_ROTATED.rotate",
+      "label": "继续旋转",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ROTATED.rotate",
+          "nodeId": "46:2759",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ROTATED",
+      "key": "A_ROTATED.zoom",
+      "label": "调整缩放",
+      "to": "A_ADJUSTED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ROTATED.zoom",
+          "nodeId": "46:2765",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ROTATED",
+      "key": "A_ROTATED.preview",
+      "label": "预览封面",
+      "to": "Y12",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ROTATED.preview",
+          "nodeId": "46:2769",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUSTED",
+      "key": "A_ADJUSTED.back",
+      "label": "返回／取消",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUSTED.back",
+          "nodeId": "46:2776",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUSTED",
+      "key": "A_ADJUSTED.reset",
+      "label": "重置",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUSTED.reset",
+          "nodeId": "46:2784",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUSTED",
+      "key": "A_ADJUSTED.pan",
+      "label": "继续拖动",
+      "to": "X11",
+      "kind": "DRAG",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUSTED.pan",
+          "nodeId": "46:2786",
+          "gesture": "drag",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUSTED",
+      "key": "A_ADJUSTED.angle",
+      "label": "微调角度",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUSTED.angle",
+          "nodeId": "46:2799",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUSTED",
+      "key": "A_ADJUSTED.rotate",
+      "label": "旋转90°",
+      "to": "A_ROTATED",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUSTED.rotate",
+          "nodeId": "46:2831",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUSTED",
+      "key": "A_ADJUSTED.zoom",
+      "label": "调整缩放",
+      "to": "X11",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUSTED.zoom",
+          "nodeId": "46:2837",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_ADJUSTED",
+      "key": "A_ADJUSTED.preview",
+      "label": "预览封面",
+      "to": "Y12",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_ADJUSTED.preview",
+          "nodeId": "46:2841",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_SEARCH",
+      "key": "A_HISTORY_SEARCH.back",
+      "label": "返回历史",
+      "to": "A_HISTORY",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_SEARCH.back",
+          "nodeId": "44:2086",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_SEARCH",
+      "key": "A_HISTORY_SEARCH.query",
+      "label": "搜索会话",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_SEARCH.query",
+          "nodeId": "62:2471",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_SEARCH",
+      "key": "A_HISTORY_SEARCH.clear",
+      "label": "清空会话搜索",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "historyQuery为空且隐藏结果",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_SEARCH.clear",
+          "nodeId": "44:2128",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_SEARCH",
+      "key": "A_HISTORY_SEARCH.result",
+      "label": "北京四日慢旅行",
+      "to": "C07",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_SEARCH.result",
+          "nodeId": "44:2136",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_MENU",
+      "key": "A_HISTORY_MENU.pin",
+      "label": "置顶会话",
+      "to": "A_HISTORY",
+      "kind": "NAVIGATE",
+      "effect": "仅切换当前所选会话置顶状态，并更新分组",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_MENU.pin",
+          "nodeId": "45:2571",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_MENU",
+      "key": "A_HISTORY_MENU.rename",
+      "label": "重命名",
+      "to": "A_TEXT",
+      "kind": "NAVIGATE",
+      "effect": "会话名称独立写回，不修改行程／地点名称",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_MENU.rename",
+          "nodeId": "45:2591",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_MENU",
+      "key": "A_HISTORY_MENU.delete",
+      "label": "删除会话",
+      "to": "A_HISTORY_DELETE",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_MENU.delete",
+          "nodeId": "45:2611",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_MENU",
+      "key": "A_HISTORY_MENU.back",
+      "label": "取消",
+      "to": "A_HISTORY",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_MENU.back",
+          "nodeId": "45:2631",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_DELETE",
+      "key": "A_HISTORY_DELETE.back",
+      "label": "取消",
+      "to": "A_HISTORY_MENU",
+      "kind": "NAVIGATE",
+      "effect": "",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_DELETE.back",
+          "nodeId": "45:2879",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_HISTORY_DELETE",
+      "key": "A_HISTORY_DELETE.confirm",
+      "label": "删除",
+      "to": "A_HISTORY",
+      "kind": "NAVIGATE",
+      "effect": "仅隐藏原型中的所选会话；未删除真实用户数据",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_HISTORY_DELETE.confirm",
+          "nodeId": "45:2885",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYPLACE",
+      "key": "A_DAYPLACE.back",
+      "label": "取消选点",
+      "to": "A_DAY",
+      "kind": "NAVIGATE",
+      "effect": "不写入草稿。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYPLACE.back",
+          "nodeId": "110:3049",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYPLACE",
+      "key": "A_DAYPLACE.query",
+      "label": "地点搜索输入",
+      "to": "A_DAYPLACE",
+      "kind": "STATE",
+      "effect": "原型预置朝阳公园查询；真实高德联想待原生。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYPLACE.query",
+          "nodeId": "110:3059",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYPLACE",
+      "key": "A_DAYPLACE.clear",
+      "label": "清除查询",
+      "to": "A_DAYPLACE",
+      "kind": "STATE",
+      "effect": "恢复常用地点，不修改起终点。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYPLACE.clear",
+          "nodeId": "110:3094",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYPLACE",
+      "key": "A_DAYPLACE.hotel",
+      "label": "选择汉庭酒店",
+      "to": "A_DAY",
+      "kind": "CONDITIONAL",
+      "effect": "根据target只写独立起点或终点草稿。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYPLACE.hotel",
+          "nodeId": "110:3102",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DAYPLACE",
+      "key": "A_DAYPLACE.park",
+      "label": "选择朝阳公园",
+      "to": "A_DAY",
+      "kind": "CONDITIONAL",
+      "effect": "根据target只写独立起点或终点草稿。",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DAYPLACE.park",
+          "nodeId": "110:3134",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.font100",
+      "label": "font100",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.font100",
+          "nodeId": "I170:3535;53923:36682",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.font115",
+      "label": "font115",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.font115",
+          "nodeId": "I170:3535;53923:36683",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.font130",
+      "label": "font130",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.font130",
+          "nodeId": "I170:3535;53923:36684",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.width88",
+      "label": "width88",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.width88",
+          "nodeId": "I170:3580;53923:36682",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.width94",
+      "label": "width94",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.width94",
+          "nodeId": "I170:3580;53923:36683",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.width100",
+      "label": "width100",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.width100",
+          "nodeId": "I170:3580;53923:36684",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.height64",
+      "label": "height64",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.height64",
+          "nodeId": "I170:3611;53923:36682",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.height76",
+      "label": "height76",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.height76",
+          "nodeId": "I170:3611;53923:36683",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.height88",
+      "label": "height88",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.height88",
+          "nodeId": "I170:3611;53923:36684",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.hgap8",
+      "label": "hgap8",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.hgap8",
+          "nodeId": "I170:3642;53923:36682",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.hgap12",
+      "label": "hgap12",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.hgap12",
+          "nodeId": "I170:3642;53923:36683",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.hgap16",
+      "label": "hgap16",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.hgap16",
+          "nodeId": "I170:3642;53923:36684",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.vgap8",
+      "label": "vgap8",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.vgap8",
+          "nodeId": "I170:3673;53923:36682",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.vgap12",
+      "label": "vgap12",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.vgap12",
+          "nodeId": "I170:3673;53923:36683",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.vgap16",
+      "label": "vgap16",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只更新草稿与预览",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.vgap16",
+          "nodeId": "I170:3673;53923:36684",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.reset",
+      "label": "reset",
+      "to": "SELF",
+      "kind": "STATE",
+      "effect": "只重置草稿",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.reset",
+          "nodeId": "170:3058",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.back",
+      "label": "back",
+      "to": "A_SETTINGS/P09",
+      "kind": "CONDITIONAL",
+      "effect": "不提交，按caller返回",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.back",
+          "nodeId": "170:3051",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    },
+    {
+      "from": "A_DISPLAY",
+      "key": "A_DISPLAY.apply",
+      "label": "apply",
+      "to": "A_SETTINGS/P09",
+      "kind": "CONDITIONAL",
+      "effect": "复制30项草稿到正式偏好，按caller返回",
+      "historicalFigmaBindings": [
+        {
+          "key": "A_DISPLAY.apply",
+          "nodeId": "170:3701",
+          "sameCandidateRuntime": null
+        }
+      ],
+      "sameCandidateRuntime": null
+    }
+  ],
+  "states": [
+    {
+      "page": "H01",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2807",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/01-H01-Day1.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": {
+        "scope": "共用封面的大字定向复验，非整页",
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "figma": "cover-readability/figma-320-cover.png",
+        "native": "cover-readability/320-200-H01-matching-cover.png"
+      },
+      "sameCandidateNavigation": {
+        "scope": "封面和时间评估的定向回程",
+        "entry": "cover-readability/README.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/H01.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "M02",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2930",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/19-M02-Day3.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/M02.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "D_EDIT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3561",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-d_edit.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "D_SHOW",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3617",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/17-D_SHOW-H01.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/D_SHOW.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "E04",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3669",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/34-E04-name.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/E04.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "S05",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3737",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/stay.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/S05.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "T05",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/02-T05-Day1.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": {
+        "scope": "共用封面的大字定向复验，非整页",
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "figma": "cover-readability/figma-320-cover.png",
+        "native": "cover-readability/320-200-T05-target-day.png"
+      },
+      "sameCandidateNavigation": {
+        "scope": "封面和时间评估的定向回程",
+        "entry": "cover-readability/README.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/T05.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "L06",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3051",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/08-L06.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/L06.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "C07",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2984",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/28-C07-top.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-C07.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/C07.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "R08",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3080",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/result-chat.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-R08.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      }
+    },
+    {
+      "page": "P09",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3932",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/40-profile-settings.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/P09.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "K10",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3983",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-services.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/K10.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "X11",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4027",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/X11.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "Y12",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4092",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/Y12.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": {
+        "scope": "共用封面的大字定向复验，非整页",
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "figma": "cover-readability/figma-320-cover.png",
+        "native": "cover-readability/320-200-Y12.png"
+      },
+      "sameCandidateNavigation": {
+        "scope": "封面和时间评估的定向回程",
+        "entry": "cover-readability/README.md"
+      }
+    },
+    {
+      "page": "A_SETTINGS",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3137",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/12-H01-settings.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_SETTINGS.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_PHOTO",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4134",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-photo.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_ICONS",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4154",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_icons.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_CUSTOM",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4175",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_custom.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_TEXT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4276",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/11-L06-rename.png",
+      "earlierIntegration": "修后系统返回已验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_SEARCH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4365",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_search.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_SEARCH.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_TIME",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4382",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_time.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/narrow/A_TIME.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_APPOINTMENT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4891",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/itinerary-figma/figma-a_appointment.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/narrow/A_APPOINTMENT.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_DAY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-3175",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/03-A_DAY.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DAY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_DAYPLACE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/37-A_DAYPLACE.png",
+      "earlierIntegration": "修后同候选已验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_DAYPLACE.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_TRANSPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4910",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/transport.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_TRANSPORT.png",
+        "entryProof": "41203a5/page-entry.json"
+      },
+      "visualDifferenceIssue": "https://github.com/JunyeFu/Travel-with-me/issues/25",
+      "targetedVisualAndNavigationEvidence": "transport-controls/README.md"
+    },
+    {
+      "page": "A_RESULT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/assessment-default-result.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_NAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-routes.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_NAV.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_HANDOFF",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5110",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-handoff.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_DAYNAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5122",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-daynav.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DAYNAV.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_MENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5156",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/15-H01-menu.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/A_MENU.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_ADD",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5301",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/16-H01-add.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/A_ADD.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_TRIPMENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5446",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-tripmenu.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages-follow-up/A_TRIPMENU.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_NEW",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5504",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/09-A_NEW.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_NEW.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_IMPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5526",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/22-A_IMPORT.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_IMPORT.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_HISTORY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5540",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/31-history.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_HISTORY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_ADJUST",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5667",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/24-A_ADJUST-library.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_ADJUST.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_ATTACH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5704",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-attach.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-A_ATTACH-layer.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      },
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_ATTACH.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_COMPOSE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5785",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/30-C07-keyboard.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "previousCandidateEvidence": {
+        "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+        "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+        "figmaImage": "../ui-90/explore-22-current/figma-A_COMPOSE.png",
+        "pairedEvidence": "../ui-90/explore-22-current/closure.md"
+      }
+    },
+    {
+      "page": "A_EXPORT",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6730",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-export-generated.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_EXPORT.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_SAVED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6761",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-save-preview.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_SHARE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6830",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-share-sheet.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_AVATAR",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6903",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-avatar.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_AVATAR.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_NAME",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-6913",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-name.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_NAME.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_DEFAULTNAV",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7009",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-defaultnav.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DEFAULTNAV.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_KEY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7035",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/credential-A_KEY.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": null,
+        "entryProof": "deep-pages/android-observations.json",
+        "capture": "Secure Android window. UI entered and returned, screenshot excluded."
+      }
+    },
+    {
+      "page": "A_MODEL",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7127",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-model.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_MODEL.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_TEST",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7138",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/follow-test.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_TEST.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_SDK",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7149",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/credential-A_SDK.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_SDK.png",
+        "entryProof": "deep-pages/android-observations.json"
+      },
+      "visualDifferenceIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45"
+    },
+    {
+      "page": "A_ROTATED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7165",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/A_ROTATED.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_ADJUSTED",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7226",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-media-figma/A_ADJUSTED.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_HISTORY_SEARCH",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7287",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-history-search.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_HISTORY_SEARCH.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_HISTORY_MENU",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7378",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/32-history-menu.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_HISTORY_MENU.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_HISTORY_DELETE",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7529",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-history-delete.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "deep-pages/native/A_HISTORY_DELETE.png",
+        "entryProof": "deep-pages/android-observations.json"
+      }
+    },
+    {
+      "page": "A_DISPLAY",
+      "kind": "默认",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8400",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/extra-display.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_DISPLAY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_SETTINGS_LIBRARY",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8436",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_SETTINGS_LIBRARY.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_SETTINGS_LIBRARY.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_IMPORT_SOURCE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8485",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_IMPORT_SOURCE.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_IMPORT_SOURCE.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_TRIP_MANAGE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8520",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_TRIP_MANAGE.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null,
+      "currentNativePageEntry": {
+        "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+        "screenshot": "41203a5/current-pages/A_TRIP_MANAGE.png",
+        "entryProof": "41203a5/page-entry.json"
+      }
+    },
+    {
+      "page": "A_TRIP_DELETE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8535",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_TRIP_DELETE.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_TRIP_DELETE_OTHER",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8558",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_TRIP_DELETE_OTHER.png",
+      "earlierIntegration": "所列场景通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_DRAFT_EDIT",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8581",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_DRAFT_EDIT.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_DRAFT_EDIT_NEXT",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8605",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_DRAFT_EDIT_NEXT.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_DRAFT_PICK_PLACE",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8629",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_DRAFT_PICK_PLACE.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_IMPORT_OPTIONS",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8644",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_IMPORT_OPTIONS.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_DRAFT_OPTIONS",
+      "kind": "行程库补充",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8656",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/probe/visual-library-figma-supplement/A_DRAFT_OPTIONS.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "T05",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-3829",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/assessment-expired-overview.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_RESULT",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-4968",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/assessment-expired-result.png",
+      "earlierIntegration": "部分通过",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    },
+    {
+      "page": "A_NAV",
+      "kind": "条件",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-5016",
+      "baseline": "https://github.com/JunyeFu/Travel-with-me/blob/5d35a50a41867d47ed4c13aaf9d5cc9b499f3dab/docs/development/android-warm/defects/evidence/ui-61-pre/native/routes-stale.png",
+      "earlierIntegration": "未验",
+      "sameCandidateVisual": null,
+      "sameCandidateNavigation": null
+    }
+  ],
+  "previousCandidate": {
+    "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+    "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb"
+  },
+  "release": "https://github.com/JunyeFu/Travel-with-me/releases/tag/android-q02-20261128-41203a5",
+  "observedCount": {
+    "nativePageEntry": 42,
+    "fullPageContract": 0,
+    "controlContract": 0,
+    "bindingContract": 0
+  }
+}

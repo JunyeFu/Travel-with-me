@@ -1,0 +1,36 @@
+{
+  "widthDp": 360,
+  "systemFontScale": 1.0,
+  "tripId": "demo-trip-bj-may",
+  "day": "Day 3",
+  "picker": "topResumedActivity=ActivityRecord{3e8261f u0 com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerActivity t585}",
+  "sourceSha256": "d1451600ca3770dd1961b793857679578dd3ed6c1966c1a251716a18bb3b2160",
+  "sourceMatchedFixture": true,
+  "previewSize": [
+    774,
+    301
+  ],
+  "firstTransform": {
+    "quarterTurns": 3,
+    "fineDegrees": 0,
+    "zoom": 1,
+    "focusX": 0.5,
+    "focusY": 0.5
+  },
+  "secondTransform": {
+    "quarterTurns": 2,
+    "fineDegrees": 0,
+    "zoom": 1,
+    "focusX": 0.5,
+    "focusY": 0.5
+  },
+  "previewSha256": [
+    "ce1b8be16e94130979c650686023948535f1666e8b775f862faa2f42fcd78eee",
+    "f32c5f9a9af63f4207d5acad16695d513c6d3fe732aefd4eb0dd2ce6d2207d5a"
+  ],
+  "coverIdPreserved": true,
+  "wholeWorkspacePreserved": true,
+  "pickerCancelReturned": true,
+  "returnedToSettingsThenOriginalDay": true,
+  "initialMediaSessionCount": 6
+}

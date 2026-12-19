@@ -1,0 +1,17 @@
+{
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "talkbackBound": true,
+  "touchExploration": true,
+  "givenTarget": "时间评估",
+  "targetBounds": [
+    155,
+    438,
+    299,
+    491
+  ],
+  "gestures": "emulator touch hardware tap, double tap, Android Back",
+  "deviceSettingsRestored": true,
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "observed": "TalkBack 原生绿框聚焦「时间评估」，本次未通过双击实际进入",
+  "verifiedFocusImage": "41203a5/talkback-activated/03-focus-before-activation.png"
+}

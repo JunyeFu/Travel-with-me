@@ -1,0 +1,33 @@
+{
+  "source": "4ce0bc759c431aa743e07a5c90d42ec6e9759175",
+  "apkSha256": "d1b5a37931a16fe55a5c7125fd4ea8170ec52e4b47331f1005566e155979300e",
+  "android": "14",
+  "viewport": "1080x2400",
+  "fontScale": 1.0,
+  "day1Bounds": {
+    "backpack": [
+      60,
+      1296,
+      231,
+      1440
+    ],
+    "placeTitle": [
+      168,
+      1572,
+      504,
+      1644
+    ],
+    "bottomNav": [
+      397,
+      2316,
+      481,
+      2376
+    ]
+  },
+  "cases": {
+    "backpackAbovePlaceCard": true,
+    "day1Count2AndTopBack": true,
+    "day2Count6AndPickSecond": true,
+    "androidBackRetainsSelection": true
+  }
+}

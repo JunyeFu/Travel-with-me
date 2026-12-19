@@ -1,0 +1,19 @@
+{
+  "case": "alternate",
+  "pickerLaunches": 1,
+  "actualActivityResultRegistry": true,
+  "registryStateSavedAndRestored": true,
+  "rawResultsReceivedInOneEventLoop": true,
+  "lateSameCodeRecognized": false,
+  "sameOwnerIgnoredBeforeRecreation": true,
+  "sameStageAfterRecreation": true,
+  "firstPreviewVisible": true,
+  "secondPreviewVisible": false,
+  "cancelNotificationsAfterReplay": 0,
+  "formalDataPreservedBeforeConfirm": true,
+  "explicitConfirmation": true,
+  "formalTripTitlesAtEnd": [
+    "第一份备份行程"
+  ],
+  "explicitSameFileRetryAccepted": false
+}

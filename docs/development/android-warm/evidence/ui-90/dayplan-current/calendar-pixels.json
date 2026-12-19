@@ -1,0 +1,26 @@
+{
+  "360-departure-ivory-grid.png": {
+    "resolutionPx": [
+      945,
+      2121
+    ],
+    "mostFrequentColor": "#FFF9ED",
+    "pixelCount": 1083588
+  },
+  "360-deadline-cross-year.png": {
+    "resolutionPx": [
+      945,
+      2121
+    ],
+    "mostFrequentColor": "#FFF9ED",
+    "pixelCount": 1082947
+  },
+  "320-leap-day-list.png": {
+    "resolutionPx": [
+      840,
+      1886
+    ],
+    "mostFrequentColor": "#FFF9ED",
+    "pixelCount": 836228
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "widthDp": 360,
+  "systemFontScale": 1.0,
+  "source": "R08",
+  "matchedTitle": "FilterTarget90",
+  "typedQuery": "FilterTarget90",
+  "keyboardFirstBackKeptQuery": true,
+  "filteredControls": [
+    "11月24日",
+    "FilterTarget90",
+    "会话搜索关键词",
+    "历史回复也会保留。",
+    "搜索会话",
+    "搜索结果",
+    "清除",
+    "返回"
+  ],
+  "filteredMoreExposed": false,
+  "ordinaryMoreExposed": true,
+  "archiveUnchanged": true
+}

@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+  "appPackage": "me.travel.journal.qa90map",
+  "testPackage": "me.travel.journal.qa90map.test",
+  "appSha256": "3966476395c069fccde73866b6b8e204b5da26beeebc689a3716d238b77ef8ac",
+  "testSha256": "f581fa0f8bc61c7089fc14a8a6dc21d24216d9f3b59f8926eefe5fa45bd1ff60",
+  "standardApkSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+  "sameDexAssetsLibraries": true,
+  "checks": {
+    "dayplan-draft": {
+      "total": 46,
+      "passed": 46,
+      "evidence": "dayplan-draft.json"
+    },
+    "dayplan-closure": {
+      "total": 7,
+      "passed": 7,
+      "evidence": "dayplan-closure.json"
+    },
+    "assessment": {
+      "total": 27,
+      "passed": 27,
+      "evidence": "assessment.json"
+    }
+  }
+}

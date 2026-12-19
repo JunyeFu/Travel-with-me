@@ -1,0 +1,9 @@
+{
+  "afterApkSha256": "943ec0aea395039ac6b9eafff14074f7a5910bb7e8271ba9b0805a1fab05c967",
+  "afterSource": "f2a471863354c4547be1a850fc9e5d077c1799e4",
+  "device": "emulator-5582",
+  "applicationId": "me.travel.journal",
+  "beforeSource": "d442b64ff2b90958bc218c1c373debc7bcc9cde6",
+  "beforeApkSha256": "8755c49382bf1f89c602e477814d34af80eaf84586c87329d449f0358516ad0d",
+  "sameManifestAssetsAndNativeLibraries": true
+}

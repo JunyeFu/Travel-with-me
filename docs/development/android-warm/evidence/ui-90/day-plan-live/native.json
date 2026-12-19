@@ -1,0 +1,205 @@
+{
+  "source": "fdb8af706188c5aa87ce15cbc422a451bb1659d4",
+  "apkSha256": "728cbcb4de35e8fa21c10432637d7ff4ef32b465948e166bc713679d5ecb66cc",
+  "testApkSha256": "1f377671ac1280a2b7265d5a5002db241aa994f3214dbdffeaf3072d8c49f54c",
+  "api": 35,
+  "runner": "dayplan-draft",
+  "checks": [
+    {
+      "id": "B03-n-plus-one-with-both-boundaries",
+      "passed": true
+    },
+    {
+      "id": "B03-no-implicit-first-day",
+      "passed": true
+    },
+    {
+      "id": "B03-projection-never-writes",
+      "passed": true
+    },
+    {
+      "id": "B03-zero-coordinate-kept",
+      "passed": true
+    },
+    {
+      "id": "B03-stale-pending-not-stuck",
+      "passed": true
+    },
+    {
+      "id": "B03-mode-invalidates-only-affected-leg",
+      "passed": true
+    },
+    {
+      "id": "B03-ticket-full-input-match",
+      "passed": true
+    },
+    {
+      "id": "B03-leaving-transit-clears-subway",
+      "passed": true
+    },
+    {
+      "id": "B03-matching-fact-adopted",
+      "passed": true
+    },
+    {
+      "id": "B03-a-b-a-does-not-revive-obsolete-fact",
+      "passed": true
+    },
+    {
+      "id": "B03-city-input-mismatch",
+      "passed": true
+    },
+    {
+      "id": "B03-cross-day-minutes",
+      "passed": true
+    },
+    {
+      "id": "B03-late-road-cannot-cross-day",
+      "passed": true
+    },
+    {
+      "id": "B03-date-legacy-offset-readback",
+      "passed": true
+    },
+    {
+      "id": "B03-date-undated-legacy-readback",
+      "passed": true
+    },
+    {
+      "id": "B03-date-cross-year-save",
+      "passed": true
+    },
+    {
+      "id": "B03-date-leap-same-day",
+      "passed": true
+    },
+    {
+      "id": "B03-date-order-and-range-no-partial-write",
+      "passed": true
+    },
+    {
+      "id": "B03-date-only-preserves-concurrent-clock",
+      "passed": true
+    },
+    {
+      "id": "B03-date-end-only-preserves-legacy-next-day-anchor",
+      "passed": true
+    },
+    {
+      "id": "B03-date-reanchor-preserves-legacy-offset",
+      "passed": true
+    },
+    {
+      "id": "B03-cross-edit-cancel-no-write",
+      "passed": true
+    },
+    {
+      "id": "B03-boundary-patch-validates-current-merge",
+      "passed": true
+    },
+    {
+      "id": "B03-boundary-only-does-not-save-stay",
+      "passed": true
+    },
+    {
+      "id": "B03-time-only-keeps-current-roads",
+      "passed": true
+    },
+    {
+      "id": "B03-concurrent-unedited-fields-preserved",
+      "passed": true
+    },
+    {
+      "id": "B03-stay-exact-fields-one-commit",
+      "passed": true
+    },
+    {
+      "id": "UI-92-enabled-arrival-stores-next-day-offset",
+      "passed": true
+    },
+    {
+      "id": "UI-92-disabled-appointment-retains-minute-in-draft",
+      "passed": true
+    },
+    {
+      "id": "UI-92-off-commit-clears-fixed-start-without-changing-visit",
+      "passed": true
+    },
+    {
+      "id": "B03-invalid-no-half-save",
+      "passed": true
+    },
+    {
+      "id": "B03-confirm-does-not-revive-stale-road",
+      "passed": true
+    },
+    {
+      "id": "B03-new-place-and-boundary-same-transaction",
+      "passed": true
+    },
+    {
+      "id": "B03-io-failure-keeps-formal-and-draft",
+      "passed": true
+    },
+    {
+      "id": "B03-event-transport-focus-middle-and-no-focus-retains-selection",
+      "passed": true
+    },
+    {
+      "id": "B03-event-transport-focus-last-to-end",
+      "passed": true
+    },
+    {
+      "id": "UI-93-recovery-focuses-start-and-exact-adjacency",
+      "passed": true
+    },
+    {
+      "id": "B03-missing-event-focus-no-first-leg",
+      "passed": true
+    },
+    {
+      "id": "B03-same-day-explicit-entry",
+      "passed": true
+    },
+    {
+      "id": "B03-rotation-bind-keeps-half-input",
+      "passed": true
+    },
+    {
+      "id": "B03-point-cancel-keeps-target-field",
+      "passed": true
+    },
+    {
+      "id": "B03-savedstate-fields-no-query-replay",
+      "passed": true
+    },
+    {
+      "id": "B03-result-release-preserves-draft",
+      "passed": true
+    },
+    {
+      "id": "B03-repeated-result-arrange-enters-stay",
+      "passed": true
+    },
+    {
+      "id": "B03-workspace-reset-same-id-clears-session",
+      "passed": true
+    },
+    {
+      "id": "B03-workspace-reset-clears-saved-draft",
+      "passed": true
+    },
+    {
+      "id": "B03-online-candidate-returns-and-only-fills-target-draft",
+      "passed": true
+    },
+    {
+      "id": "B03-start-and-end-search-inputs-are-independent",
+      "passed": true
+    },
+    {
+      "id": "B03-cancelled-poi-never-fills-the-target",
+      "passed": true
+    }
+  ]
+}

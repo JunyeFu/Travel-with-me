@@ -1,0 +1,42 @@
+{
+  "source": "3c22cb7dc7c56b80cfc93808dbabc6faf75f5981",
+  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "testSha256": "84e783cf7f08bf52eb8409ff852a1680b965be3d3c1bdab0070dd8d456ded734",
+  "cases": {
+    "360-100": {
+      "count": 46,
+      "passed": 46,
+      "failed": []
+    },
+    "explore": {
+      "count": 39,
+      "passed": 39,
+      "failed": []
+    },
+    "theme-figma": {
+      "count": 7,
+      "passed": 7,
+      "failed": []
+    },
+    "warm-inputs": {
+      "count": 6,
+      "passed": 6,
+      "failed": []
+    },
+    "assessment": {
+      "count": 27,
+      "passed": 27,
+      "failed": []
+    },
+    "artifact": {
+      "count": 23,
+      "passed": 23,
+      "failed": []
+    },
+    "320-200": {
+      "count": 46,
+      "passed": 46,
+      "failed": []
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "d442b64ff2b90958bc218c1c373debc7bcc9cde6",
+  "apkSha256": "8755c49382bf1f89c602e477814d34af80eaf84586c87329d449f0358516ad0d",
+  "scenario": "library",
+  "widthDp": 360,
+  "fontScale": 1,
+  "result": {
+    "lifecycle": {
+      "taskId": 17,
+      "pidBefore": "8807",
+      "pidAfter": "9415",
+      "noProcessBeforeReopen": true,
+      "oldTaskRetained": true,
+      "command": "am kill --user current"
+    },
+    "selectedPlace": "祈年殿",
+    "selectedPlaceRestored": false,
+    "prefill": [
+      "天坛"
+    ],
+    "defaultPlace": "天坛",
+    "searchRestored": false,
+    "queryRestored": false,
+    "restoredAwaitingExplicitSearch": false,
+    "sourceAnchor": [
+      650,
+      309,
+      818,
+      372
+    ],
+    "returnedAnchor": [
+      650,
+      413,
+      818,
+      476
+    ],
+    "sameAnchor": false,
+    "draftNoWrite": true,
+    "workspaceNoWrite": true,
+    "observed": {
+      "visible": [
+        "返回",
+        "编辑地点与停留",
+        "Day 1 · 天坛与老城",
+        "天坛",
+        "更换地点",
+        "备注",
+        "备注",
+        "未填写",
+        "预计停留",
+        "预计停留",
+        "未填写",
+        "祈年殿",
+        "前门大街",
+        "大栅栏",
+        "Day 2 · 故宫与景山",
+        "故宫博物院",
+        "草稿设置",
+        "查看草稿"
+      ],
+      "fields": [
+        "",
+        ""
+      ],
+      "ime": false
+    }
+  }
+}

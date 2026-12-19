@@ -1,0 +1,24 @@
+{
+  "source": "2067e06b635e1449ecb679415190ac4b8c96e4bc",
+  "apkSha256": "4af13f50e5c3f737bb97b8dc718cd0bf6cdf083f4f4896e473b37594b101c122",
+  "device": "vivo V2055A",
+  "adbReverseEmpty": true,
+  "previousWalkingEstimateIsSynthetic": true,
+  "changedModeImmediatelyHidesOldDuration": true,
+  "failedRoadAndMissingCoordinate": {
+    "providerCode": 10001,
+    "missing": "终点坐标",
+    "formalUnchangedBeforeSave": true
+  },
+  "savedFailedStates": [
+    {
+      "mode": "driving",
+      "queryState": "failed"
+    },
+    {
+      "mode": "walking",
+      "queryState": "failed"
+    }
+  ],
+  "originalFilesVerified": true
+}

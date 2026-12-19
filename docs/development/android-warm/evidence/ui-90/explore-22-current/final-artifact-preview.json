@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "3c22cb7dc7c56b80cfc93808dbabc6faf75f5981",
+  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "artifactId": "ea499773-60cc-4237-9505-14a9f62472b4",
+  "displayName": "QA90-R08-Day3-1795838822.png",
+  "source": {
+    "sha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f",
+    "byteCount": 128245,
+    "dimensions": [
+      900,
+      2080
+    ]
+  },
+  "previewBack": {
+    "originalCardAndDraft": true,
+    "before": {
+      "actions": {
+        "预览": [
+          116,
+          1455,
+          200,
+          1518
+        ],
+        "分享": [
+          578,
+          1455,
+          662,
+          1518
+        ]
+      },
+      "viewport": [
+        0,
+        357,
+        945,
+        1626
+      ]
+    },
+    "after": {
+      "actions": {
+        "预览": [
+          116,
+          1455,
+          200,
+          1518
+        ],
+        "分享": [
+          578,
+          1455,
+          662,
+          1518
+        ]
+      },
+      "viewport": [
+        0,
+        357,
+        945,
+        1626
+      ]
+    },
+    "exactAnchor": true
+  }
+}

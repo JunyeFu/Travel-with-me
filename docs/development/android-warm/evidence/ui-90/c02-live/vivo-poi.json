@@ -1,0 +1,35 @@
+{
+  "source": "2067e06b635e1449ecb679415190ac4b8c96e4bc",
+  "apkSha256": "4af13f50e5c3f737bb97b8dc718cd0bf6cdf083f4f4896e473b37594b101c122",
+  "device": "vivo V2055A",
+  "adbReverseEmpty": true,
+  "safeFixture": "synthetic trip with public POIs",
+  "clearRemovesCandidateRows": true,
+  "savedDistinctPoiIdsAndCoordinates": [
+    {
+      "name": "星巴克(王府井喜悦店)",
+      "addr": "王府井大街301号王府井喜悦-1F层(东门进入直行10m,扶梯下到-1F可见)",
+      "city": "北京市",
+      "poiId": "B0FFHU6907",
+      "lnglat": [
+        116.410886,
+        39.909837
+      ],
+      "resolved": true
+    },
+    {
+      "name": "星巴克(北京西单北大街第二店)",
+      "addr": "北京城区西单北大街133号君太百货二层",
+      "city": "北京市",
+      "poiId": "B0FFJBBQO1",
+      "lnglat": [
+        116.373125,
+        39.909841
+      ],
+      "resolved": true
+    }
+  ],
+  "endpointMinutesUnchanged": true,
+  "reopenedSameFormalWorkspace": true,
+  "originalFilesVerified": true
+}

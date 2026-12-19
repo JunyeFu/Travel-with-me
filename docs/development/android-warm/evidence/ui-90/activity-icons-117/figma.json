@@ -1,0 +1,71 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "prototypePage": "264:2806",
+  "presentTested": true,
+  "components": {
+    "hotel": "5:76",
+    "food": "5:82",
+    "park": "5:79",
+    "fallback": "5:72"
+  },
+  "slots": {
+    "mapCurrent": "264:2970",
+    "mapNext": "264:2977",
+    "stayNext": "279:3817"
+  },
+  "paths": [
+    {
+      "from": "M02",
+      "actions": [
+        "select Day 1"
+      ],
+      "observed": "前往酒店放行李 uses bed. 吃寿司郎 uses dining."
+    },
+    {
+      "from": "M02",
+      "actions": [
+        "Day 3",
+        "Day 4",
+        "routes",
+        "return to stay and transit",
+        "open next activity detail",
+        "back",
+        "back",
+        "back"
+      ],
+      "observed": "Day 4 opens 从酒店出发 with park next. 详情 reads 大运河森林公园 and Day 4 · 上午. Stay and route return, then map displays the original hotel and park pair."
+    },
+    {
+      "from": "M02",
+      "actions": [
+        "Day 4",
+        "pick current next row",
+        "details",
+        "back"
+      ],
+      "observed": "Current 大运河森林公园 keeps park/waves, other hotel preserves bed. Final return restored the selected park."
+    },
+    {
+      "from": "S05",
+      "actions": [
+        "Day 4",
+        "next activity"
+      ],
+      "observed": "Current becomes 大运河森林公园, final 2/2 hides next row."
+    },
+    {
+      "from": "S05",
+      "actions": [
+        "Day 1",
+        "Day 2",
+        "next activity",
+        "Day 3",
+        "next activity",
+        "next activity",
+        "next activity"
+      ],
+      "observed": "Day 1 shows dining; Day 2 unfamiliar shopping falls back to place; Day 3 switches dining to park and back to a bed by station 5."
+    }
+  ],
+  "openRelated": "D55/#118 includes stay duration and time range data, actual route modes, draft/commit, and source variants."
+}

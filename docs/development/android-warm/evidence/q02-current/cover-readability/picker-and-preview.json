@@ -1,0 +1,22 @@
+{
+  "source": "fc8a7559487fd6cc98236be20a1e0b3146417235",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "realSystemPicker": true,
+  "realTitle": "北城周末封面验收",
+  "realSubtitle": "北京 · 2天 · 8个地点",
+  "includesUnscheduled": true,
+  "previewAssessmentReadOnly": true,
+  "itineraryWidthDp": 360,
+  "itinerarySystemFontScale": 1.0,
+  "itineraryReadjustAndCancel": true,
+  "libraryWidthDp": 320,
+  "librarySystemFontScale": 2.0,
+  "libraryAppliedToSameTrip": true,
+  "preservedCore": true,
+  "appliedAssetDimensions": [
+    522,
+    203
+  ],
+  "persistedAfterColdOpen": true,
+  "originalBytesRestored": true
+}

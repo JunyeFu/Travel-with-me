@@ -1,0 +1,44 @@
+{
+  "widthDp": 320,
+  "systemFontScale": 2.0,
+  "day": "Day 3",
+  "activityAnchor": "亮马河漫步，更多",
+  "anchorBounds": [
+    693,
+    1231,
+    756,
+    1294
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "searchFresh": true,
+      "typedText": "CorrectPlace1",
+      "firstBackClosedKeyboard": true,
+      "searchExit": "top",
+      "addLayerCancel": true,
+      "activityBounds": [
+        693,
+        1231,
+        756,
+        1294
+      ],
+      "workspaceUnchanged": true
+    },
+    {
+      "cycle": 2,
+      "searchFresh": true,
+      "typedText": "CorrectPlace2",
+      "firstBackClosedKeyboard": true,
+      "searchExit": "system",
+      "addLayerCancel": true,
+      "activityBounds": [
+        693,
+        1231,
+        756,
+        1294
+      ],
+      "workspaceUnchanged": true
+    }
+  ]
+}

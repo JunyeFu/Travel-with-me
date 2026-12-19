@@ -1,0 +1,11 @@
+{
+  "profile": "320-200",
+  "source": "9ddb05c1b6ee547443b02b10c9eb7657c5bf483d",
+  "apkSha256": "29e99742098a4dd53795114649345642bd56a7bbef3b402fd42ff646d4e379d8",
+  "checks": [
+    "createAndImportReturnToLibrary",
+    "cancelPreservesIndependentSelection",
+    "deleteOtherKeepsCurrentTrip",
+    "management returns through library settings"
+  ]
+}

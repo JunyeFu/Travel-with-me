@@ -1,0 +1,60 @@
+{
+  "serial": "emulator-5586",
+  "avd": "TravelQa90Legacy28",
+  "api": 28,
+  "android": "9",
+  "sourceCommit": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+  "installedPackage": "me.travel.journal",
+  "installedSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+  "dpi": 420,
+  "coldStartLauncherTap": [
+    "944",
+    "1527"
+  ],
+  "coldStartPriorProcessAbsent": true,
+  "captureElapsedMs": 2635,
+  "wordmarkExpectedPx": 393.75,
+  "art": {
+    "widthPx": 1080,
+    "heightPx": 1920,
+    "artEdgeColorPixels": [
+      71,
+      97
+    ],
+    "wordmarkMeasuredPx": 390,
+    "wordmarkCenterPx": 541.5
+  },
+  "homeLabels": [
+    "行程",
+    "打开地图",
+    "行程设置",
+    "行程封面",
+    "五一北京行程",
+    "北京 · 4天 · 16个地点",
+    "时间评估",
+    "全部",
+    "Day 1",
+    "Day 2",
+    "Day 3",
+    "Day 4",
+    "未排期",
+    "下午",
+    "前往酒店放行李",
+    "汉庭酒店(通州会议中心店)",
+    "前往酒店放行李，更多",
+    "交通待查询",
+    "晚上",
+    "吃寿司郎",
+    "首开通州万象汇",
+    "吃寿司郎，更多",
+    "添加活动",
+    "行程",
+    "地图"
+  ],
+  "launcherResumeSamePid": true,
+  "screenshots": [
+    "01-launcher.png",
+    "02-startup.png",
+    "03-itinerary.png"
+  ]
+}

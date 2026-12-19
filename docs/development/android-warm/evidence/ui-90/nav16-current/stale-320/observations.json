@@ -1,0 +1,11 @@
+{
+  "source": "caf893b9281094dad215b77c311894cee08635ce",
+  "apkSha256": "e3615ac7765fb1e080b6ab77378737f3ce79c5f500577cf48734f8486b9634f5",
+  "widthDp": 320,
+  "fontScale": 2,
+  "formalModeChangedFromUi": true,
+  "staleQueueIdAndProgressUnchanged": true,
+  "staleBlocksLaunchAndAdvance": true,
+  "explicitRebuildUsesNewMode": true,
+  "mapPointPreserved": true
+}

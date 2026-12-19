@@ -1,0 +1,421 @@
+{
+  "status": "待修",
+  "findings": [
+    {
+      "navigationId": "NAV-17",
+      "finding": "在线选点需要滚到底二次确认，终点沿用起点查询",
+      "status": "修后同候选已验",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/90",
+      "approved": "从当天设置打开独立起点或终点。点选只填对应草稿字段并返回，取消保留正式行程。",
+      "observed": "vivo 修前点击北京大学后，核实结果被加到列表末尾，出现同名确认项。再打开终点时保留起点的查询文字。",
+      "retest": "修后 vivo 两档在线点选一次返回，常规档分别写北京大学与清华大学。新开终点保持空查询。取消后设备工作区没有写入。",
+      "approvedEvidence": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/commit/fdb8af706188c5aa87ce15cbc422a451bb1659d4"
+      ],
+      "runtimeEvidence": [
+        "day-plan-live/before/duplicate-after-scroll.png",
+        "day-plan-live/after-360/end-draft.png",
+        "day-plan-live/after-320/observations.json",
+        "day-plan-live/native.json"
+      ]
+    },
+    {
+      "navigationId": "NAV-15",
+      "finding": "自定义编辑父层",
+      "status": "修后应用回程已验",
+      "runtime": "Android 15、360dp／100% 和 320dp／200%、标准 APK，使用无高德 SDK Key 的合成数据",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/23",
+      "approved": "第一条从 D_SHOW 进入 D_EDIT，点名称或内容打开 A_CUSTOM，取消回 D_EDIT。第二条可从 D_SHOW 直接打开 A_CUSTOM，取消回 D_SHOW。完成统一回 D_SHOW。",
+      "observed": "原记录从第二条直接进入并回 D_SHOW，符合该入口。d34f180 实际缺失第一条 D_EDIT 字段打开 A_CUSTOM 的动作。9d4abe3 修后共 6 个分支通过。",
+      "reproduction": [
+        "在行程 Day 3 打开亮马河漫步",
+        "点已存第一条进入内联状态",
+        "点内容，核对是否进入独立编辑并聚焦相应字段",
+        "在独立编辑中修改后逐层返回，核对已存数据和来源"
+      ],
+      "acceptance": "独立面板由编辑行进入，取消时只丢本层未提交修改并回到原行的编辑层，保留目的活动、原稿和进入来源。确认、再开及两根返回分别实测。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-nav14-15-23.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/9d4abe34d2ed91b5faa1b473cbe1e817783f6f2e/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt",
+        "https://github.com/JunyeFu/Travel-with-me/blob/9d4abe34d2ed91b5faa1b473cbe1e817783f6f2e/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryModel.kt"
+      ],
+      "runtimeEvidence": [
+        "detail-return/path.json",
+        "detail-return/05-map-two-readonly.png",
+        "detail-return/06-full-editor.png",
+        "detail-return/06b-cancelled-to-readonly.png",
+        "custom-detail-current/before-360/observations.json",
+        "custom-detail-current/after-360/observations.json",
+        "custom-detail-current/after-320/observations.json"
+      ]
+    },
+    {
+      "navigationId": "NAV-18",
+      "finding": "搜索命中行缺更多",
+      "longListFinalRetest": "在 b654d52 发现键盘恢复后深处目标滚出视口。95f8532 修复，实际普通历史及 25 个匹配结果两档各两轮取消返回。同会话锚点偏移为 0px。",
+      "status": "修后同候选已验",
+      "runtime": "Android 15、360dp／100%、同一标准 APK、合成 R08",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/20",
+      "approved": "R08 回到历史，非空查询命中结果后从该行进入更多，再进入重命名或删除确认。取消退回结果，查询和相应键盘层保留。",
+      "observed": "相同会话在普通历史有更多，在非空搜索命中时仅可打开会话。系统返回先收键盘，查询还在，但只能离开搜索后使用菜单。",
+      "retest": "cb0416b 修后结果行可打开同一菜单。两档从搜索中逐层取消重命名和删除，查询、搜索结果位置和原键盘状态保持。",
+      "reproduction": [
+        "探索结果会话进入会话历史",
+        "搜索已存会话名",
+        "系统返回收键盘",
+        "对照同一条在搜索结果及普通历史的更多入口"
+      ],
+      "acceptance": "搜索结果和普通列表共用更多入口。两类取消恢复搜索值、滚动和键盘，再退回同一原会话、结果卡和输入草稿。同步 Figma 规格和 Kotlin。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-retest-nav13-14-18-23-24.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/history/ConversationHistory.kt#L154",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/history/ConversationHistory.kt#L169"
+      ],
+      "runtimeEvidence": [
+        "history-return/filter.json",
+        "history-return/02-search-result-no-menu.png",
+        "history-return/02b-ordinary-result-has-menu.png",
+        "history-current/before-360/observations.json",
+        "history-current/after-360/observations.json",
+        "history-current/after-320/observations.json"
+      ]
+    },
+    {
+      "navigationId": "NAV-18",
+      "finding": "退回原结果卡位置漂移",
+      "status": "修后同候选已验",
+      "runtime": "Android 15、360dp／100%、同一标准 APK、合成 R08",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/20",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "approved": "从历史退回原 R08，保留同一会话、结果卡、滚动和当前输入。",
+      "observed": "普通历史菜单取消后回同一会话。草稿、会话数据及工作区未写；消息视口和输入条边界一致、键盘关闭，结果卡动作垂直位移 -190px。",
+      "retest": "cb0416b 修前重新复现 -190px。修后 R08 结果卡和 C07 原消息均为 0px，当前输入、视口和工作区读回一致。",
+      "reproduction": [
+        "在 R08 输入草稿并收起键盘",
+        "记录原卡片位置与消息视口",
+        "打开历史，在普通列表分别取消重命名和删除",
+        "逐层回探索并等画面稳定，对照同一结果卡"
+      ],
+      "acceptance": "保持原会话和草稿之外，恢复同一结果卡锚点及像素偏移。正常浏览与长列表均复验，明确用户主动滚动和新回复时才触发跟随。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-retest-nav13-14-18-23-24.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt#L250",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreChatPage.kt#L267"
+      ],
+      "runtimeEvidence": [
+        "history-return/path.json",
+        "history-return/01-live-result-before.png",
+        "history-return/05-original-result-after.png",
+        "history-current/before-360/observations.json",
+        "history-current/after-360/observations.json",
+        "history-current/after-320/observations.json"
+      ]
+    },
+    {
+      "navigationId": "NAV-24",
+      "finding": "样例文件道具与核心 JSON 合同",
+      "status": "待对齐",
+      "runtime": "Android API 35、360dp／100%、同一标准 APK、真实 DocumentsUI 与合成 v6 JSON",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/24",
+      "approved": "Figma 的「选择 JSON 文件」样例北京行程.json 选中后进入编辑地点与停留；回执未注明文件的 schema。",
+      "observed": "同名入口收到合法 v6 核心 JSON 后进入现行替换核心行程确认。退回后原行程、攻略及已经存在的示例草稿仍在。",
+      "reproduction": [
+        "从行程库进设置和导入文本或文件",
+        "选择设备 Downloads 中合成 v6 核心行程",
+        "核对替换确认而非草稿页",
+        "取消后核对原核心与攻略草稿"
+      ],
+      "acceptance": "对齐两种文件及来源的含义和取消回程。核心 v6 一直走显式替换确认及恢复点；Figma 若表示新增可编辑草稿，应标明其来源与适用格式。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-last-NAV21-NAV24-D34.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/library/ImportViewModel.kt#L149",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt#L327"
+      ],
+      "runtimeEvidence": [
+        "system-file-returns/core-preview.json",
+        "system-file-returns/01-system-documentsui.png",
+        "system-file-returns/03-valid-json-replacement-preview.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-22",
+      "finding": "已保存行程的名称页第二次系统返回退出应用",
+      "status": "待修",
+      "runtime": "Android 11、360dp／100%、同一标准 APK、地图 Day 3 亮马河漫步",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/70",
+      "approved": "首次系统返回收键盘，下一次取消名称页并回原设置，保持同一行程和 Day。",
+      "observed": "首次返回后编辑页仍在。第二次系统返回使 Pixel Launcher 成为前台。重进同一链后顶部返回箭头可以回原设置和地图选中活动。",
+      "reproduction": [
+        "打开地图，选择 Day 3 和亮马河漫步",
+        "齿轮→行程名称，系统键盘自动打开",
+        "系统返回收键盘",
+        "再次系统返回观察前台"
+      ],
+      "acceptance": "保持 A_TEXT 共用样式，由独立行程路径控制返回。在地图、行程、时间评估和行程库设置实际验未提交草稿、完成、顶部返回、系统两次返回和上下文。任选不同宿主取一条共用编辑旁路，复验 320dp／200% 和新版 Android 手势。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-aux-pages/A_TEXT.md#L29",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L900",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/components/WarmNamePage.kt#L60"
+      ],
+      "runtimeEvidence": [
+        "settings-return/name-back.json",
+        "settings-return/03a-map-name-after-ime-back.png",
+        "settings-return/03b-second-back-exited-to-launcher.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-22",
+      "finding": "测试开始前缺少服务凭据恢复入口",
+      "status": "修后同候选已验",
+      "runtime": "Android 11、360dp／100%、同 APK、空 DeepSeek 凭据",
+      "defectId": "UI-20261124-D53",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "approved": "缺前置配置时连接测试显示相应恢复入口，实际网络测试由主动点击触发。",
+      "observed": "打开 DeepSeek 连接测试不提供当前服务恢复，点击开始后的本地缺 Key 状态才出现配置入口。进入凭据取消再返回，原错误状态保持。",
+      "reproduction": [
+        "探索设置打开服务配置",
+        "测试 DeepSeek",
+        "对照测试前、点击后的本地状态和配置取消"
+      ],
+      "acceptance": "进入测试即以当前凭据和模型显示对应恢复动作。而后复验配置返回及主动测试，禁止把本地返回或格式状态视为真实连接。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-retest-d43-d40-d53.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L258"
+      ],
+      "runtimeEvidence": [
+        "settings-return/path.json",
+        "settings-return/06-connection-error-with-recovery.png",
+        "service-current/after-320/amap-web-preflight.png",
+        "service-current/after-360/model-missing.png",
+        "service-current/vivo-live/observations.json"
+      ],
+      "retest": "两档初进空凭据状态直接恢复到本服务。360dp 缺模型重新选择后仍待主动测试。vivo 两项真实服务请求均成功。"
+    },
+    {
+      "navigationId": "NAV-22",
+      "finding": "真实 SDK 绑定标识缺少复制动作",
+      "status": "修后同候选已验",
+      "runtime": "Android 11、360dp／100%、同 APK、无地图 Key",
+      "defectId": "UI-20261124-D49",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "approved": "应用绑定信息提供复制实际包名与证书 SHA-1 的动作及反馈。",
+      "observed": "包名和 SHA-1 正常显示，证书与签名校验一致。两个值均为静态信息，无复制动作。",
+      "reproduction": [
+        "服务配置→绑定信息与地图验证",
+        "比对包名、签名与实际绑定画面",
+        "检查两个值的可点击与复制动作"
+      ],
+      "acceptance": "两个标识可独立复制，反馈区分成功和读取失败，进入 SDK Key 后安全窗口继续有效。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/settings/SettingsPages.kt#L272"
+      ],
+      "runtimeEvidence": [
+        "settings-return/path.json",
+        "settings-return/07-sdk-static-binding-identity.png",
+        "service-current/after-320/paste-sha.png",
+        "service-current/after-360/binding-copied-sha.png"
+      ],
+      "retest": "实贴包名与 SHA-1 的双档文字都与安装 APK 一致，并完成 SDK Key 取消和地图验证回程。"
+    },
+    {
+      "navigationId": "NAV-16",
+      "finding": "缺交通的队列仍可先点准备",
+      "status": "待修",
+      "runtime": "Android 11、360dp／100%、同 APK、无高德客户端",
+      "defectId": "UI-20261124-D52",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/39",
+      "approved": "缺关键路线信息时引导补齐地点或运输，完成后回同一 Day 再准备逐站队列。",
+      "observed": "逐站页将准备队列设为主按钮。点击才告知每段交通待补，没有写入队列。次按钮可回同一天的停留与交通。",
+      "reproduction": [
+        "地图 Day 3→路线→当天逐站导航",
+        "缺正式交通时点准备",
+        "核无队列数据，走补全支路并返回"
+      ],
+      "acceptance": "缺项时把能解决问题的动作置为主要入口。补全以后能回原 Day 开始队列，地图选点与旧进度保持规则另验。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-closure/actual-present-final-D51-D52-recovery.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/dayjourney/DayJourneyPage.kt#L97",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/application/DayJourneyActions.kt#L28"
+      ],
+      "runtimeEvidence": [
+        "map-route-return/path.json",
+        "map-route-return/01-missing-route-primary.png",
+        "map-route-return/02-incomplete-queue-error.png",
+        "map-route-return/03-recovery-same-day.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-19",
+      "finding": "预览保存成功后原文件卡未反映相册结果",
+      "status": "待修",
+      "runtime": "Android 15，同 APK，实际生成长图绑定的合成 R08",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "approved": "原型从同一长图保存并返回原 R08，原文件卡显示已保存；分享取消保持该状态。",
+      "observed": "相册写入真实成功，PNG 原文件与相册读回字节一致。回原会话后，存储的同一文件卡内容与保存前完全相同，保存反馈仅留在预览状态。",
+      "reproduction": [
+        "生成 Day 3 长图并在 R08 打开同一文件卡",
+        "预览主按钮保存图片",
+        "核对相册读回与成功面板",
+        "返回 R08 对照原文件卡"
+      ],
+      "acceptance": "保持文件身份及入口上下文。相册实际写入成功后反映准确的来源和结果，取消或失败不显示已保存。重开与两个回程层次按批准状态复核。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/evidence/figma-62-present/actual-present-final-nav19-20-26.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L757",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/export/ArtifactUiModel.kt#L130"
+      ],
+      "runtimeEvidence": [
+        "r08-artifact/path.json",
+        "r08-artifact/02-source-before-preview.png",
+        "r08-artifact/07-preview-album-receipt.png",
+        "r08-artifact/narrow.json",
+        "r08-artifact/17-narrow-album-return-source-card.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-19",
+      "finding": "同一文件卡的两种默认保存目的地不同",
+      "status": "待修",
+      "runtime": "Android 15、360dp／100%、同 APK、同一真实 Day 3 PNG 与系统 DocumentsUI",
+      "defectId": "UI-20261124-D32",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "approved": "R08 源卡保存和 A_EXPORT 的保存图片均接到已存相册反馈，独立动作提供另存文件。",
+      "observed": "预览主按钮实际写入相册。源卡「保存」通过文件操作进入系统保存位置选择，取消不写文件，明确保存后只产生一份同字节的文件。",
+      "reproduction": [
+        "使用同一 R08 长图",
+        "从预览主按钮保存并验证相册",
+        "从源卡保存，观察实际 DocumentsUI",
+        "分别取消和写入后比对文件及回执"
+      ],
+      "acceptance": "同一 PNG 的主要保存动作遵循标明的目标和权限；另存文件的独立功能可识别，两个出口各自准确反馈并保留原会话。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-navigation-contract.md#L203",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreViewModel.kt#L192",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/export/ArtifactPage.kt#L100"
+      ],
+      "runtimeEvidence": [
+        "r08-artifact/path.json",
+        "r08-artifact/07-preview-album-receipt.png",
+        "r08-artifact/09-actual-saf-save.png",
+        "r08-artifact/11-direct-card-file-receipt.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-19",
+      "finding": "大字下文件卡按钮换行后紧贴，长文件扩展名断行",
+      "status": "待修",
+      "runtime": "Android 15、320dp／200%、同 APK、合成长文件名",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/22",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/35",
+      "approved": "结果卡动作保持可辨识且可点击，卡片在窄屏和大字下有清晰的操作分组及文件信息。",
+      "observed": "「分享」换至第二行后与「预览」按钮填色直接相接。受支持的长 PNG 名称换行后仅剩字母 g 独占末行。预览页的两个主动作和保存后的返回按钮能点击。",
+      "reproduction": [
+        "用 320dp／200% 打开长文件名的 R08 文件卡",
+        "预览后保存到相册再返回，查看原文件卡",
+        "对照两个标记区和测得的填色"
+      ],
+      "acceptance": "使用共享间距规范区分换行后的操作区；完整文件名可读可辨，扩展名与文件类型不被截成孤字。用默认和大字核对原卡及可触达按钮。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-pages/R08.md",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/explore/chat/ExploreCard.kt#L66"
+      ],
+      "runtimeEvidence": [
+        "r08-artifact/narrow-layout.json",
+        "r08-artifact/17-narrow-album-return-source-card.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-25",
+      "finding": "时间评估的地图底栏丢失同日已选地点",
+      "status": "Figma 演示和 Kotlin 双档已验，候选待合入",
+      "runtime": "Android 15、360dp／100%、同一 APK、合成北京 Day 2",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/111",
+      "relatedIssue": "https://github.com/JunyeFu/Travel-with-me/issues/44",
+      "approved": "H01 和 T05 的底栏在同一行程保留地图日期和有效点位，跨行程同步目标并清除旧点位。T05 顶部打开当前评估日期的子地图并回原评估。",
+      "observed": "从 T05 点底栏地图回北京 Day 2 时，点位由蓝色港湾午餐重置为亮马河漫步。返回 H01 后由其底栏重开，同一 Day 及第二个地点保持。T05 顶部另开带返回箭头的子地图。",
+      "retest": "Kotlin 双档从 T05 底栏保留蓝色港湾午餐及独立 Day 2，跨行程进入杭州 Day 1。顶部子地图返回原评估 Day 1。Figma Day 3 底栏实际保留午餐。顶部子地图有专用返回，切到 Day 4 并打开日程或详情后仍回原评估 Day 2。缺凭据配置取消后也可回原评估；跨行程底栏进入杭州 Day 2。",
+      "retestEvidence": [
+        "assessment-map-current/after-360/observations.json",
+        "assessment-map-current/after-320/observations.json",
+        "assessment-map-current/native.json",
+        "assessment-map-current/figma.json"
+      ],
+      "reproduction": [
+        "地图 Day 2 从日程清单选蓝色港湾午餐",
+        "通过行程打开同日时间评估",
+        "用底栏地图开原日期并核对地点",
+        "重新选第二地点，用 H01 底栏作为对照"
+      ],
+      "acceptance": "Figma 与 Kotlin 明确两个地图入口。同行程底栏遵循共同日期和点位规则，实测独立日期、点位、删除和跨行程。顶部及返回路径分别验收。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/docs/design/android-navigation-contract.md#L94",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L933",
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/navigation/JournalNavigationHost.kt#L1012"
+      ],
+      "runtimeEvidence": [
+        "map-context/queue-02b-assessment-map-source.png",
+        "map-context/queue-02c-assessment-bottom-resets-map-point.png",
+        "map-context/queue-02d-h01-bottom-control-retains-point.png",
+        "map-context/queue-02top-assessment-opens-child-map.png"
+      ]
+    },
+    {
+      "navigationId": "NAV-25",
+      "finding": "共用坐标的选择活动弹层标题被顶部左圆角裁切，原型缺对应状态",
+      "status": "vivo 两档和 Figma 点测通过",
+      "retest": "4ce0bc7 复用暖色弹层、标题内距和可滚动长列表。双档真机通过真实标记、取消和详情回程，14 项通过屏外末项选择。Figma 保持普通标记原动作，通过示例的两条选择和遮罩取消。",
+      "retestEvidence": ["shared-marker-current/360-100/observations.json", "shared-marker-current/320-200/observations.json", "shared-marker-current/cross-trip/observations.json", "shared-marker-current/figma.json"],
+      "runtime": "vivo Android 14、360dp／100%、标准候选 d356cd5 的高德原生地图",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+      "observed": "两条同坐标测试活动均可选，取消和第二条详情回程正确。弹层标题未设内边距，1080×2400 的实图左下角第一个字被圆角裁切。Figma 暖色主页面未找到对应选择层，默认地图标记交互没有弹层目标。",
+      "approved": "共用坐标点击标记后选择具体活动，关闭弹层和详情返回保留原地图上下文。标题在圆角内清晰完整。",
+      "reproduction": ["为同一天两条测试活动设同坐标", "点击真机高德同坐标标记", "观察标题左侧并实点第二条", "进入详情并逐层返回"],
+      "acceptance": "复用标准弹层标题安全间距，正常与 320dp／200% 的实拍标题均完整。Figma 同步覆盖层、取消、择活动和返回。保留当前已验收的按日、点位与真实地图回程。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2960",
+      "kotlin": ["https://github.com/JunyeFu/Travel-with-me/blob/d356cd509a33603f02f02fc03ad9df3d5ac8eec1/android/src/main/java/me/travel/journal/ui/map/MapPage.kt#L96"],
+      "runtimeEvidence": ["assessment-map-current/live-vivo/02-same-coordinate-chooser.png", "assessment-map-current/live-vivo/04-return-to-selected-place.png", "assessment-map-current/live-vivo/observations.json"]
+    },
+    {
+      "navigationId": "NAV-25",
+      "finding": "Figma 地图地点卡的时间与停留摘要不随活动切换",
+      "status": "设计待修",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+      "observed": "在原型状态验收打开同坐标标记。从亮马河漫步选择蓝色港湾午餐后，标题与地址已变更，时间／停留仍显示首站的 09:15—10:45 · 停留90分钟。摘要层无文字变量绑定。",
+      "acceptance": "设计摘要以选中活动的时间和停留为来源。按多日期、上下站、已安排或未安排，以及详情返回验证。",
+      "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=264-2974",
+      "kotlin": ["https://github.com/JunyeFu/Travel-with-me/blob/4ce0bc759c431aa743e07a5c90d42ec6e9759175/android/src/main/java/me/travel/journal/ui/map/MapPage.kt"],
+      "runtimeEvidence": ["shared-marker-current/figma.json"]
+    },
+    {
+      "navigationId": "NAV-25",
+      "finding": "大字号缺 SDK 首屏隐藏服务配置",
+      "status": "待修",
+      "defectId": "UI-20261124-D39",
+      "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/37",
+      "runtime": "Android 15、320dp／200%、同一 APK、无高德 SDK Key",
+      "approved": "地图缺服务配置时，首屏显示原因和可直接点按的配置入口，取消配置保持原日期和活动。",
+      "observed": "杭州 Day 1 龙井茶园选中时，缺 SDK 提示第二行仅部分显示，服务配置按钮在占位区域下方。滚动后可打开 SDK Key，取消后仍是原点。",
+      "reproduction": [
+        "320dp 和系统字号 200% 打开有两项活动的杭州 Day 1",
+        "从日程清单选龙井茶园",
+        "核首屏提示与按钮",
+        "滚动占位区域后进入 Key 页并系统返回"
+      ],
+      "acceptance": "窄屏大字首屏同时显示说明和可操作入口，打开并取消后保留原日期和地点。用最终集成候选同场景复验。",
+      "approvedEvidence": "https://github.com/JunyeFu/Travel-with-me/blob/38acbd842b5f6e8568273ead94d95bc32cb08409/docs/development/android-warm/figma-62-coverage.json",
+      "kotlin": [
+        "https://github.com/JunyeFu/Travel-with-me/blob/3b4faa515f63ab0ebd6abc34d81df5011a1718dd/android/src/main/java/me/travel/journal/ui/map/MapPage.kt#L133"
+      ],
+      "runtimeEvidence": [
+        "map-context/service-320.json",
+        "map-context/320-service-01-no-key-first-viewport.png",
+        "map-context/320-service-02-config-after-scrolling.png",
+        "map-context/320-service-03-cancel-reopens-same-map-point.png"
+      ]
+    }
+  ]
+}

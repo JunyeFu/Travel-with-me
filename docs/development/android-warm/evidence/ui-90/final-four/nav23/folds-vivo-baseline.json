@@ -1,0 +1,23 @@
+{
+  "source": "b654d5280f948a12ce4fae15710e616bd59eb994",
+  "digest": "4dd1fb9e5458bfb94ce4c6a43bfefbffac8f8d3a1fca262eaf18597b2ee3b021",
+  "device": "vivo V2055A Android 14",
+  "receipts": {
+    "activity": {
+      "cycles": 2,
+      "workspaceUnchanged": true
+    },
+    "draft": {
+      "cycles": 2,
+      "owner": "c373ffdd-206d-42a0-8afc-5de56d532b58",
+      "unchangedConversation": true,
+      "workspaceUnchanged": true
+    },
+    "transport": {
+      "cycles": 2,
+      "sameLeg": "2/3",
+      "workspaceUnchanged": true
+    }
+  },
+  "problems": []
+}

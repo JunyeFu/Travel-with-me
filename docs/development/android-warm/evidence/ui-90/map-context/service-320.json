@@ -1,0 +1,23 @@
+{
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "androidApi": 35,
+  "widthDp": 320,
+  "systemFontScale": 2,
+  "firstViewportReason": true,
+  "firstViewportConfigAction": false,
+  "configNeedsScroll": true,
+  "configTargetBounds": [
+    232,
+    543,
+    608,
+    696
+  ],
+  "enteredSdkKeyEditor": true,
+  "savedCredential": false,
+  "cancelRetainsTripDayPoint": true,
+  "images": [
+    "320-service-01-no-key-first-viewport.png",
+    "320-service-02-config-after-scrolling.png",
+    "320-service-03-cancel-reopens-same-map-point.png"
+  ]
+}

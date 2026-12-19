@@ -1,0 +1,60 @@
+{
+  "profiles": {
+    "360-100": {
+      "total": 12,
+      "passed": 12,
+      "appAreaPixelsEqual": 11,
+      "scrolled": [
+        "NAV-01",
+        "NAV-02",
+        "NAV-03",
+        "NAV-07",
+        "NAV-08",
+        "NAV-09"
+      ],
+      "usedNonDefaultMapPoint": [
+        "NAV-04",
+        "NAV-05",
+        "NAV-06"
+      ],
+      "screenshots": 10,
+      "evidence": "360-100/results.json"
+    },
+    "320-200": {
+      "total": 12,
+      "passed": 12,
+      "appAreaPixelsEqual": 12,
+      "scrolled": [
+        "NAV-01",
+        "NAV-02",
+        "NAV-03",
+        "NAV-07",
+        "NAV-08",
+        "NAV-09",
+        "NAV-10",
+        "NAV-11",
+        "NAV-12"
+      ],
+      "usedNonDefaultMapPoint": [
+        "NAV-04",
+        "NAV-05",
+        "NAV-06"
+      ],
+      "screenshots": 8,
+      "evidence": "320-200/results.json"
+    },
+    "360-short": {
+      "total": 3,
+      "passed": 3,
+      "appAreaPixelsEqual": 3,
+      "scrolled": [
+        "NAV-10",
+        "NAV-11",
+        "NAV-12"
+      ],
+      "usedNonDefaultMapPoint": [],
+      "screenshots": 2,
+      "evidence": "360-short/results.json"
+    }
+  }
+}

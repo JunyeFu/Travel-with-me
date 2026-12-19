@@ -1,0 +1,12 @@
+{
+  "source": "95f8532626420dd572aa085ab8d1dc59d1292657",
+  "apkSha256": "46cfbba60459e65c1d2098bf7029329891d9c26201a5be6f1cf014fd136a904a",
+  "realPhotoPicker": true,
+  "callerWasStoppedWithSavedState": true,
+  "hostPidChanged": true,
+  "cancelled": true,
+  "cancelReturnedToOriginalAttachmentAndChat": true,
+  "noNewAssets": true,
+  "toolState": "cancelled",
+  "originalDraftAndWorkspacePreserved": true
+}

@@ -1,0 +1,42 @@
+{
+  "320 E04": {
+    "eventId": "d3-e1",
+    "parentDraftOnly": true,
+    "disabledDraftRetained": true,
+    "arrivalCancelRetained": true,
+    "finalFixedStart": 1380,
+    "crossMidnightVisit": 90,
+    "intervalFooter": [
+      32,
+      1649,
+      808,
+      1802
+    ],
+    "appointmentFooter": [
+      32,
+      1649,
+      808,
+      1802
+    ]
+  },
+  "320 S05": {
+    "eventId": "d3-e1",
+    "parentDraftOnly": true,
+    "disabledDraftRetained": true,
+    "arrivalCancelRetained": true,
+    "finalFixedStart": 1380,
+    "crossMidnightVisit": 90,
+    "intervalFooter": [
+      32,
+      1648,
+      808,
+      1801
+    ],
+    "appointmentFooter": [
+      32,
+      1648,
+      808,
+      1801
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "320-R08": {
+    "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+    "api": 35,
+    "widthDp": 320,
+    "fontScale": 2.0,
+    "conversationId": "qa68-primary",
+    "runId": "d6099f7f-1c99-432c-8ad2-8223243a036a",
+    "sourceSha256": "d1451600ca3770dd1961b793857679578dd3ed6c1966c1a251716a18bb3b2160",
+    "appliedSha256": "9bf8b12e945a8412f8fc560b1c6954df26ecf022e92441de60135b39269b5a3e",
+    "appliedDimensions": [
+      522,
+      203
+    ],
+    "selectedReceiptCount": 1,
+    "oldCardIds": [
+      "r1:qa-assess",
+      "r1:qa-file",
+      "r1:qa-trip"
+    ],
+    "beforeBounds": [
+      179,
+      720,
+      766,
+      942
+    ],
+    "afterBounds": [
+      179,
+      720,
+      766,
+      942
+    ],
+    "exactTopLeftAnchor": true,
+    "workspaceAndOtherConversationUnchanged": true,
+    "retainedInput": true,
+    "realPhotoPicker": true
+  },
+  "360-C07": {
+    "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+    "api": 35,
+    "widthDp": 360,
+    "fontScale": 1.0,
+    "conversationId": "qa68-history",
+    "runId": "582b9e00-2f5c-4f7e-89bd-7a269421bb25",
+    "sourceSha256": "d1451600ca3770dd1961b793857679578dd3ed6c1966c1a251716a18bb3b2160",
+    "appliedSha256": "9bf8b12e945a8412f8fc560b1c6954df26ecf022e92441de60135b39269b5a3e",
+    "appliedDimensions": [
+      522,
+      203
+    ],
+    "selectedReceiptCount": 1,
+    "oldCardIds": [
+      "r1:qa-draft"
+    ],
+    "beforeBounds": [
+      179,
+      384,
+      871,
+      573
+    ],
+    "afterBounds": [
+      179,
+      384,
+      871,
+      573
+    ],
+    "exactTopLeftAnchor": true,
+    "workspaceAndOtherConversationUnchanged": true,
+    "retainedInput": true,
+    "realPhotoPicker": true
+  }
+}

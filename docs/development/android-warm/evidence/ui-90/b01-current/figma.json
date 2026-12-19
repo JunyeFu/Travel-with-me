@@ -1,0 +1,101 @@
+{
+  "file": "p0ZtgkFgjlkdpqworzqkjr",
+  "page": "264:2806",
+  "detail": {
+    "variable": "VariableID:539:6404",
+    "bound": [
+      "279:3627",
+      "279:3571"
+    ],
+    "timeline": [
+      "264:2877",
+      "264:2899",
+      "264:2921"
+    ],
+    "menu": [
+      "264:2884",
+      "264:2906",
+      "264:2928"
+    ],
+    "additional": [
+      [
+        "406:6085",
+        "406:6092",
+        "下午"
+      ],
+      [
+        "406:6121",
+        "406:6128",
+        "晚上"
+      ],
+      [
+        "406:6157",
+        "406:6164",
+        "晚上"
+      ]
+    ],
+    "map": "264:2983",
+    "unscheduledFixture": "539:6419"
+  },
+  "routes": {
+    "detailBack": "279:3619",
+    "editorBack": "279:3563",
+    "linkedPlace": [
+      "279:3693",
+      "279:3694"
+    ],
+    "riverVisibility": "VariableID:545:6406",
+    "customVisibility": "VariableID:545:6407",
+    "secondCustomVisibility": "VariableID:553:2856"
+  },
+  "narrow": {
+    "frame": "549:6404",
+    "testEntrance": "549:6644",
+    "listBottom": 1532.489990234375,
+    "addBounds": [
+      691.4888916015625,
+      1541.83203125,
+      112.13333129882812,
+      112.13333129882812
+    ],
+    "bottomNavTop": 1663.3111572265625
+  },
+  "search": {
+    "entries": [
+      "279:3690",
+      "279:5429",
+      "290:5834"
+    ],
+    "search": "279:4365",
+    "back": [
+      "279:4367",
+      [
+        "CONDITIONAL",
+        "CONDITIONAL"
+      ]
+    ]
+  },
+  "presentationVerified": [
+    {
+      "path": "H01 Day 2 → 故宫博物院 → D_SHOW → H01",
+      "observed": "Day 2 · 上午；行程 Day 2 恢复"
+    },
+    {
+      "path": "T05 Day 2 → 子地图 → Day 4 → D_SHOW → 子地图 → T05",
+      "observed": "Day 4 · 上午；先回子地图 Day 4，再回评估 Day 2"
+    },
+    {
+      "path": "状态验收 → 地点详情 · 未排期样例 → 返回",
+      "observed": "未排期 · 未定；回状态验收"
+    },
+    {
+      "path": "状态验收 → D47 → 更换地点 → 取消",
+      "observed": "打开搜索并回已匹配地点"
+    },
+    {
+      "path": "H01 Day 3 → 从酒店出发 → D_SHOW → 加号 → 选择图标 → A_CUSTOM → 完成 → H01",
+      "observed": "初始无示例行；选择备注图标，提交后只显示新增一行；回行程 Day 3"
+    }
+  ],
+  "relatedExistingIssue": "#37 tracks stale time and dwell summary on M02."
+}

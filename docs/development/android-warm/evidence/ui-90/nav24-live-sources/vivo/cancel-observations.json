@@ -1,0 +1,40 @@
+{
+  "source": "e085bbf08465e47666e1227dbc442b55acf15a70",
+  "apkSha256": "3be7667d82afab47522142bc3a36623f92460c9ec19aeb5e97f0b92b88c87298",
+  "device": "vivo V2055A",
+  "android": "14",
+  "viewportDp": 360,
+  "fontScale": 1.0,
+  "checks": [
+    [
+      "core picker",
+      "topResumedActivity=ActivityRecord{2eef6f u0 com.android.documentsui/.picker.PickActivity t77 d0}",
+      2
+    ],
+    [
+      "core preview cancellation",
+      "same caller, official files unchanged"
+    ],
+    [
+      "full picker",
+      "topResumedActivity=ActivityRecord{3bab509 u0 com.android.documentsui/.picker.PickActivity t77 d0}",
+      2
+    ],
+    [
+      "zip preview cancellation",
+      "same caller, official files unchanged"
+    ]
+  ],
+  "officialFilesCompared": [
+    "workspace.json",
+    "presentation.json",
+    "restore.json",
+    "full-backup/restore-point.zip",
+    "conversations.json"
+  ],
+  "officialFilesUnchanged": true,
+  "libraryDraftContentUnchanged": true,
+  "libraryCancellationMessageVolatile": true,
+  "liveRestorePointPresent": false,
+  "finalCaller": "行程库"
+}

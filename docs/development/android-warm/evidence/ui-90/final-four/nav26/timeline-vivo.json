@@ -1,0 +1,45 @@
+{
+  "source": "b654d5280f948a12ce4fae15710e616bd59eb994",
+  "digest": "4dd1fb9e5458bfb94ce4c6a43bfefbffac8f8d3a1fca262eaf18597b2ee3b021",
+  "device": "vivo V2055A Android 14",
+  "details": {
+    "startAnchor": "北城天坛第04站，更多",
+    "startBounds": [
+      912,
+      1090,
+      984,
+      1162
+    ],
+    "observations": [
+      {
+        "afterRotation": "9926112701",
+        "expected": "9926112701",
+        "activityRecreated": 2
+      },
+      {
+        "cycle": 1,
+        "keyboardClosedOneLayer": false,
+        "anchor": [
+          912,
+          1090,
+          984,
+          1162
+        ],
+        "sameAnchor": true,
+        "workspaceNoWrite": true
+      },
+      {
+        "cycle": 2,
+        "keyboardClosedOneLayer": true,
+        "anchor": [
+          912,
+          1090,
+          984,
+          1162
+        ],
+        "sameAnchor": true,
+        "workspaceNoWrite": true
+      }
+    ]
+  }
+}

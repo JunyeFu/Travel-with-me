@@ -1,0 +1,19 @@
+{
+  "case": "cancel",
+  "pickerLaunches": 1,
+  "actualActivityResultRegistry": true,
+  "registryStateSavedAndRestored": true,
+  "rawResultsReceivedInOneEventLoop": true,
+  "lateSameCodeRecognized": false,
+  "sameOwnerIgnoredBeforeRecreation": true,
+  "sameStageAfterRecreation": true,
+  "firstPreviewVisible": true,
+  "secondPreviewVisible": false,
+  "cancelNotificationsAfterReplay": 0,
+  "formalDataPreservedBeforeConfirm": true,
+  "explicitConfirmation": false,
+  "formalTripTitlesAtEnd": [
+    "本机原行程"
+  ],
+  "explicitSameFileRetryAccepted": false
+}

@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+  "installedSha256": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+  "package": "me.travel.journal",
+  "device": "TravelQa90Api35",
+  "api": 35,
+  "recipe": "054 #64 boundary UI and NAV-17 provider branch on standard APK",
+  "hostCleanup": "UI cases wrote receipts before host cleanup code shadowed its profile helper; restored isolated viewport and checked active APK digest in a separate device call",
+  "results": {
+    "missing and cancel": {
+      "threeDismissals": true,
+      "initialSHA": "4fb1f12de590bff0b3c39bf89a41d7ca2c129a20a378ad04bf5be2b5dbf15923"
+    },
+    "location source and return": {
+      "selectedLocalBoundaries": true,
+      "providerNeedsConfiguration": true,
+      "keyboardDismissKeptPicker": true,
+      "backRestoredBothDraftPoints": true,
+      "noWrite": true
+    },
+    "cross-year save and readback": {
+      "day": "Day 1",
+      "date": "2026-12-31",
+      "start": {
+        "locationId": "station",
+        "minute": 514
+      },
+      "end": {
+        "locationId": "hotel",
+        "minute": 1875
+      },
+      "dateTouch": [
+        408,
+        1532,
+        535,
+        1658
+      ],
+      "draftDidNotWrite": true,
+      "otherDaysUnchanged": true
+    },
+    "day scope": {
+      "partialDay2": true,
+      "aggregateRequiresDay": true
+    },
+    "320 large text legacy and leap": {
+      "dateTouch": [
+        29,
+        1211,
+        811,
+        1344
+      ],
+      "legacyReadback": true,
+      "leapDateSelectable": "2028-02-29",
+      "cancelNoWrite": true
+    }
+  }
+}

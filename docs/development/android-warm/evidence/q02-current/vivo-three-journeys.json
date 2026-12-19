@@ -1,0 +1,138 @@
+{
+  "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "journeys": [
+    {
+      "issue": 41,
+      "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+      "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+      "api": 34,
+      "device": "vivo V2055A",
+      "case": 1,
+      "fixture": "公开 POI 测试行程",
+      "usesProviderForRoadEstimates": true,
+      "usesAdbReverse": false,
+      "edit": {
+        "event": "n03-stop-solana",
+        "visitMinutes": 30,
+        "persistedFromUi": true
+      },
+      "assessment": {
+        "calculated": true,
+        "modes": [
+          "walking",
+          "driving",
+          "riding"
+        ],
+        "roadSeconds": [
+          275,
+          882,
+          2789
+        ]
+      },
+      "export": {
+        "bytes": 54947,
+        "sha256": "402775a58038c7eeb7051bb2fc074ccd8a2f7bebef9abb8b54a0eb615a1b3fcd",
+        "albumBytesMatch": true,
+        "systemSharePackage": "com.android.intentresolver",
+        "chooserClosedWithoutSend": true
+      },
+      "navigation": {
+        "app": "com.autonavi.minimap",
+        "publicDestination": "SOLANA 蓝色港湾",
+        "sourceActivityRestored": true,
+        "coldRestartWorkspaceBytesEqual": true
+      },
+      "complete": true,
+      "ownerFilesRestored": true
+    },
+    {
+      "issue": 41,
+      "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+      "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+      "api": 34,
+      "device": "vivo V2055A",
+      "case": 2,
+      "fixture": "公开 POI 测试行程",
+      "usesProviderForRoadEstimates": true,
+      "usesAdbReverse": false,
+      "edit": {
+        "event": "n03-stop-solana",
+        "visitMinutes": 60,
+        "persistedFromUi": true
+      },
+      "assessment": {
+        "calculated": true,
+        "modes": [
+          "driving",
+          "driving",
+          "driving"
+        ],
+        "roadSeconds": [
+          851,
+          2167,
+          3766
+        ]
+      },
+      "export": {
+        "bytes": 55113,
+        "sha256": "f05aacb63ec818376a24c168da535b2908ab029222e0d3fcaf8f7630c7f875fe",
+        "albumBytesMatch": true,
+        "systemSharePackage": "com.android.intentresolver",
+        "chooserClosedWithoutSend": true
+      },
+      "navigation": {
+        "app": "com.autonavi.minimap",
+        "publicDestination": "朝阳公园 (南门)",
+        "sourceActivityRestored": true,
+        "coldRestartWorkspaceBytesEqual": true
+      },
+      "complete": true,
+      "ownerFilesRestored": true
+    },
+    {
+      "issue": 41,
+      "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+      "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+      "api": 34,
+      "device": "vivo V2055A",
+      "case": 3,
+      "fixture": "公开 POI 测试行程",
+      "usesProviderForRoadEstimates": true,
+      "usesAdbReverse": false,
+      "edit": {
+        "event": "n03-stop-solana",
+        "visitMinutes": 90,
+        "persistedFromUi": true
+      },
+      "assessment": {
+        "calculated": true,
+        "modes": [
+          "transit",
+          "walking",
+          "walking"
+        ],
+        "roadSeconds": [
+          4609,
+          275,
+          2200
+        ]
+      },
+      "export": {
+        "bytes": 56693,
+        "sha256": "d69e28496254ef2b589c9baae0bcf448f95222f01436ec717bc118e8937fa250",
+        "albumBytesMatch": true,
+        "systemSharePackage": "com.android.intentresolver",
+        "chooserClosedWithoutSend": true
+      },
+      "navigation": {
+        "app": "com.autonavi.minimap",
+        "publicDestination": "亮马河国际风情水岸",
+        "sourceActivityRestored": true,
+        "coldRestartWorkspaceBytesEqual": true
+      },
+      "complete": true,
+      "ownerFilesRestored": true
+    }
+  ]
+}

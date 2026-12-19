@@ -1,0 +1,21 @@
+{
+  "source": "95f8532626420dd572aa085ab8d1dc59d1292657",
+  "apkSha256": "46cfbba60459e65c1d2098bf7029329891d9c26201a5be6f1cf014fd136a904a",
+  "generatedDimensions": [
+    900,
+    2080
+  ],
+  "originalPngSha256": "3161cc04500e2b9da1667039012120a2d6d7662c1d4df07e3a5f9d784d12f8fb",
+  "copies": [
+    "QA90-D32-1795793015413.png",
+    "QA90-D32-1795793015413 (1).png"
+  ],
+  "sameSourceCardWrittenInPlace": true,
+  "sameNameOtherCardAndConversationUnchanged": true,
+  "copyBytesMatchedBoth": true,
+  "sourceDraftPreserved": true,
+  "fileMenuOpenedActualSAF": "topResumedActivity=ActivityRecord{a566d8c u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t89}",
+  "fileCancelPreservedLastSuccess": true,
+  "systemChooserReturned": true,
+  "processRestartPreservedReceiptAndDidNotRepeatSave": true
+}

@@ -1,0 +1,25 @@
+{
+  "package": "me.travel.journal",
+  "androidApi": 35,
+  "profiles": {
+    "before-360": {
+      "source": "9d4abe34d2ed91b5faa1b473cbe1e817783f6f2e",
+      "sha256": "49a94a58f3adb74a5a91cb9a52076f431b505c3e25e43039fe2526340aeab76a",
+      "cardShiftPx": -190,
+      "screenshots": 6
+    },
+    "after-360": {
+      "source": "cb0416b5158b1ed313e09adfe04450809f2ead15",
+      "sha256": "3bd6680609d52b9efa507d958b520661a40274ccf616979d61370561352c6ca7",
+      "cardShiftPx": 0,
+      "screenshots": 7
+    },
+    "after-320": {
+      "source": "cb0416b5158b1ed313e09adfe04450809f2ead15",
+      "sha256": "3bd6680609d52b9efa507d958b520661a40274ccf616979d61370561352c6ca7",
+      "cardShiftPx": 0,
+      "screenshots": 7
+    }
+  },
+  "equalManifestAssetsNativeLibraries": 188
+}

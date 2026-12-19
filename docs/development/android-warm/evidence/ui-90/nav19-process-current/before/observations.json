@@ -1,0 +1,17 @@
+{
+  "source": "91cd83b39756fcf102d19a73301645e4d6e07588",
+  "apkSha256": "b5c9d2091d2752b7c6e9879246fd1458f3bb57731f08fe0368aefc5c6b0fbddf",
+  "picker": "topResumedActivity=ActivityRecord{daa4448 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t29}",
+  "realSystemProvider": true,
+  "hostPidChanged": true,
+  "expectedBytes": 111303,
+  "copiedFiles": {
+    "QA90-D32-1795785584532.png": {
+      "bytes": 0,
+      "equal": false
+    }
+  },
+  "originalCardDestination": null,
+  "visibleControls": [],
+  "originalSessionRetained": true
+}

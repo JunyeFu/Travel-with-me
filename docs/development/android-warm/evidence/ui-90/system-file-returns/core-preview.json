@@ -1,0 +1,13 @@
+{
+  "api": 35,
+  "widthDp": 360,
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "picker": "topResumedActivity=ActivityRecord{e65acef u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t634}",
+  "pickerCancel": true,
+  "invalidFileKeptCoreAndDraft": true,
+  "existingExampleDraft": true,
+  "typedGuideKept": true,
+  "validFileTitle": "替换核心行程？",
+  "cancelKeptCoreAndDraft": true,
+  "designDifference": "Approved sample file goes to editable draft; standard JSON enters core replacement preview."
+}

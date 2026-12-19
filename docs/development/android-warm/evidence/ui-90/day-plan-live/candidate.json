@@ -1,0 +1,13 @@
+{
+  "before": {
+    "source": "dac5cb1053b7f1b7352f37cbc8ba3899682f987b",
+    "apkSha256": "6ebff402e007c965d8563d471c5dc7667911ab322c2d17c18ba3ec2db76dc078"
+  },
+  "after": {
+    "source": "fdb8af706188c5aa87ce15cbc422a451bb1659d4",
+    "apkSha256": "728cbcb4de35e8fa21c10432637d7ff4ef32b465948e166bc713679d5ecb66cc"
+  },
+  "package": "me.travel.journal",
+  "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-8304",
+  "formalWorkspaceWriteDuringDeviceTest": false
+}

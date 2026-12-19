@@ -1,0 +1,22 @@
+{
+  "source": "f078e211de97fe9a18df72e77ddea3d080abbfe0",
+  "apkSha256": "529996c30c1fa0e654ee93941c09b20798153e03232d48b1b41cd1f2ee2b20c1",
+  "widthDp": 360,
+  "systemFontScale": 1.0,
+  "initialTripIds": [
+    "demo-trip-bj-may",
+    "qa90-hangzhou",
+    "qa90-ningbo"
+  ],
+  "createDisabledAtThree": true,
+  "cancelPreservedThree": true,
+  "capacityManageReturnedToLibrary": true,
+  "confirmedOnlyOne": "qa90-hangzhou",
+  "settingsManageReturnedToSettings": true,
+  "createEnabledAtTwo": true,
+  "newTripCancelDidNotWrite": true,
+  "activeFallback": "qa90-ningbo",
+  "emptyCoreActiveId": null,
+  "emptyManageReopened": true,
+  "emptyReturnedToLibrary": true
+}

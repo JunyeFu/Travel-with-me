@@ -1,0 +1,16 @@
+{
+  "phase": "after",
+  "source": "e085bbf08465e47666e1227dbc442b55acf15a70",
+  "apkSha256": "3be7667d82afab47522142bc3a36623f92460c9ec19aeb5e97f0b92b88c87298",
+  "androidApi": 35,
+  "viewportDp": 320,
+  "fontScale": 2,
+  "picker": "topResumedActivity=ActivityRecord{2e290ed u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t20}",
+  "summaryOccurrences": 1,
+  "completeBackupSha256": "53e1a3d196d36f9f56255c5ba7cfa0ba9f2ef2e4da169225c8da74fd122978f6",
+  "zipPreviewPreservedOldWorkspace": true,
+  "restoredTripsAndReferencedAssetsMatchZip": true,
+  "invalidZipFeedback": true,
+  "originalRecoveryPointPreviewAndCancel": true,
+  "returnAction": "system"
+}

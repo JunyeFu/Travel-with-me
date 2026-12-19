@@ -1,0 +1,32 @@
+{
+  "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "device": "vivo V2055A",
+  "api": 34,
+  "widthDp": 360,
+  "fontScale": 1,
+  "ownerFilesRestored": true,
+  "usedSyntheticPublicBeijingTrip": true,
+  "amap": {
+    "destination": "SOLANA 蓝色港湾",
+    "mode": "步行",
+    "destinationLabelHasEndPoint": true,
+    "modeLabelBounds": [
+      380,
+      313,
+      578,
+      397
+    ],
+    "modeSelectedInAccessibility": false,
+    "currentLocationUnavailable": false,
+    "appPackage": "com.autonavi.minimap",
+    "modeConfirmedVisually": "步行蓝色选中。原图只留本机，图中有设备当前位置。"
+  },
+  "systemBackCount": 2,
+  "queueBytesEqualBeforeAndAfterAmap": true,
+  "explicitArrivalAdvancedExactlyOne": true,
+  "reopenedAtSecondStop": true,
+  "coldReopenedWithSameBytes": true,
+  "originalMapDayAndActivityRestored": true,
+  "isRouteOnly": true
+}

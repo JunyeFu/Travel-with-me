@@ -1,0 +1,9 @@
+{
+  "apkSha256": "529996c30c1fa0e654ee93941c09b20798153e03232d48b1b41cd1f2ee2b20c1",
+  "device": "vivo V2055A",
+  "geometry": "two synthetic paths, actual Android SDK rendering",
+  "topEntryAndDetailReturnSameTripDay": true,
+  "bottomEntrySecondTripAndDetailReturn": true,
+  "firstTripsSelectionDidNotLeak": true,
+  "originalFilesVerified": true
+}

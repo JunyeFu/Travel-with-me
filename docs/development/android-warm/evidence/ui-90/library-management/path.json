@@ -1,0 +1,20 @@
+{
+  "widthDp": 360,
+  "systemFontScale": 1.0,
+  "initialTripIds": [
+    "demo-trip-bj-may",
+    "qa90-hangzhou",
+    "qa90-ningbo"
+  ],
+  "createDisabledAtThree": true,
+  "cancelPreservedThree": true,
+  "capacityManageReturnedToLibrary": true,
+  "confirmedOnlyOne": "qa90-hangzhou",
+  "settingsManageReturnedToSettings": true,
+  "createEnabledAtTwo": true,
+  "newTripCancelDidNotWrite": true,
+  "activeFallback": "qa90-ningbo",
+  "emptyCoreActiveId": null,
+  "emptyManageReopened": true,
+  "emptyReturnedToLibrary": true
+}

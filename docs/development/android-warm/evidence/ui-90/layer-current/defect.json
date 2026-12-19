@@ -1,0 +1,71 @@
+{
+  "title": "草稿地点搜索返回使编辑列表跳到顶部",
+  "tracker": 24,
+  "verificationIssue": 90,
+  "nav": [
+    "NAV-20",
+    "NAV-23",
+    "NAV-26"
+  ],
+  "status": "候选已修复及复验",
+  "figmaNodes": [
+    "279:8605",
+    "279:8629"
+  ],
+  "code": "android/src/main/java/me/travel/journal/ui/library/LibraryPage.kt",
+  "routes": [
+    "编辑地点与停留 → 更换地点 → 顶部返回",
+    "编辑地点与停留 → 更换地点 → 系统返回"
+  ],
+  "measurements": {
+    "before/library-320": [
+      {
+        "beforeTop": 355,
+        "afterTop": 595,
+        "sameAnchor": false
+      },
+      {
+        "beforeTop": 492,
+        "afterTop": 595,
+        "sameAnchor": false
+      }
+    ],
+    "before/library-360": [
+      {
+        "beforeTop": 308,
+        "afterTop": 413,
+        "sameAnchor": false
+      },
+      {
+        "beforeTop": 307,
+        "afterTop": 413,
+        "sameAnchor": false
+      }
+    ],
+    "after/library-320": [
+      {
+        "beforeTop": 355,
+        "afterTop": 355,
+        "sameAnchor": true
+      },
+      {
+        "beforeTop": 355,
+        "afterTop": 355,
+        "sameAnchor": true
+      }
+    ],
+    "after/library-360": [
+      {
+        "beforeTop": 307,
+        "afterTop": 307,
+        "sameAnchor": true
+      },
+      {
+        "beforeTop": 307,
+        "afterTop": 307,
+        "sameAnchor": true
+      }
+    ]
+  },
+  "workAndDraftNoWriteOnCancel": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "Q02-SDK-01",
+  "page": "A_SDK",
+  "status": "reproduced",
+  "task": "https://github.com/JunyeFu/Travel-with-me/issues/45",
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "path": [
+    "探索",
+    "助手设置",
+    "模型与地图服务",
+    "绑定信息与地图验证"
+  ],
+  "observations": [
+    {
+      "profile": "360dp/100%",
+      "actual": "原生顶栏左对齐，Figma 居中。原生 SHA-1 将同一字节 66 拆在两行。",
+      "evidence": "native/A_SDK.png"
+    },
+    {
+      "profile": "320dp/200%",
+      "actual": "包名的 journal 在段内换行为 journ 和 al。复制反馈可见，系统预览消退后可回服务配置。",
+      "evidence": "narrow/A_SDK_320_200.png",
+      "returnEvidence": "narrow/sdk-back-320.png"
+    }
+  ],
+  "acceptance": [
+    "Figma 和 Kotlin 的顶栏对齐一致。",
+    "常规和窄屏大字按点号分割包名、按冒号分割 SHA-1，不在可完整容纳的分段或字节内拆行。",
+    "复制文字与安装件原始包名及指纹逐字符相同，复制反馈和原服务配置回程正常。"
+  ],
+  "figma": "https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=279-7149"
+}

@@ -1,0 +1,14 @@
+{
+  "beforeSource": "0a2c4dd5b04970e74e343b1c0bc1a0635647300e",
+  "afterSource": "3f4dc0d43c55724257fd4cc26bd5eddaad483076",
+  "packages": {
+    "beforeIsolated": "3a60bb99486fb70dae90eb5d505d565e35fe1e688e58f48f632dd7de1b4b675e",
+    "afterStandard": "6977503f4d814af0abb3a08245aa9aceee25b768b878eaf8e1d186e21c7005b6",
+    "afterIsolated": "3966476395c069fccde73866b6b8e204b5da26beeebc689a3716d238b77ef8ac",
+    "afterProbe": "725423f49682dc69d47dee00bf6b981858261d49e896c2daa80f69a014266f82",
+    "afterRegression": "f581fa0f8bc61c7089fc14a8a6dc21d24216d9f3b59f8926eefe5fa45bd1ff60"
+  },
+  "appDexCount": 16,
+  "sameDexAssetsLibraries": true,
+  "standardAndIsolatedManifestsDiffer": true
+}

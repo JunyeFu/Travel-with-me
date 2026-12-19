@@ -1,0 +1,1484 @@
+{
+  "source": "41203a5175489de66e6ef3a02f8d868291dc8c22",
+  "apkSha256": "033491a9e41f6e5c9193ab711a5918c9a29b9b209aece215395a42df9d3a6f33",
+  "api": 35,
+  "reached": [
+    {
+      "page": "A_TRANSPORT",
+      "verifiedTitle": "路段交通",
+      "screenshot": "A_TRANSPORT.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            32,
+            247,
+            124,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            168,
+            388,
+            336,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "路段交通",
+          "bounds": [
+            609,
+            388,
+            777,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选起点",
+          "bounds": [
+            64,
+            525,
+            433,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            530,
+            490,
+            583
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发",
+          "bounds": [
+            511,
+            525,
+            881,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            620,
+            765,
+            683
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            746,
+            765,
+            809
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "回酒店休息",
+          "bounds": [
+            64,
+            903,
+            433,
+            966
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            908,
+            490,
+            961
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选终点",
+          "bounds": [
+            511,
+            903,
+            881,
+            966
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            998,
+            765,
+            1061
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            1124,
+            765,
+            1187
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上一段",
+          "bounds": [
+            64,
+            1292,
+            190,
+            1355
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "1/7",
+          "bounds": [
+            446,
+            1297,
+            500,
+            1350
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下一段",
+          "bounds": [
+            755,
+            1292,
+            881,
+            1355
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更多交通方式",
+          "bounds": [
+            347,
+            1439,
+            599,
+            1502
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "查询待补道路（含首尾）",
+          "bounds": [
+            242,
+            1586,
+            704,
+            1649
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认安排",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "expanded",
+      "verifiedTitle": "路段交通",
+      "screenshot": "expanded.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            32,
+            247,
+            124,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            168,
+            388,
+            336,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "路段交通",
+          "bounds": [
+            609,
+            388,
+            777,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选起点",
+          "bounds": [
+            64,
+            525,
+            433,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            530,
+            490,
+            583
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发",
+          "bounds": [
+            511,
+            525,
+            881,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            620,
+            765,
+            683
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            746,
+            765,
+            809
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "公交 · 待估算",
+          "bounds": [
+            180,
+            872,
+            765,
+            935
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "骑行 · 待估算",
+          "bounds": [
+            180,
+            998,
+            765,
+            1061
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "回酒店休息",
+          "bounds": [
+            64,
+            1155,
+            433,
+            1218
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            1160,
+            490,
+            1213
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选终点",
+          "bounds": [
+            511,
+            1155,
+            881,
+            1218
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            1250,
+            765,
+            1313
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            1376,
+            765,
+            1439
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "公交 · 待估算",
+          "bounds": [
+            180,
+            1502,
+            765,
+            1565
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "骑行 · 待估算",
+          "bounds": [
+            180,
+            1628,
+            765,
+            1691
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上一段",
+          "bounds": [
+            64,
+            1796,
+            190,
+            1859
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "1/7",
+          "bounds": [
+            446,
+            1801,
+            500,
+            1854
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下一段",
+          "bounds": [
+            755,
+            1796,
+            881,
+            1859
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认安排",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "transitPreference",
+      "verifiedTitle": "路段交通",
+      "screenshot": "transitPreference.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            32,
+            247,
+            124,
+            300
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            168,
+            388,
+            336,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "路段交通",
+          "bounds": [
+            609,
+            388,
+            777,
+            451
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选起点",
+          "bounds": [
+            64,
+            525,
+            433,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            530,
+            490,
+            583
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发",
+          "bounds": [
+            511,
+            525,
+            881,
+            588
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            620,
+            765,
+            683
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            746,
+            765,
+            809
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "公交 · 待估算",
+          "bounds": [
+            180,
+            872,
+            765,
+            935
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "骑行 · 待估算",
+          "bounds": [
+            180,
+            998,
+            765,
+            1061
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "公交综合",
+          "bounds": [
+            106,
+            1124,
+            274,
+            1187
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "仅地铁",
+          "bounds": [
+            379,
+            1124,
+            505,
+            1187
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "回酒店休息",
+          "bounds": [
+            64,
+            1281,
+            433,
+            1344
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            1286,
+            490,
+            1339
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选终点",
+          "bounds": [
+            511,
+            1281,
+            881,
+            1344
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            1376,
+            765,
+            1439
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            1502,
+            765,
+            1565
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "公交 · 待估算",
+          "bounds": [
+            180,
+            1628,
+            765,
+            1691
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "骑行 · 待估算",
+          "bounds": [
+            180,
+            1754,
+            765,
+            1817
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认安排",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "collapsedWithSelectedMode",
+      "verifiedTitle": "路段交通",
+      "screenshot": "collapsedWithSelectedMode.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            158,
+            100,
+            913,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留时长",
+          "bounds": [
+            168,
+            220,
+            336,
+            283
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "路段交通",
+          "bounds": [
+            609,
+            220,
+            777,
+            283
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选起点",
+          "bounds": [
+            64,
+            357,
+            433,
+            420
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            362,
+            490,
+            415
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "从酒店出发",
+          "bounds": [
+            511,
+            357,
+            881,
+            420
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            452,
+            765,
+            515
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            578,
+            765,
+            641
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "公交 · 待估算",
+          "bounds": [
+            180,
+            704,
+            765,
+            767
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "骑行 · 待估算",
+          "bounds": [
+            180,
+            830,
+            765,
+            893
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "公交综合",
+          "bounds": [
+            106,
+            956,
+            274,
+            1019
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "仅地铁",
+          "bounds": [
+            379,
+            956,
+            505,
+            1019
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "回酒店休息",
+          "bounds": [
+            64,
+            1113,
+            433,
+            1176
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            454,
+            1118,
+            490,
+            1171
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选终点",
+          "bounds": [
+            511,
+            1113,
+            881,
+            1176
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "步行 · 待估算",
+          "bounds": [
+            180,
+            1208,
+            765,
+            1271
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "打车 · 待估算",
+          "bounds": [
+            180,
+            1334,
+            765,
+            1397
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "上一段",
+          "bounds": [
+            64,
+            1502,
+            190,
+            1565
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "1/7",
+          "bounds": [
+            446,
+            1507,
+            500,
+            1560
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "下一段",
+          "bounds": [
+            755,
+            1502,
+            881,
+            1565
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "更多交通方式",
+          "bounds": [
+            347,
+            1649,
+            599,
+            1712
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "查询待补道路（含首尾）",
+          "bounds": [
+            242,
+            1796,
+            704,
+            1859
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "确认安排",
+          "bounds": [
+            389,
+            1943,
+            557,
+            2006
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    },
+    {
+      "page": "sourceBack",
+      "verifiedTitle": "时间评估",
+      "screenshot": "sourceBack.png",
+      "visible": [
+        {
+          "label": "返回",
+          "bounds": [
+            64,
+            106,
+            127,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "时间评估",
+          "bounds": [
+            158,
+            100,
+            661,
+            174
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            693,
+            106,
+            756,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "设置",
+          "bounds": [
+            819,
+            106,
+            882,
+            169
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程封面",
+          "bounds": [
+            399,
+            210,
+            913,
+            553
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "五一北京行程",
+          "bounds": [
+            79,
+            242,
+            391,
+            316
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "北京 · 4天 · 16个地点",
+          "bounds": [
+            79,
+            321,
+            459,
+            374
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "日程安排",
+          "bounds": [
+            155,
+            459,
+            299,
+            512
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "全部",
+          "bounds": [
+            84,
+            611,
+            156,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 1",
+          "bounds": [
+            249,
+            611,
+            344,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 2",
+          "bounds": [
+            425,
+            611,
+            520,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 3",
+          "bounds": [
+            601,
+            611,
+            696,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "Day 4",
+          "bounds": [
+            777,
+            611,
+            872,
+            664
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "当天设置",
+          "bounds": [
+            159,
+            753,
+            327,
+            816
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待填写",
+          "bounds": [
+            159,
+            816,
+            267,
+            869
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选择",
+          "bounds": [
+            159,
+            869,
+            426,
+            922
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "→",
+          "bounds": [
+            442,
+            869,
+            479,
+            922
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待选择",
+          "bounds": [
+            495,
+            869,
+            763,
+            922
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待填写",
+          "bounds": [
+            159,
+            922,
+            322,
+            975
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "—",
+          "bounds": [
+            338,
+            922,
+            370,
+            975
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "待填写",
+          "bounds": [
+            386,
+            922,
+            494,
+            975
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "停留与交通",
+          "bounds": [
+            159,
+            1038,
+            369,
+            1101
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "有未保存的安排",
+          "bounds": [
+            159,
+            1101,
+            411,
+            1154
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "查看评估",
+          "bounds": [
+            159,
+            1227,
+            327,
+            1290
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "请先确认停留与交通草稿",
+          "bounds": [
+            159,
+            1290,
+            555,
+            1343
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "重新评估",
+          "bounds": [
+            389,
+            1753,
+            557,
+            1816
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程",
+          "bounds": [
+            173,
+            1984,
+            245,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "地图",
+          "bounds": [
+            349,
+            1984,
+            421,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "探索",
+          "bounds": [
+            525,
+            1984,
+            597,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        },
+        {
+          "label": "行程库",
+          "bounds": [
+            683,
+            1984,
+            791,
+            2037
+          ],
+          "enabled": true,
+          "clickable": false,
+          "selected": false
+        }
+      ]
+    }
+  ],
+  "needsFollowUp": [],
+  "originalFilesRestored": true
+}

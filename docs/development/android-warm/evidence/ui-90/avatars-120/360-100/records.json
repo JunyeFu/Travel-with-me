@@ -1,0 +1,23 @@
+{
+  "profile": "360-100",
+  "source": "903a2dd25c6d6113c794fa45eebbbcd6ce36fcf3",
+  "apkSha256": "ea65534d6e591373b0f40f46fc25f7a827844b516c0fcc82b6e604614e911f31",
+  "roles": [
+    "assistant",
+    "user"
+  ],
+  "checks": [
+    "systemPickerCancelKeepsProfile",
+    "syntheticAlbumOnly",
+    "squareCropAndRotate",
+    "previewAdjustReturn",
+    "cancelCropAfterPreviewKeepsProfile",
+    "explicitTargetOnly",
+    "namesAndBubblePreferencesUnchanged",
+    "coldStartPreservesBoth"
+  ],
+  "croppedAssetsSha256": {
+    "assistant": "40c933393eea203da2d009e57014057f33e1d36f4e8ffc13dc83c2ed0395d76b",
+    "user": "dff8a40baa2ddb4e4ef7422cf72d818f8d62bc3c2150d89f24bbdbc6b5ed9f13"
+  }
+}

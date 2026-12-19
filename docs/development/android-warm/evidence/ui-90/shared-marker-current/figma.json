@@ -1,0 +1,74 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "pageId": "264:2806",
+  "index": "296:5933",
+  "entry": "506:6297",
+  "map": "264:2930",
+  "overlay": "506:6265",
+  "marker": "264:2960",
+  "panel": [
+    "506:6267",
+    "活动选择弹层",
+    0,
+    1487,
+    841,
+    383
+  ],
+  "title": [
+    "506:6268",
+    "选择活动",
+    37.380001068115234,
+    37.380001068115234,
+    766.239990234375,
+    57
+  ],
+  "font": "Noto Sans SC",
+  "rows": [
+    {
+      "geometry": [
+        "506:6269",
+        "Action/M02.sameCoordinate.first",
+        0,
+        103,
+        841,
+        130.8222198486328
+      ],
+      "component": "34:1682",
+      "actionType": "CLOSE",
+      "label": "VariableID:341:6087"
+    },
+    {
+      "geometry": [
+        "506:6283",
+        "Action/M02.sameCoordinate.second",
+        0,
+        234,
+        841,
+        130.8222198486328
+      ],
+      "component": "34:1682",
+      "actionType": "CLOSE",
+      "label": "VariableID:341:6084"
+    }
+  ],
+  "readback": {
+    "ordinaryMarkerUnchanged": true,
+    "defaultFixtureEnabled": false,
+    "dismiss": "CLOSE"
+  },
+  "present": {
+    "opensFixtureMapDay3": true,
+    "opensOverlayFromPin": true,
+    "choosesFirst": true,
+    "choosesSecond": true,
+    "scrimDismissKeepsSecond": true,
+    "detailReturnKeepsSecond": true,
+    "normalMarkerSelectsWithoutOverlay": true
+  },
+  "adjacentFinding": {
+    "node": "264:2974",
+    "observed": "地图选中蓝色港湾午餐后，地点卡仍复制前一处静态时间与停留摘要。",
+    "source": "https://github.com/JunyeFu/Travel-with-me/blob/4ce0bc759c431aa743e07a5c90d42ec6e9759175/android/src/main/java/me/travel/journal/ui/map/MapPage.kt",
+    "issue": 37
+  }
+}

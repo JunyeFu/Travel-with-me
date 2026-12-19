@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "3c22cb7dc7c56b80cfc93808dbabc6faf75f5981",
+  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "cancelWroteNothing": true,
+  "file": {
+    "byteCount": 128245,
+    "sha256": "c3a2f08fcd27bc806fd4c3a417b751da10bbf0ed5215dd780ae196bffa82266f"
+  },
+  "sameCardAndDraft": true,
+  "savedDestination": "savedToFile",
+  "exactAnchor": true
+}

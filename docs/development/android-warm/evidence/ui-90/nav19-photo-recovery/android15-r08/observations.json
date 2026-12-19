@@ -1,0 +1,17 @@
+{
+  "source": "1f01bf7dabb6f47faacce3e72f12ac45e6bd8efa",
+  "apkSha256": "5fa34e1da0e973f94fd4fa4908c0f0659325c798a4bdf2379052c6b99c442965",
+  "device": "isolated Android 15 emulator",
+  "conversation": "R08",
+  "realPhotoPicker": true,
+  "callerWasStoppedWithSavedState": true,
+  "hostPidChanged": true,
+  "exactSameCropDraft": true,
+  "noAttachmentBeforeExplicitConfirmation": true,
+  "syntheticPhotoSha256": "d1451600ca3770dd1961b793857679578dd3ed6c1966c1a251716a18bb3b2160",
+  "croppedPhotoSha256": "9bf8b12e945a8412f8fc560b1c6954df26ecf022e92441de60135b39269b5a3e",
+  "selectedReceiptCount": 1,
+  "originalCardDraftAndSessionPreserved": true,
+  "otherConversationAndTripUnchanged": true,
+  "originalDeviceFilesRestored": true
+}

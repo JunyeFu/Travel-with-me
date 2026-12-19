@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "f2a471863354c4547be1a850fc9e5d077c1799e4",
+  "apkSha256": "943ec0aea395039ac6b9eafff14074f7a5910bb7e8271ba9b0805a1fab05c967",
+  "scenario": "explore",
+  "widthDp": 320,
+  "fontScale": 2,
+  "result": {
+    "lifecycle": {
+      "taskId": 21,
+      "pidBefore": "12717",
+      "pidAfter": "13106",
+      "noProcessBeforeReopen": true,
+      "oldTaskRetained": true,
+      "command": "am kill --user current"
+    },
+    "sameConversation": true,
+    "mainInputRestored": true,
+    "attachmentTextRestored": true,
+    "attachmentOpenAfterReturn": false,
+    "sourceAnchor": [
+      [
+        "根导航会话第24条，考虑步行、午饭和休息的时间。",
+        [
+          179,
+          576,
+          766,
+          909
+        ]
+      ],
+      [
+        "根导航会话第25条，考虑步行、午饭和休息的时间。",
+        [
+          74,
+          1091,
+          661,
+          1170
+        ]
+      ]
+    ],
+    "returnedAnchor": [
+      [
+        "根导航会话第24条，考虑步行、午饭和休息的时间。",
+        [
+          179,
+          576,
+          766,
+          909
+        ]
+      ],
+      [
+        "根导航会话第25条，考虑步行、午饭和休息的时间。",
+        [
+          74,
+          1091,
+          661,
+          1170
+        ]
+      ]
+    ],
+    "sameAnchor": true,
+    "workspaceNoWrite": true,
+    "conversationNoWrite": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "apkSha256": "4af13f50e5c3f737bb97b8dc718cd0bf6cdf083f4f4896e473b37594b101c122",
+  "device": "vivo V2055A Android 14",
+  "adbReverseEmpty": true,
+  "validAndroidCode": 1000,
+  "sameProcessReplacementRequiresRestart": true,
+  "invalidAndroidCode": 1002,
+  "webIndependent": "高德Web连接成功，返回0个候选",
+  "restoredAndroidCode": 1000,
+  "originalFilesVerified": true
+}

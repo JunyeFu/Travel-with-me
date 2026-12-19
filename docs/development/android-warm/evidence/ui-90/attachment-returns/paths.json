@@ -1,0 +1,92 @@
+{
+  "360-R08": {
+    "conversationId": "qa68-primary",
+    "oldCardIds": [
+      "r1:qa-assess",
+      "r1:qa-file",
+      "r1:qa-trip"
+    ],
+    "otherConversationUnchanged": true,
+    "appearance": {
+      "photo": [
+        42,
+        1334,
+        456,
+        1770
+      ],
+      "text": [
+        488,
+        1334,
+        903,
+        1770
+      ],
+      "cancel": [
+        42,
+        1880,
+        903,
+        2006
+      ]
+    },
+    "startPosition": [
+      74,
+      685,
+      766,
+      874
+    ],
+    "cancelledPhotoPosition": [
+      74,
+      685,
+      766,
+      874
+    ],
+    "exactAnchor": true,
+    "draftAppendOnly": true,
+    "systemPickerCancelled": true,
+    "selectedPhotoRun": null,
+    "photoAssetId": null
+  },
+  "360-C07": {
+    "conversationId": "qa68-history",
+    "oldCardIds": [
+      "r1:qa-draft"
+    ],
+    "otherConversationUnchanged": true,
+    "appearance": {
+      "photo": [
+        42,
+        1334,
+        456,
+        1770
+      ],
+      "text": [
+        488,
+        1334,
+        903,
+        1770
+      ],
+      "cancel": [
+        42,
+        1880,
+        903,
+        2006
+      ]
+    },
+    "startPosition": [
+      74,
+      696,
+      766,
+      885
+    ],
+    "cancelledPhotoPosition": [
+      74,
+      696,
+      766,
+      885
+    ],
+    "exactAnchor": true,
+    "draftAppendOnly": true,
+    "systemPickerCancelled": true,
+    "selectedPhotoRun": null,
+    "photoAssetId": null
+  }
+}

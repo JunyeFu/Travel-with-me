@@ -1,0 +1,68 @@
+{
+  "source": "540f38f3859a50719991506e4c46ec90469ebe64",
+  "apkSha256": "ba190e38e14e8d1b2754e45dbc78642b6557570251663769c6480babec6ae72b",
+  "fixture": "Beijing demo plus one unscheduled place",
+  "tests": [
+    {
+      "tab": "行程",
+      "day": "Day 1",
+      "activity": "前往酒店放行李",
+      "badge": "Day 1 · 下午",
+      "detailAndReturnVerified": true
+    },
+    {
+      "tab": "地图",
+      "day": "Day 1",
+      "activity": "前往酒店放行李",
+      "badge": "Day 1 · 下午",
+      "detailAndReturnVerified": true
+    },
+    {
+      "tab": "行程",
+      "day": "Day 4",
+      "activity": "从酒店出发",
+      "badge": "Day 4 · 上午",
+      "detailAndReturnVerified": true
+    },
+    {
+      "tab": "地图",
+      "day": "Day 4",
+      "activity": "从酒店出发",
+      "badge": "Day 4 · 上午",
+      "detailAndReturnVerified": true
+    },
+    {
+      "tab": "行程",
+      "day": "未排期",
+      "activity": "候选活动验收",
+      "badge": "未排期 · 未定",
+      "detailAndReturnVerified": true
+    },
+    {
+      "tab": "地图",
+      "day": "未排期",
+      "activity": "候选活动验收",
+      "badge": "未排期 · 未定",
+      "detailAndReturnVerified": true
+    }
+  ],
+  "placeChange": [
+    {
+      "widthDp": 360,
+      "systemFontScale": 1.0,
+      "action": "更换地点",
+      "searchPrefillsOriginalPlace": true,
+      "cancelReturnsToOriginalDraft": true,
+      "detailRetainsReadOnlyPlace": true
+    },
+    {
+      "widthDp": 320,
+      "systemFontScale": 2.0,
+      "action": "更换地点",
+      "searchPrefillsOriginalPlace": true,
+      "cancelReturnsToOriginalDraft": true,
+      "detailRetainsReadOnlyPlace": true
+    }
+  ],
+  "restored": true
+}

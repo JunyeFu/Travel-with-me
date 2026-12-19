@@ -1,0 +1,36 @@
+{
+  "fileKey": "p0ZtgkFgjlkdpqworzqkjr",
+  "pageId": "264:2806",
+  "assessment": "279:3829",
+  "rootMap": "264:2930",
+  "topAction": "279:3833",
+  "assessmentBottomAction": "289:5794",
+  "itineraryBottomAction": "268:3308",
+  "childBack": "492:2950",
+  "childBackDestination": "279:3829",
+  "parentCardAnchorHeightIncrease": 172,
+  "backTargetInDesignPixels": [
+    112.13,
+    112.13
+  ],
+  "sharedBottomReactionsIdentical": true,
+  "rootFooterHitLayersHiddenInChild": true,
+  "backpackUsesSameNodeInBothModes": "283:5903",
+  "textFont": "Noto Sans SC",
+  "after": {
+    "sameDayBottom": "T05 Day 3 → 地图 Day 3，保留蓝色港湾午餐",
+    "top": "T05 Day 2 → 子地图 Day 2，左上角返回，底部无根导航",
+    "nestedSchedule": "子地图切 Day 4 → 日程 Day 4 → 返回子地图 Day 4",
+    "nestedDetail": "子地图 Day 4 → 地点详情 → 返回子地图 Day 4",
+    "childBack": "子地图 Day 4 → T05 Day 2",
+    "independentBottomAfterChild": "T05 Day 2 → 地图独立 Day 3，保留蓝色港湾午餐，恢复根导航",
+    "crossTrip": "北京已选第二站 → 行程库打开杭州 → T05 Day 2 → 底栏地图进入杭州 Day 2 灵隐寺",
+    "missingSdkReturn": "演示中移除测试 SDK，T05 Day 2 顶部进入 D39 → 配置地图服务 → 返回 D39 → 返回时间评估 Day 2。由底栏进入 D39 仍显示返回地图"
+  },
+  "adjacentFinding": {
+    "observed": "子地图 Day 4 打开的 D_SHOW 活动标题正确，日期标签仍显示 Day 3 · 上午。",
+    "designNode": "279:3627",
+    "source": "https://github.com/JunyeFu/Travel-with-me/blob/d356cd509a33603f02f02fc03ad9df3d5ac8eec1/android/src/main/java/me/travel/journal/ui/itinerary/ItineraryPages.kt#L145",
+    "repairIssue": "https://github.com/JunyeFu/Travel-with-me/issues/23"
+  }
+}

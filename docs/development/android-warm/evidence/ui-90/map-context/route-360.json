@@ -1,0 +1,41 @@
+{
+  "apkSha256": "d47b726c661025d3ce86b5457b89422c5d6164a74c0c5b6acccc2da499e72d86",
+  "androidApi": 35,
+  "widthDp": 360,
+  "systemFontScale": 1,
+  "formalEditFromApp": true,
+  "day": "qa-beijing-2",
+  "otherDayUntouched": true,
+  "previousQueue": {
+    "id": "b158e1c0-b94c-4593-bf11-2d4561bd0d8c",
+    "outcomes": [
+      "Visited"
+    ],
+    "firstMode": "walking"
+  },
+  "replacementQueue": {
+    "id": "a777b034-61ac-452d-abce-78acdc0d206b",
+    "outcomes": [],
+    "firstMode": "driving"
+  },
+  "staleBlockedLaunchAndAdvance": true,
+  "originalQueueUnmodifiedBeforeExplicitReplacement": true,
+  "staleRecoveryStaysInSameDay": true,
+  "returnRetainsMapPoint": true,
+  "replacementChangedIdResetProgressAndUpdatedMode": true,
+  "externalAmapInstalled": false,
+  "assessmentBottomMapResetPreviouslySelectedPoint": true,
+  "h01BottomMapControlRetainedPoint": true,
+  "images": [
+    "queue-01-active-before-edit.png",
+    "queue-02-same-day-formal-leg-edit.png",
+    "queue-02b-assessment-map-source.png",
+    "queue-02top-assessment-opens-child-map.png",
+    "queue-02c-assessment-bottom-resets-map-point.png",
+    "queue-02d-h01-bottom-control-retains-point.png",
+    "queue-03-stale-old-progress-not-reused.png",
+    "queue-04-stale-edit-correct-day.png",
+    "queue-05-back-map-point-holds.png",
+    "queue-06-explicit-rebuild-new-route.png"
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "source": "1909b671d51413b2a6f400ac8b20873b9e379d71",
+  "apkSha256": "f6f7f890545a513acf2d7dca93b190111be184cef36b2f342177cde45cff87eb",
+  "testApkSha256": "84e783cf7f08bf52eb8409ff852a1680b965be3d3c1bdab0070dd8d456ded734",
+  "currentAssertions": {
+    "root-navigation": [
+      {
+        "id": "U02-default-context",
+        "passed": true
+      },
+      {
+        "id": "U02-four-root-selection-roundtrip",
+        "passed": true
+      },
+      {
+        "id": "U02-h01-changed-day-sync-keeps-same-map-point",
+        "passed": true
+      },
+      {
+        "id": "U02-h01-map-all-and-unscheduled-stay-distinct",
+        "passed": true
+      },
+      {
+        "id": "U02-map-tab-follows-a-different-itinerary-trip",
+        "passed": true
+      },
+      {
+        "id": "U02-map-tab-keeps-day-and-drops-deleted-point",
+        "passed": true
+      },
+      {
+        "id": "U02-nested-source",
+        "passed": true
+      },
+      {
+        "id": "U02-parent-return-roundtrip",
+        "passed": true
+      },
+      {
+        "id": "U02-return-root-context",
+        "passed": true
+      },
+      {
+        "id": "U02-conversation-id-not-trip-name",
+        "passed": true
+      },
+      {
+        "id": "UI-71-library-return-binding-survives-history-and-parcel",
+        "passed": true
+      },
+      {
+        "id": "U02-history-independent-of-trip",
+        "passed": true
+      },
+      {
+        "id": "U02-agent-pages-original-caller",
+        "passed": true
+      },
+      {
+        "id": "U02-import-history-chat-return",
+        "passed": true
+      },
+      {
+        "id": "U02-media-session-source-return",
+        "passed": true
+      },
+      {
+        "id": "U02-library-draft-media-return",
+        "passed": true
+      },
+      {
+        "id": "U02-library-settings-import-return",
+        "passed": true
+      },
+      {
+        "id": "U02-library-settings-manage-delete-return",
+        "passed": true
+      },
+      {
+        "id": "U02-itinerary-map-detail-return",
+        "passed": true
+      },
+      {
+        "id": "U02-services-provider-roundtrip",
+        "passed": true
+      },
+      {
+        "id": "U02-day-route-panel-return",
+        "passed": true
+      },
+      {
+        "id": "U02-day-route-all-keeps-null",
+        "passed": true
+      },
+      {
+        "id": "U02-day-journey-return-context",
+        "passed": true
+      },
+      {
+        "id": "U02-empty-workspace-export-return",
+        "passed": true
+      },
+      {
+        "id": "U02-artifact-entry-recreation-isolation",
+        "passed": true
+      },
+      {
+        "id": "U02-all-cannot-evaluate",
+        "passed": true
+      },
+      {
+        "id": "U02-unscheduled-cannot-evaluate",
+        "passed": true
+      },
+      {
+        "id": "U02-concrete-assessment-id",
+        "passed": true
+      },
+      {
+        "id": "UI-93-recovery-keeps-exact-leg-and-result-caller",
+        "passed": true
+      },
+      {
+        "id": "U02-overview-result-day-return",
+        "passed": true
+      },
+      {
+        "id": "U02-child-map-return-context",
+        "passed": true
+      },
+      {
+        "id": "U02-deleted-event-closes-target",
+        "passed": true
+      },
+      {
+        "id": "U02-deleted-day-valid-context",
+        "passed": true
+      },
+      {
+        "id": "U02-empty-workspace-valid-context",
+        "passed": true
+      },
+      {
+        "id": "U02-event-draft-roundtrip-patch",
+        "passed": true
+      },
+      {
+        "id": "U02-new-event-day-isolation",
+        "passed": true
+      }
+    ],
+    "settings-ui": [
+      {
+        "id": "U03-ui-system1.0-real-ime-arbitrary-two-names",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-profile-save-source",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-name-cancel",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-avatar-target-selection-state",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-model-id-persists-independently",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-test-page-no-auto-network",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-unconfigured-is-not-connected",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-secure-password-native-input",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-cancel-keeps-unconfigured",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-actual-installed-binding",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-map-verification-callback-source",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-sdk-unreadable-disables-only-certificate-copy",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-sdk-unreadable-keeps-map-and-settings-routes",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-save-DeepSeek-initial",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-save-AMapWeb-initial",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-save-AMapSdk-initial",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-save-DeepSeek-replacement",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-clear-isolated-DeepSeek",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-save-AMapWeb-replacement",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-clear-isolated-AMapWeb",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-save-AMapSdk-replacement",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-clear-isolated-AMapSdk",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-key-changes-did-not-start-network",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-preview-does-not-write",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-reset-is-draft-only",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-display-applies",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-trip-entry-copies-shared-preferences",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-display-back-discards",
+        "passed": true
+      },
+      {
+        "id": "U03-ui-system1.0-ten-states-observed",
+        "passed": true
+      }
+    ]
+  },
+  "visualQaOnly": [
+    "itinerary-figma",
+    "library-figma-ui",
+    "library-figma-supplement"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "dac5cb1053b7f1b7352f37cbc8ba3899682f987b",
+  "apkSha256": "6ebff402e007c965d8563d471c5dc7667911ab322c2d17c18ba3ec2db76dc078",
+  "widthDp": 320,
+  "fontScale": 2,
+  "result": {
+    "preflightBeforeStart": true,
+    "emptyDeepSeek": true,
+    "emptyAMapWeb": true,
+    "packagePasted": true,
+    "certificatePasted": true,
+    "certificateSha1": "DC:0D:5B:5E:38:38:29:85:52:FE:66:D2:3E:00:62:5D:CA:E1:C0:E8",
+    "flagSecureOnCredentialRoutes": true,
+    "modelRecoveredWithSyntheticKey": false,
+    "publicCopyDidNotWriteCredentials": true,
+    "workspaceUnchanged": true
+  }
+}

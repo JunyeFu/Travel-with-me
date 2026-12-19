@@ -1,0 +1,31 @@
+{
+  "standard": {
+    "app": "bc8cc49cc28163bc7c73d7fe0753d32c64af1b81fdeacfe2877369df3a380c85",
+    "test": "7dbff6d24d3d8c34b837d40312dde5457b1823da981b272a12a8c56060f18dc8"
+  },
+  "isolated": {
+    "app": "3a60bb99486fb70dae90eb5d505d565e35fe1e688e58f48f632dd7de1b4b675e",
+    "test": "2562ca51b04c43f90a66199355e83ed89f68eb333fadd247590d58cc1ebe49e2"
+  },
+  "appDexSha256": {
+    "classes.dex": "9b10f19c5ed686f1126417686dd78d05474d5ebb60b20e585936e9237ea53a96",
+    "classes10.dex": "20c8d757378cdfc9905150aae347462093ce19cd2a36c059493c8b4b98d654a4",
+    "classes11.dex": "14617145899092d8f0bf195650086978825071bc1de320c889cfff061db777a5",
+    "classes12.dex": "1e486e1273e339457746012a487ffabfd47d792131f84191d1efa6a94f30e52b",
+    "classes13.dex": "16f9900df58711c3c4b179fa4ece4828a28a0cda20bdafe4c2b73554a7c49015",
+    "classes14.dex": "31d52213243692f8d9d8077fbfef559984d552d686588e93541870f2cad13aa2",
+    "classes15.dex": "7b2ab6214c4a02888f65c6f98b2c52b0ae19818620a4b0550983793386958dd1",
+    "classes16.dex": "6fba4fa2107e5319363963e7da947d3b613f67f824ce84ee69d78eda650d9fdb",
+    "classes2.dex": "f2bfe8d261fd3fee86f4c069afd55c4d0c1f761fb6bce663a7bff2332cc5c242",
+    "classes3.dex": "e0d9a27184d5b89477774249b00487b6cff1229548d6e95866aded1ccf734666",
+    "classes4.dex": "5e85d400934ea41e248d5e2f282206f85d555bc5465588be120e23e9bde758c1",
+    "classes5.dex": "d6f1be4140280d6e51ee6135abab03dfae2002ed99105df97afbe8f380f1e538",
+    "classes6.dex": "d334a593da9ce2c664c6d78eb0920d4206d3f193257dde4ac17a95cdfcd9ab81",
+    "classes7.dex": "ea59e5f98bd96c3e3f69998da7c705bd1f5360065a50af4bc5c9462ea91dd545",
+    "classes8.dex": "a9d8ab2692a8d9b36acdbfbd1233a1f3a417db8e55dc5001b57ecdd8f2528fb3",
+    "classes9.dex": "2ab6d97006fea478a4b3890909ade0aa8ac5751241bea17651c7a2b2bc250231"
+  },
+  "assetsAndNativeLibrariesMatch": true,
+  "distinctManifestAndPackage": true,
+  "newStandardPackageInstalledOnSharedEmulator": false
+}

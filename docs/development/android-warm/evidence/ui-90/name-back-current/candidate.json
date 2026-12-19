@@ -1,0 +1,33 @@
+{
+  "issue": 70,
+  "validationIssue": 90,
+  "path": "NAV-22",
+  "androidApi": 35,
+  "standardPackage": "me.travel.journal",
+  "manifestAssetsNativeUnchanged": 188,
+  "profiles": {
+    "before-360": {
+      "sourceCommit": "f2a471863354c4547be1a850fc9e5d077c1799e4",
+      "cases": 1,
+      "sha256": "943ec0aea395039ac6b9eafff14074f7a5910bb7e8271ba9b0805a1fab05c967",
+      "edgeGesturesReturned": 0
+    },
+    "after-360": {
+      "sourceCommit": "d34f18038ae1fbd60a6625292a83ed2aaafd8249",
+      "cases": 4,
+      "sha256": "d437fb92b33c68f350588bb3d6fed602de395161ab75fe4af12fc6b9f80c05da",
+      "edgeGesturesReturned": 0
+    },
+    "after-320": {
+      "sourceCommit": "d34f18038ae1fbd60a6625292a83ed2aaafd8249",
+      "cases": 4,
+      "sha256": "d437fb92b33c68f350588bb3d6fed602de395161ab75fe4af12fc6b9f80c05da",
+      "edgeGesturesReturned": 0
+    }
+  },
+  "screenshotCounts": {
+    "before-360": 2,
+    "after-360": 12,
+    "after-320": 12
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "walkingBluePixels": 260,
+  "samples": 10502,
+  "panChangeFraction": 0.7231003618358408,
+  "returnChangeFraction": 0.0377071034088745,
+  "bounds": [
+    72,
+    540,
+    1008,
+    1250
+  ],
+  "rawExternalEvidenceLocalOnly": true,
+  "bestAlignment": {
+    "dx": 0,
+    "dy": 0,
+    "fraction": 0.03918495297805643
+  }
+}

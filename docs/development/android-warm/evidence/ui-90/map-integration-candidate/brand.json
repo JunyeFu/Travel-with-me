@@ -1,0 +1,18 @@
+{
+  "apkSha256": "3a60bb99486fb70dae90eb5d505d565e35fe1e688e58f48f632dd7de1b4b675e",
+  "api": 35,
+  "coldLaunchProcessAbsent": true,
+  "artworkEdgeColoredPixels": [
+    73,
+    92
+  ],
+  "wordmarkWidthPixels": 392,
+  "wordmarkCenterPixels": 472.5,
+  "designWordmarkWidthDp": 150,
+  "densityDpi": 420,
+  "rootLoaded": true,
+  "images": [
+    "brand-cold-launch.png",
+    "brand-cold-home.png"
+  ]
+}

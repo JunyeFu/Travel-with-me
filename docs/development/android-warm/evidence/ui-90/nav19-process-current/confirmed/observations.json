@@ -1,0 +1,20 @@
+{
+  "source": "20ee388aa32acba6c605853bac05f073808282de",
+  "apkSha256": "8b1bb9865ed820f251fb83c2f9beb653a7be07fb1a8a02a503d1e2f1cee44186",
+  "picker": "topResumedActivity=ActivityRecord{cd6f73f u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t35}",
+  "realSystemProvider": true,
+  "hostPidChanged": true,
+  "expectedBytes": 111303,
+  "copiedFiles": {
+    "QA90-D32-1795786566639.png": {
+      "bytes": 111303,
+      "equal": true
+    }
+  },
+  "originalCardDestination": "savedToFile",
+  "visibleControls": [
+    "返回会话",
+    "已保存到文件位置"
+  ],
+  "originalSessionRetained": true
+}

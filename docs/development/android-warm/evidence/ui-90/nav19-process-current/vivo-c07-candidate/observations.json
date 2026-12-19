@@ -1,0 +1,12 @@
+{
+  "source": "20ee388aa32acba6c605853bac05f073808282de",
+  "apkSha256": "8b1bb9865ed820f251fb83c2f9beb653a7be07fb1a8a02a503d1e2f1cee44186",
+  "device": "vivo V2055A Android 14",
+  "conversation": "C07",
+  "syntheticPhotoSha256": "d1451600ca3770dd1961b793857679578dd3ed6c1966c1a251716a18bb3b2160",
+  "croppedPhotoSha256": "9bf8b12e945a8412f8fc560b1c6954df26ecf022e92441de60135b39269b5a3e",
+  "selectedReceiptCount": 1,
+  "originalCardDraftAndSessionPreserved": true,
+  "otherConversationAndTripUnchanged": true,
+  "originalDeviceFilesRestored": true
+}

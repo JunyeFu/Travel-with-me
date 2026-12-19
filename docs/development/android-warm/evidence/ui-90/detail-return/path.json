@@ -1,0 +1,39 @@
+{
+  "widthDp": 360,
+  "systemFontScale": 1.0,
+  "tripId": "demo-trip-bj-may",
+  "day": "Day 3",
+  "eventId": "d3-e1",
+  "timelineMoreBounds": [
+    798,
+    912,
+    861,
+    975
+  ],
+  "sameEventBothSources": true,
+  "firstIconPickerCancelled": true,
+  "firstInlineHadTwoFields": true,
+  "outsideTapCollapsed": true,
+  "firstRowReopenedWithSameValue": true,
+  "h01IconEditCancelledWithoutCoreChange": true,
+  "fromMapPersistedSecondFullPageEdit": true,
+  "fullPageCancelReturnedTo": "D_SHOW",
+  "fullPageCancelWithoutWrites": true,
+  "mapReturnedToRiverAndDay": true,
+  "h01ReturnedToSameScrollAnchor": true,
+  "activityIconBefore": "park",
+  "activityIconAfter": "food",
+  "sharedCustomRows": [
+    {
+      "name": "QA90Ticket",
+      "value": "ValueOne",
+      "iconId": "ticket"
+    },
+    {
+      "name": "QA90Note",
+      "value": "ValueTwoChanged",
+      "iconId": "note"
+    }
+  ],
+  "mapCondition": "No Amap SDK key; app's day selection and activity details only"
+}
