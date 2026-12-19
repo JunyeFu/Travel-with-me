@@ -240,24 +240,39 @@ class ExploreViewModel : ViewModel() {
         if (state.busy || state.nativeReceiptPending || current()?.id != request.conversationId || runner?.isPending(request) != true) {
             message("该操作已停止、切换会话或结果待核实"); return false
         }
-        val attachmentPhoto = request.kind == AgentSystemKind.photo && state.sheet == ExploreSheet.attachments
+        val attachmentPhoto = request.kind == AgentSystemKind.photo && request.payloadJson == "{}" &&
+            request.sessionId != null && state.sheet == ExploreSheet.attachments
         val visibleRevision = presentationRevision
         val caller = currentCoroutineContext()
         state = state.copy(busy = true, message = "")
         return try {
-            if (request.kind !in setOf(AgentSystemKind.confirmation, AgentSystemKind.place, AgentSystemKind.road)) {
+            if (!attachmentPhoto && request.kind !in setOf(AgentSystemKind.confirmation, AgentSystemKind.place, AgentSystemKind.road)) {
                 // A durable claim must be settled even if the launching page disappears while awaiting IO.
                 val result = withContext(NonCancellable) { runner!!.claimSystemRequest(request) }
                 if (result.status != MutationStatus.applied) { show(result, request.conversationId); return false }
                 if (!caller.isActive || visibleRevision != presentationRevision || current()?.id != request.conversationId || runner?.isPending(request) != true) {
-                    val outcome = if (attachmentPhoto) AgentNativeResult.Cancelled else AgentNativeResult.Failed("原生操作未启动，来源页面已离开")
-                    withContext(NonCancellable) { runner!!.resume(request, modelId, outcome) }
+                    withContext(NonCancellable) { runner!!.resume(request, modelId,
+                        AgentNativeResult.Failed("原生操作未启动，来源页面已离开")) }
                     return false
                 }
             }
             state = state.copy(host = request)
             true
         } finally { state = state.copy(busy = false) }
+    }
+
+    /** Reattaches the original picker result to its saved draft without claiming or relaunching a tool. */
+    internal suspend fun restorePhotoAttachment(request: AgentSystemRequest): Boolean {
+        val sessionId = request.sessionId ?: return false
+        if (request.kind != AgentSystemKind.photo || request.payloadJson != "{}" || state.host != null ||
+            current()?.id != request.conversationId || runner?.isPending(request) != true) return false
+        val draft = try { withContext(Dispatchers.IO) { media?.current(sessionId) } }
+            catch (_: IOException) { null } ?: return false
+        if (draft.request.owner != MediaOwner(request.conversationId, request.runId) ||
+            draft.request.target != MediaTarget.Attachment(request.effectId) || draft.request.sourceRoute != request.sourceRoute ||
+            current()?.id != request.conversationId || runner?.isPending(request) != true) return false
+        state = state.copy(host = request, sheet = ExploreSheet.attachments)
+        return true
     }
 
     /** Root/MediaPage awaits this durable receipt before invalidating its media draft or leaving. */

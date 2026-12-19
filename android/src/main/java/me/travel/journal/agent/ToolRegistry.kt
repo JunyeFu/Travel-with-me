@@ -13,7 +13,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 data class AgentCardTarget(val action: String, val tripId: String?, val dayId: String?, val eventId: String?, val artifact: ArtifactRef? = null,
-    val draftJson: String? = null, val draftCoverAssetId: String? = null, val draftCardId: String? = null)
+    val draftJson: String? = null, val draftCoverAssetId: String? = null, val draftCardId: String? = null,
+    val artifactCardId: String? = null, val artifactRunId: String? = null)
 data class AgentTripDraft(val draft: JSONObject, val coverAssetId: String?)
 
 /** Static names -> existing application operations. All instances come from the one application graph. */
@@ -364,10 +365,12 @@ class ToolRegistry(
                 require(request.kind == AgentSystemKind.connectionTest && args.getString("provider") == receipt.provider.name)
                 require(receipt.outcome != AgentConnectionOutcome.connected || receipt.provider != Provider.AMapSdk)
                 require(receipt.outcome != AgentConnectionOutcome.initialized || receipt.provider == Provider.AMapSdk)
+                require(receipt.outcome != AgentConnectionOutcome.authorized || receipt.provider == Provider.AMapSdk)
                 detail.put("provider", receipt.provider.name).put("outcome", receipt.outcome.name)
                 when (receipt.outcome) {
                     AgentConnectionOutcome.connected -> "tested" to "连接测试成功"
                     AgentConnectionOutcome.initialized -> "initialized" to "地图 SDK 已初始化"
+                    AgentConnectionOutcome.authorized -> "tested" to "Android SDK Key 鉴权通过"
                     AgentConnectionOutcome.cancelled -> "cancelled" to "连接测试已取消"
                     AgentConnectionOutcome.notConfigured -> "failed" to "服务尚未配置，请在原生页面填写"
                     AgentConnectionOutcome.needsInput -> "failed" to "连接测试缺少必要输入"
@@ -455,7 +458,8 @@ class ToolRegistry(
         if (tripId != null && !ConversationActions.validTarget(workspace.store.snapshot(), ConversationContext(tripId, dayId?.takeIf(String::isNotEmpty), eventId))) return null
         val file = data.optJSONObject("artifact")?.let(::readArtifact)
         if (action.endsWith("artifact") && file == null) return null
-        return AgentCardTarget(action, tripId, dayId, eventId, file)
+        return AgentCardTarget(action, tripId, dayId, eventId, file,
+            artifactCardId = file?.let { stored.id }, artifactRunId = file?.let { stored.runId })
     }
 
     private fun updateBoundaries(args: JSONObject): MutationResult {

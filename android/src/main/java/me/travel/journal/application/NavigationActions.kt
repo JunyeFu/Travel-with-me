@@ -10,12 +10,13 @@ import me.travel.journal.ui.itinerary.ActivityRef
 import me.travel.journal.ui.itinerary.DetailOrigin
 import me.travel.journal.ui.map.AmapMapContent
 import me.travel.journal.ui.map.AmapMarker
+import me.travel.journal.ui.map.AmapRoutePath
 import org.json.JSONObject
 
 data class MapSelection(val tripId: String, val dayId: String?, val eventId: String? = null)
 data class MapDay(val id: String, val label: String)
 data class MapPlace(val ref: ActivityRef, val title: String, val name: String, val address: String,
-    val time: String, val stay: String, val coordinate: AmapCoordinate?)
+    val time: String, val stay: String, val coordinate: AmapCoordinate?, val icon: String)
 data class MapSnapshot(val selection: MapSelection, val title: String, val days: List<MapDay>,
     val hasUnscheduled: Boolean, val places: List<MapPlace>, val content: AmapMapContent) {
     val selected get() = if (selection.eventId == null) places.firstOrNull() else places.find { it.ref.eventId == selection.eventId }
@@ -79,7 +80,7 @@ fun mapSnapshot(trip: JSONObject, selection: MapSelection): MapSnapshot? {
             "停留${numberText(lo)}${if (hi == lo) "" else "—${numberText(hi)}"}分钟" else "停留待安排"
         MapPlace(ActivityRef(selection.tripId, day, event.getString("id"), DetailOrigin.M02), event.title(),
             location?.optString("name")?.takeIf { it.isNotBlank() } ?: "地点未匹配", location?.optString("addr").orEmpty(),
-            time, stay, verifiedMapCoordinate(location))
+            time, stay, verifiedMapCoordinate(location), event.optString("icon"))
     }
     val markers = places.mapNotNull { place -> place.coordinate?.let { AmapMarker(place.ref.eventId, place.title, it) } }
     val focusId = selection.eventId ?: places.firstOrNull()?.ref?.eventId
@@ -89,41 +90,51 @@ fun mapSnapshot(trip: JSONObject, selection: MapSelection): MapSnapshot? {
         places, AmapMapContent(markers, paths, markers.find { it.eventId == focusId }?.coordinate, focusId))
 }
 
-private data class MapDayFacts(val paths: List<List<AmapCoordinate>> = emptyList(), val times: Map<String, String> = emptyMap())
+private data class MapDayFacts(val paths: List<AmapRoutePath>, val times: Map<String, String> = emptyMap())
 
 /** Draw saved real roads and show assessed times only while their query matches current endpoints/options. */
 private fun currentMapFacts(trip: JSONObject, day: JSONObject): MapDayFacts {
-    val plan = day.optJSONObject("plan") ?: return MapDayFacts()
+    val plan = day.optJSONObject("plan")
     val events = objects(day.getJSONArray("events"))
-    val nodes = listOf("start" to plan.optJSONObject("start")?.optString("locationId").orEmpty()) +
+    val nodes = listOf("start" to plan?.optJSONObject("start")?.optString("locationId").orEmpty()) +
         events.map { it.getString("id") to it.optString("locationId") } +
-        ("end" to plan.optJSONObject("end")?.optString("locationId").orEmpty())
-    val legs = plan.optJSONArray("legs")?.let(::objects).orEmpty()
-    if (legs.size != nodes.size - 1) return MapDayFacts()
+        ("end" to plan?.optJSONObject("end")?.optString("locationId").orEmpty())
+    val legs = plan?.optJSONArray("legs")?.let(::objects).orEmpty()
+        .takeIf { it.size == nodes.size - 1 }.orEmpty()
     val locations = trip.getJSONObject("locations")
-    var allReady = true
-    val paths = legs.flatMapIndexed { index, leg ->
-        val from = nodes[index]; val to = nodes[index + 1]
+    var allReady = legs.isNotEmpty()
+    val paths = nodes.zipWithNext().flatMapIndexed { index, (from, to) ->
+        val leg = legs.getOrNull(index)
         val a = locations.optJSONObject(from.second); val b = locations.optJSONObject(to.second)
-        val estimate = leg.optJSONObject("estimate"); val query = estimate?.optJSONObject("query")
-        val ready = leg.optString("from") == from.first && leg.optString("to") == to.first &&
+        val fromPoint = verifiedMapCoordinate(a)
+        val toPoint = verifiedMapCoordinate(b)
+        val estimate = leg?.optJSONObject("estimate"); val query = estimate?.optJSONObject("query")
+        val ready = leg != null && leg.optString("from") == from.first && leg.optString("to") == to.first &&
             leg.optString("mode") in modes && leg.optString("transitPreference") != "subway" &&
             leg.optString("queryState") !in listOf("pending", "failed", "cancelled", "changed") &&
             estimate?.optString("status") == "real" && jsonNumber(estimate.opt("seconds"))?.let { it >= 0 } == true &&
-            verifiedMapCoordinate(a) != null && verifiedMapCoordinate(b) != null && query != null &&
+            fromPoint != null && toPoint != null && query != null &&
             query.optString("mode") == leg.optString("mode") && query.optJSONArray("from")?.toString() == a?.optJSONArray("lnglat")?.toString() &&
             query.optJSONArray("to")?.toString() == b?.optJSONArray("lnglat")?.toString() &&
             query.optString("fromCity") == a?.optString("city", trip.optString("city")) && query.optString("toCity") == b?.optString("city", trip.optString("city")) &&
             query.optString("transitPreference") == leg.optString("transitPreference") &&
             query.opt("strategy").takeUnless { it == JSONObject.NULL } == leg.opt("strategy").takeUnless { it == JSONObject.NULL }
-        if (!ready) { allReady = false; emptyList() } else estimate!!.optJSONArray("paths")?.let { paths ->
+        if (!ready) allReady = false
+        val road = if (ready) estimate?.optJSONArray("paths")?.let { paths ->
             (0 until paths.length()).mapNotNull { pathIndex ->
                 val path = paths.optJSONArray(pathIndex) ?: return@mapNotNull null
                 if (path.length() < 2) return@mapNotNull null
                 val points = (0 until path.length()).map { path.optJSONArray(it) }
                 if (points.any { it == null || !validCoordinates(it) }) null else points.map { AmapCoordinate(it!!.getDouble(0), it.getDouble(1)) }
             }
-        }.orEmpty()
+        }.orEmpty() else emptyList()
+        val color = webMapRouteColor(events.getOrNull(index - 1))
+        when {
+            road.isNotEmpty() -> road.map { AmapRoutePath(it, color) }
+            index in 1 until events.size && fromPoint != null && toPoint != null && fromPoint != toPoint ->
+                listOf(AmapRoutePath(listOf(fromPoint, toPoint), color, schematic = true))
+            else -> emptyList()
+        }
     }
     if (!allReady) return MapDayFacts(paths)
     val assessment = evaluateDayPlan(day)

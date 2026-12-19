@@ -22,6 +22,7 @@ enum class DetailOrigin { H01, M02 }
 data class ActivityRef(val tripId: String, val dayId: String, val eventId: String, val detailOrigin: DetailOrigin = DetailOrigin.H01)
 enum class ItineraryPage { H01, D_SHOW, D_EDIT, E04, A_ICONS, A_CUSTOM, A_SEARCH, A_TIME, A_APPOINTMENT, A_MENU, A_ADD, A_TEXT }
 enum class IconTarget { activity, custom }
+enum class CustomEditField { NAME, CONTENT }
 enum class TimeCaller { activity, appointment }
 data class LocatedActivity(val dayId: String, val event: JSONObject)
 
@@ -49,6 +50,7 @@ class ItineraryViewModel(
     var target by mutableStateOf<ActivityRef?>(null); private set
     var form by mutableStateOf<ActivityForm?>(null); private set
     var custom by mutableStateOf<CustomForm?>(null); private set
+    var customEditorField by mutableStateOf<CustomEditField?>(null); private set
     var time by mutableStateOf<ActivityTimeForm?>(null); private set
     var appointment by mutableStateOf<AppointmentForm?>(null); private set
     var message by mutableStateOf(""); private set
@@ -98,6 +100,7 @@ class ItineraryViewModel(
     fun currentActivity(): LocatedActivity? = target?.let { locate(it.tripId, it.eventId) }
     fun openDetail(ref: ActivityRef) {
         cancelRequests(); target = ref; custom = null; form = null; page = ItineraryPage.D_SHOW
+        customEditorField = null
         message = if (locate(ref.tripId, ref.eventId) == null) "该活动已不存在，请返回来源页面" else ""
         rememberState()
     }
@@ -192,7 +195,14 @@ class ItineraryViewModel(
         if (custom != null && custom?.id != infoId && !commitCustom().accepted) return
         val info = presentation.customInfo(ref.tripId, ref.eventId).find { it.getString("id") == infoId } ?: return
         custom = CustomForm(ref.tripId, ref.eventId, infoId, info.optString("iconId", "note"), info.getString("name"), info.optString("value"))
+        customEditorField = null
         page = if (fullPage) ItineraryPage.A_CUSTOM else ItineraryPage.D_EDIT; message = ""; rememberState()
+    }
+    fun openCustomEditor(field: CustomEditField) {
+        if (page != ItineraryPage.D_EDIT || custom == null) return
+        customEditorField = field
+        page = ItineraryPage.A_CUSTOM
+        rememberState()
     }
     fun addCustom() {
         val ref = target ?: return
@@ -206,7 +216,7 @@ class ItineraryViewModel(
         val draft = custom ?: return MutationResult(MutationStatus.unchanged)
         val result = actions.upsertCustomInfo(draft.tripId, draft.eventId, CustomInfo(draft.id, draft.icon, draft.name, draft.value))
         message = result.message.ifBlank { if (!result.accepted) "详情未保存，输入已保留" else "" }
-        if (result.accepted) { custom = null; page = ItineraryPage.D_SHOW }
+        if (result.accepted) { custom = null; customEditorField = null; page = ItineraryPage.D_SHOW }
         rememberState(); return result
     }
     fun openIcons(target: IconTarget) {
@@ -247,6 +257,7 @@ class ItineraryViewModel(
     fun workspaceReplaced() {
         cancelRequests()
         page = ItineraryPage.H01; target = null; form = null; custom = null; time = null; appointment = null
+        customEditorField = null
         message = ""; query = ""; addTripId = ""; addDayId = null; addAnchorId = null; deleteConfirmation = false
         iconTarget = IconTarget.custom; iconReturn = ItineraryPage.D_SHOW; discardCustomOnIconCancel = false
         searchReturn = ItineraryPage.E04; editorReturn = ItineraryPage.D_SHOW; menuReturn = ItineraryPage.H01
@@ -332,7 +343,12 @@ class ItineraryViewModel(
                 if (discardCustomOnIconCancel) { custom = null; page = ItineraryPage.D_SHOW }
                 discardCustomOnIconCancel = false
             }
-            ItineraryPage.A_CUSTOM, ItineraryPage.D_EDIT -> { custom = null; page = ItineraryPage.D_SHOW }
+            ItineraryPage.A_CUSTOM -> {
+                val callingRow = custom?.id.takeIf { customEditorField != null }
+                custom = null; customEditorField = null; page = ItineraryPage.D_SHOW
+                if (callingRow != null) openCustom(callingRow)
+            }
+            ItineraryPage.D_EDIT -> { custom = null; page = ItineraryPage.D_SHOW }
             ItineraryPage.A_SEARCH -> { cancelRequests(); page = searchReturn; if (searchReturn == ItineraryPage.A_ADD) form = null }
             ItineraryPage.A_TIME -> { page = if (time?.caller == TimeCaller.appointment) ItineraryPage.A_APPOINTMENT else ItineraryPage.E04; time = null }
             ItineraryPage.A_APPOINTMENT -> { appointment = null; page = ItineraryPage.E04 }
@@ -355,6 +371,7 @@ class ItineraryViewModel(
             putString("page", page.name); putString("message", message); putString("query", query)
             putString("addTrip", addTripId); putString("addDay", addDayId); putString("anchor", addAnchorId)
             putString("iconTarget", iconTarget.name); putString("iconReturn", iconReturn.name)
+            putString("customEditorField", customEditorField?.name)
             putBoolean("discardCustomOnIconCancel", discardCustomOnIconCancel)
             putString("searchReturn", searchReturn.name); putString("editorReturn", editorReturn.name); putString("menuReturn", menuReturn.name)
             putString("addReturn", addReturn.name); putString("addOrigin", addOrigin.name)
@@ -378,6 +395,7 @@ class ItineraryViewModel(
         page = ItineraryPage.valueOf(state.getString("page")!!); message = state.getString("message")!!; query = state.getString("query")!!
         addTripId = state.getString("addTrip")!!; addDayId = state.getString("addDay"); addAnchorId = state.getString("anchor")
         iconTarget = IconTarget.valueOf(state.getString("iconTarget")!!); iconReturn = ItineraryPage.valueOf(state.getString("iconReturn")!!)
+        customEditorField = state.getString("customEditorField")?.let(CustomEditField::valueOf)
         discardCustomOnIconCancel = state.getBoolean("discardCustomOnIconCancel")
         searchReturn = ItineraryPage.valueOf(state.getString("searchReturn")!!); editorReturn = ItineraryPage.valueOf(state.getString("editorReturn")!!)
         menuReturn = ItineraryPage.valueOf(state.getString("menuReturn")!!); deleteConfirmation = state.getBoolean("delete")

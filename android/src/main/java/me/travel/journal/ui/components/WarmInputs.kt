@@ -2,6 +2,7 @@ package me.travel.journal.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -19,6 +20,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
@@ -61,26 +64,35 @@ fun WarmInput(
     supportingText: String? = null, keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    onOpen: (() -> Unit)? = null,
+    minHeight: Dp = 68.dp,
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     var focused by remember { mutableStateOf(false) }
     val focusColor = if (isError) colors.error else colors.primary
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(value, onValueChange, Modifier.fillMaxWidth().heightIn(min = 68.dp)
-            .onFocusChanged { focused = it.isFocused }.fieldFocusRing(focused && enabled, focusColor, FieldRadius, 8.dp),
-            enabled = enabled, textStyle = MaterialTheme.typography.bodyLarge,
-            label = { Text(label, style = MaterialTheme.typography.bodySmall) },
-            isError = isError, singleLine = singleLine, minLines = minLines, maxLines = maxLines,
-            keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
-            visualTransformation = visualTransformation, trailingIcon = trailingIcon, shape = FieldShape,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = colors.primary, unfocusedBorderColor = FieldOutline,
-                disabledBorderColor = FieldOutline, errorBorderColor = colors.error,
-                focusedContainerColor = colors.surface, unfocusedContainerColor = colors.surface,
-                errorContainerColor = colors.surface, disabledContainerColor = colors.primaryContainer,
-                disabledTextColor = colors.onSurface, disabledLabelColor = colors.onSurfaceVariant,
-                focusedLabelColor = colors.onSurfaceVariant, cursorColor = colors.primary))
+        Box {
+            val fieldSemantics = if (onOpen == null) Modifier else Modifier.clearAndSetSemantics { }
+            OutlinedTextField(value, onValueChange, Modifier.fillMaxWidth().heightIn(min = minHeight)
+                .onFocusChanged { focused = it.isFocused }.fieldFocusRing(focused && enabled, focusColor, FieldRadius, 8.dp)
+                .then(fieldSemantics),
+                enabled = enabled, readOnly = onOpen != null, textStyle = MaterialTheme.typography.bodyLarge,
+                label = { Text(label, style = MaterialTheme.typography.bodySmall) },
+                isError = isError, singleLine = singleLine, minLines = minLines, maxLines = maxLines,
+                keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
+                visualTransformation = visualTransformation, trailingIcon = trailingIcon, shape = FieldShape,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = colors.primary, unfocusedBorderColor = FieldOutline,
+                    disabledBorderColor = FieldOutline, errorBorderColor = colors.error,
+                    focusedContainerColor = colors.surface, unfocusedContainerColor = colors.surface,
+                    errorContainerColor = colors.surface, disabledContainerColor = colors.primaryContainer,
+                    disabledTextColor = colors.onSurface, disabledLabelColor = colors.onSurfaceVariant,
+                    focusedLabelColor = colors.onSurfaceVariant, cursorColor = colors.primary))
+            if (onOpen != null) Box(Modifier.matchParentSize()
+                .semantics { contentDescription = "$label，$value" }
+                .clickable(enabled = enabled, role = Role.Button, onClick = onOpen))
+        }
         if (supportingText != null) Text(supportingText, Modifier.padding(horizontal = 12.dp),
             style = MaterialTheme.typography.bodySmall, color = if (isError) colors.error else colors.onSurfaceVariant)
     }

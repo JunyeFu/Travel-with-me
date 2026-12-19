@@ -1,6 +1,8 @@
 package me.travel.journal.ui.settings
 
+import android.content.Context
 import android.os.Bundle
+import com.amap.api.services.core.AMapException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -26,6 +28,11 @@ import me.travel.journal.obj
 import me.travel.journal.objects
 import me.travel.journal.services.*
 import me.travel.journal.services.deepseek.*
+import me.travel.journal.ui.map.AmapPrivacyConsent
+import me.travel.journal.ui.map.AmapSdkAuthorization
+import me.travel.journal.ui.map.AmapSdkSession
+import me.travel.journal.ui.map.AmapSdkState
+import me.travel.journal.ui.map.verifyAmapSdkKey
 import org.json.JSONArray
 
 enum class SettingsPage { P09, K10, A_SETTINGS, A_DISPLAY, A_AVATAR, A_NAME, A_KEY, A_MODEL, A_TEST, A_SDK }
@@ -40,6 +47,33 @@ fun providerLabel(provider: Provider) = when (provider) {
     Provider.DeepSeek -> "DeepSeek"; Provider.AMapWeb -> "高德 Web 服务"; Provider.AMapSdk -> "高德 Android 地图"
 }
 fun roleLabel(role: ProfileRole) = if (role == ProfileRole.assistant) "助手" else "我"
+
+private fun sdkTestResult(result: AmapSdkAuthorization): ServiceTest {
+    fun status(phase: TestPhase, message: String) = ServiceTest(Provider.AMapSdk, phase, message)
+    return when (result) {
+        AmapSdkAuthorization.TimedOut -> status(TestPhase.Failed, "Android SDK Key 验证超时，请检查网络后重试。")
+        is AmapSdkAuthorization.Unavailable -> when (result.state) {
+            AmapSdkState.NotConfigured, AmapSdkState.RequiresConfiguration -> status(TestPhase.NotConfigured, "请填写可用的 Android SDK Key。")
+            AmapSdkState.PrivacyRequired -> status(TestPhase.NeedsInput, "请先确认高德地图隐私说明。")
+            AmapSdkState.RestartRequired -> status(TestPhase.Failed, "Android SDK Key 已更换，请重启应用后验证。")
+            else -> status(TestPhase.Failed, "无法发起 Android SDK Key 验证。")
+        }
+        is AmapSdkAuthorization.Response -> if (result.code == AMapException.CODE_AMAP_SUCCESS) {
+            status(TestPhase.Ready, "Android SDK Key 鉴权通过（1000）。可打开地图查看出图。")
+        } else {
+            val detail = when (result.code) {
+                AMapException.CODE_AMAP_INVALID_USER_KEY -> "Key 无效或已过期，请重新填写。"
+                AMapException.CODE_AMAP_INVALID_USER_SCODE -> "请核对控制台绑定的包名和签名 SHA-1。"
+                AMapException.CODE_AMAP_USERKEY_PLAT_NOMATCH -> "请填写绑定 Android 平台的 Key。"
+                AMapException.CODE_AMAP_SERVICE_NOT_AVAILBALE, AMapException.CODE_AMAP_INSUFFICIENT_PRIVILEGES -> "请核对 Android SDK 服务权限。"
+                AMapException.CODE_AMAP_CLIENT_NETWORK_EXCEPTION, AMapException.CODE_AMAP_CLIENT_SOCKET_TIMEOUT_EXCEPTION,
+                AMapException.CODE_AMAP_ENGINE_CONNECT_TIMEOUT, AMapException.CODE_AMAP_ENGINE_RETURN_TIMEOUT -> "请检查网络后重试。"
+                else -> "请检查 Android SDK 服务配置后重试。"
+            }
+            status(TestPhase.Failed, "Android SDK Key 验证失败（${result.code}）。$detail")
+        }
+    }
+}
 
 /** IDs and non-secret drafts only. Credential input stays inside the secure form's composition. */
 class SettingsViewModel(
@@ -70,6 +104,7 @@ class SettingsViewModel(
     var test by mutableStateOf(ServiceTest(Provider.DeepSeek, TestPhase.Idle, "尚未测试")); private set
     var webQuery by mutableStateOf(""); private set
     var message by mutableStateOf(""); private set
+    var invalidNames by mutableStateOf(emptySet<ProfileRole>()); private set
     var busy by mutableStateOf(false); private set
     private var profileReturn: SettingsPage? = null
     private var serviceReturn: SettingsPage? = SettingsPage.P09
@@ -119,13 +154,14 @@ class SettingsViewModel(
         userBubbleBlue = null; assistantBubbleGreen = null
         profileReturn = null; serviceReturn = if (entry == SettingsEntry.Services) null else SettingsPage.P09
         page = when (entry) { SettingsEntry.Assistant -> SettingsPage.P09; SettingsEntry.Trip -> SettingsPage.A_SETTINGS; SettingsEntry.Services -> SettingsPage.K10 }
-        message = ""; rememberState()
+        message = ""; invalidNames = emptySet(); rememberState()
     }
-    fun openAssistant() { if (busy) return; profileReturn = page; page = SettingsPage.P09; names = freshNames(); message = ""; rememberState() }
+    fun openAssistant() { if (busy) return; profileReturn = page; page = SettingsPage.P09; names = freshNames(); message = ""; invalidNames = emptySet(); rememberState() }
     fun updateName(role: ProfileRole, value: String) {
+        if (value.isNotBlank()) invalidNames = invalidNames - role
         names = names + (role to names.getValue(role).copy(value = value)); message = ""; rememberState()
     }
-    fun openNames() { if (busy) return; nameSnapshot = names.toMap(); page = SettingsPage.A_NAME; message = ""; rememberState() }
+    fun openNames() { if (busy) return; nameSnapshot = names.toMap(); page = SettingsPage.A_NAME; message = ""; invalidNames = emptySet(); rememberState() }
     fun chooseUserBubble(blue: Boolean) {
         if (busy) return
         userBubbleBlue = blue; message = ""; rememberState()
@@ -144,17 +180,15 @@ class SettingsViewModel(
     private suspend fun saveProfileSettings(includeBubbleColors: Boolean): MutationResult {
         if (busy) return MutationResult(MutationStatus.unchanged)
         val changes = names.filterValues { it.value != it.original.orEmpty() }
+        invalidNames = changes.filterValues { it.value.isBlank() }.keys
+        if (invalidNames.isNotEmpty()) return MutationResult(MutationStatus.invalid_input)
         busy = true
         try {
-            for ((role, draft) in changes) {
-                val result = withContext(Dispatchers.IO) {
-                    if (role == ProfileRole.assistant) profiles.updateAgentProfile(draft.value) else profiles.updateUserProfile(draft.value)
-                }
-                if (!result.accepted) { message = "${roleLabel(role)}：${result.message}"; rememberState(); return result }
-                val committed = NameDraft(draft.value, draft.value)
-                names = names + (role to committed)
-                nameSnapshot = nameSnapshot + (role to committed)
-            }
+            val result = withContext(Dispatchers.IO) { profiles.updateNames(changes.mapValues { it.value.value }) }
+            if (!result.accepted) { message = result.message; rememberState(); return result }
+            val committed = changes.mapValues { (_, draft) -> NameDraft(draft.value, draft.value) }
+            names = names + committed
+            nameSnapshot = nameSnapshot + committed
             val bubbles = if (includeBubbleColors) preferences.saveChatBubbleColors(userBubbleBlue, assistantBubbleGreen)
                 else MutationResult(MutationStatus.unchanged)
             if (!bubbles.accepted) {
@@ -236,21 +270,29 @@ class SettingsViewModel(
         page = SettingsPage.A_TEST; message = ""; rememberState()
     }
     fun updateWebQuery(value: String) { webQuery = value; rememberState() }
+    internal fun testPrerequisite(credential: CredentialState?, selectedModel: String): ServiceTest? {
+        val provider = test.provider
+        return when {
+            credential != CredentialState.Configured ->
+                ServiceTest(provider, TestPhase.NotConfigured, "${providerLabel(provider)}未配置或无法读取，请先填写凭据")
+            provider == Provider.DeepSeek && selectedModel.isBlank() ->
+                ServiceTest(provider, TestPhase.NeedsInput, "选择 DeepSeek 模型后回到这里，再手动发起测试。")
+            provider == Provider.AMapWeb && webQuery.isBlank() ->
+                ServiceTest(provider, TestPhase.NeedsInput, "请输入用于实际地点联想的查询词")
+            else -> null
+        }
+    }
     fun runTest() {
         cancelTest()
         val provider = test.provider
-        if (provider == Provider.AMapSdk) { openSdk(); return }
-        if (credentials.states.value[provider] != CredentialState.Configured) {
-            test = ServiceTest(provider, TestPhase.NotConfigured, "${providerLabel(provider)}未配置或无法读取，请先填写凭据"); return
+        if (provider == Provider.AMapSdk) {
+            test = ServiceTest(provider, TestPhase.Idle, "尚未验证 Android SDK Key")
+            openSdk()
+            return
         }
         val selectedModel = modelId.value
-        if (provider == Provider.DeepSeek && selectedModel.isBlank()) {
-            test = ServiceTest(provider, TestPhase.NeedsInput, "请先输入模型ID"); return
-        }
+        testPrerequisite(credentials.states.value[provider], selectedModel)?.let { test = it; return }
         val query = webQuery
-        if (provider == Provider.AMapWeb && query.isBlank()) {
-            test = ServiceTest(provider, TestPhase.NeedsInput, "请输入用于实际地点联想的查询词"); return
-        }
         val revision = credentials.revisions.value.getValue(provider)
         testedRevision = revision
         test = ServiceTest(provider, TestPhase.Running, "正在测试${providerLabel(provider)}", selectedModel.takeIf { provider == Provider.DeepSeek })
@@ -283,6 +325,21 @@ class SettingsViewModel(
             }
         }
     }
+    fun runSdkTest(context: Context, session: AmapSdkSession, privacy: AmapPrivacyConsent) {
+        if (page != SettingsPage.A_SDK || test.phase == TestPhase.Running) return
+        val provider = Provider.AMapSdk
+        val revision = credentials.revisions.value.getValue(provider)
+        testedRevision = revision
+        test = ServiceTest(provider, TestPhase.Running, "正在验证 Android SDK Key")
+        testJob = viewModelScope.launch {
+            val result = verifyAmapSdkKey(context.applicationContext, session, revision, privacy)
+            ensureActive()
+            if (page == SettingsPage.A_SDK && credentials.revisions.value.getValue(provider) == revision) {
+                test = sdkTestResult(result)
+            }
+        }
+    }
+
     fun cancelTest(reason: String = "测试已取消") {
         testJob?.cancel(); testJob = null; testedRevision = null
         if (test.phase != TestPhase.Idle) test = test.copy(phase = TestPhase.Cancelled, message = reason)
@@ -295,7 +352,10 @@ class SettingsViewModel(
             SettingsPage.A_AVATAR -> page = SettingsPage.P09
             SettingsPage.A_KEY -> page = keyReturn
             SettingsPage.A_MODEL -> page = modelReturn
-            SettingsPage.A_SDK -> page = sdkReturn
+            SettingsPage.A_SDK -> {
+                if (test.provider == Provider.AMapSdk && test.phase == TestPhase.Running) cancelTest()
+                page = sdkReturn
+            }
             SettingsPage.A_TEST -> { cancelTest(); page = SettingsPage.K10 }
             SettingsPage.K10 -> { val parent = serviceReturn; if (parent == null) return source else page = parent }
             SettingsPage.P09 -> {
@@ -307,7 +367,7 @@ class SettingsViewModel(
             }
             SettingsPage.A_SETTINGS -> return source
         }
-        message = ""; rememberState(); return null
+        message = ""; invalidNames = emptySet(); rememberState(); return null
     }
     private fun rememberState() {
         saved["settings"] = Bundle().apply {

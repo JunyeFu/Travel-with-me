@@ -18,6 +18,8 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
+private const val AMAP_WEB_SOURCE = "amap-web-service"
+
 sealed interface AmapResult<out T> {
     data class Ready<T>(val value: T) : AmapResult<T>
     data object Pending : AmapResult<Nothing>
@@ -53,7 +55,7 @@ data class AmapPlace(
     fun location(): JSONObject {
         val point = requireNotNull(coordinate) { "候选地点尚无坐标" }
         return obj("name" to name, "addr" to address, "city" to city, "poiId" to id,
-            "lnglat" to point.json(), "resolved" to true)
+            "lnglat" to point.json(), "resolved" to true, "source" to AMAP_WEB_SOURCE)
     }
 }
 
@@ -72,6 +74,7 @@ data class AmapRoadFacts(val input: AmapRoadInput, val road: Road) {
         "paths" to JSONArray(road.geometry.map { path -> JSONArray(path.map { point ->
             JSONArray(listOf(point.longitude, point.latitude))
         }) }), "query" to input.query())
+        .also { if (road.geometry.isNotEmpty()) it.put("source", AMAP_WEB_SOURCE) }
 }
 
 /** No BFF, credentials, retry or workspace writes hidden in the result types. */

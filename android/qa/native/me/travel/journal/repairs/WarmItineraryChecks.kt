@@ -566,7 +566,7 @@ object WarmItineraryChecks {
                 click("编辑", ItineraryPage.E04)
                 main(instrumentation) { model.updateForm { it.copy(note = "沿河慢慢走，留一点拍照时间") } }
                 referenceFrame(ItineraryPage.E04, "备注")
-                click("地点", ItineraryPage.A_SEARCH); input("地点名称", "亮马河"); hideIme()
+                click("更换地点", ItineraryPage.A_SEARCH); input("地点名称", "亮马河"); hideIme()
                 referenceFrame(ItineraryPage.A_SEARCH, "亮马河示例地图预览")
                 click("亮马河国际风情水岸", ItineraryPage.E04)
                 kotlin.check(main(instrumentation) { model.form?.location?.let { JSONObject(it).optString("poiId") } } == "b01-reference")
@@ -669,7 +669,7 @@ object WarmItineraryChecks {
             click("完成", ItineraryPage.E04)
             check("name-draft-and-date-return", model.form?.title == name && model.form?.dayId == f.firstId && model.currentActivity()?.event?.title() != name)
             hideIme()
-            click("地点", ItineraryPage.A_SEARCH)
+            click("更换地点", ItineraryPage.A_SEARCH)
             input("地点名称", "无Key原始名称"); snapshot("a-search")
             await { model.suggestions.state.value.result is AmapResult.NotConfigured }
             click("清除"); check("search-clear-cancels", model.query.isEmpty())

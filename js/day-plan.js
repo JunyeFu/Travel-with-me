@@ -66,7 +66,7 @@ export function planEstimateMatches(leg, estimate, locations, city = '') {
     query.mode === leg.mode &&
     query.from?.every((value, i) => Number(value) === Number(from.lnglat[i])) &&
     query.to?.every((value, i) => Number(value) === Number(to.lnglat[i])) &&
-    (query.transitPreference ?? null) === (leg.transitPreference ?? null) &&
+    (query.transitPreference || null) === (leg.transitPreference || null) &&
     (leg.mode !== 'transit' ||
       (query.fromCity === (from.city || city) && query.toCity === (to.city || city)))
   );

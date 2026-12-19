@@ -11,14 +11,25 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,6 +46,8 @@ import me.travel.journal.title
 import me.travel.journal.ui.components.*
 import me.travel.journal.ui.library.LibraryIcons
 import me.travel.journal.ui.map.AmapSdkState
+import me.travel.journal.ui.map.AmapSdkSession
+import me.travel.journal.ui.map.AmapPrivacyConsent
 import me.travel.journal.ui.media.AssetPhoto
 import me.travel.journal.ui.media.MediaPage
 import me.travel.journal.ui.media.MediaPreviewLabels
@@ -67,6 +80,7 @@ fun SettingsHost(
     onOpenMap: (SettingsSource) -> Unit,
     modifier: Modifier = Modifier,
     sdkState: AmapSdkState? = null, sdkCredentialRevision: Int? = null,
+    sdkSession: AmapSdkSession? = null, amapPrivacyAgreed: MutableState<Boolean>? = null,
     onLeaveTest: ((ServiceTest) -> Unit)? = null,
     onLibraryImport: (() -> Unit)? = null,
     onLibraryManage: (() -> Unit)? = null,
@@ -81,7 +95,7 @@ fun SettingsHost(
     val bubbleColors by model.bubbleColors.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     fun back() {
-        if (model.page == SettingsPage.A_TEST && !model.busy) onLeaveTest?.invoke(model.test)
+        if ((model.page == SettingsPage.A_TEST || model.page == SettingsPage.A_SDK) && !model.busy) onLeaveTest?.invoke(model.test)
         model.back()?.let(onReturn)
     }
     val mediaId = model.mediaId
@@ -129,7 +143,9 @@ fun SettingsHost(
                         ProfileAvatar(assets, avatar(role), role, Modifier.size(72.dp))
                         WarmActionButton("更换${roleLabel(role)}的头像", { model.openAvatar(role) }, enabled = !model.busy, style = WarmActionStyle.text)
                     }
-                    WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字", enabled = !model.busy)
+                    val invalidName = role in model.invalidNames
+                    WarmInput(model.names.getValue(role).value, { model.updateName(role, it) }, "${roleLabel(role)}的名字",
+                        enabled = !model.busy, isError = invalidName, supportingText = "请填写名字".takeIf { invalidName })
                 }
             }
             bubbleColors?.let {
@@ -198,11 +214,15 @@ fun SettingsHost(
             }
             SettingsFeedback(model.message)
         }
-        SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, actions = {
-            WarmActionButton("保存名字", { scope.launch { model.saveNames() } }, Modifier.fillMaxWidth(), enabled = !model.busy)
+        SettingsPage.A_NAME -> WarmFormPage("名字", modifier, onBack = ::back, centerTitle = true, topActions = {
+            WarmActionButton("保存", { scope.launch { model.saveNames() } }, style = WarmActionStyle.text, enabled = !model.busy)
         }) {
-            ProfileRole.entries.reversed().forEach { role -> WarmInput(model.names.getValue(role).value,
-                { model.updateName(role, it) }, "${roleLabel(role)}的名字", enabled = !model.busy) }
+            ProfileRole.entries.reversed().forEach { role ->
+                val invalidName = role in model.invalidNames
+                WarmInput(model.names.getValue(role).value, { model.updateName(role, it) },
+                    if (role == ProfileRole.assistant) "助手名字" else "我的名字",
+                    enabled = !model.busy, isError = invalidName, supportingText = "请填写名字".takeIf { invalidName })
+            }
             SettingsFeedback(model.message)
         }
         SettingsPage.A_AVATAR -> WarmFormPage("更换头像", modifier, onBack = ::back) {
@@ -255,33 +275,133 @@ fun SettingsHost(
                 SettingsFeedback(model.message)
             }
         } }
-        SettingsPage.A_TEST -> WarmFormPage("连接测试", modifier, onBack = ::back, actions = {
-            if (model.test.phase == TestPhase.Running) WarmActionButton("取消测试", { model.cancelTest() }, Modifier.fillMaxWidth(), style = WarmActionStyle.tonal)
-            else WarmActionButton("开始测试", model::runTest, Modifier.fillMaxWidth())
-        }) {
-            Text(providerLabel(model.test.provider), style = MaterialTheme.typography.titleSmall)
-            if (model.test.provider == Provider.AMapWeb) WarmInput(model.webQuery, model::updateWebQuery, "地点查询词", enabled = model.test.phase != TestPhase.Running)
-            else WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" })
-            Text(model.test.message, style = MaterialTheme.typography.bodyLarge,
-                color = if (model.test.phase == TestPhase.Failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
-            model.test.modelId?.let { WarmInfoRow("本次模型", it) }
-            if (model.test.phase == TestPhase.NotConfigured) WarmActionButton("配置当前服务", { model.openKey(model.test.provider) }, style = WarmActionStyle.tonal)
-            if (model.test.phase == TestPhase.NeedsInput && model.test.provider == Provider.DeepSeek)
-                WarmActionButton("选择模型", { scope.launch { model.openModel() } }, style = WarmActionStyle.tonal)
-        }
-        SettingsPage.A_SDK -> {
-            val binding by produceState<InstalledBinding?>(null, ctx.packageName) { value = withContext(Dispatchers.IO) { InstalledBinding.read(ctx) } }
-            WarmFormPage("应用绑定信息", modifier, onBack = ::back) {
-                WarmInfoRow("当前安装包名", binding?.packageName ?: ctx.packageName)
-                Text("SHA-1", style = MaterialTheme.typography.bodySmall)
-                binding?.sha1?.forEach { Text(it, style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace)) }
-                if (binding?.sha1?.isEmpty() == true) Text(binding?.failure?.ifBlank { "当前安装没有可读签名证书" }.orEmpty())
-                Text(sdkText(states[Provider.AMapSdk], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)))
-                WarmActionButton("配置Android SDK Key", { model.openKey(Provider.AMapSdk) }, style = WarmActionStyle.tonal)
-                WarmActionButton("打开地图验证", { onOpenMap(model.source) })
-                WarmActionButton("返回服务配置", ::back, style = WarmActionStyle.text)
+        SettingsPage.A_TEST -> {
+            val test = model.test
+            val prerequisite = model.testPrerequisite(states[test.provider], selectedModel)
+            val shown = if (test.phase == TestPhase.Running) test else prerequisite ?: test
+            val needsKey = shown.phase == TestPhase.NotConfigured
+            val needsModel = shown.phase == TestPhase.NeedsInput && shown.provider == Provider.DeepSeek
+            WarmFormPage("连接测试", modifier, onBack = ::back, actions = {
+                if (shown.phase == TestPhase.Running) WarmActionButton("取消测试", { model.cancelTest() }, Modifier.fillMaxWidth(), style = WarmActionStyle.tonal)
+                else if (!needsKey && !needsModel) WarmActionButton("开始测试", model::runTest, Modifier.fillMaxWidth(), enabled = prerequisite == null)
+            }) {
+                Text(providerLabel(shown.provider), style = MaterialTheme.typography.titleSmall)
+                if (needsKey || needsModel) {
+                    WarmCard {
+                        Text(if (needsKey) "连接前需配置凭据" else "连接前需选择模型", style = MaterialTheme.typography.titleSmall)
+                        Text(shown.message, style = MaterialTheme.typography.bodyLarge)
+                    }
+                    if (needsKey) WarmActionButton("配置此服务", { model.openKey(shown.provider) }, Modifier.fillMaxWidth())
+                    else WarmActionButton("选择模型", { scope.launch { model.openModel() } }, Modifier.fillMaxWidth())
+                } else {
+                    if (shown.provider == Provider.AMapWeb) WarmInput(model.webQuery, model::updateWebQuery, "地点查询词", enabled = shown.phase != TestPhase.Running)
+                    else if (shown.provider == Provider.DeepSeek) WarmInfoRow("模型ID", selectedModel.ifBlank { "未选择" })
+                    Text(shown.message, style = MaterialTheme.typography.bodyLarge,
+                        color = if (shown.phase == TestPhase.Failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+                    shown.modelId?.let { WarmInfoRow("本次模型", it) }
+                }
             }
         }
+        SettingsPage.A_SDK -> SdkBindingPage(ctx, modifier,
+            sdkText(states[Provider.AMapSdk], sdkState, sdkCredentialRevision, revisions.getValue(Provider.AMapSdk)),
+            onBack = ::back, onConfigure = { model.openKey(Provider.AMapSdk) }, onValidate = { onOpenMap(model.source) },
+            test = model.test.takeIf { it.provider == Provider.AMapSdk },
+            canVerify = sdkSession != null && amapPrivacyAgreed != null && states[Provider.AMapSdk] == CredentialState.Configured,
+            needsPrivacy = amapPrivacyAgreed?.value != true,
+            onVerify = {
+                if (sdkSession != null && amapPrivacyAgreed != null) {
+                    amapPrivacyAgreed.value = true
+                    model.runSdkTest(ctx, sdkSession, AmapPrivacyConsent(shown = true, includesAmapPolicy = true, agreed = true))
+                }
+            }, onCancel = { model.cancelTest() })
+    }
+}
+
+@Composable
+private fun SdkBindingPage(ctx: Context, modifier: Modifier, status: String,
+    onBack: () -> Unit, onConfigure: () -> Unit, onValidate: () -> Unit,
+    test: ServiceTest?, canVerify: Boolean, needsPrivacy: Boolean, onVerify: () -> Unit, onCancel: () -> Unit,
+) {
+    val binding by produceState<InstalledBinding?>(null, ctx.packageName) {
+        value = withContext(Dispatchers.IO) { InstalledBinding.read(ctx) }
+    }
+    val clipboard = LocalClipboardManager.current
+    val uriHandler = LocalUriHandler.current
+    var showPrivacy by rememberSaveable { mutableStateOf(false) }
+    val verifying = test?.phase == TestPhase.Running
+    if (showPrivacy) AlertDialog(onDismissRequest = { showPrivacy = false },
+        title = { Text("高德地图隐私说明") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("高德地图 Android SDK 由北京高德图强科技有限公司提供。验证 Key 会向高德发送固定测试地名。SDK 按其政策处理应用、设备及网络信息。")
+                WarmActionButton("高德地图开放平台隐私权政策", { uriHandler.openUri("https://lbs.amap.com/pages/privacy/") },
+                    style = WarmActionStyle.text)
+            }
+        }, confirmButton = { WarmActionButton("同意并验证", { showPrivacy = false; onVerify() }) },
+        dismissButton = { WarmActionButton("取消", { showPrivacy = false }, style = WarmActionStyle.text) })
+    val packageName = binding?.packageName ?: ctx.packageName
+    val fingerprints = binding?.sha1.orEmpty()
+    val codeStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace)
+    var copyFeedback by remember { mutableStateOf("") }
+    fun copy(value: String, message: String) {
+        clipboard.setText(AnnotatedString(value))
+        copyFeedback = message
+    }
+    val stacked = LocalDensity.current.fontScale > 1.3f || LocalDisplayPreferences.current.fontScale > 1.3f
+    WarmFormPage("应用绑定信息", modifier, onBack = onBack, centerTitle = true, actions = {
+        WarmActionButton("返回服务配置", onBack, Modifier.fillMaxWidth())
+    }) {
+        Text("包名", style = MaterialTheme.typography.bodySmall)
+        WarmCard { BindingValue(packageName, '.', codeStyle) }
+        Text("签名指纹（SHA-1）", style = MaterialTheme.typography.bodySmall)
+        WarmCard {
+            when {
+                binding == null -> Text("正在读取安装签名")
+                fingerprints.isEmpty() -> {
+                    Text("无法读取签名证书", style = MaterialTheme.typography.titleSmall)
+                    Text(binding?.failure.orEmpty().ifBlank { "当前安装没有可读签名证书" })
+                }
+                else -> fingerprints.forEach { BindingValue(it, ':', codeStyle) }
+            }
+        }
+        WarmCard {
+            @Composable fun CopyActions(packageModifier: Modifier, signatureModifier: Modifier) {
+                BindingCopyButton("复制包名", packageModifier) { copy(packageName, "已复制包名") }
+                BindingCopyButton("复制 SHA-1", signatureModifier, enabled = fingerprints.isNotEmpty()) {
+                    copy(fingerprints.joinToString("\n"), "已复制 SHA-1")
+                }
+            }
+            if (stacked) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                CopyActions(Modifier.fillMaxWidth(), Modifier.fillMaxWidth())
+            } else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                CopyActions(Modifier.weight(1f), Modifier.weight(1f))
+            }
+            if (copyFeedback.isNotEmpty()) Text(copyFeedback, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodySmall)
+        }
+        Text(test?.takeIf { it.phase != TestPhase.Idle }?.message ?: status,
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium,
+            color = if (test?.phase == TestPhase.Failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+        WarmActionButton("配置Android SDK Key", onConfigure, style = WarmActionStyle.tonal, enabled = !verifying)
+        if (verifying) WarmActionButton("取消测试", onCancel, style = WarmActionStyle.tonal)
+        else WarmActionButton("验证 SDK Key", { if (needsPrivacy) showPrivacy = true else onVerify() }, enabled = canVerify)
+        WarmActionButton("打开地图验证", onValidate, enabled = !verifying)
+    }
+}
+
+@Composable
+private fun BindingValue(value: String, separator: Char, style: TextStyle) {
+    // Offer the renderer a break after each segment without changing the spoken or copied value.
+    val wrapped = remember(value, separator) { value.replace(separator.toString(), "${separator}\u200B") }
+    Text(wrapped, Modifier.clearAndSetSemantics { text = AnnotatedString(value) }, style = style)
+}
+
+@Composable
+private fun BindingCopyButton(label: String, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    FilledTonalButton(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(13.dp),
+        colors = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface), contentPadding = PaddingValues(horizontal = 12.dp)) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -320,7 +440,7 @@ private fun credentialText(state: CredentialState?) = when (state) {
 }
 private fun sdkText(credential: CredentialState?, state: AmapSdkState?, reportedRevision: Int?, currentRevision: Int): String {
     if (credential != CredentialState.Configured) return credentialText(credential)
-    if (reportedRevision != currentRevision) return "当前SDK配置尚未验证，请打开地图"
+    if (reportedRevision != currentRevision) return "Android SDK Key 已配置，等待验证"
     return when (state) {
         AmapSdkState.NotConfigured -> "Android SDK未配置"
         AmapSdkState.RequiresConfiguration -> "Android SDK凭据无法读取"

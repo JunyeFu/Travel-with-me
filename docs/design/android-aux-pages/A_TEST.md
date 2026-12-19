@@ -11,8 +11,8 @@
 
 ## 状态与交互
 
-- 这是连接成功的设计状态，本轮未发起网络请求或实测API。
-- 服务名应与调用的测试目标一致；原生成功／失败显示须由真实请求结果驱动。
+- 初次打开即检查所选服务的本地配置。缺凭据显示「配置此服务」，DeepSeek 有 Key 缺模型时显示「选择模型」。 [缺凭据](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5901) · [缺模型](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5892)
+- 完成配置或取消后重新读取当前状态。只有用户点「开始测试」才提交请求，原生成功与失败由真实结果驱动。
 
 ## 入口与返回
 
@@ -26,10 +26,12 @@ K10连接测试。完成回K10，返回回调用配置页。
 | --- | --- | --- | --- |
 | A_TEST.back | 返回／取消 | 关闭本层并返回调用来源，保留已确认上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=46-2655) |
 | A_TEST.done | 完成 | 进入K10，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=46-2671) |
+| A_TEST.recoverKey | 配置此服务 | 打开对应服务的安全凭据页；返回同一测试。 | [缺凭据](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5901) |
+| A_TEST.recoverModel | 选择模型 | 缺 DeepSeek 模型时打开模型设置；返回后等用户主动测试。 | [缺模型](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=290-5892) |
 
 ## 审图范围与复刻约束
 
-- 当前仅连接成功的设计状态，未进行联网/API实测；开发后成功状态只能由真实请求结果驱动。
+- Figma 同时记录成功和缺配置状态。真实请求和服务反馈由 Android 验收。
 
 ## 设计依据与交付
 

@@ -100,7 +100,8 @@ fun DayRoutePage(actions: DayRouteActions, tripId: String, dayId: String?, sourc
             val route = current
             if (route == null) Text(if (dayId.isNullOrEmpty()) "请选择具体日期准备当天路线" else "当前行程或日期已不存在", style = MaterialTheme.typography.bodyLarge)
             else {
-                Text("${route.tripTitle} · ${route.dayTitle}", style = MaterialTheme.typography.bodyLarge)
+                val dayLabel = if (route.dayTitle.isBlank()) "Day ${route.dayNumber}" else "Day ${route.dayNumber} · ${route.dayTitle}"
+                Text(dayLabel, style = MaterialTheme.typography.bodyLarge)
                 WarmCard {
                     route.input.orderedStops.forEachIndexed { index, stop ->
                         val label = when (index) { 0 -> "起点"; route.input.orderedStops.lastIndex -> "终点"; else -> "第${index}站" }

@@ -28,7 +28,7 @@ sealed interface AgentNativeResult {
 }
 enum class AgentLaunchOutcome { launched, appUnavailable, notReady }
 
-enum class AgentConnectionOutcome { connected, initialized, cancelled, notConfigured, needsInput, failed }
+enum class AgentConnectionOutcome { connected, initialized, authorized, cancelled, notConfigured, needsInput, failed }
 enum class AgentWorkspaceOperation { importJson, restoreCore, fullRestore, recoverFull }
 enum class AgentWorkspaceOutcome { applied, cancelled, failed }
 

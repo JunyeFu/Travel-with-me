@@ -6,17 +6,18 @@
 
 复用已审搜索和键盘版式：动态单标题选择起点／选择终点、返回、16sp搜索、清除、常用地点（汉庭酒店／朝阳公园）与系统键盘。搜索有焦点轮廓和光标；当前画布结果不被键盘遮挡。
 
-只接受A_DAY调用。target=start只写draftStartPoint，target=end只写draftEndPoint；选中回A_DAY，取消不写。搜索和清除只改查询，不直接改正式边界。真实输入与高德POI联想仍待P1。
+由 A_DAY 打开，起点和终点分别从空查询进入。点高德候选后核实 POI，成功即返回 A_DAY，并更新本次打开的草稿字段。查询中或失败时，在所点候选旁显示状态。取消保留原草稿，正式边界由 A_DAY 的「确认安排」保存。
 
 ## 按钮、原始页与返回
 
 | 控件ID | 可见区域 | 目标 | 状态／返回约定 |
 | --- | --- | --- | --- |
 | A_DAYPLACE.back | 取消选点 | A_DAY | NAVIGATE；不写入草稿。 |
-| A_DAYPLACE.query | 地点搜索输入 | A_DAYPLACE | STATE；原型预置朝阳公园查询；真实高德联想待原生。 |
+| A_DAYPLACE.query | 地点搜索输入 | A_DAYPLACE | STATE；按行程城市搜索实际高德候选。 |
 | A_DAYPLACE.clear | 清除查询 | A_DAYPLACE | STATE；恢复常用地点，不修改起终点。 |
 | A_DAYPLACE.hotel | 选择汉庭酒店 | A_DAY | CONDITIONAL；根据target只写独立起点或终点草稿。 |
 | A_DAYPLACE.park | 选择朝阳公园 | A_DAY | CONDITIONAL；根据target只写独立起点或终点草稿。 |
+| A_DAYPLACE.online | 选择高德候选 | A_DAY | CONDITIONAL；核实 POI 后一次返回并只填当前草稿字段，失败反馈留在该候选旁。 |
 
 [可编辑页面](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=110-3047) · 本轮方案（原本机记录） · 当前绑定（原本机记录） · [按钮总规范](../android-navigation-contract.md)。
 

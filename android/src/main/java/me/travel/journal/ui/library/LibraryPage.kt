@@ -77,10 +77,17 @@ fun LibraryPage(
     var importSettings by rememberSaveable(entryId) { mutableStateOf(false) }
     var draftSettings by rememberSaveable(entryId) { mutableStateOf(false) }
     val draft = remember(s.draftJson) { model.draft() }
-    var selectedEventId by rememberSaveable(entryId, draft?.optString("id")) { mutableStateOf<String?>(null) }
+    val draftIdentity = draft?.optString("id")
+    val (selectedEvent, draftDetailsScroll) = if (draftIdentity == null) {
+        null to null
+    } else {
+        key(entryId, draftIdentity) {
+            rememberSaveable { mutableStateOf<String?>(null) } to rememberScrollState()
+        }
+    }
     val selectedDraftEvent = draft?.let { data ->
         val events = ImportActions.allEvents(data)
-        events.firstOrNull { it.getString("id") == selectedEventId } ?: events.firstOrNull()
+        events.firstOrNull { it.getString("id") == selectedEvent?.value } ?: events.firstOrNull()
     }
     val pickingPlace = s.stage == LibraryStage.adjust_details && s.placeEventId != null
     val needsGuideSetup = s.stage == LibraryStage.import_source && !s.busy &&
@@ -181,7 +188,9 @@ fun LibraryPage(
             s.stage == LibraryStage.adjust_details -> 19.dp
             else -> 8.dp
         }
-        key(s.stage, pickingPlace) { Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+        key(s.stage, pickingPlace) {
+            val contentScroll = draftDetailsScroll.takeIf { s.stage == LibraryStage.adjust_details && !pickingPlace }
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(contentScroll ?: rememberScrollState())
             .padding(start = 12.dp, end = 12.dp, top = contentTop, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
@@ -266,7 +275,7 @@ fun LibraryPage(
                 }
                 LibraryStage.adjust_details -> draft?.let { draft ->
                     if (pickingPlace) DraftPlacePicker(s, model, { onServiceSettings(Provider.AMapWeb) })
-                    else DraftDetails(draft, selectedDraftEvent, { selectedEventId = it }, s, model)
+                    else DraftDetails(draft, selectedDraftEvent, { selectedEvent?.value = it }, s, model)
                 }
                 LibraryStage.manage_trips -> {
                     if (trips.isEmpty()) Text("还没有行程", Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge)
@@ -300,7 +309,7 @@ fun LibraryPage(
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 80.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 LibraryTonalButton("草稿设置", {
-                    selectedEventId = selectedDraftEvent?.getString("id")
+                    selectedEvent?.value = selectedDraftEvent?.getString("id")
                     draftSettings = true
                 }, Modifier.fillMaxWidth(), enabled = !locked && s.createdTripId == null)
                 WarmActionButton("查看草稿", model::previewEditedDraft, Modifier.fillMaxWidth().heightIn(min = 44.dp), enabled = !locked)
@@ -331,7 +340,7 @@ fun LibraryPage(
             trips.forEach { Text(it.getString("title"), style = MaterialTheme.typography.bodySmall) }
             Text("${preview.label}包含${preview.tripNames.size}条行程：")
             preview.tripNames.forEach { Text(it) }
-            Text("确认前保留核心恢复点。此JSON不恢复封面、媒体或个人资料。", style = MaterialTheme.typography.bodySmall)
+            Text("本次仅恢复行程核心数据。原行程将保存到核心恢复点。", style = MaterialTheme.typography.bodySmall)
             if (s.message.isNotBlank()) Text(s.message, color = MaterialTheme.colorScheme.error)
         }
     }, confirmButton = { TextButton({ model.confirmPreview(replaceCore) }, enabled = !locked) { Text("确认替换") } },

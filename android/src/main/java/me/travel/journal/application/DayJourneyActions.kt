@@ -1,13 +1,30 @@
 package me.travel.journal.application
 
 import me.travel.journal.data.*
+import me.travel.journal.modes
 import me.travel.journal.platform.*
 import me.travel.journal.uid
 
 enum class DayJourneyAvailability { NotStarted, Active, Stale, OtherDay, Missing, Unreadable, Completed, Ended }
-data class DayJourneyView(val journey: DayJourney?, val route: DayRoutePreview?, val availability: DayJourneyAvailability, val message: String)
+data class DayJourneyView(val journey: DayJourney?, val route: DayRoutePreview?, val availability: DayJourneyAvailability, val message: String) {
+    val preparationIssue: String? get() = route?.formalInput?.let(::dayJourneyPreparationIssue)
+}
 data class DayJourneyLeg(val journeyId: String, val tripId: String, val dayId: String, val destination: NavigationStop,
     val mode: String, val transitPreference: String, val prepared: PreparedNavigation)
+
+private fun dayJourneyPreparationIssue(input: NavigationInput): String? {
+    val stops = input.orderedStops
+    val missingEndpoints = stops.size < 2 || stops.first().locationId.isEmpty() || stops.last().locationId.isEmpty()
+    val missingModes = input.legs.size != stops.size - 1 || input.legs.any { it.mode !in modes }
+    return when {
+        missingEndpoints && missingModes -> "请先设置当天起点、终点及各段交通方式。"
+        missingEndpoints -> "请先设置当天的起点和终点。"
+        missingModes -> "请先补齐与当前站序对应的每段交通方式。"
+        stops.any { it.stopId.isEmpty() } || stops.map { it.stopId }.distinct().size != stops.size ->
+            "路线节点标识重复，无法区分当前站，请重新安排。"
+        else -> null
+    }
+}
 
 /** One Model-owned instance. Lock order is workspace -> these actions -> private journey file. */
 class DayJourneyActions(
@@ -28,10 +45,7 @@ class DayJourneyActions(
         synchronized(lock) {
             val route = routes.prepareDayRoute(tripId, dayId, drivingOverride = false) ?: return@synchronized missing()
             val input = route.formalInput
-            if (input.orderedStops.size < 2 || input.legs.size != input.orderedStops.size - 1)
-                return@synchronized invalid("请先补齐与当前站序对应的每段交通方式。")
-            if (input.orderedStops.any { it.stopId.isEmpty() } || input.orderedStops.map { it.stopId }.distinct().size != input.orderedStops.size)
-                return@synchronized invalid("路线节点标识重复，无法区分当前站，请重新安排。")
+            dayJourneyPreparationIssue(input)?.let { return@synchronized invalid(it) }
             val previous = store.state.value
             if (replaceJourneyId != null && previous?.id != replaceJourneyId) return@synchronized changed()
             if (previous != null && replaceJourneyId == null) {

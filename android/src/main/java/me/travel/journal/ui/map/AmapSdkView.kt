@@ -2,7 +2,11 @@ package me.travel.journal.ui.map
 
 import android.content.ComponentCallbacks
 import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
 import android.os.Bundle
 import android.os.RemoteException
 import androidx.compose.runtime.*
@@ -10,6 +14,8 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -20,6 +26,7 @@ import com.amap.api.maps.MapsInitializer
 import com.amap.api.maps.model.LatLng
 import com.amap.api.maps.model.LatLngBounds
 import com.amap.api.maps.model.MarkerOptions
+import com.amap.api.maps.model.BitmapDescriptor
 import com.amap.api.maps.model.BitmapDescriptorFactory
 import com.amap.api.maps.model.PolylineOptions
 
@@ -34,6 +41,7 @@ fun AmapSdkView(
     onState: (AmapSdkState) -> Unit,
     onPickEvent: (String) -> Unit,
     interactive: Boolean = true,
+    logoBottomInset: Dp? = null,
 ) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
@@ -61,7 +69,6 @@ fun AmapSdkView(
         if (!interactive) {
             view.map.uiSettings.apply {
                 setAllGesturesEnabled(false)
-                isZoomControlsEnabled = false
                 isCompassEnabled = false
                 isScaleControlsEnabled = false
             }
@@ -76,6 +83,7 @@ fun AmapSdkView(
             }
         }
         owner.lifecycle.addObserver(observer)
+        view.map.uiSettings.isZoomControlsEnabled = false
         view.map.setOnMapLoadedListener { mapLoaded = true }
         view.map.setOnMarkerClickListener { marker ->
             (marker.`object` as? String)?.let { currentPick(it) }
@@ -94,18 +102,40 @@ fun AmapSdkView(
             view.onDestroy()
         }
     }
+    val logoBottomPx = with(LocalDensity.current) { logoBottomInset?.roundToPx() }
+    val scale = LocalDensity.current.density
+    val pins = remember(view, scale) { listOf(mapPin(scale, selected = false), mapPin(scale, selected = true)) }
+    val roadTextures = remember(view) { mutableMapOf<Int, BitmapDescriptor>() }
+    LaunchedEffect(view, logoBottomPx) {
+        logoBottomPx?.let { view.map.uiSettings.setLogoBottomMargin(it) }
+    }
     fun me.travel.journal.services.AmapCoordinate.sdk() = LatLng(lat, lng)
     AndroidView(factory = { view }, modifier = modifier)
-    LaunchedEffect(view, content.markers, content.paths, content.selectedEventId) {
+    LaunchedEffect(view, content.markers, content.paths, content.selectedEventId, scale) {
         val map = view.map
         map.clear()
-        content.paths.forEach { points ->
-            map.addPolyline(PolylineOptions().addAll(points.map { it.sdk() }).width(9f).color(Color.rgb(180, 91, 64)))
+        content.paths.forEach { route ->
+            val points = route.points.map { it.sdk() }
+            val width = if (route.schematic) 4f else 7f
+            val z = if (route.schematic) 0f else 2f
+            fun options(): PolylineOptions = PolylineOptions().addAll(points)
+                .lineCapType(PolylineOptions.LineCapType.LineCapRound)
+                .lineJoinType(PolylineOptions.LineJoinType.LineJoinRound)
+            map.addPolyline(options().width((width + 4f) * scale).zIndex(z).color(Color.WHITE)
+                .setDottedLine(route.schematic).setDottedLineType(PolylineOptions.DOTTEDLINE_TYPE_SQUARE))
+            val stroke = options().width(width * scale).zIndex(z + 1f).color(route.color)
+            if (route.schematic) {
+                stroke.setDottedLine(true).setDottedLineType(PolylineOptions.DOTTEDLINE_TYPE_SQUARE)
+            } else {
+                stroke.setCustomTexture(roadTextures.getOrPut(route.color) { roadTexture(route.color) }).setUseTexture(true)
+            }
+            map.addPolyline(stroke)
         }
-        content.markers.forEach { marker ->
+        content.markers.groupBy { it.coordinate }.values.forEach { group ->
+            val marker = group.firstOrNull { it.eventId == content.selectedEventId } ?: group.first()
             val selected = marker.eventId == content.selectedEventId
             map.addMarker(MarkerOptions().position(marker.coordinate.sdk()).title(marker.title)
-                .icon(BitmapDescriptorFactory.defaultMarker(if (selected) BitmapDescriptorFactory.HUE_ORANGE else BitmapDescriptorFactory.HUE_RED))
+                .anchor(.5f, .5f).icon(pins[if (selected) 1 else 0])
                 .zIndex(if (selected) 1f else 0f))?.`object` = marker.eventId
         }
     }
@@ -124,4 +154,44 @@ fun AmapSdkView(
             framedFocus = focusInput
         }
     }
+}
+
+private fun mapPin(scale: Float, selected: Boolean): BitmapDescriptor {
+    val size = (40f * scale).toInt().coerceAtLeast(1)
+    val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bitmap).apply { scale(size / 40f, size / 40f) }
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    val accent = 0xffc95f4a.toInt()
+    val radius = if (selected) 15f else 14f
+    if (selected) {
+        paint.color = 0x36c95f4a
+        canvas.drawCircle(20f, 20f, 19f, paint)
+    }
+    paint.color = Color.WHITE
+    canvas.drawCircle(20f, 20f, radius, paint)
+    paint.color = accent
+    canvas.drawCircle(20f, 20f, 4f, paint)
+    paint.style = Paint.Style.STROKE
+    paint.strokeWidth = if (selected) 2.5f else 2f
+    paint.alpha = if (selected) 255 else 217
+    canvas.drawCircle(20f, 20f, radius - paint.strokeWidth / 2f, paint)
+    return BitmapDescriptorFactory.fromBitmap(bitmap)
+}
+
+private fun roadTexture(color: Int): BitmapDescriptor {
+    val bitmap = Bitmap.createBitmap(32, 128, Bitmap.Config.ARGB_8888).apply { eraseColor(color) }
+    val arrow = Path().apply {
+        moveTo(6f, 71f)
+        lineTo(16f, 59f)
+        lineTo(26f, 71f)
+    }
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = Color.WHITE
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+        strokeWidth = 5f
+    }
+    Canvas(bitmap).drawPath(arrow, paint)
+    return BitmapDescriptorFactory.fromBitmap(bitmap)
 }

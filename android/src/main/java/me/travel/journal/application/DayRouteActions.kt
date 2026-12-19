@@ -10,6 +10,7 @@ data class DayRoutePreview(
     val key: DayPlanKey,
     val tripTitle: String,
     val dayTitle: String,
+    val dayNumber: Int,
     val formalInput: NavigationInput,
     val input: NavigationInput,
     val drivingOverride: Boolean,
@@ -25,8 +26,10 @@ class DayRouteActions(private val store: WorkspaceStore) {
         if (dayId.isNullOrEmpty()) return@withSnapshot null
         val trip = core?.getJSONArray("trips")?.let(::objects)?.find { it.getString("id") == tripId }
             ?: return@withSnapshot null
-        val day = objects(trip.getJSONArray("days")).find { it.getString("id") == dayId }
-            ?: return@withSnapshot null
+        val days = objects(trip.getJSONArray("days"))
+        val dayIndex = days.indexOfFirst { it.getString("id") == dayId }
+        if (dayIndex < 0) return@withSnapshot null
+        val day = days[dayIndex]
         val key = DayPlanKey(tripId, dayId)
         val formal = dayRouteInput(trip, day)
         val mixed = formal.legs.map { it.mode }.distinct().size > 1
@@ -39,7 +42,7 @@ class DayRouteActions(private val store: WorkspaceStore) {
             !drivingOverride || mixed -> checked
             else -> NavigationHandoff.prepareDayRoute(input, preparedFor?.input)
         }
-        DayRoutePreview(key, trip.title(), day.title(), formal, input, drivingOverride, prepared)
+        DayRoutePreview(key, trip.title(), day.title(), dayIndex + 1, formal, input, drivingOverride, prepared)
     }
 }
 

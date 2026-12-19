@@ -84,7 +84,8 @@ object WarmRootNavigationChecks {
         daySync.select(mapPoint)
         daySync.selectRoot(tripRoot)
         daySync.selectItineraryDay("trip-a", "day-b")
-        daySync.openMapTabFromItinerary("trip-a", "day-b")
+        daySync.syncMapTabFromTrip("trip-a", "day-b")
+        daySync.selectRoot(mapRoot)
         val ordinaryReturn = daySync.selection == mapPoint
         daySync.selectRoot(tripRoot)
         daySync.selectItineraryDay("trip-a", "day-a")
@@ -100,11 +101,24 @@ object WarmRootNavigationChecks {
         val tripSwitch = JournalNavigation().apply { reconcile(workspace) }
         tripSwitch.select(mapPoint, mapRoot)
         tripSwitch.select(RootSelection("trip-b", "other-day"), tripRoot)
-        tripSwitch.openMapTabFromItinerary("trip-b", "other-day")
+        tripSwitch.syncMapTabFromTrip("trip-b", "other-day")
+        tripSwitch.selectRoot(mapRoot)
         val restoredMapTab = JournalNavigation.restore(parcel(tripSwitch.save()))
         check("U02-map-tab-follows-a-different-itinerary-trip", restoredMapTab.root == mapRoot &&
             restoredMapTab.selection == RootSelection("trip-b", "other-day") &&
             restoredMapTab.selections.getValue(tripRoot) == RootSelection("trip-b", "other-day"))
+        val afterDeletion = JSONObject(workspace.toString()).apply {
+            getJSONArray("trips").getJSONObject(0).getJSONArray("days")
+                .getJSONObject(0).put("events", JSONArray())
+        }
+        val deletedPoint = JournalNavigation().apply {
+            reconcile(workspace)
+            select(mapPoint, mapRoot)
+            reconcile(afterDeletion)
+            syncMapTabFromTrip("trip-a", "day-b")
+            selectRoot(mapRoot)
+        }
+        check("U02-map-tab-keeps-day-and-drops-deleted-point", deletedPoint.selection == RootSelection("trip-a", "day-a"))
         restored.selectRoot(WarmRootDestination.map)
         restored.open(JournalScreen.Tools)
         restored.open(JournalScreen.Services)

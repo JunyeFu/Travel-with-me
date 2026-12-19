@@ -21,6 +21,17 @@ import org.osmdroid.views.overlay.*
 
 data class Road(val seconds: Int, val meters: Int, val geometry: List<List<GeoPoint>>)
 
+// Web route-guidance.js daylight colors and time-slots.js representative hours.
+private val webRouteHourColors = intArrayOf(0xff31566b.toInt(), 0xff3b657b.toInt(), 0xff47768c.toInt(), 0xff53879b.toInt(), 0xff6196a8.toInt())
+private val webRouteHourBands = intArrayOf(0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 4, 4, 3, 3, 2, 1, 0, 0, 0, 0, 0, 0)
+private val webRouteSlotHours = mapOf("morning" to 9, "noon" to 12, "afternoon" to 15, "evening" to 20)
+
+internal fun webMapRouteColor(event: JSONObject?): Int {
+    val minute = jsonNumber(event?.opt("fixedStart")) ?: jsonNumber(event?.optJSONObject("sourceFacts")?.opt("arrival"))
+    val hour = minute?.let { Math.floorMod(kotlin.math.floor(it / 60).toInt(), 24) } ?: webRouteSlotHours[event?.optString("timeSlot")]
+    return if (hour == null) 0xff6e6a63.toInt() else webRouteHourColors[webRouteHourBands[hour]]
+}
+
 fun xy(l: JSONObject?) =
     l?.optJSONArray("lnglat")?.let {
         if (validCoordinates(it))

@@ -98,9 +98,10 @@ fun WarmCard(modifier: Modifier = Modifier, maxCardWidth: Dp = 336.dp, content: 
 }
 
 @Composable
-fun WarmIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    IconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
-        Icon(icon, label, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
+fun WarmIconButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+    enabled: Boolean = true, tint: Color = MaterialTheme.colorScheme.onSurface) {
+    IconButton(onClick, modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp), enabled = enabled) {
+        Icon(icon, label, Modifier.size(24.dp), tint = if (enabled) tint else tint.copy(alpha = .38f))
     }
 }
 
@@ -428,13 +429,14 @@ fun WarmRootBar(selected: WarmRootDestination, onSelect: (WarmRootDestination) -
 @Composable
 fun WarmFormPage(title: String, modifier: Modifier = Modifier, onBack: (() -> Unit)? = null,
     topActions: @Composable RowScope.() -> Unit = {}, bottomBar: @Composable () -> Unit = {},
-    actions: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+    actions: @Composable () -> Unit = {}, centerTitle: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val focusManager = LocalFocusManager.current
     val preferences = LocalDisplayPreferences.current
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
         .windowInsetsPadding(WindowInsets.systemBars).imePadding()
         .pointerInput(focusManager) { detectTapGestures { focusManager.clearFocus() } }) {
-        WarmTopBar(title, onBack = onBack, actions = topActions)
+        if (centerTitle && onBack != null) WarmCenteredTopBar(title, onBack, actions = topActions)
+        else WarmTopBar(title, onBack = onBack, actions = topActions)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(preferences.verticalGapDp.dp), content = content)
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) { actions() }

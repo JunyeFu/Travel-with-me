@@ -11,13 +11,14 @@
 ## 布局与信息层级
 
 - 单一“搜索会话”顶栏。查询北京、搜索结果辅助标签与一条会话结果分层，底部为键盘状态。
-- 结果为北京四日慢旅行、预览想把第三天安排得再轻松一点、14:28及打开箭头；与历史列表一致。
+- 结果沿用历史列表的会话标题与预览，右侧显示描边「更多」按钮。
 
 统一采用841×1870原生排版；云雾白#F5F7F6、暖灰、陶土橙，Noto Sans SC。顶栏20sp，正文16sp，辅助14sp，操作触区至少48dp；页面或面板只保留一个标题。
 
 ## 状态与交互
 
 - 清除X同步清空查询和筛选结果；打开结果时设置所选会话上下文。
+- 从「更多」进入会话菜单和确认页。取消子页回菜单，再关闭菜单时恢复同一查询、列表位置和原键盘状态。
 - 搜索条件与历史中的标题／重命名／删除状态保持一致；键盘候选词属于OS。
 
 ## 入口与返回
@@ -33,6 +34,7 @@ A_HISTORY搜索框。结果到C07当前所选会话；返回A_HISTORY。
 | A_HISTORY_SEARCH.back | 返回历史 | 进入A_HISTORY，携带当前行程／日期／所选对象上下文。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=44-2086) |
 | A_HISTORY_SEARCH.query | 搜索会话 | 更新会话查询及筛选结果状态。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=62-2471) |
 | A_HISTORY_SEARCH.result | 北京四日慢旅行 | 携带所选会话上下文进入C07。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=44-2136) |
+| A_HISTORY_SEARCH.more | 更多 | 打开该命中结果的会话菜单，取消回同一筛选结果。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=335-6110) |
 | A_HISTORY_SEARCH.clear | 清除搜索 | 清空查询与筛选结果，停留本页。 | [触区](https://www.figma.com/design/p0ZtgkFgjlkdpqworzqkjr?node-id=44-2128) |
 
 ## 审图范围与复刻约束

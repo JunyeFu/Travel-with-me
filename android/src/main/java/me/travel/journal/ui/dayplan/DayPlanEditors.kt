@@ -49,6 +49,7 @@ import me.travel.journal.objects
 import me.travel.journal.services.*
 import me.travel.journal.title
 import me.travel.journal.ui.components.*
+import me.travel.journal.ui.itinerary.ItineraryIcons
 import me.travel.journal.ui.theme.LocalDisplayPreferences
 
 @Composable
@@ -143,13 +144,9 @@ internal fun PlaceFields(snapshot: DayPlanSnapshot, actions: DayPlanActions, mod
         is AmapResult.Ready -> providerResults.value.forEach { candidate ->
             PlanPlaceRow(candidate.name, listOf(candidate.district, candidate.address).filter(String::isNotBlank)
                 .joinToString(" · "), WarmIcons.place) { model.resolvePlace(candidate) }
+            model.selectionStatus?.takeIf { it.first == candidate }?.let { (_, result) -> ProviderState(result, configure) }
         }
         else -> ProviderState(providerResults, configure)
-    }
-    when (val result = model.resolved) {
-        is AmapResult.Ready -> PlanPlaceRow(result.value.name, result.value.address, WarmIcons.place, model::acceptResolved)
-        null -> Unit
-        else -> ProviderState(result, configure)
     }
 }
 
@@ -256,7 +253,7 @@ internal fun StayFields(snapshot: DayPlanSnapshot, model: DayPlanDraftModel, vie
         editor = StayEditor.appointment
     }
     events.getOrNull(index + 1)?.let { next ->
-        PlanValueRow("下一站", next.title(), WarmIcons.food, enabled = !model.busy) {
+        PlanValueRow("下一站", next.title(), ItineraryIcons.image(next.optString("icon")), enabled = !model.busy) {
             model.stopQueries()
             viewEvent(snapshot.key.tripId, snapshot.key.dayId, next.getString("id"))
         }

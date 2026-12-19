@@ -100,7 +100,9 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | M02.day2 | Day 2 | SELF | STATE；selectedDay=Day 2；保持当前页面并同步所选日期标题 |
 | M02.day3 | Day 3 | SELF | STATE；selectedDay=Day 3；保持当前页面并同步所选日期标题 |
 | M02.day4 | Day 4 | SELF | STATE；selectedDay=Day 4；保持当前页面并同步所选日期标题 |
-| M02.marker | 亮马河标记 | SELF | STATE；selectedPlace=亮马河 |
+| M02.marker | 地图活动标记 | SELF 或选择活动弹层 | 单活动直接选中。同坐标多活动打开弹层，选中后关闭并更新地点卡。 |
+| M02.sameCoordinate.dismiss | 背景或系统返回 | M02 | 关闭覆盖层，保留原选点、日期和镜头。 |
+| M02.schedule | 地图左下角日程背包 | 地图日程 | OVERLAY；在高德署名上方，不占地点卡布局；返回保留日期、点位与镜头。 |
 | M02.nav | 打开导航 | AMAP_EXTERNAL | EXTERNAL；直接高德外链，预填当前目的地和出行方式；原生Intent待实现 |
 | M02.detail | 地点详情 | D_SHOW | NAVIGATE； |
 | M02.next | 下一站 | SELF | STATE；selectedPlace=蓝色港湾午餐 |
@@ -155,7 +157,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | S05.tabStay | 停留时长页签 | S05 | STATE；保留时长与路段选择。 |
 | S05.tabTransport | 路段交通页签 | A_TRANSPORT | NAVIGATE；保留时长与路段选择。 |
 | T05.back | 返回行程库 | L06 | NAVIGATE； |
-| T05.map | 顶部地图 | M02 | NAVIGATE； |
+| T05.map | 顶部地图 | M02 子地图 | NAVIGATE；按评估行程与日期开图。左上角返回原评估日期，底栏隐藏，子图切日和选点不写入独立地图。缺 SDK 时从服务配置返回缺凭据状态，再回原评估。 |
 | T05.settings | 设置 | A_SETTINGS | NAVIGATE； |
 | T05.schedule | 日程安排 | H01 | NAVIGATE； |
 | T05.day0 | 全部 | SELF | STATE；selectedDay=全部；保持当前页面并同步所选日期标题 |
@@ -168,7 +170,7 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | T05.step4 | 查看评估 | A_RESULT | NAVIGATE； |
 | T05.confirm | 重新评估 | A_RESULT | NAVIGATE；边界过期时显示需更新路线，不显示旧余量为当前结果。 |
 | T05.nav.trip | 行程 | H01 | NAVIGATE； |
-| T05.nav.map | 地图 | M02 | NAVIGATE； |
+| T05.nav.map | 地图 | M02 | NAVIGATE；复用 H01 底栏地图规则。同一行程保留地图日期和有效选点，跨行程同步当前评估行程和日期并清除旧点。 |
 | T05.nav.explore | 探索 | C07 | NAVIGATE； |
 | T05.nav.library | 行程库 | L06 | NAVIGATE； |
 | L06.settings | 设置 | A_SETTINGS_LIBRARY | NAVIGATE；A_SETTINGS 的行程库来源状态，按原来源返回 L06。参见[补充状态与入口](android-aux-pages/A_LIBRARY_SUPPLEMENT.md)。 |
@@ -189,8 +191,8 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | C07.create | 创建行程 | H01 | NAVIGATE；创建示例行程；成功后可返回探索继续 |
 | C07.adjust | 调整安排 | A_ADJUST | NAVIGATE，按同一会话草稿 ID 打开封面和概要，原生选封面及采用确认回此页 |
 | C07.attach | 添加附件 | A_ATTACH | 覆盖创建会话，保留输入与列表位置。 |
-| C07.input | 消息输入 | A_COMPOSE | NAVIGATE； |
-| C07.send | 发送评估与导出请求 | R08 | NAVIGATE； |
+| C07.input | 消息输入 | C07 原位键盘 | 返回先收键盘，保留草稿和上下文。 |
+| C07.send | 发送 | 当前会话 | 草稿为空禁用。缺目标打开选择器。目标有效时发送，流式期间显示「停止」。 |
 | C07.nav.trip | 行程 | H01 | NAVIGATE； |
 | C07.nav.map | 地图 | M02 | NAVIGATE； |
 | C07.nav.explore | 探索 | C07 | NAVIGATE； |
@@ -198,13 +200,13 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | R08.history | 会话历史 | A_HISTORY | NAVIGATE； |
 | R08.settings | 助手设置 | P09 | NAVIGATE； |
 | R08.context | 当前行程 | H01 | NAVIGATE； |
-| R08.viewDay | 查看当天安排 | T05 | NAVIGATE； |
+| R08.viewDay | 查看时间评估 | T05 | 打开原卡的行程与日期，返回原评估会话。 |
 | R08.preview | 预览长图 | A_EXPORT | NAVIGATE； |
 | R08.save | 保存长图 | A_SAVED | NAVIGATE； |
 | R08.share | 分享长图 | A_SHARE | NAVIGATE； |
 | R08.attach | 添加附件 | A_ATTACH | 覆盖结果会话，保留结果卡、输入与列表位置。 |
-| R08.input | 消息输入 | A_COMPOSE | NAVIGATE； |
-| R08.send | 发送新请求 | C07 | NAVIGATE； |
+| R08.input | 消息输入 | R08 原位键盘 | 返回先收键盘，保留草稿、评估卡与文件卡。 |
+| R08.send | 发送 | 当前会话 | 草稿为空禁用。缺目标打开选择器。目标有效时发送，保留原结果卡。 |
 | R08.nav.trip | 行程 | H01 | NAVIGATE； |
 | R08.nav.map | 地图 | M02 | NAVIGATE； |
 | R08.nav.explore | 探索 | C07 | NAVIGATE； |
@@ -346,12 +348,14 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_ADJUST.relax | 留出更多休息时间 | SELF | STATE；保存到当前草稿的休息偏好，沿实际采用流程使用。 |
 | A_ADJUST.apply | 确认创建 | H01 | NAVIGATE； |
 | A_ADJUST.chat | 继续对话 | C07 | NAVIGATE，传同一草稿、封面与休息偏好。库入口返回合并已保存变更，探索入口返回原会话 |
-| A_ATTACH.photo | 照片 | A_PHOTO | 点按后进入原生选择及裁剪，取消回附件，确认向原会话添加照片。 |
-| A_ATTACH.text | 行程文本 | A_COMPOSE | 取消编辑返回附件，放入消息追加到来源会话的草稿。 |
+| A_ATTACH.photo | 照片 | 聊天照片选择与裁剪 | 取消回附件，确认向原会话添加照片。 |
+| A_ATTACH.text | 行程文本 | A_ATTACH_TEXT | 取消编辑返回附件，放入消息追加到来源会话的草稿。 |
 | A_ATTACH.back | 返回／取消 | BACK | 关闭覆盖，回原会话的列表位置。 |
 | A_COMPOSE.back | 返回／取消 | BACK | BACK； |
-| A_COMPOSE.trip | 创建四日行程 | C07 | NAVIGATE； |
-| A_COMPOSE.assess | 评估并导出 | R08 | NAVIGATE； |
+| A_COMPOSE.trip | 创建四日行程 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
+| A_COMPOSE.assess | 评估并导出 | A_COMPOSE 原位键盘 | 填入建议并聚焦输入，保留未发送状态。 |
+| A_COMPOSE.target | 工作目标 | A_COMPOSE_TARGET | 取消或应用后回原会话。照片入口回附件面板，保留文字草稿。 |
+| A_COMPOSE.send | 发送 | 当前会话 | 纸飞机触区 48dp。空草稿禁用。目标有效后发送，原型分别展示创建和评估示例结果。 |
 | A_EXPORT.back | 返回／取消 | BACK | BACK； |
 | A_EXPORT.save | 保存图片 | A_SAVED | NAVIGATE； |
 | A_EXPORT.share | 分享长图 | A_SHARE | NAVIGATE； |
@@ -378,8 +382,12 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_MODEL.select | deepseek-flash | K10 | NAVIGATE； |
 | A_TEST.back | 返回／取消 | BACK | BACK； |
 | A_TEST.done | 完成 | K10 | NAVIGATE； |
+| A_TEST.recoverKey | 配置此服务 | A_KEY | NAVIGATE；绑定当前服务，从安全配置返回原测试 |
+| A_TEST.recoverModel | 选择模型 | A_MODEL | NAVIGATE；恢复后等待用户主动刷新测试 |
 | A_SDK.back | 返回／取消 | BACK | BACK； |
 | A_SDK.done | 返回服务配置 | K10 | NAVIGATE； |
+| A_SDK.copy0 | 复制包名 | SELF | STATE；复制当前安装包名并反馈 |
+| A_SDK.copy1 | 复制 SHA-1 | SELF | STATE；证书可读时复制当前证书指纹并反馈 |
 | A_ROTATED.back | 返回／取消 | 原调用入口 | 按本次请求的调用入口返回并保留旧封面 |
 | A_ROTATED.reset | 重置 | X11 | NAVIGATE； |
 | A_ROTATED.pan | 拖动取景 | A_ADJUSTED | DRAG； |
@@ -398,17 +406,19 @@ NAVIGATE打开目标；STATE只写当前值；CONDITIONAL按来源或就绪状�
 | A_HISTORY_SEARCH.query | 搜索会话 | SELF | STATE； |
 | A_HISTORY_SEARCH.clear | 清空会话搜索 | SELF | STATE；historyQuery为空且隐藏结果 |
 | A_HISTORY_SEARCH.result | 北京四日慢旅行 | C07 | NAVIGATE； |
-| A_HISTORY_MENU.pin | 置顶会话 | A_HISTORY | NAVIGATE；仅切换当前所选会话置顶状态，并更新分组 |
+| A_HISTORY_SEARCH.more | 更多 | A_HISTORY_MENU | NAVIGATE；绑定命中会话，关闭后恢复查询和原位置 |
+| A_HISTORY_MENU.pin | 置顶会话 | A_HISTORY／A_HISTORY_SEARCH | BACK；仅切换当前所选会话置顶状态，并更新分组 |
 | A_HISTORY_MENU.rename | 重命名 | A_TEXT | NAVIGATE；会话名称独立写回，不修改行程／地点名称 |
 | A_HISTORY_MENU.delete | 删除会话 | A_HISTORY_DELETE | NAVIGATE； |
-| A_HISTORY_MENU.back | 取消 | A_HISTORY | NAVIGATE； |
+| A_HISTORY_MENU.back | 取消 | A_HISTORY／A_HISTORY_SEARCH | BACK；返回实际调用列表，保留筛选词、位置及原键盘状态 |
 | A_HISTORY_DELETE.back | 取消 | A_HISTORY_MENU | NAVIGATE； |
 | A_HISTORY_DELETE.confirm | 删除 | A_HISTORY | NAVIGATE；仅隐藏原型中的所选会话；未删除真实用户数据 |
 | A_DAYPLACE.back | 取消选点 | A_DAY | NAVIGATE；不写入草稿。 |
-| A_DAYPLACE.query | 地点搜索输入 | A_DAYPLACE | STATE；原型预置朝阳公园查询；真实高德联想待原生。 |
+| A_DAYPLACE.query | 地点搜索输入 | A_DAYPLACE | STATE；起点和终点独立开启空查询，按行程城市搜索高德候选。 |
 | A_DAYPLACE.clear | 清除查询 | A_DAYPLACE | STATE；恢复常用地点，不修改起终点。 |
 | A_DAYPLACE.hotel | 选择汉庭酒店 | A_DAY | CONDITIONAL；根据target只写独立起点或终点草稿。 |
 | A_DAYPLACE.park | 选择朝阳公园 | A_DAY | CONDITIONAL；根据target只写独立起点或终点草稿。 |
+| A_DAYPLACE.online | 选择高德候选 | A_DAY | CONDITIONAL；核实 POI 后返回对应草稿，失败在该候选旁反馈。 |
 
 ## 验证范围
 

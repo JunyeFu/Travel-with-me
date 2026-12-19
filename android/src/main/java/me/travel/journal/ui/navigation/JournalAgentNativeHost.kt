@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
+import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -15,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.ViewModelProvider
 import java.io.IOException
@@ -34,6 +36,8 @@ import me.travel.journal.ui.components.*
 import me.travel.journal.ui.itinerary.ItineraryViewModel
 import me.travel.journal.ui.explore.chat.ExplorePngThumbnail
 import me.travel.journal.ui.explore.chat.ExploreViewModel
+import me.travel.journal.ui.export.restoredArtifact
+import me.travel.journal.ui.export.savedValues
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -46,11 +50,20 @@ fun resetJournalAgentUi(activity: ComponentActivity, graph: JournalModel) {
     ViewModelProvider(activity)["warm-explore-chat", ExploreViewModel::class.java].workspaceReplaced()
 }
 
-/** UI-only ownership survives rotation; a new process must explicitly continue the Runner request. */
-class JournalAgentHostModel : ViewModel() {
+internal data class PhotoAttachmentEntry(val sourceKey: String, val conversationId: String, val effectId: String)
+
+/** Restored UI ownership can reattach to an already-open attachment picker. Other tools require an explicit action. */
+class JournalAgentHostModel(saved: SavedStateHandle) : ViewModel() {
     var nativeEffectId by mutableStateOf<String?>(null)
     var nativeEntryKey: String? = null
-    var preview by mutableStateOf<Pair<String, AgentCardTarget>?>(null)
+    internal var photoAttachment by mutableStateOf(saved.get<Bundle>("photoAttachmentState")?.getStringArrayList("entry")
+        ?.takeIf { it.size == 3 }?.let { PhotoAttachmentEntry(it[0], it[1], it[2]) })
+    var preview by mutableStateOf(saved.get<Bundle>("exportPreview")?.let { data ->
+        val key = data.getString("entry") ?: return@let null
+        val file = data.restoredArtifact("file") ?: return@let null
+        key to AgentCardTarget(data.getString("action").orEmpty(), null, null, null, file,
+            artifactCardId = data.getString("card"), artifactRunId = data.getString("run"))
+    })
     var handoff by mutableStateOf<AgentSystemRequest?>(null)
     var handoffEntryKey: String? = null
     var effectId by mutableStateOf(""); private set
@@ -65,6 +78,27 @@ class JournalAgentHostModel : ViewModel() {
     var ioClaimed = false
     var pendingReceipt: AgentNativeResult? = null
     private var operation: Job? = null
+
+    init {
+        saved.setSavedStateProvider("photoAttachmentState") {
+            Bundle().apply {
+                photoAttachment?.let { entry ->
+                    putStringArrayList("entry", arrayListOf(entry.sourceKey, entry.conversationId, entry.effectId))
+                }
+            }
+        }
+        saved.setSavedStateProvider("exportPreview") {
+            Bundle().apply {
+                val (key, target) = preview ?: return@apply
+                val file = target.artifact?.takeIf { it.mimeType == "image/png" } ?: return@apply
+                putString("entry", key)
+                putString("action", target.action)
+                putString("card", target.artifactCardId)
+                putString("run", target.artifactRunId)
+                putStringArrayList("file", file.savedValues())
+            }
+        }
+    }
 
     fun open(request: AgentSystemRequest, graph: JournalModel) {
         if (effectId == request.effectId) return
@@ -100,6 +134,7 @@ class JournalAgentHostModel : ViewModel() {
 
     fun workspaceReplaced() {
         operation?.cancel(); nativeEffectId = null; nativeEntryKey = null; preview = null; handoff = null; handoffEntryKey = null
+        photoAttachment = null
         effectId = ""; pendingReceipt = null; pickerPending = false; busy = false
     }
 }

@@ -5,6 +5,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
 import me.travel.journal.data.*
+import me.travel.journal.platform.ArtifactSystemStatus
 import me.travel.journal.services.deepseek.DeepSeekToolCall
 import org.json.JSONException
 import org.json.JSONObject
@@ -109,6 +110,22 @@ class ConversationActions(val store: ConversationStore, private val workspace: W
             val prior = c.cards.firstOrNull { it.id == card.id }
             require(prior == null || (prior.runId == card.runId && prior.context == card.context)) { "卡片不能改写所属请求或目标" }
             c.copy(cards = c.cards.filterNot { it.id == card.id } + card.copy(knownActions = card.knownActions.toList()))
+        }
+    }
+
+    fun recordArtifactSave(conversationId: String, cardId: String, runId: String, artifactId: String,
+        destination: ArtifactSystemStatus): MutationResult = input {
+        require(destination == ArtifactSystemStatus.savedToAlbum || destination == ArtifactSystemStatus.savedToFile)
+        edit(conversationId) { c ->
+            val card = requireNotNull(c.cards.firstOrNull { it.id == cardId && it.runId == runId })
+            val receipt = JSONObject(card.dataJson)
+            val data = receipt.getJSONObject("data")
+            require(data.getJSONObject("artifact").getString("localId") == artifactId)
+            if (data.optString("savedDestination") == destination.name) c
+            else {
+                data.put("savedDestination", destination.name)
+                c.copy(cards = c.cards.map { if (it.id == cardId) card.copy(dataJson = receipt.toString()) else it })
+            }
         }
     }
 

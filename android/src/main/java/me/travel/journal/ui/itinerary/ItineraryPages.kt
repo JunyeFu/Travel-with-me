@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -168,7 +169,7 @@ fun ItineraryHost(
                     WarmInfoRow("地址", location?.optString("addr")?.takeIf(String::isNotBlank) ?: "未填写", icon = WarmIcons.map)
                     if (actual.event.optString("note").isNotEmpty()) WarmInfoRow("备注", actual.event.optString("note"), icon = ItineraryIcons.image("note"))
                     info.forEachIndexed { index, row ->
-                        if (model.custom?.id == row.getString("id")) CustomFields(model)
+                        if (model.custom?.id == row.getString("id")) CustomFields(model, inlineEntry = true)
                         else WarmInfoRow(row.getString("name"), row.optString("value"),
                             Modifier.clickable(role = Role.Button) {
                                 model.openCustom(row.getString("id"), fullPage = index > 0)
@@ -204,7 +205,9 @@ fun ItineraryHost(
                     ActivityIconButton(ItineraryIcons.image(draft.icon), "选择活动图标") { model.openIcons(IconTarget.activity) }
                     WarmNameEntry("活动名称", draft.title, model::openActivityName, Modifier.weight(1f))
                 }
-                EditorInfoLink("地点", draft.placeName.ifBlank { "未匹配，点击搜索" }, WarmIcons.place) { model.openSearch() }
+                val placeAction = if (draft.placeName.isBlank()) "地点" else "更换地点"
+                EditorInfoLink(placeAction, draft.placeName.ifBlank { "未匹配，点击搜索" }, WarmIcons.place,
+                    chevron = true) { model.openSearch() }
                 ItineraryDateField("${itineraryDay(trip, draft.dayId)} · ${formClock(draft)}") {
                     model.openTime(TimeCaller.activity)
                 }
@@ -340,6 +343,18 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
     val preferences = LocalDisplayPreferences.current
     val days = objects(trip.getJSONArray("days"))
     val tripId = trip.getString("id")
+    val dockAdd = LocalConfiguration.current.screenWidthDp <= 360 &&
+        LocalDensity.current.fontScale * preferences.fontScale > 1.3f
+    @Composable fun addActivity(modifier: Modifier) {
+        Box(modifier.size(48.dp).clip(CircleShape)
+            .semantics { contentDescription = "添加活动" }
+            .clickable(role = Role.Button) { model.beginAdd(tripId, dayId) },
+            contentAlignment = Alignment.Center) {
+            Box(Modifier.size(40.dp).background(MaterialTheme.colorScheme.primary, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(ItineraryIcons.plus, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onPrimary)
+            }
+        }
+    }
     val displayed = if (dayId == "") listOf("" to trip.getJSONArray("unscheduled")) else
         days.filter { dayId == null || it.getString("id") == dayId }.map { it.getString("id") to it.getJSONArray("events") }
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).windowInsetsPadding(WindowInsets.systemBars)) {
@@ -360,7 +375,7 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
         WarmDateStrip(dates, dayId, Modifier.padding(horizontal = 12.dp), onSelect = onDaySelected)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             LazyColumn(Modifier.fillMaxSize(), state = listState,
-                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 72.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = if (dockAdd) 8.dp else 72.dp),
                 verticalArrangement = Arrangement.spacedBy((preferences.verticalGapDp - 8).dp)) {
                 displayed.forEach { (actualDay, events) ->
                     val day = days.find { it.getString("id") == actualDay }
@@ -386,13 +401,10 @@ private fun ItineraryTimeline(model: ItineraryViewModel, trip: JSONObject, dayId
                 }
                 if (displayed.all { it.second.length() == 0 }) item { Text("这一天还没有活动", style = MaterialTheme.typography.bodyLarge) }
             }
-            Box(Modifier.align(Alignment.BottomEnd).padding(16.dp).size(48.dp).clip(CircleShape)
-                .semantics { contentDescription = "添加活动" }.clickable(role = Role.Button) { model.beginAdd(tripId, dayId) },
-                contentAlignment = Alignment.Center) {
-                Box(Modifier.size(40.dp).background(MaterialTheme.colorScheme.primary, CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(ItineraryIcons.plus, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onPrimary)
-                }
-            }
+            if (!dockAdd) addActivity(Modifier.align(Alignment.BottomEnd).padding(16.dp))
+        }
+        if (dockAdd) Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), contentAlignment = Alignment.CenterEnd) {
+            addActivity(Modifier)
         }
         bottomBar()
     }
@@ -483,20 +495,27 @@ private fun ActivityIconButton(icon: ImageVector, label: String, colored: Boolea
 }
 
 @Composable
-private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null) {
+private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null, inlineEntry: Boolean = false) {
     val draft = model.custom ?: return
     var groupFocused by remember(draft.id) { mutableStateOf(false) }
     var hasBeenFocused by remember(draft.id) { mutableStateOf(false) }
     val focus = remember(draft.id) { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val owningPage = model.page
+    val focusField = model.customEditorField ?: if (inlineEntry) CustomEditField.CONTENT else CustomEditField.NAME
     LaunchedEffect(groupFocused, hasBeenFocused, draft.id) {
         if (!groupFocused && hasBeenFocused) {
             withFrameNanos { }
             if (!groupFocused && model.custom?.id == draft.id && model.page == owningPage) model.commitCustom()
         }
     }
-    LaunchedEffect(draft.id) { focus.requestFocus() }
+    LaunchedEffect(draft.id) {
+        focus.requestFocus()
+        if (model.customEditorField != null) {
+            withFrameNanos { }
+            keyboard?.show()
+        }
+    }
     Column(Modifier.fillMaxWidth().onFocusChanged { state ->
         groupFocused = state.hasFocus; if (state.hasFocus) hasBeenFocused = true
     }.focusGroup(), verticalArrangement = Arrangement.spacedBy(if (event != null) 0.dp else 8.dp)) {
@@ -506,10 +525,14 @@ private fun CustomFields(model: ItineraryViewModel, event: JSONObject? = null) {
             }
         }
         val name: @Composable (Modifier) -> Unit = { field ->
-            WarmInput(draft.name, { value -> model.updateCustom { it.copy(name = value) } }, "名称", field.focusRequester(focus))
+            WarmInput(draft.name, { value -> model.updateCustom { it.copy(name = value) } }, "名称",
+                if (focusField == CustomEditField.NAME) field.focusRequester(focus) else field,
+                onOpen = if (inlineEntry) ({ model.openCustomEditor(CustomEditField.NAME) }) else null)
         }
         val content: @Composable (Modifier) -> Unit = { field ->
-            WarmInput(draft.value, { value -> model.updateCustom { it.copy(value = value) } }, "内容", field,
+            WarmInput(draft.value, { value -> model.updateCustom { it.copy(value = value) } }, "内容",
+                if (focusField == CustomEditField.CONTENT) field.focusRequester(focus) else field,
+                onOpen = if (inlineEntry) ({ model.openCustomEditor(CustomEditField.CONTENT) }) else null,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = {
                     if (model.commitCustom().accepted) keyboard?.hide()

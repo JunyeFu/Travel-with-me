@@ -397,6 +397,28 @@ object WarmLibraryChecks {
             check("B02-figma-cancel-place-leaves-selection-and-draft-unchanged",
                 recovered.state.stage == LibraryStage.adjust_details && recovered.state.placeEventId == null &&
                     event(recovered.draft()!!).toString() == edited.toString() && requests == requestCount + 1)
+            val returnedDraft = recovered.draft()!!
+            val returnedId = returnedDraft.getString("id")
+            val countBefore = client.workspace.store.snapshot()!!.getJSONArray("trips").length()
+            kotlin.check(client.adopt(returnedDraft.toString(), emptySet()).entityId == returnedId)
+            withContext(Dispatchers.Main) {
+                recovered.returnFromConversation("control", returnedId, returnedDraft, missingAsset, adopted = true, coverSaved = false)
+                recovered.openTrip(returnedId)
+            }
+            until { !recovered.state.busy && recovered.state.navigationPending }
+            check("B02-open-created-trip-keeps-draft-with-pending-cover", recovered.state.createdTripId == returnedId &&
+                recovered.state.draftCoverAssetId == missingAsset && recovered.draft()?.getString("id") == returnedId)
+            kotlin.check(client.workspace.setCover(returnedId, missingAsset).accepted)
+            withContext(Dispatchers.Main) {
+                recovered.takeNavigation()
+                recovered.returnFromConversation("control", returnedId, returnedDraft, missingAsset, adopted = true, coverSaved = true)
+                recovered.openTrip(returnedId)
+            }
+            until { !recovered.state.busy && recovered.state.navigationPending }
+            check("B02-open-adopted-trip-consumes-confirmed-draft", recovered.state.openTripId == returnedId &&
+                recovered.state.createdTripId == null && recovered.state.draftJson == null && recovered.state.draftCoverAssetId == null &&
+                client.workspace.store.snapshot()!!.getJSONArray("trips").length() == countBefore + 1 &&
+                PresentationStore(directory, AssetStore(directory)).cover(returnedId) == missingAsset)
             withContext(Dispatchers.Main) { recoveredHolder.clear() }
         } finally { gate.get()?.countDown(); http.connectionPool.evictAll(); http.dispatcher.executorService.shutdown() }
         return results

@@ -1,14 +1,20 @@
 package me.travel.journal.ui.explore.history
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,10 +26,13 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -31,17 +40,24 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import me.travel.journal.ui.components.warmPaperCardShadow
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import me.travel.journal.application.ConversationActions
 import me.travel.journal.data.*
 import me.travel.journal.ui.components.*
@@ -49,7 +65,7 @@ import me.travel.journal.ui.theme.LocalDisplayPreferences
 import org.json.JSONObject
 
 /** Owns the four history states. Root navigation receives only an actually selected ID. */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ConversationHistoryScreen(
     actions: ConversationActions, onBack: () -> Unit, onOpenConversation: (String) -> Unit,
@@ -57,15 +73,27 @@ fun ConversationHistoryScreen(
 ) {
     val archive by actions.store.state.collectAsState()
     val historyScroll = rememberLazyListState()
+    val searchScroll = rememberLazyListState()
     var searching by rememberSaveable { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
+    var search by key("history-search-field") {
+        rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    }
+    val query = search.text
+    var showSearchKeyboard by rememberSaveable { mutableStateOf(false) }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
     var panel by rememberSaveable { mutableStateOf("menu") }
+    var menuPosition by rememberSaveable { mutableStateOf<IntArray?>(null) }
     var name by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val hostView = LocalView.current
+    val windowFocused = LocalWindowInfo.current.isWindowFocused
+    val density = LocalDensity.current
+    val imeInsets = WindowInsets.ime
+    val imeTarget = WindowInsets.imeAnimationTarget
     val focus = remember { FocusRequester() }
     val preferences = LocalDisplayPreferences.current
     val selected = archive?.conversations?.firstOrNull { it.id == selectedId }
@@ -84,23 +112,60 @@ fun ConversationHistoryScreen(
         when {
             selectedId != null && panel != "menu" -> if (!busy) { panel = "menu"; error = null }
             selectedId != null -> selectedId = null
-            searching -> { searching = false; query = ""; keyboard?.hide() }
+            searching -> {
+                menuPosition = null
+                searching = false
+                search = TextFieldValue()
+                showSearchKeyboard = false
+                keyboard?.hide()
+            }
             else -> onBack()
         }
     }
-    BackHandler { back() }
-    LaunchedEffect(searching) {
+    fun openMenu(id: String) {
+        showSearchKeyboard = searching && ViewCompat.getRootWindowInsets(hostView)
+            ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+        if (showSearchKeyboard) {
+            menuPosition = intArrayOf(searchScroll.firstVisibleItemIndex, searchScroll.firstVisibleItemScrollOffset)
+        }
         if (searching) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+        }
+        selectedId = id
+        panel = "menu"
+        error = null
+    }
+    BackHandler { back() }
+    LaunchedEffect(searching, selectedId, windowFocused) {
+        if (selectedId != null || !windowFocused) return@LaunchedEffect
+        if (searching && showSearchKeyboard) {
             focus.requestFocus()
             withFrameNanos { }
             keyboard?.show()
+            if (menuPosition != null) {
+                // Hiding the keyboard can move the list away from its previous position near the end.
+                withTimeoutOrNull(1_500) {
+                    snapshotFlow {
+                        val bottom = imeInsets.getBottom(density)
+                        bottom > 0 && bottom == imeTarget.getBottom(density)
+                    }.first { it }
+                }
+            }
+            showSearchKeyboard = false
+        }
+        menuPosition?.let { position ->
+            searchScroll.requestScrollToItem(position[0], position[1])
+            menuPosition = null
         }
     }
-    LaunchedEffect(selectedId, selected?.id) { if (selectedId != null && selected == null) selectedId = null }
+    LaunchedEffect(selectedId, selected?.id, busy) {
+        if (!busy && selectedId != null && selected == null) selectedId = null
+    }
 
     if (selected != null && panel == "rename") {
         WarmNamePage("会话名称", name, { name = it; error = null }, onDone = {
-            perform({ actions.rename(selected.id, name) }) { selectedId = null }
+            perform({ actions.rename(selected.id, name) }) { menuPosition = null; selectedId = null }
         }, onBack = ::back, modifier = modifier, enabled = !busy, errorMessage = error.orEmpty())
         return
     }
@@ -126,11 +191,17 @@ fun ConversationHistoryScreen(
         Spacer(Modifier.height(preferences.verticalGapDp.dp))
         val searchModifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
         if (searching) {
-            ConversationSearchField(query, { query = it }, focus, searchModifier)
+            ConversationSearchField(search, {
+                if (query != it.text) {
+                    menuPosition = null
+                    searchScroll.requestScrollToItem(0)
+                }
+                search = it
+            }, focus, searchModifier)
         } else {
             Row(
                 searchModifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)
-                    .clickable(role = Role.Button) { searching = true }.heightIn(min = 56.dp)
+                    .clickable(role = Role.Button) { showSearchKeyboard = true; searching = true }.heightIn(min = 56.dp)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy((8 + preferences.horizontalGapDp).dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -144,7 +215,7 @@ fun ConversationHistoryScreen(
         }
         val conversations = archive?.conversations.orEmpty()
         if (archive == null) Text("会话文件无法读取，原文件已保留", Modifier.padding(12.dp))
-        else LazyColumn(Modifier.weight(1f), state = historyScroll, contentPadding = PaddingValues(
+        else LazyColumn(Modifier.weight(1f), state = if (searching) searchScroll else historyScroll, contentPadding = PaddingValues(
             start = 12.dp, end = 12.dp, top = preferences.verticalGapDp.dp, bottom = 12.dp,
         )) {
             if (searching) {
@@ -154,7 +225,7 @@ fun ConversationHistoryScreen(
                 items(matches, key = { it.id }) { c ->
                     ConversationRow(c, onOpen = {
                         perform({ actions.select(c.id) }) { keyboard?.hide(); onOpenConversation(c.id) }
-                    })
+                    }, onMore = { openMenu(c.id) }, searchResult = true)
                 }
             } else {
                 if (conversations.isEmpty()) item { ConversationSectionLabel("还没有会话") }
@@ -166,7 +237,7 @@ fun ConversationHistoryScreen(
                     items(group.conversations, key = { it.id }) { c ->
                         ConversationRow(c, onOpen = {
                             perform({ actions.select(c.id) }) { onOpenConversation(c.id) }
-                        }, onMore = { selectedId = c.id; panel = "menu"; error = null })
+                        }, onMore = { openMenu(c.id) })
                         HorizontalDivider(thickness = .6.dp)
                     }
                 }
@@ -179,7 +250,7 @@ fun ConversationHistoryScreen(
                 Text(selected.name, Modifier.padding(bottom = preferences.verticalGapDp.dp),
                     style = MaterialTheme.typography.titleSmall.copy(lineBreak = LineBreak.Heading))
                 ConversationMenuAction(if (selected.pinned) "取消置顶" else "置顶会话", WarmIcons.pin, !busy, {
-                    perform({ actions.pin(selected.id, !selected.pinned) }) { selectedId = null }
+                    perform({ actions.pin(selected.id, !selected.pinned) }) { menuPosition = null; selectedId = null }
                 })
                 ConversationMenuAction("重命名", WarmIcons.edit, !busy, {
                     name = selected.name
@@ -218,7 +289,7 @@ fun ConversationHistoryScreen(
                     WarmActionButton("取消", { panel = "menu"; error = null },
                         Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 44.dp), style = WarmActionStyle.tonal)
                     WarmActionButton("删除", {
-                        perform({ actions.delete(selected.id, confirmed = true) }) { selectedId = null }
+                        perform({ actions.delete(selected.id, confirmed = true) }) { menuPosition = null; selectedId = null }
                     }, Modifier.weight(1f).minimumInteractiveComponentSize().heightIn(min = 44.dp), enabled = !busy)
                 }
             }
@@ -226,14 +297,32 @@ fun ConversationHistoryScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ConversationSearchField(
-    query: String, onQueryChange: (String) -> Unit, focus: FocusRequester, modifier: Modifier,
+    query: TextFieldValue, onQueryChange: (TextFieldValue) -> Unit, focus: FocusRequester, modifier: Modifier,
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
-    WarmSearchInput(query, onQueryChange, "会话搜索关键词", modifier,
-        inputModifier = Modifier.focusRequester(focus).testTag("conversation-search"),
-        placeholder = "搜索会话", onSearch = { keyboard?.hide() }, searchButtonLabel = null, cornerRadius = 18.dp)
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    BasicTextField(query, onQueryChange,
+        modifier.heightIn(min = SearchBarDefaults.InputFieldHeight).warmFieldFrame(focused, true, 18.dp, tinted = true)
+            .focusRequester(focus).testTag("conversation-search").semantics { contentDescription = "会话搜索关键词" },
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
+        singleLine = true, interactionSource = interaction, cursorBrush = SolidColor(colors.primary),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+        decorationBox = { editor ->
+            TextFieldDefaults.DecorationBox(query.text, editor, enabled = true, singleLine = true,
+                visualTransformation = VisualTransformation.None, interactionSource = interaction,
+                placeholder = { Text("搜索会话", style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) },
+                leadingIcon = { Icon(WarmIcons.search, null, Modifier.size(24.dp)) },
+                trailingIcon = if (query.text.isNotEmpty()) ({
+                    IconButton({ onQueryChange(TextFieldValue()) }) { Icon(WarmIcons.close, "清除", Modifier.size(24.dp)) }
+                }) else null,
+                colors = SearchBarDefaults.inputFieldColors(cursorColor = colors.primary), container = {})
+        })
 }
 
 @Composable
@@ -260,7 +349,7 @@ private fun ConversationMenuAction(
 }
 
 @Composable
-private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMore: (() -> Unit)? = null) {
+private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMore: () -> Unit, searchResult: Boolean = false) {
     val preferences = LocalDisplayPreferences.current
     val rowHeight = preferences.cardDensity.minHeightDp.dp
     val colors = MaterialTheme.colorScheme
@@ -300,7 +389,15 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
                 if (recovery != null) Text(recovery, style = style, color = colors.onSurfaceVariant)
             }
         }
-        if (onMore != null) {
+        if (searchResult) {
+            OutlinedButton(onMore, Modifier.widthIn(min = 80.dp).heightIn(min = 52.dp)
+                .semantics { contentDescription = "${conversation.name}，更多" },
+                shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, colors.primary),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = colors.surface, contentColor = colors.onSurface),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+                Text("更多", style = MaterialTheme.typography.bodyLarge)
+            }
+        } else {
             val stackHeight = with(LocalDensity.current) { style.lineHeight.toDp() + 44.dp }
             Box(Modifier.heightIn(min = maxOf(rowHeight, stackHeight)).align(Alignment.Top)) {
                 Text(time, Modifier.align(Alignment.TopEnd), style = style, color = colors.onSurfaceVariant)
@@ -309,8 +406,6 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
                         tint = colors.onSurfaceVariant)
                 }
             }
-        } else {
-            Text(time, Modifier.widthIn(min = 68.dp), style = style, color = colors.onSurfaceVariant)
         }
     }
 }
@@ -318,7 +413,7 @@ private fun ConversationRow(conversation: Conversation, onOpen: () -> Unit, onMo
 /** An actual target selector, independent of the changing RootHost navigation implementation. */
 @Composable
 fun ConversationContextPanel(conversationId: String, actions: ConversationActions, workspace: JSONObject?,
-    modifier: Modifier = Modifier, compact: Boolean = false) {
+    modifier: Modifier = Modifier, compact: Boolean = false, requestOpen: Boolean = false, onClosed: () -> Unit = {}) {
     val archive by actions.store.state.collectAsState()
     val conversation = archive?.conversations?.firstOrNull { it.id == conversationId }
     var choosing by rememberSaveable(conversationId) { mutableStateOf(false) }
@@ -343,6 +438,8 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
         else -> "${trip?.optString("title")} · $dayLabel"
     }
     val open = { tripId = target?.tripId; dayId = target?.dayId; global = target?.isGlobal == true; error = null; choosing = true }
+    val close = { choosing = false; onClosed() }
+    LaunchedEffect(requestOpen) { if (requestOpen && !choosing) open() }
     if (compact) {
         val radius = 12.dp
         val text = if (valid) {
@@ -361,7 +458,8 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
     } else WarmCard(modifier) {
         WarmInfoRow("工作目标", value, onClick = open)
     }
-    if (choosing) AlertDialog(onDismissRequest = { choosing = false }, title = { Text("工作目标") }, text = {
+    if (choosing) AlertDialog(onDismissRequest = close, containerColor = MaterialTheme.colorScheme.surface,
+        title = { Text("工作目标") }, text = {
         Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
             Row(Modifier.fillMaxWidth().clickable { global = true; tripId = null; dayId = null }.heightIn(min = 48.dp),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -397,9 +495,9 @@ fun ConversationContextPanel(conversationId: String, actions: ConversationAction
             scope.launch {
                 try {
                     val result = withContext(Dispatchers.IO) { actions.selectTarget(conversationId, selected) }
-                    if (result.accepted) choosing = false else error = result.message
+                    if (result.accepted) close() else error = result.message
                 } finally { busy = false }
             }
         }, enabled = !busy && (global || (tripId != null && ConversationActions.validTarget(workspace, ConversationContext(tripId!!, dayId))))) { Text("应用") }
-    }, dismissButton = { TextButton({ choosing = false }) { Text("取消") } })
+    }, dismissButton = { TextButton(close) { Text("取消") } })
 }
